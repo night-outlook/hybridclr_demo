@@ -1,3 +1,55 @@
+# Primary AP7 to Independent Source Review — LOCAL CLOSED / NO EXECUTION
+
+Date: 2026-11-29 America/Los_Angeles
+
+**NOT AN EXECUTABLE LOCAL HANDOFF. NO LOCAL COMMANDS.** Next action is independent inert source/hash/log review of AP7. Accepted AP6 R2 and corrected-source finding closure remain intact; original AP6 ReturnRequired history remains bound to its original source.
+
+[AP7 design](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_CONFIGURATION_IDENTITY_AP7_DESIGN_2026-11-29.md) · [Primary report](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_CONFIGURATION_IDENTITY_AP7_PRIMARY_REPORT_2026-11-29.md) · [Independent review request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_CONFIGURATION_IDENTITY_AP7_INDEPENDENT_REVIEW_REQUEST_2026-11-29.md) · [Machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_CONFIGURATION_IDENTITY_AP7_PRIMARY_EVIDENCE_2026-11-29.json)
+
+**D5BPostConfigurationIdentityAP7Primary=ImplementedAndVerified_PendingIndependentReview; independentVerdict=Pending.**
+
+**Exact CI source: hybridclr_demo@a91b31dc9dad371eb868873cad11e43ae24ce628; tree f7df0b09992c88188527ed64f9d575bb55fe5d71.** [Actions run 46371395568, job 141688811506](https://github.com/night-outlook/hybridclr_demo/actions/runs/46371395568/job/141688811506), attempt 1, records one successful job and 23 successful returned steps.
+
+AP7 verifies both original external pins, initializes the exact accepted AP6/AP5 helpers privately, calls AP6 once, validates its embedded identity/configuration observations, calls fresh AP5 once, and compares six complete maps. All five checkout/remote roles and thirteen location roles participate. Recursive equality retains exact types, all fields and ordered list elements. The baseline is AP6's embedded AP5-after observation; post-AP5-before and post-AP5-after are each compared against it. AP6 child scope fields remain unchanged.
+
+Only final acceptance sets sequentialPostConfigurationIdentityVerified. The three post-observation flags mean post AP5 validated even if later cross-comparison or cleanup rejects. Attempted, normally returned and validated-completed stages remain distinct. Only validated child success/rejection facts may suppress activity possibilities; malformed or unreported attempted stages remain conservatively possible. Earlier candidate activity survives later failure.
+
+The source host passed 273 actual unittest methods across eight suites: 233 retained methods and 40 AP7 unit methods. Both pinned-source integration suites are explicitly NotRun on that host. Exact-source CI passed 276 actual methods across ten suites: the same 273, one retained AP6 integration method and two new AP7 integration methods. Source method identities and actual verbose-log footers support the counts. Unit AP6 composition is an explicit double; embedded and post-stage AP5 use actual temporary Git/path/ref fixtures. Required CI uses actual fixed sibling sources, accepted AP6/AP4 and both fresh AP5 APIs with real configuration consumers. Production HTTPS remains unqualified.
+
+The CI stable AP7 case completes real consumers, both fresh AP5 stages, twenty temporary file-ref reads and six comparisons. Persistent plan-byte mutation follows the real consumers and is rejected by post AP5 before its remote phase; ten earlier reads and completed consumer facts remain. Retained actual AP6 integration stays required. All three raw receipts remain in machine evidence.
+
+Corrected AP6 R2 remains `PassIdentityConfigurationCompositionSourceOnly` for source `3c89be0d2a8955155a84a1f554d3b72e4f0c55a3`, tree `78801ffb44855638e2f26f4e738226b6d3a69d7a`, independently published at `d0bbfcb5b8cd09fc3721e836d2b7cd423484f4e3`. `D5B-AP6-IR-01` is `ClosedInCorrectedSource` on that corrected source. The original `ReturnRequired` decision remains attached to `c4abb8ec7ab32ba0579c8a3686fa33b4487a37cb`, with independent publication `bf1eb9b0384bc83f20adc31948765208fefab7b1` and its finding/evidence preserved. AP5 remains `PassFiveIdentityObservationSourceOnly` for `0dff80b0fffb37d8c13ff08ad955454a60dde5d6`; R5, AP1 R2, AP2, AP3 and AP4 retain their accepted scopes. AP7 does not reopen or extend those decisions.
+
+CI qualifies source T `a91b31dc9dad371eb868873cad11e43ae24ce628`, tree `f7df0b09992c88188527ed64f9d575bb55fe5d71`. Documentation packet M is a separate documentation/evidence-only sole child of T, not the CI-tested source. Its SHA is not guessed or embedded in its own contents. Resolve M externally after publication and verify its sole parent, eight-path documentation delta/blobs, complete canonical suffixes, protected source/design bytes, Local-owned records and all four feature refs. That readback is planned, not self-attested here.
+
+Repeated sequential observations do not establish a simultaneous snapshot, continuous/exclusive custody, frozen refs, exclusion of change-and-restoration, current identity throughout configuration, or identity remaining current after return. Three Git administrative directory identities per checkout do not establish complete administrative or raw index-byte custody. Location identity does not verify arbitrary evidence-parent contents or prospective output absence. Captured configuration does not bind future reads. Semantic source/data admission, executable closure, standard-library identity, Python sandboxing, production five-checkout qualification, plan/adapter authority and Q validation/custody/revocation remain separate.
+
+Production APPROVED_EXECUTION_ENVELOPE_BLOB=None and APPROVED_LOCAL_HANDOFF_BLOB=None remain unchanged. WEB_TO_LOCAL=CLOSED_NO_LOCAL_EXECUTION; D5BLocalExecution and D5LocalValidation remain NotAuthorized. Explicit Local approval, Q execution, production activation, native build, Unity and Player execution remain closed. R03Accepted, H2Passed and ReadyForHumanReviewGate remain false. Current real native/Unity/Player work is NotRun; zero real Player cells have passed and all 18 remain NoCoverage. Historical Mac paths are physically Unverified. Temporary proposal pins confer no production approval.
+
+Next owner: independent inert AP7 source/hash/log review. Expected verdict: `PassPostConfigurationIdentityObservationSourceOnly` or `ReturnRequired`, separately published against exact T and resolved M. Review does not execute reviewed/predecessor code or authorize Local/production action. Primary stops after documentation publication and exact final readback.
+
+
+## Exact tuple and physical-state limits
+
+| Repository | Branch | Tested source / fixed sibling identity | Historical Mac path | Physical state |
+| --- | --- | --- | --- | --- |
+| `night-outlook/hybridclr_demo` | `codex/assembly-shadow-r01b-h1` | `a91b31dc9dad371eb868873cad11e43ae24ce628` | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | Unverified |
+| `night-outlook/hybridclr` | `codex/assembly-shadow-r01b-h1` | `c3c232023724cbad565b85e9b2c3beea8ce2789a` | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | Unverified |
+| `night-outlook/hybridclr_unity` | `codex/assembly-shadow-r01b-h1` | `948c0e3b4f8891481301770115e8ba4945eea6de` | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | Unverified |
+| `night-outlook/il2cpp_plus` | `codex/assembly-shadow-r01b-h1` | `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3` | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | Unverified |
+
+Demo T is tested implementation; documentation M is resolved externally. No historical Mac path, package, overlay, native output or build is qualified. Preserve Local-owned LOCAL_VALIDATION blob `cbc4141a1f79c16c920d1723a81c5507b87b7e5f` and RETURN_TO_WEB blob `411948c65d0ab04a36ed0f43a8944b6c8291ed30`. Native B1 oneuse-12 focused PASS remains historical.
+
+## Read order, publication and stop
+
+Read README, this handoff, AP7 design, Primary report, review request, machine evidence, exact observer/unit/integration/workflow source, necessary accepted helpers and both raw transcripts. Verify original inputs/helper pins, two actual AP5 calls around real consumers in integration, six complete comparisons, conservative partial facts, unchanged child scope, 273 host versus 276 CI methods, exact method identities and three distinct raw receipts. The unit AP6 double does not replace required integration.
+
+Final documentation changes five AP7 history records plus README/CURRENT_STATUS/WEB_TO_LOCAL. Root prepends each prefix to its complete exact baseline suffix. Resolve M and verify sole parent T, eight paths and exact blobs, complete suffixes, five source/design/workflow files, twenty accepted sources, two prior designs, both Local-owned records and all four feature refs. No containing-commit hash or completed future readback is self-attested here.
+
+Independent review remains inert and separately publishes verdict/evidence with readback. Defects return to Primary; no Local implementation repair is authorized. Stop at independent verdict/readback while Local, Q, native, Unity, Player, production activation, R03, H2 and Human Review Gate remain closed.
+
+---
+
 # Primary AP6 R2 → Independent Re-review — LOCAL CLOSED / NO EXECUTION
 
 Date: 2026-11-29 America/Los_Angeles
