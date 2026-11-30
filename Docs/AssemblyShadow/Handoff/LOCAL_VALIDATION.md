@@ -1,3 +1,31 @@
+# Local Validation report — independent source-only result
+
+## AP8 plan authority contract — PassPlanAuthorityContractSourceOnly
+
+Date: 2026-11-30 (America/Los_Angeles). This entry records the independent source review expressly requested in the current handoff. **No physical Local validation or Local execution was performed.**
+
+Exact tested source: `6ecef5766809a1b2aebf74314931b565919ebbcb`; source tree: `40a75e3d6b10eb037b95941df50c6467a09b5ef0`. Primary documentation/evidence child: `bc012a30385dcd9e7fa9aa24a13579579af68f34`, sole parent T. The independent result is `PassPlanAuthorityContractSourceOnly` with no material in-scope finding requiring Primary correction. Read the [complete independent report](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_PLAN_AUTHORITY_CONTRACT_AP8_INDEPENDENT_REVIEW_2026-11-30.md) and [machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_PLAN_AUTHORITY_CONTRACT_AP8_INDEPENDENT_EVIDENCE_2026-11-30.json).
+
+The review used committed source, inert AST/JSON/byte/hash inspection and fresh GitHub Connector metadata/log reads. Recorded host evidence contains 312 successful methods in nine suites; exact-source CI run 46384499070 / job 141731312728 / attempt 1 contains 315 successful methods in eleven suites and 24 successful returned steps. All three retained integration receipts match their raw evidence. This entry does not claim that the independent reviewer ran those methods, that host integrations ran, or that AP8 adapter consumption is qualified.
+
+| Current item | Result |
+| --- | --- |
+| Independent AP8 semantic source review | PassPlanAuthorityContractSourceOnly |
+| Physical Local / Mac validation | NotRun; listed Mac paths physically Unverified |
+| Local admission / Unity / native / Player execution | NotRun and NotAuthorized |
+| WEB_TO_LOCAL | CLOSED_NO_LOCAL_EXECUTION |
+| APPROVED_EXECUTION_ENVELOPE_BLOB / APPROVED_LOCAL_HANDOFF_BLOB | None / None; unchanged |
+| Executable admission review / explicit user Local approval | Pending / NotAuthorized |
+| Q validation or execution authorization | Unestablished / NotAuthorized |
+| Current real D5 Player coverage | 0 passed; all 18 cells NoCoverage |
+| R03Accepted / H2Passed / ReadyForHumanReviewGate | false / false / false |
+
+Actual adapter consumption, successor publication and executable closure, writer failure-product compatibility, physical/custody qualification, Q and exact explicit approval remain unresolved. No later milestone or evidence promotion is authorized.
+
+The entire previous LOCAL_VALIDATION.md body follows byte-for-byte: 1,265,383 bytes, Git blob cbc4141a1f79c16c920d1723a81c5507b87b7e5f, SHA-256 f1cf6e5b8bd939d11c3b36f1071e9599ef8c61ddfe21bf6f82e7f7af881f68b0. Its historical Native B1 oneuse-12 PASS retains only its original scope. RETURN_TO_WEB.md is unchanged. This independent task stops after documentation publication and remote readback.
+
+---
+
 # Local Validation report
 
 ## Native B1 oneuse-12 — PASS

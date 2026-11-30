@@ -1,3 +1,15 @@
+# Current AP8 independent source verdict — 2026-11-30
+
+**PassPlanAuthorityContractSourceOnly.** Independent review accepts the AP8 plan-authority semantic contract at tested source 6ecef5766809a1b2aebf74314931b565919ebbcb (tree 40a75e3d6b10eb037b95941df50c6467a09b5ef0), reviewed with Primary documentation child bc012a30385dcd9e7fa9aa24a13579579af68f34. The documentation child is not the CI-tested source. No material in-scope finding requires Primary correction.
+
+Read the [independent report](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_PLAN_AUTHORITY_CONTRACT_AP8_INDEPENDENT_REVIEW_2026-11-30.md) and [companion machine evidence](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_PLAN_AUTHORITY_CONTRACT_AP8_INDEPENDENT_EVIDENCE_2026-11-30.json). Inert source/AST/hash/log review verifies the exact five-path source delta, eight-document Primary child, all 23 accepted files and three retained designs, complete canonical history, 312 recorded host methods and 315 exact-source CI methods. Actions run 46384499070 / job 141731312728 / attempt 1 has one successful job and 24 successful returned steps. All three retained integration receipts match; none consumes the AP8 adapter. No submitted or predecessor code/tests were executed by the independent reviewer.
+
+Current authority remains CLOSED_NO_LOCAL_EXECUTION. Both production approval constants remain None. D5BLocalExecution and D5LocalValidation are NotAuthorized; explicit user Local approval is absent; executable admission review remains Pending; Q remains unvalidated. Native/Unity/Player remain NotRun, all 18 real Player cells remain NoCoverage, and R03Accepted/H2Passed/ReadyForHumanReviewGate remain false. Historical Mac paths remain physically Unverified. Adapter consumption, successor publication/closure, writer failure-product compatibility, custody/physical qualification and exact later approval bindings remain unresolved.
+
+The final source-only result is recorded additively in LOCAL_VALIDATION.md under the user's explicit instruction. It records no physical Local validation. All earlier bytes of that record are retained; RETURN_TO_WEB.md and WEB_TO_LOCAL.md are unchanged by this independent publication. Earlier accepted scopes and original AP6 ReturnRequired history remain intact. This current verdict supersedes only the AP8 source-review Pending label in the preserved historical sections below. Stop after independent publication/readback; no later execution or milestone is authorized.
+
+---
+
 # Current AP8 checkpoint — independent source review pending (2026-11-30)
 
 **Primary source-only implementation and required verification are complete. Independent AP8 source review is Pending. WEB_TO_LOCAL remains CLOSED_NO_LOCAL_EXECUTION.**
