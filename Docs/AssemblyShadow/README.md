@@ -1,3 +1,21 @@
+# Current AP8 checkpoint — independent source review pending (2026-11-30)
+
+**Primary source-only implementation and required verification are complete. Independent AP8 source review is Pending. WEB_TO_LOCAL remains CLOSED_NO_LOCAL_EXECUTION.**
+
+Tested source **`6ecef5766809a1b2aebf74314931b565919ebbcb`**, tree `40a75e3d6b10eb037b95941df50c6467a09b5ef0`, is the sole child of accepted AP7 publication `f96282ccbcffc023b213997709ea42a7237b15c5`. The source delta is exactly five paths. The documentation commit containing this packet must be the sole child of that tested source with exactly the eight paths listed in the machine evidence. Its own SHA is deliberately not embedded in its contents. The externally verified documentation-child SHA is the latest demo HEAD for handoff; `6ecef5766809a1b2aebf74314931b565919ebbcb` remains the tested source pin. The other three source heads do not change.
+
+Branch for all four repositories: `codex/assembly-shadow-r01b-h1`. Connector identity, branch and pull/push permission checks passed. Same-conversation four-repository write smoke proof was reused, with fresh eight-GET ref/commit readback; no new sibling mutation is claimed. The retained smoke branch is `codex/assembly-shadow-smoke-20261125-primary-r5-a6fad0`; cleanup is unavailable through exposed Connector capabilities. Smoke proof is transport readiness only.
+
+AP8 adds the pure pinned-byte plan compiler, proposed adapter and intent/outcome semantic validation. It preserves the legacy plan and accepted runner/helper bytes. It does not consume the adapter in the runner, create an executable request, validate Q or authorize Local work.
+
+Verification: 39 new AP8 methods; 312 host methods across 9 suites; 315 exact-source CI methods across 11 suites; all 24 returned job steps successful in [run 46384499070](https://github.com/night-outlook/hybridclr_demo/actions/runs/46384499070). The host integrations remain explicitly NotRun; CI executes the three retained integration methods. All 23 accepted source/config/test files and three retained designs are unchanged. AP7 remains accepted, and original AP6 ReturnRequired plus AP6 R2 closure remain preserved.
+
+Current runtime scope: native/Unity NotRun; 0/18 Player cells passed and 18 NoCoverage; Q unvalidated; explicit Local approval NotAuthorized; R03Accepted/H2Passed/ReadyForHumanReviewGate=false. The recorded Mac workspace is physically Unverified.
+
+Read current [design](https://github.com/night-outlook/hybridclr_demo/blob/codex/assembly-shadow-r01b-h1/Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_PLAN_AUTHORITY_CONTRACT_AP8_DESIGN_2026-11-30.md), [Primary report](https://github.com/night-outlook/hybridclr_demo/blob/codex/assembly-shadow-r01b-h1/Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_PLAN_AUTHORITY_CONTRACT_AP8_PRIMARY_REPORT_2026-11-30.md), [machine evidence](https://github.com/night-outlook/hybridclr_demo/blob/codex/assembly-shadow-r01b-h1/Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_PLAN_AUTHORITY_CONTRACT_AP8_PRIMARY_EVIDENCE_2026-11-30.json) and [independent review request](https://github.com/night-outlook/hybridclr_demo/blob/codex/assembly-shadow-r01b-h1/Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_PLAN_AUTHORITY_CONTRACT_AP8_INDEPENDENT_REVIEW_REQUEST_2026-11-30.md). All named documentation paths are under the repository’s Docs/AssemblyShadow directory. Follow the canonical handoff's current section for complete tuples/read order and the independent source-review restrictions.
+
+---
+
 # Current independent — AP7 PassPostConfigurationIdentityObservationSourceOnly (2026-11-29 America/Los_Angeles)
 
 [**Complete independent AP7 report**](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_CONFIGURATION_IDENTITY_AP7_INDEPENDENT_REVIEW_2026-11-29.md) · [**Independent machine evidence, forty-method matrix and exact readbacks**](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_CONFIGURATION_IDENTITY_AP7_INDEPENDENT_EVIDENCE_2026-11-29.json)
