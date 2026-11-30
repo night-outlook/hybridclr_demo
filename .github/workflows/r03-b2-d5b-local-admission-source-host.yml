@@ -131,9 +131,9 @@ jobs:
           tool=_demo/Tools/AssemblyShadow/R03IR/D5Local
           python3 -I -S -B "$tool/test_d5b_identity_configuration.py" -v 2>&1 |
             tee "$RUNNER_TEMP/d5b-ap6-composition-unit-tests.log"
-          grep -q 'Ran 20 tests in' "$RUNNER_TEMP/d5b-ap6-composition-unit-tests.log"
+          grep -q 'Ran 23 tests in' "$RUNNER_TEMP/d5b-ap6-composition-unit-tests.log"
           grep -q '^OK$' "$RUNNER_TEMP/d5b-ap6-composition-unit-tests.log"
-          echo '{"schema":"R03D5BIdentityConfigurationUnitSourceHostV1","compositionTests":20,"AP5StageDoubled":true,"realAP4Consumers":true,"fullFiveIdentityIntegrationVerified":false,"executionAuthority":false,"UnityOrPlayerExecuted":false,"result":"SourceOnlyCompositionUnitTestsPassed"}'
+          echo '{"schema":"R03D5BIdentityConfigurationUnitSourceHostV1","compositionTests":23,"AP5StageDoubled":true,"realAP4Consumers":true,"fullFiveIdentityIntegrationVerified":false,"executionAuthority":false,"UnityOrPlayerExecuted":false,"result":"SourceOnlyCompositionUnitTestsPassed"}'
       - name: Read pinned hybridclr source for AP6 integration
         uses: actions/checkout@v4
         with:

@@ -13,6 +13,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import stat
@@ -151,6 +152,7 @@ def _progress() -> dict:
         },
         "relationHelperProgress": {"trustedHelperRegistered": False,
                                    "trustedHelperRegistrationRemoved": False},
+        "finiteJSONProposalsValidated": [],
         "identityProposalSchemaValidated": False, "proposalFieldsMatched": False,
         "fixedAP1SiblingPinsMatched": False, "matchedProposalProjection": None,
         "sharedObservationsMatched": False,
@@ -176,11 +178,29 @@ def _check_process_state(progress: dict, before) -> None:
           "Process import state changed during composed observation")
 
 
+def _finite_json_object(ap1: ModuleType, raw: bytes, role: str, progress: dict) -> dict:
+    """Check every parsed numeric value without replacing the externally pinned bytes."""
+    value = ap1.strict_json_object(raw)
+    pending = [value]
+    while pending:
+        item = pending.pop()
+        if type(item) is float:
+            _need(math.isfinite(item), role + " proposal contains a non-finite parsed number")
+        elif type(item) is dict:
+            pending.extend(item.values())
+        elif type(item) is list:
+            pending.extend(item)
+    progress["finiteJSONProposalsValidated"].append(role)
+    return value
+
+
 def _relation(ap5: ModuleType, closure_raw: bytes, identity_raw: bytes, progress: dict):
     """Check shared policy before either observation; AP4 later validates all of C."""
     with ap5._import_helper(progress["relationHelperProgress"]) as ap2:
         ap1 = ap2._helper()
-        closure = ap1.strict_json_object(closure_raw)
+        closure = _finite_json_object(ap1, closure_raw, "closure", progress)
+        _finite_json_object(ap1, identity_raw, "identity", progress)
+        # AP5 retains its own complete schema check against the original I bytes.
         identity = ap5._proposal(ap2, ap1, identity_raw)
         progress["identityProposalSchemaValidated"] = True
         for field in SHARED_PROPOSAL_FIELDS:

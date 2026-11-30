@@ -577,6 +577,174 @@ class D5BIdentityConfigurationComposition(_AP6Fixture):
         finally:
             pathname.write_bytes(original)
 
+    def _assert_numeric_gate_pins_and_cleanup(self, report, closure_pin, identity_pin):
+        self.assertEqual(report["inputPinsVerified"], ["closure", "identity"])
+        self.assertEqual(report["closureProposalGitBlob"], closure_pin)
+        self.assertEqual(report["identityProposalGitBlob"], identity_pin)
+        for role in ("identity", "configuration"):
+            self.assertEqual(report["helperProgress"][role], {
+                "loadAttempted": True, "bytesVerified": True,
+                "registrationAdded": True, "initializationAttempted": True,
+                "initializationCompleted": True, "registrationRemoved": True,
+            })
+        self.assertEqual(report["relationHelperProgress"], {
+            "trustedHelperRegistered": True, "trustedHelperRegistrationRemoved": True,
+        })
+        self.assertIs(report["realSysPathUnchanged"], True)
+        self.assertIs(report["ambientCandidateModuleCacheUnchanged"], True)
+
+    def _reject_numeric_before_observers(self, role, raw):
+        # These guards exercise only the corrected AP6 relation gate. Neither
+        # public child observer can use observation capabilities in these cases.
+        real_loader = observer._load_helper
+        stages = {}
+
+        @contextmanager
+        def guarded_loader(stage_role, progress):
+            with real_loader(stage_role, progress) as helper:
+                name = ("observe_five_identities" if stage_role == "identity"
+                        else "observe_runner_configuration")
+                with mock.patch.object(helper, name, side_effect=AssertionError(
+                        "Early-invalid proposal reached a public observer")) as stage:
+                    stages[stage_role] = stage
+                    yield helper
+
+        with mock.patch.object(observer, "_load_helper", side_effect=guarded_loader):
+            report = self._reject(**{role + "_raw": raw, role + "_pin": blob(raw)})
+        self.assertEqual(set(stages), {"identity", "configuration"})
+        for stage in stages.values():
+            stage.assert_not_called()
+        self.assertEqual(self.stage_calls, [])
+        for field in ("stageCallsAttempted", "stageCallsReturned", "stageCallsCompleted",
+                      "comparisonCallsAttempted", "comparisonCallsCompleted"):
+            self.assertEqual(report[field], [], field)
+        self.assertEqual(report["observations"], {"identity": None, "configuration": None})
+        for field in ("identityProposalSchemaValidated", "proposalFieldsMatched",
+                      "fixedAP1SiblingPinsMatched", "sharedObservationsMatched",
+                      "networkMayHaveBeenUsed", "candidateTopLevelCodeMayHaveRun",
+                      "candidateConfigurationFunctionsMayHaveRun"):
+            self.assertIs(report[field], False, field)
+        self.assertIsNone(report["matchedProposalProjection"])
+        self.assertEqual(report["finiteJSONProposalsValidated"],
+                         [] if role == "closure" else ["closure"])
+        self._assert_numeric_gate_pins_and_cleanup(
+            report, blob(raw) if role == "closure" else self.pin,
+            blob(raw) if role == "identity" else self.identity_pin)
+        return report
+
+    def test_21_named_nonfinite_constants_in_both_proposals_reject_before_observers(self):
+        for role, original in (("closure", self.raw), ("identity", self.identity_raw)):
+            for constant in (b"NaN", b"Infinity", b"-Infinity"):
+                with self.subTest(role=role, constant=constant.decode("ascii")):
+                    raw = original.replace(b'"schemaVersion": 1',
+                                           b'"schemaVersion": ' + constant, 1)
+                    self.assertNotEqual(raw, original)
+                    report = self._reject_numeric_before_observers(role, raw)
+                    self.assertEqual(report["reason"],
+                                     "Non-finite JSON number: " + constant.decode("ascii"))
+
+    def test_22_conversion_nonfinite_in_closure_only_and_nested_values_rejects_early(self):
+        marker = "AP6NumericSentinel"
+        for role in ("closure", "identity"):
+            for location, value, number in (
+                ("schema-positive", marker, b"1e400"),
+                ("schema-negative", marker, b"-1e400"),
+                ("nested-dictionary", {"outer": {"number": marker}}, b"1e400"),
+                ("nested-list", [0, {"numbers": [1, marker]}], b"-1e400"),
+            ):
+                with self.subTest(role=role, location=location):
+                    proposal = copy.deepcopy(self.proposal if role == "closure" else self.identity)
+                    if location.startswith("schema-"):
+                        proposal["schemaVersion"] = value
+                    elif role == "closure":
+                        proposal["files"][next(iter(proposal["files"]))]["gitBlob"] = value
+                    else:
+                        proposal["scope"] = value
+                    encoded = canonical(proposal)
+                    self.assertEqual(encoded.count(b'"AP6NumericSentinel"'), 1)
+                    raw = encoded.replace(b'"AP6NumericSentinel"', number, 1)
+                    report = self._reject_numeric_before_observers(role, raw)
+                    self.assertEqual(report["reason"],
+                                     role + " proposal contains a non-finite parsed number")
+
+    def test_23_finite_closure_defects_remain_deferred_to_real_ap4_before_initialization(self):
+        # The explicit AP5 double obtains its snapshot from the original valid
+        # self.raw. Only the raw C supplied to AP6/AP4 carries each finite defect.
+        large_integer = 10 ** 400
+        variants = (
+            ("finite-float-schema-type", "schemaVersion", 1.0),
+            ("large-integer-schema", "schemaVersion", large_integer),
+            ("finite-underflow-schema", "schemaVersion", "AP6UnderflowSentinel"),
+            ("finite-catalog-pin", "catalog", "0" * 40),
+            ("nested-finite-catalog", "catalog", {
+                "numbers": [1.25, {"integer": large_integer,
+                                   "underflow": "AP6UnderflowSentinel"}],
+            }),
+        )
+        for label, field, value in variants:
+            with self.subTest(case=label):
+                self.stage_calls.clear()
+                closure = copy.deepcopy(self.proposal)
+                if field == "catalog":
+                    closure["files"][next(iter(closure["files"]))]["gitBlob"] = value
+                else:
+                    closure[field] = value
+                raw = (b" \n" + canonical(closure).replace(
+                    b'"AP6UnderflowSentinel"', b"1e-400") + b"\t\n")
+                pin = blob(raw)
+                with self._unit_stages() as captured:
+                    report = self._reject(closure_raw=raw, closure_pin=pin)
+                self.assertEqual(self.stage_calls, [
+                    ("identity", self.identity_raw, self.identity_pin),
+                    ("configuration", raw, pin),
+                ])
+                self.assertEqual(report["stageCallsAttempted"], ["identity", "configuration"])
+                self.assertEqual(report["stageCallsReturned"], ["identity"])
+                self.assertEqual(report["stageCallsCompleted"], ["identity"])
+                self.assertEqual(report["finiteJSONProposalsValidated"], ["closure", "identity"])
+                for progress in ("identityProposalSchemaValidated", "proposalFieldsMatched",
+                                 "fixedAP1SiblingPinsMatched"):
+                    self.assertIs(report[progress], True, progress)
+                self.assertEqual(report["matchedProposalProjection"],
+                                 {key: self.identity[key] for key in SHARED_FIELDS})
+                self.assertEqual(report["comparisonCallsAttempted"], [])
+                self.assertEqual(report["comparisonCallsCompleted"], [])
+                self.assertIs(report["sharedObservationsMatched"], False)
+                self.assertEqual(report["observations"], captured)
+                identity = captured["identity"]
+                self.assertEqual(identity["result"], "FiveIdentitiesObserved_NoExecutionAuthority")
+                self.assertEqual(identity["proposalGitBlob"], self.identity_pin)
+                self.assertEqual(identity["localPassesCompleted"], ["before", "after"])
+                self.assertEqual(identity["remoteCallsAttempted"], [])
+                self.assertIs(identity["networkMayHaveBeenUsed"], False)
+                configuration = captured["configuration"]
+                self.assertEqual(configuration["result"],
+                                 "RunnerConfigurationConsumersRejected_NoExecutionAuthority")
+                self.assertIn("Runner closure proposal", configuration["reason"])
+                self.assertIsNone(configuration["importObservation"])
+                self.assertEqual(configuration["importProgress"]["verifiedArtifactCount"], 0)
+                for progress in ("compiledModuleNames", "initializationAttempted",
+                                 "initializedModuleNames"):
+                    self.assertEqual(configuration["importProgress"][progress], [], progress)
+                for progress in ("configurationBindingsInstalled", "configurationArtifacts",
+                                 "configurationOperations", "configurationConsumerCallsAttempted",
+                                 "configurationConsumerCallsCompleted"):
+                    self.assertEqual(configuration[progress], [], progress)
+                self.assertEqual(configuration["configurationValues"], {})
+                for flag in ("candidateTopLevelCodeMayHaveRun", "candidateFunctionsInvoked",
+                             "networkUsed"):
+                    self.assertIs(configuration[flag], False, flag)
+                for flag in ("networkMayHaveBeenUsed", "candidateTopLevelCodeMayHaveRun",
+                             "candidateConfigurationFunctionsMayHaveRun"):
+                    self.assertIs(report[flag], False, flag)
+                self.assertIs(configuration["trustedHelperRegistered"], True)
+                self.assertIs(configuration["trustedHelperRegistrationRemoved"], True)
+                self.assertIs(configuration["realSysPathUnchanged"], True)
+                self.assertIs(configuration["ambientCandidateModuleCacheUnchanged"], True)
+                self._closed(identity)
+                self._closed(configuration)
+                self._assert_numeric_gate_pins_and_cleanup(report, pin, self.identity_pin)
+
 
 if __name__ == "__main__":
     unittest.main()
