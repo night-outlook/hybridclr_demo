@@ -1,3 +1,25 @@
+# Current independent — AP6 R2 PassIdentityConfigurationCompositionSourceOnly (2026-11-29 America/Los_Angeles)
+
+[**Complete independent AP6 R2 report**](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_IDENTITY_CONFIGURATION_AP6_R2_INDEPENDENT_REVIEW_2026-11-29.md) · [**Independent machine evidence, method inventories and readbacks**](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_IDENTITY_CONFIGURATION_AP6_R2_INDEPENDENT_EVIDENCE_2026-11-29.json).
+
+**D5BIdentityConfigurationAP6R2IndependentReview=PassIdentityConfigurationCompositionSourceOnly** for exact tested source **3c89be0d2a8955155a84a1f554d3b72e4f0c55a3**, tree **78801ffb44855638e2f26f4e738226b6d3a69d7a**, reviewed with documentation packet **6a392aecae9e4f0b6c901f13d233737cbdab7f04**. **D5B-AP6-IR-01=ClosedInCorrectedSource.** No new material in-scope blocker was established.
+
+Complete parsed C and I values are now finite-checked before either public observer. Completed-role progress is recorded only after the whole proposal succeeds. Original bytes/pins and accepted helpers remain unchanged; full identity schema checking is retained, and finite closure-specific schema/catalog errors remain deferred to real AP4/AP2 after AP5. Exactly one AP5 call precedes one AP4 call; twelve common runner fields and complete locations are compared within the unchanged prior-observation scope.
+
+The original **ReturnRequired** decision and report/evidence remain unchanged for original source **c4abb8ec7ab32ba0579c8a3686fa33b4487a37cb**, published in **bf1eb9b0384bc83f20adc31948765208fefab7b1**. This corrected-source pass does not relabel the predecessor. Earlier Pending text below records the historical Primary checkpoint.
+
+Fresh [Actions 46351078976 / job 141624505520](https://github.com/night-outlook/hybridclr_demo/actions/runs/46351078976/job/141624505520), attempt **1**, confirms **234 methods / eight OK footers**, one successful job and **21 successful returned steps** at T_R2. Host evidence contains **233 methods / seven OK footers**; required integration is NotRun there. CI adds the unchanged real integration using fixed sibling sources, real AP5/AP4 observers/consumers and ten temporary file-ref queries. Fresh decoded CI exactly matches the committed transcript. Production HTTPS remains unqualified.
+
+Three appended methods contain 6/8/5 subcases. All original twenty AP6 method bodies, **17 accepted plus 2 retained AP6 blobs**, original history and Local-owned records remain preserved. Independent review used source/AST/hash/log analysis; no reviewed code, test, counterexample or predecessor reproduction was executed. This publication changes documentation only.
+
+R5 PassDryAdmissionSourceOnly, AP1 R2 PassActivationPublicationProposalOnly with D5B-AP1-IR-01=ClosedInCorrectedSource, AP2 PassRunnerArtifactClosureSourceOnly, AP3 PassRunnerImportBootstrapSourceOnly, AP4 PassRunnerConfigurationBindingSourceOnly and AP5 PassFiveIdentityObservationSourceOnly retain their accepted scopes.
+
+Both production approval constants remain **None**. **WEB_TO_LOCAL=CLOSED_NO_LOCAL_EXECUTION**; Local execution/validation and explicit user Local approval remain NotAuthorized. R03Accepted, H2Passed and ReadyForHumanReviewGate remain false. Q, approval repinning, production activation, evidence promotion, Local/Mac/native/Unity/Player work and later milestones remain closed. Real work remains NotRun; **all 18 real Player cells remain NoCoverage, zero passed**. Historical Mac paths remain physically Unverified.
+
+This source-only pass establishes no post-consumer checkout currency, simultaneous snapshot, continuous custody, complete executable closure or future runtime binding. The independent publication is separate from T_R2 and M_R2 and requires its own final remote readback. Stop after publication/readback; no executable Local handoff opens.
+
+---
+
 # Current Primary — AP6 R2 correction verified; independent adjudication Pending (2026-11-29 America/Los_Angeles)
 
 [R2 design](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_IDENTITY_CONFIGURATION_AP6_R2_DESIGN_2026-11-29.md) · [Primary report](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_IDENTITY_CONFIGURATION_AP6_R2_PRIMARY_REPORT_2026-11-29.md) · [Independent re-review request](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_IDENTITY_CONFIGURATION_AP6_R2_INDEPENDENT_REVIEW_REQUEST_2026-11-29.md) · [Machine evidence](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_IDENTITY_CONFIGURATION_AP6_R2_PRIMARY_EVIDENCE_2026-11-29.json)
