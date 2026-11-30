@@ -1,3 +1,15 @@
+# Current Primary — successor design and plan prepared (2026-11-30)
+
+**SuccessorDesignAndPlan=Prepared; IndependentDesignReview=Pending; WEB_TO_LOCAL=CLOSED_NO_LOCAL_EXECUTION.**
+
+The authorized cycle produced a documentation-only [design/plan packet](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_DESIGN_PLAN_2026-11-30/README.md). It specifies separate V2 contract/writer/qualification policies, eight lifecycle names versus five final files/four ledger members, actual compiler-output consumption, truthful command/product uncertainty, AP5 compatibility and acyclic publication. Four future stages and all 63 verification cases remain Planned_NotRun.
+
+AP8 remains accepted at its original tested source. No code, tests, workflows, approval literals, Local-owned records or historical decisions changed. Fresh Connector write smoke tests passed in all four repositories; the retained disposable branch and exact receipts are in the packet evidence. This commit is a documentation-only child of inspected demo baseline 2c83dc916c5ef68a9f791b1fe612330a068f400f; sibling feature heads are unchanged.
+
+Independent review follows the [request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_DESIGN_PLAN_2026-11-30/INDEPENDENT_REVIEW_REQUEST.md). No Local execution or S1 implementation is authorized by this packet. Q remains unvalidated, real D5 work remains NotRun, all eighteen cells are NoCoverage and all R03/H2/Human Review Gate acceptance flags remain false. Entire previous status content follows unchanged.
+
+---
+
 # Current AP8 independent source verdict — 2026-11-30
 
 **PassPlanAuthorityContractSourceOnly.** Independent review accepts the AP8 plan-authority semantic contract at tested source 6ecef5766809a1b2aebf74314931b565919ebbcb (tree 40a75e3d6b10eb037b95941df50c6467a09b5ef0), reviewed with Primary documentation child bc012a30385dcd9e7fa9aa24a13579579af68f34. The documentation child is not the CI-tested source. No material in-scope finding requires Primary correction.

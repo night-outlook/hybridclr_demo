@@ -1,0 +1,508 @@
+{
+  "schemaVersion": 1,
+  "kind": "D5BSuccessorDesignPlanEvidence",
+  "date": "2026-11-30",
+  "timezone": "America/Los_Angeles",
+  "scope": "DesignAndPlanOnly",
+  "baseline": {
+    "baselineCommit": "2c83dc916c5ef68a9f791b1fe612330a068f400f",
+    "baselineTree": "576d2f6766aa87f10fe70189c24388e5042001b0",
+    "branch": "codex/assembly-shadow-r01b-h1",
+    "repositories": [
+      {
+        "repo": "hybridclr_demo",
+        "fullName": "night-outlook/hybridclr_demo",
+        "cloneUrl": "https://github.com/night-outlook/hybridclr_demo.git",
+        "permissions": {
+          "admin": true,
+          "maintain": true,
+          "pull": true,
+          "push": true,
+          "triage": true
+        },
+        "branch": "codex/assembly-shadow-r01b-h1",
+        "head": "2c83dc916c5ef68a9f791b1fe612330a068f400f"
+      },
+      {
+        "repo": "hybridclr",
+        "fullName": "night-outlook/hybridclr",
+        "cloneUrl": "https://github.com/night-outlook/hybridclr.git",
+        "permissions": {
+          "admin": true,
+          "maintain": true,
+          "pull": true,
+          "push": true,
+          "triage": true
+        },
+        "branch": "codex/assembly-shadow-r01b-h1",
+        "head": "c3c232023724cbad565b85e9b2c3beea8ce2789a"
+      },
+      {
+        "repo": "hybridclr_unity",
+        "fullName": "night-outlook/hybridclr_unity",
+        "cloneUrl": "https://github.com/night-outlook/hybridclr_unity.git",
+        "permissions": {
+          "admin": true,
+          "maintain": true,
+          "pull": true,
+          "push": true,
+          "triage": true
+        },
+        "branch": "codex/assembly-shadow-r01b-h1",
+        "head": "948c0e3b4f8891481301770115e8ba4945eea6de"
+      },
+      {
+        "repo": "il2cpp_plus",
+        "fullName": "night-outlook/il2cpp_plus",
+        "cloneUrl": "https://github.com/night-outlook/il2cpp_plus.git",
+        "permissions": {
+          "admin": true,
+          "maintain": true,
+          "pull": true,
+          "push": true,
+          "triage": true
+        },
+        "branch": "codex/assembly-shadow-r01b-h1",
+        "head": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3"
+      }
+    ],
+    "connectorSmoke": [
+      {
+        "repository": "night-outlook/hybridclr_demo",
+        "baseBranch": "codex/assembly-shadow-r01b-h1",
+        "baseCommit": "2c83dc916c5ef68a9f791b1fe612330a068f400f",
+        "smokeBranch": "codex/assembly-shadow-smoke-20261130-plan-mx35lfl8",
+        "smokeCommit": "77e50b0dbfd54ac8255f82c7737bfa9037e4e17f",
+        "result": "Passed",
+        "cleanup": "Unavailable: no exposed branch/ref deletion capability; disposable branch retained",
+        "transport": "create_branch/create_tree/create_commit/update_ref/GET-ref"
+      },
+      {
+        "repository": "night-outlook/hybridclr",
+        "baseBranch": "codex/assembly-shadow-r01b-h1",
+        "baseCommit": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+        "smokeBranch": "codex/assembly-shadow-smoke-20261130-plan-mx35lfl8",
+        "smokeCommit": "dfd978948f163de11762115f0e2ae487ce494278",
+        "result": "Passed",
+        "cleanup": "Unavailable: no exposed branch/ref deletion capability; disposable branch retained",
+        "transport": "create_branch/create_tree/create_commit/update_ref/GET-ref"
+      },
+      {
+        "repository": "night-outlook/hybridclr_unity",
+        "baseBranch": "codex/assembly-shadow-r01b-h1",
+        "baseCommit": "948c0e3b4f8891481301770115e8ba4945eea6de",
+        "smokeBranch": "codex/assembly-shadow-smoke-20261130-plan-mx35lfl8",
+        "smokeCommit": "ebdb5f663d2ae761b4197f6169e223118937decc",
+        "result": "Passed",
+        "cleanup": "Unavailable: no exposed branch/ref deletion capability; disposable branch retained",
+        "transport": "create_branch/create_tree/create_commit/update_ref/GET-ref"
+      },
+      {
+        "repository": "night-outlook/il2cpp_plus",
+        "baseBranch": "codex/assembly-shadow-r01b-h1",
+        "baseCommit": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+        "smokeBranch": "codex/assembly-shadow-smoke-20261130-plan-mx35lfl8",
+        "smokeCommit": "c1d4b56c97e67bfd3d93efc7f34215cbad794add",
+        "result": "Passed",
+        "cleanup": "Unavailable: no exposed branch/ref deletion capability; disposable branch retained",
+        "transport": "create_branch/create_tree/create_commit/update_ref/GET-ref"
+      }
+    ],
+    "inspectedSource": [
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_activation_publication.py",
+        "blob": "ecf36a7a51f1750c6e8425ee79e9ac8938102b54"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_five_identity.py",
+        "blob": "ab4e9cbf796d4ab91602a14a9294d3773e75879c"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_identity_configuration.py",
+        "blob": "6965ba4a09c13a87efcaba7268e6bc636db2fca4"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission.py",
+        "blob": "99746fe64976da313cbd0e1625f0fcc5a67bca62"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_plan_v1.json",
+        "blob": "5c0ab7a6d788ebd5adf57f1fddc567ba700632e9"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_adapter_v1.json",
+        "blob": "82c1832dad544f33f7213ffef371e1b2999a5dcc"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_contract.py",
+        "blob": "26dc13684c3a2cb44a67f28b306ba56f9ef7361c"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_post_configuration_identity.py",
+        "blob": "a075b2f43b8d49ef81c168a86791c9c7043416cb"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_runner_closure.py",
+        "blob": "2535bc14c31f1ff2d73fdb8c7be1d7dab605d990"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_runner_configuration.py",
+        "blob": "5263742017950a28bd9750eeeaefe50df4f4fa49"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_runner_imports.py",
+        "blob": "22ad93598131a59b2d5c46174a45187aede848a6"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/run_d5_local.py",
+        "blob": "519e6a4a8a11e3c821adb02fe1bf9e9d5b685b39"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission.py",
+        "blob": "06aaf4f3ef4df3cc7306fe8d83d56f35ce1e0e0c"
+      }
+    ],
+    "canonicalFiles": [
+      {
+        "path": "Docs/AssemblyShadow/README.md",
+        "blob": "5d505b0c3515d588f1d60d134552daf51e7b2f18"
+      },
+      {
+        "path": "Docs/AssemblyShadow/Plan/CURRENT_STATUS.md",
+        "blob": "c39f8eade69d1e43d4782d31d7927bfec1af59cb"
+      },
+      {
+        "path": "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md",
+        "blob": "b962c69055f8757eed4510f37daa5cdf932a1420"
+      },
+      {
+        "path": "Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md",
+        "blob": "80db8716fe87f7f69bc64112ddcf5ba6cafa6daf"
+      },
+      {
+        "path": "Docs/AssemblyShadow/Handoff/RETURN_TO_WEB.md",
+        "blob": "411948c65d0ab04a36ed0f43a8944b6c8291ed30"
+      }
+    ],
+    "rootEntries": [
+      {
+        "path": ".agents",
+        "type": "dir",
+        "sha": "457a926d432465793fe039ebfd4b5b237e82c98d"
+      },
+      {
+        "path": ".codex",
+        "type": "dir",
+        "sha": "613cc96fce438d9e6e917092ddb8459f5aee6d4b"
+      },
+      {
+        "path": ".github",
+        "type": "dir",
+        "sha": "5a70f3e17631cd067eaf4635b84c9b375d9a2dfe"
+      },
+      {
+        "path": ".gitignore",
+        "type": "file",
+        "sha": "6555956048bc0896fa2069141d2207ca98a609a3"
+      },
+      {
+        "path": "Assets",
+        "type": "dir",
+        "sha": "743ebd69149d8a9df2dd3fa02f831bf3816c1acc"
+      },
+      {
+        "path": "Docs",
+        "type": "dir",
+        "sha": "8dc770f2cae93f2936638a56dae8b07ee914dfad"
+      },
+      {
+        "path": "LICENSE",
+        "type": "file",
+        "sha": "73cea6f80b72e3b9215db0d93fc52c175b8d5cd1"
+      },
+      {
+        "path": "Packages",
+        "type": "dir",
+        "sha": "44fc563e446d7a3625e4881d1e7f0165ef4f45db"
+      },
+      {
+        "path": "ProjectSettings",
+        "type": "dir",
+        "sha": "ec04fc470897dcb919b8603d2e84069d1d8d4912"
+      },
+      {
+        "path": "Tools",
+        "type": "dir",
+        "sha": "f0efcbf4b8c06217a9a4f58315ad4110ee5f3a37"
+      }
+    ],
+    "packetDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_DESIGN_PLAN_2026-11-30"
+  },
+  "acceptedAP8": {
+    "verdict": "PassPlanAuthorityContractSourceOnly",
+    "testedSource": "6ecef5766809a1b2aebf74314931b565919ebbcb",
+    "testedTree": "40a75e3d6b10eb037b95941df50c6467a09b5ef0",
+    "primaryDocumentation": "bc012a30385dcd9e7fa9aa24a13579579af68f34",
+    "independentPublication": "2c83dc916c5ef68a9f791b1fe612330a068f400f",
+    "historicalHostMethods": 312,
+    "historicalCIMethods": 315,
+    "historicalResultsRerunHere": false
+  },
+  "currentAuthority": {
+    "WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION",
+    "D5BLocalExecution": "NotAuthorized",
+    "D5LocalValidation": "NotAuthorized",
+    "QValidated": false,
+    "R03Accepted": false,
+    "H2Passed": false,
+    "ReadyForHumanReviewGate": false,
+    "nativeUnityPlayer": "NotRun",
+    "realPlayerCellsPassed": 0,
+    "realPlayerCellsNoCoverage": 18,
+    "macPathsPhysicalState": "Unverified"
+  },
+  "implementation": "NotStarted",
+  "independentDesignReview": "Pending",
+  "internalPeerReview": {
+    "scope": "ReadOnlyPrimarySupport_NotIndependentAcceptance",
+    "findingsResolved": [
+      "ExactProposalEnvelopePathAndKind",
+      "S3S4DescriptorRegenerationAndDependentReview",
+      "ReverseV1InspectorV2ProductCheck",
+      "PositiveWriterSyntheticApprovalDisclosure"
+    ],
+    "followup": "NoResidualMaterialPlanningIssuesInRevisedPassages"
+  },
+  "staticVerification": {
+    "subjectCodeImportedOrExecuted": false,
+    "sourceTests": "NotRun",
+    "ciDispatch": "NotRequested",
+    "sourceBlobChecks": [
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_activation_publication.py",
+        "blob": "ecf36a7a51f1750c6e8425ee79e9ac8938102b54",
+        "bytes": 22533,
+        "sha256": "a2a7260a4c8a0d72f2e37e50ba13fb18a191bb7634c0f2533e8d6da9beddfe09"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_five_identity.py",
+        "blob": "ab4e9cbf796d4ab91602a14a9294d3773e75879c",
+        "bytes": 25854,
+        "sha256": "b5385066406e9267430759a29b0c1a94f2fe96b516572ea42581d59c293a34ea"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_identity_configuration.py",
+        "blob": "6965ba4a09c13a87efcaba7268e6bc636db2fca4",
+        "bytes": 19497,
+        "sha256": "741a58ed84ff6f0eb2dc080cf7944046b396a2e8c6aae18656eb8ee2df97f304"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission.py",
+        "blob": "99746fe64976da313cbd0e1625f0fcc5a67bca62",
+        "bytes": 50512,
+        "sha256": "0c84aed04306e5c1161dfd114cd00c9766cb5fc4af35a9d000dfec077a9feb60"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_plan_v1.json",
+        "blob": "5c0ab7a6d788ebd5adf57f1fddc567ba700632e9",
+        "bytes": 2948,
+        "sha256": "5f9b95430d5f163b24aa6bca222ac7fffe54835e110bad21bbb60f8fc48068d5"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_adapter_v1.json",
+        "blob": "82c1832dad544f33f7213ffef371e1b2999a5dcc",
+        "bytes": 5741,
+        "sha256": "3ffe5eb2450c0f574e09e75cc69e81bb191596c9dafef5158e198396c901fb6d"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_contract.py",
+        "blob": "26dc13684c3a2cb44a67f28b306ba56f9ef7361c",
+        "bytes": 28900,
+        "sha256": "b96066e329dcaf1914dd508e41726657909c6933abf3b83c78978202d861fc09"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_post_configuration_identity.py",
+        "blob": "a075b2f43b8d49ef81c168a86791c9c7043416cb",
+        "bytes": 25460,
+        "sha256": "7ee5072d2ac2a676a937041c607f82acba9e7eae741caa3231675bcd3c8a6eaf"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_runner_closure.py",
+        "blob": "2535bc14c31f1ff2d73fdb8c7be1d7dab605d990",
+        "bytes": 30031,
+        "sha256": "cabae97c578ee670a98c4e967d58e1b1e17785f9df4bbb68e39f58d1a347a913"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_runner_configuration.py",
+        "blob": "5263742017950a28bd9750eeeaefe50df4f4fa49",
+        "bytes": 18268,
+        "sha256": "96aaa7e172d94613e3a974e17187529091498e008959b1c75a318bfc10e86682"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_runner_imports.py",
+        "blob": "22ad93598131a59b2d5c46174a45187aede848a6",
+        "bytes": 20050,
+        "sha256": "34022e6cd17af28420c165e7be80f94c56acd7846d1b782a4cf4b9acb59f981c"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/run_d5_local.py",
+        "blob": "519e6a4a8a11e3c821adb02fe1bf9e9d5b685b39",
+        "bytes": 460,
+        "sha256": "158c3ccfaf334ad108487571347257df3f4581ecf1ce74e726827f0a98c5db08"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission.py",
+        "blob": "06aaf4f3ef4df3cc7306fe8d83d56f35ce1e0e0c",
+        "bytes": 85467,
+        "sha256": "91ef72a19d33e1259aefde0d0bf3efeec2cb265b1f7c10c4d0f12fabbd44007a"
+      }
+    ],
+    "legacyTopLevelFields": 9,
+    "legacyScalarLeaves": 77,
+    "retainedAdapterLifecycleNames": [
+      "INCOMPLETE.json",
+      "ADMISSION.json",
+      "CELLS.json",
+      "POSTFLIGHT.json",
+      "MANIFEST.json",
+      "LOCAL_BATCH_STAGING.json",
+      "LOCAL_BATCH_RESULT.json"
+    ],
+    "writerCreatedLifecycleNames": [
+      "ADMISSION.json",
+      "CELLS.json",
+      "FAILURE.json",
+      "INCOMPLETE.json",
+      "LOCAL_BATCH_RESULT.json",
+      "LOCAL_BATCH_STAGING.json",
+      "MANIFEST.json",
+      "POSTFLIGHT.json"
+    ],
+    "retainedSuccessfulFiles": [
+      "ADMISSION.json",
+      "CELLS.json",
+      "LOCAL_BATCH_RESULT.json",
+      "MANIFEST.json",
+      "POSTFLIGHT.json"
+    ],
+    "retainedTestMethodsStaticallyCounted": 94,
+    "plannedCaseRows": 63,
+    "plannedCaseGroups": {
+      "SC": 9,
+      "AC": 10,
+      "WL": 20,
+      "PI": 12,
+      "RA": 12
+    },
+    "documents": [
+      {
+        "path": "DESIGN.md",
+        "bytes": 19358,
+        "gitBlob": "032949353b009e662934028f82ece2db0bb2a096",
+        "sha256": "dde3237deac6889ab04527ffb9bf5f6c059186cefcc460c37ae8a04c5ca0a4ba"
+      },
+      {
+        "path": "INDEPENDENT_REVIEW_REQUEST.md",
+        "bytes": 3332,
+        "gitBlob": "c9a31046d9aa14fca02ee9720f6020df7046cd32",
+        "sha256": "0ee4a87f4b9214d80b0bc107a78b330d2d82d26dc82cf2754726c6f0e3eaaee4"
+      },
+      {
+        "path": "PLAN.md",
+        "bytes": 11713,
+        "gitBlob": "ddb4bc1296b7dfe8574629e00ce656c1ae0dc867",
+        "sha256": "c76a79ff57858e8bfdb09e27e65507d0ec99e6ed9d77f5cb167c15b5b4d05b17"
+      },
+      {
+        "path": "PRIMARY_REPORT.md",
+        "bytes": 5237,
+        "gitBlob": "3c32af2ae2235dd295c3394b0f5ad784ae348265",
+        "sha256": "18e11837fc8f97f1c84cedafe6023e039db6bed3729940b68520c55a67092e74"
+      },
+      {
+        "path": "README.md",
+        "bytes": 2517,
+        "gitBlob": "6d6987e1a9be45547ad709c3533daf26064514d6",
+        "sha256": "d2494a0c3c1140dfb4039002da6e27199979b6f20066945fd6144380a6e689bc"
+      },
+      {
+        "path": "SOURCE_AUDIT.md",
+        "bytes": 6487,
+        "gitBlob": "de98f5ee63c420bfe87630e855de18b864b7bc99",
+        "sha256": "2f2a9cfe6f331c7068582e9d6dd872d93f2fe82170a8caa8952b546e81180e9e"
+      },
+      {
+        "path": "VERIFICATION_MATRIX.md",
+        "bytes": 40471,
+        "gitBlob": "391ce1305f37a513b3203b4ba6920f5960911600",
+        "sha256": "eaa8938adcefac378fda0540b176f72097b9e1d0c37f3b735afbeb71decbb651"
+      }
+    ],
+    "futureTestFiles": [
+      "integration_d5b_identity_configuration_v2.py",
+      "integration_d5b_post_configuration_identity_v2.py",
+      "test_d5b_activation_publication_v2.py",
+      "test_d5b_identity_configuration_v2.py",
+      "test_d5b_local_admission_v2.py",
+      "test_d5b_plan_authority_contract_v2.py",
+      "test_d5b_post_configuration_identity_v2.py",
+      "test_d5b_runner_closure_v2.py",
+      "test_d5b_runner_configuration_v2.py",
+      "test_d5b_runner_imports_v2.py"
+    ],
+    "documentationChecks": "Passed"
+  },
+  "canonicalPreservation": [
+    {
+      "path": "Docs/AssemblyShadow/README.md",
+      "beforeBlob": "5d505b0c3515d588f1d60d134552daf51e7b2f18",
+      "beforeBytes": 395362,
+      "prefixBytes": 1953,
+      "afterBlob": "e19ca638b502f06b96df3045b92377fbbfacd81e",
+      "afterBytes": 397315,
+      "priorBodyExactSuffix": true
+    },
+    {
+      "path": "Docs/AssemblyShadow/Plan/CURRENT_STATUS.md",
+      "beforeBlob": "c39f8eade69d1e43d4782d31d7927bfec1af59cb",
+      "beforeBytes": 290905,
+      "prefixBytes": 1578,
+      "afterBlob": "a86fbea2838b09d1e4d023a80c7cfc381e247d89",
+      "afterBytes": 292483,
+      "priorBodyExactSuffix": true
+    },
+    {
+      "path": "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md",
+      "beforeBlob": "b962c69055f8757eed4510f37daa5cdf932a1420",
+      "beforeBytes": 333448,
+      "prefixBytes": 4667,
+      "afterBlob": "30d0c11bc4710f3dea3212f5ddfe2f9600a5125f",
+      "afterBytes": 338115,
+      "priorBodyExactSuffix": true
+    }
+  ],
+  "publicationContract": {
+    "expectedSoleParent": "2c83dc916c5ef68a9f791b1fe612330a068f400f",
+    "expectedChangedPaths": [
+      "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_DESIGN_PLAN_2026-11-30/DESIGN.md",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_DESIGN_PLAN_2026-11-30/EVIDENCE.json",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_DESIGN_PLAN_2026-11-30/INDEPENDENT_REVIEW_REQUEST.md",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_DESIGN_PLAN_2026-11-30/PLAN.md",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_DESIGN_PLAN_2026-11-30/PRIMARY_REPORT.md",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_DESIGN_PLAN_2026-11-30/README.md",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_DESIGN_PLAN_2026-11-30/SOURCE_AUDIT.md",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_DESIGN_PLAN_2026-11-30/VERIFICATION_MATRIX.md",
+      "Docs/AssemblyShadow/Plan/CURRENT_STATUS.md",
+      "Docs/AssemblyShadow/README.md"
+    ],
+    "expectedAddedFiles": 8,
+    "expectedModifiedFiles": 3,
+    "codeAndWorkflowChanges": 0,
+    "containingCommit": "ResolveExternallyAfterPublication",
+    "selfBlob": "ResolveFromContainingTree",
+    "postPublicationReadback": "Required_NotSelfAttestedByThisFile",
+    "localOwnedRecords": "Unchanged",
+    "siblingFeatureHeads": "Unchanged"
+  }
+}

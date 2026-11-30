@@ -1,3 +1,17 @@
+# Current Primary — successor design and plan prepared (2026-11-30)
+
+**Design-and-plan publication only. Independent successor design review Pending. WEB_TO_LOCAL remains CLOSED_NO_LOCAL_EXECUTION.**
+
+The user authorized the bounded post-AP8 design-and-plan cycle. Read the [packet](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_DESIGN_PLAN_2026-11-30/README.md), [design](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_DESIGN_PLAN_2026-11-30/DESIGN.md), [plan](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_DESIGN_PLAN_2026-11-30/PLAN.md) and [review request](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_DESIGN_PLAN_2026-11-30/INDEPENDENT_REVIEW_REQUEST.md).
+
+The proposal preserves accepted code and defines separate V2 semantics/consumers, eight lifecycle names, five final files, four ledger members, actual normalized-policy consumption and independent physical/command observations. Four future source stages and 63 Planned_NotRun cases are specified. No successor implementation, source test or CI execution is claimed. Fresh four-repository Connector write smoke proof passed; disposable branches remain because deletion is unavailable.
+
+AP8 remains PassPlanAuthorityContractSourceOnly at tested source 6ecef5766809a1b2aebf74314931b565919ebbcb, independently published in baseline 2c83dc916c5ef68a9f791b1fe612330a068f400f. This containing commit is a documentation-only child of that baseline. Complete earlier README bytes follow unchanged.
+
+Both production approval constants remain None. Local execution/validation remain NotAuthorized; Q remains unvalidated; current D5 native/Unity/Player work is NotRun; all eighteen cells remain NoCoverage; R03Accepted/H2Passed/ReadyForHumanReviewGate remain false. Mac paths remain physically Unverified. Stop for independent design review; implementation requires subsequent continuation.
+
+---
+
 # Current AP8 independent source verdict — 2026-11-30
 
 **PassPlanAuthorityContractSourceOnly.** Independent review accepts the AP8 plan-authority semantic contract at tested source 6ecef5766809a1b2aebf74314931b565919ebbcb (tree 40a75e3d6b10eb037b95941df50c6467a09b5ef0), reviewed with Primary documentation child bc012a30385dcd9e7fa9aa24a13579579af68f34. The documentation child is not the CI-tested source. No material in-scope finding requires Primary correction.

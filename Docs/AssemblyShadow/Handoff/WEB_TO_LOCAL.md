@@ -1,3 +1,48 @@
+# Current WEB_TO_LOCAL — successor design review only (2026-11-30)
+
+**CLOSED_NO_LOCAL_EXECUTION.** The authorized design-and-plan cycle is complete. Independent successor design review is Pending. This handoff requests inert design/source review and grants no physical Local operation or successor implementation.
+
+## Objective and exact state
+
+Review the packet at History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_DESIGN_PLAN_2026-11-30. The exact documentation commit is the containing commit of this current prefix, resolved and verified externally in the final handoff. Require sole parent 2c83dc916c5ef68a9f791b1fe612330a068f400f and exactly eleven documentation paths. That parent is the inspected source baseline; AP8's tested source remains 6ecef5766809a1b2aebf74314931b565919ebbcb.
+
+All four branches are codex/assembly-shadow-r01b-h1.
+
+| Repository | Recorded Mac path | Inspected source baseline |
+|---|---|---|
+| night-outlook/hybridclr_demo | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo | 2c83dc916c5ef68a9f791b1fe612330a068f400f |
+| night-outlook/hybridclr | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr | c3c232023724cbad565b85e9b2c3beea8ce2789a |
+| night-outlook/hybridclr_unity | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity | 948c0e3b4f8891481301770115e8ba4945eea6de |
+| night-outlook/il2cpp_plus | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus | 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3 |
+
+The table's demo pin is the inspected baseline, not the latest documentation HEAD. Resolve the packet commit externally; never substitute its smoke commit. Canonical HTTPS remotes are https://github.com/night-outlook/<repository>.git for the four exact names above. Paths are historical candidates and physically Unverified; this environment used Connector-derived snapshots.
+
+## Work completed and preservation
+
+Eight new files contain the design, four-stage plan, source audit, 63-case matrix, Primary report, machine evidence, packet index and independent request. README/CURRENT_STATUS/WEB_TO_LOCAL receive additive prefixes. Accepted code, tests, workflows, package/native/build pins, Local-owned records and all earlier history remain unchanged. No source test, CI dispatch or physical validation was performed.
+
+Four current-session Connector write smoke tests passed using the publication transport. Branch codex/assembly-shadow-smoke-20261130-plan-mx35lfl8 remains in all four repositories because exposed deletion is unavailable. Exact receipts are in EVIDENCE.json; they establish transport only.
+
+## Next-agent read order and allowed work
+
+Read current README and CURRENT_STATUS, this handoff, LOCAL_VALIDATION and RETURN_TO_WEB, then packet PRIMARY_REPORT, SOURCE_AUDIT, DESIGN, PLAN, VERIFICATION_MATRIX, EVIDENCE and INDEPENDENT_REVIEW_REQUEST.
+
+Use Connector GETs and inert text/AST/JSON/hash comparisons. Verify actual source behavior where needed. No reviewed tests, repository-code import/execution, Local preview/admission, CI dispatch, Unity/native/Player work or local source fix is requested. All implementation/test commands in PLAN.md describe future stages.
+
+Expected output: separate packet INDEPENDENT_REVIEW.md and INDEPENDENT_EVIDENCE.json, with exact reviewed identities and either PassSuccessorDesignOnly or ReturnRequired. These proposed labels describe design review only. On a mismatch, preserve exact expected/observed identities, document/source locations and the failed claim; return material corrections to Primary.
+
+LOCAL_VALIDATION and RETURN_TO_WEB retain their ownership. An independent reviewer leaves them unchanged unless the user separately requests a clearly labeled source-only entry. Historical B1 PASS and AP8 source acceptance keep their original scope.
+
+## Limits and stop
+
+There is one selected design, with alternatives assessed in DESIGN.md. New compiler/writer/closure policies are unimplemented; AP5 successor compatibility is untested; production Q/revocation and physical namespace qualification remain deferred. No bounded local code fix or execution command is permitted.
+
+Both production approval constants remain None. D5BLocalExecution and D5LocalValidation remain NotAuthorized; Q is unvalidated; current native/Unity/Player work is NotRun; all eighteen real D5 cells remain NoCoverage. R03Accepted/H2Passed/ReadyForHumanReviewGate remain false. Stop after independent design publication/readback. S1 requires the user's continuation within the reviewed scope.
+
+This prefix supersedes the old AP8-Pending handoff only as the next source-review task. Complete previous handoff bytes follow unchanged.
+
+---
+
 # Current WEB_TO_LOCAL — AP8 independent source review only (2026-11-30)
 
 **CLOSED_NO_LOCAL_EXECUTION.** Primary source-only implementation and required tests are complete. Independent AP8 source review is Pending. The next actor performs the independent source review below; this handoff grants no Local/Mac/Unity/native/Player execution.
