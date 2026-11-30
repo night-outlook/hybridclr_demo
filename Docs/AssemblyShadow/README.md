@@ -1,3 +1,25 @@
+# Current independent — AP7 PassPostConfigurationIdentityObservationSourceOnly (2026-11-29 America/Los_Angeles)
+
+[**Complete independent AP7 report**](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_CONFIGURATION_IDENTITY_AP7_INDEPENDENT_REVIEW_2026-11-29.md) · [**Independent machine evidence, forty-method matrix and exact readbacks**](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_CONFIGURATION_IDENTITY_AP7_INDEPENDENT_EVIDENCE_2026-11-29.json)
+
+**D5BPostConfigurationIdentityAP7IndependentReview=PassPostConfigurationIdentityObservationSourceOnly** for exact CI-tested source **a91b31dc9dad371eb868873cad11e43ae24ce628**, tree **f7df0b09992c88188527ed64f9d575bb55fe5d71**, reviewed with Primary documentation packet **5f1565a4c5f63c39dd1db15ed2a7904428467d81**. No material in-scope blocker requiring Primary correction was established.
+
+Both original proposal pins are checked before helper initialization. Fresh accepted AP6 completes and its embedded reports validate before fresh accepted AP5 runs. Six complete comparisons cover all five checkout/remote roles, thirteen locations, twenty-one checkout fields, eight remote fields and all fifteen observed administrative directories. Recursive equality preserves exact types and list order. AP6 scopes stay unchanged; malformed/unreported attempted stages retain conservative activity and late failure retains earlier completed facts.
+
+Fresh [Actions 46371395568 / job 141688811506](https://github.com/night-outlook/hybridclr_demo/actions/runs/46371395568/job/141688811506), attempt **1**, confirms **276 methods / ten actual Ran-OK footer pairs**, one successful job and **23 successful returned steps** at T. Host evidence has **273 methods / eight footer pairs**; both integrations are NotRun there. Fresh decoded CI exactly matches the BOM-preserving committed transcript. CI adds the retained AP6 integration and two AP7 integrations; all three raw receipts were checked.
+
+Stable AP7 integration uses real AP6/AP4, two fresh AP5 modules and both real consumers, with twenty temporary file-ref queries and six comparisons. The mutation case completes both real consumers, appends one runner-plan byte, then records fresh AP5 rejection while retaining ten earlier reads and consumer facts. Detailed child local-before assertions are corroborated by the passed exact-source method; its receipt does not serialize the entire child report. Unit AP6 composition is explicitly doubled. Production HTTPS remains unqualified.
+
+All **20 accepted source/configuration/test files and 2 prior designs**, full canonical history and both Local-owned records are preserved. Corrected AP6 R2 retains **PassIdentityConfigurationCompositionSourceOnly** and **D5B-AP6-IR-01=ClosedInCorrectedSource** on **3c89be0d2a8955155a84a1f554d3b72e4f0c55a3**. Original AP6 **ReturnRequired** remains bound to **c4abb8ec7ab32ba0579c8a3686fa33b4487a37cb**. R5/AP1 R2/AP2/AP3/AP4/AP5 accepted scopes remain unchanged. Earlier Pending text below is the historical Primary checkpoint.
+
+Independent review used inert source/AST/hash/log assessment only. No reviewed/predecessor source, test or counterexample was executed; no additional CI was requested. This publication changes documentation only and is separate from T and M.
+
+Both production approval constants remain **None**. **WEB_TO_LOCAL=CLOSED_NO_LOCAL_EXECUTION**; Local execution/validation and explicit Local approval remain NotAuthorized. Q, approval repinning, production activation, evidence promotion, Local/Mac/native/Unity/Player work and later milestones remain closed. R03Accepted, H2Passed and ReadyForHumanReviewGate remain false. Real work remains NotRun; **0 Player cells passed and all 18 remain NoCoverage**. Historical Mac paths remain physically Unverified.
+
+This pass establishes sequential post-configuration observation only. It establishes no simultaneous snapshot, continuous/exclusive custody, change-and-restoration exclusion, identity currency throughout the interval or after return, prospective output absence, complete executable closure or future runtime binding. Stop after independent publication/readback; no executable Local handoff opens.
+
+---
+
 # Current Primary — AP7 source verified; independent review Pending (2026-11-29 America/Los_Angeles)
 
 [AP7 design](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_CONFIGURATION_IDENTITY_AP7_DESIGN_2026-11-29.md) · [Primary report](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_CONFIGURATION_IDENTITY_AP7_PRIMARY_REPORT_2026-11-29.md) · [Independent review request](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_CONFIGURATION_IDENTITY_AP7_INDEPENDENT_REVIEW_REQUEST_2026-11-29.md) · [Machine evidence](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_CONFIGURATION_IDENTITY_AP7_PRIMARY_EVIDENCE_2026-11-29.json)
