@@ -1,0 +1,1416 @@
+﻿2026-11-30T04:06:01.4843021Z Current runner version: '2.338.2'
+2026-11-30T04:06:01.4861189Z ##[group]Runner Image Provisioner
+2026-11-30T04:06:01.4861960Z Hosted Compute Agent
+2026-11-30T04:06:01.4862415Z Version: 20261111.635
+2026-11-30T04:06:01.4862929Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T04:06:01.4863526Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T04:06:01.4864081Z Worker ID: {a0655b2f-e7e6-44c3-a3e0-9df77c8fd873}
+2026-11-30T04:06:01.4864662Z Region: us-west-2
+2026-11-30T04:06:01.4865085Z Cloud: AWS
+2026-11-30T04:06:01.4865776Z ##[endgroup]
+2026-11-30T04:06:01.4866827Z ##[group]Operating System
+2026-11-30T04:06:01.4867323Z Ubuntu
+2026-11-30T04:06:01.4867743Z 24.04.5
+2026-11-30T04:06:01.4868135Z LTS
+2026-11-30T04:06:01.4868509Z ##[endgroup]
+2026-11-30T04:06:01.4868953Z ##[group]Runner Image
+2026-11-30T04:06:01.4869433Z Image: ubuntu-24.04
+2026-11-30T04:06:01.4869879Z Version: 20261122.23.1
+2026-11-30T04:06:01.4871044Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-30T04:06:01.4872367Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-11-30T04:06:01.4873189Z ##[endgroup]
+2026-11-30T04:06:01.4874094Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T04:06:01.4876165Z Contents: read
+2026-11-30T04:06:01.4876679Z Metadata: read
+2026-11-30T04:06:01.4877117Z ##[endgroup]
+2026-11-30T04:06:01.4878706Z Secret source: Actions
+2026-11-30T04:06:01.4879449Z Cache mode: write
+2026-11-30T04:06:01.4879980Z Prepare workflow directory
+2026-11-30T04:06:01.5118271Z Prepare all required actions
+2026-11-30T04:06:01.5153149Z Getting action download info
+2026-11-30T04:06:01.8776958Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-30T04:06:03.2668815Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-11-30T04:06:03.4911371Z Complete job name: future-admission-source-host
+2026-11-30T04:06:03.5562580Z ##[group]Run actions/checkout@v4
+2026-11-30T04:06:03.5563281Z with:
+2026-11-30T04:06:03.5563756Z   path: _demo
+2026-11-30T04:06:03.5565432Z   sparse-checkout: Tools/AssemblyShadow/R03IR/D5Local/
+Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py
+Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json
+
+2026-11-30T04:06:03.5566939Z   sparse-checkout-cone-mode: false
+2026-11-30T04:06:03.5567534Z   repository: night-outlook/hybridclr_demo
+2026-11-30T04:06:03.5571268Z   token: ***
+2026-11-30T04:06:03.5571676Z   ssh-strict: true
+2026-11-30T04:06:03.5572104Z   ssh-user: git
+2026-11-30T04:06:03.5572762Z   persist-credentials: true
+2026-11-30T04:06:03.5573265Z   clean: true
+2026-11-30T04:06:03.5573688Z   fetch-depth: 1
+2026-11-30T04:06:03.5574115Z   fetch-tags: false
+2026-11-30T04:06:03.5574674Z   show-progress: true
+2026-11-30T04:06:03.5575186Z   lfs: false
+2026-11-30T04:06:03.5575608Z   submodules: false
+2026-11-30T04:06:03.5576143Z   set-safe-directory: true
+2026-11-30T04:06:03.5576636Z   allow-unsafe-pr-checkout: false
+2026-11-30T04:06:03.5577340Z ##[endgroup]
+2026-11-30T04:06:06.5122510Z Syncing repository: night-outlook/hybridclr_demo
+2026-11-30T04:06:06.5123967Z ##[group]Getting Git version info
+2026-11-30T04:06:06.5124647Z Working directory is '/home/runner/work/hybridclr_demo/hybridclr_demo/_demo'
+2026-11-30T04:06:06.5125346Z [command]/usr/bin/git version
+2026-11-30T04:06:06.8310606Z git version 2.56.1
+2026-11-30T04:06:06.8325242Z ##[endgroup]
+2026-11-30T04:06:06.8335527Z Temporarily overriding HOME='/home/runner/work/_temp/04659bc0-e6ef-43e5-bfef-d5e3c627e940' before making global git config changes
+2026-11-30T04:06:06.8336298Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T04:06:06.8339223Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hybridclr_demo/hybridclr_demo/_demo
+2026-11-30T04:06:06.8757938Z ##[group]Initializing the repository
+2026-11-30T04:06:06.8761490Z [command]/usr/bin/git init /home/runner/work/hybridclr_demo/hybridclr_demo/_demo
+2026-11-30T04:06:06.9221762Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T04:06:06.9222856Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T04:06:06.9223812Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T04:06:06.9224227Z hint: call:
+2026-11-30T04:06:06.9224762Z hint:
+2026-11-30T04:06:06.9225132Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T04:06:06.9225448Z hint:
+2026-11-30T04:06:06.9225731Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T04:06:06.9226149Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T04:06:06.9226647Z hint:
+2026-11-30T04:06:06.9226888Z hint: 	git branch -m <name>
+2026-11-30T04:06:06.9227130Z hint:
+2026-11-30T04:06:06.9227475Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T04:06:06.9231807Z Initialized empty Git repository in /home/runner/work/hybridclr_demo/hybridclr_demo/_demo/.git/
+2026-11-30T04:06:06.9239380Z [command]/usr/bin/git remote add origin https://github.com/night-outlook/hybridclr_demo
+2026-11-30T04:06:06.9289195Z ##[endgroup]
+2026-11-30T04:06:06.9289869Z ##[group]Disabling automatic garbage collection
+2026-11-30T04:06:06.9292098Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T04:06:06.9313928Z ##[endgroup]
+2026-11-30T04:06:06.9314680Z ##[group]Setting up auth
+2026-11-30T04:06:06.9318928Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T04:06:06.9347348Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T04:06:07.3815533Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T04:06:07.3840610Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T04:06:07.3988441Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T04:06:07.4010884Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T04:06:07.4154108Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T04:06:07.4177797Z ##[endgroup]
+2026-11-30T04:06:07.4178321Z ##[group]Fetching the repository
+2026-11-30T04:06:07.4191133Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +3c89be0d2a8955155a84a1f554d3b72e4f0c55a3:refs/remotes/origin/codex/assembly-shadow-r01b-h1
+2026-11-30T04:06:08.2911761Z From https://github.com/night-outlook/hybridclr_demo
+2026-11-30T04:06:08.2912560Z  * [new ref]           3c89be0d2a8955155a84a1f554d3b72e4f0c55a3 -> origin/codex/assembly-shadow-r01b-h1
+2026-11-30T04:06:08.2915800Z ##[endgroup]
+2026-11-30T04:06:08.2916347Z ##[group]Determining the checkout info
+2026-11-30T04:06:08.2918133Z ##[endgroup]
+2026-11-30T04:06:08.2918667Z ##[group]Setting up sparse checkout
+2026-11-30T04:06:08.2923559Z [command]/usr/bin/git config core.sparseCheckout true
+2026-11-30T04:06:08.2972609Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-11-30T04:06:08.2973016Z .git/info/sparse-checkout
+2026-11-30T04:06:08.2973739Z ##[endgroup]
+2026-11-30T04:06:08.2974113Z ##[group]Checking out the ref
+2026-11-30T04:06:08.2995551Z [command]/usr/bin/git checkout --progress --force -B codex/assembly-shadow-r01b-h1 refs/remotes/origin/codex/assembly-shadow-r01b-h1
+2026-11-30T04:06:09.2332132Z Switched to a new branch 'codex/assembly-shadow-r01b-h1'
+2026-11-30T04:06:09.2343381Z branch 'codex/assembly-shadow-r01b-h1' set up to track 'origin/codex/assembly-shadow-r01b-h1'.
+2026-11-30T04:06:09.2393865Z ##[endgroup]
+2026-11-30T04:06:09.2426799Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T04:06:09.2445374Z 3c89be0d2a8955155a84a1f554d3b72e4f0c55a3
+2026-11-30T04:06:09.2646485Z ##[group]Run actions/setup-python@v5
+2026-11-30T04:06:09.2646786Z with:
+2026-11-30T04:06:09.2647017Z   python-version: 3.11
+2026-11-30T04:06:09.2647251Z   check-latest: false
+2026-11-30T04:06:09.2649070Z   token: ***
+2026-11-30T04:06:09.2649350Z   update-environment: true
+2026-11-30T04:06:09.2649617Z   allow-prereleases: false
+2026-11-30T04:06:09.2649845Z   freethreaded: false
+2026-11-30T04:06:09.2650071Z ##[endgroup]
+2026-11-30T04:06:09.3640777Z ##[group]Installed versions
+2026-11-30T04:06:09.6581931Z (node:2145) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T04:06:09.6582680Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T04:06:09.6583304Z Successfully set up CPython (3.11.18)
+2026-11-30T04:06:09.6584209Z ##[endgroup]
+2026-11-30T04:06:09.6709955Z ##[group]Run set -euo pipefail
+2026-11-30T04:06:09.6710430Z [36;1mset -euo pipefail[0m
+2026-11-30T04:06:09.6710907Z [36;1mtool=_demo/Tools/AssemblyShadow/R03IR/D5Local[0m
+2026-11-30T04:06:09.6711477Z [36;1mpython3 -B "$tool/test_d5b_local_admission.py" -v 2>&1 |[0m
+2026-11-30T04:06:09.6711993Z [36;1m  tee "$RUNNER_TEMP/d5b-admission-tests.log"[0m
+2026-11-30T04:06:09.6712519Z [36;1mgrep -q 'Ran 94 tests in' "$RUNNER_TEMP/d5b-admission-tests.log"[0m
+2026-11-30T04:06:09.6713149Z [36;1mgrep -q '^OK$' "$RUNNER_TEMP/d5b-admission-tests.log"[0m
+2026-11-30T04:06:10.1076204Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T04:06:10.1076585Z env:
+2026-11-30T04:06:10.1076926Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:10.1077320Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-30T04:06:10.1077691Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:10.1078204Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:10.1078565Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:10.1078953Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-30T04:06:10.1079269Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T04:06:10.1079516Z   GIT_TERMINAL_PROMPT: 0
+2026-11-30T04:06:10.1079756Z ##[endgroup]
+2026-11-30T04:06:12.4472603Z test_01_exact_plan_git_blob (__main__.D5BLocalSourceOnly.test_01_exact_plan_git_blob) ... ok
+2026-11-30T04:06:12.4476553Z test_02_plan_source_provenance_and_r2_gate (__main__.D5BLocalSourceOnly.test_02_plan_source_provenance_and_r2_gate) ... ok
+2026-11-30T04:06:12.4482971Z test_03_all_18_real_player_cases_no_coverage (__main__.D5BLocalSourceOnly.test_03_all_18_real_player_cases_no_coverage) ... ok
+2026-11-30T04:06:12.4488783Z test_04_no_approval_authority_in_any_plan_or_code (__main__.D5BLocalSourceOnly.test_04_no_approval_authority_in_any_plan_or_code) ... ok
+2026-11-30T04:06:12.4494349Z test_05_duplicate_plan_json_key_rejected (__main__.D5BLocalSourceOnly.test_05_duplicate_plan_json_key_rejected) ... ok
+2026-11-30T04:06:12.4508028Z test_06_valid_proposed_root_custody_read_only (__main__.D5BLocalSourceOnly.test_06_valid_proposed_root_custody_read_only) ... ok
+2026-11-30T04:06:12.4513937Z test_07_missing_history_role_rejected (__main__.D5BLocalSourceOnly.test_07_missing_history_role_rejected) ... ok
+2026-11-30T04:06:12.4522864Z test_08_historical_base_relationship_rejected (__main__.D5BLocalSourceOnly.test_08_historical_base_relationship_rejected) ... ok
+2026-11-30T04:06:12.4530541Z test_09_duplicate_historical_role_rejected (__main__.D5BLocalSourceOnly.test_09_duplicate_historical_role_rejected) ... ok
+2026-11-30T04:06:12.4536508Z test_10_workspace_symlink_alias_rejected (__main__.D5BLocalSourceOnly.test_10_workspace_symlink_alias_rejected) ... ok
+2026-11-30T04:06:12.4546272Z test_11_evidence_parent_under_old_b1_rejected (__main__.D5BLocalSourceOnly.test_11_evidence_parent_under_old_b1_rejected) ... ok
+2026-11-30T04:06:12.4555836Z test_12_evidence_parent_under_source_rejected (__main__.D5BLocalSourceOnly.test_12_evidence_parent_under_source_rejected) ... ok
+2026-11-30T04:06:12.4565754Z test_13_existing_oneuse_output_rejected (__main__.D5BLocalSourceOnly.test_13_existing_oneuse_output_rejected) ... ok
+2026-11-30T04:06:12.4574199Z test_14_symlink_oneuse_output_rejected (__main__.D5BLocalSourceOnly.test_14_symlink_oneuse_output_rejected) ... ok
+2026-11-30T04:06:12.4588040Z test_15_noncanonical_output_name_rejected (__main__.D5BLocalSourceOnly.test_15_noncanonical_output_name_rejected) ... ok
+2026-11-30T04:06:12.4596409Z test_16_original_s_must_be_outside_active_checkout (__main__.D5BLocalSourceOnly.test_16_original_s_must_be_outside_active_checkout) ... ok
+2026-11-30T04:06:12.4601484Z test_17_parse_exact_single_remote_ref (__main__.D5BLocalSourceOnly.test_17_parse_exact_single_remote_ref) ... ok
+2026-11-30T04:06:12.4606786Z test_18_stale_remote_ref_rejected (__main__.D5BLocalSourceOnly.test_18_stale_remote_ref_rejected) ... ok
+2026-11-30T04:06:12.4611628Z test_19_wrong_remote_branch_rejected (__main__.D5BLocalSourceOnly.test_19_wrong_remote_branch_rejected) ... ok
+2026-11-30T04:06:12.4616807Z test_20_ambiguous_remote_ref_lines_rejected (__main__.D5BLocalSourceOnly.test_20_ambiguous_remote_ref_lines_rejected) ... ok
+2026-11-30T04:06:12.4621823Z test_21_malformed_remote_sha_rejected (__main__.D5BLocalSourceOnly.test_21_malformed_remote_sha_rejected) ... ok
+2026-11-30T04:06:12.4635631Z test_22_original_s_clean_source_record (__main__.D5BLocalSourceOnly.test_22_original_s_clean_source_record) ... ok
+2026-11-30T04:06:12.4637679Z test_23_original_s_wrong_sha_rejected (__main__.D5BLocalSourceOnly.test_23_original_s_wrong_sha_rejected) ... ok
+2026-11-30T04:06:12.4645915Z test_24_host_must_be_macos_arm64 (__main__.D5BLocalSourceOnly.test_24_host_must_be_macos_arm64) ... ok
+2026-11-30T04:06:12.4659642Z test_25_machine_preview_does_not_launch_unity (__main__.D5BLocalSourceOnly.test_25_machine_preview_does_not_launch_unity) ... ok
+2026-11-30T04:06:12.4671223Z test_26_machine_disk_threshold_rejected (__main__.D5BLocalSourceOnly.test_26_machine_disk_threshold_rejected) ... ok
+2026-11-30T04:06:12.4682342Z test_27_live_source_join_uses_four_exact_refs (__main__.D5BLocalSourceOnly.test_27_live_source_join_uses_four_exact_refs) ... ok
+2026-11-30T04:06:12.4691664Z test_28_live_remote_sha_drift_rejected (__main__.D5BLocalSourceOnly.test_28_live_remote_sha_drift_rejected) ... ok
+2026-11-30T04:06:12.4698962Z test_29_reject_source_gate_missing_receipt_producer (__main__.D5BLocalSourceOnly.test_29_reject_source_gate_missing_receipt_producer) ... ok
+2026-11-30T04:06:12.4705873Z test_30_approval_requires_immutable_compile_time_blob (__main__.D5BLocalSourceOnly.test_30_approval_requires_immutable_compile_time_blob) ... ok
+2026-11-30T04:06:12.4711499Z test_31_approved_envelope_fake_status_cannot_open (__main__.D5BLocalSourceOnly.test_31_approved_envelope_fake_status_cannot_open) ... ok
+2026-11-30T04:06:12.4717714Z test_32_oneuse_receipt_binds_exact_paths_and_unity (__main__.D5BLocalSourceOnly.test_32_oneuse_receipt_binds_exact_paths_and_unity) ... ok
+2026-11-30T04:06:12.4723227Z test_33_oneuse_receipt_wrong_unity_hash_rejected (__main__.D5BLocalSourceOnly.test_33_oneuse_receipt_wrong_unity_hash_rejected) ... ok
+2026-11-30T04:06:12.4729199Z test_34_oneuse_receipt_wrong_historical_s_rejected (__main__.D5BLocalSourceOnly.test_34_oneuse_receipt_wrong_historical_s_rejected) ... ok
+2026-11-30T04:06:12.4778359Z test_35_oneuse_output_exclusivity_and_no_player (__main__.D5BLocalSourceOnly.test_35_oneuse_output_exclusivity_and_no_player) ... ok
+2026-11-30T04:06:12.4787887Z test_36_execute_cli_denied_before_envelope_or_filesystem (__main__.D5BLocalSourceOnly.test_36_execute_cli_denied_before_envelope_or_filesystem) ... {"D5BLocalExecution": "NotAuthorized", "R03Accepted": false, "WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION", "kind": "R03D5BLocalAdmissionFailureV1", "outputCreated": false, "reason": "D5-B Local execution is not authorized", "result": "NotAuthorized", "retryAllowed": false, "schemaVersion": 1}
+2026-11-30T04:06:12.4789238Z ok
+2026-11-30T04:06:12.4796472Z test_37_preview_rejects_spurious_approval_envelope (__main__.D5BLocalSourceOnly.test_37_preview_rejects_spurious_approval_envelope) ... {"D5BLocalExecution": "NotAuthorized", "R03Accepted": false, "WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION", "kind": "R03D5BLocalAdmissionFailureV1", "outputCreated": false, "reason": "Read-only preview must not accept approval-like inputs", "result": "BlockedBeforeBuild", "retryAllowed": false, "schemaVersion": 1}
+2026-11-30T04:06:12.4797808Z ok
+2026-11-30T04:06:12.4805041Z test_38_preview_requires_complete_request (__main__.D5BLocalSourceOnly.test_38_preview_requires_complete_request) ... ok
+2026-11-30T04:06:12.4817462Z test_39_read_only_inspect_preview_no_output (__main__.D5BLocalSourceOnly.test_39_read_only_inspect_preview_no_output) ... ok
+2026-11-30T04:06:12.4823605Z test_40_extra_source_pin_or_wrong_hybridclr_rejected (__main__.D5BLocalSourceOnly.test_40_extra_source_pin_or_wrong_hybridclr_rejected) ... ok
+2026-11-30T04:06:12.4829305Z test_41_wrong_second_historical_root_blocks_receipt (__main__.D5BLocalSourceOnly.test_41_wrong_second_historical_root_blocks_receipt) ... ok
+2026-11-30T04:06:12.4839421Z test_42_unparseable_xcode_version_rejected (__main__.D5BLocalSourceOnly.test_42_unparseable_xcode_version_rejected) ... ok
+2026-11-30T04:06:12.4850522Z test_43_xcode_license_rejection_fails_closed (__main__.D5BLocalSourceOnly.test_43_xcode_license_rejection_fails_closed) ... ok
+2026-11-30T04:06:12.4857723Z test_44_non_string_historical_path_rejected_before_custody (__main__.D5BLocalSourceOnly.test_44_non_string_historical_path_rejected_before_custody) ... ok
+2026-11-30T04:06:12.4864707Z test_45_non_string_workspace_rejected_before_custody (__main__.D5BLocalSourceOnly.test_45_non_string_workspace_rejected_before_custody) ... ok
+2026-11-30T04:06:12.4876477Z test_46_standard_sdk_symlink_is_resolved_not_rejected (__main__.D5BLocalSourceOnly.test_46_standard_sdk_symlink_is_resolved_not_rejected) ... ok
+2026-11-30T04:06:12.4882369Z test_47_test_only_frozen_envelope_semantics (__main__.D5BLocalSourceOnly.test_47_test_only_frozen_envelope_semantics) ... ok
+2026-11-30T04:06:12.4888167Z test_48_approved_envelope_one_byte_drift_rejected (__main__.D5BLocalSourceOnly.test_48_approved_envelope_one_byte_drift_rejected) ... ok
+2026-11-30T04:06:12.4893700Z test_49_test_only_approval_cannot_skip_user_review (__main__.D5BLocalSourceOnly.test_49_test_only_approval_cannot_skip_user_review) ... ok
+2026-11-30T04:06:12.4899644Z test_50_test_only_approval_cannot_change_native_pin (__main__.D5BLocalSourceOnly.test_50_test_only_approval_cannot_change_native_pin) ... ok
+2026-11-30T04:06:12.4905494Z test_51_test_only_approval_cannot_omit_historical_root (__main__.D5BLocalSourceOnly.test_51_test_only_approval_cannot_omit_historical_root) ... ok
+2026-11-30T04:06:12.4910800Z test_52_test_only_approval_cannot_claim_player_scope (__main__.D5BLocalSourceOnly.test_52_test_only_approval_cannot_claim_player_scope) ... ok
+2026-11-30T04:06:12.4916370Z test_53_direct_seal_helper_denied_without_reviewed_envelope (__main__.D5BLocalSourceOnly.test_53_direct_seal_helper_denied_without_reviewed_envelope) ... ok
+2026-11-30T04:06:12.4922153Z test_54_inner_seal_rejects_different_approval_dict (__main__.D5BLocalSourceOnly.test_54_inner_seal_rejects_different_approval_dict) ... ok
+2026-11-30T04:06:12.4928243Z test_55_inner_seal_rejects_tampered_envelope_bytes (__main__.D5BLocalSourceOnly.test_55_inner_seal_rejects_tampered_envelope_bytes) ... ok
+2026-11-30T04:06:12.4936490Z test_56_prewrite_source_drift_refuses_output (__main__.D5BLocalSourceOnly.test_56_prewrite_source_drift_refuses_output) ... ok
+2026-11-30T04:06:12.4961502Z test_57_postflight_remote_drift_consumes_root_no_success (__main__.D5BLocalSourceOnly.test_57_postflight_remote_drift_consumes_root_no_success) ... ok
+2026-11-30T04:06:12.4991611Z test_58_final_source_drift_has_no_positive_receipt (__main__.D5BLocalSourceOnly.test_58_final_source_drift_has_no_positive_receipt) ... ok
+2026-11-30T04:06:12.5018411Z test_59_parent_alias_swap_cannot_write_to_history (__main__.D5BLocalSourceOnly.test_59_parent_alias_swap_cannot_write_to_history) ... ok
+2026-11-30T04:06:12.5129905Z test_60_faults_at_each_exclusive_receipt_are_partial (__main__.D5BLocalSourceOnly.test_60_faults_at_each_exclusive_receipt_are_partial) ... ok
+2026-11-30T04:06:12.5157020Z test_61_public_cli_reports_partial_root_truthfully (__main__.D5BLocalSourceOnly.test_61_public_cli_reports_partial_root_truthfully) ... ok
+2026-11-30T04:06:12.5188005Z test_62_source_history_identity_drift_after_mkdir (__main__.D5BLocalSourceOnly.test_62_source_history_identity_drift_after_mkdir) ... ok
+2026-11-30T04:06:12.5218867Z test_63_final_commit_marker_refuses_last_minute_source_drift (__main__.D5BLocalSourceOnly.test_63_final_commit_marker_refuses_last_minute_source_drift) ... ok
+2026-11-30T04:06:12.5229025Z test_64_precreation_parent_symlink_race_is_blocked (__main__.D5BLocalSourceOnly.test_64_precreation_parent_symlink_race_is_blocked) ... ok
+2026-11-30T04:06:12.5245007Z test_65_failed_failure_marker_still_reports_created_root (__main__.D5BLocalSourceOnly.test_65_failed_failure_marker_still_reports_created_root) ... ok
+2026-11-30T04:06:12.5278243Z test_66_structurally_sealed_receipt_has_no_veto_or_stage (__main__.D5BLocalSourceOnly.test_66_structurally_sealed_receipt_has_no_veto_or_stage) ... ok
+2026-11-30T04:06:12.5314818Z test_67_after_flush_stage_fsync_error_never_publishes_final (__main__.D5BLocalSourceOnly.test_67_after_flush_stage_fsync_error_never_publishes_final) ... ok
+2026-11-30T04:06:12.5351967Z test_68_post_rename_directory_fsync_error_keeps_durable_veto (__main__.D5BLocalSourceOnly.test_68_post_rename_directory_fsync_error_keeps_durable_veto) ... ok
+2026-11-30T04:06:12.5388238Z test_69_atomic_rename_failure_does_not_publish_final (__main__.D5BLocalSourceOnly.test_69_atomic_rename_failure_does_not_publish_final) ... ok
+2026-11-30T04:06:12.5422264Z test_70_final_veto_unlink_failure_never_seals_product (__main__.D5BLocalSourceOnly.test_70_final_veto_unlink_failure_never_seals_product) ... ok
+2026-11-30T04:06:12.5459563Z test_71_parent_close_failure_is_partial_before_commit (__main__.D5BLocalSourceOnly.test_71_parent_close_failure_is_partial_before_commit) ... ok
+2026-11-30T04:06:12.5494082Z test_72_root_close_failure_is_indeterminate_after_commit (__main__.D5BLocalSourceOnly.test_72_root_close_failure_is_indeterminate_after_commit) ... ok
+2026-11-30T04:06:12.5533720Z test_73_cli_reports_root_close_error_as_indeterminate (__main__.D5BLocalSourceOnly.test_73_cli_reports_root_close_error_as_indeterminate) ... ok
+2026-11-30T04:06:12.5568705Z test_74_committed_receipt_with_incomplete_marker_is_rejected (__main__.D5BLocalSourceOnly.test_74_committed_receipt_with_incomplete_marker_is_rejected) ... ok
+2026-11-30T04:06:12.5599522Z test_75_manifest_only_or_missing_final_receipt_is_rejected (__main__.D5BLocalSourceOnly.test_75_manifest_only_or_missing_final_receipt_is_rejected) ... ok
+2026-11-30T04:06:12.5633815Z test_76_failure_marker_vetoes_otherwise_matching_receipts (__main__.D5BLocalSourceOnly.test_76_failure_marker_vetoes_otherwise_matching_receipts) ... ok
+2026-11-30T04:06:12.5670798Z test_77_after_effect_veto_unlink_error_requires_reconciliation (__main__.D5BLocalSourceOnly.test_77_after_effect_veto_unlink_error_requires_reconciliation) ... ok
+2026-11-30T04:06:12.5707204Z test_78_cli_after_effect_unlink_error_never_claims_precommit (__main__.D5BLocalSourceOnly.test_78_cli_after_effect_unlink_error_never_claims_precommit) ... ok
+2026-11-30T04:06:12.5746183Z test_79_root_relocated_after_parent_close_is_not_success (__main__.D5BLocalSourceOnly.test_79_root_relocated_after_parent_close_is_not_success) ... ok
+2026-11-30T04:06:12.5781239Z test_80_root_relocated_after_final_unlink_is_indeterminate (__main__.D5BLocalSourceOnly.test_80_root_relocated_after_final_unlink_is_indeterminate) ... ok
+2026-11-30T04:06:12.5824996Z test_81_cli_relocated_parent_closed_root_requires_reconciliation (__main__.D5BLocalSourceOnly.test_81_cli_relocated_parent_closed_root_requires_reconciliation) ... ok
+2026-11-30T04:06:12.5863145Z test_82_cli_completed_seal_first_stdout_write_failure_preserves_commit (__main__.D5BLocalSourceOnly.test_82_cli_completed_seal_first_stdout_write_failure_preserves_commit) ... ok
+2026-11-30T04:06:12.5899146Z test_83_cli_completed_seal_stdout_flush_failure_preserves_commit (__main__.D5BLocalSourceOnly.test_83_cli_completed_seal_stdout_flush_failure_preserves_commit) ... ok
+2026-11-30T04:06:12.5939353Z test_84_cli_completed_seal_both_failed_streams_returns_two (__main__.D5BLocalSourceOnly.test_84_cli_completed_seal_both_failed_streams_returns_two) ... ok
+2026-11-30T04:06:12.5962913Z test_85_cli_after_effect_mkdir_faults_report_unknown_creation (__main__.D5BLocalSourceOnly.test_85_cli_after_effect_mkdir_faults_report_unknown_creation) ... ok
+2026-11-30T04:06:12.6021406Z test_86_cli_real_mkdir_trace_interruption_reports_unknown_creation (__main__.D5BLocalSourceOnly.test_86_cli_real_mkdir_trace_interruption_reports_unknown_creation) ... ok
+2026-11-30T04:06:12.6035673Z test_87_cli_preexisting_candidate_preserves_unrelated_sentinel (__main__.D5BLocalSourceOnly.test_87_cli_preexisting_candidate_preserves_unrelated_sentinel) ... ok
+2026-11-30T04:06:12.6051216Z test_88_cli_raced_mkdir_collision_preserves_unrelated_sentinel (__main__.D5BLocalSourceOnly.test_88_cli_raced_mkdir_collision_preserves_unrelated_sentinel) ... ok
+2026-11-30T04:06:12.6064832Z test_89_cli_mkdir_pre_effect_error_does_not_claim_proven_absence (__main__.D5BLocalSourceOnly.test_89_cli_mkdir_pre_effect_error_does_not_claim_proven_absence) ... ok
+2026-11-30T04:06:12.6167269Z test_90_cli_sealer_return_boundary_fault_requires_reconciliation (__main__.D5BLocalSourceOnly.test_90_cli_sealer_return_boundary_fault_requires_reconciliation) ... ok
+2026-11-30T04:06:12.6231212Z test_91_cli_partial_output_delivery_failure_retains_partial_accounting (__main__.D5BLocalSourceOnly.test_91_cli_partial_output_delivery_failure_retains_partial_accounting) ... ok
+2026-11-30T04:06:12.6259208Z test_92_cli_null_approval_delivery_failure_remains_prewrite_denial (__main__.D5BLocalSourceOnly.test_92_cli_null_approval_delivery_failure_remains_prewrite_denial) ... ok
+2026-11-30T04:06:12.6300401Z test_93_cli_trace_before_mkdir_retains_attempt_uncertainty (__main__.D5BLocalSourceOnly.test_93_cli_trace_before_mkdir_retains_attempt_uncertainty) ... ok
+2026-11-30T04:06:12.6320278Z test_94_cli_after_mkdir_replacement_preserves_both_unowned_roots (__main__.D5BLocalSourceOnly.test_94_cli_after_mkdir_replacement_preserves_both_unowned_roots) ... ok
+2026-11-30T04:06:12.6320748Z 
+2026-11-30T04:06:12.6320889Z ----------------------------------------------------------------------
+2026-11-30T04:06:12.6321259Z Ran 94 tests in 0.186s
+2026-11-30T04:06:12.6321420Z 
+2026-11-30T04:06:12.6321531Z OK
+2026-11-30T04:06:12.6502390Z ##[group]Run set -euo pipefail
+2026-11-30T04:06:12.6502699Z [36;1mset -euo pipefail[0m
+2026-11-30T04:06:12.6502994Z [36;1mtool=_demo/Tools/AssemblyShadow/R03IR/D5Local[0m
+2026-11-30T04:06:12.6503347Z [36;1mpython3 - <<'PY'[0m
+2026-11-30T04:06:12.6503614Z [36;1mimport json, os, platform, shutil, subprocess[0m
+2026-11-30T04:06:12.6503925Z [36;1mgit_tools = {}[0m
+2026-11-30T04:06:12.6504196Z [36;1mfor role, path in (("fixtureGit", shutil.which("git")),[0m
+2026-11-30T04:06:12.6505000Z [36;1m                   ("auditorGit", shutil.which("git", path=os.defpath))):[0m
+2026-11-30T04:06:12.6505329Z [36;1m    git_tools[role] = {[0m
+2026-11-30T04:06:12.6505576Z [36;1m        "path": path,[0m
+2026-11-30T04:06:12.6505926Z [36;1m        "version": subprocess.check_output([path, "--version"], text=True).strip(),[0m
+2026-11-30T04:06:12.6506277Z [36;1m    }[0m
+2026-11-30T04:06:12.6506547Z [36;1mprint(json.dumps({"schema": "R03AP1GitToolVersionsV1",[0m
+2026-11-30T04:06:12.6507038Z [36;1m                  "python": platform.python_version(), **git_tools}, sort_keys=True))[0m
+2026-11-30T04:06:12.6507400Z [36;1mPY[0m
+2026-11-30T04:06:12.6507683Z [36;1mpython3 -B "$tool/test_d5b_activation_publication.py" -v 2>&1 |[0m
+2026-11-30T04:06:12.6508152Z [36;1m  tee "$RUNNER_TEMP/d5b-ap1-publication-tests.log"[0m
+2026-11-30T04:06:12.6508737Z [36;1mgrep -q 'Ran 22 tests in' "$RUNNER_TEMP/d5b-ap1-publication-tests.log"[0m
+2026-11-30T04:06:12.6509122Z [36;1mgrep -q '^OK$' "$RUNNER_TEMP/d5b-ap1-publication-tests.log"[0m
+2026-11-30T04:06:12.6509985Z [36;1mecho '{"schema":"R03D5BActivationPublicationSourceHostV1","publicationTests":22,"fixtureClass":"TemporaryGitObjects","executionAuthority":false,"liveRemoteHeadsVerified":false,"UnityOrPlayerExecuted":false,"result":"SourceOnlyProposalStructureTestsPassed"}'[0m
+2026-11-30T04:06:12.6533777Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T04:06:12.6534088Z env:
+2026-11-30T04:06:12.6534353Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:12.6535120Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-30T04:06:12.6535497Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:12.6535866Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:12.6536213Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:12.6536569Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-30T04:06:12.6536905Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T04:06:12.6537178Z   GIT_TERMINAL_PROMPT: 0
+2026-11-30T04:06:12.6537409Z ##[endgroup]
+2026-11-30T04:06:12.6770652Z {"auditorGit": {"path": "/bin/git", "version": "git version 2.56.1"}, "fixtureGit": {"path": "/usr/bin/git", "version": "git version 2.56.1"}, "python": "3.11.18", "schema": "R03AP1GitToolVersionsV1"}
+2026-11-30T04:06:12.8348600Z test_01_separate_refs_construct_real_closed_publication_chain (__main__.D5BActivationPublicationSourceOnly.test_01_separate_refs_construct_real_closed_publication_chain) ... ok
+2026-11-30T04:06:12.8760080Z test_02_same_ref_publication_leaves_old_source_pin_stale (__main__.D5BActivationPublicationSourceOnly.test_02_same_ref_publication_leaves_old_source_pin_stale) ... ok
+2026-11-30T04:06:12.9486526Z test_03_moved_or_missing_source_and_runner_refs_are_rejected (__main__.D5BActivationPublicationSourceOnly.test_03_moved_or_missing_source_and_runner_refs_are_rejected) ... ok
+2026-11-30T04:06:13.0393839Z test_04_missing_or_noncommit_objects_are_rejected (__main__.D5BActivationPublicationSourceOnly.test_04_missing_or_noncommit_objects_are_rejected) ... ok
+2026-11-30T04:06:13.1014036Z test_05_runner_pin_must_equal_exact_proposal_blob (__main__.D5BActivationPublicationSourceOnly.test_05_runner_pin_must_equal_exact_proposal_blob) ... ok
+2026-11-30T04:06:13.3153326Z test_06_runner_rejects_extra_source_helper_or_plan_changes (__main__.D5BActivationPublicationSourceOnly.test_06_runner_rejects_extra_source_helper_or_plan_changes) ... ok
+2026-11-30T04:06:13.3820233Z test_07_source_writer_must_be_exact_reviewed_closed_blob (__main__.D5BActivationPublicationSourceOnly.test_07_source_writer_must_be_exact_reviewed_closed_blob) ... ok
+2026-11-30T04:06:13.5051678Z test_08_runner_writer_allows_only_one_exact_pin_substitution (__main__.D5BActivationPublicationSourceOnly.test_08_runner_writer_allows_only_one_exact_pin_substitution) ... ok
+2026-11-30T04:06:13.8682177Z test_09_writer_and_proposal_mode_type_substitutions_are_rejected (__main__.D5BActivationPublicationSourceOnly.test_09_writer_and_proposal_mode_type_substitutions_are_rejected) ... ok
+2026-11-30T04:06:13.9633432Z test_10_proposal_must_be_new_and_present_in_runner (__main__.D5BActivationPublicationSourceOnly.test_10_proposal_must_be_new_and_present_in_runner) ... ok
+2026-11-30T04:06:14.0785134Z test_11_duplicate_json_keys_are_rejected_at_every_level (__main__.D5BActivationPublicationSourceOnly.test_11_duplicate_json_keys_are_rejected_at_every_level) ... ok
+2026-11-30T04:06:14.7815359Z test_12_proposal_schema_and_field_types_are_exact (__main__.D5BActivationPublicationSourceOnly.test_12_proposal_schema_and_field_types_are_exact) ... ok
+2026-11-30T04:06:15.0142166Z test_13_proposal_requires_exact_source_and_other_repository_pins (__main__.D5BActivationPublicationSourceOnly.test_13_proposal_requires_exact_source_and_other_repository_pins) ... ok
+2026-11-30T04:06:15.3611894Z test_14_authority_promotions_are_rejected (__main__.D5BActivationPublicationSourceOnly.test_14_authority_promotions_are_rejected) ... ok
+2026-11-30T04:06:15.4832974Z test_15_runner_has_exactly_one_parent_equal_to_source (__main__.D5BActivationPublicationSourceOnly.test_15_runner_has_exactly_one_parent_equal_to_source) ... ok
+2026-11-30T04:06:15.5121869Z test_16_proposal_cannot_become_production_execution_envelope (__main__.D5BActivationPublicationSourceOnly.test_16_proposal_cannot_become_production_execution_envelope) ... ok
+2026-11-30T04:06:15.5988528Z test_17_cli_audits_objects_without_changing_refs_or_authority (__main__.D5BActivationPublicationSourceOnly.test_17_cli_audits_objects_without_changing_refs_or_authority) ... ok
+2026-11-30T04:06:15.7532228Z test_18_cli_exposes_no_execution_or_authority_override (__main__.D5BActivationPublicationSourceOnly.test_18_cli_exposes_no_execution_or_authority_override) ... ok
+2026-11-30T04:06:16.2193630Z test_19_standard_commit_prefixes_match_git_topology (__main__.D5BActivationPublicationSourceOnly.test_19_standard_commit_prefixes_match_git_topology) ... ok
+2026-11-30T04:06:16.5291289Z test_20_metadata_continuations_and_messages_do_not_add_topology (__main__.D5BActivationPublicationSourceOnly.test_20_metadata_continuations_and_messages_do_not_add_topology) ... ok
+2026-11-30T04:06:16.7125054Z test_21_ordinary_stored_late_parents_reject_source_and_runner (__main__.D5BActivationPublicationSourceOnly.test_21_ordinary_stored_late_parents_reject_source_and_runner) ... ok
+2026-11-30T04:06:16.9086269Z test_22_late_duplicate_and_misordered_topology_headers_are_rejected (__main__.D5BActivationPublicationSourceOnly.test_22_late_duplicate_and_misordered_topology_headers_are_rejected) ... ok
+2026-11-30T04:06:16.9086888Z 
+2026-11-30T04:06:16.9087177Z ----------------------------------------------------------------------
+2026-11-30T04:06:16.9087513Z Ran 22 tests in 4.139s
+2026-11-30T04:06:16.9087691Z 
+2026-11-30T04:06:16.9087786Z OK
+2026-11-30T04:06:16.9249388Z {"schema":"R03D5BActivationPublicationSourceHostV1","publicationTests":22,"fixtureClass":"TemporaryGitObjects","executionAuthority":false,"liveRemoteHeadsVerified":false,"UnityOrPlayerExecuted":false,"result":"SourceOnlyProposalStructureTestsPassed"}
+2026-11-30T04:06:16.9275904Z ##[group]Run set -euo pipefail
+2026-11-30T04:06:16.9276225Z [36;1mset -euo pipefail[0m
+2026-11-30T04:06:16.9276518Z [36;1mtool=_demo/Tools/AssemblyShadow/R03IR/D5Local[0m
+2026-11-30T04:06:16.9276884Z [36;1mpython3 -B "$tool/test_d5b_runner_closure.py" -v 2>&1 |[0m
+2026-11-30T04:06:16.9277247Z [36;1m  tee "$RUNNER_TEMP/d5b-ap2-runner-closure-tests.log"[0m
+2026-11-30T04:06:16.9277646Z [36;1mgrep -q 'Ran 25 tests in' "$RUNNER_TEMP/d5b-ap2-runner-closure-tests.log"[0m
+2026-11-30T04:06:16.9278057Z [36;1mgrep -q '^OK$' "$RUNNER_TEMP/d5b-ap2-runner-closure-tests.log"[0m
+2026-11-30T04:06:16.9279554Z [36;1mecho '{"schema":"R03D5BRunnerClosureSourceHostV1","closureTests":25,"fixtureClass":"TemporaryGitObjectsAndSyntheticLocations","candidateCodeExecuted":false,"runtimeImportIsolationVerified":false,"continuousCustodyVerified":false,"executionAuthority":false,"liveRemoteHeadsVerified":false,"UnityOrPlayerExecuted":false,"result":"SourceOnlyArtifactClosureTestsPassed"}'[0m
+2026-11-30T04:06:16.9302978Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T04:06:16.9303318Z env:
+2026-11-30T04:06:16.9303593Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:16.9303959Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-30T04:06:16.9304313Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:16.9304829Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:16.9305217Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:16.9305674Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-30T04:06:16.9305993Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T04:06:16.9306232Z   GIT_TERMINAL_PROMPT: 0
+2026-11-30T04:06:16.9306468Z ##[endgroup]
+2026-11-30T04:06:17.2182889Z test_01_six_file_snapshot_is_immutable_and_closed (__main__.D5BRunnerClosureSourceOnly.test_01_six_file_snapshot_is_immutable_and_closed) ... ok
+2026-11-30T04:06:17.5424643Z test_02_verification_never_imports_or_executes_candidate_modules (__main__.D5BRunnerClosureSourceOnly.test_02_verification_never_imports_or_executes_candidate_modules) ... ok
+2026-11-30T04:06:17.6194613Z test_03_manifest_requires_external_exact_bytes_pin (__main__.D5BRunnerClosureSourceOnly.test_03_manifest_requires_external_exact_bytes_pin) ... ok
+2026-11-30T04:06:18.6401428Z test_04_manifest_schema_types_authority_and_roster_are_exact (__main__.D5BRunnerClosureSourceOnly.test_04_manifest_schema_types_authority_and_roster_are_exact) ... ok
+2026-11-30T04:06:19.0412286Z test_05_changed_reviewed_objects_reject_after_valid_ap1_publication (__main__.D5BRunnerClosureSourceOnly.test_05_changed_reviewed_objects_reject_after_valid_ap1_publication) ... ok
+2026-11-30T04:06:19.3717724Z test_06_closure_git_objects_require_regular_nonexecutable_modes (__main__.D5BRunnerClosureSourceOnly.test_06_closure_git_objects_require_regular_nonexecutable_modes) ... ok
+2026-11-30T04:06:19.5405264Z test_07_tracked_untracked_and_ignored_changes_are_rejected (__main__.D5BRunnerClosureSourceOnly.test_07_tracked_untracked_and_ignored_changes_are_rejected) ... ok
+2026-11-30T04:06:19.6921721Z test_08_assumed_and_skipped_index_entries_are_rejected (__main__.D5BRunnerClosureSourceOnly.test_08_assumed_and_skipped_index_entries_are_rejected) ... ok
+2026-11-30T04:06:19.8405679Z test_09_working_files_reject_symlinks_hardlinks_and_executable_bits (__main__.D5BRunnerClosureSourceOnly.test_09_working_files_reject_symlinks_hardlinks_and_executable_bits) ... ok
+2026-11-30T04:06:19.9386938Z test_10_directory_aliases_reject_for_runner_and_file_ancestors (__main__.D5BRunnerClosureSourceOnly.test_10_directory_aliases_reject_for_runner_and_file_ancestors) ... ok
+2026-11-30T04:06:20.1012122Z test_11_checkout_branch_head_and_origin_are_exact (__main__.D5BRunnerClosureSourceOnly.test_11_checkout_branch_head_and_origin_are_exact) ... ok
+2026-11-30T04:06:20.2776286Z test_12_filters_rewrites_and_hidden_status_configuration_reject (__main__.D5BRunnerClosureSourceOnly.test_12_filters_rewrites_and_hidden_status_configuration_reject) ... ok
+2026-11-30T04:06:20.3914949Z test_13_shared_and_modified_git_administration_reject (__main__.D5BRunnerClosureSourceOnly.test_13_shared_and_modified_git_administration_reject) ... ok
+2026-11-30T04:06:20.5176748Z test_14_locations_require_complete_canonical_disjoint_directories (__main__.D5BRunnerClosureSourceOnly.test_14_locations_require_complete_canonical_disjoint_directories) ... ok
+2026-11-30T04:06:20.7119461Z test_15_file_bytes_and_identity_changes_between_reads_reject (__main__.D5BRunnerClosureSourceOnly.test_15_file_bytes_and_identity_changes_between_reads_reject) ... ok
+2026-11-30T04:06:21.0374152Z test_16_real_ref_and_checkout_config_changes_during_snapshot_reject (__main__.D5BRunnerClosureSourceOnly.test_16_real_ref_and_checkout_config_changes_during_snapshot_reject) ... ok
+2026-11-30T04:06:21.1365254Z test_17_identical_ancestor_replacement_during_actual_read_rejects (__main__.D5BRunnerClosureSourceOnly.test_17_identical_ancestor_replacement_during_actual_read_rejects) ... ok
+2026-11-30T04:06:21.5570234Z test_18_protected_directory_identity_change_between_observations_rejects (__main__.D5BRunnerClosureSourceOnly.test_18_protected_directory_identity_change_between_observations_rejects) ... ok
+2026-11-30T04:06:21.7916101Z test_19_isolated_cli_returns_closed_json_without_mutating_runner (__main__.D5BRunnerClosureSourceOnly.test_19_isolated_cli_returns_closed_json_without_mutating_runner) ... ok
+2026-11-30T04:06:22.1490137Z test_20_cli_requires_isolation_pin_and_rejects_execution_overrides (__main__.D5BRunnerClosureSourceOnly.test_20_cli_requires_isolation_pin_and_rejects_execution_overrides) ... ok
+2026-11-30T04:06:22.3430830Z test_21_verification_uses_only_object_and_metadata_git_commands (__main__.D5BRunnerClosureSourceOnly.test_21_verification_uses_only_object_and_metadata_git_commands) ... ok
+2026-11-30T04:06:22.6039009Z test_22_unrelated_tracked_executable_and_literal_symlink_are_valid (__main__.D5BRunnerClosureSourceOnly.test_22_unrelated_tracked_executable_and_literal_symlink_are_valid) ... ok
+2026-11-30T04:06:22.8219932Z test_23_full_inventory_rejects_unrelated_changes_and_extra_empty_directories (__main__.D5BRunnerClosureSourceOnly.test_23_full_inventory_rejects_unrelated_changes_and_extra_empty_directories) ... ok
+2026-11-30T04:06:23.3557794Z test_24_full_inventory_enforces_per_file_and_aggregate_byte_bounds (__main__.D5BRunnerClosureSourceOnly.test_24_full_inventory_enforces_per_file_and_aggregate_byte_bounds) ... ok
+2026-11-30T04:06:23.6814728Z test_25_full_inventory_enforces_entry_count_and_depth_bounds (__main__.D5BRunnerClosureSourceOnly.test_25_full_inventory_enforces_entry_count_and_depth_bounds) ... ok
+2026-11-30T04:06:23.6815408Z 
+2026-11-30T04:06:23.6815650Z ----------------------------------------------------------------------
+2026-11-30T04:06:23.6815963Z Ran 25 tests in 6.661s
+2026-11-30T04:06:23.6816081Z 
+2026-11-30T04:06:23.6816166Z OK
+2026-11-30T04:06:23.6986008Z {"schema":"R03D5BRunnerClosureSourceHostV1","closureTests":25,"fixtureClass":"TemporaryGitObjectsAndSyntheticLocations","candidateCodeExecuted":false,"runtimeImportIsolationVerified":false,"continuousCustodyVerified":false,"executionAuthority":false,"liveRemoteHeadsVerified":false,"UnityOrPlayerExecuted":false,"result":"SourceOnlyArtifactClosureTestsPassed"}
+2026-11-30T04:06:23.7020994Z ##[group]Run set -euo pipefail
+2026-11-30T04:06:23.7021450Z [36;1mset -euo pipefail[0m
+2026-11-30T04:06:23.7021898Z [36;1mtool=_demo/Tools/AssemblyShadow/R03IR/D5Local[0m
+2026-11-30T04:06:23.7022421Z [36;1mpython3 -I -S -B "$tool/test_d5b_runner_imports.py" -v 2>&1 |[0m
+2026-11-30T04:06:23.7022994Z [36;1m  tee "$RUNNER_TEMP/d5b-ap3-runner-import-tests.log"[0m
+2026-11-30T04:06:23.7023554Z [36;1mgrep -q 'Ran 20 tests in' "$RUNNER_TEMP/d5b-ap3-runner-import-tests.log"[0m
+2026-11-30T04:06:23.7024155Z [36;1mgrep -q '^OK$' "$RUNNER_TEMP/d5b-ap3-runner-import-tests.log"[0m
+2026-11-30T04:06:23.7026369Z [36;1mecho '{"schema":"R03D5BRunnerImportSourceHostV1","importTests":20,"fixtureClass":"TemporaryGitObjectsAndSyntheticLocations","reviewedCandidateInitializationTested":true,"candidateEntryPointsInvoked":false,"runtimeConfigurationReadsBound":false,"runnerExecutableClosureVerified":false,"executionAuthority":false,"UnityOrPlayerExecuted":false,"result":"SourceOnlyImportBindingTestsPassed"}'[0m
+2026-11-30T04:06:23.7058104Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T04:06:23.7058480Z env:
+2026-11-30T04:06:23.7058814Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:23.7059212Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-30T04:06:23.7059617Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:23.7059963Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:23.7060305Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:23.7060676Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-30T04:06:23.7060992Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T04:06:23.7061223Z   GIT_TERMINAL_PROMPT: 0
+2026-11-30T04:06:23.7061461Z ##[endgroup]
+2026-11-30T04:06:24.0392373Z test_01_real_ap2_snapshot_initializes_three_private_bindings (__main__.D5BRunnerImportsSourceOnly.test_01_real_ap2_snapshot_initializes_three_private_bindings) ... ok
+2026-11-30T04:06:24.2402884Z test_02_report_matches_actual_ordered_direct_import_requests (__main__.D5BRunnerImportsSourceOnly.test_02_report_matches_actual_ordered_direct_import_requests) ... ok
+2026-11-30T04:06:24.4423177Z test_03_ambient_candidate_module_cache_entries_are_never_selected (__main__.D5BRunnerImportsSourceOnly.test_03_ambient_candidate_module_cache_entries_are_never_selected) ... ok
+2026-11-30T04:06:24.6462846Z test_04_ambient_meta_path_and_path_cache_are_not_consulted (__main__.D5BRunnerImportsSourceOnly.test_04_ambient_meta_path_and_path_cache_are_not_consulted) ... ok
+2026-11-30T04:06:24.8507628Z test_05_ambient_source_and_opaque_bytecode_fixtures_are_not_read (__main__.D5BRunnerImportsSourceOnly.test_05_ambient_source_and_opaque_bytecode_fixtures_are_not_read) ... ok
+2026-11-30T04:06:25.0543231Z test_06_real_sys_path_is_unchanged_during_writer_initialization (__main__.D5BRunnerImportsSourceOnly.test_06_real_sys_path_is_unchanged_during_writer_initialization) ... ok
+2026-11-30T04:06:25.2617916Z test_07_import_phase_calls_no_candidate_function_or_content_reader (__main__.D5BRunnerImportsSourceOnly.test_07_import_phase_calls_no_candidate_function_or_content_reader) ... ok
+2026-11-30T04:06:25.4655111Z test_08_after_snapshot_source_change_does_not_replace_captured_bytes (__main__.D5BRunnerImportsSourceOnly.test_08_after_snapshot_source_change_does_not_replace_captured_bytes) ... ok
+2026-11-30T04:06:25.5423772Z test_09_invalid_external_pin_or_raw_input_rejects_before_helper (__main__.D5BRunnerImportsSourceOnly.test_09_invalid_external_pin_or_raw_input_rejects_before_helper) ... ok
+2026-11-30T04:06:25.6158900Z test_10_changed_trusted_helper_bytes_reject_before_compilation (__main__.D5BRunnerImportsSourceOnly.test_10_changed_trusted_helper_bytes_reject_before_compilation) ... ok
+2026-11-30T04:06:25.8129871Z test_11_malformed_private_snapshot_records_reject_before_compilation (__main__.D5BRunnerImportsSourceOnly.test_11_malformed_private_snapshot_records_reject_before_compilation) ... ok
+2026-11-30T04:06:26.0081895Z test_12_private_snapshot_requires_consistent_roster_and_closed_ap2_report (__main__.D5BRunnerImportsSourceOnly.test_12_private_snapshot_requires_consistent_roster_and_closed_ap2_report) ... ok
+2026-11-30T04:06:26.0826287Z test_13_import_requests_outside_reviewed_direct_forms_are_denied (__main__.D5BRunnerImportsSourceOnly.test_13_import_requests_outside_reviewed_direct_forms_are_denied) ... ok
+2026-11-30T04:06:26.2831553Z test_14_public_result_is_frozen_json_data_with_fresh_report_copies (__main__.D5BRunnerImportsSourceOnly.test_14_public_result_is_frozen_json_data_with_fresh_report_copies) ... ok
+2026-11-30T04:06:26.7377762Z test_15_rejections_report_partial_initialization_truthfully (__main__.D5BRunnerImportsSourceOnly.test_15_rejections_report_partial_initialization_truthfully) ... ok
+2026-11-30T04:06:26.9326117Z test_16_compilation_interruption_reports_no_candidate_initialization (__main__.D5BRunnerImportsSourceOnly.test_16_compilation_interruption_reports_no_candidate_initialization) ... ok
+2026-11-30T04:06:27.2015953Z test_17_temporary_trusted_helper_registration_is_always_removed (__main__.D5BRunnerImportsSourceOnly.test_17_temporary_trusted_helper_registration_is_always_removed) ... ok
+2026-11-30T04:06:27.4491547Z test_18_real_isolated_cli_preserves_checkout_and_creates_no_output (__main__.D5BRunnerImportsSourceOnly.test_18_real_isolated_cli_preserves_checkout_and_creates_no_output) ... ok
+2026-11-30T04:06:27.6445548Z test_19_cli_requires_actual_isolation_no_site_and_no_bytecode_flags (__main__.D5BRunnerImportsSourceOnly.test_19_cli_requires_actual_isolation_no_site_and_no_bytecode_flags) ... ok
+2026-11-30T04:06:28.0225530Z test_20_cli_rejects_bad_pins_and_execution_arguments_without_output (__main__.D5BRunnerImportsSourceOnly.test_20_cli_rejects_bad_pins_and_execution_arguments_without_output) ... ok
+2026-11-30T04:06:28.0226546Z 
+2026-11-30T04:06:28.0227102Z ----------------------------------------------------------------------
+2026-11-30T04:06:28.0227830Z Ran 20 tests in 4.218s
+2026-11-30T04:06:28.0228182Z 
+2026-11-30T04:06:28.0228333Z OK
+2026-11-30T04:06:28.0401945Z {"schema":"R03D5BRunnerImportSourceHostV1","importTests":20,"fixtureClass":"TemporaryGitObjectsAndSyntheticLocations","reviewedCandidateInitializationTested":true,"candidateEntryPointsInvoked":false,"runtimeConfigurationReadsBound":false,"runnerExecutableClosureVerified":false,"executionAuthority":false,"UnityOrPlayerExecuted":false,"result":"SourceOnlyImportBindingTestsPassed"}
+2026-11-30T04:06:28.0427638Z ##[group]Run set -euo pipefail
+2026-11-30T04:06:28.0427938Z [36;1mset -euo pipefail[0m
+2026-11-30T04:06:28.0428212Z [36;1mtool=_demo/Tools/AssemblyShadow/R03IR/D5Local[0m
+2026-11-30T04:06:28.0428559Z [36;1mpython3 -I -S -B "$tool/test_d5b_runner_configuration.py" -v 2>&1 |[0m
+2026-11-30T04:06:28.0428978Z [36;1m  tee "$RUNNER_TEMP/d5b-ap4-runner-configuration-tests.log"[0m
+2026-11-30T04:06:28.0429411Z [36;1mgrep -q 'Ran 18 tests in' "$RUNNER_TEMP/d5b-ap4-runner-configuration-tests.log"[0m
+2026-11-30T04:06:28.0429857Z [36;1mgrep -q '^OK$' "$RUNNER_TEMP/d5b-ap4-runner-configuration-tests.log"[0m
+2026-11-30T04:06:28.0431207Z [36;1mecho '{"schema":"R03D5BRunnerConfigurationSourceHostV1","configurationTests":18,"fixtureClass":"TemporaryGitObjectsAndSyntheticLocations","candidateConfigurationConsumersTested":true,"candidateEntryPointsInvoked":false,"runtimeConfigurationReadsBound":false,"runnerExecutableClosureVerified":false,"executionAuthority":false,"UnityOrPlayerExecuted":false,"result":"SourceOnlyConfigurationBindingTestsPassed"}'[0m
+2026-11-30T04:06:28.0455931Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T04:06:28.0456271Z env:
+2026-11-30T04:06:28.0456577Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:28.0456930Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-30T04:06:28.0457306Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:28.0457640Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:28.0457991Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:28.0458328Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-30T04:06:28.0458631Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T04:06:28.0458875Z   GIT_TERMINAL_PROMPT: 0
+2026-11-30T04:06:28.0459127Z ##[endgroup]
+2026-11-30T04:06:28.3663737Z test_01_actual_consumers_keep_private_function_identity_and_enabled_checks (__main__.D5BRunnerConfigurationSourceOnly.test_01_actual_consumers_keep_private_function_identity_and_enabled_checks) ... ok
+2026-11-30T04:06:28.7046261Z test_02_each_public_call_uses_one_fresh_snapshot_and_initialization (__main__.D5BRunnerConfigurationSourceOnly.test_02_each_public_call_uses_one_fresh_snapshot_and_initialization) ... ok
+2026-11-30T04:06:28.9152018Z test_03_report_matches_four_actual_captured_file_operations (__main__.D5BRunnerConfigurationSourceOnly.test_03_report_matches_four_actual_captured_file_operations) ... ok
+2026-11-30T04:06:29.1207939Z test_04_actual_candidate_call_graph_and_consumption_use_no_io (__main__.D5BRunnerConfigurationSourceOnly.test_04_actual_candidate_call_graph_and_consumption_use_no_io) ... ok
+2026-11-30T04:06:29.3289063Z test_05_configuration_pathname_changes_after_capture_use_captured_bytes (__main__.D5BRunnerConfigurationSourceOnly.test_05_configuration_pathname_changes_after_capture_use_captured_bytes) ... ok
+2026-11-30T04:06:29.4079451Z test_06_invalid_public_inputs_reject_before_helper_code (__main__.D5BRunnerConfigurationSourceOnly.test_06_invalid_public_inputs_reject_before_helper_code) ... ok
+2026-11-30T04:06:29.4816036Z test_07_pinned_helper_drift_rejects_before_compilation (__main__.D5BRunnerConfigurationSourceOnly.test_07_pinned_helper_drift_rejects_before_compilation) ... ok
+2026-11-30T04:06:29.6857547Z test_08_private_captured_records_require_consistent_immutable_bytes (__main__.D5BRunnerConfigurationSourceOnly.test_08_private_captured_records_require_consistent_immutable_bytes) ... ok
+2026-11-30T04:06:29.8902590Z test_09_private_adapters_are_narrow_frozen_snapshot_views (__main__.D5BRunnerConfigurationSourceOnly.test_09_private_adapters_are_narrow_frozen_snapshot_views) ... ok
+2026-11-30T04:06:30.0935761Z test_10_private_binding_and_blob_mismatches_reject_before_consumer_calls (__main__.D5BRunnerConfigurationSourceOnly.test_10_private_binding_and_blob_mismatches_reject_before_consumer_calls) ... ok
+2026-11-30T04:06:30.4342812Z test_11_real_consumers_reject_changed_read_bytes_with_truthful_progress (__main__.D5BRunnerConfigurationSourceOnly.test_11_real_consumers_reject_changed_read_bytes_with_truthful_progress) ... ok
+2026-11-30T04:06:30.6616994Z test_12_profile_read_interruption_does_not_claim_profile_invocation (__main__.D5BRunnerConfigurationSourceOnly.test_12_profile_read_interruption_does_not_claim_profile_invocation) ... ok
+2026-11-30T04:06:30.8685922Z test_13_earlier_reports_remain_frozen_preconsumer_observations (__main__.D5BRunnerConfigurationSourceOnly.test_13_earlier_reports_remain_frozen_preconsumer_observations) ... ok
+2026-11-30T04:06:31.2750199Z test_14_private_helper_registrations_are_removed_for_all_outcomes (__main__.D5BRunnerConfigurationSourceOnly.test_14_private_helper_registrations_are_removed_for_all_outcomes) ... ok
+2026-11-30T04:06:31.4830541Z test_15_public_observations_are_immutable_json_with_a_narrow_signature (__main__.D5BRunnerConfigurationSourceOnly.test_15_public_observations_are_immutable_json_with_a_narrow_signature) ... ok
+2026-11-30T04:06:31.7332910Z test_16_real_isolated_cli_preserves_checkout_and_creates_no_output (__main__.D5BRunnerConfigurationSourceOnly.test_16_real_isolated_cli_preserves_checkout_and_creates_no_output) ... ok
+2026-11-30T04:06:31.9090581Z test_17_cli_requires_all_three_real_interpreter_flags (__main__.D5BRunnerConfigurationSourceOnly.test_17_cli_requires_all_three_real_interpreter_flags) ... ok
+2026-11-30T04:06:32.2975845Z test_18_cli_requires_both_arguments_and_rejects_execution_options (__main__.D5BRunnerConfigurationSourceOnly.test_18_cli_requires_both_arguments_and_rejects_execution_options) ... ok
+2026-11-30T04:06:32.2976533Z 
+2026-11-30T04:06:32.2976701Z ----------------------------------------------------------------------
+2026-11-30T04:06:32.2985983Z Ran 18 tests in 4.146s
+2026-11-30T04:06:32.2986333Z 
+2026-11-30T04:06:32.2986615Z OK
+2026-11-30T04:06:32.3168755Z {"schema":"R03D5BRunnerConfigurationSourceHostV1","configurationTests":18,"fixtureClass":"TemporaryGitObjectsAndSyntheticLocations","candidateConfigurationConsumersTested":true,"candidateEntryPointsInvoked":false,"runtimeConfigurationReadsBound":false,"runnerExecutableClosureVerified":false,"executionAuthority":false,"UnityOrPlayerExecuted":false,"result":"SourceOnlyConfigurationBindingTestsPassed"}
+2026-11-30T04:06:32.3202425Z ##[group]Run set -euo pipefail
+2026-11-30T04:06:32.3202898Z [36;1mset -euo pipefail[0m
+2026-11-30T04:06:32.3203301Z [36;1mtool=_demo/Tools/AssemblyShadow/R03IR/D5Local[0m
+2026-11-30T04:06:32.3203720Z [36;1mpython3 -I -S -B - <<'VERSIONS'[0m
+2026-11-30T04:06:32.3204123Z [36;1mimport json, os, platform, shutil, subprocess[0m
+2026-11-30T04:06:32.3204771Z [36;1mpath = shutil.which("git", path=os.defpath)[0m
+2026-11-30T04:06:32.3205345Z [36;1mselected_git = {"path": path, "version": subprocess.check_output([path, "--version"], text=True).strip()}[0m
+2026-11-30T04:06:32.3206255Z [36;1mprint(json.dumps({"schema": "R03AP5GitToolVersionsV1", "python": platform.python_version(),[0m
+2026-11-30T04:06:32.3206986Z [36;1m                  "AP5FixtureGit": selected_git, "AP5ObserverGit": selected_git}, sort_keys=True))[0m
+2026-11-30T04:06:32.3207549Z [36;1mVERSIONS[0m
+2026-11-30T04:06:32.3207921Z [36;1mpython3 -I -S -B "$tool/test_d5b_five_identity.py" -v 2>&1 |[0m
+2026-11-30T04:06:32.3208552Z [36;1m  tee "$RUNNER_TEMP/d5b-ap5-five-identity-tests.log"[0m
+2026-11-30T04:06:32.3209126Z [36;1mgrep -q 'Ran 31 tests in' "$RUNNER_TEMP/d5b-ap5-five-identity-tests.log"[0m
+2026-11-30T04:06:32.3209694Z [36;1mgrep -q '^OK$' "$RUNNER_TEMP/d5b-ap5-five-identity-tests.log"[0m
+2026-11-30T04:06:32.3211899Z [36;1mecho '{"schema":"R03D5BFiveIdentitySourceHostV1","fiveIdentityTests":31,"fixtureClass":"FiveTemporaryCheckoutsAndRealBareRefs","privateFileTransportOnly":true,"productionHttpsReachabilityQualified":false,"productionLiveRemoteHeadsVerified":false,"candidateEntryPointsInvoked":false,"AP4CompositionVerified":false,"runnerPublicationRelationVerified":false,"executionAuthority":false,"UnityOrPlayerExecuted":false,"result":"SourceOnlyFiveIdentityObservationTestsPassed"}'[0m
+2026-11-30T04:06:32.3243133Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T04:06:32.3243434Z env:
+2026-11-30T04:06:32.3243770Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:32.3244151Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-30T04:06:32.3244747Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:32.3245096Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:32.3245428Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:32.3245765Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-30T04:06:32.3246080Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T04:06:32.3246305Z   GIT_TERMINAL_PROMPT: 0
+2026-11-30T04:06:32.3246541Z ##[endgroup]
+2026-11-30T04:06:32.3461061Z {"AP5FixtureGit": {"path": "/bin/git", "version": "git version 2.56.1"}, "AP5ObserverGit": {"path": "/bin/git", "version": "git version 2.56.1"}, "python": "3.11.18", "schema": "R03AP5GitToolVersionsV1"}
+2026-11-30T04:06:32.7439072Z test_01_real_five_checkouts_and_ten_remote_reads_remain_closed (__main__.D5BFiveIdentityFocused.test_01_real_five_checkouts_and_ten_remote_reads_remain_closed) ... ok
+2026-11-30T04:06:32.8461417Z test_02_pin_and_immutable_byte_type_reject_before_helper_or_transport (__main__.D5BFiveIdentityFocused.test_02_pin_and_immutable_byte_type_reject_before_helper_or_transport) ... ok
+2026-11-30T04:06:33.1710875Z test_03_closed_schema_types_roles_authority_and_endpoint_controls (__main__.D5BFiveIdentityFocused.test_03_closed_schema_types_roles_authority_and_endpoint_controls) ... ok
+2026-11-30T04:06:33.3438146Z test_04_strict_json_rejects_duplicates_nonfinite_invalid_and_nonobject (__main__.D5BFiveIdentityFocused.test_04_strict_json_rejects_duplicates_nonfinite_invalid_and_nonobject) ... ok
+2026-11-30T04:06:33.5349024Z test_05_exact_runner_ref_spelling_rejects_patterns_and_aliases (__main__.D5BFiveIdentityFocused.test_05_exact_runner_ref_spelling_rejects_patterns_and_aliases) ... ok
+2026-11-30T04:06:33.8347684Z test_06_missing_untracked_ignored_and_raw_modified_files_reject (__main__.D5BFiveIdentityFocused.test_06_missing_untracked_ignored_and_raw_modified_files_reject) ... ok
+2026-11-30T04:06:34.2014399Z test_07_staged_assumed_skipped_and_submodule_index_reject (__main__.D5BFiveIdentityFocused.test_07_staged_assumed_skipped_and_submodule_index_reject) ... ok
+2026-11-30T04:06:34.6345353Z test_08_modes_hardlinks_symlink_replacement_and_special_files_reject (__main__.D5BFiveIdentityFocused.test_08_modes_hardlinks_symlink_replacement_and_special_files_reject) ... ok
+2026-11-30T04:06:34.9266525Z test_09_tracked_symlink_literal_is_observed_without_target_read (__main__.D5BFiveIdentityFocused.test_09_tracked_symlink_literal_is_observed_without_target_read) ... ok
+2026-11-30T04:06:35.4654566Z test_10_origins_and_unsupported_local_configuration_reject (__main__.D5BFiveIdentityFocused.test_10_origins_and_unsupported_local_configuration_reject) ... ok
+2026-11-30T04:06:35.7320421Z test_11_shallow_grafted_alternate_gitfiles_and_bare_layout_reject (__main__.D5BFiveIdentityFocused.test_11_shallow_grafted_alternate_gitfiles_and_bare_layout_reject) ... ok
+2026-11-30T04:06:35.9770784Z test_12_detached_wrong_branch_symbolic_ref_and_wrong_head_reject (__main__.D5BFiveIdentityFocused.test_12_detached_wrong_branch_symbolic_ref_and_wrong_head_reject) ... ok
+2026-11-30T04:06:36.2313982Z test_13_locations_reject_aliases_overlap_missing_and_duplicate_history (__main__.D5BFiveIdentityFocused.test_13_locations_reject_aliases_overlap_missing_and_duplicate_history) ... ok
+2026-11-30T04:06:36.6508919Z test_14_all_fifteen_administrative_roots_must_have_unique_identities (__main__.D5BFiveIdentityFocused.test_14_all_fifteen_administrative_roots_must_have_unique_identities) ... ok
+2026-11-30T04:06:37.0000238Z test_15_runner_requires_the_demo_source_as_its_only_parent (__main__.D5BFiveIdentityFocused.test_15_runner_requires_the_demo_source_as_its_only_parent) ... ok
+2026-11-30T04:06:37.1001492Z test_16_exact_remote_parser_rejects_ambiguous_malformed_and_changed_rows (__main__.D5BFiveIdentityFocused.test_16_exact_remote_parser_rejects_ambiguous_malformed_and_changed_rows) ... ok
+2026-11-30T04:06:37.3820573Z test_17_real_bare_remote_missing_and_drifted_refs_reject (__main__.D5BFiveIdentityFocused.test_17_real_bare_remote_missing_and_drifted_refs_reject) ... ok
+2026-11-30T04:06:38.1275566Z test_18_remote_subprocess_errors_bounds_and_no_fallback_keep_progress (__main__.D5BFiveIdentityFocused.test_18_remote_subprocess_errors_bounds_and_no_fallback_keep_progress) ... ok
+2026-11-30T04:06:38.2295499Z test_19_production_remote_arguments_and_environment_are_fixed (__main__.D5BFiveIdentityFocused.test_19_production_remote_arguments_and_environment_are_fixed) ... ok
+2026-11-30T04:06:38.3326555Z test_20_null_gitdir_blocks_benign_cwd_rewrite_without_any_network (__main__.D5BFiveIdentityFocused.test_20_null_gitdir_blocks_benign_cwd_rewrite_without_any_network) ... ok
+2026-11-30T04:06:38.6136362Z test_21_second_pass_uses_ten_fresh_local_readers_and_order (__main__.D5BFiveIdentityFocused.test_21_second_pass_uses_ten_fresh_local_readers_and_order) ... ok
+2026-11-30T04:06:39.2790727Z test_22_second_pass_rejects_changed_config_index_worktree_and_local_ref (__main__.D5BFiveIdentityFocused.test_22_second_pass_rejects_changed_config_index_worktree_and_local_ref) ... ok
+2026-11-30T04:06:39.7277304Z test_23_second_pass_rejects_changed_checkout_and_admin_directory_identity (__main__.D5BFiveIdentityFocused.test_23_second_pass_rejects_changed_checkout_and_admin_directory_identity) ... ok
+2026-11-30T04:06:40.0042820Z test_24_final_location_recheck_rejects_changed_historical_identity (__main__.D5BFiveIdentityFocused.test_24_final_location_recheck_rejects_changed_historical_identity) ... ok
+2026-11-30T04:06:40.2062620Z test_25_response_bytes_are_rechecked_even_when_parsed_head_is_unchanged (__main__.D5BFiveIdentityFocused.test_25_response_bytes_are_rechecked_even_when_parsed_head_is_unchanged) ... ok
+2026-11-30T04:06:40.4950716Z test_26_helper_pins_authenticate_original_bytes_and_cleanup_all_outcomes (__main__.D5BFiveIdentityFocused.test_26_helper_pins_authenticate_original_bytes_and_cleanup_all_outcomes) ... ok
+2026-11-30T04:06:40.7865277Z test_27_candidate_modules_remain_inert_and_process_and_files_unchanged (__main__.D5BFiveIdentityFocused.test_27_candidate_modules_remain_inert_and_process_and_files_unchanged) ... ok
+2026-11-30T04:06:41.0701567Z test_28_public_api_and_report_are_narrow_and_frozen (__main__.D5BFiveIdentityFocused.test_28_public_api_and_report_are_narrow_and_frozen) ... ok
+2026-11-30T04:06:41.2737293Z test_29_real_cli_requires_all_isolation_flags_before_transport (__main__.D5BFiveIdentityFocused.test_29_real_cli_requires_all_isolation_flags_before_transport) ... ok
+2026-11-30T04:06:41.9014868Z test_30_real_cli_argument_and_pretransport_rejections (__main__.D5BFiveIdentityFocused.test_30_real_cli_argument_and_pretransport_rejections) ... ok
+2026-11-30T04:06:42.1033540Z test_31_real_cli_input_symlinks_hardlinks_and_executable_files_reject (__main__.D5BFiveIdentityFocused.test_31_real_cli_input_symlinks_hardlinks_and_executable_files_reject) ... ok
+2026-11-30T04:06:42.1034291Z 
+2026-11-30T04:06:42.1035226Z ----------------------------------------------------------------------
+2026-11-30T04:06:42.1035592Z Ran 31 tests in 9.664s
+2026-11-30T04:06:42.1035769Z 
+2026-11-30T04:06:42.1035852Z OK
+2026-11-30T04:06:42.1234068Z {"schema":"R03D5BFiveIdentitySourceHostV1","fiveIdentityTests":31,"fixtureClass":"FiveTemporaryCheckoutsAndRealBareRefs","privateFileTransportOnly":true,"productionHttpsReachabilityQualified":false,"productionLiveRemoteHeadsVerified":false,"candidateEntryPointsInvoked":false,"AP4CompositionVerified":false,"runnerPublicationRelationVerified":false,"executionAuthority":false,"UnityOrPlayerExecuted":false,"result":"SourceOnlyFiveIdentityObservationTestsPassed"}
+2026-11-30T04:06:42.1259733Z ##[group]Run set -euo pipefail
+2026-11-30T04:06:42.1260075Z [36;1mset -euo pipefail[0m
+2026-11-30T04:06:42.1260368Z [36;1mtool=_demo/Tools/AssemblyShadow/R03IR/D5Local[0m
+2026-11-30T04:06:42.1260787Z [36;1mpython3 -I -S -B "$tool/test_d5b_identity_configuration.py" -v 2>&1 |[0m
+2026-11-30T04:06:42.1261193Z [36;1m  tee "$RUNNER_TEMP/d5b-ap6-composition-unit-tests.log"[0m
+2026-11-30T04:06:42.1261598Z [36;1mgrep -q 'Ran 23 tests in' "$RUNNER_TEMP/d5b-ap6-composition-unit-tests.log"[0m
+2026-11-30T04:06:42.1262125Z [36;1mgrep -q '^OK$' "$RUNNER_TEMP/d5b-ap6-composition-unit-tests.log"[0m
+2026-11-30T04:06:42.1263102Z [36;1mecho '{"schema":"R03D5BIdentityConfigurationUnitSourceHostV1","compositionTests":23,"AP5StageDoubled":true,"realAP4Consumers":true,"fullFiveIdentityIntegrationVerified":false,"executionAuthority":false,"UnityOrPlayerExecuted":false,"result":"SourceOnlyCompositionUnitTestsPassed"}'[0m
+2026-11-30T04:06:42.1285765Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T04:06:42.1286140Z env:
+2026-11-30T04:06:42.1286438Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:42.1286799Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-30T04:06:42.1287200Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:42.1287550Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:42.1287900Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:42.1288297Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-30T04:06:42.1288596Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T04:06:42.1288866Z   GIT_TERMINAL_PROMPT: 0
+2026-11-30T04:06:42.1289094Z ##[endgroup]
+2026-11-30T04:06:42.3529213Z test_01_public_api_is_four_exact_inputs_and_has_no_execution_mode (__main__.D5BIdentityConfigurationComposition.test_01_public_api_is_four_exact_inputs_and_has_no_execution_mode) ... ok
+2026-11-30T04:06:42.7417809Z test_02_stage_order_preserves_raw_inputs_and_real_ap4_consumers (__main__.D5BIdentityConfigurationComposition.test_02_stage_order_preserves_raw_inputs_and_real_ap4_consumers) ... ok
+2026-11-30T04:06:42.8583062Z test_03_bad_external_pins_reject_before_helper_loading (__main__.D5BIdentityConfigurationComposition.test_03_bad_external_pins_reject_before_helper_loading) ... ok
+2026-11-30T04:06:42.9806147Z test_04_changed_raw_bytes_reject_before_stages (__main__.D5BIdentityConfigurationComposition.test_04_changed_raw_bytes_reject_before_stages) ... ok
+2026-11-30T04:06:43.1729884Z test_05_strict_json_rejects_duplicates_nonfinite_and_nonobjects (__main__.D5BIdentityConfigurationComposition.test_05_strict_json_rejects_duplicates_nonfinite_and_nonobjects) ... ok
+2026-11-30T04:06:43.6787227Z test_06_each_shared_proposal_field_must_match_before_stages (__main__.D5BIdentityConfigurationComposition.test_06_each_shared_proposal_field_must_match_before_stages) ... ok
+2026-11-30T04:06:43.8384065Z test_07_matching_arbitrary_sibling_pins_do_not_replace_the_ap1_tuple (__main__.D5BIdentityConfigurationComposition.test_07_matching_arbitrary_sibling_pins_do_not_replace_the_ap1_tuple) ... ok
+2026-11-30T04:06:44.0101977Z test_08_exact_schema_and_closed_authority_types_are_required (__main__.D5BIdentityConfigurationComposition.test_08_exact_schema_and_closed_authority_types_are_required) ... ok
+2026-11-30T04:06:44.1330763Z test_09_both_installed_helper_pins_are_checked_before_stages (__main__.D5BIdentityConfigurationComposition.test_09_both_installed_helper_pins_are_checked_before_stages) ... ok
+2026-11-30T04:06:44.2635512Z test_10_identity_rejection_preserves_child_progress_and_stops_configuration (__main__.D5BIdentityConfigurationComposition.test_10_identity_rejection_preserves_child_progress_and_stops_configuration) ... ok
+2026-11-30T04:06:44.6454899Z test_11_real_ap4_partial_consumption_survives_in_composition_rejection (__main__.D5BIdentityConfigurationComposition.test_11_real_ap4_partial_consumption_survives_in_composition_rejection) ... ok
+2026-11-30T04:06:44.9111605Z test_12_generic_child_failure_does_not_fabricate_child_observation (__main__.D5BIdentityConfigurationComposition.test_12_generic_child_failure_does_not_fabricate_child_observation) ... ok
+2026-11-30T04:06:48.1993649Z test_13_every_common_runner_field_participates_in_the_stage_comparison (__main__.D5BIdentityConfigurationComposition.test_13_every_common_runner_field_participates_in_the_stage_comparison) ... ok
+2026-11-30T04:06:48.8494185Z test_14_location_drift_and_boolean_integer_aliases_reject (__main__.D5BIdentityConfigurationComposition.test_14_location_drift_and_boolean_integer_aliases_reject) ... ok
+2026-11-30T04:06:49.2287936Z test_15_comparison_uses_ap5_final_and_ap4_preinitialization_observations (__main__.D5BIdentityConfigurationComposition.test_15_comparison_uses_ap5_final_and_ap4_preinitialization_observations) ... ok
+2026-11-30T04:06:49.6251642Z test_16_success_and_rejection_reports_are_fresh_detached_json (__main__.D5BIdentityConfigurationComposition.test_16_success_and_rejection_reports_are_fresh_detached_json) ... ok
+2026-11-30T04:06:50.2670603Z test_17_private_helpers_and_ambient_candidate_slots_are_restored (__main__.D5BIdentityConfigurationComposition.test_17_private_helpers_and_ambient_candidate_slots_are_restored) ... ok
+2026-11-30T04:06:50.5119549Z test_18_real_cli_pre_stage_denials_do_not_claim_observation (__main__.D5BIdentityConfigurationComposition.test_18_real_cli_pre_stage_denials_do_not_claim_observation) ... ok
+2026-11-30T04:06:50.8928944Z test_19_real_runner_directory_change_between_stages_rejects_comparison (__main__.D5BIdentityConfigurationComposition.test_19_real_runner_directory_change_between_stages_rejects_comparison) ... ok
+2026-11-30T04:06:51.2735266Z test_20_real_path_change_after_capture_preserves_bounded_consumer_semantics (__main__.D5BIdentityConfigurationComposition.test_20_real_path_change_after_capture_preserves_bounded_consumer_semantics) ... ok
+2026-11-30T04:06:51.4845808Z test_21_named_nonfinite_constants_in_both_proposals_reject_before_observers (__main__.D5BIdentityConfigurationComposition.test_21_named_nonfinite_constants_in_both_proposals_reject_before_observers) ... ok
+2026-11-30T04:06:51.7121340Z test_22_conversion_nonfinite_in_closure_only_and_nested_values_rejects_early (__main__.D5BIdentityConfigurationComposition.test_22_conversion_nonfinite_in_closure_only_and_nested_values_rejects_early) ... ok
+2026-11-30T04:06:52.8105404Z test_23_finite_closure_defects_remain_deferred_to_real_ap4_before_initialization (__main__.D5BIdentityConfigurationComposition.test_23_finite_closure_defects_remain_deferred_to_real_ap4_before_initialization) ... ok
+2026-11-30T04:06:52.8106051Z 
+2026-11-30T04:06:52.8106263Z ----------------------------------------------------------------------
+2026-11-30T04:06:52.8107015Z Ran 23 tests in 10.577s
+2026-11-30T04:06:52.8107153Z 
+2026-11-30T04:06:52.8107254Z OK
+2026-11-30T04:06:52.8291094Z {"schema":"R03D5BIdentityConfigurationUnitSourceHostV1","compositionTests":23,"AP5StageDoubled":true,"realAP4Consumers":true,"fullFiveIdentityIntegrationVerified":false,"executionAuthority":false,"UnityOrPlayerExecuted":false,"result":"SourceOnlyCompositionUnitTestsPassed"}
+2026-11-30T04:06:52.8366453Z ##[group]Run actions/checkout@v4
+2026-11-30T04:06:52.8366707Z with:
+2026-11-30T04:06:52.8366929Z   repository: night-outlook/hybridclr
+2026-11-30T04:06:52.8367241Z   ref: c3c232023724cbad565b85e9b2c3beea8ce2789a
+2026-11-30T04:06:52.8367549Z   path: _ap6_siblings/hybridclr
+2026-11-30T04:06:52.8367796Z   fetch-depth: 0
+2026-11-30T04:06:52.8368068Z   persist-credentials: false
+2026-11-30T04:06:52.8369957Z   token: ***
+2026-11-30T04:06:52.8370195Z   ssh-strict: true
+2026-11-30T04:06:52.8370427Z   ssh-user: git
+2026-11-30T04:06:52.8370633Z   clean: true
+2026-11-30T04:06:52.8370874Z   sparse-checkout-cone-mode: true
+2026-11-30T04:06:52.8371150Z   fetch-tags: false
+2026-11-30T04:06:52.8371399Z   show-progress: true
+2026-11-30T04:06:52.8371636Z   lfs: false
+2026-11-30T04:06:52.8371850Z   submodules: false
+2026-11-30T04:06:52.8372186Z   set-safe-directory: true
+2026-11-30T04:06:52.8372445Z   allow-unsafe-pr-checkout: false
+2026-11-30T04:06:52.8372710Z env:
+2026-11-30T04:06:52.8373070Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:52.8373462Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-30T04:06:52.8373837Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:52.8374178Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:52.8374749Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:52.8375108Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-30T04:06:52.8375426Z ##[endgroup]
+2026-11-30T04:06:52.9000389Z Syncing repository: night-outlook/hybridclr
+2026-11-30T04:06:52.9001231Z ##[group]Getting Git version info
+2026-11-30T04:06:52.9001970Z Working directory is '/home/runner/work/hybridclr_demo/hybridclr_demo/_ap6_siblings/hybridclr'
+2026-11-30T04:06:52.9005700Z [command]/usr/bin/git version
+2026-11-30T04:06:52.9033652Z git version 2.56.1
+2026-11-30T04:06:52.9049546Z ##[endgroup]
+2026-11-30T04:06:52.9059806Z Temporarily overriding HOME='/home/runner/work/_temp/f378adeb-1e33-4d4d-a49f-86c382b368c1' before making global git config changes
+2026-11-30T04:06:52.9060667Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T04:06:52.9065728Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hybridclr_demo/hybridclr_demo/_ap6_siblings/hybridclr
+2026-11-30T04:06:52.9088791Z ##[group]Initializing the repository
+2026-11-30T04:06:52.9092646Z [command]/usr/bin/git init /home/runner/work/hybridclr_demo/hybridclr_demo/_ap6_siblings/hybridclr
+2026-11-30T04:06:52.9116125Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T04:06:52.9116743Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T04:06:52.9118445Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T04:06:52.9119001Z hint: call:
+2026-11-30T04:06:52.9119285Z hint:
+2026-11-30T04:06:52.9119621Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T04:06:52.9119967Z hint:
+2026-11-30T04:06:52.9120341Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T04:06:52.9120847Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T04:06:52.9121242Z hint:
+2026-11-30T04:06:52.9121521Z hint: 	git branch -m <name>
+2026-11-30T04:06:52.9121815Z hint:
+2026-11-30T04:06:52.9122229Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T04:06:52.9123288Z Initialized empty Git repository in /home/runner/work/hybridclr_demo/hybridclr_demo/_ap6_siblings/hybridclr/.git/
+2026-11-30T04:06:52.9124428Z [command]/usr/bin/git remote add origin https://github.com/night-outlook/hybridclr
+2026-11-30T04:06:52.9146806Z ##[endgroup]
+2026-11-30T04:06:52.9147320Z ##[group]Disabling automatic garbage collection
+2026-11-30T04:06:52.9150009Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T04:06:52.9169386Z ##[endgroup]
+2026-11-30T04:06:52.9170102Z ##[group]Setting up auth
+2026-11-30T04:06:52.9174226Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T04:06:52.9195970Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T04:06:52.9364178Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T04:06:52.9391573Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T04:06:52.9564923Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T04:06:52.9587908Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T04:06:52.9733747Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T04:06:52.9790094Z ##[endgroup]
+2026-11-30T04:06:52.9790753Z ##[group]Fetching the repository
+2026-11-30T04:06:52.9796423Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-11-30T04:06:54.7426131Z From https://github.com/night-outlook/hybridclr
+2026-11-30T04:06:54.7426879Z  * [new branch]      codex/assembly-shadow-h1-count-repro -> origin/codex/assembly-shadow-h1-count-repro
+2026-11-30T04:06:54.7427641Z  * [new branch]      codex/assembly-shadow-m07 -> origin/codex/assembly-shadow-m07
+2026-11-30T04:06:54.7428237Z  * [new branch]      codex/assembly-shadow-r01b -> origin/codex/assembly-shadow-r01b
+2026-11-30T04:06:54.7428931Z  * [new branch]      codex/assembly-shadow-r01b-h1 -> origin/codex/assembly-shadow-r01b-h1
+2026-11-30T04:06:54.7429830Z  * [new branch]      codex/assembly-shadow-smoke-20261020-primary-bootstrap-7fc6 -> origin/codex/assembly-shadow-smoke-20261020-primary-bootstrap-7fc6
+2026-11-30T04:06:54.7430921Z  * [new branch]      codex/assembly-shadow-smoke-20261022-owner-bootstrap-e4d739 -> origin/codex/assembly-shadow-smoke-20261022-owner-bootstrap-e4d739
+2026-11-30T04:06:54.7431939Z  * [new branch]      codex/assembly-shadow-smoke-20261026-primary-role-bb91 -> origin/codex/assembly-shadow-smoke-20261026-primary-role-bb91
+2026-11-30T04:06:54.7432837Z  * [new branch]      codex/assembly-shadow-smoke-20261029-owner-bootstrap-f78c21 -> origin/codex/assembly-shadow-smoke-20261029-owner-bootstrap-f78c21
+2026-11-30T04:06:54.7433699Z  * [new branch]      codex/assembly-shadow-smoke-20261102-primary-bootstrap-51b8 -> origin/codex/assembly-shadow-smoke-20261102-primary-bootstrap-51b8
+2026-11-30T04:06:54.7434683Z  * [new branch]      codex/assembly-shadow-smoke-20261103-role-bootstrap-6fca -> origin/codex/assembly-shadow-smoke-20261103-role-bootstrap-6fca
+2026-11-30T04:06:54.7435509Z  * [new branch]      codex/assembly-shadow-smoke-20261105-primary-owner-9b1e60 -> origin/codex/assembly-shadow-smoke-20261105-primary-owner-9b1e60
+2026-11-30T04:06:54.7436292Z  * [new branch]      codex/assembly-shadow-smoke-20261107-owner-bootstrap-2d7a91 -> origin/codex/assembly-shadow-smoke-20261107-owner-bootstrap-2d7a91
+2026-11-30T04:06:54.7437113Z  * [new branch]      codex/assembly-shadow-smoke-20261109-owner-role-e5f91c -> origin/codex/assembly-shadow-smoke-20261109-owner-role-e5f91c
+2026-11-30T04:06:54.7437979Z  * [new branch]      codex/assembly-shadow-smoke-20261109-primary-owner-81a42d -> origin/codex/assembly-shadow-smoke-20261109-primary-owner-81a42d
+2026-11-30T04:06:54.7438794Z  * [new branch]      codex/assembly-shadow-smoke-20261111-role-bootstrap-cc4d7b -> origin/codex/assembly-shadow-smoke-20261111-role-bootstrap-cc4d7b
+2026-11-30T04:06:54.7439751Z  * [new branch]      codex/assembly-shadow-smoke-20261112-owner-bootstrap-c7b42d -> origin/codex/assembly-shadow-smoke-20261112-owner-bootstrap-c7b42d
+2026-11-30T04:06:54.7440593Z  * [new branch]      codex/assembly-shadow-smoke-20261113-primary-bootstrap-62ed -> origin/codex/assembly-shadow-smoke-20261113-primary-bootstrap-62ed
+2026-11-30T04:06:54.7441390Z  * [new branch]      codex/assembly-shadow-smoke-20261116-primary-role-c8f2e4 -> origin/codex/assembly-shadow-smoke-20261116-primary-role-c8f2e4
+2026-11-30T04:06:54.7442153Z  * [new branch]      codex/assembly-shadow-smoke-20261117-primary-owner-a6f29e -> origin/codex/assembly-shadow-smoke-20261117-primary-owner-a6f29e
+2026-11-30T04:06:54.7442951Z  * [new branch]      codex/assembly-shadow-smoke-20261118-primary-owner-b6c914 -> origin/codex/assembly-shadow-smoke-20261118-primary-owner-b6c914
+2026-11-30T04:06:54.7443747Z  * [new branch]      codex/assembly-shadow-smoke-20261122-primary-owner-72b9a6 -> origin/codex/assembly-shadow-smoke-20261122-primary-owner-72b9a6
+2026-11-30T04:06:54.7444795Z  * [new branch]      codex/assembly-shadow-smoke-20261124-primary-bootstrap-27a6d4 -> origin/codex/assembly-shadow-smoke-20261124-primary-bootstrap-27a6d4
+2026-11-30T04:06:54.7445613Z  * [new branch]      codex/assembly-shadow-smoke-20261124-primary-owner-3f8d21 -> origin/codex/assembly-shadow-smoke-20261124-primary-owner-3f8d21
+2026-11-30T04:06:54.7446361Z  * [new branch]      codex/assembly-shadow-smoke-20261125-primary-r5-a6fad0 -> origin/codex/assembly-shadow-smoke-20261125-primary-r5-a6fad0
+2026-11-30T04:06:54.7447046Z  * [new branch]      codex/connector-smoke-20260920-1947-pio -> origin/codex/connector-smoke-20260920-1947-pio
+2026-11-30T04:06:54.7447653Z  * [new branch]      codex/connector-smoke-20260925-pio-7f6d2a91 -> origin/codex/connector-smoke-20260925-pio-7f6d2a91
+2026-11-30T04:06:54.7448276Z  * [new branch]      codex/connector-smoke-20261006-primary-r03 -> origin/codex/connector-smoke-20261006-primary-r03
+2026-11-30T04:06:54.7448923Z  * [new branch]      codex/connector-smoke-20261009-primary-owner-6c48 -> origin/codex/connector-smoke-20261009-primary-owner-6c48
+2026-11-30T04:06:54.7449556Z  * [new branch]      codex/connector-smoke-primary-20260923-a -> origin/codex/connector-smoke-primary-20260923-a
+2026-11-30T04:06:54.7450196Z  * [new branch]      codex/connector-smoke-primary-20261015-6c928f -> origin/codex/connector-smoke-primary-20261015-6c928f
+2026-11-30T04:06:54.7450834Z  * [new branch]      codex/connector-smoke-r03-20260930-0054 -> origin/codex/connector-smoke-r03-20260930-0054
+2026-11-30T04:06:54.7451421Z  * [new branch]      codex/connector-smoke-r03-handoff-20260930-0717 -> origin/codex/connector-smoke-r03-handoff-20260930-0717
+2026-11-30T04:06:54.7452122Z  * [new branch]      codex/connector-smoke-r03-ir-20261008-resume-843ada13 -> origin/codex/connector-smoke-r03-ir-20261008-resume-843ada13
+2026-11-30T04:06:54.7452902Z  * [new branch]      codex/connector-smoke-r03-ir-fixture-20261009-2bc10701 -> origin/codex/connector-smoke-r03-ir-fixture-20261009-2bc10701
+2026-11-30T04:06:54.7453581Z  * [new branch]      codex/connector-smoke-r03-ln-20261005-2030 -> origin/codex/connector-smoke-r03-ln-20261005-2030
+2026-11-30T04:06:54.7454235Z  * [new branch]      codex/connector-smoke-r03-ln-20261005-final -> origin/codex/connector-smoke-r03-ln-20261005-final
+2026-11-30T04:06:54.7455100Z  * [new branch]      codex/connector-smoke-r03-lo-20261006-0917-5c8f -> origin/codex/connector-smoke-r03-lo-20261006-0917-5c8f
+2026-11-30T04:06:54.7455774Z  * [new branch]      codex/connector-smoke-r03-lo-20261006-8a2c6f91 -> origin/codex/connector-smoke-r03-lo-20261006-8a2c6f91
+2026-11-30T04:06:54.7456396Z  * [new branch]      codex/connector-smoke-r03-lo-20261006-g7c4 -> origin/codex/connector-smoke-r03-lo-20261006-g7c4
+2026-11-30T04:06:54.7456964Z  * [new branch]      codex/connector-smoke-r03-runtime-f -> origin/codex/connector-smoke-r03-runtime-f
+2026-11-30T04:06:54.7457604Z  * [new branch]      codex/owner-connector-smoke-20261019-346e8a -> origin/codex/owner-connector-smoke-20261019-346e8a
+2026-11-30T04:06:54.7458238Z  * [new branch]      codex/pio-connector-smoke-20261015-2036 -> origin/codex/pio-connector-smoke-20261015-2036
+2026-11-30T04:06:54.7458818Z  * [new branch]      codex/r02-preparation-20260926-d248 -> origin/codex/r02-preparation-20260926-d248
+2026-11-30T04:06:54.7459364Z  * [new branch]      codex/smoke-r03-start-20260930-0624-b84e -> origin/codex/smoke-r03-start-20260930-0624-b84e
+2026-11-30T04:06:54.7460036Z  * [new branch]      codex/transport-smoke-20260920-bootstrap -> origin/codex/transport-smoke-20260920-bootstrap
+2026-11-30T04:06:54.7460613Z  * [new branch]      main       -> origin/main
+2026-11-30T04:06:54.7461103Z  * [new tag]         assembly-shadow-m07-unity-assets -> assembly-shadow-m07-unity-assets
+2026-11-30T04:06:54.7462218Z [command]/usr/bin/git rev-parse --verify --quiet c3c232023724cbad565b85e9b2c3beea8ce2789a^{object}
+2026-11-30T04:06:54.7462626Z c3c232023724cbad565b85e9b2c3beea8ce2789a
+2026-11-30T04:06:54.7476606Z ##[endgroup]
+2026-11-30T04:06:54.7477107Z ##[group]Determining the checkout info
+2026-11-30T04:06:54.7477685Z ##[endgroup]
+2026-11-30T04:06:54.7481178Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T04:06:54.7512848Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T04:06:54.7536433Z ##[group]Checking out the ref
+2026-11-30T04:06:54.7539107Z [command]/usr/bin/git checkout --progress --force c3c232023724cbad565b85e9b2c3beea8ce2789a
+2026-11-30T04:06:54.7643412Z Note: switching to 'c3c232023724cbad565b85e9b2c3beea8ce2789a'.
+2026-11-30T04:06:54.7643653Z 
+2026-11-30T04:06:54.7643852Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-30T04:06:54.7644393Z changes and commit them, and you can discard any commits you make in this
+2026-11-30T04:06:54.7645189Z state without impacting any branches by switching back to a branch.
+2026-11-30T04:06:54.7645549Z 
+2026-11-30T04:06:54.7645770Z If you want to create a new branch to retain commits you create, you may
+2026-11-30T04:06:54.7646444Z do so (now or later) by using -c with the switch command. Example:
+2026-11-30T04:06:54.7646706Z 
+2026-11-30T04:06:54.7646875Z   git switch -c <new-branch-name>
+2026-11-30T04:06:54.7647098Z 
+2026-11-30T04:06:54.7647275Z Or undo this operation with:
+2026-11-30T04:06:54.7647515Z 
+2026-11-30T04:06:54.7647622Z   git switch -
+2026-11-30T04:06:54.7647808Z 
+2026-11-30T04:06:54.7648076Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-30T04:06:54.7648449Z 
+2026-11-30T04:06:54.7648776Z HEAD is now at c3c2320 feat(r03-b2-d3): observe Codec attempt and Runtime group publication
+2026-11-30T04:06:54.7650339Z ##[endgroup]
+2026-11-30T04:06:54.7674960Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T04:06:54.7693270Z c3c232023724cbad565b85e9b2c3beea8ce2789a
+2026-11-30T04:06:54.7700333Z ##[group]Removing auth
+2026-11-30T04:06:54.7702208Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T04:06:54.7724645Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T04:06:54.7873022Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T04:06:54.7890428Z http.https://github.com/.extraheader
+2026-11-30T04:06:54.7895237Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-30T04:06:54.7919325Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T04:06:54.8064383Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T04:06:54.8088287Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T04:06:54.8230207Z ##[endgroup]
+2026-11-30T04:06:54.8346914Z ##[group]Run actions/checkout@v4
+2026-11-30T04:06:54.8347205Z with:
+2026-11-30T04:06:54.8347450Z   repository: night-outlook/hybridclr_unity
+2026-11-30T04:06:54.8347757Z   ref: 948c0e3b4f8891481301770115e8ba4945eea6de
+2026-11-30T04:06:54.8348061Z   path: _ap6_siblings/hybridclr_unity
+2026-11-30T04:06:54.8348348Z   fetch-depth: 0
+2026-11-30T04:06:54.8348591Z   persist-credentials: false
+2026-11-30T04:06:54.8350520Z   token: ***
+2026-11-30T04:06:54.8350744Z   ssh-strict: true
+2026-11-30T04:06:54.8350978Z   ssh-user: git
+2026-11-30T04:06:54.8351173Z   clean: true
+2026-11-30T04:06:54.8351455Z   sparse-checkout-cone-mode: true
+2026-11-30T04:06:54.8351714Z   fetch-tags: false
+2026-11-30T04:06:54.8351942Z   show-progress: true
+2026-11-30T04:06:54.8352176Z   lfs: false
+2026-11-30T04:06:54.8352368Z   submodules: false
+2026-11-30T04:06:54.8352611Z   set-safe-directory: true
+2026-11-30T04:06:54.8352866Z   allow-unsafe-pr-checkout: false
+2026-11-30T04:06:54.8353109Z env:
+2026-11-30T04:06:54.8353614Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:54.8353997Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-30T04:06:54.8354391Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:54.8354916Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:54.8355299Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:54.8355639Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-30T04:06:54.8355931Z ##[endgroup]
+2026-11-30T04:06:54.8967801Z Syncing repository: night-outlook/hybridclr_unity
+2026-11-30T04:06:54.8981910Z ##[group]Getting Git version info
+2026-11-30T04:06:54.8982826Z Working directory is '/home/runner/work/hybridclr_demo/hybridclr_demo/_ap6_siblings/hybridclr_unity'
+2026-11-30T04:06:54.9001266Z [command]/usr/bin/git version
+2026-11-30T04:06:54.9059943Z git version 2.56.1
+2026-11-30T04:06:54.9072771Z ##[endgroup]
+2026-11-30T04:06:54.9081776Z Temporarily overriding HOME='/home/runner/work/_temp/60261166-9b3b-41ed-b106-d873b1175b2b' before making global git config changes
+2026-11-30T04:06:54.9082800Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T04:06:54.9085003Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hybridclr_demo/hybridclr_demo/_ap6_siblings/hybridclr_unity
+2026-11-30T04:06:54.9105590Z ##[group]Initializing the repository
+2026-11-30T04:06:54.9108882Z [command]/usr/bin/git init /home/runner/work/hybridclr_demo/hybridclr_demo/_ap6_siblings/hybridclr_unity
+2026-11-30T04:06:54.9131524Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T04:06:54.9132433Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T04:06:54.9135747Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T04:06:54.9137338Z hint: call:
+2026-11-30T04:06:54.9137872Z hint:
+2026-11-30T04:06:54.9138539Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T04:06:54.9139089Z hint:
+2026-11-30T04:06:54.9139458Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T04:06:54.9140142Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T04:06:54.9140683Z hint:
+2026-11-30T04:06:54.9141173Z hint: 	git branch -m <name>
+2026-11-30T04:06:54.9141608Z hint:
+2026-11-30T04:06:54.9142190Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T04:06:54.9143128Z Initialized empty Git repository in /home/runner/work/hybridclr_demo/hybridclr_demo/_ap6_siblings/hybridclr_unity/.git/
+2026-11-30T04:06:54.9144989Z [command]/usr/bin/git remote add origin https://github.com/night-outlook/hybridclr_unity
+2026-11-30T04:06:54.9157964Z ##[endgroup]
+2026-11-30T04:06:54.9158511Z ##[group]Disabling automatic garbage collection
+2026-11-30T04:06:54.9161117Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T04:06:54.9181149Z ##[endgroup]
+2026-11-30T04:06:54.9181638Z ##[group]Setting up auth
+2026-11-30T04:06:54.9186239Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T04:06:54.9207325Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T04:06:54.9412394Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T04:06:54.9435442Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T04:06:54.9597419Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T04:06:54.9622067Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T04:06:54.9826306Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T04:06:54.9853474Z ##[endgroup]
+2026-11-30T04:06:54.9853981Z ##[group]Fetching the repository
+2026-11-30T04:06:54.9861731Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-11-30T04:06:55.9205793Z From https://github.com/night-outlook/hybridclr_unity
+2026-11-30T04:06:55.9206441Z  * [new branch]      codex/assembly-shadow-m07 -> origin/codex/assembly-shadow-m07
+2026-11-30T04:06:55.9206901Z  * [new branch]      codex/assembly-shadow-r01b -> origin/codex/assembly-shadow-r01b
+2026-11-30T04:06:55.9207388Z  * [new branch]      codex/assembly-shadow-r01b-h1 -> origin/codex/assembly-shadow-r01b-h1
+2026-11-30T04:06:55.9208182Z  * [new branch]      codex/assembly-shadow-smoke-20261020-primary-bootstrap-7fc6 -> origin/codex/assembly-shadow-smoke-20261020-primary-bootstrap-7fc6
+2026-11-30T04:06:55.9209123Z  * [new branch]      codex/assembly-shadow-smoke-20261022-owner-bootstrap-e4d739 -> origin/codex/assembly-shadow-smoke-20261022-owner-bootstrap-e4d739
+2026-11-30T04:06:55.9209904Z  * [new branch]      codex/assembly-shadow-smoke-20261026-primary-role-bb91 -> origin/codex/assembly-shadow-smoke-20261026-primary-role-bb91
+2026-11-30T04:06:55.9210678Z  * [new branch]      codex/assembly-shadow-smoke-20261029-owner-bootstrap-f78c21 -> origin/codex/assembly-shadow-smoke-20261029-owner-bootstrap-f78c21
+2026-11-30T04:06:55.9211493Z  * [new branch]      codex/assembly-shadow-smoke-20261102-primary-bootstrap-51b8 -> origin/codex/assembly-shadow-smoke-20261102-primary-bootstrap-51b8
+2026-11-30T04:06:55.9212287Z  * [new branch]      codex/assembly-shadow-smoke-20261103-role-bootstrap-6fca -> origin/codex/assembly-shadow-smoke-20261103-role-bootstrap-6fca
+2026-11-30T04:06:55.9213057Z  * [new branch]      codex/assembly-shadow-smoke-20261105-primary-owner-9b1e60 -> origin/codex/assembly-shadow-smoke-20261105-primary-owner-9b1e60
+2026-11-30T04:06:55.9213867Z  * [new branch]      codex/assembly-shadow-smoke-20261107-owner-bootstrap-2d7a91 -> origin/codex/assembly-shadow-smoke-20261107-owner-bootstrap-2d7a91
+2026-11-30T04:06:55.9214865Z  * [new branch]      codex/assembly-shadow-smoke-20261109-owner-role-e5f91c -> origin/codex/assembly-shadow-smoke-20261109-owner-role-e5f91c
+2026-11-30T04:06:55.9215777Z  * [new branch]      codex/assembly-shadow-smoke-20261109-primary-owner-81a42d -> origin/codex/assembly-shadow-smoke-20261109-primary-owner-81a42d
+2026-11-30T04:06:55.9216566Z  * [new branch]      codex/assembly-shadow-smoke-20261111-role-bootstrap-cc4d7b -> origin/codex/assembly-shadow-smoke-20261111-role-bootstrap-cc4d7b
+2026-11-30T04:06:55.9217349Z  * [new branch]      codex/assembly-shadow-smoke-20261112-owner-bootstrap-c7b42d -> origin/codex/assembly-shadow-smoke-20261112-owner-bootstrap-c7b42d
+2026-11-30T04:06:55.9218306Z  * [new branch]      codex/assembly-shadow-smoke-20261113-primary-bootstrap-62ed -> origin/codex/assembly-shadow-smoke-20261113-primary-bootstrap-62ed
+2026-11-30T04:06:55.9219085Z  * [new branch]      codex/assembly-shadow-smoke-20261116-primary-role-c8f2e4 -> origin/codex/assembly-shadow-smoke-20261116-primary-role-c8f2e4
+2026-11-30T04:06:55.9219999Z  * [new branch]      codex/assembly-shadow-smoke-20261117-primary-owner-a6f29e -> origin/codex/assembly-shadow-smoke-20261117-primary-owner-a6f29e
+2026-11-30T04:06:55.9220778Z  * [new branch]      codex/assembly-shadow-smoke-20261118-primary-owner-b6c914 -> origin/codex/assembly-shadow-smoke-20261118-primary-owner-b6c914
+2026-11-30T04:06:55.9221594Z  * [new branch]      codex/assembly-shadow-smoke-20261122-primary-owner-72b9a6 -> origin/codex/assembly-shadow-smoke-20261122-primary-owner-72b9a6
+2026-11-30T04:06:55.9222454Z  * [new branch]      codex/assembly-shadow-smoke-20261124-primary-bootstrap-27a6d4 -> origin/codex/assembly-shadow-smoke-20261124-primary-bootstrap-27a6d4
+2026-11-30T04:06:55.9223385Z  * [new branch]      codex/assembly-shadow-smoke-20261124-primary-owner-3f8d21 -> origin/codex/assembly-shadow-smoke-20261124-primary-owner-3f8d21
+2026-11-30T04:06:55.9224176Z  * [new branch]      codex/assembly-shadow-smoke-20261125-primary-r5-a6fad0 -> origin/codex/assembly-shadow-smoke-20261125-primary-r5-a6fad0
+2026-11-30T04:06:55.9225042Z  * [new branch]      codex/connector-smoke-20260920-1947-pio -> origin/codex/connector-smoke-20260920-1947-pio
+2026-11-30T04:06:55.9225671Z  * [new branch]      codex/connector-smoke-20260925-pio-7f6d2a91 -> origin/codex/connector-smoke-20260925-pio-7f6d2a91
+2026-11-30T04:06:55.9226351Z  * [new branch]      codex/connector-smoke-20261006-primary-r03 -> origin/codex/connector-smoke-20261006-primary-r03
+2026-11-30T04:06:55.9227028Z  * [new branch]      codex/connector-smoke-20261009-primary-owner-6c48 -> origin/codex/connector-smoke-20261009-primary-owner-6c48
+2026-11-30T04:06:55.9227705Z  * [new branch]      codex/connector-smoke-primary-20260923-a -> origin/codex/connector-smoke-primary-20260923-a
+2026-11-30T04:06:55.9228366Z  * [new branch]      codex/connector-smoke-primary-20261015-6c928f -> origin/codex/connector-smoke-primary-20261015-6c928f
+2026-11-30T04:06:55.9229016Z  * [new branch]      codex/connector-smoke-r02-f-20260927-3a8c -> origin/codex/connector-smoke-r02-f-20260927-3a8c
+2026-11-30T04:06:55.9229604Z  * [new branch]      codex/connector-smoke-r03-20260930-0054 -> origin/codex/connector-smoke-r03-20260930-0054
+2026-11-30T04:06:55.9230303Z  * [new branch]      codex/connector-smoke-r03-completion-20261002 -> origin/codex/connector-smoke-r03-completion-20261002
+2026-11-30T04:06:55.9230958Z  * [new branch]      codex/connector-smoke-r03-handoff-20260930-0717 -> origin/codex/connector-smoke-r03-handoff-20260930-0717
+2026-11-30T04:06:55.9231678Z  * [new branch]      codex/connector-smoke-r03-ir-20261008-resume-843ada13 -> origin/codex/connector-smoke-r03-ir-20261008-resume-843ada13
+2026-11-30T04:06:55.9232455Z  * [new branch]      codex/connector-smoke-r03-ir-fixture-20261009-2bc10701 -> origin/codex/connector-smoke-r03-ir-fixture-20261009-2bc10701
+2026-11-30T04:06:55.9233113Z  * [new branch]      codex/connector-smoke-r03-li-20261003 -> origin/codex/connector-smoke-r03-li-20261003
+2026-11-30T04:06:55.9233747Z  * [new branch]      codex/connector-smoke-r03-li-20261003-1010 -> origin/codex/connector-smoke-r03-li-20261003-1010
+2026-11-30T04:06:55.9234330Z  * [new branch]      codex/connector-smoke-r03-lm-20261005-0445 -> origin/codex/connector-smoke-r03-lm-20261005-0445
+2026-11-30T04:06:55.9235081Z  * [new branch]      codex/connector-smoke-r03-lm-resolution-v1 -> origin/codex/connector-smoke-r03-lm-resolution-v1
+2026-11-30T04:06:55.9235683Z  * [new branch]      codex/connector-smoke-r03-lm-resume-f413aaf -> origin/codex/connector-smoke-r03-lm-resume-f413aaf
+2026-11-30T04:06:55.9236312Z  * [new branch]      codex/connector-smoke-r03-ln-20261005-1620 -> origin/codex/connector-smoke-r03-ln-20261005-1620
+2026-11-30T04:06:55.9237108Z  * [new branch]      codex/connector-smoke-r03-ln-20261005-2030 -> origin/codex/connector-smoke-r03-ln-20261005-2030
+2026-11-30T04:06:55.9237733Z  * [new branch]      codex/connector-smoke-r03-ln-20261005-final -> origin/codex/connector-smoke-r03-ln-20261005-final
+2026-11-30T04:06:55.9238390Z  * [new branch]      codex/connector-smoke-r03-lo-20261006-0917-5c8f -> origin/codex/connector-smoke-r03-lo-20261006-0917-5c8f
+2026-11-30T04:06:55.9239068Z  * [new branch]      codex/connector-smoke-r03-lo-20261006-8a2c6f91 -> origin/codex/connector-smoke-r03-lo-20261006-8a2c6f91
+2026-11-30T04:06:55.9239746Z  * [new branch]      codex/connector-smoke-r03-lo-20261006-g7c4 -> origin/codex/connector-smoke-r03-lo-20261006-g7c4
+2026-11-30T04:06:55.9240350Z  * [new branch]      codex/owner-connector-smoke-20261019-346e8a -> origin/codex/owner-connector-smoke-20261019-346e8a
+2026-11-30T04:06:55.9240955Z  * [new branch]      codex/pio-connector-smoke-20261015-2036 -> origin/codex/pio-connector-smoke-20261015-2036
+2026-11-30T04:06:55.9241539Z  * [new branch]      codex/r02-preparation-20260926-d248 -> origin/codex/r02-preparation-20260926-d248
+2026-11-30T04:06:55.9242119Z  * [new branch]      codex/smoke-r03-start-20260930-0624-b84e -> origin/codex/smoke-r03-start-20260930-0624-b84e
+2026-11-30T04:06:55.9242699Z  * [new branch]      codex/transport-smoke-20260920-bootstrap -> origin/codex/transport-smoke-20260920-bootstrap
+2026-11-30T04:06:55.9243138Z  * [new branch]      main       -> origin/main
+2026-11-30T04:06:55.9243545Z  * [new tag]         assembly-shadow-m07-unity-assets -> assembly-shadow-m07-unity-assets
+2026-11-30T04:06:55.9363935Z [command]/usr/bin/git rev-parse --verify --quiet 948c0e3b4f8891481301770115e8ba4945eea6de^{object}
+2026-11-30T04:06:55.9364363Z 948c0e3b4f8891481301770115e8ba4945eea6de
+2026-11-30T04:06:55.9365176Z ##[endgroup]
+2026-11-30T04:06:55.9365669Z ##[group]Determining the checkout info
+2026-11-30T04:06:55.9366234Z ##[endgroup]
+2026-11-30T04:06:55.9366539Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T04:06:55.9367292Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T04:06:55.9367931Z ##[group]Checking out the ref
+2026-11-30T04:06:55.9368219Z [command]/usr/bin/git checkout --progress --force 948c0e3b4f8891481301770115e8ba4945eea6de
+2026-11-30T04:06:55.9657699Z Note: switching to '948c0e3b4f8891481301770115e8ba4945eea6de'.
+2026-11-30T04:06:55.9657972Z 
+2026-11-30T04:06:55.9658188Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-30T04:06:55.9658582Z changes and commit them, and you can discard any commits you make in this
+2026-11-30T04:06:55.9658908Z state without impacting any branches by switching back to a branch.
+2026-11-30T04:06:55.9659165Z 
+2026-11-30T04:06:55.9659297Z If you want to create a new branch to retain commits you create, you may
+2026-11-30T04:06:55.9659665Z do so (now or later) by using -c with the switch command. Example:
+2026-11-30T04:06:55.9659871Z 
+2026-11-30T04:06:55.9659969Z   git switch -c <new-branch-name>
+2026-11-30T04:06:55.9660105Z 
+2026-11-30T04:06:55.9660187Z Or undo this operation with:
+2026-11-30T04:06:55.9660298Z 
+2026-11-30T04:06:55.9660360Z   git switch -
+2026-11-30T04:06:55.9660439Z 
+2026-11-30T04:06:55.9660608Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-30T04:06:55.9660842Z 
+2026-11-30T04:06:55.9661031Z HEAD is now at 948c0e3 fix(r03): revalidate metadata in an equivalent captured resolution domain
+2026-11-30T04:06:55.9662012Z ##[endgroup]
+2026-11-30T04:06:55.9690156Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T04:06:55.9707793Z 948c0e3b4f8891481301770115e8ba4945eea6de
+2026-11-30T04:06:55.9717073Z ##[group]Removing auth
+2026-11-30T04:06:55.9717369Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T04:06:55.9739034Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T04:06:55.9890032Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T04:06:55.9906627Z http.https://github.com/.extraheader
+2026-11-30T04:06:55.9911450Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-30T04:06:55.9934003Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T04:06:56.0080318Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T04:06:56.0103232Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T04:06:56.0244671Z ##[endgroup]
+2026-11-30T04:06:56.0346576Z ##[group]Run actions/checkout@v4
+2026-11-30T04:06:56.0346777Z with:
+2026-11-30T04:06:56.0346944Z   repository: night-outlook/il2cpp_plus
+2026-11-30T04:06:56.0347251Z   ref: 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3
+2026-11-30T04:06:56.0347476Z   path: _ap6_siblings/il2cpp_plus
+2026-11-30T04:06:56.0347664Z   fetch-depth: 0
+2026-11-30T04:06:56.0347828Z   persist-credentials: false
+2026-11-30T04:06:56.0349616Z   token: ***
+2026-11-30T04:06:56.0349763Z   ssh-strict: true
+2026-11-30T04:06:56.0349914Z   ssh-user: git
+2026-11-30T04:06:56.0350061Z   clean: true
+2026-11-30T04:06:56.0350223Z   sparse-checkout-cone-mode: true
+2026-11-30T04:06:56.0350409Z   fetch-tags: false
+2026-11-30T04:06:56.0350565Z   show-progress: true
+2026-11-30T04:06:56.0350720Z   lfs: false
+2026-11-30T04:06:56.0350859Z   submodules: false
+2026-11-30T04:06:56.0351016Z   set-safe-directory: true
+2026-11-30T04:06:56.0351203Z   allow-unsafe-pr-checkout: false
+2026-11-30T04:06:56.0351381Z env:
+2026-11-30T04:06:56.0351616Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:56.0351933Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-30T04:06:56.0352247Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:56.0352523Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:56.0352802Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:56.0353088Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-30T04:06:56.0353323Z ##[endgroup]
+2026-11-30T04:06:56.0990980Z Syncing repository: night-outlook/il2cpp_plus
+2026-11-30T04:06:56.0991453Z ##[group]Getting Git version info
+2026-11-30T04:06:56.0991792Z Working directory is '/home/runner/work/hybridclr_demo/hybridclr_demo/_ap6_siblings/il2cpp_plus'
+2026-11-30T04:06:56.1011637Z [command]/usr/bin/git version
+2026-11-30T04:06:56.1037642Z git version 2.56.1
+2026-11-30T04:06:56.1049635Z ##[endgroup]
+2026-11-30T04:06:56.1058614Z Temporarily overriding HOME='/home/runner/work/_temp/c608c455-8adf-410b-9a00-558f0422b6aa' before making global git config changes
+2026-11-30T04:06:56.1059621Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T04:06:56.1062292Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hybridclr_demo/hybridclr_demo/_ap6_siblings/il2cpp_plus
+2026-11-30T04:06:56.1083480Z ##[group]Initializing the repository
+2026-11-30T04:06:56.1086709Z [command]/usr/bin/git init /home/runner/work/hybridclr_demo/hybridclr_demo/_ap6_siblings/il2cpp_plus
+2026-11-30T04:06:56.1108756Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T04:06:56.1109412Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T04:06:56.1110397Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T04:06:56.1110850Z hint: call:
+2026-11-30T04:06:56.1111049Z hint:
+2026-11-30T04:06:56.1111352Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T04:06:56.1111663Z hint:
+2026-11-30T04:06:56.1111960Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T04:06:56.1112456Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T04:06:56.1112835Z hint:
+2026-11-30T04:06:56.1113045Z hint: 	git branch -m <name>
+2026-11-30T04:06:56.1113282Z hint:
+2026-11-30T04:06:56.1113607Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T04:06:56.1114318Z Initialized empty Git repository in /home/runner/work/hybridclr_demo/hybridclr_demo/_ap6_siblings/il2cpp_plus/.git/
+2026-11-30T04:06:56.1118183Z [command]/usr/bin/git remote add origin https://github.com/night-outlook/il2cpp_plus
+2026-11-30T04:06:56.1140011Z ##[endgroup]
+2026-11-30T04:06:56.1140387Z ##[group]Disabling automatic garbage collection
+2026-11-30T04:06:56.1144378Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T04:06:56.1165789Z ##[endgroup]
+2026-11-30T04:06:56.1166299Z ##[group]Setting up auth
+2026-11-30T04:06:56.1172945Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T04:06:56.1196015Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T04:06:56.1374623Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T04:06:56.1416571Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T04:06:56.1635966Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T04:06:56.1675932Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T04:06:56.1848497Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T04:06:56.1874818Z ##[endgroup]
+2026-11-30T04:06:56.1875262Z ##[group]Fetching the repository
+2026-11-30T04:06:56.1881668Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-11-30T04:06:57.1994111Z From https://github.com/night-outlook/il2cpp_plus
+2026-11-30T04:06:57.1994599Z  * [new branch]      2019-1.0             -> origin/2019-1.0
+2026-11-30T04:06:57.1994903Z  * [new branch]      2019-main            -> origin/2019-main
+2026-11-30T04:06:57.1995280Z  * [new branch]      2019.4.40            -> origin/2019.4.40
+2026-11-30T04:06:57.1995624Z  * [new branch]      2020-1.0             -> origin/2020-1.0
+2026-11-30T04:06:57.1995942Z  * [new branch]      2020-3.x             -> origin/2020-3.x
+2026-11-30T04:06:57.1996299Z  * [new branch]      2020-main            -> origin/2020-main
+2026-11-30T04:06:57.1996603Z  * [new branch]      2020.3.33            -> origin/2020.3.33
+2026-11-30T04:06:57.1996889Z  * [new branch]      2021-1.0             -> origin/2021-1.0
+2026-11-30T04:06:57.1997186Z  * [new branch]      2021-3.x             -> origin/2021-3.x
+2026-11-30T04:06:57.1997481Z  * [new branch]      2021-main            -> origin/2021-main
+2026-11-30T04:06:57.1997783Z  * [new branch]      2021.3.1             -> origin/2021.3.1
+2026-11-30T04:06:57.1998066Z  * [new branch]      2022-3.x             -> origin/2022-3.x
+2026-11-30T04:06:57.1998352Z  * [new branch]      2022-main            -> origin/2022-main
+2026-11-30T04:06:57.1998694Z  * [new branch]      2022-main-tuanjie    -> origin/2022-main-tuanjie
+2026-11-30T04:06:57.1999050Z  * [new branch]      2023-main            -> origin/2023-main
+2026-11-30T04:06:57.1999367Z  * [new branch]      6000-main            -> origin/6000-main
+2026-11-30T04:06:57.1999739Z  * [new branch]      6000.3.x-main        -> origin/6000.3.x-main
+2026-11-30T04:06:57.2000097Z  * [new branch]      6000.5.x-main        -> origin/6000.5.x-main
+2026-11-30T04:06:57.2000503Z  * [new branch]      codex/assembly-shadow-m07 -> origin/codex/assembly-shadow-m07
+2026-11-30T04:06:57.2000983Z  * [new branch]      codex/assembly-shadow-r01b -> origin/codex/assembly-shadow-r01b
+2026-11-30T04:06:57.2001383Z  * [new branch]      codex/assembly-shadow-r01b-h1 -> origin/codex/assembly-shadow-r01b-h1
+2026-11-30T04:06:57.2001977Z  * [new branch]      codex/assembly-shadow-smoke-20261020-primary-bootstrap-7fc6 -> origin/codex/assembly-shadow-smoke-20261020-primary-bootstrap-7fc6
+2026-11-30T04:06:57.2002737Z  * [new branch]      codex/assembly-shadow-smoke-20261022-owner-bootstrap-e4d739 -> origin/codex/assembly-shadow-smoke-20261022-owner-bootstrap-e4d739
+2026-11-30T04:06:57.2003582Z  * [new branch]      codex/assembly-shadow-smoke-20261026-primary-role-bb91 -> origin/codex/assembly-shadow-smoke-20261026-primary-role-bb91
+2026-11-30T04:06:57.2004721Z  * [new branch]      codex/assembly-shadow-smoke-20261029-owner-bootstrap-f78c21 -> origin/codex/assembly-shadow-smoke-20261029-owner-bootstrap-f78c21
+2026-11-30T04:06:57.2005467Z  * [new branch]      codex/assembly-shadow-smoke-20261102-primary-bootstrap-51b8 -> origin/codex/assembly-shadow-smoke-20261102-primary-bootstrap-51b8
+2026-11-30T04:06:57.2006243Z  * [new branch]      codex/assembly-shadow-smoke-20261103-role-bootstrap-6fca -> origin/codex/assembly-shadow-smoke-20261103-role-bootstrap-6fca
+2026-11-30T04:06:57.2006931Z  * [new branch]      codex/assembly-shadow-smoke-20261105-primary-owner-9b1e60 -> origin/codex/assembly-shadow-smoke-20261105-primary-owner-9b1e60
+2026-11-30T04:06:57.2007633Z  * [new branch]      codex/assembly-shadow-smoke-20261107-owner-bootstrap-2d7a91 -> origin/codex/assembly-shadow-smoke-20261107-owner-bootstrap-2d7a91
+2026-11-30T04:06:57.2008316Z  * [new branch]      codex/assembly-shadow-smoke-20261109-owner-role-e5f91c -> origin/codex/assembly-shadow-smoke-20261109-owner-role-e5f91c
+2026-11-30T04:06:57.2008987Z  * [new branch]      codex/assembly-shadow-smoke-20261109-primary-owner-81a42d -> origin/codex/assembly-shadow-smoke-20261109-primary-owner-81a42d
+2026-11-30T04:06:57.2009681Z  * [new branch]      codex/assembly-shadow-smoke-20261111-role-bootstrap-cc4d7b -> origin/codex/assembly-shadow-smoke-20261111-role-bootstrap-cc4d7b
+2026-11-30T04:06:57.2010452Z  * [new branch]      codex/assembly-shadow-smoke-20261112-owner-bootstrap-c7b42d -> origin/codex/assembly-shadow-smoke-20261112-owner-bootstrap-c7b42d
+2026-11-30T04:06:57.2011232Z  * [new branch]      codex/assembly-shadow-smoke-20261113-primary-bootstrap-62ed -> origin/codex/assembly-shadow-smoke-20261113-primary-bootstrap-62ed
+2026-11-30T04:06:57.2011943Z  * [new branch]      codex/assembly-shadow-smoke-20261116-primary-role-c8f2e4 -> origin/codex/assembly-shadow-smoke-20261116-primary-role-c8f2e4
+2026-11-30T04:06:57.2012682Z  * [new branch]      codex/assembly-shadow-smoke-20261117-primary-owner-a6f29e -> origin/codex/assembly-shadow-smoke-20261117-primary-owner-a6f29e
+2026-11-30T04:06:57.2013374Z  * [new branch]      codex/assembly-shadow-smoke-20261118-primary-owner-b6c914 -> origin/codex/assembly-shadow-smoke-20261118-primary-owner-b6c914
+2026-11-30T04:06:57.2014068Z  * [new branch]      codex/assembly-shadow-smoke-20261122-primary-owner-72b9a6 -> origin/codex/assembly-shadow-smoke-20261122-primary-owner-72b9a6
+2026-11-30T04:06:57.2015011Z  * [new branch]      codex/assembly-shadow-smoke-20261124-primary-bootstrap-27a6d4 -> origin/codex/assembly-shadow-smoke-20261124-primary-bootstrap-27a6d4
+2026-11-30T04:06:57.2015748Z  * [new branch]      codex/assembly-shadow-smoke-20261124-primary-owner-3f8d21 -> origin/codex/assembly-shadow-smoke-20261124-primary-owner-3f8d21
+2026-11-30T04:06:57.2016430Z  * [new branch]      codex/assembly-shadow-smoke-20261125-primary-r5-a6fad0 -> origin/codex/assembly-shadow-smoke-20261125-primary-r5-a6fad0
+2026-11-30T04:06:57.2017025Z  * [new branch]      codex/connector-smoke-20260920-1947-pio -> origin/codex/connector-smoke-20260920-1947-pio
+2026-11-30T04:06:57.2017569Z  * [new branch]      codex/connector-smoke-20260925-pio-7f6d2a91 -> origin/codex/connector-smoke-20260925-pio-7f6d2a91
+2026-11-30T04:06:57.2018143Z  * [new branch]      codex/connector-smoke-20260926-r02-resume-b6e21f -> origin/codex/connector-smoke-20260926-r02-resume-b6e21f
+2026-11-30T04:06:57.2018707Z  * [new branch]      codex/connector-smoke-20261006-primary-r03 -> origin/codex/connector-smoke-20261006-primary-r03
+2026-11-30T04:06:57.2019284Z  * [new branch]      codex/connector-smoke-20261009-primary-owner-6c48 -> origin/codex/connector-smoke-20261009-primary-owner-6c48
+2026-11-30T04:06:57.2019949Z  * [new branch]      codex/connector-smoke-20261010-r03-runtime01-3f65 -> origin/codex/connector-smoke-20261010-r03-runtime01-3f65
+2026-11-30T04:06:57.2020532Z  * [new branch]      codex/connector-smoke-20261010-runtime01-9f53 -> origin/codex/connector-smoke-20261010-runtime01-9f53
+2026-11-30T04:06:57.2021160Z  * [new branch]      codex/connector-smoke-20261010-runtime01-c37e -> origin/codex/connector-smoke-20261010-runtime01-c37e
+2026-11-30T04:06:57.2021729Z  * [new branch]      codex/connector-smoke-20261012-primary-j-73af -> origin/codex/connector-smoke-20261012-primary-j-73af
+2026-11-30T04:06:57.2022364Z  * [new branch]      codex/connector-smoke-20261020-owned-physical-names -> origin/codex/connector-smoke-20261020-owned-physical-names
+2026-11-30T04:06:57.2022962Z  * [new branch]      codex/connector-smoke-20261020-physical-census -> origin/codex/connector-smoke-20261020-physical-census
+2026-11-30T04:06:57.2023531Z  * [new branch]      codex/connector-smoke-20261020-registry-writer -> origin/codex/connector-smoke-20261020-registry-writer
+2026-11-30T04:06:57.2024067Z  * [new branch]      codex/connector-smoke-i-response-6f02 -> origin/codex/connector-smoke-i-response-6f02
+2026-11-30T04:06:57.2024702Z  * [new branch]      codex/connector-smoke-l-review-20261012-52d9 -> origin/codex/connector-smoke-l-review-20261012-52d9
+2026-11-30T04:06:57.2025266Z  * [new branch]      codex/connector-smoke-m-native-20261013-bc71 -> origin/codex/connector-smoke-m-native-20261013-bc71
+2026-11-30T04:06:57.2025872Z  * [new branch]      codex/connector-smoke-primary-20260923-a -> origin/codex/connector-smoke-primary-20260923-a
+2026-11-30T04:06:57.2026451Z  * [new branch]      codex/connector-smoke-primary-20261015-6c928f -> origin/codex/connector-smoke-primary-20261015-6c928f
+2026-11-30T04:06:57.2027002Z  * [new branch]      codex/connector-smoke-r02-20260926-8e3a -> origin/codex/connector-smoke-r02-20260926-8e3a
+2026-11-30T04:06:57.2027523Z  * [new branch]      codex/connector-smoke-r02-h-20260928-b71c -> origin/codex/connector-smoke-r02-h-20260928-b71c
+2026-11-30T04:06:57.2028040Z  * [new branch]      codex/connector-smoke-r03-20260930-0054 -> origin/codex/connector-smoke-r03-20260930-0054
+2026-11-30T04:06:57.2028592Z  * [new branch]      codex/connector-smoke-r03-handoff-20260930-0717 -> origin/codex/connector-smoke-r03-handoff-20260930-0717
+2026-11-30T04:06:57.2029231Z  * [new branch]      codex/connector-smoke-r03-ir-20261008-resume-843ada13 -> origin/codex/connector-smoke-r03-ir-20261008-resume-843ada13
+2026-11-30T04:06:57.2029910Z  * [new branch]      codex/connector-smoke-r03-ir-fixture-20261009-2bc10701 -> origin/codex/connector-smoke-r03-ir-fixture-20261009-2bc10701
+2026-11-30T04:06:57.2030504Z  * [new branch]      codex/connector-smoke-r03-lf-20261002 -> origin/codex/connector-smoke-r03-lf-20261002
+2026-11-30T04:06:57.2030998Z  * [new branch]      codex/connector-smoke-r03-lg-20261002 -> origin/codex/connector-smoke-r03-lg-20261002
+2026-11-30T04:06:57.2031510Z  * [new branch]      codex/connector-smoke-r03-ln-20261005-2030 -> origin/codex/connector-smoke-r03-ln-20261005-2030
+2026-11-30T04:06:57.2032055Z  * [new branch]      codex/connector-smoke-r03-ln-20261005-final -> origin/codex/connector-smoke-r03-ln-20261005-final
+2026-11-30T04:06:57.2032783Z  * [new branch]      codex/connector-smoke-r03-lo-20261006-0917-5c8f -> origin/codex/connector-smoke-r03-lo-20261006-0917-5c8f
+2026-11-30T04:06:57.2033560Z  * [new branch]      codex/connector-smoke-r03-lo-20261006-8a2c6f91 -> origin/codex/connector-smoke-r03-lo-20261006-8a2c6f91
+2026-11-30T04:06:57.2034236Z  * [new branch]      codex/connector-smoke-r03-lo-20261006-g7c4 -> origin/codex/connector-smoke-r03-lo-20261006-g7c4
+2026-11-30T04:06:57.2034974Z  * [new branch]      codex/connector-smoke-r03-runtime-f -> origin/codex/connector-smoke-r03-runtime-f
+2026-11-30T04:06:57.2035642Z  * [new branch]      codex/connector-smoke-r03ir-20261009-terminal-primary -> origin/codex/connector-smoke-r03ir-20261009-terminal-primary
+2026-11-30T04:06:57.2036284Z  * [new branch]      codex/connector-smoke-serializer-20261014-6e42 -> origin/codex/connector-smoke-serializer-20261014-6e42
+2026-11-30T04:06:57.2036907Z  * [new branch]      codex/connector-write-smoke-20261019-b61f4a -> origin/codex/connector-write-smoke-20261019-b61f4a
+2026-11-30T04:06:57.2037602Z  * [new branch]      codex/connector-write-smoke-20261020-registryrevision -> origin/codex/connector-write-smoke-20261020-registryrevision
+2026-11-30T04:06:57.2038190Z  * [new branch]      codex/diag-serializer-20261014-6e42 -> origin/codex/diag-serializer-20261014-6e42
+2026-11-30T04:06:57.2038772Z  * [new branch]      codex/ir-r03-fix-20261008-034db097-smoke -> origin/codex/ir-r03-fix-20261008-034db097-smoke
+2026-11-30T04:06:57.2039250Z  * [new branch]      codex/ir-r03-fix-smoke-1cf87f82 -> origin/codex/ir-r03-fix-smoke-1cf87f82
+2026-11-30T04:06:57.2039726Z  * [new branch]      codex/ir-runtime01-native-20261010-a7e3 -> origin/codex/ir-runtime01-native-20261010-a7e3
+2026-11-30T04:06:57.2040244Z  * [new branch]      codex/n-return-primary-8c42 -> origin/codex/n-return-primary-8c42
+2026-11-30T04:06:57.2040685Z  * [new branch]      codex/o-tested-native-8c42 -> origin/codex/o-tested-native-8c42
+2026-11-30T04:06:57.2041152Z  * [new branch]      codex/owner-connector-smoke-20261019-346e8a -> origin/codex/owner-connector-smoke-20261019-346e8a
+2026-11-30T04:06:57.2041737Z  * [new branch]      codex/p1-execution-scalars-20261018 -> origin/codex/p1-execution-scalars-20261018
+2026-11-30T04:06:57.2042370Z  * [new branch]      codex/pio-connector-smoke-20261015-2036 -> origin/codex/pio-connector-smoke-20261015-2036
+2026-11-30T04:06:57.2043038Z  * [new branch]      codex/pio-epoch-smoke-20261016-8b67 -> origin/codex/pio-epoch-smoke-20261016-8b67
+2026-11-30T04:06:57.2043731Z  * [new branch]      codex/pio-live-general-smoke-20261018-r3 -> origin/codex/pio-live-general-smoke-20261018-r3
+2026-11-30T04:06:57.2044411Z  * [new branch]      codex/pio-smoke-20261016-firstuse-9b61 -> origin/codex/pio-smoke-20261016-firstuse-9b61
+2026-11-30T04:06:57.2045252Z  * [new branch]      codex/pio-smoke-execcensus-20261018-a7cd -> origin/codex/pio-smoke-execcensus-20261018-a7cd
+2026-11-30T04:06:57.2045979Z  * [new branch]      codex/pio-smoke-execscalar-20261018-7c26 -> origin/codex/pio-smoke-execscalar-20261018-7c26
+2026-11-30T04:06:57.2046752Z  * [new branch]      codex/pio-smoke-p1-general-composer-20261016-a4 -> origin/codex/pio-smoke-p1-general-composer-20261016-a4
+2026-11-30T04:06:57.2047362Z  * [new branch]      codex/primary-k-return-2e61 -> origin/codex/primary-k-return-2e61
+2026-11-30T04:06:57.2047839Z  * [new branch]      codex/primary-n-return-8f19 -> origin/codex/primary-n-return-8f19
+2026-11-30T04:06:57.2048255Z  * [new branch]      codex/r02-preparation-20260926-d248 -> origin/codex/r02-preparation-20260926-d248
+2026-11-30T04:06:57.2048777Z  * [new branch]      codex/smoke-d5b-window-20261120-il2cpp_plus-b01 -> origin/codex/smoke-d5b-window-20261120-il2cpp_plus-b01
+2026-11-30T04:06:57.2049307Z  * [new branch]      codex/smoke-r03-start-20260930-0624-b84e -> origin/codex/smoke-r03-start-20260930-0624-b84e
+2026-11-30T04:06:57.2049809Z  * [new branch]      codex/transport-smoke-20260920-bootstrap -> origin/codex/transport-smoke-20260920-bootstrap
+2026-11-30T04:06:57.2050199Z  * [new branch]      main                 -> origin/main
+2026-11-30T04:06:57.2050456Z  * [new tag]         2019-1.0.1-release   -> 2019-1.0.1-release
+2026-11-30T04:06:57.2050712Z  * [new tag]         2020-1.0.1-release   -> 2020-1.0.1-release
+2026-11-30T04:06:57.2050961Z  * [new tag]         2021-1.0.1-release   -> 2021-1.0.1-release
+2026-11-30T04:06:57.2051284Z  * [new tag]         assembly-shadow-m07-unity-assets -> assembly-shadow-m07-unity-assets
+2026-11-30T04:06:57.2051618Z  * [new tag]         v2019-1.0.0-rc       -> v2019-1.0.0-rc
+2026-11-30T04:06:57.2051866Z  * [new tag]         v2019-1.0.1-release  -> v2019-1.0.1-release
+2026-11-30T04:06:57.2052152Z  * [new tag]         v2019-2.0.0-rc       -> v2019-2.0.0-rc
+2026-11-30T04:06:57.2052391Z  * [new tag]         v2019-2.0.1          -> v2019-2.0.1
+2026-11-30T04:06:57.2052619Z  * [new tag]         v2019-2.1.0          -> v2019-2.1.0
+2026-11-30T04:06:57.2052837Z  * [new tag]         v2019-2.2.0          -> v2019-2.2.0
+2026-11-30T04:06:57.2053074Z  * [new tag]         v2019-5.0.0          -> v2019-5.0.0
+2026-11-30T04:06:57.2053293Z  * [new tag]         v2019-5.2.1          -> v2019-5.2.1
+2026-11-30T04:06:57.2053634Z  * [new tag]         v2019-5.3.0          -> v2019-5.3.0
+2026-11-30T04:06:57.2053859Z  * [new tag]         v2019-5.4.0          -> v2019-5.4.0
+2026-11-30T04:06:57.2054072Z  * [new tag]         v2019-6.0.0          -> v2019-6.0.0
+2026-11-30T04:06:57.2054345Z  * [new tag]         v2019-6.1.0          -> v2019-6.1.0
+2026-11-30T04:06:57.2054705Z  * [new tag]         v2019-6.3.0          -> v2019-6.3.0
+2026-11-30T04:06:57.2054923Z  * [new tag]         v2019-6.4.0          -> v2019-6.4.0
+2026-11-30T04:06:57.2055133Z  * [new tag]         v2019-6.5.0          -> v2019-6.5.0
+2026-11-30T04:06:57.2055350Z  * [new tag]         v2019-6.6.0          -> v2019-6.6.0
+2026-11-30T04:06:57.2055566Z  * [new tag]         v2019-6.7.0          -> v2019-6.7.0
+2026-11-30T04:06:57.2055794Z  * [new tag]         v2019-7.0.0          -> v2019-7.0.0
+2026-11-30T04:06:57.2056011Z  * [new tag]         v2019-7.3.0          -> v2019-7.3.0
+2026-11-30T04:06:57.2056223Z  * [new tag]         v2019-7.4.0          -> v2019-7.4.0
+2026-11-30T04:06:57.2056445Z  * [new tag]         v2019-7.6.0          -> v2019-7.6.0
+2026-11-30T04:06:57.2056709Z  * [new tag]         v2019-7.7.0          -> v2019-7.7.0
+2026-11-30T04:06:57.2056926Z  * [new tag]         v2019-7.8.0          -> v2019-7.8.0
+2026-11-30T04:06:57.2057144Z  * [new tag]         v2019-8.0.0          -> v2019-8.0.0
+2026-11-30T04:06:57.2057364Z  * [new tag]         v2019-8.1.0          -> v2019-8.1.0
+2026-11-30T04:06:57.2057600Z  * [new tag]         v2019-8.14.0         -> v2019-8.14.0
+2026-11-30T04:06:57.2057847Z  * [new tag]         v2019-8.9.0          -> v2019-8.9.0
+2026-11-30T04:06:57.2058081Z  * [new tag]         v2019.4.40-0.11.0    -> v2019.4.40-0.11.0
+2026-11-30T04:06:57.2058324Z  * [new tag]         v2020-1.0.0-rc       -> v2020-1.0.0-rc
+2026-11-30T04:06:57.2058575Z  * [new tag]         v2020-1.0.1-release  -> v2020-1.0.1-release
+2026-11-30T04:06:57.2058821Z  * [new tag]         v2020-2.0.0-rc       -> v2020-2.0.0-rc
+2026-11-30T04:06:57.2059051Z  * [new tag]         v2020-2.0.1          -> v2020-2.0.1
+2026-11-30T04:06:57.2059275Z  * [new tag]         v2020-2.0.2          -> v2020-2.0.2
+2026-11-30T04:06:57.2059564Z  * [new tag]         v2020-2.1.0          -> v2020-2.1.0
+2026-11-30T04:06:57.2059787Z  * [new tag]         v2020-2.2.0          -> v2020-2.2.0
+2026-11-30T04:06:57.2060005Z  * [new tag]         v2020-2.2.1          -> v2020-2.2.1
+2026-11-30T04:06:57.2060223Z  * [new tag]         v2020-3.0.0          -> v2020-3.0.0
+2026-11-30T04:06:57.2060441Z  * [new tag]         v2020-3.2.0          -> v2020-3.2.0
+2026-11-30T04:06:57.2060670Z  * [new tag]         v2020-3.3.0          -> v2020-3.3.0
+2026-11-30T04:06:57.2060890Z  * [new tag]         v2020-3.3.1          -> v2020-3.3.1
+2026-11-30T04:06:57.2061108Z  * [new tag]         v2020-3.3.2          -> v2020-3.3.2
+2026-11-30T04:06:57.2061327Z  * [new tag]         v2020-4.0.0          -> v2020-4.0.0
+2026-11-30T04:06:57.2061536Z  * [new tag]         v2020-4.0.1          -> v2020-4.0.1
+2026-11-30T04:06:57.2061748Z  * [new tag]         v2020-4.0.2          -> v2020-4.0.2
+2026-11-30T04:06:57.2061961Z  * [new tag]         v2020-4.0.3          -> v2020-4.0.3
+2026-11-30T04:06:57.2062177Z  * [new tag]         v2020-4.0.4          -> v2020-4.0.4
+2026-11-30T04:06:57.2062403Z  * [new tag]         v2020-4.0.7          -> v2020-4.0.7
+2026-11-30T04:06:57.2062649Z  * [new tag]         v2020-4.0.8          -> v2020-4.0.8
+2026-11-30T04:06:57.2062912Z  * [new tag]         v2020-5.0.0          -> v2020-5.0.0
+2026-11-30T04:06:57.2063191Z  * [new tag]         v2020-5.1.0          -> v2020-5.1.0
+2026-11-30T04:06:57.2063455Z  * [new tag]         v2020-5.2.1          -> v2020-5.2.1
+2026-11-30T04:06:57.2063719Z  * [new tag]         v2020-5.3.0          -> v2020-5.3.0
+2026-11-30T04:06:57.2064004Z  * [new tag]         v2020-5.4.0          -> v2020-5.4.0
+2026-11-30T04:06:57.2064326Z  * [new tag]         v2020-6.0.0          -> v2020-6.0.0
+2026-11-30T04:06:57.2064754Z  * [new tag]         v2020-6.1.0          -> v2020-6.1.0
+2026-11-30T04:06:57.2065194Z  * [new tag]         v2020-6.3.0          -> v2020-6.3.0
+2026-11-30T04:06:57.2065514Z  * [new tag]         v2020-6.4.0          -> v2020-6.4.0
+2026-11-30T04:06:57.2065803Z  * [new tag]         v2020-6.5.0          -> v2020-6.5.0
+2026-11-30T04:06:57.2066268Z  * [new tag]         v2020-6.6.0          -> v2020-6.6.0
+2026-11-30T04:06:57.2066602Z  * [new tag]         v2020-6.7.0          -> v2020-6.7.0
+2026-11-30T04:06:57.2066944Z  * [new tag]         v2020-7.0.0          -> v2020-7.0.0
+2026-11-30T04:06:57.2067272Z  * [new tag]         v2020-7.3.0          -> v2020-7.3.0
+2026-11-30T04:06:57.2067597Z  * [new tag]         v2020-7.4.0          -> v2020-7.4.0
+2026-11-30T04:06:57.2067928Z  * [new tag]         v2020-7.6.0          -> v2020-7.6.0
+2026-11-30T04:06:57.2068236Z  * [new tag]         v2020-7.7.0          -> v2020-7.7.0
+2026-11-30T04:06:57.2068550Z  * [new tag]         v2020-7.8.0          -> v2020-7.8.0
+2026-11-30T04:06:57.2068840Z  * [new tag]         v2020-8.0.0          -> v2020-8.0.0
+2026-11-30T04:06:57.2069162Z  * [new tag]         v2020-8.1.0          -> v2020-8.1.0
+2026-11-30T04:06:57.2069466Z  * [new tag]         v2020-8.14.0         -> v2020-8.14.0
+2026-11-30T04:06:57.2069743Z  * [new tag]         v2020-8.9.0          -> v2020-8.9.0
+2026-11-30T04:06:57.2070100Z  * [new tag]         v2020.3.33-0.11.0    -> v2020.3.33-0.11.0
+2026-11-30T04:06:57.2070461Z  * [new tag]         v2021-1.0.0-rc       -> v2021-1.0.0-rc
+2026-11-30T04:06:57.2070847Z  * [new tag]         v2021-1.0.1-release  -> v2021-1.0.1-release
+2026-11-30T04:06:57.2071194Z  * [new tag]         v2021-2.0.0-rc       -> v2021-2.0.0-rc
+2026-11-30T04:06:57.2071497Z  * [new tag]         v2021-2.0.1          -> v2021-2.0.1
+2026-11-30T04:06:57.2071819Z  * [new tag]         v2021-2.0.2          -> v2021-2.0.2
+2026-11-30T04:06:57.2072122Z  * [new tag]         v2021-2.1.0          -> v2021-2.1.0
+2026-11-30T04:06:57.2072379Z  * [new tag]         v2021-2.2.0          -> v2021-2.2.0
+2026-11-30T04:06:57.2072599Z  * [new tag]         v2021-2.2.1          -> v2021-2.2.1
+2026-11-30T04:06:57.2072828Z  * [new tag]         v2021-3.0.0          -> v2021-3.0.0
+2026-11-30T04:06:57.2073055Z  * [new tag]         v2021-3.0.1          -> v2021-3.0.1
+2026-11-30T04:06:57.2073271Z  * [new tag]         v2021-3.0.2          -> v2021-3.0.2
+2026-11-30T04:06:57.2073492Z  * [new tag]         v2021-3.1.0          -> v2021-3.1.0
+2026-11-30T04:06:57.2073708Z  * [new tag]         v2021-3.2.0          -> v2021-3.2.0
+2026-11-30T04:06:57.2073925Z  * [new tag]         v2021-3.3.0          -> v2021-3.3.0
+2026-11-30T04:06:57.2074142Z  * [new tag]         v2021-3.3.1          -> v2021-3.3.1
+2026-11-30T04:06:57.2074357Z  * [new tag]         v2021-3.3.2          -> v2021-3.3.2
+2026-11-30T04:06:57.2074728Z  * [new tag]         v2021-4.0.0          -> v2021-4.0.0
+2026-11-30T04:06:57.2074952Z  * [new tag]         v2021-4.0.1          -> v2021-4.0.1
+2026-11-30T04:06:57.2075180Z  * [new tag]         v2021-4.0.2          -> v2021-4.0.2
+2026-11-30T04:06:57.2075399Z  * [new tag]         v2021-4.0.3          -> v2021-4.0.3
+2026-11-30T04:06:57.2075622Z  * [new tag]         v2021-4.0.4          -> v2021-4.0.4
+2026-11-30T04:06:57.2075842Z  * [new tag]         v2021-4.0.5          -> v2021-4.0.5
+2026-11-30T04:06:57.2076117Z  * [new tag]         v2021-4.0.7          -> v2021-4.0.7
+2026-11-30T04:06:57.2076390Z  * [new tag]         v2021-4.0.8          -> v2021-4.0.8
+2026-11-30T04:06:57.2076633Z  * [new tag]         v2021-5.0.0          -> v2021-5.0.0
+2026-11-30T04:06:57.2076891Z  * [new tag]         v2021-5.1.0          -> v2021-5.1.0
+2026-11-30T04:06:57.2077175Z  * [new tag]         v2021-5.2.1          -> v2021-5.2.1
+2026-11-30T04:06:57.2077458Z  * [new tag]         v2021-5.3.0          -> v2021-5.3.0
+2026-11-30T04:06:57.2077770Z  * [new tag]         v2021-5.4.0          -> v2021-5.4.0
+2026-11-30T04:06:57.2078056Z  * [new tag]         v2021-6.0.0          -> v2021-6.0.0
+2026-11-30T04:06:57.2078363Z  * [new tag]         v2021-6.1.0          -> v2021-6.1.0
+2026-11-30T04:06:57.2078633Z  * [new tag]         v2021-6.2.0          -> v2021-6.2.0
+2026-11-30T04:06:57.2079103Z  * [new tag]         v2021-6.3.0          -> v2021-6.3.0
+2026-11-30T04:06:57.2079401Z  * [new tag]         v2021-6.4.0          -> v2021-6.4.0
+2026-11-30T04:06:57.2079764Z  * [new tag]         v2021-6.6.0          -> v2021-6.6.0
+2026-11-30T04:06:57.2080062Z  * [new tag]         v2021-6.7.0          -> v2021-6.7.0
+2026-11-30T04:06:57.2080352Z  * [new tag]         v2021-6.9.0          -> v2021-6.9.0
+2026-11-30T04:06:57.2080634Z  * [new tag]         v2021-7.0.0          -> v2021-7.0.0
+2026-11-30T04:06:57.2080937Z  * [new tag]         v2021-7.3.0          -> v2021-7.3.0
+2026-11-30T04:06:57.2081236Z  * [new tag]         v2021-7.4.0          -> v2021-7.4.0
+2026-11-30T04:06:57.2081547Z  * [new tag]         v2021-7.6.0          -> v2021-7.6.0
+2026-11-30T04:06:57.2081873Z  * [new tag]         v2021-7.7.0          -> v2021-7.7.0
+2026-11-30T04:06:57.2082201Z  * [new tag]         v2021-7.8.0          -> v2021-7.8.0
+2026-11-30T04:06:57.2082479Z  * [new tag]         v2021-8.0.0          -> v2021-8.0.0
+2026-11-30T04:06:57.2082803Z  * [new tag]         v2021-8.1.0          -> v2021-8.1.0
+2026-11-30T04:06:57.2083140Z  * [new tag]         v2021-8.14.0         -> v2021-8.14.0
+2026-11-30T04:06:57.2083462Z  * [new tag]         v2021.3.1-0.11.0     -> v2021.3.1-0.11.0
+2026-11-30T04:06:57.2083760Z  * [new tag]         v2022-3.0.0          -> v2022-3.0.0
+2026-11-30T04:06:57.2084044Z  * [new tag]         v2022-3.0.1          -> v2022-3.0.1
+2026-11-30T04:06:57.2084310Z  * [new tag]         v2022-3.0.2          -> v2022-3.0.2
+2026-11-30T04:06:57.2084775Z  * [new tag]         v2022-3.1.0          -> v2022-3.1.0
+2026-11-30T04:06:57.2085014Z  * [new tag]         v2022-3.2.0          -> v2022-3.2.0
+2026-11-30T04:06:57.2085240Z  * [new tag]         v2022-3.3.0          -> v2022-3.3.0
+2026-11-30T04:06:57.2085458Z  * [new tag]         v2022-3.3.1          -> v2022-3.3.1
+2026-11-30T04:06:57.2085677Z  * [new tag]         v2022-3.3.2          -> v2022-3.3.2
+2026-11-30T04:06:57.2085900Z  * [new tag]         v2022-3.3.3          -> v2022-3.3.3
+2026-11-30T04:06:57.2086122Z  * [new tag]         v2022-4.0.0          -> v2022-4.0.0
+2026-11-30T04:06:57.2086342Z  * [new tag]         v2022-4.0.1          -> v2022-4.0.1
+2026-11-30T04:06:57.2086564Z  * [new tag]         v2022-4.0.2          -> v2022-4.0.2
+2026-11-30T04:06:57.2086783Z  * [new tag]         v2022-4.0.3          -> v2022-4.0.3
+2026-11-30T04:06:57.2087010Z  * [new tag]         v2022-4.0.4          -> v2022-4.0.4
+2026-11-30T04:06:57.2087229Z  * [new tag]         v2022-4.0.5          -> v2022-4.0.5
+2026-11-30T04:06:57.2087442Z  * [new tag]         v2022-4.0.6          -> v2022-4.0.6
+2026-11-30T04:06:57.2087657Z  * [new tag]         v2022-4.0.7          -> v2022-4.0.7
+2026-11-30T04:06:57.2087870Z  * [new tag]         v2022-4.0.8          -> v2022-4.0.8
+2026-11-30T04:06:57.2088085Z  * [new tag]         v2022-5.0.0          -> v2022-5.0.0
+2026-11-30T04:06:57.2088301Z  * [new tag]         v2022-5.1.0          -> v2022-5.1.0
+2026-11-30T04:06:57.2088519Z  * [new tag]         v2022-5.2.0          -> v2022-5.2.0
+2026-11-30T04:06:57.2088731Z  * [new tag]         v2022-5.2.1          -> v2022-5.2.1
+2026-11-30T04:06:57.2088943Z  * [new tag]         v2022-5.3.0          -> v2022-5.3.0
+2026-11-30T04:06:57.2089157Z  * [new tag]         v2022-5.4.0          -> v2022-5.4.0
+2026-11-30T04:06:57.2089427Z  * [new tag]         v2022-6.0.0          -> v2022-6.0.0
+2026-11-30T04:06:57.2089720Z  * [new tag]         v2022-6.1.0          -> v2022-6.1.0
+2026-11-30T04:06:57.2090009Z  * [new tag]         v2022-6.11.0         -> v2022-6.11.0
+2026-11-30T04:06:57.2090320Z  * [new tag]         v2022-6.3.0          -> v2022-6.3.0
+2026-11-30T04:06:57.2090618Z  * [new tag]         v2022-6.4.0          -> v2022-6.4.0
+2026-11-30T04:06:57.2090928Z  * [new tag]         v2022-6.6.0          -> v2022-6.6.0
+2026-11-30T04:06:57.2091221Z  * [new tag]         v2022-6.7.0          -> v2022-6.7.0
+2026-11-30T04:06:57.2091473Z  * [new tag]         v2022-6.9.0          -> v2022-6.9.0
+2026-11-30T04:06:57.2091811Z  * [new tag]         v2022-7.0.0          -> v2022-7.0.0
+2026-11-30T04:06:57.2092034Z  * [new tag]         v2022-7.2.0          -> v2022-7.2.0
+2026-11-30T04:06:57.2092251Z  * [new tag]         v2022-7.4.0          -> v2022-7.4.0
+2026-11-30T04:06:57.2092531Z  * [new tag]         v2022-7.7.0          -> v2022-7.7.0
+2026-11-30T04:06:57.2092744Z  * [new tag]         v2022-7.8.0          -> v2022-7.8.0
+2026-11-30T04:06:57.2092958Z  * [new tag]         v2022-8.0.0          -> v2022-8.0.0
+2026-11-30T04:06:57.2093176Z  * [new tag]         v2022-8.1.0          -> v2022-8.1.0
+2026-11-30T04:06:57.2093407Z  * [new tag]         v2022-8.11.0         -> v2022-8.11.0
+2026-11-30T04:06:57.2093631Z  * [new tag]         v2022-8.14.0         -> v2022-8.14.0
+2026-11-30T04:06:57.2093851Z  * [new tag]         v2022-8.2.0          -> v2022-8.2.0
+2026-11-30T04:06:57.2094093Z  * [new tag]         v2022-tuanjie-5.2.0  -> v2022-tuanjie-5.2.0
+2026-11-30T04:06:57.2094361Z  * [new tag]         v2022-tuanjie-5.2.1  -> v2022-tuanjie-5.2.1
+2026-11-30T04:06:57.2094793Z  * [new tag]         v2022-tuanjie-5.3.0  -> v2022-tuanjie-5.3.0
+2026-11-30T04:06:57.2095053Z  * [new tag]         v2022-tuanjie-5.4.0  -> v2022-tuanjie-5.4.0
+2026-11-30T04:06:57.2095310Z  * [new tag]         v2022-tuanjie-6.0.0  -> v2022-tuanjie-6.0.0
+2026-11-30T04:06:57.2095574Z  * [new tag]         v2022-tuanjie-6.1.0  -> v2022-tuanjie-6.1.0
+2026-11-30T04:06:57.2095836Z  * [new tag]         v2022-tuanjie-6.10.0 -> v2022-tuanjie-6.10.0
+2026-11-30T04:06:57.2096108Z  * [new tag]         v2022-tuanjie-6.11.0 -> v2022-tuanjie-6.11.0
+2026-11-30T04:06:57.2096367Z  * [new tag]         v2022-tuanjie-6.3.0  -> v2022-tuanjie-6.3.0
+2026-11-30T04:06:57.2096620Z  * [new tag]         v2022-tuanjie-6.4.0  -> v2022-tuanjie-6.4.0
+2026-11-30T04:06:57.2096868Z  * [new tag]         v2022-tuanjie-6.6.0  -> v2022-tuanjie-6.6.0
+2026-11-30T04:06:57.2097114Z  * [new tag]         v2022-tuanjie-6.7.0  -> v2022-tuanjie-6.7.0
+2026-11-30T04:06:57.2097420Z  * [new tag]         v2022-tuanjie-6.9.0  -> v2022-tuanjie-6.9.0
+2026-11-30T04:06:57.2097785Z  * [new tag]         v2022-tuanjie-7.0.0  -> v2022-tuanjie-7.0.0
+2026-11-30T04:06:57.2098141Z  * [new tag]         v2022-tuanjie-7.1.0  -> v2022-tuanjie-7.1.0
+2026-11-30T04:06:57.2098503Z  * [new tag]         v2022-tuanjie-7.10.0 -> v2022-tuanjie-7.10.0
+2026-11-30T04:06:57.2098872Z  * [new tag]         v2022-tuanjie-7.4.0  -> v2022-tuanjie-7.4.0
+2026-11-30T04:06:57.2099228Z  * [new tag]         v2022-tuanjie-7.7.0  -> v2022-tuanjie-7.7.0
+2026-11-30T04:06:57.2099632Z  * [new tag]         v2022-tuanjie-7.8.0  -> v2022-tuanjie-7.8.0
+2026-11-30T04:06:57.2099966Z  * [new tag]         v2022-tuanjie-8.0.0  -> v2022-tuanjie-8.0.0
+2026-11-30T04:06:57.2100305Z  * [new tag]         v2022-tuanjie-8.1.0  -> v2022-tuanjie-8.1.0
+2026-11-30T04:06:57.2100666Z  * [new tag]         v2022-tuanjie-8.11.0 -> v2022-tuanjie-8.11.0
+2026-11-30T04:06:57.2101058Z  * [new tag]         v2022-tuanjie-8.13.0 -> v2022-tuanjie-8.13.0
+2026-11-30T04:06:57.2101443Z  * [new tag]         v2022-tuanjie-8.14.0 -> v2022-tuanjie-8.14.0
+2026-11-30T04:06:57.2101836Z  * [new tag]         v2022-tuanjie-8.3.0  -> v2022-tuanjie-8.3.0
+2026-11-30T04:06:57.2102218Z  * [new tag]         v2022-tuanjie-8.6.0  -> v2022-tuanjie-8.6.0
+2026-11-30T04:06:57.2102602Z  * [new tag]         v2022-tuanjie-8.7.0  -> v2022-tuanjie-8.7.0
+2026-11-30T04:06:57.2102951Z  * [new tag]         v2022-tuanjie-8.8.0  -> v2022-tuanjie-8.8.0
+2026-11-30T04:06:57.2103285Z  * [new tag]         v2022-tuanjie-8.9.0  -> v2022-tuanjie-8.9.0
+2026-11-30T04:06:57.2103616Z  * [new tag]         v2023-6.0.0          -> v2023-6.0.0
+2026-11-30T04:06:57.2103927Z  * [new tag]         v2023-7.4.0          -> v2023-7.4.0
+2026-11-30T04:06:57.2104220Z  * [new tag]         v2023-7.7.0          -> v2023-7.7.0
+2026-11-30T04:06:57.2104629Z  * [new tag]         v2023-7.8.0          -> v2023-7.8.0
+2026-11-30T04:06:57.2104867Z  * [new tag]         v2023-8.0.0          -> v2023-8.0.0
+2026-11-30T04:06:57.2105089Z  * [new tag]         v2023-8.1.0          -> v2023-8.1.0
+2026-11-30T04:06:57.2105464Z  * [new tag]         v6000-6.0.0          -> v6000-6.0.0
+2026-11-30T04:06:57.2105691Z  * [new tag]         v6000-6.1.0          -> v6000-6.1.0
+2026-11-30T04:06:57.2105911Z  * [new tag]         v6000-6.3.0          -> v6000-6.3.0
+2026-11-30T04:06:57.2106197Z  * [new tag]         v6000-6.4.0          -> v6000-6.4.0
+2026-11-30T04:06:57.2106414Z  * [new tag]         v6000-6.5.0          -> v6000-6.5.0
+2026-11-30T04:06:57.2106632Z  * [new tag]         v6000-6.6.0          -> v6000-6.6.0
+2026-11-30T04:06:57.2106854Z  * [new tag]         v6000-6.7.0          -> v6000-6.7.0
+2026-11-30T04:06:57.2107073Z  * [new tag]         v6000-6.9.0          -> v6000-6.9.0
+2026-11-30T04:06:57.2107292Z  * [new tag]         v6000-7.0.0          -> v6000-7.0.0
+2026-11-30T04:06:57.2107509Z  * [new tag]         v6000-7.2.0          -> v6000-7.2.0
+2026-11-30T04:06:57.2107731Z  * [new tag]         v6000-7.4.0          -> v6000-7.4.0
+2026-11-30T04:06:57.2107945Z  * [new tag]         v6000-7.7.0          -> v6000-7.7.0
+2026-11-30T04:06:57.2108173Z  * [new tag]         v6000-7.8.0          -> v6000-7.8.0
+2026-11-30T04:06:57.2108391Z  * [new tag]         v6000-7.9.0          -> v6000-7.9.0
+2026-11-30T04:06:57.2108606Z  * [new tag]         v6000-8.0.0          -> v6000-8.0.0
+2026-11-30T04:06:57.2108822Z  * [new tag]         v6000-8.1.0          -> v6000-8.1.0
+2026-11-30T04:06:57.2109053Z  * [new tag]         v6000-8.11.0         -> v6000-8.11.0
+2026-11-30T04:06:57.2109280Z  * [new tag]         v6000-8.13.0         -> v6000-8.13.0
+2026-11-30T04:06:57.2109503Z  * [new tag]         v6000-8.14.0         -> v6000-8.14.0
+2026-11-30T04:06:57.2109721Z  * [new tag]         v6000-8.7.0          -> v6000-8.7.0
+2026-11-30T04:06:57.2109960Z  * [new tag]         v6000.3.x-8.11.0     -> v6000.3.x-8.11.0
+2026-11-30T04:06:57.2110200Z  * [new tag]         v6000.3.x-8.13.0     -> v6000.3.x-8.13.0
+2026-11-30T04:06:57.2110434Z  * [new tag]         v6000.3.x-8.14.0     -> v6000.3.x-8.14.0
+2026-11-30T04:06:57.2110673Z  * [new tag]         v6000.3.x-8.8.0      -> v6000.3.x-8.8.0
+2026-11-30T04:06:57.2110912Z  * [new tag]         v6000.3.x-8.9.0      -> v6000.3.x-8.9.0
+2026-11-30T04:06:57.2111145Z  * [new tag]         v6000.5.x-8.14.0     -> v6000.5.x-8.14.0
+2026-11-30T04:06:57.2111834Z [command]/usr/bin/git rev-parse --verify --quiet 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3^{object}
+2026-11-30T04:06:57.2112212Z 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3
+2026-11-30T04:06:57.2112750Z ##[endgroup]
+2026-11-30T04:06:57.2113125Z ##[group]Determining the checkout info
+2026-11-30T04:06:57.2113431Z ##[endgroup]
+2026-11-30T04:06:57.2113645Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T04:06:57.2114293Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T04:06:57.2115237Z ##[group]Checking out the ref
+2026-11-30T04:06:57.2115636Z [command]/usr/bin/git checkout --progress --force 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3
+2026-11-30T04:06:57.2585860Z Note: switching to '1268dd417ffe9090fcd9ea2d49542c97ed3cccb3'.
+2026-11-30T04:06:57.2586158Z 
+2026-11-30T04:06:57.2586372Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-30T04:06:57.2586832Z changes and commit them, and you can discard any commits you make in this
+2026-11-30T04:06:57.2587328Z state without impacting any branches by switching back to a branch.
+2026-11-30T04:06:57.2587602Z 
+2026-11-30T04:06:57.2587785Z If you want to create a new branch to retain commits you create, you may
+2026-11-30T04:06:57.2588222Z do so (now or later) by using -c with the switch command. Example:
+2026-11-30T04:06:57.2588479Z 
+2026-11-30T04:06:57.2588604Z   git switch -c <new-branch-name>
+2026-11-30T04:06:57.2588784Z 
+2026-11-30T04:06:57.2588898Z Or undo this operation with:
+2026-11-30T04:06:57.2589069Z 
+2026-11-30T04:06:57.2589155Z   git switch -
+2026-11-30T04:06:57.2589285Z 
+2026-11-30T04:06:57.2589510Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-30T04:06:57.2589837Z 
+2026-11-30T04:06:57.2590250Z HEAD is now at 1268dd4 C10 RR5: record terminal-policy entry and bind completion to exact worker
+2026-11-30T04:06:57.2592183Z ##[endgroup]
+2026-11-30T04:06:57.2619623Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T04:06:57.2638660Z 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3
+2026-11-30T04:06:57.2647638Z ##[group]Removing auth
+2026-11-30T04:06:57.2648741Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T04:06:57.2671896Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T04:06:57.2821832Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T04:06:57.2839454Z http.https://github.com/.extraheader
+2026-11-30T04:06:57.2843739Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-30T04:06:57.2867263Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T04:06:57.3011451Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T04:06:57.3033796Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T04:06:57.3175668Z ##[endgroup]
+2026-11-30T04:06:57.3265852Z ##[group]Run set -euo pipefail
+2026-11-30T04:06:57.3266089Z [36;1mset -euo pipefail[0m
+2026-11-30T04:06:57.3266307Z [36;1mtool=_demo/Tools/AssemblyShadow/R03IR/D5Local[0m
+2026-11-30T04:06:57.3266632Z [36;1mpython3 -I -S -B "$tool/integration_d5b_identity_configuration.py" -v 2>&1 |[0m
+2026-11-30T04:06:57.3267006Z [36;1m  tee "$RUNNER_TEMP/d5b-ap6-composition-integration-tests.log"[0m
+2026-11-30T04:06:57.3267387Z [36;1mgrep -q 'Ran 1 test in' "$RUNNER_TEMP/d5b-ap6-composition-integration-tests.log"[0m
+2026-11-30T04:06:57.3267775Z [36;1mgrep -q '^OK$' "$RUNNER_TEMP/d5b-ap6-composition-integration-tests.log"[0m
+2026-11-30T04:06:57.3268936Z [36;1mecho '{"schema":"R03D5BIdentityConfigurationIntegrationSourceHostV1","integrationTests":1,"fixedAP1SiblingSources":true,"privateFileTransportOnly":true,"realAP5AndAP4Observers":true,"productionHttpsReachabilityQualified":false,"executionAuthority":false,"UnityOrPlayerExecuted":false,"result":"SourceOnlySequentialIdentityConfigurationTestsPassed"}'[0m
+2026-11-30T04:06:57.3292006Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T04:06:57.3292253Z env:
+2026-11-30T04:06:57.3292455Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:57.3292768Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-30T04:06:57.3293081Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:57.3293353Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:57.3293620Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:06:57.3293893Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-30T04:06:57.3294141Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T04:06:57.3294335Z   GIT_TERMINAL_PROMPT: 0
+2026-11-30T04:06:57.3294884Z   AP6_PINNED_SIBLINGS: /home/runner/work/hybridclr_demo/hybridclr_demo/_ap6_siblings
+2026-11-30T04:06:57.3295174Z ##[endgroup]
+2026-11-30T04:06:59.9812582Z test_real_pinned_sources_and_unchanged_helpers_compose (__main__.D5BIdentityConfigurationPinnedSources.test_real_pinned_sources_and_unchanged_helpers_compose) ... 
+2026-11-30T04:06:59.9825791Z {"actualAP1SiblingPins": {"hybridclr": "c3c232023724cbad565b85e9b2c3beea8ce2789a", "hybridclr_unity": "948c0e3b4f8891481301770115e8ba4945eea6de", "il2cpp_plus": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3"}, "closedAuthority": {"D5BLocalExecution": "NotAuthorized", "D5LocalValidation": "NotAuthorized", "H2Passed": false, "R03Accepted": false, "ReadyForHumanReviewGate": false, "WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION", "allowNativeBuild": false, "allowPlayerLaunch": false, "approvedEnvelopeGitBlob": null, "executionAuthorityVerified": false, "explicitUserLocalApproval": "NotAuthorized", "independentlyReviewedExecutableAdmission": "Pending"}, "completedRealAP4Consumers": ["d5b_local_admission.read_plan", "d5b_rr5_source_preflight.checked_profile"], "fileRefCalls": [{"actualTransport": "file", "head": "b826f155ddfae8356c30e3d717d93de3ca26a270", "pass": "before", "ref": "refs/heads/codex/assembly-shadow-r01b-h1", "repository": "night-outlook/hybridclr_demo", "role": "hybridclr_demo"}, {"actualTransport": "file", "head": "c3c232023724cbad565b85e9b2c3beea8ce2789a", "pass": "before", "ref": "refs/heads/codex/assembly-shadow-r01b-h1", "repository": "night-outlook/hybridclr", "role": "hybridclr"}, {"actualTransport": "file", "head": "948c0e3b4f8891481301770115e8ba4945eea6de", "pass": "before", "ref": "refs/heads/codex/assembly-shadow-r01b-h1", "repository": "night-outlook/hybridclr_unity", "role": "hybridclr_unity"}, {"actualTransport": "file", "head": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3", "pass": "before", "ref": "refs/heads/codex/assembly-shadow-r01b-h1", "repository": "night-outlook/il2cpp_plus", "role": "il2cpp_plus"}, {"actualTransport": "file", "head": "05ca23fbb43f2c206952f7f17c191721c87a65ea", "pass": "before", "ref": "refs/heads/codex/ap6-fixture", "repository": "night-outlook/hybridclr_demo", "role": "runner"}, {"actualTransport": "file", "head": "b826f155ddfae8356c30e3d717d93de3ca26a270", "pass": "after", "ref": "refs/heads/codex/assembly-shadow-r01b-h1", "repository": "night-outlook/hybridclr_demo", "role": "hybridclr_demo"}, {"actualTransport": "file", "head": "c3c232023724cbad565b85e9b2c3beea8ce2789a", "pass": "after", "ref": "refs/heads/codex/assembly-shadow-r01b-h1", "repository": "night-outlook/hybridclr", "role": "hybridclr"}, {"actualTransport": "file", "head": "948c0e3b4f8891481301770115e8ba4945eea6de", "pass": "after", "ref": "refs/heads/codex/assembly-shadow-r01b-h1", "repository": "night-outlook/hybridclr_unity", "role": "hybridclr_unity"}, {"actualTransport": "file", "head": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3", "pass": "after", "ref": "refs/heads/codex/assembly-shadow-r01b-h1", "repository": "night-outlook/il2cpp_plus", "role": "il2cpp_plus"}, {"actualTransport": "file", "head": "05ca23fbb43f2c206952f7f17c191721c87a65ea", "pass": "after", "ref": "refs/heads/codex/ap6-fixture", "repository": "night-outlook/hybridclr_demo", "role": "runner"}], "fixedAP1SiblingPinsMatched": true, "fixtureDemoH": "b826f155ddfae8356c30e3d717d93de3ca26a270", "fixtureRunnerA": "05ca23fbb43f2c206952f7f17c191721c87a65ea", "kind": "R03AP6PinnedSourceIntegrationReceiptV1", "observationDoublesUsed": false, "privateAP5FileTransportOnly": true, "productionHttpsExercised": false, "proposalFieldsMatched": true, "realAP4PublicAPIUsed": true, "realAP5PublicAPIUsed": true, "result": "IdentityConfigurationObserved_NoExecutionAuthority", "schemaVersion": 1, "sharedObservationsMatched": true, "stageCallsCompleted": ["identity", "configuration"], "systemGit": {"path": "/bin/git", "version": "git version 2.56.1"}}
+2026-11-30T04:07:00.0044193Z ok
+2026-11-30T04:07:00.0044372Z 
+2026-11-30T04:07:00.0044751Z ----------------------------------------------------------------------
+2026-11-30T04:07:00.0045178Z Ran 1 test in 2.570s
+2026-11-30T04:07:00.0045393Z 
+2026-11-30T04:07:00.0045506Z OK
+2026-11-30T04:07:00.0222436Z {"schema":"R03D5BIdentityConfigurationIntegrationSourceHostV1","integrationTests":1,"fixedAP1SiblingSources":true,"privateFileTransportOnly":true,"realAP5AndAP4Observers":true,"productionHttpsReachabilityQualified":false,"executionAuthority":false,"UnityOrPlayerExecuted":false,"result":"SourceOnlySequentialIdentityConfigurationTestsPassed"}
+2026-11-30T04:07:00.0243132Z ##[group]Run set -euo pipefail
+2026-11-30T04:07:00.0243365Z [36;1mset -euo pipefail[0m
+2026-11-30T04:07:00.0243583Z [36;1mtool=_demo/Tools/AssemblyShadow/R03IR/D5Local[0m
+2026-11-30T04:07:00.0243808Z [36;1mset +e[0m
+2026-11-30T04:07:00.0243982Z [36;1mpython3 -B "$tool/run_d5_local.py" \[0m
+2026-11-30T04:07:00.0244196Z [36;1m  --mode execute \[0m
+2026-11-30T04:07:00.0244751Z [36;1m  --approved-envelope "$RUNNER_TEMP/unapproved-d5b-envelope.json" \[0m
+2026-11-30T04:07:00.0245278Z [36;1m  > "$RUNNER_TEMP/blocked-execution.json"[0m
+2026-11-30T04:07:00.0245498Z [36;1mcode=$?[0m
+2026-11-30T04:07:00.0245642Z [36;1mset -e[0m
+2026-11-30T04:07:00.0245794Z [36;1mtest "$code" -eq 2[0m
+2026-11-30T04:07:00.0246055Z [36;1mgrep -q '"result": "NotAuthorized"' "$RUNNER_TEMP/blocked-execution.json"[0m
+2026-11-30T04:07:00.0246472Z [36;1mgrep -q '"WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION"' "$RUNNER_TEMP/blocked-execution.json"[0m
+2026-11-30T04:07:00.0246924Z [36;1mgrep -q '"outputCreated": false' "$RUNNER_TEMP/blocked-execution.json"[0m
+2026-11-30T04:07:00.0247261Z [36;1mtest ! -e "$RUNNER_TEMP/unapproved-d5b-envelope.json"[0m
+2026-11-30T04:07:00.0247537Z [36;1mcat "$RUNNER_TEMP/blocked-execution.json"[0m
+2026-11-30T04:07:00.0248150Z [36;1mecho '{"schema":"R03D5BLocalAdmissionSourceHostV1","sourceTests":94,"approvedEnvelope":false,"localExecution":false,"unityOrPlayer":false,"R03Accepted":false,"result":"SourceOnlyDeniedLocalExecution"}'[0m
+2026-11-30T04:07:00.0271735Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T04:07:00.0272007Z env:
+2026-11-30T04:07:00.0272210Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:07:00.0272528Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-30T04:07:00.0272831Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:07:00.0273106Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:07:00.0273396Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-30T04:07:00.0273670Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-30T04:07:00.0273915Z   PYTHONDONTWRITEBYTECODE: 1
+2026-11-30T04:07:00.0274092Z ##[endgroup]
+2026-11-30T04:07:00.0720200Z {"D5BLocalExecution": "NotAuthorized", "R03Accepted": false, "WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION", "kind": "R03D5BLocalAdmissionFailureV1", "outputCreated": false, "reason": "D5-B Local execution is not authorized", "result": "NotAuthorized", "retryAllowed": false, "schemaVersion": 1}
+2026-11-30T04:07:00.0721769Z {"schema":"R03D5BLocalAdmissionSourceHostV1","sourceTests":94,"approvedEnvelope":false,"localExecution":false,"unityOrPlayer":false,"R03Accepted":false,"result":"SourceOnlyDeniedLocalExecution"}
+2026-11-30T04:07:00.0785829Z Post job cleanup.
+2026-11-30T04:07:00.1413367Z [command]/usr/bin/git version
+2026-11-30T04:07:00.1444909Z git version 2.56.1
+2026-11-30T04:07:00.1473532Z Temporarily overriding HOME='/home/runner/work/_temp/24518c78-2912-46e8-b799-80c3fa46a88e' before making global git config changes
+2026-11-30T04:07:00.1474240Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T04:07:00.1478705Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hybridclr_demo/hybridclr_demo/_ap6_siblings/il2cpp_plus
+2026-11-30T04:07:00.1507817Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T04:07:00.1531702Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T04:07:00.1698972Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T04:07:00.1723177Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T04:07:00.1905077Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T04:07:00.1912581Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T04:07:00.2184983Z Post job cleanup.
+2026-11-30T04:07:00.2836399Z [command]/usr/bin/git version
+2026-11-30T04:07:00.2876398Z git version 2.56.1
+2026-11-30T04:07:00.2907413Z Temporarily overriding HOME='/home/runner/work/_temp/daaea21b-0dcd-40eb-a7b3-3f1684c513f4' before making global git config changes
+2026-11-30T04:07:00.2908679Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T04:07:00.2912003Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hybridclr_demo/hybridclr_demo/_ap6_siblings/hybridclr_unity
+2026-11-30T04:07:00.2945725Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T04:07:00.2975098Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T04:07:00.3205300Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T04:07:00.3257841Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T04:07:00.3439464Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T04:07:00.3463652Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T04:07:00.3717383Z Post job cleanup.
+2026-11-30T04:07:00.4333805Z [command]/usr/bin/git version
+2026-11-30T04:07:00.4359699Z git version 2.56.1
+2026-11-30T04:07:00.4383883Z Temporarily overriding HOME='/home/runner/work/_temp/beaf0cce-1bef-40f9-a458-0b840bbbe53a' before making global git config changes
+2026-11-30T04:07:00.4384938Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T04:07:00.4387515Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hybridclr_demo/hybridclr_demo/_ap6_siblings/hybridclr
+2026-11-30T04:07:00.4413074Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T04:07:00.4435872Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T04:07:00.4599205Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T04:07:00.4621953Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T04:07:00.4784042Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T04:07:00.4821491Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T04:07:00.5056045Z Post job cleanup.
+2026-11-30T04:07:00.5923553Z (node:45535) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T04:07:00.5924185Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T04:07:00.6024746Z Post job cleanup.
+2026-11-30T04:07:00.6714294Z [command]/usr/bin/git version
+2026-11-30T04:07:00.6742499Z git version 2.56.1
+2026-11-30T04:07:00.6772480Z Temporarily overriding HOME='/home/runner/work/_temp/6ef58ac4-9006-441e-9e9b-d2b912875fe1' before making global git config changes
+2026-11-30T04:07:00.6773063Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T04:07:00.6777436Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hybridclr_demo/hybridclr_demo/_demo
+2026-11-30T04:07:00.6806564Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T04:07:00.6830117Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T04:07:00.7473373Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T04:07:00.7499483Z http.https://github.com/.extraheader
+2026-11-30T04:07:00.7536244Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-30T04:07:00.7560729Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T04:07:00.8062469Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T04:07:00.8086662Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T04:07:00.8693959Z Cleaning up orphan processes
+2026-11-30T04:07:00.8931902Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
