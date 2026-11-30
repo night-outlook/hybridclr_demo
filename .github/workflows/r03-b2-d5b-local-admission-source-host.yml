@@ -134,6 +134,18 @@ jobs:
           grep -q 'Ran 23 tests in' "$RUNNER_TEMP/d5b-ap6-composition-unit-tests.log"
           grep -q '^OK$' "$RUNNER_TEMP/d5b-ap6-composition-unit-tests.log"
           echo '{"schema":"R03D5BIdentityConfigurationUnitSourceHostV1","compositionTests":23,"AP5StageDoubled":true,"realAP4Consumers":true,"fullFiveIdentityIntegrationVerified":false,"executionAuthority":false,"UnityOrPlayerExecuted":false,"result":"SourceOnlyCompositionUnitTestsPassed"}'
+      - name: AP7 post-configuration identity unit regressions with an explicit AP6 double
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          set -euo pipefail
+          tool=_demo/Tools/AssemblyShadow/R03IR/D5Local
+          python3 -I -S -B "$tool/test_d5b_post_configuration_identity.py" -v 2>&1 |
+            tee "$RUNNER_TEMP/d5b-ap7-post-configuration-unit-tests.log"
+          grep -q 'Ran 40 tests in' "$RUNNER_TEMP/d5b-ap7-post-configuration-unit-tests.log"
+          grep -q '^OK$' "$RUNNER_TEMP/d5b-ap7-post-configuration-unit-tests.log"
       - name: Read pinned hybridclr source for AP6 integration
         uses: actions/checkout@v4
         with:
@@ -172,6 +184,21 @@ jobs:
           grep -q 'Ran 1 test in' "$RUNNER_TEMP/d5b-ap6-composition-integration-tests.log"
           grep -q '^OK$' "$RUNNER_TEMP/d5b-ap6-composition-integration-tests.log"
           echo '{"schema":"R03D5BIdentityConfigurationIntegrationSourceHostV1","integrationTests":1,"fixedAP1SiblingSources":true,"privateFileTransportOnly":true,"realAP5AndAP4Observers":true,"productionHttpsReachabilityQualified":false,"executionAuthority":false,"UnityOrPlayerExecuted":false,"result":"SourceOnlySequentialIdentityConfigurationTestsPassed"}'
+      - name: AP7 required real-consumer integration and persistent plan-mutation rejection
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          GIT_TERMINAL_PROMPT: "0"
+          AP7_PINNED_SIBLINGS: ${{ github.workspace }}/_ap6_siblings
+        run: |
+          set -euo pipefail
+          tool=_demo/Tools/AssemblyShadow/R03IR/D5Local
+          python3 -I -S -B "$tool/integration_d5b_post_configuration_identity.py" -v 2>&1 |
+            tee "$RUNNER_TEMP/d5b-ap7-post-configuration-integration-tests.log"
+          grep -q 'Ran 2 tests in' "$RUNNER_TEMP/d5b-ap7-post-configuration-integration-tests.log"
+          grep -q '^OK$' "$RUNNER_TEMP/d5b-ap7-post-configuration-integration-tests.log"
+          grep -q '"kind": "R03AP7PinnedSourcePostConfigurationIntegrationReceiptV1"' "$RUNNER_TEMP/d5b-ap7-post-configuration-integration-tests.log"
+          grep -q '"kind": "R03AP7PersistentPlanMutationIntegrationReceiptV1"' "$RUNNER_TEMP/d5b-ap7-post-configuration-integration-tests.log"
       - name: Verify no immutable user approval or Unity execution can be asserted
         shell: bash
         env:
