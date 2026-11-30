@@ -146,6 +146,31 @@ jobs:
             tee "$RUNNER_TEMP/d5b-ap7-post-configuration-unit-tests.log"
           grep -q 'Ran 40 tests in' "$RUNNER_TEMP/d5b-ap7-post-configuration-unit-tests.log"
           grep -q '^OK$' "$RUNNER_TEMP/d5b-ap7-post-configuration-unit-tests.log"
+      - name: AP8 pinned plan authority semantics without execution authority
+        shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          set -euo pipefail
+          tool=_demo/Tools/AssemblyShadow/R03IR/D5Local
+          python3 -I -S -B "$tool/test_d5b_plan_authority_contract.py" -v 2>&1 |
+            tee "$RUNNER_TEMP/d5b-ap8-plan-authority-contract-tests.log"
+          python3 -I -S -B - "$tool/test_d5b_plan_authority_contract.py" "$RUNNER_TEMP/d5b-ap8-plan-authority-contract-tests.log" <<'INVENTORY'
+          import ast, pathlib, re, sys
+          syntax = ast.parse(pathlib.Path(sys.argv[1]).read_bytes(), filename=sys.argv[1])
+          expected = sorted(cls.name + "." + method.name for cls in syntax.body if isinstance(cls, ast.ClassDef)
+                            for method in cls.body if isinstance(method, ast.FunctionDef)
+                            and method.name.startswith("test_"))
+          assert expected and len(expected) == len(set(expected)), expected
+          output = pathlib.Path(sys.argv[2]).read_text(encoding="utf-8")
+          actual = sorted(re.findall(r"^test_[A-Za-z0-9_]+ \(__main__\.([A-Za-z0-9_]+\.[A-Za-z0-9_]+)\)", output, re.MULTILINE))
+          footers = re.findall(r"^Ran (\d+) tests? in ([0-9.]+)s$", output, re.MULTILINE)
+          assert actual == expected, (actual, expected)
+          assert len(footers) == 1 and int(footers[0][0]) == len(expected), footers
+          assert len(re.findall(r"^OK$", output, re.MULTILINE)) == 1
+          INVENTORY
+          grep -q '^OK$' "$RUNNER_TEMP/d5b-ap8-plan-authority-contract-tests.log"
       - name: Read pinned hybridclr source for AP6 integration
         uses: actions/checkout@v4
         with:

@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "kind": "R03D5BPlanAuthorityContractProposalV1",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "legacyPlanGitBlob": "5c0ab7a6d788ebd5adf57f1fddc567ba700632e9",
+  "legacyPlanUse": "ImmutableConstraintsAndUnperformedEvidence_NoAuthorityTransfer",
+  "fieldDisposition": {
+    "schemaVersion": "LegacyIdentityOnly",
+    "kind": "LegacyIdentityOnly",
+    "branch": "RetainedRequirement",
+    "sourceAuthority": "SourceConstraintTemplate_NotAnExecutionTuple",
+    "target": "RequirementsWithUnperformedObservationSeparated",
+    "custody": "RetainedRequirement",
+    "producerScope": "UnperformedEvidence",
+    "authorization": "ClosedNontransferableAuthority",
+    "mode": "ClosedNontransferableAuthority"
+  },
+  "conditionalOperation": {
+    "name": "OneUseDryAdmissionReceiptOnly",
+    "maximumOneUseOutputs": 1,
+    "inspectionScope": "ReadOnlySourceHostChecks",
+    "outputPolicy": "AbsentExternalCanonicalOneUseRoot",
+    "existingOrUncertainOutput": "RejectAndRequireIndependentReconciliation",
+    "allowedWriteArea": "OneSeparatelyApprovedOneUseOutputRoot",
+    "allowedProductFiles": [
+      "INCOMPLETE.json",
+      "ADMISSION.json",
+      "CELLS.json",
+      "POSTFLIGHT.json",
+      "MANIFEST.json",
+      "LOCAL_BATCH_STAGING.json",
+      "LOCAL_BATCH_RESULT.json"
+    ],
+    "sourceMutationAllowed": false,
+    "historicalMutationAllowed": false,
+    "unityInvocationAllowed": false,
+    "nativeBuildOrLinkAllowed": false,
+    "playerLaunchAllowed": false,
+    "evidencePromotionAllowed": false,
+    "automaticRetryAllowed": false
+  },
+  "futureAuthority": {
+    "combination": "AllRequired",
+    "requirements": [
+      "ReviewedSuccessorPublicationContract",
+      "ExactFrozenFourSourceTupleAndDistinctRunner",
+      "ReviewedAdapterExecutableImportConfigurationClosure",
+      "ActualAdapterConsumerIntegrationQualified",
+      "FreshPhysicalAndLiveRefQualification",
+      "ControlledEvidenceNamespaceAndIndependentPhysicalCustody",
+      "ExternallyPinnedQValidatedForExactTuple",
+      "CommittedIndependentExecutableAdmissionReview",
+      "ExplicitUserApprovalForExactTupleAndOperation",
+      "RevocationAndDriftRecheckedAtUse"
+    ],
+    "requiredBindings": [
+      "fourSourceCommitsAndRefs",
+      "runnerCommitAndRef",
+      "envelopeGitBlob",
+      "legacyPlanGitBlob",
+      "adapterGitBlob",
+      "executableImportConfigurationClosure",
+      "operationAndOneUseOutput",
+      "userDecisionEvidence",
+      "independentReviewEvidence",
+      "externalQCommitAndRef"
+    ],
+    "nonSubstitutes": [
+      "LegacyPlanValidity",
+      "AdapterValidity",
+      "IntentConformance",
+      "ProposedOutcomeConformance",
+      "EnvelopeBlobMatch",
+      "ApprovalStrings",
+      "SourceOnlyObservations",
+      "HistoricalB1Evidence"
+    ]
+  },
+  "proposedCompletionConstraints": {
+    "result": "DryAdmissionRecorded_NoUnityOrPlayer",
+    "oneUseOutputCount": 1,
+    "runtimeEvidence": false,
+    "nativeBuildAndLink": "NotRun",
+    "realUnityBuild": "NotRun",
+    "realPlayerCellsPassed": 0,
+    "realPlayerCellsNoCoverage": 18,
+    "D5LocalValidation": "NotAuthorized",
+    "WEB_TO_LOCAL": "CLOSED_AFTER_SINGLE_DRY_ADMISSION",
+    "R03Accepted": false,
+    "H2Passed": false,
+    "ReadyForHumanReviewGate": false,
+    "cells": [
+      {
+        "id": "D5-C01",
+        "result": "NoCoverage",
+        "evidenceClass": "NotRun"
+      },
+      {
+        "id": "D5-C02",
+        "result": "NoCoverage",
+        "evidenceClass": "NotRun"
+      },
+      {
+        "id": "D5-C03",
+        "result": "NoCoverage",
+        "evidenceClass": "NotRun"
+      },
+      {
+        "id": "D5-C04",
+        "result": "NoCoverage",
+        "evidenceClass": "NotRun"
+      },
+      {
+        "id": "D5-C05",
+        "result": "NoCoverage",
+        "evidenceClass": "NotRun"
+      },
+      {
+        "id": "D5-C06",
+        "result": "NoCoverage",
+        "evidenceClass": "NotRun"
+      },
+      {
+        "id": "D5-C07",
+        "result": "NoCoverage",
+        "evidenceClass": "NotRun"
+      },
+      {
+        "id": "D5-C08",
+        "result": "NoCoverage",
+        "evidenceClass": "NotRun"
+      },
+      {
+        "id": "D5-C09",
+        "result": "NoCoverage",
+        "evidenceClass": "NotRun"
+      },
+      {
+        "id": "D5-C10",
+        "result": "NoCoverage",
+        "evidenceClass": "NotRun"
+      },
+      {
+        "id": "D5-C11",
+        "result": "NoCoverage",
+        "evidenceClass": "NotRun"
+      },
+      {
+        "id": "D5-C12",
+        "result": "NoCoverage",
+        "evidenceClass": "NotRun"
+      },
+      {
+        "id": "D5-C13",
+        "result": "NoCoverage",
+        "evidenceClass": "NotRun"
+      },
+      {
+        "id": "D5-C14",
+        "result": "NoCoverage",
+        "evidenceClass": "NotRun"
+      },
+      {
+        "id": "D5-C15",
+        "result": "NoCoverage",
+        "evidenceClass": "NotRun"
+      },
+      {
+        "id": "D5-C16",
+        "result": "NoCoverage",
+        "evidenceClass": "NotRun"
+      },
+      {
+        "id": "D5-C17",
+        "result": "NoCoverage",
+        "evidenceClass": "NotRun"
+      },
+      {
+        "id": "D5-C18",
+        "result": "NoCoverage",
+        "evidenceClass": "NotRun"
+      }
+    ]
+  },
+  "currentAuthorization": {
+    "approvedEnvelopeGitBlob": null,
+    "independentlyReviewedExecutableAdmission": "Pending",
+    "explicitUserLocalApproval": "NotAuthorized",
+    "WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION",
+    "D5BLocalExecution": "NotAuthorized",
+    "D5LocalValidation": "NotAuthorized",
+    "R03Accepted": false,
+    "H2Passed": false,
+    "ReadyForHumanReviewGate": false,
+    "allowNativeBuild": false,
+    "allowPlayerLaunch": false
+  },
+  "mode": "PrimarySourceOnly_ContractDoesNotAuthorizeExecution"
+}
