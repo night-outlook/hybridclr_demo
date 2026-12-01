@@ -1,3 +1,19 @@
+# Current independent — successor S1 source review passed (2026-11-30)
+
+**IndependentS1Review=PassSuccessorS1ContractSourceOnly; SuccessorS1=AcceptedSourceOnly; SuccessorS2=NotStarted; WEB_TO_LOCAL=CLOSED_NO_LOCAL_EXECUTION.**
+
+Read the [independent S1 report](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S1_CONTRACT_2026-11-30/INDEPENDENT_REVIEW.md) and [machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S1_CONTRACT_2026-11-30/INDEPENDENT_EVIDENCE.json). Tested source is `95bfc35af48637d305fe891824efcc2b23b201dd`, tree `52a13ec63b5268d292c36bce8bd875d0de151645`, sole child of accepted design publication `772ecc1a1d8be421286b4c713be37bae3638ff5e`. Primary evidence child `65c85ed2e77f133627737ac5f62c76f496461530` is distinct from both tested source and this independent documentation publication.
+
+No material ReturnRequired finding was established. The review checked all ten questions through inert source/AST/JSON/hash/Git/log analysis, verified the five-addition source delta and eleven-document Primary delta, all 701 retained tool blobs and 120 workflow blobs/modes, complete canonical suffixes and protected records/approval literals. No repository code, test or counterexample was executed and no CI was dispatched or retried.
+
+Fresh exact-source CI evidence confirms 90 successor methods / ten successful returned steps and 315 retained methods / eleven suites / 24 successful returned steps. Host evidence records 51 V2 plus 39 V1 methods. The two workflows contain 405 executions but only 366 distinct methods because 39 V1 methods overlap. All three retained integration receipts still exercise the old consumers; production HTTPS and successor V2 consumption remain unqualified. Ancillary cancellations remain recorded without pass claims.
+
+S1 semantic portions of twelve original matrix rows are accepted within their stated scope. The full 63-row historical matrix remains unchanged. Actual consumer/writer/product projection remains S2 work; publication/closure/imports remain S3; composition/AP5 compatibility/final descriptor regeneration and P-N01 remain S4. S2 requires the user's subsequent continuation; this review publication does not start implementation.
+
+Both production approval literals stay None. Local execution/validation remain NotAuthorized; physical custody and production E/Q remain unestablished; current D5 native/Unity/Player remain NotRun; zero real cells passed and all eighteen remain NoCoverage; R03Accepted/H2Passed/ReadyForHumanReviewGate remain false. Historical Mac paths remain physically Unverified. WEB_TO_LOCAL and both Local-owned records are unchanged. Complete previous status bytes follow; the new verdict supersedes only the current S1 Pending label.
+
+---
+
 # Current Primary — successor S1 complete for independent source review (2026-11-30)
 
 **SuccessorS1=ImplementedAndVerified_PendingIndependentReview; IndependentS1Review=Pending; WEB_TO_LOCAL=CLOSED_NO_LOCAL_EXECUTION.**
