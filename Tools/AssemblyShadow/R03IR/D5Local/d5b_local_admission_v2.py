@@ -1486,6 +1486,20 @@ def _validate_command_observation(value: dict, writer: dict) -> None:
             need(writer["writerReturnedSuccessfully"] is not False and
                  value["writerReturnObserved"] is not False,
                  "Zero command exit contradicts known failed writer return")
+    # A normal sealer return follows owned creation, visible publication, a
+    # final path check and completed descriptor cleanup. Terminal zero after
+    # an observed writer invocation has the same implication in this main.
+    # Check only incompatible known facts; never fill missing observations.
+    # Writer validation above already ties no-output/no-unlink facts to
+    # NotCommitted. Uncertain records a PathIdentityMismatch, not absent data.
+    if (value["writerReturnObserved"] is True or
+            value["writerInvocationObserved"] is True and
+            value["commandReturnObserved"] is True and value["exitCode"] == 0):
+        need(writer["commitOutcome"] != "NotCommitted" and
+             writer["creationOutcome"] != "CollisionReported" and
+             writer["outputPathIdentity"] != "Uncertain" and
+             writer["cleanupOutcome"] in ("NotObserved", "Complete"),
+             "Observed normal writer return contradicts recorded writer state")
 
 
 def project_completion(root: Path | None, writer_observation: dict | None = None,
