@@ -1,3 +1,17 @@
+# Current successor independent design verdict — 2026-11-30
+
+**PassSuccessorDesignOnly.** Independent review accepts the successor design and four-stage plan at documentation packet `0b4018c70f640e9143f2d93b44724a2b5167f724` (tree `2efff020e461d725c1dee0c52429a999a274f7b4`), whose sole parent and inspected retained source baseline is `2c83dc916c5ef68a9f791b1fe612330a068f400f`. AP8's accepted CI-tested source remains `6ecef5766809a1b2aebf74314931b565919ebbcb`. These documentation publications are not newly tested implementations.
+
+Read the [independent report](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_DESIGN_PLAN_2026-11-30/INDEPENDENT_REVIEW.md) and [machine evidence](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_DESIGN_PLAN_2026-11-30/INDEPENDENT_EVIDENCE.json). The review answers all eight requested questions against actual retained source, confirms the exact eleven-document Primary delta and preserved implementation/history, and inventories all 63 cases as Planned_NotRun. No material ReturnRequired issue was established. The nonblocking P-N01 note requires S4 evidence that complete original C/I malformed/non-finite values reject before either observer; S1 finite parsing and retained AP6 tests do not prove that behavior in the new composer.
+
+This is a source/design decision only. Successor implementation remains NotStarted, and tests remain NotRun. Actual normalized-policy consumption, AP5 successor compatibility, final closure, production E/Q and physical qualification remain unestablished. No repository code or tests were executed and no CI was dispatched by the reviewer. S1 requires the user's separate continuation under the reviewed plan.
+
+WEB_TO_LOCAL remains CLOSED_NO_LOCAL_EXECUTION. Both production approval constants remain None. Local execution/validation remain NotAuthorized; native/Unity/Player remain NotRun; all eighteen real D5 cells remain NoCoverage; R03Accepted/H2Passed/ReadyForHumanReviewGate remain false. Recorded Mac paths remain physically Unverified. No approval repinning, Q work, evidence promotion or later milestone is authorized.
+
+The user's explicitly requested source-only result is added to LOCAL_VALIDATION.md, with its entire previous body preserved. WEB_TO_LOCAL.md and RETURN_TO_WEB.md are unchanged by this independent publication. The current decision supersedes only the successor design-review Pending label in preserved historical sections; all earlier scoped decisions, including AP8 acceptance and original AP6 ReturnRequired history, remain intact. Complete prior content follows unchanged. Stop after independent publication and exact remote readback.
+
+---
+
 # Current Primary — successor design and plan prepared (2026-11-30)
 
 **Design-and-plan publication only. Independent successor design review Pending. WEB_TO_LOCAL remains CLOSED_NO_LOCAL_EXECUTION.**
