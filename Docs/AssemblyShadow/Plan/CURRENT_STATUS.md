@@ -1,3 +1,19 @@
+# Current Primary — successor S1 complete for independent source review (2026-11-30)
+
+**SuccessorS1=ImplementedAndVerified_PendingIndependentReview; IndependentS1Review=Pending; WEB_TO_LOCAL=CLOSED_NO_LOCAL_EXECUTION.**
+
+Read the [S1 packet](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S1_CONTRACT_2026-11-30/README.md), [Primary report/evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S1_CONTRACT_2026-11-30/PRIMARY_REPORT.md), [stage-specific verification status](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S1_CONTRACT_2026-11-30/VERIFICATION_STATUS.md) and [independent request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S1_CONTRACT_2026-11-30/INDEPENDENT_REVIEW_REQUEST.md).
+
+Exact tested source is `95bfc35af48637d305fe891824efcc2b23b201dd`, tree `52a13ec63b5268d292c36bce8bd875d0de151645`, sole child of independent design publication `772ecc1a1d8be421286b4c713be37bae3638ff5e`. This containing eleven-document evidence child is distinct and resolved externally for the latest handoff. The source added only the standalone V2 compiler, adapter, 51-method suite, separate workflow and S1 design. It preserves accepted implementation and history.
+
+Final host evidence passed 51 V2 + 39 V1 methods; exact-source successor CI `46569934289` / job `142378269713` passed 90 methods and ten returned steps. Retained CI `46569934051` / job `142378269306` passed 315 methods and 24 returned steps, including the three old AP6/AP7 integrations. Those old consumers are not V2 consumption evidence, and the shared 39 V1 methods are not distinct new methods. Full raw logs and exact inventories are committed in the packet. Ancillary workflow cancellations remain recorded separately.
+
+S1 semantic portions of the original matrix are mapped without changing historical Planned_NotRun rows. Actual consumer/writer/physical projection remain S2 work; successor publication/closure/imports remain S3; composition/AP5 compatibility and P-N01 remain S4. Each stage retains its independent stop. Independent S1 review and another user continuation are required before S2.
+
+Both production approval constants stay None. Local execution/validation stay NotAuthorized; Q and physical custody remain unestablished; current D5 native/Unity/Player stay NotRun; zero real cells passed and all eighteen remain NoCoverage; R03Accepted/H2Passed/ReadyForHumanReviewGate remain false. Historical Mac paths remain physically Unverified. Complete previous status bytes follow unchanged; this prefix supersedes only the current successor-S1 NotStarted state as Primary work, not any independent acceptance.
+
+---
+
 # Current successor independent design verdict — 2026-11-30
 
 **PassSuccessorDesignOnly.** Independent review accepts the successor design and four-stage plan at documentation packet `0b4018c70f640e9143f2d93b44724a2b5167f724` (tree `2efff020e461d725c1dee0c52429a999a274f7b4`), whose sole parent and inspected retained source baseline is `2c83dc916c5ef68a9f791b1fe612330a068f400f`. AP8's accepted CI-tested source remains `6ecef5766809a1b2aebf74314931b565919ebbcb`. These documentation publications are not newly tested implementations.

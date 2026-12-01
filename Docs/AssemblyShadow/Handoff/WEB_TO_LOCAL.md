@@ -1,3 +1,69 @@
+# Current WEB_TO_LOCAL — successor S1 independent source review only (2026-11-30)
+
+**CLOSED_NO_LOCAL_EXECUTION.** Primary completed the authorized S1 implementation and exact-source verification. Independent S1 review is Pending. This handoff requests inert source/hash/log review and grants no physical Local operation, S2 implementation, Q or runtime execution.
+
+## Objective and exact review identities
+
+Review the pure V2 plan/intent/proposed-outcome contract at tested source **`95bfc35af48637d305fe891824efcc2b23b201dd`**, tree **`52a13ec63b5268d292c36bce8bd875d0de151645`**, sole parent **`772ecc1a1d8be421286b4c713be37bae3638ff5e`**. Require exactly five added source paths. That parent publishes `PassSuccessorDesignOnly`; the user's separate continuation authorized this S1 stage.
+
+The commit containing this prefix and packet evidence is a **separate documentation-only sole child of tested source**, with exactly eleven documentation paths listed in packet PRIMARY_EVIDENCE.json. Resolve its own commit externally from the final handoff and Git metadata; that child is the latest demo HEAD. The table below records the tested/source tuple and does not mislabel tested source as the latest post-evidence HEAD. Never use a smoke commit as the handoff pin.
+
+All branches: `codex/assembly-shadow-r01b-h1`.
+
+| Repository | Recorded absolute Mac path | Tested/source pin |
+|---|---|---|
+| night-outlook/hybridclr_demo | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo | 95bfc35af48637d305fe891824efcc2b23b201dd |
+| night-outlook/hybridclr | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr | c3c232023724cbad565b85e9b2c3beea8ce2789a |
+| night-outlook/hybridclr_unity | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity | 948c0e3b4f8891481301770115e8ba4945eea6de |
+| night-outlook/il2cpp_plus | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus | 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3 |
+
+Canonical remotes are `https://github.com/night-outlook/<repository>.git` for the exact four names above. Current Mac checkouts, worktrees, SDKs, path custody and host conditions remain **Unverified**; Primary used Connector-derived Linux snapshots and GitHub CI.
+
+## Implementation, files and retained pins
+
+New files under Tools/AssemblyShadow/R03IR/D5Local are `d5b_plan_authority_contract_v2.py`, `d5b_plan_authority_adapter_v2.json` and `test_d5b_plan_authority_contract_v2.py`. The separate `.github/workflows/r03-b2-d5b-successor-source-host.yml` and packet `DESIGN.md` complete the five-path source delta.
+
+The original-byte compiler independently enforces the eight lifecycle names, five finals, four manifest members, optional diagnostics, visible-only publication and independent uncertainty rules. It authenticates every input before parsing, preserves the nine-field/77-leaf legacy meaning and exact AllRequired future obligations, and exposes no execution capability. The explicit-input CLI is read-only. Complete source/blob identities, API/schema rules and fixture boundaries are in the packet.
+
+Legacy plan blob remains `5c0ab7a6d788ebd5adf57f1fddc567ba700632e9`. Existing code/configuration/tests/workflows and source/package/native/build constraints remain unchanged: all 701 old Tools blobs and 120 old workflow blobs retain exact modes/identities. The legacy target remains the unobserved macOS arm64 / Unity 2022.3.62f2 / IL2CPP Release requirement, not a fresh installed-toolchain observation. No new package/native/build pin, writer, runner, executable E, closure proposal or Q was created.
+
+The immutable preservation baseline remains `2c83dc916c5ef68a9f791b1fe612330a068f400f`; accepted AP8 tested source remains `6ecef5766809a1b2aebf74314931b565919ebbcb`. Earlier decisions and original AP6 ReturnRequired/R2 correction history retain their scope. Both production approval constants remain None.
+
+## Verification and evidence
+
+Final host tests passed **51 new V2 plus 39 retained V1 methods**. Exact-source successor CI run **46569934289**, job **142378269713**, attempt 1 passed the same 90 methods and all ten returned steps. Unchanged retained CI run **46569934051**, job **142378269306**, attempt 1 passed **315 methods / eleven suites / 24 returned steps**. The 39 V1 methods overlap the workflows. Method inventories, raw logs and source hashes were reconciled; the three retained AP6/AP7 receipts still name old consumers and confer no V2 integration proof.
+
+Seven workflows were auto-triggered by the source push. Ancillary Native B1 source/host reports success; four old K/L/terminal runs report cancelled and are not counted as passes. They are recorded separately from this S1 semantic gate. No additional CI dispatch or retry was requested.
+
+The prior same-conversation four-repository smoke path was refreshed through eight ref/commit readbacks. All exact smoke commits remain on `codex/assembly-shadow-smoke-20261130-plan-mx35lfl8`; deletion is unavailable. No new smoke mutation is claimed. These receipts establish Connector transport only.
+
+Packet directory: `Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S1_CONTRACT_2026-11-30`.
+
+## Next-agent read order and permitted validation
+
+1. Current README, CURRENT_STATUS and this handoff; then LOCAL_VALIDATION and RETURN_TO_WEB.
+2. Accepted successor DESIGN/PLAN/VERIFICATION_MATRIX and INDEPENDENT_REVIEW in the adjacent D5B_SUCCESSOR_DESIGN_PLAN_2026-11-30 packet, including P-N01.
+3. Current S1 DESIGN, PRIMARY_REPORT, VERIFICATION_STATUS, PRIMARY_EVIDENCE and INDEPENDENT_REVIEW_REQUEST.
+4. Exact source/data/test/workflow blobs and HOST_TESTS.log, CI_SUCCESSOR.log, CI_RETAINED.log.
+
+Use Connector GETs and inert text/AST/JSON/hash/Git comparisons. Verify original-byte ordering, parser bounds, complete V2 semantics, detached truthful reports, closed authority and genuine method/fixture evidence. Check the exact source/evidence ancestry/deltas, complete prior canonical suffixes and unchanged Local-owned records. Full questions and exact CI identities are in INDEPENDENT_REVIEW_REQUEST.md.
+
+No repository code/test execution, imports, CI dispatch, Local preview/admission, Unity/native/Player work, physical writer fixture or local source fix is requested. The commands in the S1 design are records for Primary verification, not instructions for this independent review.
+
+Expected outputs: separately published packet `INDEPENDENT_REVIEW.md` and `INDEPENDENT_EVIDENCE.json`, with exact identities and `PassSuccessorS1ContractSourceOnly` or `ReturnRequired`. These labels apply only to source semantics. On a mismatch, retain expected/observed blobs, exact source/document locations, method/log evidence and the failed invariant; return material corrections to Primary. No bounded Local code fix is authorized.
+
+LOCAL_VALIDATION and RETURN_TO_WEB retain Local ownership. Leave them unchanged unless the user separately requests a clearly labeled source-only LOCAL_VALIDATION entry; preserve all prior bytes if such an entry is requested. Primary leaves both unchanged in this cycle.
+
+## Limits and stop
+
+Physical final-file/ledger/cell inspection, V1 physical-inspector rejection of V2 products, actual `read_bound_plan` consumption, writer effects and command projection remain S2 NotRun. Successor closure/publication/imports, AP5 compatibility and configuration/composition remain unfinished. P-N01 complete original C/I malformed/non-finite rejection before either observer remains S4 work. A pure compiler pass cannot discharge those cases.
+
+Production E/Q/revocation, qualified evidence namespace, independent physical custody, current Mac/live-ref/toolchain qualification and explicit Local approval remain unresolved. D5BLocalExecution/D5LocalValidation stay NotAuthorized; current D5 native/Unity/Player stay NotRun; all eighteen real cells remain NoCoverage; R03Accepted/H2Passed/ReadyForHumanReviewGate stay false.
+
+Stop after independent S1 source publication and exact remote readback. S2 requires independent S1 acceptance and another user continuation under the reviewed plan. This prefix updates the next source-review task; the complete prior WEB_TO_LOCAL body follows unchanged.
+
+---
+
 # Current WEB_TO_LOCAL — successor design review only (2026-11-30)
 
 **CLOSED_NO_LOCAL_EXECUTION.** The authorized design-and-plan cycle is complete. Independent successor design review is Pending. This handoff requests inert design/source review and grants no physical Local operation or successor implementation.

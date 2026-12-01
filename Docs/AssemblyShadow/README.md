@@ -1,3 +1,17 @@
+# Current Primary — successor S1 source verified; independent review Pending (2026-11-30)
+
+**SuccessorS1=ImplementedAndVerified_PendingIndependentReview. WEB_TO_LOCAL remains CLOSED_NO_LOCAL_EXECUTION.** The user's continuation after `PassSuccessorDesignOnly` opened only S1 of the accepted plan. Read the [S1 packet](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S1_CONTRACT_2026-11-30/README.md), [Primary report](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S1_CONTRACT_2026-11-30/PRIMARY_REPORT.md), [machine evidence](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S1_CONTRACT_2026-11-30/PRIMARY_EVIDENCE.json) and [independent review request](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S1_CONTRACT_2026-11-30/INDEPENDENT_REVIEW_REQUEST.md).
+
+Tested source `95bfc35af48637d305fe891824efcc2b23b201dd`, tree `52a13ec63b5268d292c36bce8bd875d0de151645`, is the sole child of accepted design-review publication `772ecc1a1d8be421286b4c713be37bae3638ff5e`. The source delta is five additions. This containing documentation/evidence commit is a separate sole child of tested source with exactly eleven documentation paths; resolve its own identity externally as the latest demo handoff HEAD. It is not the tested source.
+
+The new pure V2 compiler/adapter fixes eight lifecycle names, five final files, four manifest members, optional diagnostics, visible-only publication, independent uncertainty and unchanged AllRequired obligations. Source-host verification passed 51 new V2 plus 39 retained V1 methods. Exact-source successor CI run `46569934289` / job `142378269713` passed the same 90 methods and all ten returned steps. Unchanged retained CI run `46569934051` / job `142378269306` passed 315 methods in eleven suites and all 24 returned steps; its old consumers do not establish V2 integration. The shared 39 V1 methods overlap the workflows. Ancillary cancelled runs are retained as cancelled, without pass claims.
+
+All 701 existing tool blobs, 120 existing workflow blobs, accepted history, both null approval constants and Local-owned records remain unchanged. Complete prior README bytes follow. The [stage-specific matrix](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S1_CONTRACT_2026-11-30/VERIFICATION_STATUS.md) preserves the original 63-row plan and distinguishes tested semantics from later NotRun work. P-N01 stays an S4 requirement.
+
+Next: independent inert S1 source/hash/log review, with `PassSuccessorS1ContractSourceOnly` or `ReturnRequired`. S2 still requires review and subsequent user continuation. No writer/consumer/physical projection, successor closure, Q, Local or later milestone is opened. Local execution/validation remain NotAuthorized; current D5 native/Unity/Player remain NotRun; all eighteen real cells remain NoCoverage; R03Accepted/H2Passed/ReadyForHumanReviewGate remain false. Recorded Mac paths remain physically Unverified.
+
+---
+
 # Current successor independent design verdict — 2026-11-30
 
 **PassSuccessorDesignOnly.** Independent review accepts the successor design and four-stage plan at documentation packet `0b4018c70f640e9143f2d93b44724a2b5167f724` (tree `2efff020e461d725c1dee0c52429a999a274f7b4`), whose sole parent and inspected retained source baseline is `2c83dc916c5ef68a9f791b1fe612330a068f400f`. AP8's accepted CI-tested source remains `6ecef5766809a1b2aebf74314931b565919ebbcb`. These documentation publications are not newly tested implementations.
