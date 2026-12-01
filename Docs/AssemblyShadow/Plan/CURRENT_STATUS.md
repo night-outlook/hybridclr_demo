@@ -1,3 +1,17 @@
+# Current Primary — S2-R01 correction verified; rereview Pending (2026-12-01)
+
+**S2R01PrimaryCorrection=ImplementedAndVerified; IndependentS2Rereview=Pending; PreviousIndependentS2=ReturnRequired; SuccessorS2Accepted=false; SuccessorS3=NotStarted; WEB_TO_LOCAL=CLOSED_NO_LOCAL_EXECUTION.**
+
+The current correction follows independent return `459dd41049ddf94f317774cf7a40b0eb6eeda965`. Corrected tested source `03e43cd6c5f276332fa7a4208c001f8a012770ed`, tree `9f4ce506579753d00b9e4f2c4453e2d9ef17f384`, is its sole child. The three-path source delta contains two Python modifications and the correction design; this containing evidence publication is a distinct documentation-only sole child of tested source. Read [PRIMARY_REPORT](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_R01_CORRECTION_2026-12-01/PRIMARY_REPORT.md), [PRIMARY_EVIDENCE](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_R01_CORRECTION_2026-12-01/PRIMARY_EVIDENCE.json), [VERIFICATION_STATUS](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_R01_CORRECTION_2026-12-01/VERIFICATION_STATUS.md) and [INDEPENDENT_REVIEW_REQUEST](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_R01_CORRECTION_2026-12-01/INDEPENDENT_REVIEW_REQUEST.md).
+
+The exact old counterexample is freshly reproduced by Primary and rejected on corrected source. A shared compatibility predicate handles observed normal return and observed terminal zero after writer invocation. Known no-effect/collision/path-fault/cleanup-failure states reject; missing facts are not synthesized. Five new methods preserve genuine success, closed denial and compatible incomplete observations. All original seventy methods remain source-exact. The writer lifecycle, products, response construction and projection calculations are unchanged.
+
+Final host verification passed 259 methods (75 + 51 + 39 + 94), with unchanged source bytes. Exact-source successor CI run 46639613341/job 142615018494 passed 165 methods and 11 returned steps; retained run 46639613362/job 142615017943 passed 315 methods in 11 suites and 24 returned steps. Both are attempt 1, completed/success at corrected T. The 39-method CI overlap yields 480 executions and 441 distinct methods. Raw logs, complete method identities and actual correction/success/uncertainty receipts reconcile; old-consumer integrations confer no successor composition or production HTTPS qualification.
+
+The original 63 matrix rows and 44 S2 mapped portions are preserved. SC-07/RA-03 have new Primary correction evidence but remain subject to independent S2 rereview. All other 705 Tools blobs and all 121 workflows retain exact modes/identities; canonical history and Local-owned records remain intact. Three approval literals remain None. S3 recapture/closure/imports, S4 composition/AP5 compatibility/final descriptors/P-N01, production E/Q and physical qualification remain unfinished. Local execution/validation remain NotAuthorized; native/Unity/Player NotRun; eighteen real cells NoCoverage; R03Accepted/H2Passed/ReadyForHumanReviewGate false. Complete previous status bytes follow unchanged.
+
+---
+
 # Current independent — successor S2 requires Primary correction (2026-12-01)
 
 **SuccessorS1=AcceptedSourceOnly; SuccessorS2=ReturnRequired_SourceCorrectionPending; IndependentS2Review=ReturnRequired; SuccessorS3=NotStarted; SuccessorS4=NotStarted; WEB_TO_LOCAL=CLOSED_NO_LOCAL_EXECUTION.**
