@@ -1,3 +1,35 @@
+# Local Validation → Primary Implementation — successor S2 source-only return
+
+## ReturnRequired — S2-R01: normal writer return conflicts with no-output facts
+
+Date: 2026-12-01 (America/Los_Angeles). **Independent inert source review only. No Local execution, repository test/counterexample, CI dispatch or Unity/native/Player operation was performed. No source fix was made.**
+
+Reviewed source T=`543668f3ec97c11b29268b7d590ccc98a86abcca`, tree=`2161134bc27496a1986b0e761d64c1c9b3e974c0`, sole parent=`65b71bf557158a57f61ccd527f02e509d8166831`. Reviewed Primary evidence child M=`8bbc8a35433447f20078fec73a472b4125a3da8d`, tree=`ddd84454d038cd4de24df97ccc1893e8077a6e07`, sole parent=T. Branch: `codex/assembly-shadow-r01b-h1`. The three sibling pins remain hybridclr `c3c232023724cbad565b85e9b2c3beea8ce2789a`, hybridclr_unity `948c0e3b4f8891481301770115e8ba4945eea6de`, il2cpp_plus `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3`. The containing review commit is a later documentation-only child of M, resolved externally by remote readback.
+
+Read [LOCAL_VALIDATION.md](LOCAL_VALIDATION.md), the [complete independent report](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_WRITER_2026-12-01/INDEPENDENT_REVIEW.md) and [machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_WRITER_2026-12-01/INDEPENDENT_EVIDENCE.json) before correcting source. All exact original counterexample dictionaries, source/test anchors and the unexecuted trace are recorded there.
+
+### Finding and failed requirement
+
+In `Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_v2.py` at T, `_validate_writer_observation` at 1419–1424 accepts a complete no-output/NotAttempted/NotAcquired/NotCommitted record with writerReturnedSuccessfully=null. `_validate_command_observation` at 1461–1464 and 1483–1488 then accept same-command invocation, normal writer return, terminal exit 0 and WrittenAndFlushed response, because the separate writer-success field is only required not to be false.
+
+The real sealer's sole normal return at 1362 follows recorded mkdir at 1212, final unlink/committed at 1294–1296 and the failure/cleanup checks at 1343–1361. It has no normal no-output return. Main uses writerReturnObserved=true for this normal return and false for creation/partial failures. The null redundant success fact does not remove the contradiction between affirmative normal-return evidence and affirmative no-output/no-attempt evidence.
+
+With root=null, the frozen source consequently selects NoOutputCreatedByThisInvocationV2_NoExecutionAuthority, oneUseOutputCount=0 and requiresPhysicalReconciliation=false. Full completion stays false, command completion unknown and authority closed. **All of this counterexample behavior is statically derived and unexecuted.** The defect is truthful observation validation, not a demonstrated authorization opening. It violates request Q8 and the accepted requirement that contradictory evidence rejects; SC-07 and RA-03 remain incomplete.
+
+### Required bounded Primary correction
+
+1. Reject known writer facts incompatible with an affirmatively observed normal return, including this exact no-output/no-attempt case when writerReturnedSuccessfully is null. Review the adjacent known-state combinations without replacing missing observations with defaults or requiring a fabricated complete writer record.
+2. Add a real `project_completion` regression for the exact pair, preserving original exact Python types. Keep genuine success, genuine no-output denial and compatible partial/unknown controls. Existing M62's one-field mutations of complete-success records do not cover the case.
+3. Publish corrected source at a new tested identity, run affected S2 verification and the accepted required retained gates, publish a separate exact-source evidence child, and request independent S2 rereview. Preserve this ReturnRequired record and original execution evidence.
+
+The submitted host 254 / successor CI 160 / retained CI 315 methods, hashes, metadata and actual fixture receipts reconcile. CI contains 475 executions / 436 distinct methods / 39 shared V1 methods. These records remain passed at T and do not establish the missing regression. No evidence corruption or wider lifecycle failure is claimed.
+
+This is a non-trivial cross-observation source correction owned by Primary. Local makes no bounded fix. **Do not start S3.** S3 closure/imports must later account for dynamic compiler/writer recapture/private initialization; S4 composition/AP5 compatibility/final descriptors and P-N01 remain later. WEB_TO_LOCAL stays CLOSED_NO_LOCAL_EXECUTION; Local execution/validation stay NotAuthorized; all three approval literals stay None; production E/Q and physical qualification remain unestablished; native/Unity/Player stay NotRun; all 18 real cells stay NoCoverage; R03Accepted/H2Passed/ReadyForHumanReviewGate stay false.
+
+All previous RETURN_TO_WEB bytes follow unchanged. Historical focused passes retain their original scope.
+
+---
+
 # Local Validation → Primary Implementation
 
 ## Native B1 oneuse-12 — focused PASS

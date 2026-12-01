@@ -1,3 +1,53 @@
+# Local Validation report — independent source-only successor S2 result
+
+## Successor S2 — ReturnRequired; S2-R01
+
+Date: 2026-12-01 (America/Los_Angeles). This entry records the independent inert source/evidence review explicitly requested in the current user handoff. **No physical Local validation, Local execution, repository test/counterexample execution, CI dispatch, Unity/native/Player work or source correction was performed.**
+
+**Result: ReturnRequired.** S2 is not independently accepted. Read the [complete report](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_WRITER_2026-12-01/INDEPENDENT_REVIEW.md) and [machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_WRITER_2026-12-01/INDEPENDENT_EVIDENCE.json); the actionable material correction is also recorded in [RETURN_TO_WEB.md](RETURN_TO_WEB.md).
+
+| Reviewed role | Exact identity |
+| --- | --- |
+| S2 tested source T | `543668f3ec97c11b29268b7d590ccc98a86abcca` |
+| T tree | `2161134bc27496a1986b0e761d64c1c9b3e974c0` |
+| T sole parent / accepted S1 publication | `65b71bf557158a57f61ccd527f02e509d8166831` |
+| Primary documentation evidence M | `8bbc8a35433447f20078fec73a472b4125a3da8d` |
+| M tree / sole parent | `ddd84454d038cd4de24df97ccc1893e8077a6e07` / T |
+| This independent publication | Separate documentation-only child of M; resolve its containing commit from final remote readback |
+
+All four branches are `codex/assembly-shadow-r01b-h1`. Fresh repository/permission/ref reads matched the handoff: demo M; hybridclr `c3c232023724cbad565b85e9b2c3beea8ce2789a`; hybridclr_unity `948c0e3b4f8891481301770115e8ba4945eea6de`; il2cpp_plus `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3`. Recorded absolute paths are `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo`, `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr`, `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity`, and `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus`; all remain physically **Unverified**. The demo M value identifies the reviewed evidence input, not the later containing independent-review HEAD.
+
+### Material source finding
+
+S2-R01 concerns `d5b_local_admission_v2.py`, especially validators at 1390–1488 and projection at 1491–1586 at T. A complete writer observation can assert outputCreated=false, creationOutcome=NotAttempted, ownership=NotAcquired, publication=false/NotCommitted and final unlink=false while leaving writerReturnedSuccessfully=null. A same-command observation can assert writer invocation and normal return, terminal exit 0 and written/flushed response. The validators permit both because their return checks only exclude an explicit false writer-success value. The actual sealer has one normal return at 1362, after recorded creation at 1212, unlink/commit at 1294–1296 and no problem/cleanup error at 1343–1361. These known facts contradict.
+
+For root=null, static control-flow analysis derives a no-output result, output count 0 and requiresPhysicalReconciliation=false, while commandCompleted remains null, completionEstablished remains false and all authority stays closed. **This counterexample was not executed.** M62 changes fields of a complete-success record and misses this coherent negative-plus-unknown combination. The finding prevents acceptance of Q8 / SC-07 / RA-03; no successful runtime reproduction or production exposure is claimed.
+
+Primary must reject known incompatible writer facts when normal return is affirmatively observed, retain genuinely missing facts as unknown, add the exact real-API regression and genuine success/denial/incomplete-observation controls, and publish new exact-source verification plus independent rereview. No reviewer source fix or S3 continuation is authorized here.
+
+### Verified evidence retained with its actual scope
+
+The exact five-path P→T source delta and eleven-document T→M child are verified. All 704 pre-existing Tools blobs/modes and 120 unaffected workflows are preserved; full prior canonical suffixes and unchanged Local-owned input records match. Inert AST confirms all three production approval literals remain None.
+
+Primary's final host 254 methods reconcile to 70 S2 + 51 S1 + 39 V1 + 94 R5. Exact-T successor run 46623742682 / job 142559925914 attempt 1 passed 160 methods and all 11 returned steps; retained run 46623742905 / job 142559926739 attempt 1 passed 315 methods and all 24 returned steps. CI has 475 executions, 436 distinct methods and 39 shared V1 methods. Fresh CI logs match committed bytes, including BOMs. Actual success/uncertainty receipts and all three retained AP6/AP7 receipts reconcile. Those retained integrations use old consumers/private file refs; they establish no successor configuration/composition or production HTTPS qualification. The passing records do not close S2-R01.
+
+| Current item | State |
+| --- | --- |
+| Independent S2 review | ReturnRequired — S2-R01 |
+| Next implementation scope | Primary S2 correction and independent rereview |
+| Accepted S1 and earlier historical decisions | Preserved at original source identities and scopes |
+| S3 / S4 / P-N01 | Later work; not begun or discharged by this review |
+| WEB_TO_LOCAL | CLOSED_NO_LOCAL_EXECUTION |
+| D5BLocalExecution / D5LocalValidation | NotAuthorized / NotAuthorized |
+| Production executable E/Q, revocation, namespace/custody, Mac/toolchain/live-ref qualification | Unestablished |
+| Current D5 native / Unity / Player | NotRun |
+| Real D5 cells | 0 passed; all 18 NoCoverage |
+| R03Accepted / H2Passed / ReadyForHumanReviewGate | false / false / false |
+
+The complete prior LOCAL_VALIDATION body follows unchanged. WEB_TO_LOCAL and all source/test/workflow files are unchanged; RETURN_TO_WEB receives the matching additive source-only return. Stop after independent documentation publication and exact remote readback.
+
+---
+
 # Local Validation report — independent source-only successor design result
 
 ## Successor design and implementation plan — PassSuccessorDesignOnly

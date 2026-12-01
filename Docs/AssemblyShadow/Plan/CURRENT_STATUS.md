@@ -1,3 +1,19 @@
+# Current independent — successor S2 requires Primary correction (2026-12-01)
+
+**SuccessorS1=AcceptedSourceOnly; SuccessorS2=ReturnRequired_SourceCorrectionPending; IndependentS2Review=ReturnRequired; SuccessorS3=NotStarted; SuccessorS4=NotStarted; WEB_TO_LOCAL=CLOSED_NO_LOCAL_EXECUTION.**
+
+Independent review of T `543668f3ec97c11b29268b7d590ccc98a86abcca` (tree `2161134bc27496a1986b0e761d64c1c9b3e974c0`, sole parent `65b71bf557158a57f61ccd527f02e509d8166831`) and its documentation evidence child M `8bbc8a35433447f20078fec73a472b4125a3da8d` (tree `ddd84454d038cd4de24df97ccc1893e8077a6e07`) returns **S2-R01**. Read the [report](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_WRITER_2026-12-01/INDEPENDENT_REVIEW.md), [machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_WRITER_2026-12-01/INDEPENDENT_EVIDENCE.json), [Local source-only result](../Handoff/LOCAL_VALIDATION.md) and [Primary correction request](../Handoff/RETURN_TO_WEB.md).
+
+The completion validator accepts a known no-output/no-attempt writer observation together with an observed normal writer return from the same command when writerReturnedSuccessfully is null. The source selects zero output and requiresPhysicalReconciliation=false, although the real sealer has no normal no-output return. This is an unexecuted source/AST counterexample. It does not establish completion or authority, but it violates the required rejection of contradictory return/effect facts. Q8 and behavioral adequacy for SC-07/RA-03 require correction; the other bounded review areas have no material finding.
+
+Primary host verification (254 methods) and exact-source successor/retained CI verification (160/315 methods) reconcile; CI has 475 executions, 436 distinct methods and 39 shared V1 methods. All required metadata, raw-log hashes/BOMs, source inventories and actual fixture receipts reconcile. These are recorded passing executions, not evidence for the missing M62 combination. No repository code/tests/counterexamples or physical fixture was executed and no CI dispatched by this review.
+
+Next work remains S2: enforce compatible cross-observation return facts while preserving genuine unknowns, add focused regression/controls, publish corrected source plus its separate exact-source evidence child, and request independent rereview. S3 still requires S2 acceptance and subsequent continuation. Source recapture/private compiler initialization remains a future S3 closure obligation; S4 owns composition/AP5 compatibility/final descriptors and P-N01. No Local source fix is made here.
+
+All accepted source/history, package/native/build constraints and three null approval literals are preserved. Full prior README/status/LOCAL_VALIDATION/RETURN_TO_WEB histories follow their new prefixes. WEB_TO_LOCAL is unchanged. Production E/Q/revocation, namespace/custody and current Mac/toolchain/live-ref qualification remain unestablished; Mac paths are physically Unverified. D5BLocalExecution/D5LocalValidation stay NotAuthorized; native/Unity/Player stay NotRun; all eighteen real cells stay NoCoverage; R03Accepted/H2Passed/ReadyForHumanReviewGate stay false.
+
+---
+
 # Current Primary — successor S2 complete for independent source review (2026-12-01)
 
 **SuccessorS1=AcceptedSourceOnly; SuccessorS2=ImplementedAndVerified_PendingIndependentReview; IndependentS2Review=Pending; SuccessorS3=NotStarted; SuccessorS4=NotStarted; WEB_TO_LOCAL=CLOSED_NO_LOCAL_EXECUTION.**
