@@ -1,0 +1,93 @@
+name: R03 D5-B successor S1 semantic source-host (NO LOCAL EXECUTION)
+on:
+  push:
+    branches: [codex/assembly-shadow-r01b-h1]
+    paths:
+      - Tools/AssemblyShadow/R03IR/D5Local/**
+      - .github/workflows/r03-b2-d5b-successor-source-host.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  successor-s1-semantic-source-host:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: _demo
+          persist-credentials: false
+          sparse-checkout: |
+            Tools/AssemblyShadow/R03IR/D5Local/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Record exact source and semantic input identities
+        shell: bash
+        env:
+          EXPECTED_DEMO_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git -C _demo rev-parse HEAD)" = "$EXPECTED_DEMO_SHA"
+          git -C _demo status --porcelain=v1 --untracked-files=all > "$RUNNER_TEMP/s1-initial-status.txt"
+          test ! -s "$RUNNER_TEMP/s1-initial-status.txt"
+          git -C _demo rev-parse HEAD HEAD^{tree}
+          python3 -I -S -B - <<'IDENTITIES'
+          import hashlib, json, pathlib, platform
+          root = pathlib.Path("_demo/Tools/AssemblyShadow/R03IR/D5Local")
+          names = ("d5b_local_admission_plan_v1.json", "d5b_plan_authority_contract.py",
+                   "d5b_plan_authority_adapter_v1.json", "test_d5b_plan_authority_contract.py",
+                   "d5b_plan_authority_contract_v2.py", "d5b_plan_authority_adapter_v2.json",
+                   "test_d5b_plan_authority_contract_v2.py")
+          records = []
+          for name in names:
+              raw = (root / name).read_bytes()
+              records.append({"path": name, "bytes": len(raw),
+                              "gitBlob": hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest(),
+                              "sha256": hashlib.sha256(raw).hexdigest()})
+          print(json.dumps({"kind": "R03D5BSuccessorS1SourceInputsV2", "python": platform.python_version(),
+                            "files": records, "executionAuthority": False}, sort_keys=True))
+          IDENTITIES
+      - name: Retained V1 semantic regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -S -B _demo/Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py -v 2>&1 |
+            tee "$RUNNER_TEMP/s1-retained-v1.log"
+      - name: Successor V2 pure contract regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -S -B _demo/Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract_v2.py -v 2>&1 |
+            tee "$RUNNER_TEMP/s1-v2-contract.log"
+      - name: Match every executed method to source and preserve checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -S -B - "$RUNNER_TEMP" <<'INVENTORY'
+          import ast, json, pathlib, re, sys
+          root = pathlib.Path("_demo/Tools/AssemblyShadow/R03IR/D5Local")
+          logs = pathlib.Path(sys.argv[1])
+          inventory = []
+          for filename, log in (("test_d5b_plan_authority_contract.py", "s1-retained-v1.log"),
+                                ("test_d5b_plan_authority_contract_v2.py", "s1-v2-contract.log")):
+              syntax = ast.parse((root / filename).read_bytes(), filename=filename)
+              expected = sorted(cls.name + "." + method.name for cls in syntax.body if isinstance(cls, ast.ClassDef)
+                                for method in cls.body if isinstance(method, ast.FunctionDef)
+                                and method.name.startswith("test_"))
+              assert expected and len(expected) == len(set(expected)), expected
+              output = (logs / log).read_text(encoding="utf-8")
+              actual = sorted(re.findall(r"^test_[A-Za-z0-9_]+ \(__main__\.([A-Za-z0-9_]+\.[A-Za-z0-9_]+)\)", output, re.MULTILINE))
+              footers = re.findall(r"^Ran (\d+) tests? in ([0-9.]+)s$", output, re.MULTILINE)
+              assert actual == expected, (actual, expected)
+              assert len(footers) == 1 and int(footers[0][0]) == len(expected), footers
+              assert len(re.findall(r"^OK$", output, re.MULTILINE)) == 1
+              assert not re.search(r"^(FAILED|ERROR|FAIL:|ERROR:)", output, re.MULTILINE)
+              inventory.append({"file": filename, "methodCount": len(actual), "methods": actual})
+          print(json.dumps({"kind": "R03D5BSuccessorS1MethodInventoryV2", "suites": inventory,
+                            "actualConsumerIntegration": False, "physicalWriterValidation": False,
+                            "QValidated": False, "executionAuthority": False, "UnityOrPlayerExecuted": False},
+                           sort_keys=True))
+          INVENTORY
+          git -C _demo status --porcelain=v1 --untracked-files=all > "$RUNNER_TEMP/s1-final-status.txt"
+          test ! -s "$RUNNER_TEMP/s1-final-status.txt"
