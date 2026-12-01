@@ -1,3 +1,19 @@
+# Current Primary — successor S2 complete for independent source review (2026-12-01)
+
+**SuccessorS1=AcceptedSourceOnly; SuccessorS2=ImplementedAndVerified_PendingIndependentReview; IndependentS2Review=Pending; SuccessorS3=NotStarted; SuccessorS4=NotStarted; WEB_TO_LOCAL=CLOSED_NO_LOCAL_EXECUTION.**
+
+The independent S1 publication `65b71bf557158a57f61ccd527f02e509d8166831` remains accepted. The current user continuation authorized S2 only. Exact tested source is `543668f3ec97c11b29268b7d590ccc98a86abcca`, tree `2161134bc27496a1986b0e761d64c1c9b3e974c0`, sole child of that S1 review publication. Its five-path delta comprises three new Python files, the S2 DESIGN and the successor workflow update. This containing evidence publication is a separate sole documentation child of tested source; resolve its own latest HEAD externally. Read the [S2 report](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_WRITER_2026-12-01/PRIMARY_REPORT.md), [machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_WRITER_2026-12-01/PRIMARY_EVIDENCE.json), [matrix](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_WRITER_2026-12-01/VERIFICATION_STATUS.md) and [independent request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_WRITER_2026-12-01/INDEPENDENT_REVIEW_REQUEST.md).
+
+S2 binds original inputs to the actual pinned S1 compiler, revalidates before writer effects, emits distinct V2 products, preserves one-use lifecycle uncertainty and checks actual files before joining parent and child contract bindings to writer/command observations. The execute and preview CLI boundaries remain closed; positive cases use private test copies and explicitly synthetic approval/host facts. No successful compiler/consumer/inspector/projection result dictionary substitutes for genuine positive execution.
+
+Host evidence passed 254 methods with unchanged source bytes. Exact-source successor CI run 46623742682 / job 142559925914 passed 160 methods and all 11 returned steps. Retained CI run 46623742905 / job 142559926739 passed 315 methods / 11 suites / 24 returned steps. The two workflows overlap on 39 V1 methods, yielding 475 executions and 436 distinct methods. Full inventories, raw logs and two new plus three retained fixture receipts are recorded; old-consumer receipts confer no successor composition evidence.
+
+All 704 existing tool blobs and 120 unaffected workflows retain exact identities/modes. Only the successor workflow changes among existing implementation files. Complete canonical history, accepted design/S1 records, protected Local records and approval literals remain intact. The original 63-row matrix is unchanged; 44 S2 portions have named executed methods, with mixed later-stage portions still NotRun. P-N01 remains the S4 whole-original-C/I finite-parsing-before-either-observer requirement.
+
+Independent review remains Pending. Internal peer corrections and tests are Primary evidence only. Source-file recapture/private compiler initialization must be included in the future S3 closure design; executed-writer identity and complete executable closure remain unqualified. Production E/Q/revocation, namespace custody, current Mac/toolchain/live-ref qualification and Local approval remain unresolved. Local execution/validation remain NotAuthorized; current D5 native/Unity/Player remain NotRun; zero real cells passed and all eighteen remain NoCoverage; R03Accepted/H2Passed/ReadyForHumanReviewGate remain false. Both Local-owned records are unchanged. Complete previous status bytes follow; no prior scoped acceptance is overwritten.
+
+---
+
 # Current independent — successor S1 source review passed (2026-11-30)
 
 **IndependentS1Review=PassSuccessorS1ContractSourceOnly; SuccessorS1=AcceptedSourceOnly; SuccessorS2=NotStarted; WEB_TO_LOCAL=CLOSED_NO_LOCAL_EXECUTION.**
