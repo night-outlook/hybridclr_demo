@@ -1467,12 +1467,18 @@ def _validate_command_observation(value: dict, writer: dict) -> None:
              "Known missing writer return contradicts a successful writer return")
     need(value["noBuildOrLaunchObserved"] is not False,
          "An observed build or launch contradicts the bounded dry operation")
+    # These observations record a step inside the writer. A pre-entry denial
+    # can record NotAttempted, NotCommitted, NotNeeded and a negative return.
+    # An absolute candidate or unproven ownership alone also supplies no step.
+    writer_activity = (
+        writer["creationOutcome"] not in ("NotObserved", "NotAttempted") or
+        writer["commitOutcome"] == "UnknownAfterWriterInvocation" or
+        writer["outputPathIdentity"] in ("Bound", "Uncertain") or
+        writer["cleanupOutcome"] in ("Complete", "Failed"))
     if value["writerInvocationObserved"] is True:
         need(value["invocationObserved"] is True, "Writer invocation lacks command invocation")
     elif value["writerInvocationObserved"] is False:
-        need(writer["outputCreated"] is not True and writer["writerReturnedSuccessfully"] is not True and
-             writer["creationOutcome"] in ("NotObserved", "NotAttempted"),
-             "Absent writer invocation contradicts recorded attempt or effects")
+        need(not writer_activity, "Absent writer invocation contradicts recorded attempt or effects")
     if value["commandReturnObserved"] is True:
         need(value["invocationObserved"] is True and value["exitCode"] is not None,
              "Command return requires an actual exit observation")
@@ -1482,19 +1488,20 @@ def _validate_command_observation(value: dict, writer: dict) -> None:
         need(value["invocationObserved"] is True, "Response observation lacks command invocation")
     if value["exitCode"] == 0:
         need(value["responseDelivery"] != "Failed", "Zero command exit contradicts failed response delivery")
-        if value["writerInvocationObserved"] is True:
-            need(writer["writerReturnedSuccessfully"] is not False and
-                 value["writerReturnObserved"] is not False,
-                 "Zero command exit contradicts known failed writer return")
+    # An exit code was validated above against the same observed command.
+    # Either record can establish writer entry for this consistency check.
+    zero_after_writer = value["exitCode"] == 0 and (value["writerInvocationObserved"] is True or writer_activity)
+    if zero_after_writer:
+        need(writer["writerReturnedSuccessfully"] is not False and
+             value["writerReturnObserved"] is not False,
+             "Zero command exit contradicts known failed writer return")
     # A normal sealer return follows owned creation, visible publication, a
     # final path check and completed descriptor cleanup. Terminal zero after
     # an observed writer invocation has the same implication in this main.
     # Check only incompatible known facts; never fill missing observations.
     # Writer validation above already ties no-output/no-unlink facts to
     # NotCommitted. Uncertain records a PathIdentityMismatch, not absent data.
-    if (value["writerReturnObserved"] is True or
-            value["writerInvocationObserved"] is True and
-            value["commandReturnObserved"] is True and value["exitCode"] == 0):
+    if value["writerReturnObserved"] is True or zero_after_writer:
         need(writer["commitOutcome"] != "NotCommitted" and
              writer["creationOutcome"] != "CollisionReported" and
              writer["outputPathIdentity"] != "Uncertain" and

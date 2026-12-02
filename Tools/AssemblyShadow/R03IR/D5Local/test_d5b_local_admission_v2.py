@@ -2475,6 +2475,219 @@ class D5BLocalV2SourceOnly(unittest.TestCase):
         self.assertEqual(self.snapshot(), before)
 
 
+    def test_76_s2_r02_exact_owned_precommit_and_one_field_control_reject_terminal_zero(self):
+        # Exact ordinary dictionaries from S2-R02. The candidate is an input
+        # string for the no-root projection and is never used as a fixture.
+        writer = {
+            "schemaVersion": 2,
+            "kind": "R03D5BWriterObservationV2",
+            "candidate": "/tmp/R03-B2-D5-s2-owned-example",
+            "outputCreated": True,
+            "creationOutcome": "Created",
+            "candidateOwnership": "Owned",
+            "commitVisible": False,
+            "commitOutcome": "NotCommitted",
+            "finalUnlinkAttempted": False,
+            "outputPathIdentity": "Bound",
+            "cleanupOutcome": "Complete",
+            "cleanupErrors": [],
+            "writerReturnedSuccessfully": None,
+            "retryAllowed": False,
+        }
+        command = {
+            "schemaVersion": 2,
+            "kind": "R03D5BCommandObservationV2",
+            "invocationObserved": True,
+            "writerInvocationObserved": None,
+            "writerReturnObserved": None,
+            "commandReturnObserved": True,
+            "noBuildOrLaunchObserved": True,
+            "exitCode": 0,
+            "responseDelivery": "WrittenAndFlushed",
+        }
+        bound = self.gate.read_bound_plan()
+        for control_command in (None, {**command, "exitCode": 2}):
+            with self.subTest(command_supplied=control_command is not None):
+                control = self.gate.project_completion(None, writer, control_command, bound)
+                self.assertEqual(control["result"], "OwnedPartialOutputV2_RequiresReconciliation")
+                self.assertEqual(control["writerObservation"], writer)
+                if control_command is not None:
+                    self.assertEqual(control["commandObservation"], control_command)
+                self.assertIsNone(control["commandObservation"]["writerInvocationObserved"])
+                self.assertIsNone(control["commandObservation"]["writerReturnObserved"])
+                self.assertIsNone(control["writerReturnedSuccessfully"])
+                self.assertIs(control["commandCompleted"], None if control_command is None else False)
+                self.assertIs(control["completionEstablished"], False)
+                self.assertEqual(control["oneUseOutputCount"], 1)
+                self.assertIs(control["requiresPhysicalReconciliation"], True)
+                self.assertIsNone(control["physicalStructureVerified"])
+                self.assert_projection_closed(control)
+        rejections = []
+        for observed in (command, {**command, "writerInvocationObserved": True}):
+            with self.subTest(writer_invocation=observed["writerInvocationObserved"]):
+                before = json_bytes([writer, observed])
+                with self.assertRaises(self.gate.Rejected) as rejected:
+                    self.gate.project_completion(None, writer, observed, bound)
+                self.assertEqual(str(rejected.exception), "Observed normal writer return contradicts recorded writer state")
+                self.assertEqual(json_bytes([writer, observed]), before)
+                rejections.append({
+                    "writerReturnedSuccessfully": writer["writerReturnedSuccessfully"],
+                    "writerInvocationObserved": observed["writerInvocationObserved"],
+                    "writerReturnObserved": observed["writerReturnObserved"],
+                    "commandReturnObserved": observed["commandReturnObserved"],
+                    "exitCode": observed["exitCode"],
+                    "rejected": isinstance(rejected.exception, self.gate.Rejected),
+                    "exceptionType": type(rejected.exception).__name__,
+                    "reason": str(rejected.exception),
+                })
+        self.assertEqual(len(rejections), 2)
+        root_not_created = not self.root.exists()
+        self.assertIs(root_not_created, True)
+        print("\n" + json.dumps({
+            "kind": "R03D5BS2R02CompatibilityRegressionEvidenceV1", "testMethod": self.id(),
+            "contractBindings": bound.bindings,
+            "exactOriginalPair": {"root": None, "writer_observation": writer, "command_observation": command},
+            "observedRejections": rejections, "rootNotCreated": root_not_created,
+            "fixtureDoubles": [],
+        }, sort_keys=True, separators=(",", ":")), flush=True)
+
+    def test_77_s2_r02_real_after_unlink_failure_rejects_zero_with_missing_invocation_observation(self):
+        with self.unlink_boundary(error=True) as (attempted, _):
+            code, stdout, stderr = self.execute_without_process_launch()
+        self.assertEqual(attempted, ["INCOMPLETE.json"])
+        self.assertEqual(code, 2)
+        self.assertEqual(stderr.getvalue(), "")
+        response = json.loads(stdout.getvalue())
+        writer = response["writerObservation"]
+        self.assertIs(writer["outputCreated"], True)
+        self.assertEqual(writer["candidateOwnership"], "Owned")
+        self.assertEqual(writer["commitOutcome"], "UnknownAfterFinalUnlink")
+        self.assertIs(writer["writerReturnedSuccessfully"], False)
+        before = self.snapshot()
+        bound = self.gate.read_bound_plan()
+        for command_return in (False, None):
+            with self.subTest(writer_return=command_return):
+                observed = self.external_command_observation(code, writer_invoked=None, writer_return=command_return)
+                control = self.gate.project_completion(self.root, writer, observed, bound)
+                self.assertEqual(control["writerObservation"], writer)
+                self.assertEqual(control["commandObservation"], observed)
+                self.assertIs(control["physicalStructureVerified"], True)
+                self.assertEqual(control["cells"], CELLS)
+                self.assertIsNone(control["publicationVisible"])
+                self.assertIs(control["commandCompleted"], False)
+                self.assertIs(control["completionEstablished"], False)
+                self.assertIs(control["requiresPhysicalReconciliation"], True)
+                self.assert_projection_closed(control)
+                # Change only exitCode. The contradictions must be detected
+                # before the caller-supplied root is inspected.
+                with mock.patch.object(self.gate, "inspect_dry_receipt_structure",
+                                       wraps=self.gate.inspect_dry_receipt_structure) as inspect_root:
+                    with self.assertRaises(self.gate.Rejected):
+                        self.gate.project_completion(self.root, writer, {**observed, "exitCode": 0}, bound)
+                    inspect_root.assert_not_called()
+        self.assertEqual(self.snapshot(), before)
+
+    def test_78_s2_r02_affirmative_writer_return_rejects_precommit_without_terminal_zero(self):
+        bound = self.gate.read_bound_plan()
+        unknown = self.gate.project_completion(None, bound_plan=bound)["writerObservation"]
+        writer = {**unknown, "commitOutcome": "NotCommitted", "commitVisible": False, "finalUnlinkAttempted": False}
+        nonzero = self.external_command_observation(2, writer_return=None)
+        missing_terminal = {**nonzero, "commandReturnObserved": None, "exitCode": None,
+                            "responseDelivery": "NotObserved"}
+        for command in (missing_terminal, nonzero):
+            with self.subTest(exit_code=command["exitCode"]):
+                control = self.gate.project_completion(None, writer, command, bound)
+                self.assertEqual(control["writerObservation"], writer)
+                self.assertEqual(control["commandObservation"], command)
+                self.assertIs(control["commandCompleted"], None if command["exitCode"] is None else False)
+                self.assertIs(control["completionEstablished"], False)
+                self.assert_projection_closed(control)
+                with self.assertRaises(self.gate.Rejected):
+                    self.gate.project_completion(None, writer, {**command, "writerReturnObserved": True}, bound)
+
+    def test_79_s2_r02_unbound_and_standalone_observations_preserve_unknowns(self):
+        bound = self.gate.read_bound_plan()
+        unknown = self.gate.project_completion(None, bound_plan=bound)["writerObservation"]
+        terminal = self.external_command_observation(0, writer_invoked=None, writer_return=None)
+        no_attempt = {
+            **unknown, "outputCreated": False, "creationOutcome": "NotAttempted",
+            "candidateOwnership": "NotAcquired", "commitOutcome": "NotCommitted", "commitVisible": False,
+            "finalUnlinkAttempted": False, "cleanupOutcome": "NotNeeded", "writerReturnedSuccessfully": False,
+        }
+        for name, writer in (("wholly-unknown", unknown), ("candidate-only", {**unknown, "candidate": str(self.root)}),
+                             ("unsuccessful-flag-only", {**unknown, "writerReturnedSuccessfully": False}),
+                             ("no-attempt", no_attempt)):
+            with self.subTest(state=name):
+                projection = self.gate.project_completion(None, writer, terminal, bound)
+                self.assertEqual(projection["writerObservation"], writer)
+                self.assertEqual(projection["commandObservation"], terminal)
+                self.assertIs(projection["physicalStructureInspected"], False)
+                self.assertIsNone(projection["physicalStructureVerified"])
+                self.assertIsNone(projection["commandCompleted"])
+                self.assertIs(projection["completionEstablished"], False)
+                self.assertEqual(projection["oneUseOutputCount"], 0 if name == "no-attempt" else None)
+                self.assertIs(projection["requiresPhysicalReconciliation"], name != "no-attempt")
+                self.assert_projection_closed(projection)
+
+        # A real direct sealer may finish with no command invocation at all.
+        standalone = self.gate._completed_writer_observation(self.seal(bound=bound))
+        no_command = {**self.gate.project_completion(None, bound_plan=bound)["commandObservation"],
+                      "invocationObserved": False}
+        projected = self.gate.project_completion(self.root, standalone, no_command, bound)
+        self.assertEqual(projected["writerObservation"], standalone)
+        self.assertEqual(projected["commandObservation"], no_command)
+        self.assertIs(projected["writerReturnedSuccessfully"], True)
+        self.assertIs(projected["physicalStructureVerified"], True)
+        self.assertEqual(projected["cells"], CELLS)
+        self.assertIsNone(projected["commandCompleted"])
+        self.assertIs(projected["completionEstablished"], False)
+        self.assert_projection_closed(projected)
+
+    def test_80_s2_r02_independent_writer_entry_witnesses_reject_incompatible_terminal_zero(self):
+        bound = self.gate.read_bound_plan()
+        unknown = self.gate.project_completion(None, bound_plan=bound)["writerObservation"]
+        # Each witness is isolated except for fields required by the writer
+        # schema. Some prove entry only; others also rule out normal return.
+        cases = (
+            ({"creationOutcome": "Created", "outputCreated": True, "candidateOwnership": "Owned",
+              "candidate": str(self.root)}, False),
+            ({"creationOutcome": "PreexistingCandidate", "outputCreated": False, "candidateOwnership": "NotAcquired",
+              "commitOutcome": "NotCommitted", "commitVisible": False, "finalUnlinkAttempted": False}, True),
+            ({"creationOutcome": "CollisionReported"}, True),
+            ({"creationOutcome": "UnknownAfterMkdirAttempt"}, False),
+            ({"creationOutcome": "UnknownAfterWriterInvocation"}, False),
+            ({"commitOutcome": "UnknownAfterWriterInvocation"}, False),
+            ({"outputPathIdentity": "Bound"}, False),
+            ({"outputPathIdentity": "Uncertain"}, True),
+            ({"cleanupOutcome": "Complete"}, False),
+            ({"cleanupOutcome": "Failed"}, True),
+        )
+        for fields, precludes_return in cases:
+            with self.subTest(fields=fields):
+                writer = {**unknown, **fields}
+                command = self.external_command_observation(2, writer_invoked=None,
+                                                            writer_return=None if precludes_return else False)
+                control = self.gate.project_completion(None, writer, command, bound)
+                self.assertEqual(control["writerObservation"], writer)
+                self.assertEqual(control["commandObservation"], command)
+                self.assertIs(control["commandCompleted"], False)
+                self.assertIs(control["completionEstablished"], False)
+                self.assert_projection_closed(control)
+                with self.assertRaisesRegex(self.gate.Rejected, "Absent writer invocation contradicts recorded attempt or effects"):
+                    self.gate.project_completion(None, writer, {**command, "writerInvocationObserved": False}, bound)
+                terminal = {**command, "exitCode": 0}
+                with self.assertRaises(self.gate.Rejected):
+                    self.gate.project_completion(None, writer, terminal, bound)
+                if not precludes_return:
+                    compatible = {**terminal, "writerReturnObserved": None}
+                    projected = self.gate.project_completion(None, writer, compatible, bound)
+                    self.assertEqual(projected["writerObservation"], writer)
+                    self.assertEqual(projected["commandObservation"], compatible)
+                    self.assertIsNone(projected["commandCompleted"])
+                    self.assertIs(projected["completionEstablished"], False)
+                    self.assert_projection_closed(projected)
+
+
 # Exact named method ownership of the S2 portion of each matrix case. These
 # are coverage mappings, never a claim that the matrix row count equals the
 # number of methods or that S3/S4 portions have executed.
@@ -2554,6 +2767,11 @@ MATRIX_CASES = {
     "test_73_s2_r01_genuine_success_requires_all_writer_and_physical_observations": ("SC-07", "RA-03"),
     "test_74_s2_r01_actual_no_output_denial_without_normal_return_stays_valid": ("SC-07", "RA-03"),
     "test_75_s2_r01_compatible_unknowns_with_observed_normal_return_are_not_promoted": ("SC-07", "RA-03"),
+    "test_76_s2_r02_exact_owned_precommit_and_one_field_control_reject_terminal_zero": ("SC-07", "RA-03"),
+    "test_77_s2_r02_real_after_unlink_failure_rejects_zero_with_missing_invocation_observation": ("SC-07", "RA-03"),
+    "test_78_s2_r02_affirmative_writer_return_rejects_precommit_without_terminal_zero": ("SC-07", "RA-03"),
+    "test_79_s2_r02_unbound_and_standalone_observations_preserve_unknowns": ("SC-07", "RA-03"),
+    "test_80_s2_r02_independent_writer_entry_witnesses_reject_incompatible_terminal_zero": ("SC-07", "RA-03"),
 }
 
 # Retained test definitions are audit references, never imported as a test
