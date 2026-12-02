@@ -43,7 +43,9 @@ class PublicationFixture:
         self.git("remote", "add", "origin", "https://github.com/night-outlook/hybridclr_demo.git")
         source_root = HERE.parents[3]
         helpers = ["d5b_activation_publication_v2.py", "d5b_runner_closure.py",
-                   "d5b_runner_imports.py", "d5b_runner_closure_v2.py", "d5b_runner_imports_v2.py"]
+                   "d5b_runner_imports.py", "d5b_runner_closure_v2.py", "d5b_runner_imports_v2.py",
+                   "d5b_five_identity.py", "d5b_runner_configuration_v2.py",
+                   "d5b_identity_configuration_v2.py", "d5b_post_configuration_identity_v2.py"]
         files = set(publication.SOURCE_BLOBS) | {LOCAL + name for name in helpers} | set(extra_paths)
         for path in sorted(files):
             source = source_root / path

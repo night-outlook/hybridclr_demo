@@ -1,4 +1,4 @@
-name: R03 D5-B successor S3 publication, closure and imports (NO LOCAL EXECUTION)
+name: R03 D5-B successor S4 configuration and identity (NO LOCAL EXECUTION)
 on:
   push:
     branches: [codex/assembly-shadow-r01b-h1]
@@ -10,7 +10,7 @@ on:
 permissions:
   contents: read
 jobs:
-  successor-s3-source-host:
+  successor-s4-source-host:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -56,6 +56,15 @@ jobs:
                    "d5b_runner_imports_v2.py",
                    "test_d5b_runner_imports_v2.py",
                    "../D5Admission/d5b_custody_authority.py",
+                   "d5b_five_identity.py",
+                   "d5b_runner_configuration_v2.py",
+                   "test_d5b_runner_configuration_v2.py",
+                   "d5b_identity_configuration_v2.py",
+                   "test_d5b_identity_configuration_v2.py",
+                   "d5b_post_configuration_identity_v2.py",
+                   "test_d5b_post_configuration_identity_v2.py",
+                   "integration_d5b_identity_configuration_v2.py",
+                   "integration_d5b_post_configuration_identity_v2.py",
                    "run_d5_local.py")
           records = []
           for name in names:
@@ -63,7 +72,7 @@ jobs:
               records.append({"path": name, "bytes": len(raw),
                               "gitBlob": hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest(),
                               "sha256": hashlib.sha256(raw).hexdigest()})
-          print(json.dumps({"kind": "R03D5BSuccessorS3SourceInputsV2", "python": platform.python_version(),
+          print(json.dumps({"kind": "R03D5BSuccessorS4SourceInputsV2", "python": platform.python_version(),
                             "files": records, "executionAuthority": False}, sort_keys=True))
           IDENTITIES
       - name: Retained V1 semantic regressions
@@ -102,6 +111,66 @@ jobs:
           set -euo pipefail
           python3 -I -S -B _demo/Tools/AssemblyShadow/R03IR/D5Local/test_d5b_runner_imports_v2.py -v 2>&1 |
             tee "$RUNNER_TEMP/s3-runner_imports.log"
+      - name: Successor V2 runner configuration regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -S -B _demo/Tools/AssemblyShadow/R03IR/D5Local/test_d5b_runner_configuration_v2.py -v 2>&1 |
+            tee "$RUNNER_TEMP/test_d5b_runner_configuration_v2.log"
+      - name: Successor V2 identity configuration regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -S -B _demo/Tools/AssemblyShadow/R03IR/D5Local/test_d5b_identity_configuration_v2.py -v 2>&1 |
+            tee "$RUNNER_TEMP/test_d5b_identity_configuration_v2.log"
+      - name: Successor V2 post configuration identity regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -S -B _demo/Tools/AssemblyShadow/R03IR/D5Local/test_d5b_post_configuration_identity_v2.py -v 2>&1 |
+            tee "$RUNNER_TEMP/test_d5b_post_configuration_identity_v2.log"
+      - name: Read pinned hybridclr source for S4 integration
+        uses: actions/checkout@v4
+        with:
+          repository: night-outlook/hybridclr
+          ref: c3c232023724cbad565b85e9b2c3beea8ce2789a
+          path: _s4_siblings/hybridclr
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Read pinned hybridclr_unity source for S4 integration
+        uses: actions/checkout@v4
+        with:
+          repository: night-outlook/hybridclr_unity
+          ref: 948c0e3b4f8891481301770115e8ba4945eea6de
+          path: _s4_siblings/hybridclr_unity
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Read pinned il2cpp_plus source for S4 integration
+        uses: actions/checkout@v4
+        with:
+          repository: night-outlook/il2cpp_plus
+          ref: 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3
+          path: _s4_siblings/il2cpp_plus
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Successor V2 identity configuration integration
+        shell: bash
+        env:
+          S4_PINNED_SIBLINGS: ${{ github.workspace }}/_s4_siblings
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          set -euo pipefail
+          python3 -I -S -B _demo/Tools/AssemblyShadow/R03IR/D5Local/integration_d5b_identity_configuration_v2.py -v 2>&1 |
+            tee "$RUNNER_TEMP/integration_d5b_identity_configuration_v2.log"
+      - name: Successor V2 post configuration identity integration
+        shell: bash
+        env:
+          S4_PINNED_SIBLINGS: ${{ github.workspace }}/_s4_siblings
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          set -euo pipefail
+          python3 -I -S -B _demo/Tools/AssemblyShadow/R03IR/D5Local/integration_d5b_post_configuration_identity_v2.py -v 2>&1 |
+            tee "$RUNNER_TEMP/integration_d5b_post_configuration_identity_v2.log"
       - name: Match every executed method to source and preserve checkout
         shell: bash
         run: |
@@ -116,7 +185,12 @@ jobs:
                                 ("test_d5b_local_admission_v2.py", "s2-v2-writer.log"),
                                 ("test_d5b_activation_publication_v2.py", "s3-activation_publication.log"),
                                 ("test_d5b_runner_closure_v2.py", "s3-runner_closure.log"),
-                                ("test_d5b_runner_imports_v2.py", "s3-runner_imports.log")):
+                                ("test_d5b_runner_imports_v2.py", "s3-runner_imports.log"),
+                                ("test_d5b_runner_configuration_v2.py", "test_d5b_runner_configuration_v2.log"),
+                                ("test_d5b_identity_configuration_v2.py", "test_d5b_identity_configuration_v2.log"),
+                                ("test_d5b_post_configuration_identity_v2.py", "test_d5b_post_configuration_identity_v2.log"),
+                                ("integration_d5b_identity_configuration_v2.py", "integration_d5b_identity_configuration_v2.log"),
+                                ("integration_d5b_post_configuration_identity_v2.py", "integration_d5b_post_configuration_identity_v2.log")):
               syntax = ast.parse((root / filename).read_bytes(), filename=filename)
               expected = sorted(cls.name + "." + method.name for cls in syntax.body if isinstance(cls, ast.ClassDef)
                                 for method in cls.body if isinstance(method, ast.FunctionDef)
@@ -130,13 +204,13 @@ jobs:
               assert len(re.findall(r"^OK$", output, re.MULTILINE)) == 1
               assert not re.search(r"^(FAILED|ERROR|FAIL:|ERROR:)", output, re.MULTILINE)
               inventory.append({"file": filename, "methodCount": len(actual), "methods": actual})
-          print(json.dumps({"kind": "R03D5BSuccessorS3MethodInventoryV2", "suites": inventory,
+          print(json.dumps({"kind": "R03D5BSuccessorS4MethodInventoryV2", "suites": inventory,
                             "declaredTestScope": {
                                 "boundPlanConsumer": "RealPinnedCompilerInDisposableFixtures",
                                 "physicalWriterValidation": "DisposableSyntheticFixturesOnly",
                                 "hostApprovalBoundaries": "ExplicitTestDoubles",
                                 "publicationClosureImports": "DisposableGitFixtures",
-                                "configurationIdentityIntegration": False,
+                                "configurationIdentityIntegration": "GenuineAP5AndV2ConsumersWithPrivateFileRefs",
                                 "productionPhysicalQualification": False},
                             "QValidated": False, "executionAuthority": False, "UnityOrPlayerExecuted": False},
                            sort_keys=True))

@@ -47,7 +47,7 @@ ROLES = {
     ENVELOPE: "closedPublicationProposal",
 }
 CLOSURE_HELPER = "d5b_runner_closure_v2.py"
-CLOSURE_HELPER_BLOB = "cb35b9926549303d7ec08c0d42f8fd7cf90622b9"
+CLOSURE_HELPER_BLOB = "4376c695db85d2b7fada1bd7a8b7adb70d61abc7"
 MAX_BYTES = 1024 * 1024
 SUCCESS_RESULT = "RunnerImportBindingsObservedV2_NoExecutionAuthority"
 REJECTED_RESULT = "RunnerImportBindingsRejectedV2_NoExecutionAuthority"

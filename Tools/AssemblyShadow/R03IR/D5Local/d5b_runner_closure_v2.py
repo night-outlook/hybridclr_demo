@@ -34,7 +34,12 @@ AP2 = LOCAL + "d5b_runner_closure.py"
 PUBLICATION = LOCAL + "d5b_activation_publication_v2.py"
 CLOSURE = LOCAL + "d5b_runner_closure_v2.py"
 IMPORTS = LOCAL + "d5b_runner_imports_v2.py"
+FIVE_IDENTITY = LOCAL + "d5b_five_identity.py"
+CONFIGURATION = LOCAL + "d5b_runner_configuration_v2.py"
+COMPOSITION = LOCAL + "d5b_identity_configuration_v2.py"
+POST_IDENTITY = LOCAL + "d5b_post_configuration_identity_v2.py"
 AP2_BLOB = "2535bc14c31f1ff2d73fdb8c7be1d7dab605d990"
+FIVE_IDENTITY_BLOB = "ab4e9cbf796d4ab91602a14a9294d3773e75879c"
 PUBLICATION_BLOB = "33a83a6a1f836e30db7783afd3bd7b25aae08b5d"
 
 # The two A-specific identities come solely from genuine V2 publication.
@@ -49,13 +54,17 @@ RUNTIME = (
     (ENVELOPE, "closedPublicationProposal", None),
 )
 # Direct repository dependencies in leaf-first order. C binds every node,
-# including itself and the later import observer, by measuring source after H.
+# including this verifier and its callers, by measuring installed and H/A bytes.
 HELPERS = (
     (AP1, "retainedGitObjectReader", ()),
     (AP2, "retainedCheckoutObserver", (AP1,)),
     (PUBLICATION, "v2PublicationObserver", (AP1,)),
     (CLOSURE, "v2ClosureObserver", (AP1, AP2, PUBLICATION)),
     (IMPORTS, "v2ImportObserver", (CLOSURE,)),
+    (FIVE_IDENTITY, "retainedFiveIdentityObserver", (AP2,)),
+    (CONFIGURATION, "v2ConfigurationObserver", (IMPORTS,)),
+    (COMPOSITION, "v2IdentityConfigurationObserver", (FIVE_IDENTITY, CLOSURE, CONFIGURATION)),
+    (POST_IDENTITY, "v2PostConfigurationIdentityObserver", (COMPOSITION,)),
 )
 KIND = "R03D5BRunnerClosureProposalV2"
 SUCCESS_RESULT = "RunnerArtifactClosureObservedV2_NoExecutionAuthority"
@@ -148,7 +157,8 @@ def _catalog(ap2, git, h_tree, a_tree, audit):
         _need(len(git.object(blob, "blob")) <= MAX_BYTES, "Runtime object exceeds bound")
         files[path] = {"role": role, "mode": "100644", "gitBlob": blob}
     helpers = {}
-    pinned = {AP1: ap2.AP1_HELPER_BLOB, AP2: AP2_BLOB, PUBLICATION: PUBLICATION_BLOB}
+    pinned = {AP1: ap2.AP1_HELPER_BLOB, AP2: AP2_BLOB, PUBLICATION: PUBLICATION_BLOB,
+              FIVE_IDENTITY: FIVE_IDENTITY_BLOB}
     for path, role, dependencies in HELPERS:
         installed = ap2._read_absolute(_installed(path))
         blob = git_blob(installed)

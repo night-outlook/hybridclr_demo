@@ -33,7 +33,12 @@ RUNTIME = (
 AP1, AP2, PUB, CLOSURE, IMPORTS = (
     LOCAL + stem + ".py" for stem in ("d5b_activation_publication", "d5b_runner_closure",
     "d5b_activation_publication_v2", "d5b_runner_closure_v2", "d5b_runner_imports_v2"))
-HELPERS = {AP1: [], AP2: [AP1], PUB: [AP1], CLOSURE: [AP1, AP2, PUB], IMPORTS: [CLOSURE]}
+AP5, CONFIGURATION, COMPOSITION, POST = (
+    LOCAL + stem + ".py" for stem in ("d5b_five_identity", "d5b_runner_configuration_v2",
+                                      "d5b_identity_configuration_v2", "d5b_post_configuration_identity_v2"))
+HELPERS = {AP1: [], AP2: [AP1], PUB: [AP1], CLOSURE: [AP1, AP2, PUB], IMPORTS: [CLOSURE],
+           AP5: [AP2], CONFIGURATION: [IMPORTS], COMPOSITION: [AP5, CLOSURE, CONFIGURATION],
+           POST: [COMPOSITION]}
 LEGACY = LOCAL + "d5b_local_admission_plan_v1.json"
 ADAPTER = LOCAL + "d5b_plan_authority_adapter_v2.json"
 COMPILER = LOCAL + "d5b_plan_authority_contract_v2.py"
@@ -138,7 +143,7 @@ class D5BRunnerClosureV2(unittest.TestCase):
         self.assertIn(SENTINEL.encode(), tree_files)
         self.assertNotIn(SENTINEL, c["files"])
         self.assertNotIn(SENTINEL, c["qualificationHelpers"])
-        self.assertEqual(report["inheritedUnselectedFileCount"], len(tree_files) - 8 - 5)
+        self.assertEqual(report["inheritedUnselectedFileCount"], len(tree_files) - len(RUNTIME) - len(HELPERS))
         self.assertGreater(report["inheritedUnselectedFileCount"], 0)
         self.assertEqual(report["consumersCalled"], [])
         for field in ("candidateWriterExecutedOrImported", "configurationConsumed",
@@ -160,6 +165,7 @@ class D5BRunnerClosureV2(unittest.TestCase):
             "kind": "R03D5BS3ClosureEvidenceV2", "testMethod": self.id(),
             "sourceH": self.pub.source_commit, "runnerA": report["runner"]["commit"],
             "closureC": report["closureProposalGitBlob"], "envelopeE": report["candidateLiteralProposalBlob"],
+            "originalClosureText": self.fixture.raw.decode("utf-8"),
             "runtimeFiles": c["files"], "qualificationHelpers": report["qualificationHelpers"],
             "runtimeCount": len(bundle.files), "helperCount": len(report["qualificationHelpers"]),
             "inheritedUnselectedFileCount": report["inheritedUnselectedFileCount"],
@@ -192,6 +198,10 @@ class D5BRunnerClosureV2(unittest.TestCase):
             ("helper as runtime", lambda c: c["files"].update({IMPORTS: c["qualificationHelpers"].pop(IMPORTS)})),
             ("unbound import observer", lambda c: c["qualificationHelpers"].pop(IMPORTS)),
             ("missing retained helper", lambda c: c["qualificationHelpers"].pop(AP1)),
+            ("missing unchanged identity observer", lambda c: c["qualificationHelpers"].pop(AP5)),
+            ("missing final caller", lambda c: c["qualificationHelpers"].pop(POST)),
+            ("configuration detached from imports",
+             lambda c: c["qualificationHelpers"][CONFIGURATION].update(dependencies=[CLOSURE])),
             ("helper order", lambda c: c["qualificationHelperOrder"].reverse()),
             ("helper graph omission", lambda c: c["qualificationHelpers"][CLOSURE]["dependencies"].pop()),
             ("helper graph substitution", lambda c: c["qualificationHelpers"][IMPORTS].update(dependencies=[AP2])),
