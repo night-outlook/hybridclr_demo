@@ -1,3 +1,19 @@
+# Current Primary status · successor S3 ready for independent source review
+
+**S2 accepted source-only. S3 implemented and verified by Primary. Independent S3 review pending. WEB_TO_LOCAL=CLOSED_NO_LOCAL_EXECUTION.**
+
+The new S3 observers verify a proposal-only Git publication, capture its declared code and data from a checked checkout, and initialize the V2 entry, writer, compiler and preflight modules from captured bytes. They identify the exact writer function selected by the entry. The writer's S2 bootstrap reads the compiler and its own source through a disclosed private capture binding.
+
+The S2 review publication `1f1aa331b0f2cf452ef2017d6811493d8e7dfb6f` is the sole parent of the first S3 source `cd129cd476468f3ec8218a5c652c05b8b49114fb`, tree `749a5c9b396ce95f6922ba8efd2043d0b7f766f6`. Its direct child is the final tested source `42998998186546fb6fa1285829461b6a323c8923`, tree `12f50b2618b3cd7ead19271257d696555cb0f3e2`. The documentation-only evidence commit is the direct child of that final source. The host and CI totals below belong to `42998998186546fb6fa1285829461b6a323c8923`.
+
+The first S3 [successor job 143256452930](https://github.com/night-outlook/hybridclr_demo/actions/runs/46821613411/job/143256452930) in run 46821613411 failed when the inheritance-control fixture tried to copy the successor workflow from a sparse checkout that omitted the workflow file. The private-import and final method-inventory steps were skipped. The forward correction includes that input in the checkout and strengthens the fixture's missing-input diagnostic and byte-identity checks in fixture H and A. Only the successor workflow and the V2 closure test changed between the two source commits. The three S3 observer modules keep their first S3 blob identities. The first-source retained [workflow 46821613204](https://github.com/night-outlook/hybridclr_demo/actions/runs/46821613204) passed on `cd129cd476468f3ec8218a5c652c05b8b49114fb`.
+
+Host verification passed **299 named methods** across seven suites, including 35 new S3 methods. Exact-source successor CI [run 46822309751](https://github.com/night-outlook/hybridclr_demo/actions/runs/46822309751) passed 205 methods across six suites. Retained CI [run 46822309678](https://github.com/night-outlook/hybridclr_demo/actions/runs/46822309678) passed 315 across eleven. With 39 shared V1 methods, the two final-source CI runs recorded 520 executions and 481 distinct file-qualified methods.
+
+Independent S3 source review is pending. S4 configuration and identity composition, production E/Q and explicit Local approval remain open. Current D5 native, Unity and Player work is NotRun. All 18 real cells retain NoCoverage. [S3 packet](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S3_PUBLICATION_CLOSURE_IMPORTS_2026-12-01/README.md) · [Review request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S3_PUBLICATION_CLOSURE_IMPORTS_2026-12-01/INDEPENDENT_REVIEW_REQUEST.md)
+
+---
+
 # Independent successor S2 status — PassSuccessorS2WriterSourceOnly
 
 **S2-R02=ResolvedOnCorrectedSource · S2 writer source-only review=Passed · S3=NotStarted.** Tested source `75d19e0496fed2b29e6d320f2354f49ee2909869`, tree `3fcba1712064c532c57a214b3536986dcfdf2c9a`, resolves the same-command contradiction returned at `eecc7d52cf3facd6615c4a59d8fce36661c1ab4c`. Evidence child `059cbfddecc1c95668bb8617c4d62ff6a66ac0e4` is distinct from the tested source. The original S2-R01 and S2-R02 findings retain their historical identities. [Independent rereview](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_R02_CORRECTION_2026-12-01/INDEPENDENT_REVIEW.md) · [Machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_R02_CORRECTION_2026-12-01/INDEPENDENT_EVIDENCE.json) · [Local validation](../Handoff/LOCAL_VALIDATION.md)

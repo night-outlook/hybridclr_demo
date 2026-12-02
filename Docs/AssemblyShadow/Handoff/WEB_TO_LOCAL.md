@@ -1,3 +1,36 @@
+# Primary handoff · successor S3 ready for independent source review
+
+**S2 accepted source-only. S3 implemented and verified by Primary. Independent S3 review pending. WEB_TO_LOCAL=CLOSED_NO_LOCAL_EXECUTION.**
+
+The new S3 observers verify a proposal-only Git publication, capture its declared code and data from a checked checkout, and initialize the V2 entry, writer, compiler and preflight modules from captured bytes. They identify the exact writer function selected by the entry. The writer's S2 bootstrap reads the compiler and its own source through a disclosed private capture binding.
+
+The S2 review publication `1f1aa331b0f2cf452ef2017d6811493d8e7dfb6f` is the sole parent of the first S3 source `cd129cd476468f3ec8218a5c652c05b8b49114fb`, tree `749a5c9b396ce95f6922ba8efd2043d0b7f766f6`. Its direct child is the final tested source `42998998186546fb6fa1285829461b6a323c8923`, tree `12f50b2618b3cd7ead19271257d696555cb0f3e2`. The documentation-only evidence commit is the direct child of that final source. The host and CI totals below belong to `42998998186546fb6fa1285829461b6a323c8923`.
+
+The first S3 [successor job 143256452930](https://github.com/night-outlook/hybridclr_demo/actions/runs/46821613411/job/143256452930) in run 46821613411 failed when the inheritance-control fixture tried to copy the successor workflow from a sparse checkout that omitted the workflow file. The private-import and final method-inventory steps were skipped. The forward correction includes that input in the checkout and strengthens the fixture's missing-input diagnostic and byte-identity checks in fixture H and A. Only the successor workflow and the V2 closure test changed between the two source commits. The three S3 observer modules keep their first S3 blob identities. The first-source retained [workflow 46821613204](https://github.com/night-outlook/hybridclr_demo/actions/runs/46821613204) passed on `cd129cd476468f3ec8218a5c652c05b8b49114fb`.
+
+Host verification passed **299 named methods** across seven suites, including 35 new S3 methods. Exact-source successor CI [run 46822309751](https://github.com/night-outlook/hybridclr_demo/actions/runs/46822309751) passed 205 methods across six suites. Retained CI [run 46822309678](https://github.com/night-outlook/hybridclr_demo/actions/runs/46822309678) passed 315 across eleven. With 39 shared V1 methods, the two final-source CI runs recorded 520 executions and 481 distinct file-qualified methods.
+
+Independent S3 source review is pending. S4 configuration and identity composition, production E/Q and explicit Local approval remain open. Current D5 native, Unity and Player work is NotRun. All 18 real cells retain NoCoverage. [S3 packet](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S3_PUBLICATION_CLOSURE_IMPORTS_2026-12-01/README.md) · [Review request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S3_PUBLICATION_CLOSURE_IMPORTS_2026-12-01/INDEPENDENT_REVIEW_REQUEST.md)
+
+## Source tuple and review procedure
+
+All repositories use branch `codex/assembly-shadow-r01b-h1`. The demo source pin identifies the tested parent of the evidence commit. The latest demo HEAD and its exact parent/tree are supplied by the final handoff and verifiable from the containing commit. These recorded Mac paths remain physically Unverified.
+
+| Repository | Recorded Mac path | Tested/source pin |
+| --- | --- | --- |
+| night-outlook/hybridclr_demo | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `42998998186546fb6fa1285829461b6a323c8923` |
+| night-outlook/hybridclr | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | `c3c232023724cbad565b85e9b2c3beea8ce2789a` |
+| night-outlook/hybridclr_unity | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | `948c0e3b4f8891481301770115e8ba4945eea6de` |
+| night-outlook/il2cpp_plus | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3` |
+
+The prior macOS arm64 / Unity 2022.3.62f2 / IL2CPP Release package/native/build requirements carry forward. The immutable legacy plan blob is `5c0ab7a6d788ebd5adf57f1fddc567ba700632e9`, S1 compiler `8d19e67aaff8896cd98af4e5102fc2c265b83fd0`, V2 adapter `109b79368e6a4924e1f2c4bd70e8e35112c0b2eb` and accepted S2 writer `443ce5c9662a478797637f0913900b565e329c1d`. See the exact new verifier and workflow identities in PRIMARY_REPORT and PRIMARY_EVIDENCE.
+
+Read the top of README and CURRENT_STATUS, this entry, LOCAL_VALIDATION, RETURN_TO_WEB and the S2 independent pass. Then read the accepted plan section 5, S3 design/report/verification matrix and INDEPENDENT_REVIEW_REQUEST. Use inert Git/tree/blob, byte/AST, JSON and existing log/Actions inspection. Verify the H/E/A/C ordering and full delta, separate eight runtime/data files and five helper identities, actual compiler bootstrap and callable bindings, and the distinct scope of selected and invoked functions. Reconcile the initial source delta against the S2 review publication, the two-path forward correction, and the aggregate eight-path delta. Verify the first failed successor job and the final host and CI transcripts at their respective source identities. Compare the recorded remote commit and tree identities.
+
+Publish `INDEPENDENT_REVIEW.md` and `INDEPENDENT_EVIDENCE.json` in this S3 packet with the precise source/tree/evidence subjects and bounded disposition. Append the source-only result to the Local-owned LOCAL_VALIDATION record, preserving its history. Send material findings with concrete evidence in RETURN_TO_WEB. Primary owns implementation changes. The independent review requires no repository execution, CI dispatch, Local admission, build or launch.
+
+---
+
 # Primary handoff · S2-R02 corrected, independent rereview pending
 
 **S2-R02 corrected by Primary. Independent S2 rereview pending. WEB_TO_LOCAL=CLOSED_NO_LOCAL_EXECUTION.**
