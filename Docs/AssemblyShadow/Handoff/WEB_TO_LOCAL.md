@@ -1,3 +1,34 @@
+# Primary handoff · S2-R02 corrected, independent rereview pending
+
+**S2-R02 corrected by Primary. Independent S2 rereview pending. WEB_TO_LOCAL=CLOSED_NO_LOCAL_EXECUTION.**
+
+Primary reproduced S2-R02 on `03e43cd6c5f276332fa7a4208c001f8a012770ed` and corrected the writer/command validator. An observed successful exit must now agree with independently recorded writer activity even when the separate invocation flag is null. The exact returned pair now rejects before physical inspection. Coherent nonzero and standalone writer records remain admissible. CI-tested source `75d19e0496fed2b29e6d320f2354f49ee2909869`, tree `3fcba1712064c532c57a214b3536986dcfdf2c9a`, is the direct child of the independent return `eecc7d52cf3facd6615c4a59d8fce36661c1ab4c`. Its three changes are the V2 writer, the V2 test module and the correction design. The commit containing the final evidence is its documentation-only child.
+
+Host verification passed 264 methods. Successor CI [run 46795133642](https://github.com/night-outlook/hybridclr_demo/actions/runs/46795133642) passed 170 methods across three suites. Retained CI [run 46795133580](https://github.com/night-outlook/hybridclr_demo/actions/runs/46795133580) passed 315 across eleven suites. The two workflows executed 485 methods in total, including 39 shared V1 methods, for 446 distinct file-qualified methods. The review found S2-R01 resolved at its original subject. Independent S2 acceptance remains open for SC-07 and RA-03. S3 remains NotStarted. Physical Local admission, Unity, native and Player execution remain closed. All 18 real cells retain NoCoverage. R03Accepted, H2Passed and ReadyForHumanReviewGate remain false.
+
+[Correction packet](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_R02_CORRECTION_2026-12-01/README.md) · [Primary report](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_R02_CORRECTION_2026-12-01/PRIMARY_REPORT.md) · [Independent review request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_R02_CORRECTION_2026-12-01/INDEPENDENT_REVIEW_REQUEST.md)
+
+## Review procedure and repository tuple
+
+Read the current AssemblyShadow README, CURRENT_STATUS, WEB_TO_LOCAL, then LOCAL_VALIDATION and RETURN_TO_WEB, and the previous independent S2-R02 return. Open the new packet's DESIGN, PRIMARY_REPORT, PRIMARY_EVIDENCE, VERIFICATION_STATUS, transcripts and INDEPENDENT_REVIEW_REQUEST. Compare committed objects and inspect source/AST/JSON/logs as inert data. The two case histories have distinct source identities.
+
+All four repositories use branch `codex/assembly-shadow-r01b-h1`. The tested source tuple follows. For the latest demo checkout use the documentation-only child containing this prefix. Verify that its sole parent is the demo source pin and use its actual commit from the copyable handoff.
+
+| Repository | Recorded absolute path | Tested source pin |
+| --- | --- | --- |
+| night-outlook/hybridclr_demo | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `75d19e0496fed2b29e6d320f2354f49ee2909869` |
+| night-outlook/hybridclr | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | `c3c232023724cbad565b85e9b2c3beea8ce2789a` |
+| night-outlook/hybridclr_unity | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | `948c0e3b4f8891481301770115e8ba4945eea6de` |
+| night-outlook/il2cpp_plus | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3` |
+
+These Mac paths are physically Unverified. The existing macOS arm64 / Unity 2022.3.62f2 / IL2CPP Release requirements and prior package/native pins carry forward. The legacy plan is `5c0ab7a6d788ebd5adf57f1fddc567ba700632e9`, S1 compiler `8d19e67aaff8896cd98af4e5102fc2c265b83fd0`, V2 adapter `109b79368e6a4924e1f2c4bd70e8e35112c0b2eb` and preflight profile `9956ea49656dc8337f9ab177c40faf29ea20c397`.
+
+Check the original M72 one-field variation, the corrected M76 exact pair and coherent controls, M77's real exit 2 vs counterfactual zero, the isolated affirmative-return check, witness origins and unbound records. Reconcile the source/evidence Git deltas, source hashes, owned paths and test receipts. The existing code and transcripts are review inputs. Local execution, repository test execution, CI dispatch, Unity/native/Player and changes to implementation remain outside this independent rereview.
+
+Publish `INDEPENDENT_REVIEW.md` and `INDEPENDENT_EVIDENCE.json` inside the S2-R02 correction packet with source, tree, evidence-child identities and an explicit S2-R02 disposition. Use `PassSuccessorS2WriterSourceOnly` or `ReturnRequired`. The Local record owner should add the clearly labeled source-only result to `LOCAL_VALIDATION.md`, preserving prior bytes. Record material findings and concrete expected/observed evidence in `RETURN_TO_WEB.md`. Nontrivial changes return to Primary. End at the independently published source-only verdict.
+
+---
+
 # Current WEB_TO_LOCAL — independent S2-R01 correction rereview (2026-12-01)
 
 **CLOSED_NO_LOCAL_EXECUTION.** Primary corrected the returned S2-R01 source defect and verified the corrected source. Independent S2 rereview remains Pending. The original ReturnRequired publication and both Local-owned records remain unchanged by this cycle.

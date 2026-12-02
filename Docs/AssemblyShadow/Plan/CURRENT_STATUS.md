@@ -1,3 +1,15 @@
+# Current Primary status · S2-R02 corrected, independent rereview pending
+
+**S2-R02 corrected by Primary. Independent S2 rereview pending. WEB_TO_LOCAL=CLOSED_NO_LOCAL_EXECUTION.**
+
+Primary reproduced S2-R02 on `03e43cd6c5f276332fa7a4208c001f8a012770ed` and corrected the writer/command validator. An observed successful exit must now agree with independently recorded writer activity even when the separate invocation flag is null. The exact returned pair now rejects before physical inspection. Coherent nonzero and standalone writer records remain admissible. CI-tested source `75d19e0496fed2b29e6d320f2354f49ee2909869`, tree `3fcba1712064c532c57a214b3536986dcfdf2c9a`, is the direct child of the independent return `eecc7d52cf3facd6615c4a59d8fce36661c1ab4c`. Its three changes are the V2 writer, the V2 test module and the correction design. The commit containing the final evidence is its documentation-only child.
+
+Host verification passed 264 methods. Successor CI [run 46795133642](https://github.com/night-outlook/hybridclr_demo/actions/runs/46795133642) passed 170 methods across three suites. Retained CI [run 46795133580](https://github.com/night-outlook/hybridclr_demo/actions/runs/46795133580) passed 315 across eleven suites. The two workflows executed 485 methods in total, including 39 shared V1 methods, for 446 distinct file-qualified methods. The review found S2-R01 resolved at its original subject. Independent S2 acceptance remains open for SC-07 and RA-03. S3 remains NotStarted. Physical Local admission, Unity, native and Player execution remain closed. All 18 real cells retain NoCoverage. R03Accepted, H2Passed and ReadyForHumanReviewGate remain false.
+
+[Correction packet](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_R02_CORRECTION_2026-12-01/README.md) · [Primary report](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_R02_CORRECTION_2026-12-01/PRIMARY_REPORT.md) · [Independent review request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_R02_CORRECTION_2026-12-01/INDEPENDENT_REVIEW_REQUEST.md)
+
+---
+
 # Current independent status — successor S2-R01 rereview
 
 **IndependentS2Rereview=ReturnRequired · S2-R01 original pair=CorrectedOnT · S2-R02=Open · SuccessorS2Accepted=false · SuccessorS3=NotStarted.** Reviewed source `03e43cd6c5f276332fa7a4208c001f8a012770ed`, tree `9f4ce506579753d00b9e4f2c4453e2d9ef17f384`, and its Primary evidence child `db42dacbb2c1df1809242a13b25f66a4ffad09d9`. A proven writer invocation can be recovered from its owned creation record. When the separate invocation flag is null, the terminal-zero validator overlooks its incompatible precommit state. The material finding is an unexecuted static deduction. [Independent rereview](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_R01_CORRECTION_2026-12-01/INDEPENDENT_REVIEW.md) · [Machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_R01_CORRECTION_2026-12-01/INDEPENDENT_EVIDENCE.json) · [Return to Primary](../Handoff/RETURN_TO_WEB.md)
