@@ -319,11 +319,18 @@ class D5BRunnerClosureV2(unittest.TestCase):
         paths = (LOCAL + "test_d5b_plan_authority_contract_v2.py",
                  ".github/workflows/r03-b2-d5b-successor-source-host.yml",
                  LOCAL + "d5b_runner_imports.py")
+        originals = {}
+        for path in paths:
+            source = HERE.parents[3] / path
+            self.assertTrue(source.is_file(), f"Source checkout is missing inherited fixture input {path}")
+            originals[path] = source.read_bytes()
         with tempfile.TemporaryDirectory() as directory:
             fixture = ClosureFixture(Path(directory), paths)
             report = closure.verify_runner_closure(fixture.raw, fixture.pin).report
-            for path in paths:
-                self.assertEqual(fixture.publication.git("cat-file", "-t", "HEAD:" + path), b"blob\n")
+            pub = fixture.publication
+            for path, raw in originals.items():
+                for commit in (pub.source_commit, pub.runner_commit):
+                    self.assertEqual(pub.git("cat-file", "blob", commit + ":" + path), raw, path)
                 self.assertNotIn(path, fixture.proposal["files"])
                 self.assertNotIn(path, report["qualificationHelpers"])
             self.assertEqual(report["consumersCalled"], [])
