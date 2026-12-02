@@ -1,3 +1,9 @@
+# Independent S4 source review returned two findings
+
+**ReturnRequired.** S4 can mark an identity child complete with sibling Git metadata that contradicts its pinned commit. It can also mark a configuration child complete with a byte count or physical directory identity that contradicts the authenticated checkout. Primary owns S4-R01 and S4-R02. The genuine consumer calls and the stable and changed-checkout integrations were verified at their recorded source scope. Local execution remains closed. [Independent review](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_CONFIGURATION_IDENTITY_2026-12-01/INDEPENDENT_REVIEW.md) · [Independent evidence](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_CONFIGURATION_IDENTITY_2026-12-01/INDEPENDENT_EVIDENCE.json) · [Local disposition](Handoff/LOCAL_VALIDATION.md#successor-s4-independent-source-only-verdict) · [Return to Primary](Handoff/RETURN_TO_WEB.md#successor-s4-return-to-primary)
+
+---
+
 # Successor S4 ready for independent source review
 
 Primary verification passed. Independent successor source review is pending. Local execution is closed. Current native, Unity and Player operations are NotRun and all 18 real Player cells retain NoCoverage.

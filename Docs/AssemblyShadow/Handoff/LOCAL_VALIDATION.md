@@ -1,3 +1,23 @@
+# Successor S4 independent source-only verdict
+
+**ReturnRequired.** The S4 identity and configuration validators can accept impossible child reports and advance the recorded stage. S4-R01 and S4-R02 return to Primary for correction. [Independent review](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_CONFIGURATION_IDENTITY_2026-12-01/INDEPENDENT_REVIEW.md) · [Machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_CONFIGURATION_IDENTITY_2026-12-01/INDEPENDENT_EVIDENCE.json) · [Material returns](RETURN_TO_WEB.md#successor-s4-return-to-primary)
+
+| Independent review subject | Commit | Tree |
+| --- | --- | --- |
+| Accepted S3 entry | `bfdd74d2de339e7e5363c8c917b4bc56fe5f414b` | `7da03fd96ccc742d10fecf2c08d9b4f5cca4f82e` |
+| Tested S4 source | `dcfe119e801c6be5696152e6c04bd26c49c3aac2` | `49f03b441459abef2144326bfddc948bed2cb3a3` |
+| Primary evidence, direct child | `09ddf0eb8b7af9b6561a449a096a99cff42181ef` | `c871f242b5f43324a962a6942fa604288092261f` |
+
+**S4-R01.** A passing unit test supplies an impossible tree and empty parents for a fixed sibling commit. The composer accepts that identity and enters configuration. Repeated source-checkout counts above AP2’s hard limits also satisfy the child validator by inspection. PI-08 and the dependent PI-09 composition check remain open.
+
+**S4-R02.** A reported one-byte runner or a runner assigned the workspace’s physical identity passes configuration child validation. With genuine AP5 evidence, the parent rejects later, after recording that invalid configuration as complete. This leaves the PI-09 child-validation obligation open.
+
+**Confirmed at source scope.** Both public entries validate the full original C/I inputs before observer dispatch. The final closure selects eight runtime/data files and binds nine helpers. The actual writer reader, its fresh nested compiler and the retained profile checker consumed the captured original bytes. The stable pinned integration completed all six comparisons. A persistent plan change stopped the fresh identity check before a new remote query and preserved the earlier three consumer returns. The separate synthetic writer fixture revalidated the original contract and its physical inspector recorded five files and four manifest entries. Archived full checkout/location maps and administrative inode values are unavailable for historical reconstruction.
+
+Host evidence records 514 distinct passes. Exact-source successor and retained CI record 244 and 315 passes with 39 shared methods, or 520 distinct methods. All four feature refs on `codex/assembly-shadow-r01b-h1` matched the handoff. The source-only review used zero repository executions, CI dispatches or Local operations. Physical Mac paths, toolchain and production HTTPS remain Unverified. WEB_TO_LOCAL remains CLOSED_NO_LOCAL_EXECUTION. Native, Unity and Player validation are NotRun, all 18 real Player cells retain NoCoverage, and R03Accepted, H2Passed and ReadyForHumanReviewGate remain false.
+
+---
+
 # Local Validation — independent source-only S2-R02 rereview
 
 **Result — PassSuccessorS2WriterSourceOnly. S2-R02 is resolved on corrected source T.** The S2 writer passes independent source-only review, including the S2 portions of SC-07 and RA-03. There is no material return in this rereview. [Independent rereview](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_R02_CORRECTION_2026-12-01/INDEPENDENT_REVIEW.md) · [Machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_R02_CORRECTION_2026-12-01/INDEPENDENT_EVIDENCE.json)
