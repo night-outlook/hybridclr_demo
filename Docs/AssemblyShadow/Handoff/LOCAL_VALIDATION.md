@@ -1,3 +1,23 @@
+# Local Validation — independent source-only rereview of the S2-R01 correction
+
+**Result — ReturnRequired.** The original S2-R01 input and its submitted terminal-zero variant are corrected on T. Follow-on finding **S2-R02** keeps independent S2 acceptance open on SC-07 and RA-03. This entry records an inert review of committed source, AST, Git objects, original bytes, JSON, existing logs and Actions metadata. The reviewer executed zero repository modules or tests and dispatched zero CI jobs. [Independent rereview](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_R01_CORRECTION_2026-12-01/INDEPENDENT_REVIEW.md) · [Machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_R01_CORRECTION_2026-12-01/INDEPENDENT_EVIDENCE.json) · [Actionable return](RETURN_TO_WEB.md)
+
+| Reviewed identity | Commit | Tree |
+| --- | --- | --- |
+| Prior independent return P | `459dd41049ddf94f317774cf7a40b0eb6eeda965` | `ef4da0b949755ec12ff126b995d3200256500229` |
+| Corrected tested source T, sole child of P | `03e43cd6c5f276332fa7a4208c001f8a012770ed` | `9f4ce506579753d00b9e4f2c4453e2d9ef17f384` |
+| Primary documentation and receipts M, sole child of T | `db42dacbb2c1df1809242a13b25f66a4ffad09d9` | `480a0e7aee81ebb957b035e2d72cd65dde6171fa` |
+
+**Finding.** M72 supplies a writer record with owned creation, `NotCommitted` and no final unlink. Its terminal-zero command remains observed. Changing only `writerInvocationObserved` from true to null leaves the same writer's affirmative evidence intact. Static tracing at corrected writer lines 1390–1502 and 1537–1589 yields an accepted owned-partial projection, count 1, null command completion, reconciliation required and closed authority. The contract requires rejection. The new counterexample was unexecuted. M60's recorded after-unlink fault and exit 2 independently support the command-return semantics.
+
+**Evidence.** All original 70 test bodies and their mappings survive the narrow correction. The recorded host run passed 259 methods. Exact-source CI passed 165 successor and 315 retained executions, with 39 shared and 441 distinct file-qualified methods. Both attempt-1 jobs and their raw transcripts, suite footers and six CI receipts reconcile. The passing logs include the original corrected M71 inputs. M72 keeps the separate writer-invocation flag true in both recorded negative variants.
+
+Branch `codex/assembly-shadow-r01b-h1`. Recorded Mac root `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r`. Remote sibling heads were verified as hybridclr `c3c232023724cbad565b85e9b2c3beea8ce2789a`, hybridclr_unity `948c0e3b4f8891481301770115e8ba4945eea6de` and il2cpp_plus `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3`. Physical checkout paths, toolchains, live Local state and custody are Unverified.
+
+**Authority.** WEB_TO_LOCAL remains CLOSED_NO_LOCAL_EXECUTION. D5BLocalExecution and D5LocalValidation remain NotAuthorized. S3 is NotStarted. S4 and P-N01 remain outstanding. Production E/Q and physical qualification remain unresolved. Native, Unity and Player remain NotRun. All 18 real D5 cells remain NoCoverage. R03Accepted, H2Passed and ReadyForHumanReviewGate remain false.
+
+---
+
 # Local Validation report — independent source-only successor S2 result
 
 ## Successor S2 — ReturnRequired; S2-R01

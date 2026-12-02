@@ -1,3 +1,11 @@
+# Current independent status — successor S2-R01 rereview
+
+**IndependentS2Rereview=ReturnRequired · S2-R01 original pair=CorrectedOnT · S2-R02=Open · SuccessorS2Accepted=false · SuccessorS3=NotStarted.** Reviewed source `03e43cd6c5f276332fa7a4208c001f8a012770ed`, tree `9f4ce506579753d00b9e4f2c4453e2d9ef17f384`, and its Primary evidence child `db42dacbb2c1df1809242a13b25f66a4ffad09d9`. A proven writer invocation can be recovered from its owned creation record. When the separate invocation flag is null, the terminal-zero validator overlooks its incompatible precommit state. The material finding is an unexecuted static deduction. [Independent rereview](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_R01_CORRECTION_2026-12-01/INDEPENDENT_REVIEW.md) · [Machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_R01_CORRECTION_2026-12-01/INDEPENDENT_EVIDENCE.json) · [Return to Primary](../Handoff/RETURN_TO_WEB.md)
+
+Host 259 and exact-source CI 165 and 315 reconcile as recorded executions. Local execution and validation remain NotAuthorized. Native, Unity and Player remain NotRun and all 18 real cells remain NoCoverage. R03Accepted, H2Passed and ReadyForHumanReviewGate remain false.
+
+---
+
 # Current Primary — S2-R01 correction verified; rereview Pending (2026-12-01)
 
 **S2R01PrimaryCorrection=ImplementedAndVerified; IndependentS2Rereview=Pending; PreviousIndependentS2=ReturnRequired; SuccessorS2Accepted=false; SuccessorS3=NotStarted; WEB_TO_LOCAL=CLOSED_NO_LOCAL_EXECUTION.**

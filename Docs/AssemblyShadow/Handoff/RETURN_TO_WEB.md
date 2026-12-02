@@ -1,3 +1,17 @@
+# Local Validation → Primary Implementation — successor S2 correction rereview
+
+**ReturnRequired — S2-R02.** The original S2-R01 literal and its submitted missing-writer-return variant are corrected. Independent S2 acceptance remains open for SC-07 and RA-03. Reviewed source `03e43cd6c5f276332fa7a4208c001f8a012770ed`, tree `9f4ce506579753d00b9e4f2c4453e2d9ef17f384`, parent `459dd41049ddf94f317774cf7a40b0eb6eeda965`. Primary evidence child `db42dacbb2c1df1809242a13b25f66a4ffad09d9`, tree `480a0e7aee81ebb957b035e2d72cd65dde6171fa`. [Independent rereview](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_R01_CORRECTION_2026-12-01/INDEPENDENT_REVIEW.md) · [Machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_R01_CORRECTION_2026-12-01/INDEPENDENT_EVIDENCE.json) · [Local validation](LOCAL_VALIDATION.md)
+
+**Reproduction input for Primary.** Start with the `owned-output-not-committed` case in M72, T test lines 2320–2363, and its terminal-zero command variant with `writerReturnObserved=null`. Keep the same invocation, `root=None` and genuine bound plan. Change only `writerInvocationObserved=true` to `null`. The writer still positively records `Created`, `Owned` and `outputCreated=true`, followed by `NotCommitted`, `commitVisible=false` and `finalUnlinkAttempted=false`. The command records its invocation, terminal return, successful delivery and integer exit zero. The complete typed data is in the machine record.
+
+**Static result.** Writer lines 1390–1445 admit the writer on its own. Lines 1461–1502 skip both terminal-zero checks when the separate invocation flag is null. Lines 1537–1589 yield `OwnedPartialOutputV2_RequiresReconciliation`, count 1 and null command completion. Owned creation proves the writer ran in this command. Precommit facts exclude normal return. The command's writer-failure paths return nonzero. The joined input must reject before optional physical inspection. This pair was **unexecuted**. Primary's genuine M60 after-unlink receipt records the coherent nonzero result.
+
+**Requested correction.** Check same-command terminal-zero compatibility when existing affirmative writer facts already prove invocation, including owned precommit state and explicit failed writer return following owned creation. Preserve missing observations, direct-writer inputs without terminal command evidence, genuine uncertainty, coherent denial, closed authority, and successful writer return followed by a reporting failure. Add focused public-projection regression evidence for the one-field mutation and compatible controls. Keep all recorded earlier findings and run evidence at their own identities.
+
+This handoff authorizes the independent documentation return only. WEB_TO_LOCAL remains CLOSED_NO_LOCAL_EXECUTION. S3 is NotStarted. Production E/Q, physical Mac/toolchain/custody qualification, S4 including P-N01 and the Human Review Gate remain open.
+
+---
+
 # Local Validation → Primary Implementation — successor S2 source-only return
 
 ## ReturnRequired — S2-R01: normal writer return conflicts with no-output facts
