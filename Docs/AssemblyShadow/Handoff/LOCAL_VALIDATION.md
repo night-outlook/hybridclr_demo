@@ -1,3 +1,23 @@
+# Local Validation — independent source-only S2-R02 rereview
+
+**Result — PassSuccessorS2WriterSourceOnly. S2-R02 is resolved on corrected source T.** The S2 writer passes independent source-only review, including the S2 portions of SC-07 and RA-03. There is no material return in this rereview. [Independent rereview](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_R02_CORRECTION_2026-12-01/INDEPENDENT_REVIEW.md) · [Machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_R02_CORRECTION_2026-12-01/INDEPENDENT_EVIDENCE.json)
+
+| Reviewed role | Commit | Tree |
+| --- | --- | --- |
+| P · prior independent return | `eecc7d52cf3facd6615c4a59d8fce36661c1ab4c` | `1c9b2ba5e8664810340562966bf73bb62210637a` |
+| T · corrected tested source, sole child of P | `75d19e0496fed2b29e6d320f2354f49ee2909869` | `3fcba1712064c532c57a214b3536986dcfdf2c9a` |
+| M · Primary documentation and raw evidence, sole child of T | `059cbfddecc1c95668bb8617c4d62ff6a66ac0e4` | `fcb49cbffe496bcce7265c3b463b9d4bf0413d40` |
+
+**What changed the verdict.** The exact returned writer reports owned creation, no final unlink and `NotCommitted`. M76 now rejects the simultaneous successful command exit with either a missing or explicitly true writer-invocation observation. Both checks precede physical inspection. With exit 2, the same writer retains one owned partial output requiring reconciliation. In M77’s actual after-unlink fault, five validated files coexist with exit 2, uncertain publication and incomplete command evidence. Substituting exit zero rejects. M78 isolates the affirmative-return rule. M79 and M80 distinguish a missing invocation flag from an explicit denial and preserve coherent direct-writer observations. No observed flag is filled from inferred activity.
+
+**Existing executions.** The corrected host records 264 passed methods. Exact-source CI records 170 successor and 315 retained passes, 39 shared and 446 distinct. Both attempt-1 jobs, raw log bytes, all seven CI receipts and the 75 preserved pre-existing test bodies reconcile. The historical independent counterexample was an unexecuted deduction. Primary’s baseline and corrected test executions are recorded separately. This reviewer performed inert source/AST/JSON/hash/log/Git inspection, with zero subject imports, executions, test runs or CI dispatches.
+
+All four repositories use `codex/assembly-shadow-r01b-h1`. The verified sibling heads are hybridclr `c3c232023724cbad565b85e9b2c3beea8ce2789a`, hybridclr_unity `948c0e3b4f8891481301770115e8ba4945eea6de` and il2cpp_plus `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3`. Their recorded checkouts under `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r` and the physical Mac toolchain remain Unverified.
+
+**Project scope.** WEB_TO_LOCAL remains CLOSED_NO_LOCAL_EXECUTION. D5BLocalExecution and D5LocalValidation remain NotAuthorized. S3 remains NotStarted. S4 composition, P-N01, production E/Q and qualified physical custody remain outstanding. D5 native, Unity and Player remain NotRun, with all 18 real cells NoCoverage. R03Accepted, H2Passed and ReadyForHumanReviewGate remain false. The prior Local report and prior returns retain their original scope.
+
+---
+
 # Local Validation — independent source-only rereview of the S2-R01 correction
 
 **Result — ReturnRequired.** The original S2-R01 input and its submitted terminal-zero variant are corrected on T. Follow-on finding **S2-R02** keeps independent S2 acceptance open on SC-07 and RA-03. This entry records an inert review of committed source, AST, Git objects, original bytes, JSON, existing logs and Actions metadata. The reviewer executed zero repository modules or tests and dispatched zero CI jobs. [Independent rereview](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_R01_CORRECTION_2026-12-01/INDEPENDENT_REVIEW.md) · [Machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S2_R01_CORRECTION_2026-12-01/INDEPENDENT_EVIDENCE.json) · [Actionable return](RETURN_TO_WEB.md)
