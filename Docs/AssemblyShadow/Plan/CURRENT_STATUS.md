@@ -1,3 +1,15 @@
+# S4 return correction ready for independent source rereview
+
+**Primary verification passed. Independent S4 source rereview is pending. Local execution is closed.** S4-R01 binds returned identity observations to the pinned Git objects and their checkout limits. S4-R02 checks the complete captured runner and the protected directory relationships before the parent may store a successful configuration.
+
+Tested source [`8ed0d2a1b6921fd0c74a34986ea490da23e99286`](https://github.com/night-outlook/hybridclr_demo/commit/8ed0d2a1b6921fd0c74a34986ea490da23e99286), tree `c26ac1bae47d0490ecddc7a84d37cac6a5fbb00a`, is the direct child of independent return `d038cd46cd20b5b95a2c34ff9fabb8397ba1fde4`. The documentation-only commit containing this report has the tested source as its sole parent.
+
+Host passed **523** distinct file-qualified methods. [Successor Actions run 46843890575](https://github.com/night-outlook/hybridclr_demo/actions/runs/46843890575) passed **253** and [retained Actions run 46843890578](https://github.com/night-outlook/hybridclr_demo/actions/runs/46843890578) passed **315**. The two jobs shared 39 methods and recorded 568 executions of 529 distinct methods. The correction adds 9 named methods to the successor suite. Current native, Unity and Player validation are NotRun and all 18 real Player cells retain NoCoverage.
+
+[Primary report](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_R01_R02_CORRECTION_2026-12-02/PRIMARY_REPORT.md) · [Verification coverage](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_R01_R02_CORRECTION_2026-12-02/VERIFICATION_STATUS.md) · [Independent review request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_R01_R02_CORRECTION_2026-12-02/INDEPENDENT_REVIEW_REQUEST.md)
+
+---
+
 # Independent S4 source review returned two findings
 
 **ReturnRequired.** S4 can mark an identity child complete with sibling Git metadata that contradicts its pinned commit. It can also mark a configuration child complete with a byte count or physical directory identity that contradicts the authenticated checkout. Primary owns S4-R01 and S4-R02. The genuine consumer calls and the stable and changed-checkout integrations were verified at their recorded source scope. Local execution remains closed. [Independent review](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_CONFIGURATION_IDENTITY_2026-12-01/INDEPENDENT_REVIEW.md) · [Independent evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_CONFIGURATION_IDENTITY_2026-12-01/INDEPENDENT_EVIDENCE.json) · [Local disposition](../Handoff/LOCAL_VALIDATION.md#successor-s4-independent-source-only-verdict) · [Return to Primary](../Handoff/RETURN_TO_WEB.md#successor-s4-return-to-primary)

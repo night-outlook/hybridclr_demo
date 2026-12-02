@@ -1,3 +1,32 @@
+# S4 return correction ready for independent source rereview
+
+**Primary verification passed. Independent S4 source rereview is pending. Local execution is closed.** S4-R01 binds returned identity observations to the pinned Git objects and their checkout limits. S4-R02 checks the complete captured runner and the protected directory relationships before the parent may store a successful configuration.
+
+Tested source [`8ed0d2a1b6921fd0c74a34986ea490da23e99286`](https://github.com/night-outlook/hybridclr_demo/commit/8ed0d2a1b6921fd0c74a34986ea490da23e99286), tree `c26ac1bae47d0490ecddc7a84d37cac6a5fbb00a`, is the direct child of independent return `d038cd46cd20b5b95a2c34ff9fabb8397ba1fde4`. The documentation-only commit containing this report has the tested source as its sole parent.
+
+Host passed **523** distinct file-qualified methods. [Successor Actions run 46843890575](https://github.com/night-outlook/hybridclr_demo/actions/runs/46843890575) passed **253** and [retained Actions run 46843890578](https://github.com/night-outlook/hybridclr_demo/actions/runs/46843890578) passed **315**. The two jobs shared 39 methods and recorded 568 executions of 529 distinct methods. The correction adds 9 named methods to the successor suite. Current native, Unity and Player validation are NotRun and all 18 real Player cells retain NoCoverage.
+
+[Primary report](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_R01_R02_CORRECTION_2026-12-02/PRIMARY_REPORT.md) · [Verification coverage](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_R01_R02_CORRECTION_2026-12-02/VERIFICATION_STATUS.md) · [Independent review request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_R01_R02_CORRECTION_2026-12-02/INDEPENDENT_REVIEW_REQUEST.md)
+
+## Handoff for independent source review
+
+All four repositories use `codex/assembly-shadow-r01b-h1`. The demo SHA in this table identifies the tested source. Obtain the latest demo handoff HEAD from the containing evidence commit and verify its sole parent against this table. The recorded Mac paths remain physically unverified.
+
+| GitHub repository | Recorded checkout path | Tested source |
+| --- | --- | --- |
+| night-outlook/hybridclr_demo | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `8ed0d2a1b6921fd0c74a34986ea490da23e99286` |
+| night-outlook/hybridclr | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | `c3c232023724cbad565b85e9b2c3beea8ce2789a` |
+| night-outlook/hybridclr_unity | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | `948c0e3b4f8891481301770115e8ba4945eea6de` |
+| night-outlook/il2cpp_plus | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3` |
+
+Read the current AssemblyShadow README, CURRENT_STATUS, the S4 return in LOCAL_VALIDATION.md and RETURN_TO_WEB.md, then the [correction design](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_R01_R02_CORRECTION_2026-12-02/DESIGN.md) and [independent review request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_R01_R02_CORRECTION_2026-12-02/INDEPENDENT_REVIEW_REQUEST.md). Use the Git commit/tree objects, immutable workflow-run and job metadata, and exact archived source and logs. Recompute the checkout totals and index digests from the pinned source, and compare the stable integration's archived maps and stage progression with each correction case. Review existing artifacts only. Reviewer project executions and workflow dispatches must remain at zero for this source-only handoff.
+
+The legacy plan, compiler, adapter, source writer and preflight profile retain blobs `5c0ab7a6d788ebd5adf57f1fddc567ba700632e9`, `8d19e67aaff8896cd98af4e5102fc2c265b83fd0`, `109b79368e6a4924e1f2c4bd70e8e35112c0b2eb`, `443ce5c9662a478797637f0913900b565e329c1d` and `9956ea49656dc8337f9ab177c40faf29ea20c397`. Package and native source pins follow the three sibling commits. The recorded build target is macOS arm64, Unity 2022.3.62f2, IL2CPP Release, diagnostics 2, Low managed stripping and developer Player. These target requirements await physical qualification.
+
+One correction implementation is submitted. Accept it at source scope only if both returned findings and the retained obligations satisfy the review request. Publish `INDEPENDENT_REVIEW.md` and `INDEPENDENT_EVIDENCE.json` in `Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_R01_R02_CORRECTION_2026-12-02` and append the verdict to `Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md`. For a material return use `Docs/AssemblyShadow/Handoff/RETURN_TO_WEB.md` and include the exact source or job/log location, the observed or deduced progression, the violated invariant and the bounded correction. Reviewer edits are limited to review findings and evidence. Primary owns source changes. No Local execution, feature advancement or change to approval is authorized.
+
+---
+
 # Successor S4 ready for independent source review
 
 Primary verification passed. Independent successor source review is pending. Local execution is closed. Current native, Unity and Player operations are NotRun and all 18 real Player cells retain NoCoverage.
