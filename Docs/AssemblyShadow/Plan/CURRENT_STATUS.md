@@ -1,3 +1,9 @@
+# Independent S4 correction rereview passed at source scope
+
+**PassSuccessorS4ConfigurationIdentitySourceOnly.** S4-R01 and S4-R02 are resolved on tested source `8ed0d2a1b6921fd0c74a34986ea490da23e99286`. Invalid identity and configuration children now stop before the parent records completion. A genuine change between valid snapshots still reaches the runner comparison. PI-08 and PI-09 pass at source scope. P-N01 and PI-07 were reconfirmed. Local execution and the Human Review Gate remain closed. [Independent review](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_R01_R02_CORRECTION_2026-12-02/INDEPENDENT_REVIEW.md) · [Machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_R01_R02_CORRECTION_2026-12-02/INDEPENDENT_EVIDENCE.json) · [Local verdict](../Handoff/LOCAL_VALIDATION.md#successor-s4-correction-independent-source-only-verdict)
+
+---
+
 # S4 return correction ready for independent source rereview
 
 **Primary verification passed. Independent S4 source rereview is pending. Local execution is closed.** S4-R01 binds returned identity observations to the pinned Git objects and their checkout limits. S4-R02 checks the complete captured runner and the protected directory relationships before the parent may store a successful configuration.

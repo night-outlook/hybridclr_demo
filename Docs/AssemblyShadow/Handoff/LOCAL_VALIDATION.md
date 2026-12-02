@@ -6814,3 +6814,24 @@ H1 remains `InProgress`; the last independent M08 remains `FAIL`; `humanGatePass
 **Recorded execution.** T0 successor run 46821613411 failed on the omitted workflow fixture input. T1’s correction changes only the workflow and one closure test. The final host passed 299 named methods. Final successor run 46822309751 and retained run 46822309678 passed 205 and 315, including 39 shared V1 methods, for 481 distinct file-qualified methods. Reviewer repository/module/test/fixture executions, CI dispatches and Local operations were zero.
 
 All repositories use `codex/assembly-shadow-r01b-h1`. Sibling feature heads verified at review were hybridclr `c3c232023724cbad565b85e9b2c3beea8ce2789a`, hybridclr_unity `948c0e3b4f8891481301770115e8ba4945eea6de` and il2cpp_plus `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3`. Physical Mac paths and toolchain remain Unverified. S4 requires separate continuation, fresh C/I, genuine configuration consumption, unchanged AP5 compatibility and P-N01. WEB_TO_LOCAL remains CLOSED_NO_LOCAL_EXECUTION. D5BLocalExecution and D5LocalValidation remain NotAuthorized. Native, Unity and Player remain NotRun, all 18 real Player cells retain NoCoverage, and R03Accepted, H2Passed and ReadyForHumanReviewGate remain false.
+
+
+---
+
+## Successor S4 correction independent source-only verdict
+
+**PassSuccessorS4ConfigurationIdentitySourceOnly. S4-R01 and S4-R02 are resolved.** The December 2 rereview accepts PI-08 and PI-09 for the corrected source and reconfirms P-N01 and PI-07. The previous return records the December 1 source and remains part of this history. [Independent rereview](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_R01_R02_CORRECTION_2026-12-02/INDEPENDENT_REVIEW.md) · [Independent evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_R01_R02_CORRECTION_2026-12-02/INDEPENDENT_EVIDENCE.json)
+
+| Subject | Commit | Tree |
+| --- | --- | --- |
+| Prior independent return | `d038cd46cd20b5b95a2c34ff9fabb8397ba1fde4` | `25aec108abd9754dc5c16b33fc6b36d917aff5a8` |
+| Corrected tested source | `8ed0d2a1b6921fd0c74a34986ea490da23e99286` | `c26ac1bae47d0490ecddc7a84d37cac6a5fbb00a` |
+| Primary evidence child | `bcd8930cc97fe958d6715a3aac89de9222296792` | `038f039ba56ebc0c92f2006072e77c6339faba99` |
+
+**S4-R01.** Each of the five identity rows binds to the required commit, tree, ordered parents, tracked totals, index digests and selected Git executable. The initial invalid AP5 child stops before configuration. An invalid fresh child preserves only the earlier composition, including all three actual consumer returns. An invalid nested identity stops outer revalidation before fresh AP5.
+
+**S4-R02.** The eight selected runtime/data files and nine qualification helpers total 355,954 bytes within the 554,680-byte runner. The one-byte and runner/workspace alias cases both reject before configuration can be recorded as complete. With a genuine intervening Git configuration change, both children complete and the runner comparison rejects the differing `configSha256`.
+
+Both composition entries validate the entire original C/I before dispatch. The stable test’s complete archived checkout, location and remote maps reproduce all twelve stage/pass digests and twenty file-ref responses. Its configuration artifact matches twelve runner fields and thirteen locations. The persistent-change and separate synthetic writer controls retain their original scope. The host recorded 523 passing methods. Successor and retained CI recorded 253 and 315, with 39 shared and 529 distinct CI methods.
+
+All four feature refs were verified on `codex/assembly-shadow-r01b-h1`. Reviewer project executions, workflow dispatches and Local operations were zero. Physical Mac paths, toolchain and production HTTPS remain Unverified. WEB_TO_LOCAL remains CLOSED_NO_LOCAL_EXECUTION, D5BLocalExecution and D5LocalValidation remain NotAuthorized, native/Unity/Player validation remains NotRun, and all 18 real Player cells retain NoCoverage. R03Accepted, H2Passed and ReadyForHumanReviewGate remain false.
