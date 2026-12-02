@@ -150,11 +150,14 @@ def _observers():
 
 def _catalog(ap2, git, h_tree, a_tree, audit):
     files = {}
+    selected_bytes = 0
     derived = {WRITER: audit["runnerWriterGitBlob"], ENVELOPE: audit["proposalEnvelopeGitBlob"]}
     for path, role, fixed_blob in RUNTIME:
         blob = derived.get(path, fixed_blob)
         _need(git.entry(a_tree, path) == ("100644", blob), "Runtime object differs: " + path)
-        _need(len(git.object(blob, "blob")) <= MAX_BYTES, "Runtime object exceeds bound")
+        size = len(git.object(blob, "blob"))
+        _need(size <= MAX_BYTES, "Runtime object exceeds bound")
+        selected_bytes += size
         files[path] = {"role": role, "mode": "100644", "gitBlob": blob}
     helpers = {}
     pinned = {AP1: ap2.AP1_HELPER_BLOB, AP2: AP2_BLOB, PUBLICATION: PUBLICATION_BLOB,
@@ -169,7 +172,35 @@ def _catalog(ap2, git, h_tree, a_tree, audit):
               "Qualification helper in H/A differs from installed source: " + path)
         helpers[path] = {"role": role, "mode": "100644", "gitBlob": blob,
                          "dependencies": list(dependencies)}
-    return files, helpers
+        selected_bytes += len(installed)
+    return files, helpers, selected_bytes
+
+
+def _checkout_tree_facts(ap2, git, tree):
+    """Derive AP2's immutable inventory totals and stage-zero index projections."""
+    inventory = ap2._tree_inventory(git, tree)
+    leaves = sorted((path.encode("utf-8"), mode.encode("ascii"), oid.encode("ascii"))
+                    for path, (mode, oid) in inventory.items() if mode != "40000")
+    # Ask for sizes without loading unselected files into memory. Count identical
+    # blobs at each path, including symlink target bytes as read by AP2.
+    ids = sorted({oid for _, _, oid in leaves})
+    lines = git.read("cat-file", "--batch-check", input_bytes=b"".join(oid + b"\n" for oid in ids)).splitlines()
+    _need(len(lines) == len(ids), "Incomplete Git blob metadata")
+    sizes = {}
+    for oid, line in zip(ids, lines):
+        fields = line.split(b" ")
+        _need(len(fields) == 3 and fields[:2] == [oid, b"blob"] and fields[2].isdigit(),
+              "Invalid Git blob metadata")
+        sizes[oid] = int(fields[2])
+        _need(sizes[oid] <= ap2.MAX_CHECKOUT_FILE_BYTES, "Tree file exceeds the AP2 checkout limit")
+    total = sum(sizes[oid] for _, _, oid in leaves)
+    _need(total <= ap2.MAX_CHECKOUT_BYTES, "Tree exceeds the AP2 checkout byte limit")
+    flags, stages = hashlib.sha256(), hashlib.sha256()
+    for path, mode, oid in leaves:
+        flags.update(b"H " + path + b"\0")
+        stages.update(mode + b" " + oid + b" 0\t" + path + b"\0")
+    return {"worktreeBytes": total, "worktreeFiles": len(leaves), "worktreeEntries": len(inventory),
+            "indexFlagsSha256": flags.hexdigest(), "indexStagesSha256": stages.hexdigest()}
 
 
 def _policy() -> dict:
@@ -204,7 +235,8 @@ def _proposal(ap1, ap2, pub, repo, source_commit, runner_commit, runner_ref, loc
           "Object repository must match the declared runner root")
     audit = pub.audit_publication(repo, source_commit, runner_commit, pub.SOURCE_REF, runner_ref)
     git = ap1._Git(repo)
-    files, helpers = _catalog(ap2, git, audit["sourceTree"], audit["runnerTree"], audit)
+    files, helpers, selected_bytes = _catalog(ap2, git, audit["sourceTree"], audit["runnerTree"], audit)
+    _, source_parents = git.commit(source_commit)
     return {
         "schemaVersion": 2, "kind": KIND,
         "sourcePins": {"hybridclr_demo": source_commit, **pub.SOURCE_PINS},
@@ -213,6 +245,9 @@ def _proposal(ap1, ap2, pub, repo, source_commit, runner_commit, runner_ref, loc
         "runner": {"repository": "night-outlook/hybridclr_demo", "commit": runner_commit,
                    "ref": runner_ref},
         "sourceTree": audit["sourceTree"], "runnerTree": audit["runnerTree"],
+        "sourceParents": list(source_parents), "selectedRegularFileBytes": selected_bytes,
+        "checkoutTreeFacts": {"hybridclr_demo": _checkout_tree_facts(ap2, git, audit["sourceTree"]),
+                              "runner": _checkout_tree_facts(ap2, git, audit["runnerTree"])},
         "runnerParents": [source_commit], "entryPoint": ENTRY,
         "proposalEnvelopeGitBlob": audit["proposalEnvelopeGitBlob"],
         "files": files, "qualificationHelpers": helpers, **_policy(),

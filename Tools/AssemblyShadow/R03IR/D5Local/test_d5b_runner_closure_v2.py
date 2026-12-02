@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -173,6 +174,41 @@ class D5BRunnerClosureV2(unittest.TestCase):
             "executionAuthorityVerified": report["executionAuthorityVerified"],
             "D5BLocalExecution": report["D5BLocalExecution"],
         }, sort_keys=True, separators=(",", ":")), flush=True)
+
+    def git_checkout_facts(self, revision):
+        index = self.parent / "comparison-index"
+        self.pub.git("read-tree", revision, index=index)
+        rows = self.pub.git("ls-tree", "-l", "-r", "-t", "-z", revision).split(b"\0")[:-1]
+        headers = [row.split(b"\t", 1)[0].split() for row in rows]
+        sizes = [int(header[3]) for header in headers if header[1] == b"blob"]
+        flags = self.pub.git("ls-files", "-v", "-z", index=index)
+        stages = self.pub.git("ls-files", "--stage", "-z", index=index)
+        return {"worktreeBytes": sum(sizes), "worktreeFiles": len(sizes), "worktreeEntries": len(rows),
+                "indexFlagsSha256": hashlib.sha256(flags).hexdigest(),
+                "indexStagesSha256": hashlib.sha256(stages).hexdigest()}
+
+    def test_closure_facts_match_real_git_indices_and_selected_sizes(self):
+        c = self.fixture.proposal
+        for key, rev in (("hybridclr_demo", self.pub.source_commit), ("runner", self.pub.runner_commit)):
+            self.assertEqual(c["checkoutTreeFacts"][key], self.git_checkout_facts(rev))
+        selected = [*c["runtimeOrder"], *c["qualificationHelperOrder"]]
+        self.assertEqual(len(selected), 17)
+        total = sum(int(self.pub.git("cat-file", "-s", self.pub.runner_commit + ":" + path))
+                    for path in selected)
+        self.assertEqual(c["selectedRegularFileBytes"], total)
+        self.reject(lambda value: value.update(selectedRegularFileBytes=total - 1))
+        self.reject(lambda value: value["checkoutTreeFacts"]["runner"].update(worktreeBytes=total))
+
+    def test_tree_facts_preserve_raw_paths_modes_and_each_blob_occurrence(self):
+        rev = self.pub.commit(self.pub.source_commit, {
+            "inventory/a": ("100644", b"repeated"),
+            "inventory/a.b": ("100755", b"repeated"),
+            "inventory/sub/tab\tü": ("100644", b""),
+            "inventory/link": ("120000", b"a")}, (self.pub.source_commit,))
+        tree = self.pub.git("rev-parse", rev + "^{tree}").decode().strip()
+        with closure._observers() as (ap1, ap2, _pub):
+            actual = closure._checkout_tree_facts(ap2, ap1._Git(self.repo), tree)
+        self.assertEqual(actual, self.git_checkout_facts(rev))
 
     def test_original_c_encoding_external_pin_and_strict_json(self):
         raw = b"  " + self.fixture.raw

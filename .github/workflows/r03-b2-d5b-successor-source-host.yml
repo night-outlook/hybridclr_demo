@@ -176,7 +176,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -I -S -B - "$RUNNER_TEMP" <<'INVENTORY'
-          import ast, json, pathlib, re, sys
+          import ast, hashlib, json, pathlib, re, sys
           root = pathlib.Path("_demo/Tools/AssemblyShadow/R03IR/D5Local")
           logs = pathlib.Path(sys.argv[1])
           inventory = []
@@ -204,6 +204,16 @@ jobs:
               assert len(re.findall(r"^OK$", output, re.MULTILINE)) == 1
               assert not re.search(r"^(FAILED|ERROR|FAIL:|ERROR:)", output, re.MULTILINE)
               inventory.append({"file": filename, "methodCount": len(actual), "methods": actual})
+          stable_log = (logs / "integration_d5b_post_configuration_identity_v2.log").read_text()
+          receipts = [json.loads(line) for line in stable_log.splitlines() if line.startswith("{")]
+          stable, = [item for item in receipts if item.get("kind") == "R03D5BS4StablePostConfigurationIntegrationV2"]
+          maps = stable["stableIdentityMaps"]
+          assert set(maps) == {"checkoutObservations", "locationObservations", "remoteObservations"}
+          digests = {key: hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"),
+                                                    allow_nan=False).encode()).hexdigest() for key, value in maps.items()}
+          assert stable["fullComparedFieldSha256"] == digests
+          assert stable["identityMapDigestsByPass"] == dict.fromkeys(("initial", "post"), dict.fromkeys(("before", "after"), digests))
+          assert stable["configurationArtifactObservation"]["observedCheckout"]["worktreeBytes"] == maps["checkoutObservations"]["runner"]["worktreeBytes"]
           print(json.dumps({"kind": "R03D5BSuccessorS4MethodInventoryV2", "suites": inventory,
                             "declaredTestScope": {
                                 "boundPlanConsumer": "RealPinnedCompilerInDisposableFixtures",

@@ -13,7 +13,7 @@ import sys
 from types import ModuleType
 
 COMPOSITION_NAME = "d5b_identity_configuration_v2.py"
-COMPOSITION_BLOB = "68aff69d0f2826077175acf22698dd1bc7e2286d"
+COMPOSITION_BLOB = "1f21f5dc12f6c7390f071926e9069efaba1e763a"
 KIND = "R03D5BPostConfigurationIdentityObservationV2"
 SUCCESS_RESULT = "PostConfigurationIdentitiesObservedV2_NoExecutionAuthority"
 REJECTED_RESULT = "PostConfigurationIdentitiesRejectedV2_NoExecutionAuthority"

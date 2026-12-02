@@ -40,18 +40,26 @@ class D5BS4PinnedPostConfiguration(integration.PinnedFixture, unittest.TestCase)
         self.assertEqual(final["proposalGitBlob"], self.ip)
         self.assertIs(final["fixedFiveIdentityObservationVerified"], True)
         self.assertEqual(len(self.ref_calls), 20)
-        hashes = {}
-        for field in SCOPE:
-            # Canonical JSON equality retains JSON types, order of lists and
-            # every nested identity, including all 15 administrative directories.
-            def canonical(obj):
-                return json.dumps(obj, separators=(",", ":"), sort_keys=True, allow_nan=False).encode()
-            expected = canonical(identity[field]["after"])
-            hashes[field] = hashlib.sha256(expected).hexdigest()
+        def canonical(obj):
+            return json.dumps(obj, separators=(",", ":"), sort_keys=True, allow_nan=False).encode()
+
+        maps = {field: identity[field]["after"] for field in SCOPE}
+        hashes = {field: hashlib.sha256(canonical(value)).hexdigest() for field, value in maps.items()}
+        pass_digests = {}
+        for label, observation in (("initial", identity), ("post", final)):
+            pass_digests[label] = {}
             for phase in ("before", "after"):
-                self.assertEqual(canonical(final[field][phase]), expected, (field, phase))
+                digests = {}
+                for field in SCOPE:
+                    raw = canonical(observation[field][phase])
+                    self.assertEqual(raw, canonical(maps[field]), (label, phase, field))
+                    digests[field] = hashlib.sha256(raw).hexdigest()
+                pass_digests[label][phase] = digests
         receipt = self.receipt("R03D5BS4StablePostConfigurationIntegrationV2", report, identity, configuration)
         receipt["fullComparedFieldSha256"] = hashes
+        receipt["stableIdentityMaps"] = maps
+        receipt["identityMapDigestsByPass"] = pass_digests
+        receipt["configurationArtifactObservation"] = configuration["artifactObservation"]
         integration.emit(receipt)
 
     def test_persistent_runner_plan_change_after_consumption_rejects_fresh_post_identity(self):

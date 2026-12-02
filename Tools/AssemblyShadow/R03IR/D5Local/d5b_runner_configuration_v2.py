@@ -17,7 +17,7 @@ LOCAL = "Tools/AssemblyShadow/R03IR/D5Local/"
 ADMISSION = "Tools/AssemblyShadow/R03IR/D5Admission/"
 IMPORTS = LOCAL + "d5b_runner_imports_v2.py"
 CONFIG = LOCAL + "d5b_runner_configuration_v2.py"
-IMPORTS_BLOB = "84611d5744a64b4fe810bf6d60ec45e0d4f2621c"
+IMPORTS_BLOB = "f6272447c87a0ba834df6d4d7ab961dc64275d7f"
 WRITER = "d5b_local_admission_v2"
 COMPILER = "d5b_plan_authority_contract_v2"
 PREFLIGHT = "d5b_rr5_source_preflight"
@@ -178,19 +178,41 @@ def _validate_artifact(artifact, closure):
           all(check[k] == v for k, v in fixed.items()) and
           all(type(check[k]) is str and re.fullmatch("[0-9a-f]{64}", check[k]) for k in digests) and
           all(type(check[k]) is int and check[k] > 0 for k in counts) and
-          check["worktreeBytes"] <= 4 * 1024**3 and
+          closure["selectedRegularFileBytes"] <= check["worktreeBytes"] <= 4 * 1024**3 and
           100000 >= check["worktreeEntries"] >= check["worktreeFiles"] >= len(closure["files"]) +
           len(closure["qualificationHelpers"]), "Incomplete runner checkout observation")
+    _need(all(check[key] == value for key, value in closure["checkoutTreeFacts"]["runner"].items()),
+          "Runner checkout differs from the authenticated tree inventory or index")
     paths = {k: loc[k] for k in ("workspace", "runnerRoot", "evidenceParent")}
     paths.update({"history:" + k: v for k, v in loc["historicalRoots"].items()})
     paths.update({"source:" + k: str(Path(loc["workspace"]) / k) for k in closure["sourcePins"]})
     locations = artifact["observedLocations"]
     _need(type(locations) is dict and locations.keys() == paths.keys(), "Location roles differ")
+    directories = {}
     for role, expected_path in paths.items():
         actual = locations[role]
         _need(type(actual) is dict and set(actual) == {"path", "device", "inode"} and
               actual["path"] == expected_path and type(actual["device"]) is int and actual["device"] >= 0
               and type(actual["inode"]) is int and actual["inode"] > 0, "Location identity differs")
+        directories[role] = (Path(expected_path), (actual["device"], actual["inode"]))
+
+    # Replay AP2's separation checks using the ancestor identities present in this snapshot.
+    def separate(left, right):
+        left_path, left_id = directories[left]
+        right_path, right_id = directories[right]
+        _need(not left_path.is_relative_to(right_path) and not right_path.is_relative_to(left_path),
+              "Protected location paths overlap: " + left + " and " + right)
+        for path, identity in directories.values():
+            if left_path.is_relative_to(path):
+                _need(identity != right_id, "Protected location identities overlap: " + left + " and " + right)
+            if right_path.is_relative_to(path):
+                _need(identity != left_id, "Protected location identities overlap: " + left + " and " + right)
+
+    for role in directories:
+        if role != "runnerRoot":
+            separate("runnerRoot", role)
+        if role == "workspace" or role.startswith("history:"):
+            separate("evidenceParent", role)
 
 
 def _input_row(path, blob, size, digest):

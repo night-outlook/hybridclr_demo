@@ -14,7 +14,14 @@ from unittest import mock
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import d5b_runner_configuration_v2 as config
-from test_d5b_runner_closure_v2 import ClosureFixture
+from test_d5b_identity_configuration_v2 import PairedFixture, comp
+from test_d5b_post_configuration_identity_v2 import post, routed
+from test_d5b_runner_closure_v2 import ClosureFixture, closure
+
+
+def copy_directory_identity(locations, target, source):
+    for field in ("device", "inode"):
+        locations[target][field] = locations[source][field]
 
 
 class D5BRunnerConfigurationV2(unittest.TestCase):
@@ -137,6 +144,64 @@ print(json.dumps(writer.read_bound_plan().report, allow_nan=False))"""
         detached["consumerInputObservations"][0]["inputs"].clear()
         self.assertTrue(self.observed.report["boundPlan"]["operationSpec"]["conditionalOperation"])
         self.assertEqual(len(self.observed.report["consumerInputObservations"][0]["inputs"]), 2)
+
+    def test_checkout_totals_and_index_match_the_tree_and_all_selected_files(self):
+        c = self.fixture.proposal
+        selected_paths = [*c["files"], *c["qualificationHelpers"]]
+        minimum = sum((self.fixture.repo / path).stat().st_size for path in selected_paths)
+        input_bytes = sum((self.fixture.repo / path).stat().st_size for path in config.INPUTS)
+        self.assertEqual(minimum, c["selectedRegularFileBytes"])
+        self.assertGreater(minimum, input_bytes)
+        checkout = self.observed.report["artifactObservation"]["observedCheckout"]
+        self.assertGreater(checkout["worktreeBytes"], minimum)
+        for field, value in (("worktreeBytes", 1), ("worktreeBytes", input_bytes),
+                             ("worktreeBytes", minimum - 1), ("worktreeBytes", minimum),
+                             ("worktreeBytes", checkout["worktreeBytes"] + 1),
+                             ("worktreeBytes", 4 * 1024**3 + 1), ("worktreeEntries", 100001),
+                             ("worktreeFiles", len(selected_paths) - 1),
+                             ("worktreeFiles", checkout["worktreeFiles"] - 1),
+                             ("worktreeEntries", checkout["worktreeEntries"] + 1),
+                             ("indexStagesSha256", "a" * 64), ("indexFlagsSha256", "b" * 64)):
+            with self.subTest(field=field, value=value):
+                report = self.observed.report
+                report["artifactObservation"]["observedCheckout"][field] = value
+                with self.assertRaises(ValueError):
+                    config.validate_configuration_report(report, c, self.fixture.pin)
+
+    def test_all_AP2_protected_role_pairs_are_checked_as_physical_identities(self):
+        roles = self.observed.report["artifactObservation"]["observedLocations"]
+        required = [("runnerRoot", role) for role in roles if role != "runnerRoot"]
+        required += [("evidenceParent", role) for role in roles
+                     if role == "workspace" or role.startswith("history:")]
+        self.assertEqual(len(required), 19)
+        for left, right in required:
+            with self.subTest(left=left, right=right):
+                report = self.observed.report
+                copy_directory_identity(report["artifactObservation"]["observedLocations"], left, right)
+                with self.assertRaisesRegex(ValueError, "Protected location identities overlap"):
+                    config.validate_configuration_report(report, self.fixture.proposal, self.fixture.pin)
+        report = self.observed.report
+        locations = report["artifactObservation"]["observedLocations"]
+        locations["runnerRoot"].update(inode=locations["workspace"]["inode"],
+                                       device=max(row["device"] for row in locations.values()) + 1)
+        config.validate_configuration_report(report, self.fixture.proposal, self.fixture.pin)
+
+    def test_AP2_preserves_unrestricted_histories_and_checks_recorded_ancestors(self):
+        with tempfile.TemporaryDirectory() as temp:
+            f = ClosureFixture(Path(temp))
+            history = f.locations["historicalRoots"]
+            common = Path(f.locations["workspace"]) / "hybridclr" / "archive"
+            common.mkdir()
+            history["b1Oneuse12"] = history["b1Preflight"] = str(common)
+            c = f.propose()
+            raw = closure.canonical_bytes(c)
+            pin = config._blob(raw)
+            report = config.observe_runner_configuration(raw, pin).report
+            locations = report["artifactObservation"]["observedLocations"]
+            self.assertEqual(locations["history:b1Preflight"], locations["history:b1Oneuse12"])
+            copy_directory_identity(locations, "evidenceParent", "source:hybridclr")
+            with self.assertRaisesRegex(ValueError, "Protected location identities overlap"):
+                config.validate_configuration_report(report, c, pin)
 
     def test_wrong_pin_malformed_or_old_descriptor_precedes_all_consumers(self):
         inputs = [(self.fixture.raw, "0" * 40), (b"[]", config._blob(b"[]")),
@@ -273,6 +338,71 @@ print(json.dumps(writer.read_bound_plan().report, allow_nan=False))"""
         self.assertEqual(result["result"], config.REJECTED_RESULT)
         self.assertEqual(result["WEB_TO_LOCAL"], "CLOSED_NO_LOCAL_EXECUTION")
         self.assertIs(result["executionAuthorityVerified"], False)
+
+
+class D5BConfigurationStageBoundaryV2(unittest.TestCase):
+    def test_invalid_returned_configuration_rejects_before_completion_at_both_entries(self):
+        with tempfile.TemporaryDirectory(prefix="s4-r02-stages-") as temp:
+            pair = PairedFixture(Path(temp))
+            args = pair.args()
+            inputs = {path: (pair.fixture.repo / path).stat().st_size for path in config.INPUTS}
+            receipt = {
+                "kind": "R03D5BS4R02StageBoundaryEvidenceV2", "testMethod": self.id().removeprefix("__main__."),
+                "closureC": pair.fixture.pin, "runnerA": pair.c["runner"]["commit"],
+                "originalInputByteCounts": inputs, "selectedRegularFileBytes": pair.c["selectedRegularFileBytes"],
+                "sequential": {}, "post": {},
+            }
+
+            def one_byte(artifact):
+                artifact["observedCheckout"]["worktreeBytes"] = 1
+
+            def runner_aliases_workspace(artifact):
+                copy_directory_identity(artifact["observedLocations"], "runnerRoot", "workspace")
+
+            cases = (("oneByte", one_byte, "Incomplete runner checkout"),
+                     ("runnerAliasesWorkspace", runner_aliases_workspace, "Protected location identities overlap"))
+            for case, change, reason in cases:
+                def change_configuration(child):
+                    self.assertEqual(child["consumerCallsCompleted"],
+                                     [config.CONSUMERS[1], config.CONSUMERS[0], config.CONSUMERS[2]])
+                    measured_inputs = {row["path"]: row["bytes"] for call in child["consumerInputObservations"]
+                                       for row in call["inputs"]}
+                    self.assertEqual(measured_inputs, inputs)
+                    change(child["artifactObservation"])
+
+                with self.subTest(entry="sequential", case=case), pair.helpers(comp, config_transform=change_configuration):
+                    with self.assertRaises(comp.Rejected) as caught:
+                        comp.observe_identity_configuration(*args)
+                    report = caught.exception.report
+                    receipt["sequential"][case] = self.assert_boundary(
+                        report, ["identity", "configuration"], ["identity"], reason)
+
+                def change_composition(composition):
+                    self.assertEqual(composition["stageCallsCompleted"], ["identity", "configuration"])
+                    change_configuration(composition["observations"]["configuration"])
+
+                with self.subTest(entry="post", case=case), routed(pair, mutate_composition=change_composition):
+                    with self.assertRaises(post.Rejected) as caught:
+                        post.observe_post_configuration_identity(*args)
+                    report = caught.exception.report
+                    receipt["post"][case] = self.assert_boundary(report, ["composition"], [], reason)
+            print(json.dumps(receipt, sort_keys=True, allow_nan=False), flush=True)
+
+    def assert_boundary(self, report, returned, completed, reason):
+        self.assertEqual(report["stageCallsAttempted"], returned)
+        self.assertEqual(report["stageCallsReturned"], returned)
+        self.assertEqual(report["stageCallsCompleted"], completed)
+        retained = {role: item is not None for role, item in report["observations"].items()}
+        self.assertEqual([role for role, present in retained.items() if present], completed)
+        self.assertEqual(report["comparisonCallsAttempted"], [])
+        self.assertEqual(report["comparisonCallsCompleted"], [])
+        self.assertIn(reason, report["reason"])
+        self.assertIs(report["candidateConfigurationFunctionsMayHaveRun"], True)
+        self.assertIs(report["executionAuthorityVerified"], False)
+        self.assertEqual(report["WEB_TO_LOCAL"], "CLOSED_NO_LOCAL_EXECUTION")
+        fields = ("stageCallsAttempted", "stageCallsReturned", "stageCallsCompleted", "comparisonCallsAttempted",
+                  "comparisonCallsCompleted", "executionAuthorityVerified", "WEB_TO_LOCAL", "reason")
+        return {**{key: report[key] for key in fields}, "retainedObservations": retained}
 
 
 if __name__ == "__main__":

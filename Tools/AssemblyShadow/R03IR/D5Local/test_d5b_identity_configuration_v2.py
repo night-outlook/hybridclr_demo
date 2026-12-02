@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""V2 composition unit tests. Only source checkout rows and the remote transport are modeled."""
+"""V2 composition unit tests. Three fixed sibling checkout rows and the remote transport are modeled."""
 from __future__ import annotations
 
 from contextlib import contextmanager
 import copy
+import hashlib
 import json
+import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -23,11 +26,60 @@ def encoded(value):
     return (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
 
 
+def substitute_identity(report, role, case):
+    # Apply the same substitution in both passes. Executable substitutions also
+    # agree across local and remote rows so a simple equality check cannot detect them.
+    for phase in comp.PHASES:
+        row = report["checkoutObservations"][phase][role]
+        if case == "reviewedTreeAndParents":
+            row.update(tree="1" * 40, parents=[])
+        elif case == "wrongTree":
+            row["tree"] = "2" * 40
+        elif case == "wrongParentList":
+            row["parents"] = ["3" * 40, *row["parents"]]
+        elif case == "aboveByteLimit":
+            row["worktreeBytes"] = 4294967297
+        elif case == "aboveEntryLimit":
+            row["worktreeEntries"] = 100001
+        elif case == "filesAboveEntries":
+            row["worktreeFiles"] = row["worktreeEntries"] + 1
+        elif case == "bytesWithoutFiles":
+            row.update(worktreeFiles=0, worktreeBytes=1)
+        elif case == "wrongInRangeTotal":
+            row["worktreeBytes"] -= 1
+        elif case in ("indexFlagsSha256", "indexStagesSha256"):
+            row[case] = "4" * 64
+        elif case in ("directoryGit", "unselectedGit"):
+            row["gitExecutable"] = "/" if case == "directoryGit" else "/usr/local/bin/substituted-git"
+            report["remoteObservations"][phase][role]["gitExecutable"] = row["gitExecutable"]
+        else:
+            raise AssertionError("Unknown identity substitution " + case)
+
+
+def rejection_evidence(report, role, case):
+    composition = report["observations"].get("composition") or {}
+    config = composition.get("observations", {}).get("configuration") or {}
+    return {"case": case, "role": role,
+            **{key: report[key] for key in ("stageCallsAttempted", "stageCallsReturned", "stageCallsCompleted",
+                                            "comparisonCallsAttempted", "comparisonCallsCompleted")},
+            "storedObservations": [key for key, value in report["observations"].items() if value is not None],
+            "configurationConsumerCallsCompleted": config.get("consumerCallsCompleted", [])}
+
+
+def emit_identity_evidence(entry, cases):
+    print(json.dumps({"kind": "R03D5BS4R01IdentityChildCorrectionV2", "entry": entry, "cases": cases},
+                     sort_keys=True), flush=True)
+
+
 class PairedFixture:
     def __init__(self, parent):
         self.fixture = ClosureFixture(parent)
-        self.source_template = None
         self.c = self.fixture.proposal
+        # A separate ordinary H checkout lets unchanged AP5 observe the real
+        # demo and runner, including their different indexes and worktree totals.
+        demo = Path(self.c["locations"]["workspace"]) / "hybridclr_demo"
+        shutil.copytree(self.fixture.repo, demo, dirs_exist_ok=True)
+        self.fixture.publication.git("-C", str(demo), "checkout", "-q", self.c["sourceRef"].removeprefix("refs/heads/"))
         self.i = {**{key: self.c[key] for key in comp.SHARED}, "schemaVersion": 1,
                   "kind": "R03D5BFiveIdentityProposalV1", "scope": "CheckoutAndLiveRefObservationOnly_NoExecutionAuthority"}
 
@@ -38,24 +90,22 @@ class PairedFixture:
 
     def identity_double(self, helper):
         # AP5 itself runs, including its proposal reader, 13 real location stats,
-        # runner checkout/raw Git scanner and five-role call/order checks. This
-        # unit test models four source checkouts and the wire response.
+        # H/A checkout/raw Git scanners and five-role call/order checks. The three
+        # fixed sibling snapshot digests and physical identities are unit doubles.
         original = helper._observe_checkout
         ids = helper._identities(self.i)
-        runner = ids[-1]
-
         def checkout(ap2, ap1, identity):
-            if identity["role"] == "runner":
-                return original(ap2, ap1, runner)
-            if self.source_template is None:
-                self.source_template = original(ap2, ap1, runner)
-            row = self.source_template
-            index = comp.ROLES.index(identity["role"])
+            role = identity["role"]
+            if role in ("runner", "hybridclr_demo"):
+                return original(ap2, ap1, identity)
+            index = comp.ROLES.index(role)
             gitdir = identity["root"] + "/.git"
-            return {**row, **identity, "head": identity["commit"], "branch": identity["ref"],
-                    "origin": "https://github.com/" + identity["repository"] + ".git",
-                    "tree": self.c["sourceTree"] if index == 0 else ("%x" % index) * 40,
-                    "parents": [], "gitDir": gitdir, "commonDir": gitdir,
+            origin = "https://github.com/" + identity["repository"] + ".git"
+            return {**identity, **comp.SIBLING_OBJECTS[role], "head": identity["commit"], "branch": identity["ref"],
+                    "origin": origin, "gitDir": gitdir, "commonDir": gitdir,
+                    "gitExecutable": shutil.which("git", path=os.defpath),
+                    "configSha256": hashlib.sha256(b"remote.origin.url\n" + origin.encode() + b"\0").hexdigest(),
+                    "worktreeInventorySha256": hashlib.sha256(("modeled physical inventory " + role).encode()).hexdigest(),
                     "gitAdministrativeDirectoryIdentities": {
                         name: {"device": 70000, "inode": 100 + 3 * index + n}
                         for n, name in enumerate(("gitDir", "objects", "refs"))}}
@@ -224,16 +274,19 @@ class D5BIdentityConfigurationV2(unittest.TestCase):
         self.assertIsNone(report["observations"]["configuration"])
 
     def test_09_cross_check_all_overlapping_checkout_fields_and_locations(self):
-        def changed(report):
-            row = report["artifactObservation"]["observedCheckout"]
-            row["indexStagesSha256"] = "a" * 64
-        with self.fixture.helpers(comp, config_transform=changed), self.assertRaises(comp.Rejected) as caught:
+        def change_git_config(_report):
+            self.fixture.fixture.publication.git("config", "fixture.snapshotcontrol", "after-identity")
+        with self.fixture.helpers(comp, identity_transform=change_git_config), self.assertRaises(comp.Rejected) as caught:
             comp.observe_identity_configuration(*self.fixture.args())
         report = caught.exception.report
         self.assertEqual(report["stageCallsCompleted"], ["identity", "configuration"])
         self.assertEqual(report["comparisonCallsAttempted"], ["runner"])
         self.assertEqual(report["comparisonCallsCompleted"], [])
-        self.assertEqual(len(report["observations"]["configuration"]["consumerCallsCompleted"]), 3)
+        config = report["observations"]["configuration"]
+        self.assertEqual(len(config["consumerCallsCompleted"]), 3)
+        first = report["observations"]["identity"]["checkoutObservations"]["after"]["runner"]
+        second = config["artifactObservation"]["observedCheckout"]
+        self.assertEqual([key for key in comp.CHECKOUT if first[key] != second[key]], ["configSha256"])
 
     def test_10_outer_candidate_accounting_covers_successor_and_retained_slots(self):
         state = comp.process_state()
@@ -273,6 +326,50 @@ class D5BIdentityConfigurationV2(unittest.TestCase):
             self.assertEqual(result["stageCallsCompleted"], ["identity"])
             self.assertIs(result["QValidated"], False)
             self.assertIs(result["executionAuthorityVerified"], False)
+
+    def test_13_every_role_binds_immutable_object_index_totals_and_system_git(self):
+        _, _, raw, pin = self.fixture.args()
+        with self.fixture.helpers(comp), comp._load_helper("identity") as ap5:
+            report = ap5.observe_five_identities(raw, pin).report
+        comp.validate_identity_report(report, self.fixture.c, pin)
+        for role in comp.ROLES:
+            for case in ("wrongTree", "wrongParentList", "aboveByteLimit", "aboveEntryLimit",
+                         "filesAboveEntries", "bytesWithoutFiles", "wrongInRangeTotal",
+                         "indexFlagsSha256", "indexStagesSha256", "directoryGit", "unselectedGit"):
+                with self.subTest(role=role, case=case), self.assertRaises(ValueError):
+                    changed = copy.deepcopy(report)
+                    substitute_identity(changed, role, case)
+                    comp.validate_identity_report(changed, self.fixture.c, pin)
+        # Keep the declared path and reported spelling equal. The AP5 producer
+        # still cannot return the workspace inside a historical location.
+        changed = copy.deepcopy(report)
+        c = copy.deepcopy(self.fixture.c)
+        path = str(Path(c["locations"]["workspace"]) / "old")
+        c["locations"]["historicalRoots"]["originalS"] = path
+        for phase in comp.PHASES:
+            changed["locationObservations"][phase]["history:originalS"]["path"] = path
+        with self.assertRaisesRegex(ValueError, "Overlapping AP5 locations"):
+            comp.validate_identity_report(changed, c, pin)
+
+    def test_14_identical_invalid_AP5_passes_stop_before_configuration(self):
+        cases = []
+        for role, case in (("hybridclr", "reviewedTreeAndParents"), ("hybridclr", "aboveByteLimit"),
+                           ("hybridclr_unity", "aboveEntryLimit"), ("il2cpp_plus", "wrongParentList"),
+                           ("hybridclr_demo", "unselectedGit"), ("runner", "directoryGit")):
+            with self.subTest(role=role, case=case):
+                with self.fixture.helpers(comp, identity_transform=lambda r: substitute_identity(r, role, case)):
+                    with self.assertRaises(comp.Rejected) as caught:
+                        comp.observe_identity_configuration(*self.fixture.args())
+                report = caught.exception.report
+                self.assertEqual(report["stageCallsAttempted"], ["identity"])
+                self.assertEqual(report["stageCallsReturned"], ["identity"])
+                self.assertEqual(report["stageCallsCompleted"], [])
+                self.assertEqual(report["observations"], {"identity": None, "configuration": None})
+                self.assertEqual(report["comparisonCallsAttempted"], [])
+                self.assertEqual(report["comparisonCallsCompleted"], [])
+                self.assertIs(report["candidateConfigurationFunctionsMayHaveRun"], False)
+                cases.append(rejection_evidence(report, role, case))
+        emit_identity_evidence("sequential", cases)
 
 
 if __name__ == "__main__":

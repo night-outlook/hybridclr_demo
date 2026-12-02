@@ -15,7 +15,38 @@ from unittest import mock
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import d5b_post_configuration_identity_v2 as post
-from test_d5b_identity_configuration_v2 import PairedFixture, comp, encoded
+from test_d5b_identity_configuration_v2 import (
+    PairedFixture, comp, emit_identity_evidence, encoded, rejection_evidence, substitute_identity,
+)
+
+
+@contextmanager
+def routed(fixture, *, after_config=None, mutate_final=None, mutate_composition=None):
+    real = post._load_composition
+    identity_count = 0
+
+    def identity_transform(report):
+        nonlocal identity_count
+        identity_count += 1
+        if identity_count == 2 and mutate_final:
+            mutate_final(report)
+
+    @contextmanager
+    def load():
+        with real() as module, fixture.helpers(module, config_done=after_config,
+                                                identity_transform=identity_transform):
+            if mutate_composition:
+                observe = module.observe_identity_configuration
+
+                def replaced(*args):
+                    report = observe(*args).report
+                    mutate_composition(report)
+                    return SimpleNamespace(report=report)
+                module.observe_identity_configuration = replaced
+            yield module
+
+    with mock.patch.object(post, "_load_composition", load):
+        yield
 
 
 class D5BPostConfigurationIdentityV2(unittest.TestCase):
@@ -26,33 +57,8 @@ class D5BPostConfigurationIdentityV2(unittest.TestCase):
         self.fixture = PairedFixture(self.root)
         self.args = self.fixture.args()
 
-    @contextmanager
-    def routed(self, *, after_config=None, mutate_final=None, mutate_composition=None):
-        real = post._load_composition
-        identity_count = 0
-
-        def identity_transform(report):
-            nonlocal identity_count
-            identity_count += 1
-            if identity_count == 2 and mutate_final:
-                mutate_final(report)
-
-        @contextmanager
-        def load():
-            with real() as module, self.fixture.helpers(module, config_done=after_config,
-                                                        identity_transform=identity_transform):
-                if mutate_composition:
-                    observe = module.observe_identity_configuration
-
-                    def replaced(*args):
-                        report = observe(*args).report
-                        mutate_composition(report)
-                        return SimpleNamespace(report=report)
-                    module.observe_identity_configuration = replaced
-                yield module
-
-        with mock.patch.object(post, "_load_composition", load):
-            yield
+    def routed(self, **changes):
+        return routed(self.fixture, **changes)
 
     def test_01_stable_post_observes_five_identities_twice_after_genuine_configuration(self):
         with self.routed():
@@ -177,6 +183,44 @@ class D5BPostConfigurationIdentityV2(unittest.TestCase):
                 self.assertIn("external to the runner",report["reason"])
                 for path in paths:
                     path.unlink()
+
+    def test_09_invalid_repeated_post_AP5_rows_preserve_only_prior_composition(self):
+        cases = []
+        for role, case in (("hybridclr", "reviewedTreeAndParents"), ("hybridclr", "aboveByteLimit"),
+                           ("hybridclr_unity", "aboveEntryLimit"), ("il2cpp_plus", "wrongParentList"),
+                           ("hybridclr_demo", "unselectedGit"), ("runner", "directoryGit")):
+            with self.subTest(role=role, case=case):
+                with self.routed(mutate_final=lambda r: substitute_identity(r, role, case)):
+                    with self.assertRaises(post.Rejected) as caught:
+                        post.observe_post_configuration_identity(*self.args)
+                report = caught.exception.report
+                self.assertEqual(report["stageCallsAttempted"], ["composition", "postIdentity"])
+                self.assertEqual(report["stageCallsReturned"], ["composition", "postIdentity"])
+                self.assertEqual(report["stageCallsCompleted"], ["composition"])
+                self.assertIsNone(report["observations"]["postIdentity"])
+                self.assertEqual(report["comparisonCallsAttempted"], [])
+                self.assertEqual(report["comparisonCallsCompleted"], [])
+                prior = report["observations"]["composition"]
+                self.assertEqual(prior["stageCallsCompleted"], ["identity", "configuration"])
+                self.assertEqual(len(prior["observations"]["configuration"]["consumerCallsCompleted"]), 3)
+                cases.append(rejection_evidence(report, role, case))
+        # A consistent substitution in the initial and fresh children must
+        # fail even earlier when revalidating the returned composition.
+        def identical(report):
+            substitute_identity(report, "hybridclr", "aboveByteLimit")
+
+        with self.routed(mutate_composition=lambda r: identical(r["observations"]["identity"]),
+                         mutate_final=identical), self.assertRaises(post.Rejected) as caught:
+            post.observe_post_configuration_identity(*self.args)
+        report = caught.exception.report
+        self.assertEqual(report["stageCallsAttempted"], ["composition"])
+        self.assertEqual(report["stageCallsReturned"], ["composition"])
+        self.assertEqual(report["stageCallsCompleted"], [])
+        self.assertEqual(report["observations"], {"composition": None, "postIdentity": None})
+        self.assertEqual(report["comparisonCallsAttempted"], [])
+        self.assertEqual(report["comparisonCallsCompleted"], [])
+        cases.append(rejection_evidence(report, "hybridclr", "consistentAcrossChildren"))
+        emit_identity_evidence("post", cases)
 
 
 if __name__ == "__main__":

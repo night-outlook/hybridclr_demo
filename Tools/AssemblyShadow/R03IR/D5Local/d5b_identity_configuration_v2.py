@@ -10,20 +10,49 @@ import math
 import os
 from pathlib import Path
 import re
+import shutil
 import stat
 import sys
 from types import ModuleType
 
 HELPERS = {
     "identity": ("d5b_five_identity.py", "ab4e9cbf796d4ab91602a14a9294d3773e75879c"),
-    "closure": ("d5b_runner_closure_v2.py", "4376c695db85d2b7fada1bd7a8b7adb70d61abc7"),
-    "configuration": ("d5b_runner_configuration_v2.py", "bf554b1678e4d32a9f6c8ec0f81c453aa274b7ec"),
+    "closure": ("d5b_runner_closure_v2.py", "3849a1a24e0d8c315e2b2aac08cd9bf0327bd1e1"),
+    "configuration": ("d5b_runner_configuration_v2.py", "6f649bcecb7c4edd8e8cc0c7556aa627215b648c"),
 }
 KIND = "R03D5BIdentityConfigurationObservationV2"
 SUCCESS_RESULT = "IdentityConfigurationObservedV2_NoExecutionAuthority"
 REJECTED_RESULT = "IdentityConfigurationRejectedV2_NoExecutionAuthority"
 SHARED = ("sourcePins", "sourceRef", "runner", "locations", "authorization")
 ROLES = ("hybridclr_demo", "hybridclr", "hybridclr_unity", "il2cpp_plus", "runner")
+# AP1 fixes these sibling commits. Their commit headers give the tree and ordered
+# parents. Their complete trees give the AP2 counts and stage-zero Git index rows.
+SIBLING_OBJECTS = {
+    "hybridclr": {
+        "commit": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+        "tree": "49a93f813700f18e05151f0abbdb34c071c89b08",
+        "parents": ["033cb593e1ab23e36df892779d5ae7651bb53e12"],
+        "worktreeFiles": 110, "worktreeEntries": 122, "worktreeBytes": 1944745,
+        "indexFlagsSha256": "5b468519dbcd21eb872bd16451a80504f1090693d134754138a8ba43be849b1f",
+        "indexStagesSha256": "2831548986ac90be6975b632a7b5228358eed8eb54748a70b85e8c14f0e3ad38",
+    },
+    "hybridclr_unity": {
+        "commit": "948c0e3b4f8891481301770115e8ba4945eea6de",
+        "tree": "2e1d5e6e250810294914b6e32f5f21c5b1c9e5fa",
+        "parents": ["1c9ee5cdf9b7e3e728caa7f1f3fc1f4316495811"],
+        "worktreeFiles": 570, "worktreeEntries": 618, "worktreeBytes": 6176408,
+        "indexFlagsSha256": "111ade3e44e4d4ae033a327a6dd142b048eaff18a616e0aea69239d858d44479",
+        "indexStagesSha256": "4799febc61533df44ce5dff94630bee4de3ade750bcdf54bd74137d91075b33f",
+    },
+    "il2cpp_plus": {
+        "commit": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+        "tree": "f9633c5087dc6754a46aef41d0f87e69c90b8b11",
+        "parents": ["e9aee83345aa9df90085de50162a7aa9172e8263"],
+        "worktreeFiles": 1073, "worktreeEntries": 1161, "worktreeBytes": 8705312,
+        "indexFlagsSha256": "27820ff142ae65535ffa1c81ac7197d287941d630b48d02b63d240ddee3034e0",
+        "indexStagesSha256": "3790086fda86ffbc05d8285d3196fbbf0d80a4087e2eab8e45905df961a9f259",
+    },
+}
 PHASES = ["before", "after"]
 MAPS = ("checkoutObservations", "locationObservations", "remoteObservations")
 CHECKOUT = ("head", "branch", "origin", "gitDir", "commonDir", "configSha256", "indexFlagsSha256",
@@ -234,11 +263,29 @@ def _locations(c):
             **{"source:" + role: str(Path(loc["workspace"]) / role) for role in ROLES[:-1]}}
 
 
+def _protected_location_paths(paths):
+    named = {key: Path(value) for key, value in paths.items()}
+    # AP2 separates the runner from every protected path and evidence from
+    # source/history. AP5 also separates the five checkout roots and workspace/history.
+    def separate(left, right):
+        a, b = named[left], named[right]
+        need(a != b and a not in b.parents and b not in a.parents, "Overlapping AP5 locations")
+    for key in named:
+        if key != "runnerRoot":
+            separate("runnerRoot", key)
+        if key.startswith("history:"):
+            separate("workspace", key)
+            separate("evidenceParent", key)
+    separate("evidenceParent", "workspace")
+    # Each source checkout is a distinct immediate child of the same workspace.
+
+
 def _identity_rows(phase, c):
     checkouts, locations, remotes = (phase[key] for key in MAPS)
     paths = _locations(c)
     need(locations.keys() == paths.keys() and checkouts.keys() == remotes.keys() == set(ROLES),
          "Incomplete AP5 locations or five-role inventory")
+    _protected_location_paths(paths)
     for key, path in paths.items():
         obs = locations[key]
         need(obs.keys() == {"path", "device", "inode"} and obs["path"] == path, "AP5 location mismatch")
@@ -248,6 +295,8 @@ def _identity_rows(phase, c):
     directory_ids = {(item["device"], item["inode"]) for item in locations.values()}
     need(len(directory_ids) == len(paths), "Physical location roles overlap")
     admin_ids = set()
+    system_git = shutil.which("git", path=os.defpath)
+    need(system_git is not None and Path(system_git).is_absolute(), "AP5 requires system Git")
     for role in ROLES:
         runner = role == "runner"
         root = paths["runnerRoot" if runner else "source:" + role]
@@ -260,22 +309,25 @@ def _identity_rows(phase, c):
         extras = {"tree", "parents", "gitAdministrativeDirectoryIdentities", "gitExecutable", *CHECKOUT}
         need(row.keys() == fixed.keys() | extras, "Unexpected AP5 checkout fields")
         exact({k: row[k] for k in fixed}, fixed, "AP5 checkout tuple")
-        _hex(row["tree"], 40, "tree")
-        if runner or role == ROLES[0]:
-            exact(row["tree"], c["runnerTree" if runner else "sourceTree"], role + " tree")
-        need(type(row["parents"]) is list, "Commit parent list required")
-        for parent in row["parents"]:
-            _hex(parent, 40, "parent")
-        if runner:
-            exact(row["parents"], [c["sourcePins"]["hybridclr_demo"]], "Runner's sole parent")
+        if role in SIBLING_OBJECTS:
+            facts = SIBLING_OBJECTS[role]
+        else:
+            facts = {**c["checkoutTreeFacts"][role], "tree": c["runnerTree" if runner else "sourceTree"],
+                     "parents": c["runnerParents" if runner else "sourceParents"]}
+        exact({key: row[key] for key in facts}, facts, role + " commit and tree facts")
         need(row["origin"] in {scheme + repo + suffix for suffix in ("", ".git")
              for scheme in ("https://github.com/", "git@github.com:", "ssh://git@github.com/")}, "AP5 origin mismatch")
         for key in ("configSha256", "indexFlagsSha256", "indexStagesSha256", "worktreeInventorySha256"):
             _hex(row[key], 64, key)
         for key in ("worktreeFiles", "worktreeEntries", "worktreeBytes"):
             _uint(row[key], key)
-        need(row["worktreeEntries"] >= row["worktreeFiles"], "File count exceeds entry count")
-        need(type(row["gitExecutable"]) is str and Path(row["gitExecutable"]).is_absolute(), "Expected absolute Git")
+        # AP2 bounds each leaf, total bytes and the recursive entry count.
+        need(row["worktreeFiles"] <= row["worktreeEntries"] <= 100000 and
+             row["worktreeBytes"] <= min(4 * 1024**3, row["worktreeFiles"] * 256 * 1024**2),
+             "AP5 inventory exceeds retained AP2 checkout limits")
+        if runner:
+            need(row["worktreeBytes"] >= c["selectedRegularFileBytes"], "Runner cannot contain its captured files")
+        exact(row["gitExecutable"], system_git, "AP5 system Git executable")
         admin = row["gitAdministrativeDirectoryIdentities"]
         need(admin.keys() == {"gitDir", "objects", "refs"}, "Incomplete administration observations")
         for entry in admin.values():
