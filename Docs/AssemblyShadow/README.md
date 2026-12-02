@@ -1,3 +1,15 @@
+# Successor S4 ready for independent source review
+
+Primary verification passed. Independent successor source review is pending. Local execution is closed. Current native, Unity and Player operations are NotRun and all 18 real Player cells retain NoCoverage.
+
+Tested source `dcfe119e801c6be5696152e6c04bd26c49c3aac2`, tree `49f03b441459abef2144326bfddc948bed2cb3a3`, follows the independent S3 pass at `bfdd74d2de339e7e5363c8c917b4bc56fe5f414b`. The documentation-only commit containing this record is its direct child.
+
+Host passed 514 distinct file-qualified tests. [Successor CI run 46832476829](https://github.com/night-outlook/hybridclr_demo/actions/runs/46832476829) passed 244 and [retained CI run 46832477078](https://github.com/night-outlook/hybridclr_demo/actions/runs/46832477078) passed 315. The two CI jobs share 39 V1 methods and recorded 559 executions of 520 distinct methods. The S4 unit and integration suites contain 39 methods.
+
+The new configuration observer calls the actual V2 writer and fresh S1 semantic compiler, then consumes the retained source profile. Two composition observers check AP5 identity before consumption and again afterward. [Primary report](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_CONFIGURATION_IDENTITY_2026-12-01/PRIMARY_REPORT.md) · [Case coverage](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_CONFIGURATION_IDENTITY_2026-12-01/VERIFICATION_STATUS.md) · [Review request](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_CONFIGURATION_IDENTITY_2026-12-01/INDEPENDENT_REVIEW_REQUEST.md)
+
+---
+
 # Successor S3 — independent source-only pass
 
 **PassSuccessorS3PublicationClosureImportsSourceOnly.** The independent review accepted publication, closure and private-import observation at tested source `42998998186546fb6fa1285829461b6a323c8923`. The disposable runner has exactly the two authorized tree changes. Its closure selects eight runtime/data files and binds five qualification helpers. Four modules initialize from captured bytes, and the V2 entry selects the reviewed writer’s actual `main`. The S3 import observation stops before entry dispatch and configuration consumption. [Independent review](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S3_PUBLICATION_CLOSURE_IMPORTS_2026-12-01/INDEPENDENT_REVIEW.md) · [Machine evidence](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S3_PUBLICATION_CLOSURE_IMPORTS_2026-12-01/INDEPENDENT_EVIDENCE.json) · [Local validation](Handoff/LOCAL_VALIDATION.md#successor-s3-independent-source-only-verdict)

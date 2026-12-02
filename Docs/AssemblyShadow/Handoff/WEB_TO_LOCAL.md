@@ -1,3 +1,30 @@
+# Successor S4 ready for independent source review
+
+Primary verification passed. Independent successor source review is pending. Local execution is closed. Current native, Unity and Player operations are NotRun and all 18 real Player cells retain NoCoverage.
+
+Tested source `dcfe119e801c6be5696152e6c04bd26c49c3aac2`, tree `49f03b441459abef2144326bfddc948bed2cb3a3`, follows the independent S3 pass at `bfdd74d2de339e7e5363c8c917b4bc56fe5f414b`. The documentation-only commit containing this record is its direct child.
+
+Host passed 514 distinct file-qualified tests. [Successor CI run 46832476829](https://github.com/night-outlook/hybridclr_demo/actions/runs/46832476829) passed 244 and [retained CI run 46832477078](https://github.com/night-outlook/hybridclr_demo/actions/runs/46832477078) passed 315. The two CI jobs share 39 V1 methods and recorded 559 executions of 520 distinct methods. The S4 unit and integration suites contain 39 methods.
+
+The new configuration observer calls the actual V2 writer and fresh S1 semantic compiler, then consumes the retained source profile. Two composition observers check AP5 identity before consumption and again afterward. [Primary report](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_CONFIGURATION_IDENTITY_2026-12-01/PRIMARY_REPORT.md) · [Case coverage](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_CONFIGURATION_IDENTITY_2026-12-01/VERIFICATION_STATUS.md) · [Review request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_CONFIGURATION_IDENTITY_2026-12-01/INDEPENDENT_REVIEW_REQUEST.md)
+
+## Handoff to independent source review
+
+All four feature refs use `codex/assembly-shadow-r01b-h1`. The demo pin below identifies the tested source. The containing documentation-only commit, verified as its direct child, is the latest handoff HEAD. The final handoff carries its full SHA. Each recorded physical path remains unverified.
+
+| GitHub repository | Recorded Mac path | Tested repository pin |
+| --- | --- | --- |
+| night-outlook/hybridclr_demo | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `dcfe119e801c6be5696152e6c04bd26c49c3aac2` |
+| night-outlook/hybridclr | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | `c3c232023724cbad565b85e9b2c3beea8ce2789a` |
+| night-outlook/hybridclr_unity | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | `948c0e3b4f8891481301770115e8ba4945eea6de` |
+| night-outlook/il2cpp_plus | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3` |
+
+Read the current README and CURRENT_STATUS, the S3 independent entry in LOCAL_VALIDATION.md, the S3 independent report and the S4 design/plan and review request. Check existing Git objects, source/AST, archived original fixture bytes and hashes, Actions metadata, raw outputs, and the fixed AP5/source package pins. Inspect both normal and failed post-consumption cases. No repository execution is required for review. The prior macOS arm64 / Unity 2022.3.62f2 / IL2CPP Release package requirements, the three sibling pins and physical environment qualifications retain their recorded state.
+
+Publish the independent report and machine evidence in `Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_CONFIGURATION_IDENTITY_2026-12-01` and record the disposition in LOCAL_VALIDATION.md. Use RETURN_TO_WEB.md for material findings with exact source or log anchors. Primary owns nontrivial fixes. No candidate environment, production runner, Unity or Player execution, or change to Local authority is part of this handoff.
+
+---
+
 # Primary handoff · successor S3 ready for independent source review
 
 **S2 accepted source-only. S3 implemented and verified by Primary. Independent S3 review pending. WEB_TO_LOCAL=CLOSED_NO_LOCAL_EXECUTION.**
