@@ -6774,3 +6774,23 @@ Primary must reconcile this contract and add fail-closed coverage. The durable c
 The authenticated checkpoint is `Docs/AssemblyShadow/History/M07R/H1/local-validation-20260923-authority27df-formal-analysis-blocked/`. It contains current authority/tests/audits, retained evidence authentication, the new bridge/admission/guard-v2 seal, all 40 cumulative sample indexes, the batch receipt, strict analyzer output and logs, the contract-failure diagnosis, prior checkpoint manifest links, handoff snapshots, raw evidence, all referenced formal side evidence, and a SHA-256 manifest. The large side-evidence archive is split into ordered parts for Git transport; concatenating the parts reconstructs aggregate SHA-256 `fda8226ee124ecc7d6687e2bbbab30d2166c838fd5fc7225b9972d949982f75f`.
 
 H1 remains `InProgress`; the last independent M08 remains `FAIL`; `humanGatePassed=false`; `mayEnterR02=false`.
+
+
+---
+
+## Successor S3 independent source-only verdict
+
+**PassSuccessorS3PublicationClosureImportsSourceOnly.** The S3 publication, artifact closure and private imports pass independent source-only review. This entry appends the result to the complete Local validation history. There is no material return for Primary. [Independent review](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S3_PUBLICATION_CLOSURE_IMPORTS_2026-12-01/INDEPENDENT_REVIEW.md) · [Machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S3_PUBLICATION_CLOSURE_IMPORTS_2026-12-01/INDEPENDENT_EVIDENCE.json)
+
+| Subject | Commit | Tree |
+| --- | --- | --- |
+| S2 review and S3 entry | `1f1aa331b0f2cf452ef2017d6811493d8e7dfb6f` | `cb2b0b77b8bc04a4427e7d5ea32cd962db36bb17` |
+| First S3 source T0 | `cd129cd476468f3ec8218a5c652c05b8b49114fb` | `749a5c9b396ce95f6922ba8efd2043d0b7f766f6` |
+| Tested S3 source T1 | `42998998186546fb6fa1285829461b6a323c8923` | `12f50b2618b3cd7ead19271257d696555cb0f3e2` |
+| Primary evidence M | `18f9d11a71c204efd36363d1c123e08e6792df2d` | `3f4d83081549e2a9a1f3caa2617d16c96edf0c3d` |
+
+**Verification.** Each successive commit has the previous row as its sole parent. The feature source retains the closed production writer. In the disposable fixture, the reviewer reconstructed H, E, A and the two permitted tree changes. The independently reconstructed import-suite C blobs match the host and CI receipts. The separate closure-suite receipts omit their temporary roots and original descriptor bytes, so those two pins remain recorded observations. S3 captures eight runtime/data files and binds five helpers. The private-import test observed four initialized modules, the genuine dynamic compiler bootstrap and seven verified callable owners. Entry, sealing and semantic/profile configuration calls remain outside that import observation.
+
+**Recorded execution.** T0 successor run 46821613411 failed on the omitted workflow fixture input. T1’s correction changes only the workflow and one closure test. The final host passed 299 named methods. Final successor run 46822309751 and retained run 46822309678 passed 205 and 315, including 39 shared V1 methods, for 481 distinct file-qualified methods. Reviewer repository/module/test/fixture executions, CI dispatches and Local operations were zero.
+
+All repositories use `codex/assembly-shadow-r01b-h1`. Sibling feature heads verified at review were hybridclr `c3c232023724cbad565b85e9b2c3beea8ce2789a`, hybridclr_unity `948c0e3b4f8891481301770115e8ba4945eea6de` and il2cpp_plus `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3`. Physical Mac paths and toolchain remain Unverified. S4 requires separate continuation, fresh C/I, genuine configuration consumption, unchanged AP5 compatibility and P-N01. WEB_TO_LOCAL remains CLOSED_NO_LOCAL_EXECUTION. D5BLocalExecution and D5LocalValidation remain NotAuthorized. Native, Unity and Player remain NotRun, all 18 real Player cells retain NoCoverage, and R03Accepted, H2Passed and ReadyForHumanReviewGate remain false.

@@ -1,3 +1,11 @@
+# Independent status — successor S3 accepted source-only
+
+**PassSuccessorS3PublicationClosureImportsSourceOnly.** The tested subject is `42998998186546fb6fa1285829461b6a323c8923`, tree `12f50b2618b3cd7ead19271257d696555cb0f3e2`. Primary evidence child `18f9d11a71c204efd36363d1c123e08e6792df2d` carries the final transcripts. The first S3 source `cd129cd476468f3ec8218a5c652c05b8b49114fb` had a successor CI failure on an omitted sparse-checkout input. T1 corrects the workflow and inheritance fixture. Its host records 299 passes. Its successor and retained CI jobs record 205 and 315, or 481 distinct file-qualified methods. [Independent review](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S3_PUBLICATION_CLOSURE_IMPORTS_2026-12-01/INDEPENDENT_REVIEW.md) · [Machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S3_PUBLICATION_CLOSURE_IMPORTS_2026-12-01/INDEPENDENT_EVIDENCE.json) · [Local validation](../Handoff/LOCAL_VALIDATION.md#successor-s3-independent-source-only-verdict)
+
+The independent decision covers the closed proposal publication, selected artifacts, helper graph, captured compiler bootstrap and actual callable selection at S3. S4 configuration/identity composition and P-N01 await continuation. Local execution and validation remain NotAuthorized. Native, Unity and Player remain NotRun, all 18 real cells remain NoCoverage, and R03Accepted, H2Passed and ReadyForHumanReviewGate remain false.
+
+---
+
 # Current Primary status · successor S3 ready for independent source review
 
 **S2 accepted source-only. S3 implemented and verified by Primary. Independent S3 review pending. WEB_TO_LOCAL=CLOSED_NO_LOCAL_EXECUTION.**
