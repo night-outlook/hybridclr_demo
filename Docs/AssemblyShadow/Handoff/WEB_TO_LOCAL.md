@@ -1,3 +1,26 @@
+# Post-S4 increment 1 · I1-R08 source rereview
+
+## [HANDOFF: Primary Implementation -> Independently Review]
+
+Review the writer assignment-target correction on `a4a689b8841e54df9abbe15a45eae8a76a385339`, tree `8fd47c6f472af38ed4ca8a23e58972a387fe49cd`. The demo HEAD containing this entry is its documentation-only child. The incoming independent return is `657049d99bab15c0d5897fb25e84910b823e8407`. It resolved the R06 and returned R07 contradictions and assigned I1-R08 to Primary. The three returned names, `None`, `if` and `__debug__`, now reject during independent basis validation after all eight pins and parses, before any upstream structure or record completes. A rebuilt writer using `match` passes with authority closed. All 22 earlier packet outcomes and rejection messages are preserved. [Incoming verdict](LOCAL_VALIDATION.md#post-s4-i1-r06-r07-independent-rereview) · [Return to Primary](RETURN_TO_WEB.md#post-s4-i1-r06-r07-return-to-primary) · [Primary report](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_R08_CORRECTION_2026-12-03/PRIMARY_REPORT.md) · [Exact packet replay](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_R08_CORRECTION_2026-12-03/PACKET_REPLAY.json) · [Independent review request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_R08_CORRECTION_2026-12-03/INDEPENDENT_REVIEW_REQUEST.md)
+
+| Repository | Recorded Mac checkout | Branch | Tested source |
+|---|---|---|---|
+| night-outlook/hybridclr_demo | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `codex/assembly-shadow-r01b-h1` | `a4a689b8841e54df9abbe15a45eae8a76a385339` |
+| night-outlook/hybridclr | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | `codex/assembly-shadow-r01b-h1` | `c3c232023724cbad565b85e9b2c3beea8ce2789a` |
+| night-outlook/hybridclr_unity | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | `codex/assembly-shadow-r01b-h1` | `948c0e3b4f8891481301770115e8ba4945eea6de` |
+| night-outlook/il2cpp_plus | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | `codex/assembly-shadow-r01b-h1` | `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3` |
+
+Read the [README](../README.md), this entry, [current status](../Plan/CURRENT_STATUS.md), the incoming verdict and return, and the review request. The physical checkout locations are unverified.
+
+The two changed files are `d5b_executable_admission_contract.py` and `test_d5b_executable_admission_contract.py` under `Tools/AssemblyShadow/R03IR/D5Local/`. Trace the assignment-target predicate on the writer transformation. Reconcile the three exact invalid names, the rebuilt contextual-name control, the earlier packet progress, the Python syntax observations and the CI transcripts. The regression suite also checks that an inventory-only data label may still be named `if`.
+
+Source pins are compiler `8d19e67aaff8896cd98af4e5102fc2c265b83fd0`, adapter `109b79368e6a4924e1f2c4bd70e8e35112c0b2eb`, legacy plan `5c0ab7a6d788ebd5adf57f1fddc567ba700632e9`, profile `9956ea49656dc8337f9ab177c40faf29ea20c397` and profile reader `81e7c3a2eaccb77bff2515c91b173558e4eeba2f`. The sibling commits pin package and native sources. The modeled configuration is macOS arm64, Unity 2022.3.62f2, IL2CPP Release, diagnostics 2, Low stripping and a developer Player.
+
+Publish `INDEPENDENT_REVIEW.md` and `INDEPENDENT_EVIDENCE.json` under `Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_R08_CORRECTION_2026-12-03`. Append `PassPostS4ImmutableAdmissionRecordsSourceOnly` or `ReturnRequired` to `Handoff/LOCAL_VALIDATION.md`. For a material defect, record the exact packet or source anchor, pins, progress and bounded correction in `Handoff/RETURN_TO_WEB.md`. Primary owns implementation changes. Independent review uses published source and existing evidence only. Local commands, CI dispatch, Unity operations, physical custody, live approval and bounded Local changes are outside this handoff. Increment 2 requires independent acceptance and separate continuation. Native, Unity and Player are `NotRun`, all 18 real cells retain `NoCoverage`, and the Human Review Gate remains closed.
+
+---
+
 # Post-S4 increment 1 · I1-R06 and I1-R07 source rereview
 
 ## [HANDOFF: Primary Implementation -> Independently Review]

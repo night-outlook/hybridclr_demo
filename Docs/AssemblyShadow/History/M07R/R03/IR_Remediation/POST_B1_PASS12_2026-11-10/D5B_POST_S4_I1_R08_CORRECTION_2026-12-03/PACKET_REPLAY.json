@@ -1,0 +1,666 @@
+{
+  "verifiedMatchPublication": {
+    "H": "fda9c0b026521cbdccbb6a68ba00906ac2c13211",
+    "Htree": "11b84deb59c909ae26656a1c00c2a64c794b624f",
+    "A": "c94e50f6965d0381b3eb406bf1a990454d8a2abc",
+    "Atree": "2754a0422833226e5b0ba6adbd8ce346e988a3ae",
+    "envelope": {
+      "gitBlob": "93a7013e9944ac8e471bc7fda30805b6f315dcdd",
+      "sha256": "006cbad7178cee0c70c3beeed594c50bef7a66989d1cb590d3d9fa348e32e899"
+    },
+    "writer": {
+      "gitBlob": "bdde7adc1ba72a87f256302e4f658c90c4dad66a",
+      "sha256": "8cb0c52780a74a4bd6eaeae2d70c8e728d399eb6f14c9da5ef95a078187a2040"
+    },
+    "genuineWriter": {
+      "gitBlob": "bdde7adc1ba72a87f256302e4f658c90c4dad66a",
+      "sha256": "8cb0c52780a74a4bd6eaeae2d70c8e728d399eb6f14c9da5ef95a078187a2040"
+    },
+    "envelopeLength": 3719,
+    "literalNameOccurrences": 0,
+    "envelopeIdOccurrences": 0
+  },
+  "scope": "Observed on a Primary source host, using in-memory synthetic immutable record packets.",
+  "inputFingerprint": "SHA-256 of sorted compact ASCII JSON mapping each of 8 original roles to its Git blob and SHA-256, plus one LF",
+  "reviewDigest": "SHA-256 of sorted compact ASCII packet JSON without LF, independently recalculated from the subject",
+  "destinationKey": "SHA-256 of the sorted compact ASCII sequence containing domain, namespace and canonical basename without LF",
+  "sharedInputIdentities": {
+    "R01_R02_R03": {
+      "gitBlob": "1eb4644d7ebcd34bab5effd3479c0a3d9d022c68",
+      "sha256": "cf9a7d3967ecfbba002a5b03207d0372c42a5eee340423ee1a01900ca2a0d576"
+    },
+    "R04_R05": {
+      "gitBlob": "c3b11aef5ead26c24b78a83c569e30fbda420097",
+      "sha256": "86bab0bd80acd364b846a70eb6fef1d8eb63d2845763783c8506f6b3c18a106e"
+    },
+    "R06_R07": {
+      "gitBlob": "73135d1fe493185f9d8a992583be0b87e595a9f7",
+      "sha256": "95f9b729de6cb5faa366c654a5b3c50d95c40fe1d82f39eb07be450846c652b3"
+    },
+    "R08": {
+      "gitBlob": "552ea0c14ab64b1985a3a6ebdb4d6d4b68cc9344",
+      "sha256": "8a3e122684a0decec9d4c8a1a800cd3c39dc0da67ff636b0627dbe7fe4a766ce"
+    },
+    "entryFixtureBuilder": {
+      "gitBlob": "0e450277365234e7d802f7a58809df3a8b63d809",
+      "sha256": "504cae5db0e6f51cc5f987f6b3ad4430a5182812733b9e9f26c35e910692e78e"
+    },
+    "checkedInGolden": {
+      "gitBlob": "d66f7ea83a1b9188741ada99051d28bcd60b8573",
+      "sha256": "54759bc6aea5416f44d06c9ddd984a53db90c77ea68d754a49e053f36917fb20"
+    }
+  },
+  "returnedVerifier": {
+    "gitBlob": "d92a942d2dddaeb743cce276d562baa6f4bba56e",
+    "sha256": "6918f05f46d157d79fe0c767b579ed33341076398ded8fc7d080f707ec5c337a"
+  },
+  "correctedVerifier": {
+    "gitBlob": "c73d140bd0299c0e1b8243374c14c053ee875327",
+    "sha256": "07bc0af0457c47c5ebedd349f0e78a52119eb8da9509da89079202213856ca82"
+  },
+  "returnedCounts": {
+    "complete": 8,
+    "early": 15,
+    "late": 3,
+    "packets": 26,
+    "rolePinPairs": 208
+  },
+  "correctedCounts": {
+    "complete": 5,
+    "early": 18,
+    "late": 3,
+    "packets": 26,
+    "rolePinPairs": 208
+  },
+  "progress": {
+    "complete": {
+      "bytePinsChecked": [
+        "basis",
+        "envelope",
+        "closure",
+        "identity",
+        "review",
+        "subject",
+        "decision",
+        "grant"
+      ],
+      "parsed": [
+        "basis",
+        "envelope",
+        "closure",
+        "identity",
+        "review",
+        "subject",
+        "decision",
+        "grant"
+      ],
+      "upstreamValidated": [
+        "basis",
+        "closure",
+        "identity"
+      ],
+      "recordsValidated": [
+        "envelope",
+        "review",
+        "subject",
+        "decision",
+        "grant"
+      ]
+    },
+    "early": {
+      "bytePinsChecked": [
+        "basis",
+        "envelope",
+        "closure",
+        "identity",
+        "review",
+        "subject",
+        "decision",
+        "grant"
+      ],
+      "parsed": [
+        "basis",
+        "envelope",
+        "closure",
+        "identity",
+        "review",
+        "subject",
+        "decision",
+        "grant"
+      ],
+      "upstreamValidated": [],
+      "recordsValidated": []
+    },
+    "late": {
+      "bytePinsChecked": [
+        "basis",
+        "envelope",
+        "closure",
+        "identity",
+        "review",
+        "subject",
+        "decision",
+        "grant"
+      ],
+      "parsed": [
+        "basis",
+        "envelope",
+        "closure",
+        "identity",
+        "review",
+        "subject",
+        "decision",
+        "grant"
+      ],
+      "upstreamValidated": [
+        "basis",
+        "closure",
+        "identity"
+      ],
+      "recordsValidated": [
+        "envelope"
+      ]
+    }
+  },
+  "authority": {
+    "closed": {
+      "WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION",
+      "D5BLocalExecution": "NotAuthorized",
+      "D5LocalValidation": "NotAuthorized",
+      "QValidated": false,
+      "userDecisionAuthenticated": false,
+      "liveRefsChecked": false,
+      "physicalCustodyQualified": false,
+      "trustedTimeChecked": false,
+      "grantClaimed": false,
+      "canDispatch": false,
+      "canWrite": false,
+      "R03Accepted": false,
+      "H2Passed": false,
+      "ReadyForHumanReviewGate": false
+    }
+  },
+  "packets": {
+    "I1-R01/Q-tree": {
+      "originalPairsMatched": 8,
+      "basisBlob": "381c518cb783242b5b3b4fd5a8743517d267d779",
+      "pinMapFingerprint": "5981752e4236b45deb199e85f0ec45567f45ec589f621a4a727c1411ddd5d0af",
+      "canonicalReviewDigest": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+      "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+      "returned": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: Q publication depends on the object it reuses"
+      },
+      "corrected": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: Q publication depends on the object it reuses"
+      }
+    },
+    "I1-R01/Q-sibling": {
+      "originalPairsMatched": 8,
+      "basisBlob": "f61f007bb5bc7c5e92b830d270eb233e642dbb25",
+      "pinMapFingerprint": "a2332bdb16c6984a4d9bb0f75530b82a79930e95b6b243869e2ec1cebb71afcf",
+      "canonicalReviewDigest": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+      "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+      "returned": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: Q publication depends on the object it reuses"
+      },
+      "corrected": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: Q publication depends on the object it reuses"
+      }
+    },
+    "I1-R01/review-sibling": {
+      "originalPairsMatched": 8,
+      "basisBlob": "bfbecae3526d8a565cc288c8ecd6fef9e6b5667b",
+      "pinMapFingerprint": "240338e4778f1332e3c42863d3841b6a1ef7e9bb042062fa5f143c3642f44c4e",
+      "canonicalReviewDigest": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+      "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+      "returned": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: review publication depends on the commit it reuses"
+      },
+      "corrected": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: review publication depends on the commit it reuses"
+      }
+    },
+    "I1-R02/absolute-file": {
+      "originalPairsMatched": 8,
+      "basisBlob": "54db3ef83a29bd6e7ae0d3a78c115a070f22f113",
+      "pinMapFingerprint": "482936a3b71c30fd9a4df3915adb1413a0cbb3407819a6e487dd91ea1bdacbbe",
+      "canonicalReviewDigest": "11ff3be9316433e881b47cd96b828b6e3209e6f3c4cc1b3281c304f5665163cc",
+      "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+      "returned": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: incompatible file at /fixtures/dry/runner/Tools/AssemblyShadow/R03IR/D5Local/fixture_entry.py"
+      },
+      "corrected": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: incompatible file at /fixtures/dry/runner/Tools/AssemblyShadow/R03IR/D5Local/fixture_entry.py"
+      }
+    },
+    "I1-R03/nested-control-ref": {
+      "originalPairsMatched": 8,
+      "basisBlob": "08a844e8ebc8467dcc2f6f00671313ed753a4027",
+      "pinMapFingerprint": "65e777746bb27d38d91ad795b301eb678297ec8af4e3a4c61dd0f75b75ec84be",
+      "canonicalReviewDigest": "9e2e6026abbf3db93a6eb203b900cdf16a6e548a0615d6a1241c566dae44fd4a",
+      "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+      "returned": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: conflicting demo branch refs"
+      },
+      "corrected": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: conflicting demo branch refs"
+      }
+    },
+    "control/fresh-Q": {
+      "originalPairsMatched": 8,
+      "basisBlob": "338a3087daa5d565dbc9b763b3578bb4cca5c5e2",
+      "pinMapFingerprint": "10f5436771f68141529e1f748bae6614534582aaf4af76469c8dd1ebd35b3943",
+      "canonicalReviewDigest": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+      "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+      "returned": {
+        "result": "ImmutableAdmissionRecordsStructurallyVerified",
+        "progressId": "complete",
+        "authorityId": "closed"
+      },
+      "corrected": {
+        "result": "ImmutableAdmissionRecordsStructurallyVerified",
+        "progressId": "complete",
+        "authorityId": "closed"
+      }
+    },
+    "I1-R02/Unity-at-absent-destination": {
+      "originalPairsMatched": 8,
+      "basisBlob": "f4bc8af44404ccfa98947b0e37cdc8ae9a42c890",
+      "pinMapFingerprint": "6cadebd5c9f0da82cc77894f2e8e29e0e50f2113a96715d199cd6d8bd9f77d37",
+      "canonicalReviewDigest": "8f9c517fb2da78441b294f24742ea95b41ec0c814fe2eb014d4e1cef46dbd0d1",
+      "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+      "returned": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: existing path at or beneath the required-absent candidate"
+      },
+      "corrected": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: existing path at or beneath the required-absent candidate"
+      }
+    },
+    "I1-R04/Q-commit-443ce5c": {
+      "originalPairsMatched": 8,
+      "basisBlob": "09e3c464f8d398090a56620d3b9012b689b2fbd1",
+      "pinMapFingerprint": "73fd27d0be49a90cd640c3314a6daaf43548adcfec6ffd981482ed0d2d5ee30f",
+      "canonicalReviewDigest": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+      "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+      "returned": {
+        "result": "ContractError",
+        "phase": "Git object consistency",
+        "progressId": "late",
+        "message": "Git object consistency: Contradictory facts for a pinned Git object"
+      },
+      "corrected": {
+        "result": "ContractError",
+        "phase": "Git object consistency",
+        "progressId": "late",
+        "message": "Git object consistency: Contradictory facts for a pinned Git object"
+      }
+    },
+    "I1-R04/Q-commit-66b2e83": {
+      "originalPairsMatched": 8,
+      "basisBlob": "fc2cdc1b9e21884af6efa5f3ba3dd69986ed2b8a",
+      "pinMapFingerprint": "7f2ab457c24fbf8fde56c44c768162a855edd1a4c3df6d1b012b71d1a218e103",
+      "canonicalReviewDigest": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+      "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+      "returned": {
+        "result": "ContractError",
+        "phase": "Git object consistency",
+        "progressId": "late",
+        "message": "Git object consistency: Contradictory facts for a pinned Git object"
+      },
+      "corrected": {
+        "result": "ContractError",
+        "phase": "Git object consistency",
+        "progressId": "late",
+        "message": "Git object consistency: Contradictory facts for a pinned Git object"
+      }
+    },
+    "I1-R04/Q-tree-66b2e83": {
+      "originalPairsMatched": 8,
+      "basisBlob": "0b90445883a632764ffe093b25a28ffb523666d5",
+      "pinMapFingerprint": "7c5c4f022d5c1ef1ebfb5c6c984872425a32049df2f2c8a91df466b410d6bfcb",
+      "canonicalReviewDigest": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+      "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+      "returned": {
+        "result": "ContractError",
+        "phase": "Git object consistency",
+        "progressId": "late",
+        "message": "Git object consistency: Contradictory facts for a pinned Git object"
+      },
+      "corrected": {
+        "result": "ContractError",
+        "phase": "Git object consistency",
+        "progressId": "late",
+        "message": "Git object consistency: Contradictory facts for a pinned Git object"
+      }
+    },
+    "I1-R04/Q-tree-4b825dc": {
+      "originalPairsMatched": 8,
+      "basisBlob": "d85bfa62893e8f4c2875706a16862b7d1daeacc7",
+      "pinMapFingerprint": "70166366c6191dd853d9f80d9461fe7658cf762f35a280595b62ce4f49cfb6e0",
+      "canonicalReviewDigest": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+      "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+      "returned": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: source, runner and approval publications require a nonempty root tree"
+      },
+      "corrected": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: source, runner and approval publications require a nonempty root tree"
+      }
+    },
+    "I1-R05/disjoint-shared-tree-control": {
+      "originalPairsMatched": 8,
+      "basisBlob": "85d714c55526e7ec7d131c4ac7e8ab80379cc7a8",
+      "pinMapFingerprint": "955bcb7f40b197e7a85cdac4bd488665039ee63f84a80c6304d1443683d8171d",
+      "canonicalReviewDigest": "237ba086567ee3fb9a33a1b22a9ba7e45111aac1f068ccc3a0e6e59ad7ba6a9c",
+      "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+      "returned": {
+        "result": "ImmutableAdmissionRecordsStructurallyVerified",
+        "progressId": "complete",
+        "authorityId": "closed"
+      },
+      "corrected": {
+        "result": "ImmutableAdmissionRecordsStructurallyVerified",
+        "progressId": "complete",
+        "authorityId": "closed"
+      }
+    },
+    "I1-R05/controller-at-sibling-entry": {
+      "originalPairsMatched": 8,
+      "basisBlob": "0cb344e0b519de1a8cdbe23d54308aa9b2e1c8e4",
+      "pinMapFingerprint": "d4fc8df6b7e7b5ccfe1a624f1ba29a557f109af61e9a3bd34fdb94cbc9b85ecb",
+      "canonicalReviewDigest": "63d64d71c40d3f0b8675ee2b72c071a0c1ded50262de31f46646159b99c8a2e4",
+      "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+      "returned": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: incompatible file at /fixtures/dry/runner/Tools/AssemblyShadow/R03IR/D5Local/fixture_entry.py"
+      },
+      "corrected": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: incompatible file at /fixtures/dry/runner/Tools/AssemblyShadow/R03IR/D5Local/fixture_entry.py"
+      }
+    },
+    "I1-R06/.git/objects": {
+      "originalPairsMatched": 8,
+      "basisBlob": "bd0470682290ac4b08762b6080221bcb223da239",
+      "pinMapFingerprint": "7c2bd4d4f6fd6bae9fcea54bf8fc154bcb62502d25ef4f42d6e14a46ccdf471a",
+      "canonicalReviewDigest": "5b56b52d954025a786cc3c3a72a9b8ff8a9e1513d96bb1d790b5fce898cd8b86",
+      "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+      "returned": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: a regular file is required as a directory"
+      },
+      "corrected": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: a regular file is required as a directory"
+      }
+    },
+    "I1-R06/.git/refs": {
+      "originalPairsMatched": 8,
+      "basisBlob": "3bd1d9621e705a8f26473a21a9693f37edb205ce",
+      "pinMapFingerprint": "9333a58a3cf694d7dca587a9055dac294a4629084a6c56cdb2cf81782394f468",
+      "canonicalReviewDigest": "513bc2c9ce5608b5170d2f885283773b9cc9ea5ab83f4776961a3f4d0e3b087f",
+      "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+      "returned": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: a regular file is required as a directory"
+      },
+      "corrected": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: a regular file is required as a directory"
+      }
+    },
+    "I1-R06/.git/shallow": {
+      "originalPairsMatched": 8,
+      "basisBlob": "36f7a6dc62901a0bfd2bc1ece83dccb1166a5b87",
+      "pinMapFingerprint": "dd986f33fb6dda63b290dfbeda36e37d7ef718f5ca86e5c8385c57b47574ad62",
+      "canonicalReviewDigest": "62f91dfb0fb1a19b97095854f97e0de9537f42e8ea4426c420fec12c04493e80",
+      "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+      "returned": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: existing path at or beneath a required-absent Git administrative entry"
+      },
+      "corrected": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: existing path at or beneath a required-absent Git administrative entry"
+      }
+    },
+    "I1-R06/.git/info/grafts": {
+      "originalPairsMatched": 8,
+      "basisBlob": "29c94db03465be6e95da2058633d3d639faef889",
+      "pinMapFingerprint": "45a7dc3cd1c80cdd575be2552d9cf1ae0d6f024d759310e14c9a7b281011383b",
+      "canonicalReviewDigest": "307ed2969eb4fc28b145f4b1d13715d9fafa0667fe79332a57f4a6ffc0c79b0e",
+      "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+      "returned": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: existing path at or beneath a required-absent Git administrative entry"
+      },
+      "corrected": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: existing path at or beneath a required-absent Git administrative entry"
+      }
+    },
+    "I1-R06/.git/objects/info/alternates": {
+      "originalPairsMatched": 8,
+      "basisBlob": "15f035f1beb1cbdf29b3811633990373b079348f",
+      "pinMapFingerprint": "64cbb61c404fd11ce13a8e95596bcbf309ed36d872bc72aee6e573a9ab264073",
+      "canonicalReviewDigest": "3741958b1603289ba873b10af3c574d2b058ab60434164c05a544ac9c4b88ee0",
+      "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+      "returned": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: existing path at or beneath a required-absent Git administrative entry"
+      },
+      "corrected": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: existing path at or beneath a required-absent Git administrative entry"
+      }
+    },
+    "I1-R06/.git/private/tool": {
+      "originalPairsMatched": 8,
+      "basisBlob": "6be676ec54ecb3fb748254060b1c7e9cdbf39f24",
+      "pinMapFingerprint": "a92716cd292e8729457164932f22c33acdc1102c7e7314393af74d6f45ee3b77",
+      "canonicalReviewDigest": "a8e84e4e01f6f0c3da1969067636f887d377a44a9cc2822636dcd35550b5f69f",
+      "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+      "returned": {
+        "result": "ImmutableAdmissionRecordsStructurallyVerified",
+        "progressId": "complete",
+        "authorityId": "closed"
+      },
+      "corrected": {
+        "result": "ImmutableAdmissionRecordsStructurallyVerified",
+        "progressId": "complete",
+        "authorityId": "closed"
+      }
+    },
+    "I1-R06/nested/.GiT/entry": {
+      "originalPairsMatched": 8,
+      "basisBlob": "104f4424abd44d8d82f97211befed5f2fda18298",
+      "pinMapFingerprint": "75fb2092c11918b72e8a7b6a37041f66b1479ae116c0c2a40b6ed76c86d49ae0",
+      "canonicalReviewDigest": "2d0e2790c6adf76b3fc76a5d7f526d561f3fd318c5435cb41a623a900c7606d2",
+      "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+      "returned": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: Expected a normalized repository content path"
+      },
+      "corrected": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: Expected a normalized repository content path"
+      }
+    },
+    "I1-R07/genuine-writer-control": {
+      "originalPairsMatched": 8,
+      "basisBlob": "0ef757c808974b5b4633fdccf15d1dc0a9e856d3",
+      "pinMapFingerprint": "2eb3ea7a531be851e9a70da195fe6a17ad22c040a2b3c7aa39f2a918d5f4f0c5",
+      "canonicalReviewDigest": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+      "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+      "returned": {
+        "result": "ImmutableAdmissionRecordsStructurallyVerified",
+        "progressId": "complete",
+        "authorityId": "closed"
+      },
+      "corrected": {
+        "result": "ImmutableAdmissionRecordsStructurallyVerified",
+        "progressId": "complete",
+        "authorityId": "closed"
+      }
+    },
+    "I1-R07/envelope-bytes-as-writer": {
+      "originalPairsMatched": 8,
+      "basisBlob": "3d49c76b7d199118436b462df5efb836c0868073",
+      "pinMapFingerprint": "f20eef26581ac92a2ce42cb5f94a5e028b008705cbb912f4a62fae0b1a8af440",
+      "canonicalReviewDigest": "703ed558a98e247c4a10fc4f63ee49165ad9135d1dea9983d1033bddb6e6a9c6",
+      "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+      "returned": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: authenticated JSON record cannot supply the writer literal"
+      },
+      "corrected": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: authenticated JSON record cannot supply the writer literal"
+      }
+    },
+    "I1-R08/None": {
+      "originalPairsMatched": 8,
+      "basisBlob": "9f6e6d4902c48f8e5ec470ae45b9e3e03fb07719",
+      "pinMapFingerprint": "a648d3eddfd1d9280495351141479a7dafbb3c631e158615d3b22cc32f3c59b8",
+      "canonicalReviewDigest": "11c21f1bd6245b4ab951eb3397b25298f0e222cc57d93071dfd3ddc46f640537",
+      "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+      "returned": {
+        "result": "ImmutableAdmissionRecordsStructurallyVerified",
+        "progressId": "complete",
+        "authorityId": "closed"
+      },
+      "corrected": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: writer literal must be an assignable Python name"
+      }
+    },
+    "I1-R08/if": {
+      "originalPairsMatched": 8,
+      "basisBlob": "c9f1302a48950c820141898a47ae0e4d046c271c",
+      "pinMapFingerprint": "e7cb53cb177f7b7ac91a1dd6d89425746db3a9bc759294cf5540a675154d88a0",
+      "canonicalReviewDigest": "a88f4f3505e06f2b043d8bdd5a759efcc377c78cbf656b60e1ebfefef071aab6",
+      "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+      "returned": {
+        "result": "ImmutableAdmissionRecordsStructurallyVerified",
+        "progressId": "complete",
+        "authorityId": "closed"
+      },
+      "corrected": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: writer literal must be an assignable Python name"
+      }
+    },
+    "I1-R08/__debug__": {
+      "originalPairsMatched": 8,
+      "basisBlob": "b7fb38ddd37f9dad91642f534872d90bdb32599b",
+      "pinMapFingerprint": "b5dde4720dfd04e30adacefc9fd38cf9c03708f56d214ac501d6000333a9b9e4",
+      "canonicalReviewDigest": "a2bd906c7d28c56d8f401aeda9ac2f5ec5bc2dec0e4c832422f17d94eb807e22",
+      "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+      "returned": {
+        "result": "ImmutableAdmissionRecordsStructurallyVerified",
+        "progressId": "complete",
+        "authorityId": "closed"
+      },
+      "corrected": {
+        "result": "ContractError",
+        "phase": "independent basis",
+        "progressId": "early",
+        "message": "independent basis: writer literal must be an assignable Python name"
+      }
+    },
+    "I1-R08/genuine-match": {
+      "originalPairsMatched": 8,
+      "basisBlob": "3913003135a16c6e7cc4ab7c94f9bff363deab39",
+      "pinMapFingerprint": "55c509d6889a3c805e89093e28f8aee737ccfe4db969a767bb3b274a3e79a300",
+      "canonicalReviewDigest": "8a5d605185a664e5b56813207c4be8ea43604bc548a5e5757e589b8937f64215",
+      "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+      "returned": {
+        "result": "ImmutableAdmissionRecordsStructurallyVerified",
+        "progressId": "complete",
+        "authorityId": "closed"
+      },
+      "corrected": {
+        "result": "ImmutableAdmissionRecordsStructurallyVerified",
+        "progressId": "complete",
+        "authorityId": "closed"
+      }
+    }
+  }
+}
