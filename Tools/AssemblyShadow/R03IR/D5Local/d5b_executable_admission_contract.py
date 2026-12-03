@@ -1,0 +1,795 @@
+"""Pure structural verification of post-S4 executable dry-admission records.
+
+The caller supplies independent pins and immutable original bytes. This module
+does not establish live authority, execute a runner or inspect a checkout.
+"""
+import hashlib
+import json
+import re
+
+
+ROLES = ("basis", "envelope", "closure", "identity", "review", "subject", "decision", "grant")
+MAX_BYTES = 1024 * 1024
+MAX_DEPTH = 32
+MAX_NODES = 10_000
+
+
+class ContractError(ValueError):
+    """A bounded input or record relationship failed a structural check."""
+
+    def __init__(self, reason):
+        super().__init__(reason)
+        self.progress = {}
+
+
+def require(condition, message):
+    if not condition:
+        raise ContractError(message)
+
+
+def keys(obj, *names):
+    require(type(obj) is dict and obj.keys() == set(names),
+            "Unexpected object type or fields (expected " + ", ".join(names) + ")")
+
+
+def integer(value, low, high):
+    require(type(value) is int and low <= value <= high, "Integer outside its declared range")
+
+
+def git_id(value):
+    require(type(value) is str and re.fullmatch(r"[0-9a-f]{40}", value) is not None
+            and value != "0" * 40, "Expected a non-null lowercase Git object ID")
+
+
+def digest_id(value):
+    require(type(value) is str and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+            and value != "0" * 64, "Expected a non-null lowercase SHA-256 digest")
+
+
+def text_id(value):
+    require(type(value) is str and 0 < len(value) <= 4096 and value == value.strip()
+            and all(c.isprintable() for c in value), "Expected a bounded printable identifier")
+
+
+def _path_parts(value):
+    return all(part not in ("", ".", "..") for part in value.split("/"))
+
+
+def repo_path(value):
+    text_id(value)
+    require("\\" not in value and _path_parts(value)
+            and all(part.lower() != ".git" for part in value.split("/")),
+            "Expected a normalized repository content path")
+
+
+def abs_path(value):
+    text_id(value)
+    require(value.startswith("/") and "\\" not in value and _path_parts(value[1:]),
+            "Expected a normalized absolute path below root")
+
+
+def head_ref(value):
+    text_id(value)
+    require(value.startswith("refs/heads/") and _path_parts(value)
+            and all(not p.startswith(".") and not p.endswith(".lock") for p in value.split("/"))
+            and not value.endswith(".") and ".." not in value and "@{" not in value
+            and all(ch not in " ~^:?*[\\" for ch in value), "Expected a full branch ref")
+
+
+def canonical_bytes(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=True, separators=(",", ":"),
+                      allow_nan=False).encode("ascii")
+
+
+def exact(actual, expected):
+    require(type(actual) is type(expected), "Unexpected JSON value type")
+    if type(expected) is dict:
+        keys(actual, *expected)
+        for key in expected:
+            exact(actual[key], expected[key])
+    elif type(expected) is list:
+        require(len(actual) == len(expected), "Unexpected list length")
+        for actual_item, expected_item in zip(actual, expected):
+            exact(actual_item, expected_item)
+    else:
+        require(actual == expected, "Value differs from the expected record")
+
+
+def _bound_shape(raw):
+    """Bound containers and values, counting object keys, before JSON allocation."""
+    depth = nodes = 0
+    quoted = escaped = atom = False
+    for byte in raw:
+        if quoted:
+            if escaped:
+                escaped = False
+            elif byte == 92:
+                escaped = True
+            elif byte == 34:
+                quoted = False
+            continue
+        if byte in (34, 91, 123):
+            nodes += 1
+            atom = False
+            if byte == 34:
+                quoted = True
+            else:
+                depth += 1
+                require(depth <= MAX_DEPTH, "JSON nesting limit exceeded")
+        elif byte in (93, 125):
+            depth -= 1
+            require(depth >= 0, "Unexpected JSON closing delimiter")
+            atom = False
+        elif byte in b",: \t\r\n":
+            atom = False
+        elif not atom:
+            nodes += 1
+            atom = True
+        require(nodes <= MAX_NODES, "JSON node limit exceeded")
+    require(depth == 0 and not quoted, "Unterminated JSON container or string")
+
+
+def _pairs(items):
+    result = {}
+    for name, value in items:
+        require(name not in result, "Duplicate JSON object key")
+        result[name] = value
+    return result
+
+
+def _integer(token):
+    require(len(token) <= 20, "JSON integer exceeds signed 64-bit range")
+    value = int(token)
+    integer(value, -(2 ** 63), 2 ** 63 - 1)
+    return value
+
+
+def _unsupported_number(_token):
+    raise ContractError("The record schemas admit only integer JSON numbers")
+
+
+def _parse(raw):
+    _bound_shape(raw)
+    try:
+        result = json.loads(raw.decode("utf-8"), object_pairs_hook=_pairs, parse_int=_integer,
+                            parse_float=_unsupported_number, parse_constant=_unsupported_number)
+    except (UnicodeError, json.JSONDecodeError) as exc:
+        raise ContractError("Invalid UTF-8 JSON") from exc
+    require(type(result) is dict, "Expected a JSON object")
+    # JSON permits escaped lone surrogates syntactically. Every string in the
+    # contract must also be representable as UTF-8, including object keys.
+    try:
+        json.dumps(result, ensure_ascii=False, allow_nan=False).encode("utf-8")
+    except UnicodeEncodeError as exc:
+        raise ContractError("JSON string is not Unicode scalar text") from exc
+    return result
+
+
+def _pin(raw):
+    prefix = ("blob %d\0" % len(raw)).encode("ascii")
+    return {"gitBlob": hashlib.sha1(prefix + raw).hexdigest(),
+            "sha256": hashlib.sha256(raw).hexdigest()}
+
+# Accepted V2 semantic inputs and compilation outputs at f8d654c. These are
+# identities of constraints. Production authority is external to this module.
+_SOURCE_ROLES = ("hybridclr_demo", "hybridclr", "hybridclr_unity", "il2cpp_plus")
+_HISTORY_ROLES = ("originalS", "b1EvidenceBase", "b1Oneuse12", "b1NativeHostRaw",
+                  "b1B2HostRaw", "b1Preflight")
+_LOCAL = "Tools/AssemblyShadow/R03IR/D5Local/"
+_ADMISSION = "Tools/AssemblyShadow/R03IR/D5Admission/"
+_SEMANTIC_PINS = (
+    ("compiler", _LOCAL + "d5b_plan_authority_contract_v2.py",
+     "8d19e67aaff8896cd98af4e5102fc2c265b83fd0"),
+    ("adapter", _LOCAL + "d5b_plan_authority_adapter_v2.json",
+     "109b79368e6a4924e1f2c4bd70e8e35112c0b2eb"),
+    ("legacyPlan", _LOCAL + "d5b_local_admission_plan_v1.json",
+     "5c0ab7a6d788ebd5adf57f1fddc567ba700632e9"),
+    ("profile", _ADMISSION + "d5b_rr5_source_preflight_v1.json",
+     "9956ea49656dc8337f9ab177c40faf29ea20c397"),
+)
+_SEMANTIC_SHA256 = {
+    "compiler": "1bfab8ecd01bc3daea42e23112310950dab3f0f498f0c701be1204fd66654d81",
+    "adapter": "5d503e64bc0cf04e67ee2bdefd18cc3ae24a66bcdcebf7114b2191ee7f456ad8",
+    "legacyPlan": "5f9b95430d5f163b24aa6bca222ac7fffe54835e110bad21bbb60f8fc48068d5",
+    "profile": "cf4370bb5cbe34d345491c9e5f4e52ec5fdab9889798f6152e413e2d6d45dcd7",
+}
+_ENVELOPE_PATH = _LOCAL + "d5b_executable_envelope_v3.json"
+_ORIGINAL_S = "fc55d8b8ce1738fda465c06cd97dc2a8f95ce34b"
+
+
+def _separate_paths(paths):
+    # Lexical ancestry only. Actual volume equivalence, absence, inode and
+    # continuous custody need independently qualified live observations.
+    for index, left in enumerate(paths):
+        for right in paths[index + 1:]:
+            require(left != right and not left.startswith(right + "/")
+                    and not right.startswith(left + "/"), "overlapping paths")
+
+
+def _check_locations(locations):
+    keys(locations, "workspace", "runnerRoot", "historicalRoots", "evidenceParent",
+         "candidateBasename", "unityPath", "unitySha256")
+    for name in ("workspace", "runnerRoot", "evidenceParent", "unityPath"):
+        abs_path(locations[name])
+        require(locations[name] != "/", "root is not a qualified location")
+    digest_id(locations["unitySha256"])
+    name = locations["candidateBasename"]
+    require(type(name) is str and re.fullmatch(r"R03-B2-D5-[A-Za-z0-9][A-Za-z0-9-]{5,63}", name)
+            is not None, "invalid one-use candidate basename")
+    history = locations["historicalRoots"]
+    keys(history, *_HISTORY_ROLES)
+    for path in history.values():
+        abs_path(path)
+        require(path != "/", "historical root cannot be the filesystem root")
+    base = history["b1EvidenceBase"]
+    children = [history[role] for role in _HISTORY_ROLES[2:]]
+    require(all(child.startswith(base + "/") for child in children), "B1 history outside its base")
+    require(len(set(history.values())) == len(_HISTORY_ROLES), "historical roles must be distinct")
+    _separate_paths(children)
+    # The recorded original S may itself live under the B1 evidence base.
+    protected = [locations["workspace"], locations["runnerRoot"], locations["evidenceParent"]]
+    for historical in history.values():
+        _separate_paths([*protected, historical])
+
+
+def _check_publication_basis(basis):
+    sources = basis["sources"]
+    require(type(sources) is list and len(sources) == len(_SOURCE_ROLES), "four sources required")
+    for source, role in zip(sources, _SOURCE_ROLES):
+        keys(source, "role", "repository", "ref", "commit", "tree")
+        exact(source["role"], role)
+        exact(source["repository"], "night-outlook/" + role)
+        head_ref(source["ref"])
+        git_id(source["commit"])
+        git_id(source["tree"])
+    demo = sources[0]
+    runner = basis["runner"]
+    keys(runner, "role", "repository", "ref", "commit", "tree", "parent", "writer")
+    exact(runner["role"], "runner")
+    exact(runner["repository"], demo["repository"])
+    head_ref(runner["ref"])
+    git_id(runner["commit"])
+    git_id(runner["tree"])
+    exact(runner["parent"], demo["commit"])
+    require(runner["ref"] != demo["ref"] and runner["commit"] != demo["commit"]
+            and runner["tree"] != demo["tree"], "runner must differ from H")
+    for writer in (basis["sourceWriter"], runner["writer"]):
+        keys(writer, "path", "mode", "blob")
+        repo_path(writer["path"])
+        exact(writer["mode"], "100644")
+        git_id(writer["blob"])
+    source_writer = basis["sourceWriter"]
+    exact(runner["writer"]["path"], source_writer["path"])
+    require(runner["writer"]["blob"] != source_writer["blob"], "writer literal must change")
+    require(source_writer["path"].startswith(_LOCAL) and source_writer["path"].endswith(".py")
+            and source_writer["path"] not in (_LOCAL + "d5b_local_admission.py",
+                                              _LOCAL + "d5b_local_admission_v2.py"),
+            "expected separately versioned source writer")
+    require(source_writer["blob"] not in ("99746fe64976da313cbd0e1625f0fcc5a67bca62",
+                                          "443ce5c9662a478797637f0913900b565e329c1d"),
+            "old writer cannot supply the versioned executable envelope")
+    exact(basis["envelopePath"], _ENVELOPE_PATH)
+    for key in ("closurePath", "identityPath"):
+        repo_path(basis[key])
+    _separate_paths([source_writer["path"], basis["envelopePath"], basis["closurePath"],
+                     basis["identityPath"], *(path for _, path, _ in _SEMANTIC_PINS)])
+
+
+def _check_semantics(basis):
+    exact(basis["semanticInputs"], [
+        {"role": role, "path": path, "mode": "100644", "blob": blob}
+        for role, path, blob in _SEMANTIC_PINS
+    ])
+    exact(basis["operation"], {"name": "OneUseDryAdmissionReceiptOnly", "limit": 1})
+    exact(basis["target"], {
+        "platform": "macOS", "architecture": "arm64", "unity": "2022.3.62f2",
+        "scriptingBackend": "IL2CPP", "cppConfiguration": "Release", "featureOn": True,
+        "featureOffControl": True, "diagnosticsLevel": 2, "managedStripping": "Low",
+        "developerPlayerMode": True, "minFreeGiB": 20, "actualUnityVersionObserved": "NotRun",
+    })
+    exact(basis["policy"], {
+        "normalizedPolicySha256": "333d51e4b4a964b0ec4e007df834d06141323e11664149f2996554f39b09cb6d",
+        "operationSpecSha256": "af424a20a803e69eef738c74e35033cdf1251062b33af823562d461c044180be",
+        "digestCanonicalization": "JSON_SortKeys_Compact_EnsureASCII_NoNewline",
+        "combination": "AllRequired", "requirements": list(REQUIRED_OBLIGATIONS),
+        "requiredBindings": list(REQUIRED_BINDINGS), "nonSubstitutes": list(NON_SUBSTITUTES),
+    })
+
+
+def _module_name(value):
+    require(type(value) is str and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,95}", value) is not None,
+            "expected an inventory identifier")
+
+
+def _runtime_index(rows):
+    require(type(rows) is list and 1 <= len(rows) <= 128, "invalid runtime inventory")
+    index = {}
+    paths = set()
+    for row in rows:
+        keys(row, "module", "kind", "scope", "path", "mode", "blob", "sha256")
+        name = row["module"]
+        _module_name(name)
+        scope = row["scope"]
+        require(type(scope) is str and scope in ("runner", "trustedHost"), "invalid runtime scope")
+        require(row["kind"] in ("code", "data"), "invalid runtime file kind")
+        if scope == "runner":
+            repo_path(row["path"])
+        else:
+            abs_path(row["path"])
+        require(row["mode"] in ("100644", "100755"), "expected regular runtime file")
+        git_id(row["blob"])
+        digest_id(row["sha256"])
+        require(name not in index and (scope, row["path"]) not in paths, "duplicate runtime identity")
+        index[name] = row
+        paths.add((scope, row["path"]))
+    exact(list(index), sorted(index))
+    for scope in ("runner", "trustedHost"):
+        _separate_paths(sorted(path for source, path in paths if source == scope))
+    return index
+
+
+def _check_callable(row, runtime, scope):
+    name = row["module"]
+    _module_name(name)
+    require(name in runtime, "unknown callable owner")
+    if scope is not None:
+        exact(runtime[name]["scope"], scope)
+    exact(runtime[name]["kind"], "code")
+    _module_name(row["callable"])
+
+
+def _dependency_edges(rows, runtime):
+    require(type(rows) is list and len(rows) <= 512, "invalid dependency graph")
+    edges = []
+    for row in rows:
+        keys(row, "from", "to")
+        left, right = row["from"], row["to"]
+        _module_name(left)
+        _module_name(right)
+        require(left != right and left in runtime and right in runtime, "invalid dependency endpoints")
+        edges.append((left, right))
+    require(edges == sorted(set(edges)), "dependency edges must be unique and ordered")
+    return set(edges)
+
+
+def _reachable(roots, edges):
+    seen = set(roots)
+    while True:
+        more = {right for left, right in edges if left in seen} - seen
+        if not more:
+            return seen
+        seen.update(more)
+
+
+def _check_inventory(basis):
+    closure = basis["closure"]
+    keys(closure, "transformation", "runtime", "imports", "dependencies", "entry", "consumers",
+         "authorityCallables", "controller")
+    transform = closure["transformation"]
+    keys(transform, "kind", "writerPath", "literal", "sourceValue", "replacementCount",
+         "envelopePath", "envelopeMode")
+    _module_name(transform["literal"])
+    exact(transform, {"kind": "ReplaceClosedLiteralWithEnvelopeGitBlob",
+                      "writerPath": basis["sourceWriter"]["path"], "literal": transform["literal"],
+                      "sourceValue": None, "replacementCount": 1, "envelopePath": basis["envelopePath"],
+                      "envelopeMode": "100644"})
+    runtime = _runtime_index(closure["runtime"])
+    runner_paths = [row["path"] for row in runtime.values() if row["scope"] == "runner"]
+    _separate_paths([basis["envelopePath"], *runner_paths])
+    require("writer" in runtime, "runner writer missing")
+    writer = runtime["writer"]
+    exact(writer["scope"], "runner")
+    exact(writer["kind"], "code")
+    for field in ("path", "mode", "blob"):
+        exact(writer[field], basis["runner"]["writer"][field])
+    for item in basis["semanticInputs"]:
+        role = item["role"]
+        require(role in runtime, "semantic input missing from runtime")
+        exact(runtime[role]["scope"], "runner")
+        exact(runtime[role]["kind"], "code" if role == "compiler" else "data")
+        exact(runtime[role]["sha256"], _SEMANTIC_SHA256[role])
+        for field in ("path", "mode", "blob"):
+            exact(runtime[role][field], item[field])
+    entry = closure["entry"]
+    keys(entry, "module", "callable")
+    _check_callable(entry, runtime, "runner")
+    controller = closure["controller"]
+    keys(controller, "module", "callable", "endpoint", "principal")
+    _check_callable(controller, runtime, "trustedHost")
+    text_id(controller["endpoint"])
+    text_id(controller["principal"])
+    consumers = closure["consumers"]
+    expected_consumers = ("writerReader", "nestedCompiler", "profileConsumer")
+    require(type(consumers) is list and len(consumers) == len(expected_consumers),
+            "three ordered semantic consumers required")
+    for consumer, role in zip(consumers, expected_consumers):
+        keys(consumer, "role", "module", "callable")
+        exact(consumer["role"], role)
+        _check_callable(consumer, runtime, "runner")
+    exact(consumers[0]["module"], "writer")
+    exact(consumers[0]["callable"], "read_bound_plan")
+    exact(consumers[1]["module"], "compiler")
+    exact(consumers[1]["callable"], "compile_plan_contract")
+    profile_reader = runtime[consumers[2]["module"]]
+    exact(profile_reader["path"], _ADMISSION + "d5b_rr5_source_preflight.py")
+    exact(profile_reader["mode"], "100644")
+    exact(profile_reader["blob"], "81e7c3a2eaccb77bff2515c91b173558e4eeba2f")
+    exact(profile_reader["sha256"], "de00a8b3fbdfd772bb5d932df9c55963b0616cefd2b6cd36a2accb2e370d8797")
+    exact(consumers[2]["callable"], "checked_profile")
+    expected_authority = (("authorityReader", None), ("recordParser", None),
+                          ("controllerClient", None), ("trustedBootstrap", "trustedHost"))
+    authority = closure["authorityCallables"]
+    require(type(authority) is list and len(authority) == len(expected_authority),
+            "authority dependencies missing")
+    for row, (role, scope) in zip(authority, expected_authority):
+        keys(row, "role", "module", "callable")
+        exact(row["role"], role)
+        _check_callable(row, runtime, scope)
+    imports = _dependency_edges(closure["imports"], runtime)
+    dependencies = _dependency_edges(closure["dependencies"], runtime)
+    for left, right in imports:
+        exact(runtime[left]["scope"], runtime[right]["scope"])
+        exact(runtime[right]["kind"], "code")
+    edges = imports | dependencies
+    for left, _ in edges:
+        exact(runtime[left]["kind"], "code")
+    require(not imports & dependencies, "duplicate dependency edge")
+    require({("writer", "compiler"), ("writer", "legacyPlan"), ("writer", "adapter"),
+             ("compiler", "legacyPlan"), ("compiler", "adapter"),
+             (consumers[2]["module"], "profile")} <= edges, "missing semantic consumption edge")
+    writer_side = _reachable([entry["module"]], edges)
+    require("writer" in writer_side and authority[2]["module"] in writer_side,
+            "entry must reach the writer and authority client")
+    require(controller["module"] in _reachable([authority[2]["module"]], edges),
+            "client does not bind the selected controller")
+    # Imports and declared byte dependencies can contain shared edges or
+    # mutually importing modules. Only the publication record graph is a DAG.
+    roots = [entry["module"], controller["module"], authority[3]["module"]]
+    exact(sorted(_reachable(roots, edges)), sorted(runtime))
+
+
+def validate_basis(basis):
+    """Validate the independent expected facts before using them to reconstruct records."""
+    keys(basis, "sources", "runner", "sourceWriter", "semanticInputs", "policy", "operation",
+         "target", "locations", "envelopePath", "closurePath", "identityPath", "closure",
+         "authorization")
+    _check_locations(basis["locations"])
+    _check_publication_basis(basis)
+    _check_semantics(basis)
+    _check_inventory(basis)
+    validate_authorization(basis["authorization"], basis)
+
+
+def _validate_descriptors(values, identities, progress):
+    """Join the complete original C and I to independent expected facts and E's byte pin."""
+    basis = values["basis"]
+    locations = basis["locations"]
+    runner = basis["runner"]
+    exact(values["closure"], {
+        "schemaVersion": 3, "kind": "R03D5BExecutableClosureV3",
+        "source": basis["sources"][0], "sourceWriter": basis["sourceWriter"], "runner": runner,
+        "envelope": {"path": basis["envelopePath"], "mode": "100644", **identities["envelope"]},
+        "semanticInputs": basis["semanticInputs"], "locations": locations, "inventory": basis["closure"],
+    })
+    progress.append("closure")
+    checkouts = [{**row, "root": locations["workspace"] + "/" + row["role"]} for row in basis["sources"]]
+    checkouts.append({**{key: runner[key] for key in ("role", "repository", "ref", "commit", "tree")},
+                      "root": locations["runnerRoot"]})
+    exact(values["identity"], {
+        "schemaVersion": 3, "kind": "R03D5BExecutableFiveIdentityV3",
+        "checkouts": checkouts, "locations": locations, "originalSCommit": _ORIGINAL_S,
+    })
+    progress.append("identity")
+
+# The required lists are ordered exactly as in the independently pinned V2
+# adapter. Membership in any of these lists supplies no live authority.
+REQUIRED_OBLIGATIONS = (
+    "ReviewedSuccessorPublicationContract",
+    "ExactFrozenFourSourceTupleAndDistinctRunner",
+    "ReviewedAdapterExecutableImportConfigurationClosure",
+    "ActualAdapterConsumerIntegrationQualified",
+    "FreshPhysicalAndLiveRefQualification",
+    "ControlledEvidenceNamespaceAndIndependentPhysicalCustody",
+    "ExternallyPinnedQValidatedForExactTuple",
+    "CommittedIndependentExecutableAdmissionReview",
+    "ExplicitUserApprovalForExactTupleAndOperation",
+    "RevocationAndDriftRecheckedAtUse",
+)
+REQUIRED_BINDINGS = (
+    "fourSourceCommitsAndRefs", "runnerCommitAndRef", "envelopeGitBlob",
+    "legacyPlanGitBlob", "adapterGitBlob", "executableImportConfigurationClosure",
+    "operationAndOneUseOutput", "userDecisionEvidence",
+    "independentReviewEvidence", "externalQCommitAndRef",
+)
+NON_SUBSTITUTES = (
+    "LegacyPlanValidity", "AdapterValidity", "IntentConformance",
+    "ProposedOutcomeConformance", "EnvelopeBlobMatch", "ApprovalStrings",
+    "SourceOnlyObservations", "HistoricalB1Evidence",
+)
+
+
+def _interval(value):
+    """Integer UTC epoch seconds, start inclusive and end exclusive."""
+    keys(value, "notBefore", "expiresAt")
+    for second in value.values():
+        integer(second, 0, 253402300799)
+    require(value["notBefore"] < value["expiresAt"], "empty or inverted validity interval")
+
+
+def _provenance(value):
+    for field in ("principal", "channel", "recordId"):
+        text_id(value[field])
+
+
+def validate_authorization(authority, basis):
+    """Validate independently pinned expectations, without authenticating their origin."""
+    keys(authority, "grantId", "validity", "custody", "hostEvidence", "namespaceEvidence",
+         "review", "decision", "approval", "externalHandoff")
+    text_id(authority["grantId"])
+    validity = authority["validity"]
+    _interval(validity)
+
+    custody = authority["custody"]
+    keys(custody, "namespaceId", "nameComparison", "parentDevice", "parentInode",
+         "parent", "basename", "mutator", "validity")
+    text_id(custody["namespaceId"])
+    require(custody["nameComparison"] in ("AsciiCaseSensitive", "AsciiCaseInsensitive"),
+            "unsupported filename equivalence")
+    integer(custody["parentDevice"], 0, 2**63 - 1)
+    integer(custody["parentInode"], 1, 2**63 - 1)
+    exact(custody["parent"], basis["locations"]["evidenceParent"])
+    exact(custody["basename"], basis["locations"]["candidateBasename"])
+    require(custody["basename"].isascii(), "non-ASCII name in ASCII custody profile")
+    exact(custody["mutator"], basis["closure"]["controller"]["principal"])
+    _interval(custody["validity"])
+    require(custody["validity"]["notBefore"] <= validity["notBefore"] and
+            validity["expiresAt"] <= custody["validity"]["expiresAt"],
+            "custody interval does not cover the proposed operation")
+
+    for role in ("hostEvidence", "namespaceEvidence"):
+        evidence = authority[role]
+        keys(evidence, "principal", "channel", "recordId", "pin")
+        _provenance(evidence)
+        keys(evidence["pin"], "gitBlob", "sha256")
+        git_id(evidence["pin"]["gitBlob"])
+        digest_id(evidence["pin"]["sha256"])
+
+    review = authority["review"]
+    keys(review, "principal", "channel", "recordId", "repository", "commit", "path")
+    _provenance(review)
+    exact(review["repository"], basis["sources"][0]["repository"])
+    git_id(review["commit"])
+    predecessors = (basis["sources"][0]["commit"], basis["runner"]["commit"])
+    require(review["commit"] not in predecessors, "review aliases a prior demo commit")
+    repo_path(review["path"])
+
+    decision = authority["decision"]
+    keys(decision, "principal", "channel", "recordId", "issuedAt")
+    _provenance(decision)
+    integer(decision["issuedAt"], 0, 253402300799)
+    require(decision["issuedAt"] < validity["expiresAt"], "decision issued after validity")
+    require(review["principal"] != decision["principal"], "reviewer is the decision principal")
+    for role in ("hostEvidence", "namespaceEvidence"):
+        require(authority[role]["principal"] not in (review["principal"], decision["principal"],
+                                                 custody["mutator"]),
+                "qualification must have separate custody provenance")
+
+    approval = authority["approval"]
+    keys(approval, "repository", "ref", "grantPath", "handoffPath", "publisher", "channel")
+    exact(approval["repository"], basis["sources"][0]["repository"])
+    head_ref(approval["ref"])
+    require(approval["ref"] not in (basis["sources"][0]["ref"], basis["runner"]["ref"]),
+            "approval ref overlaps frozen demo history")
+    repo_path(approval["grantPath"])
+    repo_path(approval["handoffPath"])
+    exact(approval["handoffPath"], "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md")
+    grant_path = approval["grantPath"]
+    handoff_path = approval["handoffPath"]
+    require(grant_path != handoff_path and not grant_path.startswith(handoff_path + "/") and
+            not handoff_path.startswith(grant_path + "/"), "grant and handoff paths collide in Q")
+    text_id(approval["publisher"])
+    text_id(approval["channel"])
+
+    # This expected handoff sits outside every signed/published record.
+    # No commit is resolved and no current head is established in increment 1.
+    handoff = authority["externalHandoff"]
+    keys(handoff, "repository", "ref", "commit", "tree", "channel")
+    exact(handoff["repository"], approval["repository"])
+    exact(handoff["ref"], approval["ref"])
+    git_id(handoff["commit"])
+    require(handoff["commit"] not in (*predecessors, review["commit"]),
+            "Q aliases a prior demo or review commit")
+    git_id(handoff["tree"])
+    text_id(handoff["channel"])
+
+
+def _review_packet(basis, pins):
+    """Canonical pre-review subject; no review identity, decision or Q in this DAG node."""
+    authority = basis["authorization"]
+    custody = authority["custody"]
+    basename = custody["basename"]
+    if custody["nameComparison"] == "AsciiCaseInsensitive":
+        basename = basename.lower()
+    # A different grant, replaced parent inode or approved spelling in the same
+    # equivalence class must not mint another destination key. Physical
+    # equivalence and permanent uniqueness remain controller/custodian duties.
+    key_material = ["D5B.OneUseDestinationKey.v3", custody["namespaceId"], basename]
+    return {
+        "schemaVersion": 3,
+        "kind": "D5BExecutableReviewPacket",
+        "envelope": {"path": basis["envelopePath"], **pins["envelope"]},
+        "sources": basis["sources"],
+        "runner": basis["runner"],
+        "closure": {"path": basis["closurePath"], **pins["closure"]},
+        "identity": {"path": basis["identityPath"], **pins["identity"]},
+        "executable": basis["closure"],
+        "operation": basis["operation"],
+        "destination": custody["parent"] + "/" + custody["basename"],
+        "target": basis["target"],
+        "hostEvidence": authority["hostEvidence"],
+        "namespaceEvidence": authority["namespaceEvidence"],
+        "custody": custody,
+        "validity": authority["validity"],
+        "approval": authority["approval"],
+        "grantId": authority["grantId"],
+        "oneUseKey": hashlib.sha256(canonical_bytes(key_material)).hexdigest(),
+    }
+
+
+def _validate_envelope(values):
+    """Reconstruct E before validating a descriptor that binds its original bytes."""
+    basis = values["basis"]
+    envelope_sources = [{field: row[field] for field in ("role", "repository", "ref", "commit")}
+                        for row in basis["sources"]]
+    envelope = {
+        "schemaVersion": 3,
+        "kind": "D5BExecutableAdmissionEnvelope",
+        "sources": envelope_sources,
+        "sourceWriter": basis["sourceWriter"],
+        "semanticInputs": basis["semanticInputs"],
+        "policy": basis["policy"],
+        "operation": basis["operation"],
+        "target": basis["target"],
+        "locations": basis["locations"],
+    }
+    exact(values["envelope"], envelope)
+
+
+def _validate_decisions(values, identities, progress):
+    """Join the four downstream records to their validated predecessors."""
+    basis = values["basis"]
+    authority = basis["authorization"]
+    packet = _review_packet(basis, identities)
+    review = authority["review"]
+    exact(values["review"], {
+        "schemaVersion": 3, "kind": "D5BIndependentExecutableReview",
+        "reviewedPacketSha256": hashlib.sha256(canonical_bytes(packet)).hexdigest(),
+        "principal": review["principal"], "channel": review["channel"],
+        "recordId": review["recordId"], "verdict": "PassExactExecutableAdmissionPacket",
+    })
+    progress.append("review")
+
+    published_review = {**review, **identities["review"]}
+    exact(values["subject"], {
+        "schemaVersion": 3, "kind": "D5BExecutableAdmissionDecisionSubject",
+        "packet": packet, "review": published_review,
+    })
+    progress.append("subject")
+
+    exact(values["decision"], {
+        "schemaVersion": 3, "kind": "D5BExecutableAdmissionUserDecision",
+        **authority["decision"], "subject": identities["subject"],
+        "intent": "ApproveExactSubject", "operation": basis["operation"],
+        "validity": authority["validity"],
+    })
+    progress.append("decision")
+
+    exact(values["grant"], {
+        "schemaVersion": 3, "kind": "D5BExecutableAdmissionGrant",
+        "subject": identities["subject"], "decision": identities["decision"],
+        "decisionProvenance": authority["decision"], "review": published_review,
+        "approval": authority["approval"], "grantId": authority["grantId"],
+        "oneUseKey": packet["oneUseKey"],
+    })
+    progress.append("grant")
+
+def _consistent_git_objects(basis, originals):
+    """A declared Git object has one type and one set of known content facts."""
+    kinds = {}
+    blob_digests = {}
+    digest_blobs = {}
+    commit_trees = {}
+
+    def assign(mapping, key, value):
+        require(mapping.setdefault(key, value) == value, "Contradictory facts for a pinned Git object")
+
+    def blob(oid, digest=None):
+        assign(kinds, oid, "blob")
+        if digest is not None:
+            assign(blob_digests, oid, digest)
+            assign(digest_blobs, digest, oid)
+
+    def commit(oid, tree):
+        assign(kinds, oid, "commit")
+        assign(kinds, tree, "tree")
+        assign(commit_trees, oid, tree)
+
+    for pin in originals.values():
+        blob(pin["gitBlob"], pin["sha256"])
+    for row in basis["closure"]["runtime"]:
+        blob(row["blob"], row["sha256"])
+    blob(basis["sourceWriter"]["blob"])
+    for row in [*basis["sources"], basis["runner"]]:
+        commit(row["commit"], row["tree"])
+    authority = basis["authorization"]
+    assign(kinds, authority["review"]["commit"], "commit")
+    assign(kinds, _ORIGINAL_S, "commit")
+    q = authority["externalHandoff"]
+    commit(q["commit"], q["tree"])
+    for role in ("hostEvidence", "namespaceEvidence"):
+        pin = authority[role]["pin"]
+        blob(pin["gitBlob"], pin["sha256"])
+
+def validate_admission_records(raw_by_role, pins_by_role):
+    """Authenticate all eight original byte pairs before decoding any role.
+
+    The returned facts describe structural conformance only. The outside
+    caller is responsible for the provenance of independent expectation pins.
+    """
+    progress = {"bytePinsChecked": [], "parsed": [], "upstreamValidated": [],
+                "recordsValidated": []}
+    phase = "inputs"
+    try:
+        keys(raw_by_role, *ROLES)
+        keys(pins_by_role, *ROLES)
+        # Snapshot the finite input mapping. Each value must be immutable bytes.
+        raws = dict(raw_by_role)
+        identities = {}
+        for role in ROLES:
+            phase = role + " bytes and pins"
+            raw = raws[role]
+            require(type(raw) is bytes and 0 < len(raw) <= MAX_BYTES,
+                    "Expected bounded nonempty original bytes")
+            supplied = pins_by_role[role]
+            keys(supplied, "gitBlob", "sha256")
+            identities[role] = _pin(raw)
+            exact(dict(supplied), identities[role])
+            progress["bytePinsChecked"].append(role)
+        values = {}
+        for role in ROLES:
+            phase = role + " JSON"
+            values[role] = _parse(raws[role])
+            progress["parsed"].append(role)
+        phase = "independent basis"
+        validate_basis(values["basis"])
+        progress["upstreamValidated"].append("basis")
+        phase = "envelope"
+        _validate_envelope(values)
+        progress["recordsValidated"].append("envelope")
+        phase = "upstream descriptors"
+        _validate_descriptors(values, identities, progress["upstreamValidated"])
+        phase = "Git object consistency"
+        _consistent_git_objects(values["basis"], identities)
+        phase = "record relationships"
+        _validate_decisions(values, identities, progress["recordsValidated"])
+    except ContractError as exc:
+        failure = ContractError(phase + ": " + str(exc))
+        failure.progress = progress
+        raise failure from exc
+    return {
+        "result": "ImmutableAdmissionRecordsStructurallyVerified",
+        "progress": progress,
+        "originalPins": identities,
+        "futureAuthority": {
+            "combination": "AllRequired", "requirements": list(REQUIRED_OBLIGATIONS),
+            "requiredBindings": list(REQUIRED_BINDINGS), "nonSubstitutes": list(NON_SUBSTITUTES),
+        },
+        "authority": {
+            "QValidated": False, "userDecisionAuthenticated": False, "liveRefsChecked": False,
+            "physicalCustodyQualified": False, "trustedTimeChecked": False,
+            "grantClaimed": False, "canDispatch": False, "canWrite": False,
+            "D5BLocalExecution": "NotAuthorized", "D5LocalValidation": "NotAuthorized",
+            "WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION", "R03Accepted": False,
+            "H2Passed": False, "ReadyForHumanReviewGate": False,
+        },
+    }

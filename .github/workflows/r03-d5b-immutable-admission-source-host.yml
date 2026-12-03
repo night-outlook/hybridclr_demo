@@ -1,0 +1,45 @@
+name: R03 D5-B immutable admission records (source only)
+on:
+  push:
+    branches: [codex/assembly-shadow-r01b-h1]
+    paths:
+      - Tools/AssemblyShadow/R03IR/D5Local/d5b_executable_admission_contract.py
+      - Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_admission_contract.py
+      - Tools/AssemblyShadow/R03IR/D5Local/Fixtures/d5b_executable_admission_i1_golden.json
+      - Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_adapter_v2.json
+      - .github/workflows/r03-d5b-immutable-admission-source-host.yml
+permissions:
+  contents: read
+jobs:
+  immutable-records:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/r03-d5b-immutable-admission-source-host.yml
+            /Tools/AssemblyShadow/R03IR/D5Local/d5b_executable_admission_contract.py
+            /Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_admission_contract.py
+            /Tools/AssemblyShadow/R03IR/D5Local/Fixtures/d5b_executable_admission_i1_golden.json
+            /Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_adapter_v2.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify exact checkout and input identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD HEAD^{tree}
+          git diff --exit-code
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
+          cd Tools/AssemblyShadow/R03IR/D5Local
+          for path in d5b_executable_admission_contract.py test_d5b_executable_admission_contract.py Fixtures/d5b_executable_admission_i1_golden.json d5b_plan_authority_adapter_v2.json; do
+            echo "$path $(git hash-object "$path") $(sha256sum "$path")"
+          done
+          test "$(git hash-object d5b_plan_authority_adapter_v2.json)" = 109b79368e6a4924e1f2c4bd70e8e35112c0b2eb
+      - name: Verify immutable records with isolated Python
+        run: python3 -I -S -B Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_admission_contract.py -v
