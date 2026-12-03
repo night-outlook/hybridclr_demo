@@ -5,6 +5,7 @@ does not establish live authority, execute a runner or inspect a checkout.
 """
 import hashlib
 import json
+import keyword
 import re
 
 
@@ -467,9 +468,12 @@ def _check_inventory(basis):
     transform = closure["transformation"]
     keys(transform, "kind", "writerPath", "literal", "sourceValue", "replacementCount",
          "envelopePath", "envelopeMode")
-    _module_name(transform["literal"])
+    literal = transform["literal"]
+    _module_name(literal)
+    require(not keyword.iskeyword(literal) and literal != "__debug__",
+            "writer literal must be an assignable Python name")
     exact(transform, {"kind": "ReplaceClosedLiteralWithEnvelopeGitBlob",
-                      "writerPath": basis["sourceWriter"]["path"], "literal": transform["literal"],
+                      "writerPath": basis["sourceWriter"]["path"], "literal": literal,
                       "sourceValue": None, "replacementCount": 1, "envelopePath": basis["envelopePath"],
                       "envelopeMode": "100644"})
     runtime = _runtime_index(closure["runtime"])

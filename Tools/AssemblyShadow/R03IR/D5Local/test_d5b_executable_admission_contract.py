@@ -4,6 +4,7 @@ import copy
 import hashlib
 import importlib.util
 import json
+import keyword
 from pathlib import Path
 import re
 import unittest
@@ -46,7 +47,8 @@ def _fixture_commit_id(tree, parent=None, *, message="Disposable fixture\n"):
     return _fixture_object_id(b"commit", "\n".join(headers).encode("ascii"))
 
 
-def make_basis(encode=None, *, edit_basis=None, extra_files=None):
+def make_basis(encode=None, *, edit_basis=None, extra_files=None,
+               writer_literal="APPROVED_EXECUTABLE_ENVELOPE_BLOB"):
     """An independent disposable inventory. Paths, commits, principals and devices are modeled."""
     local = "Tools/AssemblyShadow/R03IR/D5Local/"
     admission = "Tools/AssemblyShadow/R03IR/D5Admission/"
@@ -73,7 +75,7 @@ def make_basis(encode=None, *, edit_basis=None, extra_files=None):
     root = "/fixtures/dry"
     history = root + "/history/b1"
     writer_path = local + "fixture_d5b_writer_v3.py"
-    source_writer = b"APPROVED_EXECUTABLE_ENVELOPE_BLOB = None\n"
+    source_writer = (writer_literal + " = None\n").encode("ascii")
     basis = {
         "sources": sources,
         "sourceWriter": {"path": writer_path, "mode": "100644",
@@ -156,7 +158,7 @@ def make_basis(encode=None, *, edit_basis=None, extra_files=None):
     e_raw = _fixture_canonical(envelope) + b"\n" if encode is None else encode("envelope", envelope)
     envelope_blob = _fixture_identities(e_raw)["gitBlob"]
     literal = ('"' + envelope_blob + '"').encode("ascii")
-    runner_writer_pin = _fixture_identities(source_writer.replace(b"None", literal, 1))
+    runner_writer_pin = _fixture_identities(source_writer.replace(b" = None\n", b" = " + literal + b"\n", 1))
     files[writer_path] = runner_writer_pin["gitBlob"]
     files[basis["envelopePath"]] = envelope_blob
     tree = _fixture_tree_id(files)
@@ -176,7 +178,7 @@ def make_basis(encode=None, *, edit_basis=None, extra_files=None):
         "entry": {"module": "entry", "callable": "fixture_main"},
         "transformation": {
             "kind": "ReplaceClosedLiteralWithEnvelopeGitBlob", "writerPath": writer_path,
-            "literal": "APPROVED_EXECUTABLE_ENVELOPE_BLOB", "sourceValue": None, "replacementCount": 1,
+            "literal": writer_literal, "sourceValue": None, "replacementCount": 1,
             "envelopePath": basis["envelopePath"], "envelopeMode": "100644",
         },
         "imports": edges([("entry", "writer"), ("writer", "compiler"), ("writer", "recordVerifier"),
@@ -935,6 +937,65 @@ class ImmutableAdmissionContractTests(unittest.TestCase):
         self.assertIs(report["authority"]["QValidated"], False)
         leaf["sha256"] = self.basis["locations"]["unitySha256"]
         self.assert_git_facts_rejected(make_records(basis))
+
+    def test_i1_r08_reserved_assignment_targets_reject_in_independent_basis(self):
+        # The reviewer fingerprints each complete pin map with a final LF.
+        fingerprints = {
+            "None": "a648d3eddfd1d9280495351141479a7dafbb3c631e158615d3b22cc32f3c59b8",
+            "if": "e7cb53cb177f7b7ac91a1dd6d89425746db3a9bc759294cf5540a675154d88a0",
+            "__debug__": "b5dde4720dfd04e30adacefc9fd38cf9c03708f56d214ac501d6000333a9b9e4",
+        }
+        for name in [*keyword.kwlist, "__debug__"]:
+            with self.subTest(name=name):
+                self.basis["closure"]["transformation"]["literal"] = name
+                records = make_records(self.basis)
+                if name in fingerprints:
+                    pins = input_pins(records)
+                    self.assertEqual(hashlib.sha256(fixture_json(pins) + b"\n").hexdigest(), fingerprints[name])
+                    self.assertEqual([r for r in self.ROLES if records[r] == self.raw[r]], ["envelope", "identity"])
+                self.assert_basis_rejected(records, "writer literal must be an assignable Python name")
+
+    def test_i1_r08_genuine_match_writer_control(self):
+        basis = make_basis(writer_literal="match")
+        records = make_records(basis)
+        pins = input_pins(records)
+        self.assertEqual(basis["sources"][0]["commit"], "fda9c0b026521cbdccbb6a68ba00906ac2c13211")
+        self.assertEqual(basis["runner"]["commit"], "c94e50f6965d0381b3eb406bf1a990454d8a2abc")
+        self.assertEqual(hashlib.sha256(fixture_json(pins) + b"\n").hexdigest(),
+                         "55c509d6889a3c805e89093e28f8aee737ccfe4db969a767bb3b274a3e79a300")
+        closed = b"match = None\n"
+        replaced = b'match = "' + pins["envelope"]["gitBlob"].encode("ascii") + b'"\n'
+        self.assertEqual(original_pin(closed)["gitBlob"], basis["sourceWriter"]["blob"])
+        self.assertEqual(original_pin(replaced)["gitBlob"], basis["runner"]["writer"]["blob"])
+        report = verifier.validate_admission_records(records, pins)
+        self.assertEqual(report["progress"]["recordsValidated"], list(self.VALIDATED))
+        self.assertIs(report["authority"]["canDispatch"], False)
+        self.assertIs(report["authority"]["canWrite"], False)
+
+    def test_i1_r08_assignment_target_spelling_and_length(self):
+        for name in ("", "1bad", "two.names", "naïve", "x" * 97):
+            with self.subTest(invalid=name):
+                self.basis["closure"]["transformation"]["literal"] = name
+                self.assert_basis_rejected(make_records(self.basis))
+        for name in ("_", "case", "x" * 96):
+            with self.subTest(valid=name):
+                records = make_records(make_basis(writer_literal=name))
+                report = verifier.validate_admission_records(records, input_pins(records))
+                self.assertEqual(report["progress"]["recordsValidated"], list(self.VALIDATED))
+
+    def test_i1_r08_regular_inventory_labels_remain_distinct_from_assignment_targets(self):
+        # A trusted-host data label participates only in the inventory and dependency graph.
+        closure = self.basis["closure"]
+        pin = original_pin(b"fixture host data")
+        closure["runtime"].append({"module": "if", "kind": "data", "scope": "trustedHost",
+                                   "path": "/fixtures/dry/authority/data", "mode": "100644",
+                                   "blob": pin["gitBlob"], "sha256": pin["sha256"]})
+        closure["runtime"].sort(key=lambda row: row["module"])
+        closure["dependencies"].append({"from": "controller", "to": "if"})
+        closure["dependencies"].sort(key=lambda row: (row["from"], row["to"]))
+        records = make_records(self.basis)
+        report = verifier.validate_admission_records(records, input_pins(records))
+        self.assertEqual(report["progress"]["recordsValidated"], list(self.VALIDATED))
 
     def test_i1_r04_empty_file_cannot_supply_required_content(self):
         empty = original_pin(b"")
