@@ -1,0 +1,1307 @@
+{
+  "disposition": "PassPostS4ExecutableAdmissionDesignSourceOnly",
+  "subject": "Post-S4 executable dry-admission design",
+  "decision": {
+    "firstPermittedIncrementAfterSeparateUserContinuation": "1 — immutable record contracts",
+    "scope": "Independent review of a documentation publication using pinned Git objects and source as data",
+    "materialReturns": [],
+    "implementationStarted": false,
+    "productionAdmission": false
+  },
+  "git": {
+    "repository": "night-outlook/hybridclr_demo",
+    "ref": "refs/heads/codex/assembly-shadow-r01b-h1",
+    "design": {
+      "sha": "50f257e992f19aba461e165e33f9d32b3422067d",
+      "tree": "16a94a86cd60f8b438b15ea8313b266d2c55467c",
+      "parents": [
+        "f8d654c69563b0f90fa3db7deacfc511a665d7f7"
+      ]
+    },
+    "acceptedS4Parent": {
+      "sha": "f8d654c69563b0f90fa3db7deacfc511a665d7f7",
+      "tree": "d2b03793f51f0550c5d34c071089598f3c89f81e",
+      "parents": [
+        "bcd8930cc97fe958d6715a3aac89de9222296792"
+      ]
+    },
+    "priorS4Objects": [
+      {
+        "sha": "8ed0d2a1b6921fd0c74a34986ea490da23e99286",
+        "tree": "c26ac1bae47d0490ecddc7a84d37cac6a5fbb00a",
+        "parents": [
+          "d038cd46cd20b5b95a2c34ff9fabb8397ba1fde4"
+        ]
+      },
+      {
+        "sha": "bcd8930cc97fe958d6715a3aac89de9222296792",
+        "tree": "038f039ba56ebc0c92f2006072e77c6339faba99",
+        "parents": [
+          "8ed0d2a1b6921fd0c74a34986ea490da23e99286"
+        ]
+      }
+    ],
+    "featureRefsAtReview": [
+      {
+        "repository": "night-outlook/hybridclr_demo",
+        "ref": "refs/heads/codex/assembly-shadow-r01b-h1",
+        "head": "50f257e992f19aba461e165e33f9d32b3422067d",
+        "tree": "16a94a86cd60f8b438b15ea8313b266d2c55467c",
+        "recordedMacCheckout": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo",
+        "physicalPath": "Unverified",
+        "connectorPull": true,
+        "connectorPush": true
+      },
+      {
+        "repository": "night-outlook/hybridclr",
+        "ref": "refs/heads/codex/assembly-shadow-r01b-h1",
+        "head": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+        "tree": "49a93f813700f18e05151f0abbdb34c071c89b08",
+        "recordedMacCheckout": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr",
+        "physicalPath": "Unverified",
+        "connectorPull": true,
+        "connectorPush": true
+      },
+      {
+        "repository": "night-outlook/hybridclr_unity",
+        "ref": "refs/heads/codex/assembly-shadow-r01b-h1",
+        "head": "948c0e3b4f8891481301770115e8ba4945eea6de",
+        "tree": "2e1d5e6e250810294914b6e32f5f21c5b1c9e5fa",
+        "recordedMacCheckout": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity",
+        "physicalPath": "Unverified",
+        "connectorPull": true,
+        "connectorPush": true
+      },
+      {
+        "repository": "night-outlook/il2cpp_plus",
+        "ref": "refs/heads/codex/assembly-shadow-r01b-h1",
+        "head": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+        "tree": "f9633c5087dc6754a46aef41d0f87e69c90b8b11",
+        "recordedMacCheckout": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus",
+        "physicalPath": "Unverified",
+        "connectorPull": true,
+        "connectorPush": true
+      }
+    ],
+    "completeDesignDelta": [
+      {
+        "path": "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md",
+        "old": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "149a47f061a5c0e9ab51c7e35618dfccde7e629f",
+          "size": 384998
+        },
+        "new": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "19a974d65c7a0927afb0d140c6ec7437cc75bac5",
+          "size": 389315
+        }
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/DESIGN.md",
+        "old": null,
+        "new": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "50c6295ccf4e1f84f66eebc4e8ed4faf27cc51f0",
+          "size": 18687
+        }
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/EVIDENCE.json",
+        "old": null,
+        "new": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e915b7a74add0e29999f2bf14ebdf16f5b145b0c",
+          "size": 10950
+        }
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/INDEPENDENT_REVIEW_REQUEST.md",
+        "old": null,
+        "new": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8d2fd7119004eb41cdb1994c804d67e52245c381",
+          "size": 3506
+        }
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/PLAN.md",
+        "old": null,
+        "new": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "af8e2128cef922622ff81d4d9829fff3fec84261",
+          "size": 8047
+        }
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/README.md",
+        "old": null,
+        "new": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c63dd1a333ca9f4a31ac90aebc4916c0fcbf0b2b",
+          "size": 1546
+        }
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/VERIFICATION_MATRIX.md",
+        "old": null,
+        "new": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5003bfaa785b008024970b4a0d75e9257f556740",
+          "size": 10045
+        }
+      },
+      {
+        "path": "Docs/AssemblyShadow/Plan/CURRENT_STATUS.md",
+        "old": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "75c9d27b8807242f5bf63289c60b89a97f0ac18b",
+          "size": 325504
+        },
+        "new": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f14a5d0b6537ddcaa90017c8112e96eb8c5c3374",
+          "size": 326634
+        }
+      },
+      {
+        "path": "Docs/AssemblyShadow/README.md",
+        "old": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "cab4e18e5a7f6382449840d4e7f09afd50431a6f",
+          "size": 431266
+        },
+        "new": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f24a3848a8e0ea0dadaffca045b6b8ef2385bcf8",
+          "size": 432384
+        }
+      }
+    ],
+    "canonicalPreviousContentPreservedAsExactSuffix": [
+      {
+        "path": "Docs/AssemblyShadow/README.md",
+        "oldBytes": 431266,
+        "prefixBytes": 1118,
+        "exactSuffix": true
+      },
+      {
+        "path": "Docs/AssemblyShadow/Plan/CURRENT_STATUS.md",
+        "oldBytes": 325504,
+        "prefixBytes": 1130,
+        "exactSuffix": true
+      },
+      {
+        "path": "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md",
+        "oldBytes": 384998,
+        "prefixBytes": 4317,
+        "exactSuffix": true
+      }
+    ],
+    "localOwnedBeforeReview": [
+      {
+        "path": "Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md",
+        "atParent": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "393b9548de4f6e139925ff8c9daada402ad7441d",
+          "size": 1293585
+        },
+        "atDesign": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "393b9548de4f6e139925ff8c9daada402ad7441d",
+          "size": 1293585
+        }
+      },
+      {
+        "path": "Docs/AssemblyShadow/Handoff/RETURN_TO_WEB.md",
+        "atParent": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "863088b19be9c4f063806688a1ecc564a354db64",
+          "size": 708298
+        },
+        "atDesign": {
+          "mode": "100644",
+          "type": "blob",
+          "sha": "863088b19be9c4f063806688a1ecc564a354db64",
+          "size": 708298
+        }
+      }
+    ],
+    "identicalSubtrees": [
+      {
+        "path": "Tools",
+        "prior": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "06ff476dfcd9a51fae80ed9aa686a67dcd611bb4"
+        },
+        "current": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "06ff476dfcd9a51fae80ed9aa686a67dcd611bb4"
+        }
+      },
+      {
+        "path": ".github/workflows",
+        "prior": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a2253ccc906245b47c93a0a9180042f93b983685"
+        },
+        "current": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a2253ccc906245b47c93a0a9180042f93b983685"
+        }
+      },
+      {
+        "path": "Assets",
+        "prior": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "743ebd69149d8a9df2dd3fa02f831bf3816c1acc"
+        },
+        "current": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "743ebd69149d8a9df2dd3fa02f831bf3816c1acc"
+        }
+      },
+      {
+        "path": "Packages",
+        "prior": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "44fc563e446d7a3625e4881d1e7f0165ef4f45db"
+        },
+        "current": {
+          "mode": "040000",
+          "type": "tree",
+          "sha": "44fc563e446d7a3625e4881d1e7f0165ef4f45db"
+        }
+      }
+    ],
+    "parentInventoryComparedToGit": [
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_ACTIVATION_PUBLICATION_AP1_DESIGN_2026-11-25.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c972b5f5894edc0d289ca88b326991cea640ec42",
+        "size": 13761
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_FIVE_IDENTITY_AP5_DESIGN_2026-11-26.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bb72ff55828a7881b314cbd870bd46ef229883c4",
+        "size": 23226
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_DESIGN_PLAN_2026-11-30/PLAN.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ddb4bc1296b7dfe8574629e00ce656c1ae0dc867",
+        "size": 11713
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_DESIGN_PLAN_2026-11-30/DESIGN.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "032949353b009e662934028f82ece2db0bb2a096",
+        "size": 19358
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_DESIGN_PLAN_2026-11-30/VERIFICATION_MATRIX.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "391ce1305f37a513b3203b4ba6920f5960911600",
+        "size": 40471
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_R01_R02_CORRECTION_2026-12-02/INDEPENDENT_REVIEW.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4f6b8c4c261931da3fd8abb91b362f4957dad397",
+        "size": 10737
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_R01_R02_CORRECTION_2026-12-02/INDEPENDENT_EVIDENCE.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6817ef45580e04edc2b5146f031b5c566c7294bd",
+        "size": 105871
+      },
+      {
+        "path": "Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "393b9548de4f6e139925ff8c9daada402ad7441d",
+        "size": 1293585
+      },
+      {
+        "path": "Docs/AssemblyShadow/Handoff/RETURN_TO_WEB.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "863088b19be9c4f063806688a1ecc564a354db64",
+        "size": 708298
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_v2.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "443ce5c9662a478797637f0913900b565e329c1d",
+        "size": 93070
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_activation_publication_v2.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "33a83a6a1f836e30db7783afd3bd7b25aae08b5d",
+        "size": 12088
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/run_d5_local_v2.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a84d459bd183fdd3b4100ed34103c23d5628cd13",
+        "size": 517
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_runner_closure_v2.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3849a1a24e0d8c315e2b2aac08cd9bf0327bd1e1",
+        "size": 19931
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_runner_imports_v2.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f6272447c87a0ba834df6d4d7ab961dc64275d7f",
+        "size": 25617
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_runner_configuration_v2.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6f649bcecb7c4edd8e8cc0c7556aa627215b648c",
+        "size": 21287
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_five_identity.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ab4e9cbf796d4ab91602a14a9294d3773e75879c",
+        "size": 25854
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_identity_configuration_v2.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1f21f5dc12f6c7390f071926e9069efaba1e763a",
+        "size": 26158
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_post_configuration_identity_v2.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "875e67abedddfd5c511eb79a79d7217b85b0a384",
+        "size": 8974
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_contract_v2.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8d19e67aaff8896cd98af4e5102fc2c265b83fd0",
+        "size": 33253
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_adapter_v2.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "109b79368e6a4924e1f2c4bd70e8e35112c0b2eb",
+        "size": 9581
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_plan_v1.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5c0ab7a6d788ebd5adf57f1fddc567ba700632e9",
+        "size": 2948
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "99746fe64976da313cbd0e1625f0fcc5a67bca62",
+        "size": 50512
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_custody_authority.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "185c1bd6603a8c43e4222d30ed8bb057ab94824a",
+        "size": 17119
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9956ea49656dc8337f9ab177c40faf29ea20c397",
+        "size": 5123
+      },
+      {
+        "path": "Docs/AssemblyShadow/README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cab4e18e5a7f6382449840d4e7f09afd50431a6f",
+        "size": 431266
+      },
+      {
+        "path": "Docs/AssemblyShadow/Plan/CURRENT_STATUS.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "75c9d27b8807242f5bf63289c60b89a97f0ac18b",
+        "size": 325504
+      },
+      {
+        "path": "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "149a47f061a5c0e9ab51c7e35618dfccde7e629f",
+        "size": 384998
+      }
+    ],
+    "writeSmokeEvidenceReadFromExistingRefs": [
+      {
+        "repository": "night-outlook/hybridclr_demo",
+        "commit": "b1828df22d2c40a17f781672994e948640bd9b4c",
+        "ref": "refs/heads/codex/smoke-post-s4-design-20261202-gtuyxckv",
+        "head": "b1828df22d2c40a17f781672994e948640bd9b4c",
+        "parent": [
+          "f8d654c69563b0f90fa3db7deacfc511a665d7f7"
+        ],
+        "tree": "d2b03793f51f0550c5d34c071089598f3c89f81e",
+        "baseTree": "d2b03793f51f0550c5d34c071089598f3c89f81e"
+      },
+      {
+        "repository": "night-outlook/hybridclr",
+        "commit": "5d4ce1d026cbcc68f0176e5d9f633f93fb0b0715",
+        "ref": "refs/heads/codex/smoke-s4-owner-20261202-k08lq62d",
+        "head": "5d4ce1d026cbcc68f0176e5d9f633f93fb0b0715",
+        "parent": [
+          "c3c232023724cbad565b85e9b2c3beea8ce2789a"
+        ],
+        "tree": "49a93f813700f18e05151f0abbdb34c071c89b08",
+        "baseTree": "49a93f813700f18e05151f0abbdb34c071c89b08"
+      },
+      {
+        "repository": "night-outlook/hybridclr_unity",
+        "commit": "6ffb4f710cbc8b67f29ecbd68d6fa282b12af1a9",
+        "ref": "refs/heads/codex/smoke-s4-owner-20261202-k08lq62d",
+        "head": "6ffb4f710cbc8b67f29ecbd68d6fa282b12af1a9",
+        "parent": [
+          "948c0e3b4f8891481301770115e8ba4945eea6de"
+        ],
+        "tree": "2e1d5e6e250810294914b6e32f5f21c5b1c9e5fa",
+        "baseTree": "2e1d5e6e250810294914b6e32f5f21c5b1c9e5fa"
+      },
+      {
+        "repository": "night-outlook/il2cpp_plus",
+        "commit": "4abcc25260df0465d47718c0c71803ef049b76ad",
+        "ref": "refs/heads/codex/smoke-s4-owner-20261202-k08lq62d",
+        "head": "4abcc25260df0465d47718c0c71803ef049b76ad",
+        "parent": [
+          "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3"
+        ],
+        "tree": "f9633c5087dc6754a46aef41d0f87e69c90b8b11",
+        "baseTree": "f9633c5087dc6754a46aef41d0f87e69c90b8b11"
+      }
+    ],
+    "hashesRecomputedFromOriginalUtf8": [
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/DESIGN.md",
+        "bytes": 18687,
+        "gitBlob": "50c6295ccf4e1f84f66eebc4e8ed4faf27cc51f0",
+        "sha256": "d2817a6dcabc907247c1d50bf82b00709751be63fc29f0c14bbf56c7f70ad8cb"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/EVIDENCE.json",
+        "bytes": 10950,
+        "gitBlob": "e915b7a74add0e29999f2bf14ebdf16f5b145b0c",
+        "sha256": "4caf5c28daa225f0cce032b53a6d5960b941f0d304538b12ceef0272454ffe25"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/INDEPENDENT_REVIEW_REQUEST.md",
+        "bytes": 3506,
+        "gitBlob": "8d2fd7119004eb41cdb1994c804d67e52245c381",
+        "sha256": "112ae327907fe7ca4e00b583557b0c8925a48359559ea2dfda191c8b90b78b60"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/PLAN.md",
+        "bytes": 8047,
+        "gitBlob": "af8e2128cef922622ff81d4d9829fff3fec84261",
+        "sha256": "83519f3fe49d146bac01c38d617d51cba8f194c9b619b6e342914fad2bb8efd7"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/README.md",
+        "bytes": 1546,
+        "gitBlob": "c63dd1a333ca9f4a31ac90aebc4916c0fcbf0b2b",
+        "sha256": "de8d75c3680c4f6d19bd73aa9fe51cca30a7c0d53f9d84ee77639fc7eac9682e"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/VERIFICATION_MATRIX.md",
+        "bytes": 10045,
+        "gitBlob": "5003bfaa785b008024970b4a0d75e9257f556740",
+        "sha256": "72de87ac44fc350473a164385ffd3bceebd11eb99dde03cd315b400c9affa9d3"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_R01_R02_CORRECTION_2026-12-02/INDEPENDENT_REVIEW.md",
+        "bytes": 10737,
+        "gitBlob": "4f6b8c4c261931da3fd8abb91b362f4957dad397",
+        "sha256": "b82fc85b45ac88358508807cdc4df59be5e4c0937f63f40ee501f0f7f99f748b"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_R01_R02_CORRECTION_2026-12-02/INDEPENDENT_EVIDENCE.json",
+        "bytes": 105871,
+        "gitBlob": "6817ef45580e04edc2b5146f031b5c566c7294bd",
+        "sha256": "fe77c49327039203af060f6a2f559641374d5458a19898d0915e07eca580855f"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_v2.py",
+        "bytes": 93070,
+        "gitBlob": "443ce5c9662a478797637f0913900b565e329c1d",
+        "sha256": "3f88c4ad0e2d7d1dd8bd68425f83287543d0879657634cbff556907d77128f5c"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_activation_publication_v2.py",
+        "bytes": 12088,
+        "gitBlob": "33a83a6a1f836e30db7783afd3bd7b25aae08b5d",
+        "sha256": "22967fc17930bb592f511fb2c6f546f83538acc9210d5191b5f9b9a2458fc2dc"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/run_d5_local_v2.py",
+        "bytes": 517,
+        "gitBlob": "a84d459bd183fdd3b4100ed34103c23d5628cd13",
+        "sha256": "c98aefb6bc3f675a14af2904567f1d135b63b490af1bbd5673e891e1fbf4c7c6"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_runner_closure_v2.py",
+        "bytes": 19931,
+        "gitBlob": "3849a1a24e0d8c315e2b2aac08cd9bf0327bd1e1",
+        "sha256": "d251046033d8865c3030697831a32bd7fa70f1dfe52fe287e8f925ea2fcd6eae"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_runner_imports_v2.py",
+        "bytes": 25617,
+        "gitBlob": "f6272447c87a0ba834df6d4d7ab961dc64275d7f",
+        "sha256": "a3e9aca2bd9e3d775f4849eaaa434bba35415740a30365962e275b1eec22346a"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_runner_configuration_v2.py",
+        "bytes": 21287,
+        "gitBlob": "6f649bcecb7c4edd8e8cc0c7556aa627215b648c",
+        "sha256": "1f1bcc83dd1ce65b6e8da1b75c8195880a5acb51b564a2cfc10bc41391080ab8"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_five_identity.py",
+        "bytes": 25854,
+        "gitBlob": "ab4e9cbf796d4ab91602a14a9294d3773e75879c",
+        "sha256": "b5385066406e9267430759a29b0c1a94f2fe96b516572ea42581d59c293a34ea"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_identity_configuration_v2.py",
+        "bytes": 26158,
+        "gitBlob": "1f21f5dc12f6c7390f071926e9069efaba1e763a",
+        "sha256": "f8454fc0c9b9304b320fc468eff4218ad3ef13dadd4e7f7a7114a7e48284659a"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_post_configuration_identity_v2.py",
+        "bytes": 8974,
+        "gitBlob": "875e67abedddfd5c511eb79a79d7217b85b0a384",
+        "sha256": "4429a5d17eb1c0ab80cb83d7293203aa94929d50e25d1f52d3a7a336ecdfa1f9"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_contract_v2.py",
+        "bytes": 33253,
+        "gitBlob": "8d19e67aaff8896cd98af4e5102fc2c265b83fd0",
+        "sha256": "1bfab8ecd01bc3daea42e23112310950dab3f0f498f0c701be1204fd66654d81"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_adapter_v2.json",
+        "bytes": 9581,
+        "gitBlob": "109b79368e6a4924e1f2c4bd70e8e35112c0b2eb",
+        "sha256": "5d503e64bc0cf04e67ee2bdefd18cc3ae24a66bcdcebf7114b2191ee7f456ad8"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_plan_v1.json",
+        "bytes": 2948,
+        "gitBlob": "5c0ab7a6d788ebd5adf57f1fddc567ba700632e9",
+        "sha256": "5f9b95430d5f163b24aa6bca222ac7fffe54835e110bad21bbb60f8fc48068d5"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission.py",
+        "bytes": 50512,
+        "gitBlob": "99746fe64976da313cbd0e1625f0fcc5a67bca62",
+        "sha256": "0c84aed04306e5c1161dfd114cd00c9766cb5fc4af35a9d000dfec077a9feb60"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_custody_authority.py",
+        "bytes": 17119,
+        "gitBlob": "185c1bd6603a8c43e4222d30ed8bb057ab94824a",
+        "sha256": "894033f67daf6663b6bc057ebda804dd5e8c7bf8c4fd376f21de338fc77077da"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json",
+        "bytes": 5123,
+        "gitBlob": "9956ea49656dc8337f9ab177c40faf29ea20c397",
+        "sha256": "cf4370bb5cbe34d345491c9e5f4e52ec5fdab9889798f6152e413e2d6d45dcd7"
+      }
+    ]
+  },
+  "publicationOrder": [
+    {
+      "object": "H and siblings",
+      "fact": "Primary freezes four independently reviewed source identities and trees. H contains the closed source writer and no E."
+    },
+    {
+      "object": "E",
+      "fact": "New regular envelope binds four source pins, H writer, plan/adapter/compiler/profile, policy and operation, locations and targets."
+    },
+    {
+      "object": "A",
+      "fact": "Distinct fifth checkout and ref, H sole parent. Exact tree delta adds 100644 E and changes one declared literal in the runner writer."
+    },
+    {
+      "object": "C and I",
+      "fact": "After A, original externally pinned closure and identity bind both writers, all actual executable dependencies, original consumers and all five identities."
+    },
+    {
+      "object": "Qualification and executable review",
+      "fact": "An authorized physical custodian supplies attributable observations. Independent reviewer checks the completed upstream packet and exact intended operation."
+    },
+    {
+      "object": "Decision subject",
+      "fact": "Binds the already published review, executable/host and custody evidence, operation, destination, grant ID/key, approval ref and validity interval."
+    },
+    {
+      "object": "Authenticated original user decision",
+      "fact": "Binds the exact subject bytes and approves one operation. Independent principal and channel supply trust."
+    },
+    {
+      "object": "Q",
+      "fact": "Authorized publisher records the original grant and canonical handoff on a separate approval ref with checked upstream joins."
+    },
+    {
+      "object": "External expected Q",
+      "fact": "Trusted handoff delivers Q’s exact repository, ref and commit after it exists. Controller verifies the actual tree, grant path and live governance."
+    }
+  ],
+  "controller": {
+    "intendedBackend": "Externally controlled serialized Git approval ref. One current grant, exact-old updates, one parent per transition, control of administrator and recovery paths, verified process-bound release.",
+    "cases": [
+      {
+        "event": "Two claims from Q",
+        "requiredOutcome": "One exact-old update can win. Only a confirmed original session proceeds to the next decision."
+      },
+      {
+        "event": "Withdrawal before claim",
+        "requiredOutcome": "The competing transition invalidates the expected Q. Writer releases = 0."
+      },
+      {
+        "event": "Claim confirmed, then withdrawal wins on the claim",
+        "requiredOutcome": "Spent permanently. The controller cannot commit dispatch from that old claim. Writer releases = 0."
+      },
+      {
+        "event": "Dispatch wins on the claim",
+        "requiredOutcome": "Defines the start of the attempt. Only the originally bound live session may be released once after definite confirmation and verified readback within the approved conditions. A later withdrawal records effects without reversing them."
+      },
+      {
+        "event": "Claim response lost or claim followed by a crash before mkdir",
+        "requiredOutcome": "No release or replay. Account from authoritative history for a possibly committed claim. Absence of files confers no permission to reuse."
+      },
+      {
+        "event": "Dispatch confirmation unknown, or original session lost",
+        "requiredOutcome": "Zero releases from the uncertain or restarted process. Finding the transition in Git cannot reconstruct a capability."
+      },
+      {
+        "event": "Positive dispatch response delayed to the exclusive end",
+        "requiredOutcome": "The earlier successful check cannot authorize a late release. If in-interval dispatch and remaining time for release cannot be established, keep the grant spent, writer releases = 0, preserve the actual transition separately."
+      },
+      {
+        "event": "Destination requested again under a fresh grant",
+        "requiredOutcome": "Check permanent spend and ambiguity history under controlled namespace plus basename with actual volume-equivalence rules. Reject aliases and unverified replacement parents, including after deletion or restart."
+      },
+      {
+        "event": "Unavailable authority, alternate publisher, privileged reset or uncontrolled restore",
+        "requiredOutcome": "The history cannot establish a single monotonic authority or permanent uniqueness. Stop issuance/use as applicable. Reappearance of an old SHA does not restore qualification."
+      },
+      {
+        "event": "Loss of physical custody",
+        "requiredOutcome": "Deny before release. If an effect may already have occurred, preserve uncertainty and use independent read-only reconciliation."
+      }
+    ],
+    "laterTimingCheck": "M05 and M14 at increment 3. Use the half-open interval at the dispatch decision and at handoff to the live writer. A positive response arriving at or after the end gives zero writer releases. If the provider cannot establish current trusted time and the in-interval transition, the backend remains unqualified.",
+    "separateAuthority": "Approval-ref writes for the claim and dispatch transitions require separate explicit authority. The dry writer may create only its one approved output."
+  },
+  "adapter": {
+    "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_adapter_v2.json",
+    "blob": "109b79368e6a4924e1f2c4bd70e8e35112c0b2eb",
+    "combination": "AllRequired",
+    "requirements": [
+      {
+        "name": "ReviewedSuccessorPublicationContract",
+        "supplier": "Primary and independent reviewer",
+        "originalEvidence": "Frozen H, original E, actual A with exact tree modes, pinned review of the successor transform",
+        "checkedByAndWhen": "Reviewer verifies source and publication delta. Controller verifies admission review on the exact chain before use.",
+        "offlineLimit": "A design example cannot establish reviewed production publication."
+      },
+      {
+        "name": "ExactFrozenFourSourceTupleAndDistinctRunner",
+        "supplier": "Primary and ref custodians",
+        "originalEvidence": "Four source repo/ref/commit/tree tuples, distinct runner tuple, five exact HTTPS responses and continuous ref custody",
+        "checkedByAndWhen": "Reviewer checks joins and controller checks actual checkouts, genuine pre/post observations and frozen refs through use.",
+        "offlineLimit": "Object identities or two equal snapshots cannot establish a continuous freeze."
+      },
+      {
+        "name": "ReviewedAdapterExecutableImportConfigurationClosure",
+        "supplier": "Primary and trusted bootstrap owner",
+        "originalEvidence": "Original C, independent pin, selected runner code, authority dependencies, executable entry and controller identities",
+        "checkedByAndWhen": "Reviewer checks dependency closure. Trusted bootstrap checks origins before loading candidate code and through dispatch.",
+        "offlineLimit": "The fixed S4 graph does not establish the new execution graph."
+      },
+      {
+        "name": "ActualAdapterConsumerIntegrationQualified",
+        "supplier": "Primary",
+        "originalEvidence": "Original plan, adapter and profile bytes, callable owners and observed returns from writer reader, fresh nested compiler and profile consumer",
+        "checkedByAndWhen": "Reviewer checks the actual integrated path. Trusted bootstrap binds the qualified bytes and callables to the selected runner.",
+        "offlineLimit": "A stored compilation or an AP5 return cannot prove consumption in this execution."
+      },
+      {
+        "name": "FreshPhysicalAndLiveRefQualification",
+        "supplier": "Physical and ref custodians",
+        "originalEvidence": "Attributable current Mac inventory and five authoritative ref observations including production HTTPS",
+        "checkedByAndWhen": "Reviewer checks exact subject and controller rechecks live inputs and continuing control at use.",
+        "offlineLimit": "An archived receipt or a file remote cannot establish current conditions."
+      },
+      {
+        "name": "ControlledEvidenceNamespaceAndIndependentPhysicalCustody",
+        "supplier": "Independent physical custodian",
+        "originalEvidence": "Controlled parent, basename equivalence, protected ancestors, held session, actors, interval and loss behavior",
+        "checkedByAndWhen": "Reviewer examines mechanism. Controller requires exclusion before claim, through writer teardown and independent outcome capture.",
+        "offlineLimit": "Matching inode samples, locks or a clean directory cannot prove sole mutation throughout."
+      },
+      {
+        "name": "ExternallyPinnedQValidatedForExactTuple",
+        "supplier": "Authorized publisher and independent trusted handoff",
+        "originalEvidence": "Grant and handoff in Q plus separately delivered repository, full ref and expected full commit",
+        "checkedByAndWhen": "Controller resolves Q, grant path, live authority history and original inputs before claim.",
+        "offlineLimit": "Static Q content alone proves neither trusted delivery nor current eligibility."
+      },
+      {
+        "name": "CommittedIndependentExecutableAdmissionReview",
+        "supplier": "Independent executable reviewer",
+        "originalEvidence": "Committed review of exact executable/qualification packet and intended operation, then its identity in the decision subject",
+        "checkedByAndWhen": "Controller authenticates original review, scope and join to the subject before use.",
+        "offlineLimit": "S4 acceptance and approval of this design cannot supply executable review."
+      },
+      {
+        "name": "ExplicitUserApprovalForExactTupleAndOperation",
+        "supplier": "Authorized user and original decision channel",
+        "originalEvidence": "Original attributable decision for the subject byte digest, dry operation, destination by binding, count one, issuance and validity",
+        "checkedByAndWhen": "Controller checks authorized principal, independently configured channel, provenance, interval and digest before use.",
+        "offlineLimit": "A name, commit author, transcript or syntactically valid decision cannot prove consent."
+      },
+      {
+        "name": "RevocationAndDriftRecheckedAtUse",
+        "supplier": "Authority publisher, ref custodians, independent time and namespace providers",
+        "originalEvidence": "Governed grant history, exact-old transitions, five frozen refs, current time and custody",
+        "checkedByAndWhen": "Controller validates eligibility before claim and release, arbitrates withdrawal against dispatch, and records actual outcome.",
+        "offlineLimit": "Offline joins cannot establish current head, monotonic history, trusted time, continuous custody or dispatch."
+      }
+    ],
+    "requiredBindings": [
+      {
+        "name": "fourSourceCommitsAndRefs",
+        "supplier": "Primary",
+        "originalEvidence": "E’s four named repository, ref and commit rows plus four corresponding trees in the subject",
+        "checkedByAndWhen": "Verifier compares expected rows, subject and I. Controller verifies all four live at use.",
+        "offlineLimit": "Frozen history needs separate evidence."
+      },
+      {
+        "name": "runnerCommitAndRef",
+        "supplier": "Primary",
+        "originalEvidence": "A repo/ref/commit/tree, distinct ref and runner location, H parent, transformed writer",
+        "checkedByAndWhen": "Publication verifier checks A against H/E. Controller checks actual fifth checkout and live ref.",
+        "offlineLimit": "Reading A cannot establish ref control."
+      },
+      {
+        "name": "envelopeGitBlob",
+        "supplier": "Primary",
+        "originalEvidence": "Bounded original E at A’s regular path with its external Git blob pin",
+        "checkedByAndWhen": "Verifier compares complete E and A’s exact literal, then joins C and subject.",
+        "offlineLimit": "A literal match carries no use permission."
+      },
+      {
+        "name": "legacyPlanGitBlob",
+        "supplier": "Primary",
+        "originalEvidence": "Original legacy plan and pinned source path, mode and blob",
+        "checkedByAndWhen": "Bootstrap and actual nested compiler check original inputs through the runner closure.",
+        "offlineLimit": "Plan conformance cannot convey authority."
+      },
+      {
+        "name": "adapterGitBlob",
+        "supplier": "Primary",
+        "originalEvidence": "Original adapter, external pin and accepted source identity",
+        "checkedByAndWhen": "Bootstrap, writer reader and compiler match original bytes, then compare full policy and operation.",
+        "offlineLimit": "Adapter validity cannot authenticate a grant."
+      },
+      {
+        "name": "executableImportConfigurationClosure",
+        "supplier": "Primary and trusted controller owner",
+        "originalEvidence": "C/I original bytes and external pins, executable/helper/import graph, real entry and external controller identities",
+        "checkedByAndWhen": "Independent reviewer checks closure. Trusted bootstrap verifies actual owners before loading and at release.",
+        "offlineLimit": "Recorded fixture imports cannot bind a new dispatch."
+      },
+      {
+        "name": "operationAndOneUseOutput",
+        "supplier": "Primary, physical custodian and user",
+        "originalEvidence": "Operation count of one, namespace and basename, actual approved parent and qualified absence, grant ID and permanent destination key",
+        "checkedByAndWhen": "Record verifier joins E, subject and Q. Controller checks initial and permanent eligibility against the authoritative history.",
+        "offlineLimit": "A byte-level path match cannot establish physical absence or past consumption."
+      },
+      {
+        "name": "userDecisionEvidence",
+        "supplier": "User and trusted decision channel",
+        "originalEvidence": "Original decision for exact immutable subject digest and stable evidence identity",
+        "checkedByAndWhen": "Controller authenticates provenance and authorized principal, scope and validity.",
+        "offlineLimit": "A claimed identity in a record proves no consent."
+      },
+      {
+        "name": "independentReviewEvidence",
+        "supplier": "Independent executable reviewer",
+        "originalEvidence": "Original committed review with exact upstream subject, review identity and decision-subject join",
+        "checkedByAndWhen": "Controller checks independently reviewed packet matches actual implemented/qualified tuple.",
+        "offlineLimit": "A historical source verdict cannot authorize operation."
+      },
+      {
+        "name": "externalQCommitAndRef",
+        "supplier": "Authorized publisher and trusted handoff channel",
+        "originalEvidence": "External expected full Q commit, canonical repo and exact distinct approval ref delivered after publication",
+        "checkedByAndWhen": "Controller verifies actual commit, tree, grant path, handoff, remote state and serialized transitions.",
+        "offlineLimit": "Self-reported Q or cached former head cannot establish a live grant."
+      }
+    ],
+    "nonSubstitutes": [
+      {
+        "name": "LegacyPlanValidity",
+        "establishesOnly": "Legacy constraints",
+        "authorityContribution": "none in lieu of any AllRequired item"
+      },
+      {
+        "name": "AdapterValidity",
+        "establishesOnly": "Adapter structure and semantics",
+        "authorityContribution": "none in lieu of any AllRequired item"
+      },
+      {
+        "name": "IntentConformance",
+        "establishesOnly": "Agreement with planned intent",
+        "authorityContribution": "none in lieu of any AllRequired item"
+      },
+      {
+        "name": "ProposedOutcomeConformance",
+        "establishesOnly": "A hypothetical permitted outcome",
+        "authorityContribution": "none in lieu of any AllRequired item"
+      },
+      {
+        "name": "EnvelopeBlobMatch",
+        "establishesOnly": "Envelope content identity",
+        "authorityContribution": "none in lieu of any AllRequired item"
+      },
+      {
+        "name": "ApprovalStrings",
+        "establishesOnly": "Text supplied by a claimant",
+        "authorityContribution": "none in lieu of any AllRequired item"
+      },
+      {
+        "name": "SourceOnlyObservations",
+        "establishesOnly": "Facts observed in source or a test fixture",
+        "authorityContribution": "none in lieu of any AllRequired item"
+      },
+      {
+        "name": "HistoricalB1Evidence",
+        "establishesOnly": "Facts at a historical revision or on a historical host",
+        "authorityContribution": "none in lieu of any AllRequired item"
+      }
+    ]
+  },
+  "sourceReview": {
+    "sourceLocations": [
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/run_d5_local_v2.py",
+        "firstLine": 10,
+        "lastLine": 16,
+        "observation": "Sibling path insertion and actual V2 entry."
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_v2.py",
+        "firstLine": 822,
+        "lastLine": 836,
+        "observation": "Both closed literal and unconditional rejection after parsing."
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_v2.py",
+        "firstLine": 1154,
+        "lastLine": 1172,
+        "observation": "Direct sealer checks the approval parser and revalidates original bound bytes before inspection."
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_v2.py",
+        "firstLine": 1708,
+        "lastLine": 1727,
+        "observation": "Public execute gate precedes reads. Old CLI has no external Q input."
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_activation_publication_v2.py",
+        "firstLine": 178,
+        "lastLine": 200,
+        "observation": "Proposal verifier compares both trees, requires H as sole parent, checks E and exact writer replacement."
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_runner_closure_v2.py",
+        "firstLine": 45,
+        "lastLine": 71,
+        "observation": "Fixed eight runtime/data roles and nine helper roles."
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_runner_imports_v2.py",
+        "firstLine": 190,
+        "lastLine": 210,
+        "observation": "Owner and private module graph."
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_runner_configuration_v2.py",
+        "firstLine": 287,
+        "lastLine": 332,
+        "observation": "Callable ownership, original input objects, fresh nested compiler, actual writer and profile consumer."
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_five_identity.py",
+        "firstLine": 172,
+        "lastLine": 179,
+        "observation": "Four source roles and distinct runner."
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_identity_configuration_v2.py",
+        "firstLine": 462,
+        "lastLine": 484,
+        "observation": "Complete pin checks and original C/I join before either observer."
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_v2.py",
+        "firstLine": 511,
+        "lastLine": 564,
+        "observation": "Six historical roles, protected roots, fresh candidate and evidence parent."
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_v2.py",
+        "firstLine": 616,
+        "lastLine": 659,
+        "observation": "Mac and toolchain prerequisites and their evidentiary limits."
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_v2.py",
+        "firstLine": 970,
+        "lastLine": 991,
+        "observation": "Product headers keep QValidated and executionAuthorityVerified false."
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_v2.py",
+        "firstLine": 1053,
+        "lastLine": 1126,
+        "observation": "Physical structure and ledger."
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_v2.py",
+        "firstLine": 1201,
+        "lastLine": 1214,
+        "observation": "Existence, armed mkdir, recorded creation, then directory open."
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_v2.py",
+        "firstLine": 1279,
+        "lastLine": 1329,
+        "observation": "Ordinary rename, fsync, final unlink attempt and guarded diagnostics."
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_v2.py",
+        "firstLine": 1512,
+        "lastLine": 1568,
+        "observation": "Independent structure, writer and command projections."
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_v2.py",
+        "firstLine": 1664,
+        "lastLine": 1693,
+        "observation": "Separate terminal delivery/flush outcome."
+      }
+    ],
+    "closedLiterals": [
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_v2.py",
+        "literal": "APPROVED_EXECUTION_ENVELOPE_BLOB = None",
+        "line": 65
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission.py",
+        "literal": "APPROVED_EXECUTION_ENVELOPE_BLOB = None",
+        "line": 47
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_custody_authority.py",
+        "literal": "APPROVED_LOCAL_HANDOFF_BLOB = None",
+        "line": 25
+      }
+    ],
+    "boundaries": {
+      "lifecycleNames": 8,
+      "successfulFiles": [
+        "ADMISSION.json",
+        "CELLS.json",
+        "POSTFLIGHT.json",
+        "MANIFEST.json",
+        "LOCAL_BATCH_RESULT.json"
+      ],
+      "manifestMembers": [
+        "ADMISSION.json",
+        "CELLS.json",
+        "POSTFLIGHT.json",
+        "LOCAL_BATCH_RESULT.json"
+      ],
+      "continuousNamespaceRequired": "Before claim through writer teardown and independent outcome capture",
+      "preexistingOrUncertainOutput": "Read-only independent reconciliation. No adoption, cleanup, repair, retry or reissue.",
+      "completion": "Creation, ownership, visible publication, path, cleanup, writer return, command exit and response delivery have distinct observations."
+    }
+  },
+  "plannedVerification": [
+    {
+      "id": "M01",
+      "status": "Planned_NotRun",
+      "primarySourceIncrements": [
+        1
+      ],
+      "productionQualificationExplicitInPlan": null
+    },
+    {
+      "id": "M02",
+      "status": "Planned_NotRun",
+      "primarySourceIncrements": [
+        1
+      ],
+      "productionQualificationExplicitInPlan": null
+    },
+    {
+      "id": "M03",
+      "status": "Planned_NotRun",
+      "primarySourceIncrements": [
+        1
+      ],
+      "productionQualificationExplicitInPlan": null
+    },
+    {
+      "id": "M04",
+      "status": "Planned_NotRun",
+      "primarySourceIncrements": [
+        1
+      ],
+      "productionQualificationExplicitInPlan": null
+    },
+    {
+      "id": "M05",
+      "status": "Planned_NotRun",
+      "primarySourceIncrements": [
+        1,
+        3,
+        4
+      ],
+      "productionQualificationExplicitInPlan": "Decision provenance, trusted production time and interval"
+    },
+    {
+      "id": "M06",
+      "status": "Planned_NotRun",
+      "primarySourceIncrements": [
+        2,
+        3
+      ],
+      "productionQualificationExplicitInPlan": null
+    },
+    {
+      "id": "M07",
+      "status": "Planned_NotRun",
+      "primarySourceIncrements": [
+        2,
+        3
+      ],
+      "productionQualificationExplicitInPlan": null
+    },
+    {
+      "id": "M08",
+      "status": "Planned_NotRun",
+      "primarySourceIncrements": [
+        2,
+        3
+      ],
+      "productionQualificationExplicitInPlan": null
+    },
+    {
+      "id": "M09",
+      "status": "Planned_NotRun",
+      "primarySourceIncrements": [
+        2,
+        3
+      ],
+      "productionQualificationExplicitInPlan": null
+    },
+    {
+      "id": "M10",
+      "status": "Planned_NotRun",
+      "primarySourceIncrements": [
+        3
+      ],
+      "productionQualificationExplicitInPlan": "Real approval-ref governance/denial of resets"
+    },
+    {
+      "id": "M11",
+      "status": "Planned_NotRun",
+      "primarySourceIncrements": [
+        3
+      ],
+      "productionQualificationExplicitInPlan": null
+    },
+    {
+      "id": "M12",
+      "status": "Planned_NotRun",
+      "primarySourceIncrements": [
+        3
+      ],
+      "productionQualificationExplicitInPlan": null
+    },
+    {
+      "id": "M13",
+      "status": "Planned_NotRun",
+      "primarySourceIncrements": [
+        3
+      ],
+      "productionQualificationExplicitInPlan": null
+    },
+    {
+      "id": "M14",
+      "status": "Planned_NotRun",
+      "primarySourceIncrements": [
+        3
+      ],
+      "productionQualificationExplicitInPlan": null
+    },
+    {
+      "id": "M15",
+      "status": "Planned_NotRun",
+      "primarySourceIncrements": [
+        1,
+        3,
+        4
+      ],
+      "productionQualificationExplicitInPlan": "AllRequired evidence including external Q and actual custody"
+    },
+    {
+      "id": "M16",
+      "status": "Planned_NotRun",
+      "primarySourceIncrements": [
+        3,
+        4
+      ],
+      "productionQualificationExplicitInPlan": "Physical namespace and histories"
+    },
+    {
+      "id": "M17",
+      "status": "Planned_NotRun",
+      "primarySourceIncrements": [
+        3,
+        4
+      ],
+      "productionQualificationExplicitInPlan": "Continuous physical custody and loss behavior"
+    },
+    {
+      "id": "M18",
+      "status": "Planned_NotRun",
+      "primarySourceIncrements": [
+        3,
+        4
+      ],
+      "productionQualificationExplicitInPlan": null
+    },
+    {
+      "id": "M19",
+      "status": "Planned_NotRun",
+      "primarySourceIncrements": [
+        4
+      ],
+      "productionQualificationExplicitInPlan": "Mac/toolchain and production HTTPS"
+    },
+    {
+      "id": "M20",
+      "status": "Planned_NotRun",
+      "primarySourceIncrements": [
+        4
+      ],
+      "productionQualificationExplicitInPlan": "Continuous freeze of all five refs through release"
+    }
+  ],
+  "historicalEvidenceOnly": {
+    "source": "8ed0d2a1b6921fd0c74a34986ea490da23e99286",
+    "independentAcceptance": "f8d654c69563b0f90fa3db7deacfc511a665d7f7",
+    "hostMethods": 523,
+    "successorCIMethods": 253,
+    "retainedCIMethods": 315,
+    "sharedCIMethods": 39,
+    "distinctCIMethods": 529,
+    "successorRun": "46843890575",
+    "retainedRun": "46843890578",
+    "postS4CasesRun": 0
+  },
+  "current": {
+    "reviewerProjectExecutions": 0,
+    "reviewerWorkflowDispatches": 0,
+    "productionPublications": 0,
+    "localOperations": 0,
+    "physicalQualifications": 0,
+    "webToLocal": "CLOSED_NO_LOCAL_EXECUTION",
+    "d5bLocalExecution": "NotAuthorized",
+    "d5LocalValidation": "NotAuthorized",
+    "productionHttps": "Unverified",
+    "approvalRefGovernance": "Unqualified",
+    "continuousNamespaceCustody": "Unqualified",
+    "physicalMacPathsAndToolchain": "Unverified",
+    "native": "NotRun",
+    "unity": "NotRun",
+    "player": "NotRun",
+    "realPlayerCellsNoCoverage": 18,
+    "R03Accepted": false,
+    "H2Passed": false,
+    "ReadyForHumanReviewGate": false
+  }
+}

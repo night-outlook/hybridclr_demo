@@ -1,3 +1,9 @@
+# Post-S4 dry-admission design passed independent source-only review
+
+**PassPostS4ExecutableAdmissionDesignSourceOnly.** A separate user continuation may start increment 1, the pure verifier for immutable admission records. All 20 cases are planned. The controller, approval-ref governance, production HTTPS and physical custody still require evidence at their assigned gates. Local execution remains closed. [Independent review](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/INDEPENDENT_REVIEW.md) · [Machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/INDEPENDENT_EVIDENCE.json) · [Local verdict](../Handoff/LOCAL_VALIDATION.md#post-s4-executable-dry-admission-independent-design-verdict)
+
+---
+
 # Post-S4 executable dry-admission design ready for independent review
 
 **S4 passed at source scope. The next decision is independent review of the post-S4 design.** Primary proposes a separately versioned executable envelope and external approval record, with serialized one-use claim and dispatch, withdrawal at use and independent physical custody. The first proposed source increment validates immutable records. All twenty cases are planned. Production approval and Local execution remain closed.

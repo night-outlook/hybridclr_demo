@@ -6835,3 +6835,18 @@ All repositories use `codex/assembly-shadow-r01b-h1`. Sibling feature heads veri
 Both composition entries validate the entire original C/I before dispatch. The stable test’s complete archived checkout, location and remote maps reproduce all twelve stage/pass digests and twenty file-ref responses. Its configuration artifact matches twelve runner fields and thirteen locations. The persistent-change and separate synthetic writer controls retain their original scope. The host recorded 523 passing methods. Successor and retained CI recorded 253 and 315, with 39 shared and 529 distinct CI methods.
 
 All four feature refs were verified on `codex/assembly-shadow-r01b-h1`. Reviewer project executions, workflow dispatches and Local operations were zero. Physical Mac paths, toolchain and production HTTPS remain Unverified. WEB_TO_LOCAL remains CLOSED_NO_LOCAL_EXECUTION, D5BLocalExecution and D5LocalValidation remain NotAuthorized, native/Unity/Player validation remains NotRun, and all 18 real Player cells retain NoCoverage. R03Accepted, H2Passed and ReadyForHumanReviewGate remain false.
+
+## Post-S4 executable dry admission independent design verdict
+
+**PassPostS4ExecutableAdmissionDesignSourceOnly.** After separate user continuation, Primary may begin increment 1, the source-only verifier for the four immutable admission records. The decision authenticates a fixed upstream subject. Q is externally pinned after publication. No material finding was returned to Primary. [Independent review](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/INDEPENDENT_REVIEW.md) · [Machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/INDEPENDENT_EVIDENCE.json)
+
+| Reviewed Git object | Commit | Tree |
+| --- | --- | --- |
+| Accepted S4 parent | `f8d654c69563b0f90fa3db7deacfc511a665d7f7` | `d2b03793f51f0550c5d34c071089598f3c89f81e` |
+| Post-S4 design with the accepted S4 verdict as sole parent | `50f257e992f19aba461e165e33f9d32b3422067d` | `16a94a86cd60f8b438b15ea8313b266d2c55467c` |
+
+The complete delta comprises six new packet files and three canonical documentation prefixes. All 27 baseline inventory pins matched. Both Local-owned handoffs, the Tools and workflow trees and three closed approval literals survived the design publication. All four specified feature refs matched at review. Physical paths were unverified.
+
+The first exact-old approval-ref transition spends the grant. The second decides withdrawal versus dispatch. A lost acknowledgement, controller restart or positive acknowledgement at or after the exclusive expiry cannot release the writer. A late receipt cannot undo a spend. The future controller must establish timely release, continuous ref/namespace custody and permanent destination uniqueness. The current V2 CLI and direct sealer are closed. The eight-name writer lifecycle, five-file successful structure, four manifest members and separate return/exit/delivery evidence retain their accepted scope.
+
+All 20 post-S4 cases are Planned / NotRun. Reviewer project executions, workflow dispatches, physical qualifications and Local operations were zero. Approval-ref governance, production HTTPS, physical Mac paths/toolchain and continuous custody remain unqualified. WEB_TO_LOCAL=CLOSED_NO_LOCAL_EXECUTION. D5BLocalExecution and D5LocalValidation remain NotAuthorized. Native, Unity and Player validation remain NotRun, all 18 real Player cells retain NoCoverage, and R03Accepted, H2Passed and ReadyForHumanReviewGate remain false.
