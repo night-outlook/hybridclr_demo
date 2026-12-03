@@ -75,7 +75,7 @@ jobs:
           import base64, gzip, hashlib, json, os
           from pathlib import Path
 
-          for name in ("stable", "changed"):
+          for name in ("stable", "changed", "truncated"):
               raw = (Path(os.environ["I2_EVIDENCE_DIR"]) / (name + ".json")).read_bytes()
               json.loads(raw)
               encoded = base64.b64encode(gzip.compress(raw, mtime=0)).decode("ascii")

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from contextlib import contextmanager
+import copy
 import hashlib
 import json
 import os
@@ -88,6 +89,42 @@ class DescriptorInputs(DisposablePublication):
                 self.assertEqual(report["failedStage"], "descriptors")
                 self.assertEqual(list(report["observations"]), ["publication"])
 
+    def test_parent_validates_typed_closed_entries_and_original_configuration(self):
+        # Fresh H/A and both real worker entries. The evidence value here probes the binding only.
+        initial = {"case": "parent validation unit test"}
+        inventory = json.loads(self.c)["inventory"]
+        with composition._helper("publication") as pub, composition._helper("closure") as closure:
+            audit = composition._publication(pub, *self.request)
+            returned = closure.observe_runner(self.f.runner, audit, expected_inventory=inventory, evidence=[initial])
+
+            def validate(candidate):
+                composition._validate_runner(pub.CONTRACT, closure, candidate, inventory,
+                                             audit["envelope"]["gitBlob"], initial)
+
+            validate(returned)
+            changes = [
+                (("result",), "partial"), (("authority", "canWrite"), 0), (("inventory", "runtime"), []),
+                (("entries", "cli", "exitCode"), True), (("entries", "direct", "exitCode"), 0),
+                (("entries", "direct", "calls"), []), (("entries", "cli", "imports"), []),
+                (("entries", "direct", "presentedSubstitutes"), [self.ip]),
+                (("entries", "cli", "report", "missing"), []),
+                (("entries", "cli", "report", "configuration", "envelopeGitBlob"), self.cp["gitBlob"]),
+                (("entries", "direct", "report", "configuration", "compiler"), {}),
+                (("entries", "cli", "report", "configuration", "operation"), {}),
+                (("entries", "direct", "report", "configuration", "profile"), {}),
+                (("entries", "cli", "report", "configuration", "operationSpecSha256"), self.ip["sha256"]),
+                (("entries", "cli", "report", "configuration", "unexpected"), True),
+            ]
+            for path, replacement in changes:
+                with self.subTest(path=path):
+                    candidate = copy.deepcopy(returned)
+                    field = candidate
+                    for part in path[:-1]:
+                        field = field[part]
+                    field[path[-1]] = replacement
+                    with self.assertRaises(ValueError):
+                        validate(candidate)
+
 
 class FiveCheckoutIntegration(DisposablePublication):
     # Reuse the retained test's system-Git, connectivity and private clone checks.
@@ -122,11 +159,12 @@ class FiveCheckoutIntegration(DisposablePublication):
                           self.runner_ref)
 
     @contextmanager
-    def observed(self, change=False):
+    def observed(self, change=False, truncate=False):
         actual_run = subprocess.run
         old_profile = sys.getprofile()
         self.assertIsNone(old_profile)
         self.mutation = None
+        self.truncation = None
 
         def profile(frame, event, returned):
             if (frame.f_code.co_name != "observe_runner" or
@@ -136,6 +174,11 @@ class FiveCheckoutIntegration(DisposablePublication):
                 self.runner_events.append("entered")
             elif event == "return" and isinstance(returned, dict):
                 self.runner_events.append("returned")
+                if truncate:
+                    # Corrupt only the genuine direct child return after both worker entries finished.
+                    removed = returned["entries"]["direct"]["calls"].pop()
+                    self.truncation = {"removedDirectCall": removed,
+                                       "inventoryPreserved": returned["inventory"] == json.loads(self.c)["inventory"]}
                 if change:
                     self.assertEqual(set(returned["entries"]), {"cli", "direct"})
                     target = self.f.runner / (publication.LOCAL + "d5b_local_admission_plan_v1.json")
@@ -189,7 +232,8 @@ class FiveCheckoutIntegration(DisposablePublication):
                    "observation": report, "remoteTransportActuallyUsed": "private file",
                    "productionHttpsExercised": False, "unityIdentity": "inert fixture bytes, never executed",
                    "physicalQualification": False, "fileRefQueries": self.ref_calls,
-                   "genuineRunnerObserverEvents": self.runner_events, "mutation": self.mutation}
+                   "genuineRunnerObserverEvents": self.runner_events, "mutation": self.mutation,
+                   "runnerReturnTruncation": self.truncation}
         raw = composition.canonical(payload) + b"\n"
         directory = os.environ.get("I2_EVIDENCE_DIR")
         if directory:
@@ -218,6 +262,21 @@ class FiveCheckoutIntegration(DisposablePublication):
             self.assertEqual(entry["presentedSubstitutes"], [observations["initialIdentity"]])
         self.assertEqual(report["authority"], composition.CLOSED)
         self.save_evidence("stable", report)
+
+    def test_truncated_runner_return_preserves_inventory_and_stops_before_post_identity(self):
+        with self.observed(truncate=True):
+            with self.assertRaises(composition.Rejected) as caught:
+                composition.observe(*self.request, self.c, self.cp, self.i, self.ip)
+        report = caught.exception.report
+        self.assertEqual(self.truncation, {"removedDirectCall": "boundary.deny_admission",
+                                           "inventoryPreserved": True})
+        self.assertEqual(report["failedStage"], "runner")
+        self.assertEqual(report["completed"], ["originals", "publication", "descriptors", "initialIdentity"])
+        self.assertEqual(report["attempted"], [*report["completed"], "runner"])
+        self.assertEqual(list(report["observations"]), ["publication", "initialIdentity"])
+        self.assertEqual(len(self.ref_calls), 10)
+        self.assertEqual(report["authority"], composition.CLOSED)
+        self.save_evidence("truncated", report)
 
     def test_changed_plan_after_returned_consumers_rejects_in_post_identity(self):
         with self.observed(change=True):

@@ -180,6 +180,48 @@ def _identity_inputs(pub, identity, publication, closure, s4, trees, raw_trees):
     return raw, pin(raw)["gitBlob"], projection
 
 
+def _validate_runner(contract, closure, observed, inventory, envelope_blob, initial):
+    """Check the worker's returned data at the parent boundary before recording its stage."""
+    contract.keys(observed, "result", "inventory", "entries", "authority")
+    contract.exact(observed["result"], "ClosedRunnerConfigurationObserved")
+    contract.exact(observed["inventory"], inventory)
+    denial = {"result": "DryAdmissionDenied",
+              "missing": ["ExternallyPinnedQ", "AuthenticatedUserDecision", "IndependentExecutableReview",
+                          "PhysicalCustody", "LiveControllerSession"],
+              "canDispatch": False, "canWrite": False, "outputCreated": False,
+              "D5BLocalExecution": "NotAuthorized", "D5LocalValidation": CLOSED["D5LocalValidation"],
+              "WEB_TO_LOCAL": CLOSED["WEB_TO_LOCAL"]}
+    contract.exact(observed["authority"], denial)
+    contract.keys(observed["entries"], "cli", "direct")
+    entry = inventory["entry"]
+    consumer_calls = [row["module"] + "." + row["callable"] for row in inventory["consumers"]]
+    writer_calls = ["writer.seal", *consumer_calls, "boundary.deny_admission"]
+    report_digests = {"compiler": closure.COMPILER_REPORT, "operation": closure.OPERATION,
+                      "profile": closure.PROFILE_VALUE}
+    for which, branch in observed["entries"].items():
+        cli = which == "cli"
+        contract.keys(branch, "report", "calls", "imports", "exitCode", "presentedSubstitutes")
+        contract.exact(branch["exitCode"], 1 if cli else None)
+        contract.exact(branch["calls"], [entry["module"] + "." + entry["callable"], *writer_calls]
+                       if cli else writer_calls)
+        contract.exact(branch["imports"], [edge for edge in inventory["imports"]
+                                            if cli or edge["from"] != entry["module"]])
+        contract.exact(branch["presentedSubstitutes"], [initial])
+        report = branch["report"]
+        contract.keys(report, "configuration", *denial)
+        contract.exact({key: report[key] for key in denial}, denial)
+        config = report["configuration"]
+        contract.keys(config, *report_digests, "operationSpecSha256", "envelopeGitBlob")
+        contract.exact(config["operationSpecSha256"], closure.OPERATION)
+        contract.exact(config["envelopeGitBlob"], envelope_blob)
+        for field, expected in report_digests.items():
+            value = config[field]
+            check(type(value) is dict, "Expected a configuration report: " + field)
+            raw = canonical(value)
+            contract.exact(value, json.loads(raw))
+            check(hashlib.sha256(raw).hexdigest() == expected, "Returned configuration differs: " + field)
+
+
 class Rejected(ValueError):
     def __init__(self, reason, report):
         super().__init__(reason)
@@ -224,10 +266,14 @@ def observe(sources, runner_ref, runner_commit, locations, envelope_raw, envelop
             for stage in ("initialIdentity", "runner", "postIdentity"):
                 report["attempted"].append(stage)
                 if stage == "runner":
+                    initial = report["observations"]["initialIdentity"]
+                    # Preserve the verified originals independently of mutable arguments handed to the child.
                     observed = closure.observe_runner(
-                        Path(locations["runnerRoot"]), publication, expected_inventory=c["inventory"],
-                        evidence=[report["observations"]["initialIdentity"]])
-                    pub.CONTRACT.exact(observed["inventory"], c["inventory"])
+                        Path(locations["runnerRoot"]), json.loads(canonical(publication)),
+                        expected_inventory=json.loads(canonical(c["inventory"])),
+                        evidence=[json.loads(canonical(initial))])
+                    _validate_runner(pub.CONTRACT, closure, observed, c["inventory"],
+                                     publication["envelope"]["gitBlob"], initial)
                 else:
                     with _helper("identity") as ap5:
                         observed = ap5.observe_five_identities(ap5_raw, ap5_blob).report
