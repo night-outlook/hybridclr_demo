@@ -1,3 +1,9 @@
+# Post-S4 increment 1 · Independent R04 and R05 rereview
+
+**ReturnRequired.** All eleven returned negatives reject at the expected stages and both controls pass with authority closed on tested source `2ec0aee4f997040b9710837555f61481a46c52d6`. I1-R03, I1-R04 and the returned I1-R05 shared-tree conflict are resolved within the reviewed scope. Primary owns I1-R06 for required checkout paths and I1-R07 for a runner writer whose known bytes contradict its declared transformation. Increment 2 awaits independent acceptance and separate continuation. [Independent review](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_R04_R05_CORRECTION_2026-12-02/INDEPENDENT_REVIEW.md) · [Machine evidence](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_R04_R05_CORRECTION_2026-12-02/INDEPENDENT_EVIDENCE.json) · [Return to Primary](Handoff/RETURN_TO_WEB.md#post-s4-i1-r04-r05-return-to-primary)
+
+---
+
 # Post-S4 increment 1 · R04 and R05 ready for independent rereview
 
 Primary reproduced the five new contradictory inputs on the returned source. All five reject on `2ec0aee4f997040b9710837555f61481a46c52d6`. The disjoint shared-tree and fresh approval controls pass with authority closed. I1-R03 retains its independent resolution. M03 and M04 await the new verdict. [Primary report](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_R04_R05_CORRECTION_2026-12-02/PRIMARY_REPORT.md) · [Machine evidence](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_R04_R05_CORRECTION_2026-12-02/PRIMARY_EVIDENCE.json) · [Independent rereview request](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_R04_R05_CORRECTION_2026-12-02/INDEPENDENT_REVIEW_REQUEST.md)
