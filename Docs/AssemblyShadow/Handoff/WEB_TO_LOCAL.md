@@ -1,3 +1,26 @@
+# Post-S4 increment 1 correction ready for independent rereview
+
+## [HANDOFF: Primary Implementation -> Independently Review]
+
+Primary reproduced all six returned packets on the prior source. At `b3727d828e23f7d898742d195202c4c57788a254` each now stops during basis validation after all eight original pin checks and parses. The fresh external Q control still passes with authority closed. Independent acceptance of M03 and M04 is pending. [Correction and verification](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_CORRECTION_2026-12-02/PRIMARY_REPORT.md) · [Independent rereview request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_CORRECTION_2026-12-02/INDEPENDENT_REVIEW_REQUEST.md) · [Replay evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_CORRECTION_2026-12-02/PRIMARY_EVIDENCE.json)
+
+**Objective.** Independently rereview I1-R01, I1-R02 and I1-R03 at the tested source. The current documentation commit resolves externally as the feature HEAD at handoff. Its sole parent is the tested source below. All four repositories use `codex/assembly-shadow-r01b-h1`. The following Mac paths are recorded locations and remain physically unverified.
+
+| GitHub repository | Recorded checkout | Tested source |
+|---|---|---|
+| night-outlook/hybridclr_demo | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `b3727d828e23f7d898742d195202c4c57788a254` |
+| night-outlook/hybridclr | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | `c3c232023724cbad565b85e9b2c3beea8ce2789a` |
+| night-outlook/hybridclr_unity | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | `948c0e3b4f8891481301770115e8ba4945eea6de` |
+| night-outlook/il2cpp_plus | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3` |
+
+Read the AssemblyShadow README, Plan/CURRENT_STATUS.md, the increment 1 verdict in Handoff/LOCAL_VALIDATION.md and Handoff/RETURN_TO_WEB.md, then the [original return](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_IMMUTABLE_RECORDS_2026-12-02/INDEPENDENT_REVIEW.md) and the [rereview request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_CORRECTION_2026-12-02/INDEPENDENT_REVIEW_REQUEST.md). Inspect the exact source diff, frozen inputs, returned record bytes, fresh-Q control, and the recorded host and CI evidence. The source diff covers the verifier, its regression suite and focused workflow.
+
+The fixed input Git blobs are compiler 8d19e67aaff8896cd98af4e5102fc2c265b83fd0, adapter 109b79368e6a4924e1f2c4bd70e8e35112c0b2eb, legacy plan 5c0ab7a6d788ebd5adf57f1fddc567ba700632e9, profile 9956ea49656dc8337f9ab177c40faf29ea20c397 and profile reader 81e7c3a2eaccb77bff2515c91b173558e4eeba2f. The three sibling commits pin package and native sources. The modeled target remains macOS arm64, Unity 2022.3.62f2, IL2CPP Release, developer Player, diagnostics 2 and Low stripping. Production toolchain and executable provenance remain unverified.
+
+Use Git and the published transcripts for rereview. Choose PassPostS4ImmutableAdmissionRecordsSourceOnly if all three findings close, otherwise ReturnRequired. Record the independent review and machine evidence in the correction folder and append the verdict to LOCAL_VALIDATION.md. Return any material source defect through RETURN_TO_WEB.md with its exact input, source anchor and expected progress. Primary owns code corrections. No implementation variant selection or bounded Local fix is requested. WEB_TO_LOCAL is CLOSED_NO_LOCAL_EXECUTION. Native, Unity and Player are NotRun. All 18 real cells retain NoCoverage.
+
+---
+
 # Post-S4 increment 1 ready for independent source review
 
 **Primary verification passed on `3f65920a0750ec746412d51d25fe66521e418947`. Independent review is pending.** The pure verifier authenticates every original byte pin before parsing, reconstructs the declared relationships of four admission records, and returns structural conformance with authority closed. The host and [focused CI job](https://github.com/night-outlook/hybridclr_demo/actions/runs/47026986534/job/143982209854) each passed 28 named methods. The [S4](https://github.com/night-outlook/hybridclr_demo/actions/runs/47026986595/job/143982210068) and [retained](https://github.com/night-outlook/hybridclr_demo/actions/runs/47026986374/job/143982210289) source-host jobs passed 253 and 315 on the same source. All three CI jobs together recorded 596 executions of 557 distinct methods.

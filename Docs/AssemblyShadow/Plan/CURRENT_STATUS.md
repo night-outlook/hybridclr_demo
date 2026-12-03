@@ -1,3 +1,9 @@
+# Post-S4 increment 1 correction ready for independent rereview
+
+Primary reproduced all six returned packets on the prior source. At `b3727d828e23f7d898742d195202c4c57788a254` each now stops during basis validation after all eight original pin checks and parses. The fresh external Q control still passes with authority closed. Independent acceptance of M03 and M04 is pending. [Correction and verification](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_CORRECTION_2026-12-02/PRIMARY_REPORT.md) · [Independent rereview request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_CORRECTION_2026-12-02/INDEPENDENT_REVIEW_REQUEST.md) · [Replay evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_CORRECTION_2026-12-02/PRIMARY_EVIDENCE.json)
+
+---
+
 # Post-S4 increment 1 returned for correction
 
 **ReturnRequired.** Independent source review found three inconsistent inputs that the immutable record verifier accepts. A future grant can name the existing runner tree, two file identities can occupy one absolute path, and required demo branches can have conflicting ref names. M03 and M04 return to Primary. Local execution remains closed. [Independent review](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_IMMUTABLE_RECORDS_2026-12-02/INDEPENDENT_REVIEW.md) · [Machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_IMMUTABLE_RECORDS_2026-12-02/INDEPENDENT_EVIDENCE.json) · [Return to Primary](../Handoff/RETURN_TO_WEB.md#post-s4-increment-1-return-to-primary)
