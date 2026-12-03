@@ -814,22 +814,89 @@ class ImmutableAdmissionContractTests(unittest.TestCase):
                         authority["externalHandoff"][field] = oid
                     self.assert_git_facts_rejected(make_records(basis))
 
+    def records_with_runner_writer(self, pin):
+        basis = copy.deepcopy(self.basis)
+        basis["runner"]["writer"]["blob"] = pin["gitBlob"]
+        runtime = basis["closure"]["runtime"]
+        writer = next(row for row in runtime if row["module"] == "writer")
+        writer.update(blob=pin["gitBlob"], sha256=pin["sha256"])
+        files = {row["path"]: row["blob"] for row in runtime if row["scope"] == "runner"}
+        files[basis["envelopePath"]] = self.pins["envelope"]["gitBlob"]
+        tree = _fixture_tree_id(files)
+        basis["runner"].update(tree=tree, commit=_fixture_commit_id(tree, basis["sources"][0]["commit"]))
+        return make_records(basis)
+
     def test_i1_r04_runner_cannot_publish_either_retained_closed_writer(self):
         for name in ("d5b_local_admission.py", "d5b_local_admission_v2.py"):
             with self.subTest(name=name):
-                basis = copy.deepcopy(self.basis)
                 raw = (HERE / name).read_bytes()
                 self.assertIn(b"APPROVED_EXECUTION_ENVELOPE_BLOB = None", raw.splitlines())
-                pin = original_pin(raw)
-                basis["runner"]["writer"]["blob"] = pin["gitBlob"]
-                runtime = basis["closure"]["runtime"]
-                writer = next(row for row in runtime if row["module"] == "writer")
-                writer.update(blob=pin["gitBlob"], sha256=pin["sha256"])
-                files = {row["path"]: row["blob"] for row in runtime if row["scope"] == "runner"}
-                files[basis["envelopePath"]] = self.pins["envelope"]["gitBlob"]
-                tree = _fixture_tree_id(files)
-                basis["runner"].update(tree=tree, commit=_fixture_commit_id(tree, basis["sources"][0]["commit"]))
-                self.assert_basis_rejected(make_records(basis), "old writer cannot supply")
+                records = self.records_with_runner_writer(original_pin(raw))
+                self.assert_basis_rejected(records, "old writer cannot supply")
+
+    def test_i1_r07_authenticated_envelope_as_writer_matches_independent_witness(self):
+        records = self.records_with_runner_writer(self.pins["envelope"])
+        pins = input_pins(records)
+        self.assertEqual(hashlib.sha256(fixture_json(pins) + b"\n").hexdigest(),
+                         "f20eef26581ac92a2ce42cb5f94a5e028b008705cbb912f4a62fae0b1a8af440")
+        basis = json.loads(records["basis"])
+        self.assertEqual(basis["runner"]["tree"], "a6cfeb4b19449029656bb6e350c4cc5a78132f27")
+        self.assertEqual(basis["runner"]["commit"], "8d18499adf06f91f88aa6f717264c6bd5d5646dd")
+        self.assertEqual([r for r in self.ROLES if records[r] == self.raw[r]], ["envelope"])
+        self.assertNotIn(basis["closure"]["transformation"]["literal"].encode("ascii"), records["envelope"])
+        self.assertNotIn(pins["envelope"]["gitBlob"].encode("ascii"), records["envelope"])
+        self.assert_basis_rejected(records, "^independent basis: authenticated JSON record")
+
+    def test_i1_r07_genuine_fixture_replacement_remains_valid(self):
+        before = b"APPROVED_EXECUTABLE_ENVELOPE_BLOB = None\n"
+        after = before.replace(b"None", b'"' + self.pins["envelope"]["gitBlob"].encode("ascii") + b'"', 1)
+        self.assertEqual(original_pin(before)["gitBlob"], self.basis["sourceWriter"]["blob"])
+        pin = original_pin(after)
+        self.assertEqual(pin["gitBlob"], "27a93b72a9e7c85ca461dac4b6be89cea163f171")
+        control = self.records_with_runner_writer(pin)
+        self.assertEqual(control, self.raw)
+        report = verifier.validate_admission_records(control, self.pins)
+        self.assertEqual(report["progress"]["recordsValidated"], list(self.VALIDATED))
+        self.assertIs(report["authority"]["canDispatch"], False)
+        self.assertIs(report["authority"]["canWrite"], False)
+
+    def test_i1_r07_json_text_cannot_supply_a_python_literal(self):
+        # Even the specific name and E ID in the original JSON do not turn
+        # its string value into a Python assignment. Exercise both writer slots.
+        raw = fixture_json({"example": 'APPROVED_EXECUTABLE_ENVELOPE_BLOB = "' +
+                            self.pins["envelope"]["gitBlob"] + '"'})
+        pin = original_pin(raw)
+        for slot in ("source", "runner"):
+            with self.subTest(slot=slot):
+                if slot == "source":
+                    basis = copy.deepcopy(self.basis)
+                    basis["sourceWriter"]["blob"] = pin["gitBlob"]
+                    records = make_records(basis)
+                else:
+                    records = self.records_with_runner_writer(pin)
+                for role in self.ROLES[1:]:
+                    with self.subTest(role=role):
+                        # The writer check must use the authenticated bytes
+                        # before trusting any of these downstream schemas.
+                        self.assert_basis_rejected({**records, role: raw},
+                                                   "^independent basis: authenticated JSON record")
+
+    def test_i1_r07_frozen_input_cannot_serve_as_either_versioned_writer(self):
+        frozen = dict(verifier._FROZEN_FILE_SHA256)
+        for row in self.basis["closure"]["runtime"]:
+            if row["module"] in ("adapter", "compiler", "legacyPlan", "profile", "preflight"):
+                frozen[row["blob"]] = row["sha256"]
+        self.assertEqual(len(frozen), 27)
+        for blob, sha in frozen.items():
+            for slot in ("source", "runner"):
+                with self.subTest(blob=blob, slot=slot):
+                    if slot == "source":
+                        basis = copy.deepcopy(self.basis)
+                        basis["sourceWriter"]["blob"] = blob
+                        records = make_records(basis)
+                    else:
+                        records = self.records_with_runner_writer({"gitBlob": blob, "sha256": sha})
+                    self.assert_basis_rejected(records, "^independent basis: (frozen input|old writer)")
 
     def test_i1_r04_empty_objects_only_in_compatible_slots(self):
         empty_tree = _fixture_tree_id({})
@@ -1470,6 +1537,71 @@ class ImmutableAdmissionContractTests(unittest.TestCase):
         rows["bootstrap"].update(blob=blob, sha256=digest)
         records = make_records(basis)
         verifier.validate_admission_records(records, input_pins(records))
+
+    def test_i1_r06_required_admin_paths_at_all_five_checkouts(self):
+        loc = self.basis["locations"]
+        controller = next(row for row in self.basis["closure"]["runtime"] if row["module"] == "controller")
+        roots = [loc["workspace"] + "/" + row["role"] for row in self.basis["sources"]]
+        roots.append(loc["runnerRoot"])
+        # The independent return fingerprints the canonical eight-role pin map with a final LF.
+        fingerprints = {
+            ".git/objects": "7c2bd4d4f6fd6bae9fcea54bf8fc154bcb62502d25ef4f42d6e14a46ccdf471a",
+            ".git/refs": "9333a58a3cf694d7dca587a9055dac294a4629084a6c56cdb2cf81782394f468",
+            ".git/shallow": "dd986f33fb6dda63b290dfbeda36e37d7ef718f5ca86e5c8385c57b47574ad62",
+            ".git/info/grafts": "45a7dc3cd1c80cdd575be2552d9cf1ae0d6f024d759310e14c9a7b281011383b",
+            ".git/objects/info/alternates": "64cbb61c404fd11ce13a8e95596bcbf309ed36d872bc72aee6e573a9ab264073",
+        }
+        for root in roots:
+            for relative, fingerprint in fingerprints.items():
+                with self.subTest(root=root, relative=relative):
+                    controller["path"] = root + "/" + relative
+                    records = make_records(self.basis)
+                    if root == loc["runnerRoot"]:
+                        self.assertEqual(hashlib.sha256(fixture_json(input_pins(records)) + b"\n").hexdigest(),
+                                         fingerprint)
+                    self.assert_basis_rejected(records)
+                    if relative not in (".git/objects", ".git/refs"):
+                        controller["path"] += "/child"
+                        self.assert_basis_rejected(make_records(self.basis))
+
+    def test_i1_r06_private_admin_files_and_absence_component_boundaries(self):
+        controller = next(row for row in self.basis["closure"]["runtime"] if row["module"] == "controller")
+        git_dir = self.basis["locations"]["runnerRoot"] + "/.git/"
+        for relative in ("private/tool", "objects/tool", "refs/tool", "shallow-backup",
+                         "info/grafts-old/tool", "objects/info/alternates-copy"):
+            with self.subTest(relative=relative):
+                controller["path"] = git_dir + relative
+                records = make_records(self.basis)
+                pins = input_pins(records)
+                if relative == "private/tool":
+                    self.assertEqual(hashlib.sha256(fixture_json(pins) + b"\n").hexdigest(),
+                                     "a92716cd292e8729457164932f22c33acdc1102c7e7314393af74d6f45ee3b77")
+                report = verifier.validate_admission_records(records, pins)
+                self.assertEqual(report["progress"]["recordsValidated"], list(self.VALIDATED))
+                self.assertIs(report["authority"]["canDispatch"], False)
+
+    def test_i1_r06_projected_worktree_names_follow_runner_path_grammar(self):
+        runner = self.basis["locations"]["runnerRoot"]
+        controller = next(row for row in self.basis["closure"]["runtime"] if row["module"] == "controller")
+        for relative in ("nested/.GiT/entry", ".GIT/entry", "tree/.git", ".Git"):
+            with self.subTest(relative=relative):
+                with self.assertRaises(verifier.ContractError):
+                    verifier.repo_path(relative)
+                controller["path"] = runner + "/" + relative
+                records = make_records(self.basis)
+                if relative == "nested/.GiT/entry":
+                    self.assertEqual(hashlib.sha256(fixture_json(input_pins(records)) + b"\n").hexdigest(),
+                                     "75fb2092c11918b72e8a7b6a37041f66b1479ae116c0c2a40b6ed76c86d49ae0")
+                self.assert_basis_rejected(records, "^independent basis: Expected a normalized repository")
+
+        relative = "nested/.GiT-tools/entry"
+        basis = make_basis(extra_files={relative: controller["blob"]})
+        controller = next(row for row in basis["closure"]["runtime"] if row["module"] == "controller")
+        controller["path"] = runner + "/" + relative
+        records = make_records(basis)
+        report = verifier.validate_admission_records(records, input_pins(records))
+        self.assertEqual(report["progress"]["recordsValidated"], list(self.VALIDATED))
+        self.assertIs(report["authority"]["canDispatch"], False)
 
     def test_m04_data_rows_cannot_own_executable_callables(self):
         for data_module in ("adapter", "legacyPlan", "profile"):

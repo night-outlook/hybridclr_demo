@@ -187,6 +187,7 @@ _SEMANTIC_PINS = (
     ("profile", _ADMISSION + "d5b_rr5_source_preflight_v1.json",
      "9956ea49656dc8337f9ab177c40faf29ea20c397"),
 )
+_PROFILE_READER_BLOB = "81e7c3a2eaccb77bff2515c91b173558e4eeba2f"
 _SEMANTIC_SHA256 = {
     "compiler": "1bfab8ecd01bc3daea42e23112310950dab3f0f498f0c701be1204fd66654d81",
     "adapter": "5d503e64bc0cf04e67ee2bdefd18cc3ae24a66bcdcebf7114b2191ee7f456ad8",
@@ -283,6 +284,12 @@ _FROZEN_FILE_SHA256 = {
     "f874e31a1e751d2d8427b3bdefb093458601014e":
         "97e0af7553edfd7dad878f81eda196b56bff8cf9546f6783474c90b195d25e5b",
 }
+# These exact originals were inspected. Outside the two old writers, none
+# implements the required read_bound_plan consumer. Replacing one closed
+# literal with E's Git ID cannot supply that missing implementation.
+_FROZEN_NONWRITER_BLOBS = (frozenset(_FROZEN_FILE_SHA256)
+                           | {blob for _, _, blob in _SEMANTIC_PINS}
+                           | {_PROFILE_READER_BLOB})
 _EMPTY_TREE = hashlib.sha1(b"tree 0\0").hexdigest()
 _EMPTY_FILE = _pin(b"")
 
@@ -350,6 +357,8 @@ def _check_publication_basis(basis):
         require(writer["blob"] != _EMPTY_FILE["gitBlob"], "writer must contain the designated literal")
         require(writer["blob"] not in _RETAINED_WRITER_BLOBS,
                 "old writer cannot supply the versioned executable envelope")
+        require(writer["blob"] not in _FROZEN_NONWRITER_BLOBS,
+                "frozen input cannot implement the versioned writer")
     source_writer = basis["sourceWriter"]
     exact(runner["writer"]["path"], source_writer["path"])
     require(runner["writer"]["blob"] != source_writer["blob"], "writer literal must change")
@@ -503,7 +512,7 @@ def _check_inventory(basis):
     profile_reader = runtime[consumers[2]["module"]]
     exact(profile_reader["path"], _ADMISSION + "d5b_rr5_source_preflight.py")
     exact(profile_reader["mode"], "100644")
-    exact(profile_reader["blob"], "81e7c3a2eaccb77bff2515c91b173558e4eeba2f")
+    exact(profile_reader["blob"], _PROFILE_READER_BLOB)
     exact(profile_reader["sha256"], "de00a8b3fbdfd772bb5d932df9c55963b0616cefd2b6cd36a2accb2e370d8797")
     exact(consumers[2]["callable"], "checked_profile")
     expected_authority = (("authorityReader", None), ("recordParser", None),
@@ -615,8 +624,13 @@ def _check_target_paths(basis, envelope_pin):
     regular(locations["unityPath"], mode="100755", sha256=locations["unitySha256"])
 
     directories = {workspace, locations["evidenceParent"], *historical.values()}
+    absent_admin_paths = set()
     for checkout in checkouts:
-        directories.update((checkout["root"], checkout["root"] + "/.git"))
+        # AP5 requires these administrative paths separately in each checkout.
+        git_dir = checkout["root"] + "/.git"
+        directories.update((checkout["root"], git_dir, git_dir + "/objects", git_dir + "/refs"))
+        absent_admin_paths.update(git_dir + "/" + relative for relative in
+                                  ("shallow", "info/grafts", "objects/info/alternates"))
 
     def projected_paths(path):
         # AP5 requires an exact Git inventory at these five disjoint roots.
@@ -628,7 +642,7 @@ def _check_target_paths(basis, envelope_pin):
             relative = path[len(prefix):]
             if relative == ".git" or relative.startswith(".git/"):
                 return
-            require(".git" not in relative.split("/"), "nested Git admin entry in tracked path")
+            repo_path(relative)
             tree = checkout["tree"]
             require(tree != _EMPTY_TREE, "tracked entry under the empty root tree")
             trees = (tree,)
@@ -655,6 +669,8 @@ def _check_target_paths(basis, envelope_pin):
     absent_envelopes = [root + "/" + envelope_path for root in roots_by_tree[source_tree]]
     absent_candidate = path_key(parent_prefix + locations["candidateBasename"])
     for path in (*files, *directories):
+        require(all(path != absent and not path.startswith(absent + "/") for absent in absent_admin_paths),
+                "existing path at or beneath a required-absent Git administrative entry")
         require(all(path != absent and not path.startswith(absent + "/") for absent in absent_envelopes),
                 "the source must lack the envelope path")
         require(path != absent_candidate and not path.startswith(absent_candidate + "/"),
@@ -994,8 +1010,15 @@ def validate_admission_records(raw_by_role, pins_by_role):
             values[role] = _parse(raws[role])
             progress["parsed"].append(role)
         phase = "independent basis"
-        validate_basis(values["basis"])
-        _check_target_paths(values["basis"], identities["envelope"])
+        basis = values["basis"]
+        validate_basis(basis)
+        # Each authenticated original parsed as a complete JSON object. Even
+        # a string containing the literal's spelling cannot assign it in Python.
+        record_blobs = {pin["gitBlob"] for pin in identities.values()}
+        for writer in (basis["sourceWriter"], basis["runner"]["writer"]):
+            require(writer["blob"] not in record_blobs,
+                    "authenticated JSON record cannot supply the writer literal")
+        _check_target_paths(basis, identities["envelope"])
         progress["upstreamValidated"].append("basis")
         phase = "envelope"
         _validate_envelope(values)
