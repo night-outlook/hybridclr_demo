@@ -3517,3 +3517,15 @@ Authenticated return checkpoint: `Docs/AssemblyShadow/History/M07R/H1/local-vali
 Separate the historical evidence project root from the current analysis-source authority in the compatibility tool. Authenticate the current source using the explicitly designated validation checkout or an independently verified source identity, while continuing to authenticate the original bridge, seal, batch, sample, and formal authority through their immutable live paths. Keep the exact v2 seven-path and 25-path allowlists and fail-closed production analyzer checks. Add a process-level regression with historical bridge and current source in different checkouts, plus negative tests for wrong current pin and changed historical evidence. Do not rerun Players or rewrite historical receipts.
 
 The v2 semantic bridge/seal/formal-authority proof and corrected historical strict analysis have not run because this first prerequisite failed. Once Primary publishes a pushed repair, Local must rerun V00/V01, complete live reauthentication, V04.AF, V04.AG, analysis-only checkpoint authentication, V05, and genuinely independent M08 if eligible. H1 remains `InProgress`; historical M08 remains `FAIL`; `humanGatePassed=false`; `mayEnterR02=false`; R02 is closed.
+
+## Post-S4 increment 1 return to Primary
+
+**ReturnRequired** at tested source `3f65920a0750ec746412d51d25fe66521e418947`, using Primary evidence `477943a0fa9315a73f287cf167a5a77fddc30957`. The original contract, tests and evidence remain at their published revisions. [Independent review](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_IMMUTABLE_RECORDS_2026-12-02/INDEPENDENT_REVIEW.md) · [Exact fixture deltas, expected pins and progress](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_IMMUTABLE_RECORDS_2026-12-02/INDEPENDENT_EVIDENCE.json)
+
+| Finding | Bounded correction and regression evidence |
+|---|---|
+| I1-R01 · M03 | Reject a downstream publication whose commit or tree is already bound in a way that creates a dependency on itself. Rebuild the Q.tree = A.tree, sibling-Q and sibling-review examples. Retain the distinct external Q positive and legitimate unrelated object sharing. |
+| I1-R02 · M04 | Check incompatible lexical target paths across trusted host, runner and required-absent destination roles. Cover the two different regular-file blobs at one pathname and the Unity executable at the absent candidate. Rebuild the A writer/tree when E changes. Keep valid disjoint and permitted historical layouts. |
+| I1-R03 · M04 | Reject same-repository ref equality and slash-component ancestry for demo source, runner and approval. Exercise every pairing in both directions and retain cross-repository name reuse and valid common text prefixes. |
+
+On the tested source all examples can finish structural validation. Each should reject within the independent basis after eight pin checks and parses, before any upstream structure or admission record completes. Primary owns the corrections, exact-source regression evidence and a fresh independent source review request. Local execution remains closed.

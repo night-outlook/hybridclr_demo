@@ -1,3 +1,9 @@
+# Post-S4 increment 1 returned for correction
+
+**ReturnRequired.** Independent source review found three inconsistent inputs that the immutable record verifier accepts. A future grant can name the existing runner tree, two file identities can occupy one absolute path, and required demo branches can have conflicting ref names. M03 and M04 return to Primary. Local execution remains closed. [Independent review](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_IMMUTABLE_RECORDS_2026-12-02/INDEPENDENT_REVIEW.md) · [Machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_IMMUTABLE_RECORDS_2026-12-02/INDEPENDENT_EVIDENCE.json) · [Return to Primary](../Handoff/RETURN_TO_WEB.md#post-s4-increment-1-return-to-primary)
+
+---
+
 # Post-S4 increment 1 ready for independent source review
 
 **Primary verification passed on `3f65920a0750ec746412d51d25fe66521e418947`. Independent review is pending.** The pure verifier authenticates every original byte pin before parsing, reconstructs the declared relationships of four admission records, and returns structural conformance with authority closed. The host and [focused CI job](https://github.com/night-outlook/hybridclr_demo/actions/runs/47026986534/job/143982209854) each passed 28 named methods. The [S4](https://github.com/night-outlook/hybridclr_demo/actions/runs/47026986595/job/143982210068) and [retained](https://github.com/night-outlook/hybridclr_demo/actions/runs/47026986374/job/143982210289) source-host jobs passed 253 and 315 on the same source. All three CI jobs together recorded 596 executions of 557 distinct methods.

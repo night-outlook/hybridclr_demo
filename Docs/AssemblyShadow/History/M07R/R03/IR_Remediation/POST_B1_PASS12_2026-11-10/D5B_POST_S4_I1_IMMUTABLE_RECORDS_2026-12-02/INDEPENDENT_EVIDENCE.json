@@ -1,0 +1,1506 @@
+{
+  "stage": "R03 D5-B post-S4 increment 1",
+  "verdict": "ReturnRequired",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "repositoryRefsOnEntry": [
+    {
+      "repository": "night-outlook/hybridclr_demo",
+      "head": "477943a0fa9315a73f287cf167a5a77fddc30957",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "readBack": true,
+      "recordedMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo",
+      "physicalPathVerified": false
+    },
+    {
+      "repository": "night-outlook/hybridclr",
+      "head": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "readBack": true,
+      "recordedMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr",
+      "physicalPathVerified": false
+    },
+    {
+      "repository": "night-outlook/hybridclr_unity",
+      "head": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "readBack": true,
+      "recordedMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity",
+      "physicalPathVerified": false
+    },
+    {
+      "repository": "night-outlook/il2cpp_plus",
+      "head": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "readBack": true,
+      "recordedMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus",
+      "physicalPathVerified": false
+    }
+  ],
+  "method": {
+    "observed": "Immutable Git contents, metadata, byte counts, independent record and object hash computations, archived host results and existing Actions metadata and raw job logs.",
+    "deduced": "The new contradictory packets and independent fresh-Q control were never passed to the project verifier. Their predicted progress and results follow from static source tracing.",
+    "reviewerProjectImports": 0,
+    "reviewerProjectExecutions": 0,
+    "reviewerWorkflowDispatches": 0,
+    "reviewerPhysicalOperations": 0,
+    "recordEncoding": "Golden original bytes are compact, sorted ASCII JSON plus LF. The derived packet digest and destination key omit the LF. Reconstruction uses only inert fixture data and reviewer-authored standard-library calculations."
+  },
+  "findings": [
+    {
+      "id": "I1-R01",
+      "case": "M03",
+      "title": "Publication reuses an object on which its contents depend",
+      "sourceLines": [
+        [
+          235,
+          255
+        ],
+        [
+          557,
+          564
+        ],
+        [
+          595,
+          603
+        ],
+        [
+          606,
+          636
+        ],
+        [
+          696,
+          731
+        ]
+      ],
+      "testLines": [
+        [
+          143,
+          163
+        ],
+        [
+          731,
+          752
+        ],
+        [
+          838,
+          852
+        ],
+        [
+          870,
+          892
+        ]
+      ],
+      "witnesses": [
+        "I1-R01/Q-tree",
+        "I1-R01/Q-sibling",
+        "I1-R01/review-sibling"
+      ],
+      "incompatibility": "The modeled A tree lacks both Q files. The other variants identify the review or grant publication with a frozen commit in its own predecessor chain.",
+      "change": "Reject commit/tree aliases that induce cycles in the declared publication order, including sibling and historical identities where bound. Preserve content sharing without such a dependency and the distinct external Q control."
+    },
+    {
+      "id": "I1-R02",
+      "case": "M04",
+      "title": "Incompatible subjects share the same literal target path",
+      "sourceLines": [
+        [
+          200,
+          232
+        ],
+        [
+          304,
+          328
+        ],
+        [
+          364,
+          400
+        ],
+        [
+          463,
+          482
+        ],
+        [
+          606,
+          636
+        ]
+      ],
+      "testLines": [
+        [
+          104,
+          141
+        ],
+        [
+          143,
+          168
+        ],
+        [
+          818,
+          825
+        ]
+      ],
+      "witnesses": [
+        "I1-R02/absolute-file",
+        "I1-R02/Unity-at-absent-destination"
+      ],
+      "incompatibility": "The trusted controller and runner entry require unequal regular-file bytes at one absolute path. The alternative variant requires the selected Unity executable to exist at the required-absent output destination.",
+      "change": "Project runner paths under the named root. Compare incompatible file identities, file/directory and required-absent roles lexically across scopes. Retain permitted history nesting."
+    },
+    {
+      "id": "I1-R03",
+      "case": "M04",
+      "title": "Same-repository ref names cannot coexist",
+      "sourceLines": [
+        [
+          71,
+          76
+        ],
+        [
+          235,
+          255
+        ],
+        [
+          577,
+          598
+        ]
+      ],
+      "testLines": [
+        [
+          753,
+          760
+        ]
+      ],
+      "witnesses": [
+        "I1-R03/nested-control-ref"
+      ],
+      "incompatibility": "The simultaneously required demo source and approval ref have a slash-component ancestor conflict.",
+      "change": "Check pairwise equality and slash-component ancestry in both directions within one repository. Preserve common prefixes and equal spellings in different repositories.",
+      "gitReference": "https://github.com/git/git/blob/v2.45.2/t/t1404-update-ref-errors.sh#L119-L166"
+    }
+  ],
+  "tracedProgressForReturnedWitnesses": {
+    "currentSourceDeduced": {
+      "bytePinsChecked": [
+        "basis",
+        "envelope",
+        "closure",
+        "identity",
+        "review",
+        "subject",
+        "decision",
+        "grant"
+      ],
+      "parsed": [
+        "basis",
+        "envelope",
+        "closure",
+        "identity",
+        "review",
+        "subject",
+        "decision",
+        "grant"
+      ],
+      "upstreamValidated": [
+        "basis",
+        "closure",
+        "identity"
+      ],
+      "recordsValidated": [
+        "envelope",
+        "review",
+        "subject",
+        "decision",
+        "grant"
+      ],
+      "result": "ImmutableAdmissionRecordsStructurallyVerified",
+      "canDispatch": false,
+      "canWrite": false
+    },
+    "expectedAfterCorrection": {
+      "phase": "independent basis",
+      "bytePinsChecked": [
+        "basis",
+        "envelope",
+        "closure",
+        "identity",
+        "review",
+        "subject",
+        "decision",
+        "grant"
+      ],
+      "parsed": [
+        "basis",
+        "envelope",
+        "closure",
+        "identity",
+        "review",
+        "subject",
+        "decision",
+        "grant"
+      ],
+      "upstreamValidated": [],
+      "recordsValidated": [],
+      "outcome": "ContractError"
+    }
+  },
+  "byteAndRecordReconstruction": {
+    "fixtureFile": {
+      "gitBlob": "d66f7ea83a1b9188741ada99051d28bcd60b8573",
+      "sha256": "54759bc6aea5416f44d06c9ddd984a53db90c77ea68d754a49e053f36917fb20"
+    },
+    "originals": {
+      "basis": {
+        "bytes": 11030,
+        "gitBlob": "0ef757c808974b5b4633fdccf15d1dc0a9e856d3",
+        "sha256": "debf428a248830d16ba8da8866713c38715cca3caab1011f208ccb93b2aa637c"
+      },
+      "envelope": {
+        "bytes": 3719,
+        "gitBlob": "c7429de98799854d01753bd21869d5c75772c1a8",
+        "sha256": "5a83bca0d57f9b54c81537ea1372a1bc5ee154872624d92df0d659f15d5c566b"
+      },
+      "closure": {
+        "bytes": 7177,
+        "gitBlob": "9a4c83442e20017200afcc5a72b5b7f4a1c348d4",
+        "sha256": "5e29e1c2d19bdbf84d7ec846a9ec1f568442aaf2d0d7599434cf837e5a8c6e0a"
+      },
+      "identity": {
+        "bytes": 1981,
+        "gitBlob": "4e28e5e432023e99c74893c8f2fe2ecd453b0dc6",
+        "sha256": "5dc1658c40cd42860cfae2e4707de690e94c66dc7131a1015f955e7dc6b46b46"
+      },
+      "review": {
+        "bytes": 307,
+        "gitBlob": "9c455e72526c2834fd719cc53373ee38e84dd5df",
+        "sha256": "7d1e9c21550814c2f5736b226603c6f3015411af4482cda75d0b4dd066720b3b"
+      },
+      "subject": {
+        "bytes": 8781,
+        "gitBlob": "2e121505ae340828d7e357561549806f83ac7911",
+        "sha256": "c47c18a21b44c6b3a50e9785f57cb74e66642b9b22e1bdafde9a8105893cbbd8"
+      },
+      "decision": {
+        "bytes": 455,
+        "gitBlob": "64f6c0a2e246da941c02a7bdb9f2c9d250f32787",
+        "sha256": "6bc80d5b6712a9645fbf515ca4feddc5d2fccb34f2ecb46d5a019462cf4c6367"
+      },
+      "grant": {
+        "bytes": 1250,
+        "gitBlob": "ee937b6dd9ea697a917dacec3b96baf883b6ff8d",
+        "sha256": "08447284ca87b2e9eaeade8bae10eead36b08f8f94125d6f5c087eacddf66c84"
+      }
+    },
+    "derivedCanonicalReviewedPacketSha256": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+    "destinationKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+    "originalByteComparisons": [
+      "basis",
+      "envelope",
+      "closure",
+      "identity",
+      "review",
+      "subject",
+      "decision",
+      "grant"
+    ],
+    "modeledGit": {
+      "H": {
+        "tree": "44f8ca9e1ce9e18d00a3fd18337e560a13b67154",
+        "commit": "64536b6ac3e6fac8ad06ef52b042df051620c3ff",
+        "regularPaths": [
+          "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py",
+          "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json",
+          "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_plan_v1.json",
+          "Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_adapter_v2.json",
+          "Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_contract_v2.py",
+          "Tools/AssemblyShadow/R03IR/D5Local/fixture_client.py",
+          "Tools/AssemblyShadow/R03IR/D5Local/fixture_contract.py",
+          "Tools/AssemblyShadow/R03IR/D5Local/fixture_d5b_writer_v3.py",
+          "Tools/AssemblyShadow/R03IR/D5Local/fixture_entry.py"
+        ]
+      },
+      "A": {
+        "tree": "95c31f93103686c66eb4ece137c5fb8d52b3a32d",
+        "commit": "98174ab30e824287d93d4f63353918649d28a1e1",
+        "soleParent": "64536b6ac3e6fac8ad06ef52b042df051620c3ff",
+        "regularPaths": [
+          "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py",
+          "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json",
+          "Tools/AssemblyShadow/R03IR/D5Local/d5b_executable_envelope_v3.json",
+          "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_plan_v1.json",
+          "Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_adapter_v2.json",
+          "Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_contract_v2.py",
+          "Tools/AssemblyShadow/R03IR/D5Local/fixture_client.py",
+          "Tools/AssemblyShadow/R03IR/D5Local/fixture_contract.py",
+          "Tools/AssemblyShadow/R03IR/D5Local/fixture_d5b_writer_v3.py",
+          "Tools/AssemblyShadow/R03IR/D5Local/fixture_entry.py"
+        ]
+      },
+      "closedWriter": {
+        "gitBlob": "534ea1f8e141293416fbfe828e085727706156f4",
+        "sha256": "bee82245e1be4ac70e44d502357911e8ca35aefc6c1fa948e7e2c96adb43997a"
+      },
+      "literalWriter": {
+        "gitBlob": "27a93b72a9e7c85ca461dac4b6be89cea163f171",
+        "sha256": "df01556bcc18fb745ad6c03555202836876fd518f28a4651108edb8591224f84"
+      },
+      "grantPathInATree": false,
+      "handoffPathInATree": false
+    },
+    "adapterInventory": {
+      "requirements": [
+        "ReviewedSuccessorPublicationContract",
+        "ExactFrozenFourSourceTupleAndDistinctRunner",
+        "ReviewedAdapterExecutableImportConfigurationClosure",
+        "ActualAdapterConsumerIntegrationQualified",
+        "FreshPhysicalAndLiveRefQualification",
+        "ControlledEvidenceNamespaceAndIndependentPhysicalCustody",
+        "ExternallyPinnedQValidatedForExactTuple",
+        "CommittedIndependentExecutableAdmissionReview",
+        "ExplicitUserApprovalForExactTupleAndOperation",
+        "RevocationAndDriftRecheckedAtUse"
+      ],
+      "requiredBindings": [
+        "fourSourceCommitsAndRefs",
+        "runnerCommitAndRef",
+        "envelopeGitBlob",
+        "legacyPlanGitBlob",
+        "adapterGitBlob",
+        "executableImportConfigurationClosure",
+        "operationAndOneUseOutput",
+        "userDecisionEvidence",
+        "independentReviewEvidence",
+        "externalQCommitAndRef"
+      ],
+      "nonSubstitutes": [
+        "LegacyPlanValidity",
+        "AdapterValidity",
+        "IntentConformance",
+        "ProposedOutcomeConformance",
+        "EnvelopeBlobMatch",
+        "ApprovalStrings",
+        "SourceOnlyObservations",
+        "HistoricalB1Evidence"
+      ]
+    },
+    "retainedInputs": {
+      "adapter": {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_adapter_v2.json",
+        "gitBlob": "109b79368e6a4924e1f2c4bd70e8e35112c0b2eb",
+        "sha256": "5d503e64bc0cf04e67ee2bdefd18cc3ae24a66bcdcebf7114b2191ee7f456ad8"
+      },
+      "legacyPlan": {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_plan_v1.json",
+        "gitBlob": "5c0ab7a6d788ebd5adf57f1fddc567ba700632e9",
+        "sha256": "5f9b95430d5f163b24aa6bca222ac7fffe54835e110bad21bbb60f8fc48068d5"
+      },
+      "profile": {
+        "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json",
+        "gitBlob": "9956ea49656dc8337f9ab177c40faf29ea20c397",
+        "sha256": "cf4370bb5cbe34d345491c9e5f4e52ec5fdab9889798f6152e413e2d6d45dcd7"
+      },
+      "compiler": {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_contract_v2.py",
+        "gitBlob": "8d19e67aaff8896cd98af4e5102fc2c265b83fd0",
+        "sha256": "1bfab8ecd01bc3daea42e23112310950dab3f0f498f0c701be1204fd66654d81"
+      },
+      "preflight": {
+        "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py",
+        "gitBlob": "81e7c3a2eaccb77bff2515c91b173558e4eeba2f",
+        "sha256": "de00a8b3fbdfd772bb5d932df9c55963b0616cefd2b6cd36a2accb2e370d8797"
+      }
+    },
+    "nonnullSubstitutions": {
+      "basis": 370,
+      "envelope": 115,
+      "closure": 248,
+      "identity": 54,
+      "review": 8,
+      "subject": 301,
+      "decision": 17,
+      "grant": 32
+    },
+    "reviewerCalculations": [
+      {
+        "id": "I1-R01/Q-tree",
+        "deltaFromGoldenBasis": [
+          {
+            "field": [
+              "authorization",
+              "externalHandoff",
+              "tree"
+            ],
+            "golden": "9292929292929292929292929292929292929292",
+            "replacement": "95c31f93103686c66eb4ece137c5fb8d52b3a32d"
+          }
+        ],
+        "changedOriginals": {
+          "basis": {
+            "gitBlob": "381c518cb783242b5b3b4fd5a8743517d267d779",
+            "sha256": "5d35d249787f19903d742de89ea69681852109739fe986411551fbbe5036909a"
+          }
+        },
+        "identicalOriginals": [
+          "envelope",
+          "closure",
+          "identity",
+          "review",
+          "subject",
+          "decision",
+          "grant"
+        ],
+        "derivedPacketSha256": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+        "oneUseKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f"
+      },
+      {
+        "id": "I1-R01/Q-sibling",
+        "deltaFromGoldenBasis": [
+          {
+            "field": [
+              "authorization",
+              "externalHandoff",
+              "commit"
+            ],
+            "golden": "9191919191919191919191919191919191919191",
+            "replacement": "1212121212121212121212121212121212121212"
+          },
+          {
+            "field": [
+              "authorization",
+              "externalHandoff",
+              "tree"
+            ],
+            "golden": "9292929292929292929292929292929292929292",
+            "replacement": "2222222222222222222222222222222222222222"
+          }
+        ],
+        "changedOriginals": {
+          "basis": {
+            "gitBlob": "f61f007bb5bc7c5e92b830d270eb233e642dbb25",
+            "sha256": "87ec25c71b452cc5adf0f03592c54c74bb88e4e261d749447e83d9e428f6f735"
+          }
+        },
+        "identicalOriginals": [
+          "envelope",
+          "closure",
+          "identity",
+          "review",
+          "subject",
+          "decision",
+          "grant"
+        ],
+        "derivedPacketSha256": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+        "oneUseKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f"
+      },
+      {
+        "id": "I1-R01/review-sibling",
+        "deltaFromGoldenBasis": [
+          {
+            "field": [
+              "authorization",
+              "review",
+              "commit"
+            ],
+            "golden": "8585858585858585858585858585858585858585",
+            "replacement": "1212121212121212121212121212121212121212"
+          }
+        ],
+        "changedOriginals": {
+          "basis": {
+            "gitBlob": "bfbecae3526d8a565cc288c8ecd6fef9e6b5667b",
+            "sha256": "dc3527bd12aa1ee9d5a6b55bb5cf560fac7a576f9a8d874697915bef011f3157"
+          },
+          "subject": {
+            "gitBlob": "a24bb05faea20385a08f977f17fac831b7d198dc",
+            "sha256": "7c00b80b539804cfa94c9b28c35468d6573a15815b2e6cd362e22ff4b5ca08d7"
+          },
+          "decision": {
+            "gitBlob": "012e3f3c5f5c5638b9d5ef3de21f7e7732521c90",
+            "sha256": "8d253186eac04e2d129d7bb14b4075ca9854cf89eb59dab7fae45b58d3336d53"
+          },
+          "grant": {
+            "gitBlob": "b68c6ed9a8951f6a1696f2fe11eae3da3bd2254e",
+            "sha256": "002bfe58c75aaf3d7f15e1b54981a5072551452dbed5985f0b73cdb217d98e23"
+          }
+        },
+        "identicalOriginals": [
+          "envelope",
+          "closure",
+          "identity",
+          "review"
+        ],
+        "derivedPacketSha256": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+        "oneUseKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f"
+      },
+      {
+        "id": "I1-R02/absolute-file",
+        "deltaFromGoldenBasis": [
+          {
+            "field": [
+              "@controller",
+              "path"
+            ],
+            "golden": "/fixtures/dry/authority/controller.py",
+            "replacement": "/fixtures/dry/runner/Tools/AssemblyShadow/R03IR/D5Local/fixture_entry.py"
+          }
+        ],
+        "changedOriginals": {
+          "basis": {
+            "gitBlob": "54db3ef83a29bd6e7ae0d3a78c115a070f22f113",
+            "sha256": "ac2468c507ec6d4e52ca5e36e233f0afc570fced32b3a8af6eb28bd49fc1fce2"
+          },
+          "closure": {
+            "gitBlob": "026a3c601ffa2211a3345330b5a72d7aa1069f58",
+            "sha256": "d89cd273dad46acc04490a47a00883ddc3b4edad643848620cb8abdd78509695"
+          },
+          "review": {
+            "gitBlob": "a5bac052a5a33e657413ce9c47440ac95f79d46e",
+            "sha256": "eed7e766633bcce7b5e8e73fbceb389824d7366000465025de6ebf0d509c0be0"
+          },
+          "subject": {
+            "gitBlob": "4e5ba405c7245c7297c95403f49508b2e3a6598b",
+            "sha256": "67d2efce57ed6d72a6c92b6eab3f8404781e8d54e2d3f14d7e2eb8dda18ea03a"
+          },
+          "decision": {
+            "gitBlob": "d631fd0f491282069402ef843ce37af2fe449025",
+            "sha256": "63a78b65947ae780b5843fb5256f615e28fbb9b3c874b3f7a19b8e297c7e6ac5"
+          },
+          "grant": {
+            "gitBlob": "b80706323a8f87b2c119bb30b541a5af443221e6",
+            "sha256": "d21fbc1e5f54d14ef7798b3ed68f3a81c887ef69438fc47a3299c4d00990eae5"
+          }
+        },
+        "identicalOriginals": [
+          "envelope",
+          "identity"
+        ],
+        "derivedPacketSha256": "11ff3be9316433e881b47cd96b828b6e3209e6f3c4cc1b3281c304f5665163cc",
+        "oneUseKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f"
+      },
+      {
+        "id": "I1-R03/nested-control-ref",
+        "deltaFromGoldenBasis": [
+          {
+            "field": [
+              "authorization",
+              "approval",
+              "ref"
+            ],
+            "golden": "refs/heads/fixture-control",
+            "replacement": "refs/heads/fixture-source/control"
+          },
+          {
+            "field": [
+              "authorization",
+              "externalHandoff",
+              "ref"
+            ],
+            "golden": "refs/heads/fixture-control",
+            "replacement": "refs/heads/fixture-source/control"
+          }
+        ],
+        "changedOriginals": {
+          "basis": {
+            "gitBlob": "08a844e8ebc8467dcc2f6f00671313ed753a4027",
+            "sha256": "320cb30ebe13bc3ec46899000e24f25f0606f6aa97df766392c76b3960ac1f87"
+          },
+          "review": {
+            "gitBlob": "c9fcc0dafded9212e20ee024a32a46f5509c95ea",
+            "sha256": "540a747cd3d0811a7b39a0b4acc9a634d7299fae3750b1b138582b32a6370bde"
+          },
+          "subject": {
+            "gitBlob": "cff01d44557f9dead9bd77a3f3e1bb48c8916959",
+            "sha256": "0cda2e3c6cd5d6dd952a921eca1a0e9e943a41182cc3b701fcb35ee887424cd1"
+          },
+          "decision": {
+            "gitBlob": "d036fa4c4fe922a88132985a88287fca5798f668",
+            "sha256": "6728f939f3665ba763415cb448f791fdb49a4294d6374e168820c1e260acef8b"
+          },
+          "grant": {
+            "gitBlob": "e3c3f2c851e587be2a7be3158049bbec1b982ab3",
+            "sha256": "8e450092dcb890ecb4e929facbd6997232a3122782b0aaf89d01cf216b27a22e"
+          }
+        },
+        "identicalOriginals": [
+          "envelope",
+          "closure",
+          "identity"
+        ],
+        "derivedPacketSha256": "9e2e6026abbf3db93a6eb203b900cdf16a6e548a0615d6a1241c566dae44fd4a",
+        "oneUseKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f"
+      },
+      {
+        "id": "control/fresh-Q",
+        "deltaFromGoldenBasis": [
+          {
+            "field": [
+              "authorization",
+              "externalHandoff",
+              "commit"
+            ],
+            "golden": "9191919191919191919191919191919191919191",
+            "replacement": "9393939393939393939393939393939393939393"
+          },
+          {
+            "field": [
+              "authorization",
+              "externalHandoff",
+              "tree"
+            ],
+            "golden": "9292929292929292929292929292929292929292",
+            "replacement": "9494949494949494949494949494949494949494"
+          }
+        ],
+        "changedOriginals": {
+          "basis": {
+            "gitBlob": "338a3087daa5d565dbc9b763b3578bb4cca5c5e2",
+            "sha256": "3ac01cd7267abb806c021f651a8edaf39dfec9a1a0e5f0156023e4ad2de6f7e8"
+          }
+        },
+        "identicalOriginals": [
+          "envelope",
+          "closure",
+          "identity",
+          "review",
+          "subject",
+          "decision",
+          "grant"
+        ],
+        "derivedPacketSha256": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+        "oneUseKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f"
+      },
+      {
+        "id": "I1-R02/Unity-at-absent-destination",
+        "deltaFromGoldenBasis": [
+          {
+            "field": [
+              "locations",
+              "unityPath"
+            ],
+            "golden": "/fixtures/dry/tools/Unity.app/Contents/MacOS/Unity",
+            "replacement": "/fixtures/dry/evidence/R03-B2-D5-Fixture01"
+          }
+        ],
+        "dependentFixtureRegeneration": {
+          "unchangedH": "64536b6ac3e6fac8ad06ef52b042df051620c3ff",
+          "envelope": "0920c6139a9f0f49854b1e375f74153a2cb9f639",
+          "runnerWriter": {
+            "gitBlob": "22f2043b87d557d286c9911b1b9a43f2e4e343f1",
+            "sha256": "3a17f2fa7fad1f230ac3ec09efdf645a84f4a8ff23b54116cd3361ebde874e0d"
+          },
+          "runnerTree": "9625c14e593516c4924c237348c24b7138f6d243",
+          "runnerCommit": "6e285dc3db2510c2fd2019449f173929c60a182c"
+        },
+        "changedOriginals": {
+          "basis": {
+            "gitBlob": "f4bc8af44404ccfa98947b0e37cdc8ae9a42c890",
+            "sha256": "1a555634dfeed765602eb6378f05dc2a48b84619d985e196e3a7a7bd9e75678a"
+          },
+          "envelope": {
+            "gitBlob": "0920c6139a9f0f49854b1e375f74153a2cb9f639",
+            "sha256": "c866f217d84bedd9d18127c37809b7e7360a088e8ff6b808f32fd1e539fdf799"
+          },
+          "closure": {
+            "gitBlob": "6390a59aadfc5bbd4a61a743200d072eaf21101b",
+            "sha256": "34885fcad145d01d888263c22900c5b928cb7e456c1e208edb89ebb709fc8c7a"
+          },
+          "identity": {
+            "gitBlob": "def876ffd13f02749260597679f2f034aae3a976",
+            "sha256": "0356e6ced7fd71c4ac19a04cc0cc277fec8dc8f9583f8bb86dc3f14218e7bef6"
+          },
+          "review": {
+            "gitBlob": "d2005f8fad56da9fccd8c99461b669bfcc4355cd",
+            "sha256": "1eb363baec167fb1995477c7286191201faa765edc057bf1e1cbc27cf470efcb"
+          },
+          "subject": {
+            "gitBlob": "a1749774209c7e33d3b53ec7a373a04ae1209db6",
+            "sha256": "3fea1a601d09f1c80e6703b613d65f4d9f8461f21e93d669102348517c625402"
+          },
+          "decision": {
+            "gitBlob": "950c161ccd4f5dc1d5fa5e32c4fb29f7628c4262",
+            "sha256": "3c5b7f7d151e90282809ad89d33455882162e2fa73df48aec87efd8f19e77ab8"
+          },
+          "grant": {
+            "gitBlob": "730dfe07cc72cb9c65831b92893ddc55de3e4fdd",
+            "sha256": "39a792c2860b564875c994dde15dc4ca8b9ea5b152778405ca65e7199b9c49f8"
+          }
+        },
+        "identicalOriginals": [],
+        "derivedPacketSha256": "8f9c517fb2da78441b294f24742ea95b41ec0c814fe2eb014d4e1cef46dbd0d1",
+        "oneUseKey": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f"
+      }
+    ]
+  },
+  "gitAndExecutionEvidence": {
+    "chain": {
+      "design": {
+        "commit": "f6f30c21119313477a1bf90b54dfe9e87a286e58",
+        "tree": "69f54e5249302e0e6f74c45ac4f064ae11ff5399",
+        "parents": [
+          "50f257e992f19aba461e165e33f9d32b3422067d"
+        ]
+      },
+      "source": {
+        "commit": "3f65920a0750ec746412d51d25fe66521e418947",
+        "tree": "950a53b5c5cba554987fabd4f4933c37738b5e42",
+        "parents": [
+          "f6f30c21119313477a1bf90b54dfe9e87a286e58"
+        ]
+      },
+      "publication": {
+        "commit": "477943a0fa9315a73f287cf167a5a77fddc30957",
+        "tree": "68b6b57920fd6dc0f006329894fa8a640b0d1c47",
+        "parents": [
+          "3f65920a0750ec746412d51d25fe66521e418947"
+        ]
+      }
+    },
+    "gitTreeAudit": {
+      "comparedContentAddressedTrees": 43,
+      "visitedIdenticalD5AdmissionSubtree": "0ea7a17457ba1df33735f84f8f162fbb91d84ba9",
+      "delta": [
+        {
+          "path": ".github/workflows/r03-d5b-immutable-admission-source-host.yml",
+          "ident": [
+            null,
+            "blob 100644 330ebaf4d7fdc6b311e9367b05e88622fc997927",
+            "blob 100644 330ebaf4d7fdc6b311e9367b05e88622fc997927"
+          ]
+        },
+        {
+          "path": "Docs/AssemblyShadow/README.md",
+          "ident": [
+            "blob 100644 94cedb8fb5ebcfa0ace849f33b3389adb4ac4963",
+            "blob 100644 94cedb8fb5ebcfa0ace849f33b3389adb4ac4963",
+            "blob 100644 4f53bb54a5e62b892aabf0b994587297c57b9c5d"
+          ]
+        },
+        {
+          "path": "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md",
+          "ident": [
+            "blob 100644 19a974d65c7a0927afb0d140c6ec7437cc75bac5",
+            "blob 100644 19a974d65c7a0927afb0d140c6ec7437cc75bac5",
+            "blob 100644 573177cae5a89683cabd5a7deb9a1c613f6d551b"
+          ]
+        },
+        {
+          "path": "Docs/AssemblyShadow/Plan/CURRENT_STATUS.md",
+          "ident": [
+            "blob 100644 3ce48e636c4a147c62d9175e2234f855b5324263",
+            "blob 100644 3ce48e636c4a147c62d9175e2234f855b5324263",
+            "blob 100644 18f0e823fb6eda0bfe3bd32fa2a0d25d3f26fb1c"
+          ]
+        },
+        {
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_executable_admission_contract.py",
+          "ident": [
+            null,
+            "blob 100644 18374869eaacbdd3575c0da98ab2484c941e98c6",
+            "blob 100644 18374869eaacbdd3575c0da98ab2484c941e98c6"
+          ]
+        },
+        {
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_admission_contract.py",
+          "ident": [
+            null,
+            "blob 100644 ec90318e12ff55f3d265052d1cd2c6e42af1ce8a",
+            "blob 100644 ec90318e12ff55f3d265052d1cd2c6e42af1ce8a"
+          ]
+        },
+        {
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/Fixtures/d5b_executable_admission_i1_golden.json",
+          "ident": [
+            null,
+            "blob 100644 d66f7ea83a1b9188741ada99051d28bcd60b8573",
+            "blob 100644 d66f7ea83a1b9188741ada99051d28bcd60b8573"
+          ]
+        },
+        {
+          "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_IMMUTABLE_RECORDS_2026-12-02/CONTRACT.md",
+          "ident": [
+            null,
+            "blob 100644 740892f449e3780a7a9338165675686a9cd18885",
+            "blob 100644 740892f449e3780a7a9338165675686a9cd18885"
+          ]
+        },
+        {
+          "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_IMMUTABLE_RECORDS_2026-12-02/CI_I1.log",
+          "ident": [
+            null,
+            null,
+            "blob 100644 f9a424d58f6c774ca32c96948690d9e58698e5ad"
+          ]
+        },
+        {
+          "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_IMMUTABLE_RECORDS_2026-12-02/CI_RETAINED.log",
+          "ident": [
+            null,
+            null,
+            "blob 100644 e0b30d7cd042d1bd7c3e590e9019fd728e442eb1"
+          ]
+        },
+        {
+          "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_IMMUTABLE_RECORDS_2026-12-02/CI_S4.log",
+          "ident": [
+            null,
+            null,
+            "blob 100644 035b0e0a5d021382282e66344a2bc028f8e59838"
+          ]
+        },
+        {
+          "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_IMMUTABLE_RECORDS_2026-12-02/HOST_TESTS.log",
+          "ident": [
+            null,
+            null,
+            "blob 100644 110fe757269e7c7b82dfa3ee0f746ff09ac24dcd"
+          ]
+        },
+        {
+          "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_IMMUTABLE_RECORDS_2026-12-02/INDEPENDENT_REVIEW_REQUEST.md",
+          "ident": [
+            null,
+            null,
+            "blob 100644 33f373d46182782ddef8c51e67cf641ffc6cc26c"
+          ]
+        },
+        {
+          "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_IMMUTABLE_RECORDS_2026-12-02/PRIMARY_EVIDENCE.json",
+          "ident": [
+            null,
+            null,
+            "blob 100644 cec9406e86976f9fa4f60516b370af4b51c3669b"
+          ]
+        },
+        {
+          "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_IMMUTABLE_RECORDS_2026-12-02/PRIMARY_REPORT.md",
+          "ident": [
+            null,
+            null,
+            "blob 100644 9633b6729bd53075ac7beee90ef680ae1f754ec8"
+          ]
+        },
+        {
+          "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_IMMUTABLE_RECORDS_2026-12-02/README.md",
+          "ident": [
+            null,
+            null,
+            "blob 100644 1b0b79325c9673e450440e1a2e349b9bb22e3519"
+          ]
+        },
+        {
+          "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_IMMUTABLE_RECORDS_2026-12-02/VERIFICATION_STATUS.md",
+          "ident": [
+            null,
+            null,
+            "blob 100644 4980752259b48a16fe6bb6acec7c021fb494cb47"
+          ]
+        }
+      ],
+      "literals": [
+        {
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_v2.py",
+          "ident": [
+            "blob 100644 443ce5c9662a478797637f0913900b565e329c1d",
+            "blob 100644 443ce5c9662a478797637f0913900b565e329c1d",
+            "blob 100644 443ce5c9662a478797637f0913900b565e329c1d"
+          ],
+          "literal": "APPROVED_EXECUTION_ENVELOPE_BLOB = None",
+          "line": 65
+        },
+        {
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission.py",
+          "ident": [
+            "blob 100644 99746fe64976da313cbd0e1625f0fcc5a67bca62",
+            "blob 100644 99746fe64976da313cbd0e1625f0fcc5a67bca62",
+            "blob 100644 99746fe64976da313cbd0e1625f0fcc5a67bca62"
+          ],
+          "literal": "APPROVED_EXECUTION_ENVELOPE_BLOB = None",
+          "line": 47
+        },
+        {
+          "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_custody_authority.py",
+          "ident": [
+            "blob 100644 185c1bd6603a8c43e4222d30ed8bb057ab94824a",
+            "blob 100644 185c1bd6603a8c43e4222d30ed8bb057ab94824a",
+            "blob 100644 185c1bd6603a8c43e4222d30ed8bb057ab94824a"
+          ],
+          "literal": "APPROVED_LOCAL_HANDOFF_BLOB = None",
+          "line": 25
+        }
+      ],
+      "localRecords": [
+        {
+          "path": "Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md",
+          "ident": [
+            "blob 100644 ef03f22f262c7af18d779410fcebb47683dbc7ef",
+            "blob 100644 ef03f22f262c7af18d779410fcebb47683dbc7ef",
+            "blob 100644 ef03f22f262c7af18d779410fcebb47683dbc7ef"
+          ]
+        },
+        {
+          "path": "Docs/AssemblyShadow/Handoff/RETURN_TO_WEB.md",
+          "ident": [
+            "blob 100644 863088b19be9c4f063806688a1ecc564a354db64",
+            "blob 100644 863088b19be9c4f063806688a1ecc564a354db64",
+            "blob 100644 863088b19be9c4f063806688a1ecc564a354db64"
+          ]
+        }
+      ],
+      "workflows": [
+        {
+          "path": ".github/workflows/r03-d5b-immutable-admission-source-host.yml",
+          "ident": [
+            null,
+            "blob 100644 330ebaf4d7fdc6b311e9367b05e88622fc997927",
+            "blob 100644 330ebaf4d7fdc6b311e9367b05e88622fc997927"
+          ]
+        },
+        {
+          "path": ".github/workflows/r03-b2-d5b-successor-source-host.yml",
+          "ident": [
+            "blob 100644 dfedc2a0ca944008b7299f3c10147bfc5f85071b",
+            "blob 100644 dfedc2a0ca944008b7299f3c10147bfc5f85071b",
+            "blob 100644 dfedc2a0ca944008b7299f3c10147bfc5f85071b"
+          ]
+        },
+        {
+          "path": ".github/workflows/r03-b2-d5b-local-admission-source-host.yml",
+          "ident": [
+            "blob 100644 db525cef4208f4d4fdd89c96720ff8a9cd49d5fc",
+            "blob 100644 db525cef4208f4d4fdd89c96720ff8a9cd49d5fc",
+            "blob 100644 db525cef4208f4d4fdd89c96720ff8a9cd49d5fc"
+          ]
+        }
+      ],
+      "adapter": [
+        "blob 100644 109b79368e6a4924e1f2c4bd70e8e35112c0b2eb",
+        "blob 100644 109b79368e6a4924e1f2c4bd70e8e35112c0b2eb",
+        "blob 100644 109b79368e6a4924e1f2c4bd70e8e35112c0b2eb"
+      ]
+    },
+    "archivePushRuns": 0,
+    "transcripts": {
+      "CI_I1.log": {
+        "bytes": 22760,
+        "gitBlob": "f9a424d58f6c774ca32c96948690d9e58698e5ad",
+        "sha256": "7f3b335fb1a88f2aa0a34972ef51e1862fc210a4b5e15b5f36abc9b24391d62c"
+      },
+      "CI_RETAINED.log": {
+        "bytes": 209255,
+        "gitBlob": "e0b30d7cd042d1bd7c3e590e9019fd728e442eb1",
+        "sha256": "fe8a7438486327aec14ffbeefda2a240151806c0adb7995300093e00c200dc12"
+      },
+      "CI_S4.log": {
+        "bytes": 369803,
+        "gitBlob": "035b0e0a5d021382282e66344a2bc028f8e59838",
+        "sha256": "ce8cc142395a4989153419a3514f4054ac320b8f247112e866bcca41577cd77f"
+      },
+      "HOST_TESTS.log": {
+        "bytes": 5084,
+        "gitBlob": "110fe757269e7c7b82dfa3ee0f746ff09ac24dcd",
+        "sha256": "5223c9e76581b281faaa5f6be2b54ed6701f337785b5ba9400ea97e5ea559c36"
+      }
+    },
+    "jobs": {
+      "I1": {
+        "id": 47026986534,
+        "name": "R03 D5-B immutable admission records (source only)",
+        "workflow": ".github/workflows/r03-d5b-immutable-admission-source-host.yml",
+        "attempt": 1,
+        "head": "3f65920a0750ec746412d51d25fe66521e418947",
+        "ref": "codex/assembly-shadow-r01b-h1",
+        "event": "push",
+        "conclusion": "success",
+        "job": 143982209854,
+        "jobName": "immutable-records",
+        "stepsSucceeded": 8,
+        "workflowGitBlob": "330ebaf4d7fdc6b311e9367b05e88622fc997927",
+        "rawJobEqualsArchive": true,
+        "loggedStandaloneCheckoutCommit": "3f65920a0750ec746412d51d25fe66521e418947",
+        "checkoutTreeFromGit": "950a53b5c5cba554987fabd4f4933c37738b5e42",
+        "standaloneCheckoutTreePresentInLog": true,
+        "suiteSourceAndLogInventoriesEqual": true,
+        "methodOkCount": 28,
+        "suiteOkCount": 1,
+        "sha256SortedClassMethodLF": "a6dbf70c4f56e17a6048272cc6f5944812aa4fa350d669768079184f79066a7c",
+        "suites": [
+          {
+            "file": "test_d5b_executable_admission_contract.py",
+            "gitBlob": "ec90318e12ff55f3d265052d1cd2c6e42af1ce8a",
+            "count": 28,
+            "sha256SortedClassMethodLF": "a6dbf70c4f56e17a6048272cc6f5944812aa4fa350d669768079184f79066a7c"
+          }
+        ],
+        "checkoutInputHashes": {
+          "d5b_executable_admission_contract.py": {
+            "bytes": 35450,
+            "gitBlob": "18374869eaacbdd3575c0da98ab2484c941e98c6",
+            "sha256": "b85871b887431fd191f2d30c3319ee6cd1f59f3df56125329a7627ddbfa95c74"
+          },
+          "test_d5b_executable_admission_contract.py": {
+            "bytes": 50866,
+            "gitBlob": "ec90318e12ff55f3d265052d1cd2c6e42af1ce8a",
+            "sha256": "1d14b0f47760619e9126fcec03938ad23633a1a4753888fd443caae9fbed9c0e"
+          },
+          "Fixtures/d5b_executable_admission_i1_golden.json": {
+            "bytes": 39896,
+            "gitBlob": "d66f7ea83a1b9188741ada99051d28bcd60b8573",
+            "sha256": "54759bc6aea5416f44d06c9ddd984a53db90c77ea68d754a49e053f36917fb20"
+          },
+          "d5b_plan_authority_adapter_v2.json": {
+            "bytes": 9581,
+            "gitBlob": "109b79368e6a4924e1f2c4bd70e8e35112c0b2eb",
+            "sha256": "5d503e64bc0cf04e67ee2bdefd18cc3ae24a66bcdcebf7114b2191ee7f456ad8"
+          }
+        },
+        "nullSubstitutions": {
+          "basis": 370,
+          "closure": 248,
+          "decision": 17,
+          "envelope": 115,
+          "grant": 32,
+          "identity": 54,
+          "review": 8,
+          "subject": 301
+        }
+      },
+      "S4": {
+        "id": 47026986595,
+        "name": "R03 D5-B successor S4 configuration and identity (NO LOCAL EXECUTION)",
+        "workflow": ".github/workflows/r03-b2-d5b-successor-source-host.yml",
+        "attempt": 1,
+        "head": "3f65920a0750ec746412d51d25fe66521e418947",
+        "ref": "codex/assembly-shadow-r01b-h1",
+        "event": "push",
+        "conclusion": "success",
+        "job": 143982210068,
+        "jobName": "successor-s4-source-host",
+        "stepsSucceeded": 25,
+        "workflowGitBlob": "dfedc2a0ca944008b7299f3c10147bfc5f85071b",
+        "rawJobEqualsArchive": true,
+        "loggedStandaloneCheckoutCommit": "3f65920a0750ec746412d51d25fe66521e418947",
+        "checkoutTreeFromGit": "950a53b5c5cba554987fabd4f4933c37738b5e42",
+        "standaloneCheckoutTreePresentInLog": true,
+        "suiteSourceAndLogInventoriesEqual": true,
+        "methodOkCount": 253,
+        "suiteOkCount": 11,
+        "sha256SortedClassMethodLF": "f43334d9995ff47c8fa9f3a28dbba2caf7cfc211baee74a4a217fdff9f3a2d88",
+        "suites": [
+          {
+            "file": "test_d5b_plan_authority_contract.py",
+            "gitBlob": "1acdbac75f19969e1c112aefd5ee2d5263601d50",
+            "count": 39,
+            "sha256SortedClassMethodLF": "0bfeacd29f7820f1e9c92b113585bf9d920af314a858e4517a7fa69e733bf7cb"
+          },
+          {
+            "file": "test_d5b_plan_authority_contract_v2.py",
+            "gitBlob": "add5793ff9dff95a0a7525425e0097ccea2f910e",
+            "count": 51,
+            "sha256SortedClassMethodLF": "2ac9ccc66c1bbb0e75c7fe42e28c42d0c3ce8b97bb9eff4edca82682fc064621"
+          },
+          {
+            "file": "test_d5b_local_admission_v2.py",
+            "gitBlob": "19c87b1b83b118616e6370b2657f23162131e8e3",
+            "count": 80,
+            "sha256SortedClassMethodLF": "548af850ba10c1282b8451a655e0ac5c37b802ba5c26a22faac5c6a4b3dece19"
+          },
+          {
+            "file": "test_d5b_activation_publication_v2.py",
+            "gitBlob": "6880d6676b1f2400bdfdec9994da0fa62afadbb3",
+            "count": 11,
+            "sha256SortedClassMethodLF": "d8b794a90866f8a950181daef898fd414cc842c0e2618526346856c0684f377e"
+          },
+          {
+            "file": "test_d5b_runner_closure_v2.py",
+            "gitBlob": "a33b264581b7521567718fe9c22a022d4b2d02ab",
+            "count": 13,
+            "sha256SortedClassMethodLF": "a8602f1c01d73217dd3fdfa51a050393c6a7e3954e3a8cb0c24d6232a3032a76"
+          },
+          {
+            "file": "test_d5b_runner_imports_v2.py",
+            "gitBlob": "b8080acbcac5aaf63034d2f2ac6fb95081033959",
+            "count": 13,
+            "sha256SortedClassMethodLF": "a7b2a2fee6444bb0e41efa90fcdfa106146fab3c06205280edcd6a7a163aa294"
+          },
+          {
+            "file": "test_d5b_runner_configuration_v2.py",
+            "gitBlob": "5fe5da207d4f51fee02a7e9852a10c0e4f2f4d80",
+            "count": 18,
+            "sha256SortedClassMethodLF": "2220f7928763025cdf335e44ffc5c2df3728d58f1aec9bc900ac836f63339edf"
+          },
+          {
+            "file": "test_d5b_identity_configuration_v2.py",
+            "gitBlob": "d689df45a7e3ba7e66a6af1249f0c54858261fb1",
+            "count": 14,
+            "sha256SortedClassMethodLF": "9ed94299e69ec6fa94c65b69abde6a1ade74dab5330bbdb4a131470a1b29e5b9"
+          },
+          {
+            "file": "test_d5b_post_configuration_identity_v2.py",
+            "gitBlob": "799519a97bf02a568654c788134d1679a86a8263",
+            "count": 10,
+            "sha256SortedClassMethodLF": "1780c2958b47aa6b9366ce03fac69aa771eebfab0948b8d96af286a5fcb71f9a"
+          },
+          {
+            "file": "integration_d5b_identity_configuration_v2.py",
+            "gitBlob": "f24f0e7ba697166cae01f3873b381785a4d71bb7",
+            "count": 2,
+            "sha256SortedClassMethodLF": "372cf07e246ca902e477d2a76fb234d18adc58f81da5b0cfcd3acf8de791b326"
+          },
+          {
+            "file": "integration_d5b_post_configuration_identity_v2.py",
+            "gitBlob": "9482fa597ab6d939174d4e0364e9e4939fc4d47a",
+            "count": 2,
+            "sha256SortedClassMethodLF": "1e4d67f4a365d26573566c14ec3f2c3f60962099f43e183e8a627943741b224e"
+          }
+        ]
+      },
+      "RETAINED": {
+        "id": 47026986374,
+        "name": "R03 D5-B future Local dry admission source-host (NO LOCAL EXECUTION)",
+        "workflow": ".github/workflows/r03-b2-d5b-local-admission-source-host.yml",
+        "attempt": 1,
+        "head": "3f65920a0750ec746412d51d25fe66521e418947",
+        "ref": "codex/assembly-shadow-r01b-h1",
+        "event": "push",
+        "conclusion": "success",
+        "job": 143982210289,
+        "jobName": "future-admission-source-host",
+        "stepsSucceeded": 24,
+        "workflowGitBlob": "db525cef4208f4d4fdd89c96720ff8a9cd49d5fc",
+        "rawJobEqualsArchive": true,
+        "loggedStandaloneCheckoutCommit": "3f65920a0750ec746412d51d25fe66521e418947",
+        "checkoutTreeFromGit": "950a53b5c5cba554987fabd4f4933c37738b5e42",
+        "standaloneCheckoutTreePresentInLog": false,
+        "suiteSourceAndLogInventoriesEqual": true,
+        "methodOkCount": 315,
+        "suiteOkCount": 11,
+        "sha256SortedClassMethodLF": "527bd5ab7ac202c1c6f450810fef089057acf404e6097cf05ce7ceb5a69b66f9",
+        "suites": [
+          {
+            "file": "test_d5b_local_admission.py",
+            "gitBlob": "06aaf4f3ef4df3cc7306fe8d83d56f35ce1e0e0c",
+            "count": 94,
+            "sha256SortedClassMethodLF": "235d03d23f1a832447a30b3c2ac83b893544c25b832a3a8eaa8eb46e36c10986"
+          },
+          {
+            "file": "test_d5b_activation_publication.py",
+            "gitBlob": "ef0b562951afd5deb49528e5b8acf013a015eadb",
+            "count": 22,
+            "sha256SortedClassMethodLF": "5e5e33f3fa77c351ab362134a39f6d85886f71f80bcb48c5a12f140c5b7c78e5"
+          },
+          {
+            "file": "test_d5b_runner_closure.py",
+            "gitBlob": "ed503a5d5eeeeff07a2e5c11be38bf7aba6b5976",
+            "count": 25,
+            "sha256SortedClassMethodLF": "ffc81d91fab3dfd4ca64b4d5937bb84c17688517418dc7393da87dfb4370e266"
+          },
+          {
+            "file": "test_d5b_runner_imports.py",
+            "gitBlob": "86840e72285b99ea885469390b66c42d1f3d681f",
+            "count": 20,
+            "sha256SortedClassMethodLF": "d01d54a13bc4da6f9e298a1a520122091151f5c3d6b829810553e40e05c20aec"
+          },
+          {
+            "file": "test_d5b_runner_configuration.py",
+            "gitBlob": "595ba10093825d4d1c3940587ede8aa66bc6ac83",
+            "count": 18,
+            "sha256SortedClassMethodLF": "620487bea0104856e097eb57bc3f32b8a144c789752cc5be96545482a0277653"
+          },
+          {
+            "file": "test_d5b_five_identity.py",
+            "gitBlob": "28945bc7bd29ac5404996f2c40cf81e2600917f4",
+            "count": 31,
+            "sha256SortedClassMethodLF": "920693913bd4637e43c7732ba0dca5da25ed193bbcbf3e300a2d7f1ee9e849a8"
+          },
+          {
+            "file": "test_d5b_identity_configuration.py",
+            "gitBlob": "53f13c578795e1b1fd304f4a6b034848ea45f2d5",
+            "count": 23,
+            "sha256SortedClassMethodLF": "ec6a077039a8eb7a560b8381d611a83305439226da813d04980f477ddb819f27"
+          },
+          {
+            "file": "test_d5b_post_configuration_identity.py",
+            "gitBlob": "8f52060a0bbc3cbdfebe00e9fbbc8241f59c082b",
+            "count": 40,
+            "sha256SortedClassMethodLF": "737e439e7c12ebff7bedf4e1cca1f3b1aa3838c2550ba20426ca6f9c2ba9140e"
+          },
+          {
+            "file": "test_d5b_plan_authority_contract.py",
+            "gitBlob": "1acdbac75f19969e1c112aefd5ee2d5263601d50",
+            "count": 39,
+            "sha256SortedClassMethodLF": "0bfeacd29f7820f1e9c92b113585bf9d920af314a858e4517a7fa69e733bf7cb"
+          },
+          {
+            "file": "integration_d5b_identity_configuration.py",
+            "gitBlob": "0119bb0bd4d471f456fd400a3f46abdf78d69810",
+            "count": 1,
+            "sha256SortedClassMethodLF": "5db79fd77c3ca4e0a885c859098f5b405444639d585689a3429f1644ccb73885"
+          },
+          {
+            "file": "integration_d5b_post_configuration_identity.py",
+            "gitBlob": "228f0a1d9531ce3ca0ef6a1790937d0775ac0b75",
+            "count": 2,
+            "sha256SortedClassMethodLF": "54202ff00a6345b995e765a781916e4ef4f67d10bb873174b97334c51166b5f3"
+          }
+        ]
+      }
+    },
+    "ancillary": [
+      {
+        "id": 47026986372,
+        "name": "R03 independent-review terminal host contracts",
+        "workflow": ".github/workflows/r03-ir-host.yml",
+        "attempt": 1,
+        "head": "3f65920a0750ec746412d51d25fe66521e418947",
+        "ref": "codex/assembly-shadow-r01b-h1",
+        "event": "push",
+        "conclusion": "cancelled",
+        "jobs": [
+          {
+            "job": 143982210333,
+            "name": "python-contracts (macos-14)",
+            "conclusion": "cancelled"
+          },
+          {
+            "job": 143982210576,
+            "name": "python-contracts (ubuntu-24.04)",
+            "conclusion": "failure",
+            "failedStep": "Execute strict host contract regressions",
+            "loggedResult": {
+              "tests": 463,
+              "errors": 25,
+              "exit": 1
+            },
+            "loggedMissingInputs": [
+              "local-validation-captured-generic-20261109-oneuse-09",
+              "Authenticated Git-published oneuse08 CI.json required",
+              "CAPTURED_OWNER_REPORT",
+              "R03_FORK_ROOT",
+              "No module named 'batch_evidence'"
+            ],
+            "i1ModuleNamedInLog": false
+          }
+        ]
+      },
+      {
+        "id": 47026986368,
+        "name": "R03 Native B1 first error source/host qualification (not Unity)",
+        "workflow": ".github/workflows/r03-ir-native-b1-source-and-host.yml",
+        "attempt": 1,
+        "head": "3f65920a0750ec746412d51d25fe66521e418947",
+        "ref": "codex/assembly-shadow-r01b-h1",
+        "event": "push",
+        "conclusion": "success",
+        "jobs": [
+          {
+            "job": 143982209609,
+            "name": "b1-source-host (macos-15)",
+            "conclusion": "success"
+          },
+          {
+            "job": 143982209945,
+            "name": "b1-source-host (ubuntu-24.04)",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 47026986419,
+        "name": "R03 K source-bound contracts",
+        "workflow": ".github/workflows/r03-k-sourcecheck.yml",
+        "attempt": 1,
+        "head": "3f65920a0750ec746412d51d25fe66521e418947",
+        "ref": "codex/assembly-shadow-r01b-h1",
+        "event": "push",
+        "conclusion": "cancelled",
+        "jobs": [
+          {
+            "job": 143982209684,
+            "name": "host (macos-14)",
+            "conclusion": "cancelled"
+          },
+          {
+            "job": 143982210219,
+            "name": "host (ubuntu-24.04)",
+            "conclusion": "failure",
+            "failedStep": "K contracts, native transport and exact source hashes",
+            "loggedResult": {
+              "tests": 463,
+              "errors": 25,
+              "exit": 1
+            },
+            "loggedMissingInputs": [
+              "local-validation-captured-generic-20261109-oneuse-09",
+              "Authenticated Git-published oneuse08 CI.json required",
+              "CAPTURED_OWNER_REPORT",
+              "R03_FORK_ROOT"
+            ],
+            "i1ModuleNamedInLog": false
+          }
+        ]
+      },
+      {
+        "id": 47026986403,
+        "name": "R03 L factory and receipt contracts",
+        "workflow": ".github/workflows/r03-l-contracts.yml",
+        "attempt": 1,
+        "head": "3f65920a0750ec746412d51d25fe66521e418947",
+        "ref": "codex/assembly-shadow-r01b-h1",
+        "event": "push",
+        "conclusion": "cancelled",
+        "jobs": [
+          {
+            "job": 143982210266,
+            "name": "contracts (ubuntu-24.04)",
+            "conclusion": "failure",
+            "failedStep": "Run all current IR tests and actual snapshot sanitizer control",
+            "loggedResult": {
+              "tests": 463,
+              "errors": 25,
+              "exit": 1
+            },
+            "loggedMissingInputs": [
+              "local-validation-captured-generic-20261109-oneuse-09",
+              "Authenticated Git-published oneuse08 CI.json required",
+              "CAPTURED_OWNER_REPORT",
+              "R03_FORK_ROOT"
+            ],
+            "i1ModuleNamedInLog": false
+          },
+          {
+            "job": 143982210450,
+            "name": "contracts (macos-14)",
+            "conclusion": "cancelled"
+          }
+        ]
+      },
+      {
+        "id": 47026986483,
+        "name": "R03 K terminal observation host contracts",
+        "workflow": ".github/workflows/r03-k-host-contracts.yml",
+        "attempt": 1,
+        "head": "3f65920a0750ec746412d51d25fe66521e418947",
+        "ref": "codex/assembly-shadow-r01b-h1",
+        "event": "push",
+        "conclusion": "cancelled",
+        "jobs": [
+          {
+            "job": 143982210301,
+            "name": "host-contracts (macos-14)",
+            "conclusion": "cancelled"
+          },
+          {
+            "job": 143982210611,
+            "name": "host-contracts (ubuntu-24.04)",
+            "conclusion": "failure",
+            "failedStep": "Execute R03IR host contracts and actual snapshot transport",
+            "loggedResult": {
+              "tests": 463,
+              "errors": 25,
+              "exit": 1
+            },
+            "loggedMissingInputs": [
+              "local-validation-captured-generic-20261109-oneuse-09",
+              "Authenticated Git-published oneuse08 CI.json required",
+              "CAPTURED_OWNER_REPORT",
+              "R03_FORK_ROOT",
+              "No module named 'batch_evidence'"
+            ],
+            "i1ModuleNamedInLog": false
+          }
+        ]
+      }
+    ],
+    "host": {
+      "loggedMethodOkCount": 28,
+      "suiteOkCount": 1,
+      "sameMethodsAsFocusedActionsAndSource": true,
+      "sha256SortedClassMethodLF": "a6dbf70c4f56e17a6048272cc6f5944812aa4fa350d669768079184f79066a7c",
+      "primaryRecordedExit": 0,
+      "primaryRecordedCommand": "python3 -I -S -B test_d5b_executable_admission_contract.py -v",
+      "sourceCommitAndExitCodePrintedInHostTranscript": false
+    },
+    "accounting": {
+      "executions": 596,
+      "uniqueClassMethod": 557,
+      "sharedRetainedS4": 39,
+      "focusedRegressionOverlap": 0,
+      "nullSubtestsNotAddedToExecutions": 1145
+    },
+    "scope": "Source-host evidence only. Historical retained and S4 suites retain their original semantics. Structural fixture or source-host pass cannot qualify a production H/A/Q, trusted decision channel, physical Mac, Local operation, native runtime, Unity, or Player."
+  },
+  "caseDisposition": {
+    "M01": "Confirmed on the golden fixture and existing serialization controls",
+    "M02": "Confirmed at the tested strict-input/progress scope",
+    "M03": "Open: I1-R01",
+    "M04": "Open: I1-R02 and I1-R03",
+    "M05": "Structural actor/subject/interval joins confirmed on admitted shape; authentic channel, clock and release deferred",
+    "M15": "Structural inventory and closed-authority behavior confirmed; actual future authority evidence outstanding",
+    "remaining": "M06–M14 and M16–M20 are outside increment 1"
+  },
+  "progressControls": {
+    "badFinalPinWithMalformedFirstRole": {
+      "parserCalls": 0,
+      "completedBytePins": [
+        "basis",
+        "envelope",
+        "closure",
+        "identity",
+        "review",
+        "subject",
+        "decision"
+      ],
+      "parsed": []
+    },
+    "positiveDecisionTransplantedFromDifferentReviewedSubject": {
+      "validatedRecordsBeforeRejection": [
+        "envelope",
+        "review",
+        "subject"
+      ]
+    },
+    "directGitObjectContradiction": {
+      "phase": "Git object consistency",
+      "validatedRecordsBeforeRejection": [
+        "envelope"
+      ],
+      "validatedUpstream": [
+        "basis",
+        "closure",
+        "identity"
+      ]
+    },
+    "privateObservation": "Progress and recomputed digest dicts allocated per call. The 1,145 null substitutions are subtests."
+  },
+  "recordAuthority": {
+    "WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION",
+    "D5BLocalExecution": "NotAuthorized",
+    "D5LocalValidation": "NotAuthorized",
+    "QValidated": false,
+    "userDecisionAuthenticated": false,
+    "liveRefsChecked": false,
+    "physicalCustodyQualified": false,
+    "trustedTimeChecked": false,
+    "grantClaimed": false,
+    "canDispatch": false,
+    "canWrite": false,
+    "R03Accepted": false,
+    "H2Passed": false,
+    "ReadyForHumanReviewGate": false
+  },
+  "remaining": {
+    "increment2": "Requires independent acceptance and separate user continuation",
+    "physicalMac": "Unverified",
+    "native": "NotRun",
+    "Unity": "NotRun",
+    "Player": "NotRun",
+    "realPlayerCellsNoCoverage": 18
+  },
+  "laterCallableQualification": {
+    "testedSourceDeclaration": "Static generic role checks can label preflight.checked_profile as a V3 recordParser.",
+    "frozenFunctionBlob": "81e7c3a2eaccb77bff2515c91b173558e4eeba2f",
+    "frozenFunctionLines": [
+      103,
+      111
+    ],
+    "scope": "Actual code/entry verification due at runner qualification. It cannot parse V3 when given the V3 original. No project callable was executed."
+  }
+}
