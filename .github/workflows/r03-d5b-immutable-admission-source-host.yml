@@ -8,6 +8,9 @@ on:
       - Tools/AssemblyShadow/R03IR/D5Local/Fixtures/d5b_executable_admission_i1_golden.json
       - Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_adapter_v2.json
       - Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_plan_v1.json
+      - Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission.py
+      - Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_v2.py
+      - Tools/AssemblyShadow/R03IR/D5Probe/d5c10_link_source_pinset_v1.json
       - Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json
       - Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py
       - .github/workflows/r03-d5b-immutable-admission-source-host.yml
@@ -29,6 +32,9 @@ jobs:
             /Tools/AssemblyShadow/R03IR/D5Local/Fixtures/d5b_executable_admission_i1_golden.json
             /Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_adapter_v2.json
             /Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_plan_v1.json
+            /Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission.py
+            /Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_v2.py
+            /Tools/AssemblyShadow/R03IR/D5Probe/d5c10_link_source_pinset_v1.json
             /Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json
             /Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py
       - uses: actions/setup-python@v5
@@ -49,6 +55,9 @@ jobs:
             Fixtures/d5b_executable_admission_i1_golden.json
             d5b_plan_authority_adapter_v2.json
             d5b_local_admission_plan_v1.json
+            d5b_local_admission.py
+            d5b_local_admission_v2.py
+            ../D5Probe/d5c10_link_source_pinset_v1.json
             ../D5Admission/d5b_rr5_source_preflight_v1.json
             ../D5Admission/d5b_rr5_source_preflight.py
           )

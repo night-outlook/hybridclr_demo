@@ -1,4 +1,5 @@
 """Source-only fixtures for immutable admission records; all identities are modeled."""
+import ast
 import copy
 import hashlib
 import importlib.util
@@ -36,16 +37,16 @@ def _fixture_tree_id(files):
     return _fixture_object_id(b"tree", b"".join(entries))
 
 
-def _fixture_commit_id(tree, parent=None):
+def _fixture_commit_id(tree, parent=None, *, message="Disposable fixture\n"):
     headers = ["tree " + tree]
     if parent:
         headers.append("parent " + parent)
     actor = "Fixture <fixture@example.invalid> 1 +0000"
-    headers.extend(("author " + actor, "committer " + actor, "", "Disposable fixture\n"))
+    headers.extend(("author " + actor, "committer " + actor, "", message))
     return _fixture_object_id(b"commit", "\n".join(headers).encode("ascii"))
 
 
-def make_basis(encode=None, *, edit_basis=None):
+def make_basis(encode=None, *, edit_basis=None, extra_files=None):
     """An independent disposable inventory. Paths, commits, principals and devices are modeled."""
     local = "Tools/AssemblyShadow/R03IR/D5Local/"
     admission = "Tools/AssemblyShadow/R03IR/D5Admission/"
@@ -144,6 +145,8 @@ def make_basis(encode=None, *, edit_basis=None):
     # H precedes E. E's actual encoded bytes select the fixture-only A literal,
     # writer blob, tree and commit. Nothing is published, imported or executed.
     files = {row["path"]: row["blob"] for row in runtime if row["scope"] == "runner"}
+    if extra_files:
+        files.update(extra_files)
     files[writer_path] = basis["sourceWriter"]["blob"]
     sources[0]["tree"] = _fixture_tree_id(files)
     sources[0]["commit"] = _fixture_commit_id(sources[0]["tree"])
@@ -739,6 +742,155 @@ class ImmutableAdmissionContractTests(unittest.TestCase):
                             values[index] = False
                         self.reject(make_records(basis))
 
+    def assert_git_facts_rejected(self, records):
+        with self.assertRaisesRegex(verifier.ContractError, "^Git object consistency:") as error:
+            verifier.validate_admission_records(records, input_pins(records))
+        self.assertEqual(error.exception.progress, {
+            "bytePinsChecked": list(self.ROLES), "parsed": list(self.ROLES),
+            "upstreamValidated": ["basis", "closure", "identity"], "recordsValidated": ["envelope"],
+        })
+
+    def test_i1_r04_four_independent_q_originals(self):
+        retained = original_pin((HERE / "d5b_local_admission_v2.py").read_bytes())
+        manifest = original_pin((HERE.parent / "D5Probe" / "d5c10_link_source_pinset_v1.json").read_bytes())
+        empty_tree = _fixture_tree_id({})
+        self.assertEqual(retained, {"gitBlob": "443ce5c9662a478797637f0913900b565e329c1d",
+                                    "sha256": "3f88c4ad0e2d7d1dd8bd68425f83287543d0879657634cbff556907d77128f5c"})
+        self.assertEqual(manifest, {"gitBlob": "66b2e83f8cab4debb71af36d4bcd5eecd80b5629",
+                                    "sha256": "2a17ef767c6567d9566c96ca29e4d5e83031f90a5b897d186e4b3f12b0c30674"})
+        for field, oid, basis_blob, basis_sha256 in (
+                ("commit", retained["gitBlob"], "09e3c464f8d398090a56620d3b9012b689b2fbd1",
+                 "728dc7487116451a32f1fb35ee00bfe32e56e5a997f9b713e2da43a43877c0d1"),
+                ("commit", manifest["gitBlob"], "fc2cdc1b9e21884af6efa5f3ba3dd69986ed2b8a",
+                 "321071a91b65da18cb67de4b468e6fb2855b1dd2a7d46f5051791a8543fc85e3"),
+                ("tree", manifest["gitBlob"], "0b90445883a632764ffe093b25a28ffb523666d5",
+                 "fd4da8457eaf1203b5ec8144ff4bc0d5ca803ef3ccb6131b8ddabc9ab4243af1"),
+                ("tree", empty_tree, "d85bfa62893e8f4c2875706a16862b7d1daeacc7",
+                 "893971549b5630a5824b64dd410e9954cb96593372ed6d3cac24cbfe049b6951")):
+            with self.subTest(field=field, oid=oid):
+                basis = copy.deepcopy(self.basis)
+                basis["authorization"]["externalHandoff"][field] = oid
+                records = make_records(basis)
+                self.assertEqual(original_pin(records["basis"]), {"gitBlob": basis_blob, "sha256": basis_sha256})
+                for role in self.ROLES[1:]:
+                    self.assertEqual(records[role], self.raw[role], role)
+                if oid == empty_tree:
+                    self.assert_basis_rejected(records)
+                else:
+                    self.assert_git_facts_rejected(records)
+
+    def test_i1_r04_fixed_file_inventory_matches_pinned_fields_and_writer_bytes(self):
+        plan = json.loads((HERE / "d5b_local_admission_plan_v1.json").read_bytes())
+        admission = HERE.parent / "D5Admission"
+        profile = json.loads((admission / "d5b_rr5_source_preflight_v1.json").read_bytes())
+        reader = (admission / "d5b_rr5_source_preflight.py").read_bytes()
+        # These three fixed inputs' own blob identities are checked by the historical
+        # commit test. Extract the reader's literal table without importing its code.
+        old_table = next(node.value for node in ast.parse(reader).body
+                         if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name)
+                         and node.targets[0].id == "OLD_B1")
+        declared = {value for key, value in plan["sourceAuthority"].items() if key.endswith("GitBlob")}
+        declared.update(value for key, value in profile["exactSourceManifests"].items() if key.endswith("GitBlob"))
+        declared.update(profile["evidenceProducerSourceBlobs"].values())
+        declared.update(ast.literal_eval(old_table).values())
+        semantic = {row["blob"] for row in self.basis["semanticInputs"]}
+        retained = [original_pin((HERE / name).read_bytes())
+                    for name in ("d5b_local_admission.py", "d5b_local_admission_v2.py")]
+        pins = retained + [original_pin((HERE.parent / "D5Probe" / "d5c10_link_source_pinset_v1.json").read_bytes())]
+        for pin in pins:
+            self.assertEqual(verifier._FROZEN_FILE_SHA256[pin["gitBlob"]], pin["sha256"])
+        declared.update(pin["gitBlob"] for pin in retained)
+        self.assertEqual(set(verifier._FROZEN_FILE_SHA256), declared - semantic)
+
+        for oid in sorted(declared - semantic):
+            for field in ("commit", "tree", "sha256"):
+                with self.subTest(oid=oid, field=field):
+                    basis = copy.deepcopy(self.basis)
+                    authority = basis["authorization"]
+                    if field == "sha256":
+                        # Retain the evidence's different digest for this known file.
+                        authority["hostEvidence"]["pin"]["gitBlob"] = oid
+                    else:
+                        authority["externalHandoff"][field] = oid
+                    self.assert_git_facts_rejected(make_records(basis))
+
+    def test_i1_r04_runner_cannot_publish_either_retained_closed_writer(self):
+        for name in ("d5b_local_admission.py", "d5b_local_admission_v2.py"):
+            with self.subTest(name=name):
+                basis = copy.deepcopy(self.basis)
+                raw = (HERE / name).read_bytes()
+                self.assertIn(b"APPROVED_EXECUTION_ENVELOPE_BLOB = None", raw.splitlines())
+                pin = original_pin(raw)
+                basis["runner"]["writer"]["blob"] = pin["gitBlob"]
+                runtime = basis["closure"]["runtime"]
+                writer = next(row for row in runtime if row["module"] == "writer")
+                writer.update(blob=pin["gitBlob"], sha256=pin["sha256"])
+                files = {row["path"]: row["blob"] for row in runtime if row["scope"] == "runner"}
+                files[basis["envelopePath"]] = self.pins["envelope"]["gitBlob"]
+                tree = _fixture_tree_id(files)
+                basis["runner"].update(tree=tree, commit=_fixture_commit_id(tree, basis["sources"][0]["commit"]))
+                self.assert_basis_rejected(make_records(basis), "old writer cannot supply")
+
+    def test_i1_r04_empty_objects_only_in_compatible_slots(self):
+        empty_tree = _fixture_tree_id({})
+        empty = original_pin(b"")
+        self.assertEqual(empty_tree, "4b825dc642cb6eb9a060e54bf8d69288fbee4904")
+        self.assertEqual(empty["gitBlob"], "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391")
+
+        for source in ("demo", "runner", "Q"):
+            with self.subTest(emptyPublication=source):
+                basis = copy.deepcopy(self.basis)
+                rows = {"demo": basis["sources"][0], "runner": basis["runner"],
+                        "Q": basis["authorization"]["externalHandoff"]}
+                rows[source]["tree"] = empty_tree
+                self.assert_basis_rejected(make_records(basis))
+        for field, oid in (("commit", empty_tree), ("commit", empty["gitBlob"]), ("tree", empty["gitBlob"])):
+            with self.subTest(field=field, oid=oid):
+                basis = copy.deepcopy(self.basis)
+                basis["authorization"]["externalHandoff"][field] = oid
+                self.assert_git_facts_rejected(make_records(basis))
+
+        # Independent empty sibling and empty host leaf data introduce no
+        # conflicting file requirement or executable role.
+        def empty_sibling(basis):
+            basis["sources"][1].update(tree=empty_tree, commit=_fixture_commit_id(empty_tree))
+
+        basis = make_basis(edit_basis=empty_sibling)
+        closure = basis["closure"]
+        leaf = {"module": "sidecar", "scope": "trustedHost", "kind": "data", "mode": "100644",
+                "path": "/fixtures/dry/authority/sidecar", "blob": empty["gitBlob"], "sha256": empty["sha256"]}
+        closure["runtime"].append(leaf)
+        closure["runtime"].sort(key=lambda row: row["module"])
+        closure["dependencies"].append({"from": "controller", "to": "sidecar"})
+        closure["dependencies"].sort(key=lambda row: (row["from"], row["to"]))
+        records = make_records(basis)
+        report = verifier.validate_admission_records(records, input_pins(records))
+        self.assertIs(report["authority"]["QValidated"], False)
+        leaf["sha256"] = self.basis["locations"]["unitySha256"]
+        self.assert_git_facts_rejected(make_records(basis))
+
+    def test_i1_r04_empty_file_cannot_supply_required_content(self):
+        empty = original_pin(b"")
+        for role in ("hostEvidence", "namespaceEvidence"):
+            with self.subTest(role=role):
+                basis = copy.deepcopy(self.basis)
+                basis["authorization"][role]["pin"] = empty
+                self.assert_basis_rejected(make_records(basis), "qualification evidence cannot be empty")
+        for role in ("sourceWriter", "runnerWriter", "controller", "unity"):
+            with self.subTest(role=role):
+                basis = copy.deepcopy(self.basis)
+                if role == "unity":
+                    basis = make_basis(edit_basis=lambda b: b["locations"].update(unitySha256=empty["sha256"]))
+                elif role == "sourceWriter":
+                    basis["sourceWriter"]["blob"] = empty["gitBlob"]
+                else:
+                    name = "writer" if role == "runnerWriter" else "controller"
+                    row = next(r for r in basis["closure"]["runtime"] if r["module"] == name)
+                    row.update(blob=empty["gitBlob"], sha256=empty["sha256"])
+                    if role == "runnerWriter":
+                        basis["runner"]["writer"]["blob"] = empty["gitBlob"]
+                self.assert_basis_rejected(make_records(basis))
+
     def test_m03_external_q_identity_is_outside_the_grant(self):
         changed = copy.deepcopy(self.basis)
         handoff = changed["authorization"]["externalHandoff"]
@@ -1142,6 +1294,182 @@ class ImmutableAdmissionContractTests(unittest.TestCase):
                 controller["path"] = prefix + second
                 records = make_records(basis)
                 verifier.validate_admission_records(records, input_pins(records))
+
+    def test_i1_r05_independent_shared_tree_control_and_conflicting_file(self):
+        def share_h_tree(basis):
+            tree = basis["sources"][0]["tree"]
+            commit = _fixture_commit_id(tree, message="Independent frozen sibling\n")
+            basis["sources"][1].update(tree=tree, commit=commit)
+
+        basis = make_basis(edit_basis=share_h_tree)
+        self.assertEqual(basis["sources"][1]["commit"], "f39136636e3aaf7c1dad9b5225e729701a9b3d18")
+        self.assertEqual(basis["runner"]["commit"], "c460edec8ff74791634f47b7042abcdb4414460b")
+        control = make_records(basis)
+        # Fingerprints of the independent return's eight original Git blob/SHA-256 pairs.
+        self.assertEqual(hashlib.sha256(fixture_json(input_pins(control))).hexdigest(),
+                         "df95a62cf332b313f6f9473844eac8093dbe6ea739030234490994b5edbd4b6a")
+        report = verifier.validate_admission_records(control, input_pins(control))
+        self.assertEqual(report["progress"]["recordsValidated"], list(self.VALIDATED))
+        self.assertIs(report["authority"]["physicalCustodyQualified"], False)
+
+        rows = {row["module"]: row for row in basis["closure"]["runtime"]}
+        rows["controller"]["path"] = (basis["locations"]["workspace"] + "/hybridclr/"
+                                      + rows["entry"]["path"])
+        records = make_records(basis)
+        self.assertEqual(hashlib.sha256(fixture_json(input_pins(records))).hexdigest(),
+                         "30010cec0eac19c029ef0238cc6524b80c051df16b719489d6f9c514c343e6ba")
+        self.assertEqual([name for name in self.ROLES if records[name] == control[name]],
+                         ["envelope", "identity"])
+        self.assert_basis_rejected(records, "^independent basis: incompatible file at ")
+
+    def test_i1_r05_each_shared_checkout_projects_file_ancestry_and_absence(self):
+        def share_h_with_all_siblings(basis):
+            tree = basis["sources"][0]["tree"]
+            for row in basis["sources"][1:]:
+                row.update(tree=tree, commit=_fixture_commit_id(tree, message=row["role"] + "\n"))
+
+        basis = make_basis(edit_basis=share_h_with_all_siblings)
+        rows = {row["module"]: row for row in basis["closure"]["runtime"]}
+        entry_path = rows["entry"]["path"]
+        source_writer = basis["sourceWriter"]
+        original = original_pin(b"APPROVED_EXECUTABLE_ENVELOPE_BLOB = None\n")
+        self.assertEqual(original["gitBlob"], source_writer["blob"])
+        for source in basis["sources"][1:]:
+            root = basis["locations"]["workspace"] + "/" + source["role"] + "/"
+            for relative in (entry_path, entry_path + "/child", entry_path.rsplit("/", 1)[0],
+                             basis["envelopePath"], basis["envelopePath"] + "/child"):
+                with self.subTest(source=source["role"], relative=relative):
+                    rows["controller"]["path"] = root + relative
+                    self.assert_basis_rejected(make_records(basis))
+            # H's writer is the closed original at all H checkouts. Replacing
+            # it with the transformed A writer at one such path contradicts H.
+            with self.subTest(source=source["role"], file="source writer"):
+                rows["controller"].update(path=root + source_writer["path"], mode=source_writer["mode"],
+                                          blob=original["gitBlob"], sha256=original["sha256"])
+                records = make_records(basis)
+                verifier.validate_admission_records(records, input_pins(records))
+                rows["controller"].update(blob=rows["writer"]["blob"], sha256=rows["writer"]["sha256"])
+                self.assert_basis_rejected(make_records(basis), "^independent basis: incompatible file at ")
+
+    def test_i1_r05_distinct_sibling_tree_can_bind_different_content_at_same_relative_path(self):
+        rows = {row["module"]: row for row in self.basis["closure"]["runtime"]}
+        relative = rows["entry"]["path"]
+        controller_blob = rows["controller"]["blob"]
+
+        def give_sibling_its_own_file(basis):
+            tree = _fixture_tree_id({relative: controller_blob})
+            basis["sources"][1].update(tree=tree, commit=_fixture_commit_id(tree))
+
+        basis = make_basis(edit_basis=give_sibling_its_own_file)
+        controller = next(row for row in basis["closure"]["runtime"] if row["module"] == "controller")
+        controller["path"] = basis["locations"]["workspace"] + "/hybridclr/" + relative
+        records = make_records(basis)
+        verifier.validate_admission_records(records, input_pins(records))
+
+    def test_i1_r05_two_clean_siblings_with_an_unrelated_shared_tree(self):
+        relative = "Control/tool.py"
+        tool = original_pin(b"# fixture-only controller\n")
+
+        def share_tree(basis):
+            tree = _fixture_tree_id({relative: tool["gitBlob"]})
+            for row in basis["sources"][1:3]:
+                row.update(tree=tree, commit=_fixture_commit_id(tree, message=row["role"] + "\n"))
+
+        basis = make_basis(edit_basis=share_tree)
+        workspace = basis["locations"]["workspace"]
+        rows = {row["module"]: row for row in basis["closure"]["runtime"]}
+        rows["controller"]["path"] = workspace + "/hybridclr/" + relative
+        bootstrap = rows["bootstrap"]
+        second = workspace + "/hybridclr_unity/" + relative
+        for path in (second, second + "/child", second.rsplit("/", 1)[0]):
+            with self.subTest(path=path):
+                bootstrap["path"] = path
+                self.assert_basis_rejected(make_records(basis))
+        bootstrap.update(path=second, blob=tool["gitBlob"], sha256=tool["sha256"])
+        records = make_records(basis)
+        verifier.validate_admission_records(records, input_pins(records))
+
+    def test_i1_r05_unlisted_regular_file_has_same_identity_across_h_and_a(self):
+        tool = original_pin(b"# fixture-only bootstrap\n")
+        relative = "Extra/tool.py"
+        basis = make_basis(extra_files={relative: tool["gitBlob"]})
+        rows = {row["module"]: row for row in basis["closure"]["runtime"]}
+        source = basis["locations"]["workspace"] + "/hybridclr_demo/" + relative
+        runner = basis["locations"]["runnerRoot"] + "/" + relative
+        rows["bootstrap"]["path"] = source
+        controller = rows["controller"]
+        controller["path"] = runner
+        self.assert_basis_rejected(make_records(basis))
+        controller.update(blob=tool["gitBlob"], sha256=tool["sha256"])
+        records = make_records(basis)
+        verifier.validate_admission_records(records, input_pins(records))
+        for path in (runner + "/child", runner.rsplit("/", 1)[0]):
+            with self.subTest(path=path):
+                controller["path"] = path
+                self.assert_basis_rejected(make_records(basis))
+
+    def test_i1_r05_unity_digest_and_executable_mode_propagate_to_peer_checkout(self):
+        tool = original_pin(b"#!/bin/sh\nexit 0\n")
+        tree = _fixture_object_id(b"tree", b"100755 Tool\0" + bytes.fromhex(tool["gitBlob"]))
+
+        def place_unity(basis):
+            loc = basis["locations"]
+            loc.update(unityPath=loc["workspace"] + "/hybridclr/Tool", unitySha256=tool["sha256"])
+            for row in basis["sources"][1:3]:
+                row.update(tree=tree, commit=_fixture_commit_id(tree, message=row["role"] + "\n"))
+
+        basis = make_basis(edit_basis=place_unity)
+        controller = next(row for row in basis["closure"]["runtime"] if row["module"] == "controller")
+        controller.update(path=basis["locations"]["workspace"] + "/hybridclr_unity/Tool", mode="100755")
+        # One remote role supplies mode and digest only. It still rules out
+        # another digest, or a non-executable mode with matching content.
+        self.assert_basis_rejected(make_records(basis))
+        controller.update(blob=tool["gitBlob"], sha256=tool["sha256"], mode="100644")
+        self.assert_basis_rejected(make_records(basis))
+        controller["mode"] = "100755"
+        records = make_records(basis)
+        verifier.validate_admission_records(records, input_pins(records))
+
+    def test_i1_r05_empty_checkout_allows_distinct_admin_files_but_no_worktree_files(self):
+        def empty_trees(basis):
+            tree = _fixture_tree_id({})
+            for row in basis["sources"][1:3]:
+                row.update(tree=tree, commit=_fixture_commit_id(tree, message=row["role"] + "\n"))
+
+        basis = make_basis(edit_basis=empty_trees)
+        rows = {row["module"]: row for row in basis["closure"]["runtime"]}
+        first = basis["locations"]["workspace"] + "/hybridclr/"
+        second = basis["locations"]["workspace"] + "/hybridclr_unity/"
+        rows["bootstrap"]["path"] = first + ".git/private/tool"
+        rows["controller"]["path"] = second + ".git/private/tool"
+        records = make_records(basis)
+        verifier.validate_admission_records(records, input_pins(records))
+        for relative in ("tool", ".git", ".git-config", "folder/tool", "folder/.git/admin"):
+            with self.subTest(relative=relative):
+                rows["controller"]["path"] = second + relative
+                self.assert_basis_rejected(make_records(basis))
+
+    def test_i1_r05_original_s_receives_known_tracked_facts_from_its_declared_tree(self):
+        original_s = json.loads(self.raw["identity"])["originalSCommit"]
+        # Genuine original-S commit, tree and tracked Python source.
+        tree = "e695e15c59a914af0d90ad13d32da4394a11a41f"
+        relative = "Tools/AssemblyShadow/R02/authority.py"
+        blob = "91363a32d54c1a645f8bc8515b8a6bad56973124"
+        digest = "0b04a5771f6165e6bc2de9fd3b395555cb91861a7242f004ccfa6901653c81cb"
+
+        def match_original_s(basis):
+            basis["sources"][1].update(tree=tree, commit=original_s)
+
+        basis = make_basis(edit_basis=match_original_s)
+        rows = {row["module"]: row for row in basis["closure"]["runtime"]}
+        loc = basis["locations"]
+        rows["controller"].update(path=loc["workspace"] + "/hybridclr/" + relative,
+                                  blob=blob, sha256=digest)
+        rows["bootstrap"]["path"] = loc["historicalRoots"]["originalS"] + "/" + relative
+        self.assert_basis_rejected(make_records(basis))
+        rows["bootstrap"].update(blob=blob, sha256=digest)
+        records = make_records(basis)
+        verifier.validate_admission_records(records, input_pins(records))
 
     def test_m04_data_rows_cannot_own_executable_callables(self):
         for data_module in ("adapter", "legacyPlan", "profile"):

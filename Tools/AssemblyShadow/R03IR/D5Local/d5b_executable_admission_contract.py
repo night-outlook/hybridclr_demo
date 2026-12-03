@@ -209,6 +209,83 @@ _FROZEN_INPUT_COMMITS = frozenset((
     "4b2774b066cfc6afd77a8c8aded6bda7ea574f55",  # reader: historical B1 hybridclrPin
 ))
 
+# Blob-valued fields in the fixed inputs and the two excluded writer files.
+# The SHA-256 values are measured from the originals identified by those Git blobs.
+_RETAINED_WRITER_BLOBS = (
+    "99746fe64976da313cbd0e1625f0fcc5a67bca62",
+    "443ce5c9662a478797637f0913900b565e329c1d",
+)
+_FROZEN_FILE_SHA256 = {
+    # D5AutoReceiptHost.cpp
+    "f0bdc640183cb0311e81d49255e74a30e1dff43e":
+        "871f7af652f266779399b02e86cc77c8a0747d14fec8de984ebc1387e55021de",
+    # D5NativeReceiptHost.cpp
+    "a710dd5243cd868ae3d5debcddf2caa1c27da661":
+        "423b3999a009321eb88bcd4079527dc419cfa18bf447b89e9902d1c5b79c1195",
+    # D5WindowFeatureOffHost.cpp
+    "8f8d7235329e2132aee5b746024daa3c9a42afe5":
+        "7a05f8dd54817e15bde502527b867876d103c8cc0c06d836d5e6d77cc4a54bf6",
+    # D5WindowOtherTU.cpp
+    "16de160427dd7fcd6566492229621aac0551bcdb":
+        "0b46740ef3a5772333cc467f6f0d4b775b86d152cb92e784ff43a45362550be3",
+    # D5WindowSourceHost.cpp
+    "abb273264851ecdda1f756e257898e970d5ea56d":
+        "8ac146d2f750c79fe82592869b59f3ab7a559f268b000890ae6140b4658c4f37",
+    # current_native_candidate.json
+    "efc4f7fa45fad394f156ed8d115bad727771c8a6":
+        "bc7530966ca00305e161e27ff8f5bc2f7bd75dcba19e2959ed680b2746003ad0",
+    # current_native_source_gate.py
+    "92aaa6f523eee026a83223595147f5a79882a12f":
+        "79f42574c92f4d9fc2ea784f73b070fd5a92a804dcba23ba7139934d5d71c987",
+    # d5_c10_native_receipt.py
+    "44094a2e6ddc5a16238d287c956eb483995dd847":
+        "ea75ec8bc85c66a968d18b3b0d861f595103e30591b131054ce4fdd558f1d4f9",
+    # d5_link_materials.py
+    "7ac9195191b00cf5f8930282381f7b324be99891":
+        "bf20189ec4b3989cd52f2a56291c197852b529c0b549293925c4e880c26c549c",
+    # d5_window_source_contract.py
+    "c00ed0d81b343cb375f7105e1aafe4e09647dfe1":
+        "2d275dcec59f92cb75cedfd4614137540cc7e81a70536b8daee46b12a8c22944",
+    # d5a_candidate_v1.json
+    "e15bdbff02de2dbb7adef42c39f363fe2d1f3b37":
+        "fcdb54e04355bec27486b633365aa4efef007307d1a818470dd913c6f8a9f615",
+    # d5b_local_admission.py
+    _RETAINED_WRITER_BLOBS[0]:
+        "0c84aed04306e5c1161dfd114cd00c9766cb5fc4af35a9d000dfec077a9feb60",
+    # d5b_local_admission_v2.py
+    _RETAINED_WRITER_BLOBS[1]:
+        "3f88c4ad0e2d7d1dd8bd68425f83287543d0879657634cbff556907d77128f5c",
+    # d5b_preparation_v1.json
+    "202c7847e4ae741902162391a4e4bd7a66e33c2c":
+        "006f227ff45999f13b3efb7e2dd7cb79cf4aa3009ac5195123515b9f18bdbed9",
+    # d5c10_link_source_pinset_v1.json
+    "66b2e83f8cab4debb71af36d4bcd5eecd80b5629":
+        "2a17ef767c6567d9566c96ca29e4d5e83031f90a5b897d186e4b3f12b0c30674",
+    # il2cpp-config.h
+    "1d078cf09fcc6a33182ce1fdfc8a88e778e766eb":
+        "29d4b84a42e021e5a75388cc7fd1cc217eadaf047c65a0b6a6d738da0fc84325",
+    # r03-b2-d5-c10-window-source-host.yml
+    "f565018f908c43892ebfc00816088797310349aa":
+        "a1620f476143d24539ab28a2ad1096305ced42e2b8ef7757e5e4c127d94c77ed",
+    # run_current_native_validation_cycle.py
+    "80100158732267ff36e37b0fa5c3b2d5bbe96d56":
+        "c54e48558e14a347599991b9ddfe2e65f588af4485f63a1afe9ddbb870366775",
+    # source preflight review
+    "5a1e3690de6f44494bc718284315b8d9d9ced12a":
+        "4fb3737429791eb48a3dd98cb55a2ccff2a605b7b0e844d8ae1035dc124c6c2b",
+    # test_d5_c10_native_receipt.py
+    "9323650c60e693a3faafdf75f250cc2fdc185189":
+        "a69a44f7e8aa1b3ac44d54022411f8f3a72e1ee70cc22986a640d677925bec2d",
+    # test_d5_link_materials.py
+    "a09596892620a86c4b34f5e04bc6f61f61ab5121":
+        "f59089dc1907455e598afc461da3282b2b793f39beaf933b2def705a15936514",
+    # test_d5_window_source_contract.py
+    "f874e31a1e751d2d8427b3bdefb093458601014e":
+        "97e0af7553edfd7dad878f81eda196b56bff8cf9546f6783474c90b195d25e5b",
+}
+_EMPTY_TREE = hashlib.sha1(b"tree 0\0").hexdigest()
+_EMPTY_FILE = _pin(b"")
+
 
 def _separate_paths(paths, message="overlapping paths"):
     # Compare whole slash-delimited components. Physical target paths and
@@ -226,6 +303,7 @@ def _check_locations(locations):
         abs_path(locations[name])
         require(locations[name] != "/", "root is not a qualified location")
     digest_id(locations["unitySha256"])
+    require(locations["unitySha256"] != _EMPTY_FILE["sha256"], "Unity executable cannot be empty")
     name = locations["candidateBasename"]
     require(type(name) is str and re.fullmatch(r"R03-B2-D5-[A-Za-z0-9][A-Za-z0-9-]{5,63}", name)
             is not None, "invalid one-use candidate basename")
@@ -269,6 +347,9 @@ def _check_publication_basis(basis):
         repo_path(writer["path"])
         exact(writer["mode"], "100644")
         git_id(writer["blob"])
+        require(writer["blob"] != _EMPTY_FILE["gitBlob"], "writer must contain the designated literal")
+        require(writer["blob"] not in _RETAINED_WRITER_BLOBS,
+                "old writer cannot supply the versioned executable envelope")
     source_writer = basis["sourceWriter"]
     exact(runner["writer"]["path"], source_writer["path"])
     require(runner["writer"]["blob"] != source_writer["blob"], "writer literal must change")
@@ -276,9 +357,6 @@ def _check_publication_basis(basis):
             and source_writer["path"] not in (_LOCAL + "d5b_local_admission.py",
                                               _LOCAL + "d5b_local_admission_v2.py"),
             "expected separately versioned source writer")
-    require(source_writer["blob"] not in ("99746fe64976da313cbd0e1625f0fcc5a67bca62",
-                                          "443ce5c9662a478797637f0913900b565e329c1d"),
-            "old writer cannot supply the versioned executable envelope")
     exact(basis["envelopePath"], _ENVELOPE_PATH)
     for key in ("closurePath", "identityPath"):
         repo_path(basis[key])
@@ -346,6 +424,7 @@ def _check_callable(row, runtime, scope):
     if scope is not None:
         exact(runtime[name]["scope"], scope)
     exact(runtime[name]["kind"], "code")
+    require(runtime[name]["blob"] != _EMPTY_FILE["gitBlob"], "empty file cannot define a callable")
     _module_name(row["callable"])
 
 
@@ -444,6 +523,7 @@ def _check_inventory(basis):
     edges = imports | dependencies
     for left, _ in edges:
         exact(runtime[left]["kind"], "code")
+        require(runtime[left]["blob"] != _EMPTY_FILE["gitBlob"], "empty code cannot consume a dependency")
     require(not imports & dependencies, "duplicate dependency edge")
     require({("writer", "compiler"), ("writer", "legacyPlan"), ("writer", "adapter"),
              ("compiler", "legacyPlan"), ("compiler", "adapter"),
@@ -471,12 +551,34 @@ def validate_basis(basis):
     validate_authorization(basis["authorization"], basis)
 
 
+def _checkout_rows(basis):
+    locations = basis["locations"]
+    runner = basis["runner"]
+    checkouts = [{**row, "root": locations["workspace"] + "/" + row["role"]} for row in basis["sources"]]
+    checkouts.append({**{key: runner[key] for key in ("role", "repository", "ref", "commit", "tree")},
+                      "root": locations["runnerRoot"]})
+    return checkouts
+
+
 def _check_target_paths(basis, envelope_pin):
     """Check only the file, directory and absence facts the packet itself declares."""
     locations = basis["locations"]
     workspace = locations["workspace"]
+    checkouts = _checkout_rows(basis)
+    sources = basis["sources"]
+    source_tree = sources[0]["tree"]
+    source_root = checkouts[0]["root"]
+    runner_tree = basis["runner"]["tree"]
     runner_root = locations["runnerRoot"]
-    source_root = workspace + "/" + basis["sources"][0]["role"]
+    roots_by_tree = {}
+    for checkout in checkouts:
+        roots_by_tree.setdefault(checkout["tree"], []).append(checkout["root"])
+    # Historical S is a clean Git checkout. A declared row can supply its
+    # root tree. It has no AP5 exact inventory of ignored/admin entries.
+    historical = locations["historicalRoots"]
+    for tree in {row["tree"] for row in sources if row["commit"] == _ORIGINAL_S}:
+        roots_by_tree[tree].append(historical["originalS"])
+
     parent_prefix = locations["evidenceParent"] + "/"
     insensitive = basis["authorization"]["custody"]["nameComparison"] == "AsciiCaseInsensitive"
     ascii_fold = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")
@@ -504,32 +606,56 @@ def _check_target_paths(basis, envelope_pin):
             regular(row["path"], **facts)
             continue
         regular(runner_root + "/" + row["path"], **facts)
-        # The designated writer changes between H and A. All other runner
-        # inventory files keep their identities in the declared transformation.
-        if row["path"] == basis["sourceWriter"]["path"]:
-            facts = {field: basis["sourceWriter"][field] for field in ("blob", "mode")}
-        regular(source_root + "/" + row["path"], **facts)
 
+    writer = basis["sourceWriter"]
+    regular(source_root + "/" + writer["path"], mode=writer["mode"], blob=writer["blob"])
     envelope_path = basis["envelopePath"]
     regular(runner_root + "/" + envelope_path, mode="100644",
             blob=envelope_pin["gitBlob"], sha256=envelope_pin["sha256"])
-    unity = locations["unityPath"]
-    regular(unity, sha256=locations["unitySha256"])
-    require(files[path_key(unity)].get("mode", "100755") == "100755", "Unity path must be executable")
+    regular(locations["unityPath"], mode="100755", sha256=locations["unitySha256"])
 
-    directories = [workspace, runner_root, locations["evidenceParent"],
-                   *locations["historicalRoots"].values(),
-                   *(workspace + "/" + row["role"] for row in basis["sources"])]
+    directories = {workspace, locations["evidenceParent"], *historical.values()}
+    for checkout in checkouts:
+        directories.update((checkout["root"], checkout["root"] + "/.git"))
+
+    def projected_paths(path):
+        # AP5 requires an exact Git inventory at these five disjoint roots.
+        # Every regular file outside the top-level admin directory is tracked.
+        for checkout in checkouts:
+            prefix = checkout["root"] + "/"
+            if not path.startswith(prefix):
+                continue
+            relative = path[len(prefix):]
+            if relative == ".git" or relative.startswith(".git/"):
+                return
+            require(".git" not in relative.split("/"), "nested Git admin entry in tracked path")
+            tree = checkout["tree"]
+            require(tree != _EMPTY_TREE, "tracked entry under the empty root tree")
+            trees = (tree,)
+            # Only the writer and E change between H and A. All other
+            # declared tracked files and their ancestors must agree.
+            if tree in (source_tree, runner_tree) and relative not in (writer["path"], envelope_path):
+                trees = (source_tree, runner_tree)
+            for tree in trees:
+                for root in roots_by_tree[tree]:
+                    yield root + "/" + relative
+            return
+
+    for path, facts in list(files.items()):
+        for projected in projected_paths(path):
+            regular(projected, **facts)
+    for path in list(directories):
+        directories.update(projected_paths(path))
     directories = [path_key(path) for path in directories]
     _separate_paths(sorted(files))
     for directory in directories:
         require(all(directory != path and not directory.startswith(path + "/") for path in files),
                 "a regular file is required as a directory")
 
-    absent_envelope = source_root + "/" + envelope_path
+    absent_envelopes = [root + "/" + envelope_path for root in roots_by_tree[source_tree]]
     absent_candidate = path_key(parent_prefix + locations["candidateBasename"])
     for path in (*files, *directories):
-        require(path != absent_envelope and not path.startswith(absent_envelope + "/"),
+        require(all(path != absent and not path.startswith(absent + "/") for absent in absent_envelopes),
                 "the source must lack the envelope path")
         require(path != absent_candidate and not path.startswith(absent_candidate + "/"),
                 "existing path at or beneath the required-absent candidate")
@@ -547,12 +673,9 @@ def _validate_descriptors(values, identities, progress):
         "semanticInputs": basis["semanticInputs"], "locations": locations, "inventory": basis["closure"],
     })
     progress.append("closure")
-    checkouts = [{**row, "root": locations["workspace"] + "/" + row["role"]} for row in basis["sources"]]
-    checkouts.append({**{key: runner[key] for key in ("role", "repository", "ref", "commit", "tree")},
-                      "root": locations["runnerRoot"]})
     exact(values["identity"], {
         "schemaVersion": 3, "kind": "R03D5BExecutableFiveIdentityV3",
-        "checkouts": checkouts, "locations": locations, "originalSCommit": _ORIGINAL_S,
+        "checkouts": _checkout_rows(basis), "locations": locations, "originalSCommit": _ORIGINAL_S,
     })
     progress.append("identity")
 
@@ -628,6 +751,8 @@ def validate_authorization(authority, basis):
         keys(evidence["pin"], "gitBlob", "sha256")
         git_id(evidence["pin"]["gitBlob"])
         digest_id(evidence["pin"]["sha256"])
+        require(evidence["pin"]["gitBlob"] != _EMPTY_FILE["gitBlob"],
+                "qualification evidence cannot be empty")
 
     review = authority["review"]
     keys(review, "principal", "channel", "recordId", "repository", "commit", "path")
@@ -677,6 +802,11 @@ def validate_authorization(authority, basis):
 
 
 def _check_publication_order(sources, runner, review, handoff):
+    # Each of these publications declares files in its own root. Other
+    # source roles need not declare any entries in their root trees.
+    require(_EMPTY_TREE not in (sources[0]["tree"], runner["tree"], handoff["tree"]),
+            "source, runner and approval publications require a nonempty root tree")
+
     # H already contains the frozen semantic inputs. A sibling row may
     # supply a root tree for one of the commit identities they reference.
     frozen_input_trees = {row["tree"] for row in sources if row["commit"] in _FROZEN_INPUT_COMMITS}
@@ -812,6 +942,10 @@ def _consistent_git_objects(basis, originals):
         assign(kinds, tree, "tree")
         assign(commit_trees, oid, tree)
 
+    assign(kinds, _EMPTY_TREE, "tree")
+    blob(_EMPTY_FILE["gitBlob"], _EMPTY_FILE["sha256"])
+    for oid, digest in _FROZEN_FILE_SHA256.items():
+        blob(oid, digest)
     for pin in originals.values():
         blob(pin["gitBlob"], pin["sha256"])
     for row in basis["closure"]["runtime"]:
