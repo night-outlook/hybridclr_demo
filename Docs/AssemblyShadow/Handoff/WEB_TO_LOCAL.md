@@ -1,3 +1,26 @@
+# Post-S4 increment 1 ready for independent source review
+
+**Primary verification passed on `3f65920a0750ec746412d51d25fe66521e418947`. Independent review is pending.** The pure verifier authenticates every original byte pin before parsing, reconstructs the declared relationships of four admission records, and returns structural conformance with authority closed. The host and [focused CI job](https://github.com/night-outlook/hybridclr_demo/actions/runs/47026986534/job/143982209854) each passed 28 named methods. The [S4](https://github.com/night-outlook/hybridclr_demo/actions/runs/47026986595/job/143982210068) and [retained](https://github.com/night-outlook/hybridclr_demo/actions/runs/47026986374/job/143982210289) source-host jobs passed 253 and 315 on the same source. All three CI jobs together recorded 596 executions of 557 distinct methods.
+
+[Primary report](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_IMMUTABLE_RECORDS_2026-12-02/PRIMARY_REPORT.md) · [Verification by case](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_IMMUTABLE_RECORDS_2026-12-02/VERIFICATION_STATUS.md) · [Independent review request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_IMMUTABLE_RECORDS_2026-12-02/INDEPENDENT_REVIEW_REQUEST.md)
+
+## [HANDOFF: Primary Implementation -> Independently Review]
+
+Objective: Independently review the immutable record verifier at the tested demo commit below using this evidence publication. The containing documentation commit has the tested source as its sole parent. Its own SHA is resolved externally. All four feature refs use `codex/assembly-shadow-r01b-h1`.
+
+| GitHub repository | Recorded Mac path, physically unverified | Tested source pin |
+|---|---|---|
+| night-outlook/hybridclr_demo | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `3f65920a0750ec746412d51d25fe66521e418947` |
+| night-outlook/hybridclr | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | `c3c232023724cbad565b85e9b2c3beea8ce2789a` |
+| night-outlook/hybridclr_unity | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | `948c0e3b4f8891481301770115e8ba4945eea6de` |
+| night-outlook/il2cpp_plus | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3` |
+
+Read the current AssemblyShadow README, CURRENT_STATUS, the latest design pass appended to LOCAL_VALIDATION, [the increment contract](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_IMMUTABLE_RECORDS_2026-12-02/CONTRACT.md) and [review request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_IMMUTABLE_RECORDS_2026-12-02/INDEPENDENT_REVIEW_REQUEST.md). Review the original pinned bytes, complete source delta, host and Actions transcripts and golden inputs. Award PassPostS4ImmutableAdmissionRecordsSourceOnly or ReturnRequired. Publish INDEPENDENT_REVIEW.md and INDEPENDENT_EVIDENCE.json in the packet and append the verdict to LOCAL_VALIDATION.md. For a material return, include the failing source or original input, stage progression and bounded correction in RETURN_TO_WEB.md. Changes to implementation belong to Primary.
+
+The packet records the plan/adapter/compiler/profile pins and the unchanged three sibling package/native sources. The recorded target is macOS arm64, Unity 2022.3.62f2, IL2CPP Release, diagnostics 2, Low stripping and developer Player. Review uses existing Git and CI evidence. No reviewer project execution, Local run, live authority operation or Unity operation is authorized. Native, Unity and Player operations are NotRun. All eighteen real cells retain NoCoverage. The next increment requires independent acceptance and separate user continuation.
+
+---
+
 # Post-S4 executable dry-admission design ready for independent review
 
 **S4 passed at source scope. The next decision is independent review of the post-S4 design.** Primary proposes a separately versioned executable envelope and external approval record, with serialized one-use claim and dispatch, withdrawal at use and independent physical custody. The first proposed source increment validates immutable records. All twenty cases are planned. Production approval and Local execution remain closed.

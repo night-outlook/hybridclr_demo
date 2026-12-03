@@ -1,3 +1,11 @@
+# Post-S4 increment 1 ready for independent source review
+
+**Primary verification passed on `3f65920a0750ec746412d51d25fe66521e418947`. Independent review is pending.** The pure verifier authenticates every original byte pin before parsing, reconstructs the declared relationships of four admission records, and returns structural conformance with authority closed. The host and [focused CI job](https://github.com/night-outlook/hybridclr_demo/actions/runs/47026986534/job/143982209854) each passed 28 named methods. The [S4](https://github.com/night-outlook/hybridclr_demo/actions/runs/47026986595/job/143982210068) and [retained](https://github.com/night-outlook/hybridclr_demo/actions/runs/47026986374/job/143982210289) source-host jobs passed 253 and 315 on the same source. All three CI jobs together recorded 596 executions of 557 distinct methods.
+
+[Primary report](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_IMMUTABLE_RECORDS_2026-12-02/PRIMARY_REPORT.md) · [Verification by case](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_IMMUTABLE_RECORDS_2026-12-02/VERIFICATION_STATUS.md) · [Independent review request](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_IMMUTABLE_RECORDS_2026-12-02/INDEPENDENT_REVIEW_REQUEST.md)
+
+---
+
 # Post-S4 dry-admission design passed independent source-only review
 
 **PassPostS4ExecutableAdmissionDesignSourceOnly.** A separate user continuation may start increment 1, the pure verifier for immutable admission records. All 20 cases are planned. The controller, approval-ref governance, production HTTPS and physical custody still require evidence at their assigned gates. Local execution remains closed. [Independent review](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/INDEPENDENT_REVIEW.md) · [Machine evidence](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/INDEPENDENT_EVIDENCE.json) · [Local verdict](Handoff/LOCAL_VALIDATION.md#post-s4-executable-dry-admission-independent-design-verdict)

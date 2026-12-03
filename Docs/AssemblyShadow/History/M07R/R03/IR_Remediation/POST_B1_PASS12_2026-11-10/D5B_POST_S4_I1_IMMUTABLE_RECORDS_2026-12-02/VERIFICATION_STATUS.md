@@ -1,0 +1,15 @@
+# Increment 1 verification by design case
+
+This report covers the new pure verifier. The genuine golden fixture contains eight original inputs, including four admission records. Its independently supplied expected facts and external channels are modeled. The module calls no Git transport, imports no candidate code, reads no clock, resolves no Q commit and touches no physical location. The case dispositions below are Primary's findings for the tested source. Independent review owns acceptance.
+
+| Case | Primary source-host disposition | Evidence |
+|---|---|---|
+| M01 | Passed within increment 1 | Normal original-byte chain and fresh report, the archived golden fixture, alternate E serialization with regenerated fixture writer/runner and downstream pins, and a side-effect guard. |
+| M02 | Passed within increment 1 | A mismatching final Git or SHA-256 pin paired with a malformed first input yields zero parser calls. Strict parsing covers invalid UTF-8, duplicate keys, number types, depth, size and node bounds. Per-role non-null fields are replaced with null under fresh original pins. Fields whose declared value is already null are excluded from the substitution count. |
+| M03 | Passed within increment 1 | The exact previously used S4 proposal blob rejects as E. Self/forward fields, publication identity aliases and overlapping approval paths reject. The review does not hash its own publication commit. The final Q commit/tree remain outside the grant bytes. |
+| M04 | Passed within increment 1 | Exact basis, source/runner writer separation, declared consumers, C/I original bytes, destinations, historical layout and Git object consistency. Substituting a repinned child preserves completed predecessor checks. Authenticating a real Git tree or callable stays assigned to increment 2. |
+| M05 | Structural portion passed | Review and decision subjects, expected actor/channel/record identity, scope and issuance/interval shape are checked. A live authenticated principal, validity at release and trusted clock remain unverified. The controller case of positive dispatch confirmation at exclusive expiry remains due in increment 3. |
+| M15 | Structural portion passed | The accepted adapter supplies ten requirements, ten required bindings and eight excluded substitutes. Each inventory is compared exactly. Missing/false evidence or an asserted substitute fails. Decision provenance, claimed history and actual custody remain external obligations. |
+| M06–M14 and M16–M20 | Planned for later increments | No production runner publication, actual controller integration, claim/dispatch/revocation, real HTTPS or physical Mac qualification was performed. Existing successor and retained regressions retain their original test semantics. |
+
+See [the machine evidence](PRIMARY_EVIDENCE.json) for method names, case mapping, input hashes, Git subjects, run identities and transcript hashes. Raw outputs are in [host](HOST_TESTS.log), [increment 1 CI](CI_I1.log), [successor CI](CI_S4.log) and [retained CI](CI_RETAINED.log). The final acceptance decision is described in the [independent source-review request](INDEPENDENT_REVIEW_REQUEST.md).

@@ -1,0 +1,227 @@
+﻿2026-12-03T03:21:18.5368833Z Current runner version: '2.338.2'
+2026-12-03T03:21:18.5394226Z ##[group]Runner Image Provisioner
+2026-12-03T03:21:18.5395150Z Hosted Compute Agent
+2026-12-03T03:21:18.5395740Z Version: 20261111.635
+2026-12-03T03:21:18.5396466Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-03T03:21:18.5397205Z Build Date: 2026-11-11T01:49:01Z
+2026-12-03T03:21:18.5397926Z Worker ID: {ef015f54-ff2b-4d21-9d95-7dd3e9ca62be}
+2026-12-03T03:21:18.5398742Z Region: westus
+2026-12-03T03:21:18.5399279Z Cloud: Azure
+2026-12-03T03:21:18.5400255Z ##[endgroup]
+2026-12-03T03:21:18.5401766Z ##[group]Operating System
+2026-12-03T03:21:18.5402489Z Ubuntu
+2026-12-03T03:21:18.5403088Z 24.04.5
+2026-12-03T03:21:18.5403598Z LTS
+2026-12-03T03:21:18.5404170Z ##[endgroup]
+2026-12-03T03:21:18.5404728Z ##[group]Runner Image
+2026-12-03T03:21:18.5405311Z Image: ubuntu-24.04
+2026-12-03T03:21:18.5406011Z Version: 20261122.23.1
+2026-12-03T03:21:18.5407216Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-03T03:21:18.5408845Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-12-03T03:21:18.5410213Z ##[endgroup]
+2026-12-03T03:21:18.5411524Z ##[group]GITHUB_TOKEN Permissions
+2026-12-03T03:21:18.5414065Z Contents: read
+2026-12-03T03:21:18.5414734Z Metadata: read
+2026-12-03T03:21:18.5415299Z ##[endgroup]
+2026-12-03T03:21:18.5417466Z Secret source: Actions
+2026-12-03T03:21:18.5418422Z Cache mode: write
+2026-12-03T03:21:18.5419207Z Prepare workflow directory
+2026-12-03T03:21:18.5756907Z Prepare all required actions
+2026-12-03T03:21:18.5828002Z Getting action download info
+2026-12-03T03:21:19.0372777Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-03T03:21:19.1802720Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-03T03:21:19.3625005Z Complete job name: immutable-records
+2026-12-03T03:21:19.4500019Z ##[group]Run actions/checkout@v4
+2026-12-03T03:21:19.4500972Z with:
+2026-12-03T03:21:19.4501429Z   persist-credentials: false
+2026-12-03T03:21:19.4501979Z   sparse-checkout-cone-mode: false
+2026-12-03T03:21:19.4504612Z   sparse-checkout: /.github/workflows/r03-d5b-immutable-admission-source-host.yml
+/Tools/AssemblyShadow/R03IR/D5Local/d5b_executable_admission_contract.py
+/Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_admission_contract.py
+/Tools/AssemblyShadow/R03IR/D5Local/Fixtures/d5b_executable_admission_i1_golden.json
+/Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_adapter_v2.json
+
+2026-12-03T03:21:19.4507250Z   repository: night-outlook/hybridclr_demo
+2026-12-03T03:21:19.4511096Z   token: ***
+2026-12-03T03:21:19.4511537Z   ssh-strict: true
+2026-12-03T03:21:19.4511976Z   ssh-user: git
+2026-12-03T03:21:19.4512396Z   clean: true
+2026-12-03T03:21:19.4512805Z   fetch-depth: 1
+2026-12-03T03:21:19.4513227Z   fetch-tags: false
+2026-12-03T03:21:19.4513697Z   show-progress: true
+2026-12-03T03:21:19.4514132Z   lfs: false
+2026-12-03T03:21:19.4514539Z   submodules: false
+2026-12-03T03:21:19.4514986Z   set-safe-directory: true
+2026-12-03T03:21:19.4515496Z   allow-unsafe-pr-checkout: false
+2026-12-03T03:21:19.4516267Z ##[endgroup]
+2026-12-03T03:21:19.7313424Z Syncing repository: night-outlook/hybridclr_demo
+2026-12-03T03:21:19.7315615Z ##[group]Getting Git version info
+2026-12-03T03:21:19.7316619Z Working directory is '/home/runner/work/hybridclr_demo/hybridclr_demo'
+2026-12-03T03:21:19.7318420Z [command]/usr/bin/git version
+2026-12-03T03:21:19.7404307Z git version 2.56.1
+2026-12-03T03:21:19.7427056Z ##[endgroup]
+2026-12-03T03:21:19.7442025Z Temporarily overriding HOME='/home/runner/work/_temp/32f9a18c-59cd-466d-b6b2-4a40675eefab' before making global git config changes
+2026-12-03T03:21:19.7444413Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T03:21:19.7446842Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hybridclr_demo/hybridclr_demo
+2026-12-03T03:21:19.7499127Z Deleting the contents of '/home/runner/work/hybridclr_demo/hybridclr_demo'
+2026-12-03T03:21:19.7504502Z ##[group]Initializing the repository
+2026-12-03T03:21:19.7508358Z [command]/usr/bin/git init /home/runner/work/hybridclr_demo/hybridclr_demo
+2026-12-03T03:21:19.7624368Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-03T03:21:19.7626192Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-03T03:21:19.7628040Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-03T03:21:19.7629418Z hint: call:
+2026-12-03T03:21:19.7630440Z hint:
+2026-12-03T03:21:19.7631558Z hint: 	git config --global init.defaultBranch <name>
+2026-12-03T03:21:19.7632767Z hint:
+2026-12-03T03:21:19.7633852Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-03T03:21:19.7635616Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-03T03:21:19.7637143Z hint:
+2026-12-03T03:21:19.7638035Z hint: 	git branch -m <name>
+2026-12-03T03:21:19.7639089Z hint:
+2026-12-03T03:21:19.7640568Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-03T03:21:19.7649431Z Initialized empty Git repository in /home/runner/work/hybridclr_demo/hybridclr_demo/.git/
+2026-12-03T03:21:19.7664126Z [command]/usr/bin/git remote add origin https://github.com/night-outlook/hybridclr_demo
+2026-12-03T03:21:19.7753025Z ##[endgroup]
+2026-12-03T03:21:19.7754443Z ##[group]Disabling automatic garbage collection
+2026-12-03T03:21:19.7757248Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-03T03:21:19.7810268Z ##[endgroup]
+2026-12-03T03:21:19.7811028Z ##[group]Setting up auth
+2026-12-03T03:21:19.7819839Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T03:21:19.7858835Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T03:21:19.8300089Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T03:21:19.8352929Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T03:21:19.8631021Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T03:21:19.8666027Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T03:21:19.8908909Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-03T03:21:19.8961220Z ##[endgroup]
+2026-12-03T03:21:19.8974014Z ##[group]Fetching the repository
+2026-12-03T03:21:19.8976051Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +3f65920a0750ec746412d51d25fe66521e418947:refs/remotes/origin/codex/assembly-shadow-r01b-h1
+2026-12-03T03:21:20.7086844Z From https://github.com/night-outlook/hybridclr_demo
+2026-12-03T03:21:20.7090031Z  * [new ref]           3f65920a0750ec746412d51d25fe66521e418947 -> origin/codex/assembly-shadow-r01b-h1
+2026-12-03T03:21:20.7095596Z ##[endgroup]
+2026-12-03T03:21:20.7097780Z ##[group]Determining the checkout info
+2026-12-03T03:21:20.7100302Z ##[endgroup]
+2026-12-03T03:21:20.7102555Z ##[group]Setting up sparse checkout
+2026-12-03T03:21:20.7104517Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-03T03:21:20.7161734Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-03T03:21:20.7192840Z .git/info/sparse-checkout
+2026-12-03T03:21:20.7202644Z ##[endgroup]
+2026-12-03T03:21:20.7204206Z ##[group]Checking out the ref
+2026-12-03T03:21:20.7215427Z [command]/usr/bin/git checkout --progress --force -B codex/assembly-shadow-r01b-h1 refs/remotes/origin/codex/assembly-shadow-r01b-h1
+2026-12-03T03:21:21.5733786Z Switched to a new branch 'codex/assembly-shadow-r01b-h1'
+2026-12-03T03:21:21.5742050Z branch 'codex/assembly-shadow-r01b-h1' set up to track 'origin/codex/assembly-shadow-r01b-h1'.
+2026-12-03T03:21:21.5806653Z ##[endgroup]
+2026-12-03T03:21:21.5861265Z [command]/usr/bin/git log -1 --format=%H
+2026-12-03T03:21:21.5896881Z 3f65920a0750ec746412d51d25fe66521e418947
+2026-12-03T03:21:21.5908678Z ##[group]Removing auth
+2026-12-03T03:21:21.5913331Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T03:21:21.5955265Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T03:21:21.6727191Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T03:21:21.6768899Z http.https://github.com/.extraheader
+2026-12-03T03:21:21.6777838Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-03T03:21:21.6819698Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T03:21:21.7575764Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T03:21:21.7620014Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T03:21:21.8378820Z ##[endgroup]
+2026-12-03T03:21:21.8645858Z ##[group]Run actions/setup-python@v5
+2026-12-03T03:21:21.8646257Z with:
+2026-12-03T03:21:21.8646535Z   python-version: 3.11
+2026-12-03T03:21:21.8646843Z   check-latest: false
+2026-12-03T03:21:21.8649341Z   token: ***
+2026-12-03T03:21:21.8649829Z   update-environment: true
+2026-12-03T03:21:21.8650143Z   allow-prereleases: false
+2026-12-03T03:21:21.8650447Z   freethreaded: false
+2026-12-03T03:21:21.8650706Z ##[endgroup]
+2026-12-03T03:21:22.0056996Z ##[group]Installed versions
+2026-12-03T03:21:22.0193168Z (node:2451) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T03:21:22.0194542Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T03:21:22.0195369Z Successfully set up CPython (3.11.18)
+2026-12-03T03:21:22.0196294Z ##[endgroup]
+2026-12-03T03:21:22.0450659Z ##[group]Run set -euo pipefail
+2026-12-03T03:21:22.0451180Z [36;1mset -euo pipefail[0m
+2026-12-03T03:21:22.0451564Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-03T03:21:22.0451952Z [36;1mgit rev-parse HEAD HEAD^{tree}[0m
+2026-12-03T03:21:22.0452283Z [36;1mgit diff --exit-code[0m
+2026-12-03T03:21:22.0452667Z [36;1mtest -z "$(git status --porcelain=v1 --untracked-files=all)"[0m
+2026-12-03T03:21:22.0453105Z [36;1mcd Tools/AssemblyShadow/R03IR/D5Local[0m
+2026-12-03T03:21:22.0453981Z [36;1mfor path in d5b_executable_admission_contract.py test_d5b_executable_admission_contract.py Fixtures/d5b_executable_admission_i1_golden.json d5b_plan_authority_adapter_v2.json; do[0m
+2026-12-03T03:21:22.0454913Z [36;1m  echo "$path $(git hash-object "$path") $(sha256sum "$path")"[0m
+2026-12-03T03:21:22.0455325Z [36;1mdone[0m
+2026-12-03T03:21:22.0455875Z [36;1mtest "$(git hash-object d5b_plan_authority_adapter_v2.json)" = 109b79368e6a4924e1f2c4bd70e8e35112c0b2eb[0m
+2026-12-03T03:21:22.0539083Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-03T03:21:22.0539905Z env:
+2026-12-03T03:21:22.0540430Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T03:21:22.0541242Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T03:21:22.0542048Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T03:21:22.0542796Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T03:21:22.0543544Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T03:21:22.0544501Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T03:21:22.0545031Z ##[endgroup]
+2026-12-03T03:21:22.0700565Z 3f65920a0750ec746412d51d25fe66521e418947
+2026-12-03T03:21:22.7991327Z 950a53b5c5cba554987fabd4f4933c37738b5e42
+2026-12-03T03:21:22.7993067Z d5b_executable_admission_contract.py 18374869eaacbdd3575c0da98ab2484c941e98c6 b85871b887431fd191f2d30c3319ee6cd1f59f3df56125329a7627ddbfa95c74  d5b_executable_admission_contract.py
+2026-12-03T03:21:22.8028840Z test_d5b_executable_admission_contract.py ec90318e12ff55f3d265052d1cd2c6e42af1ce8a 1d14b0f47760619e9126fcec03938ad23633a1a4753888fd443caae9fbed9c0e  test_d5b_executable_admission_contract.py
+2026-12-03T03:21:22.8064235Z Fixtures/d5b_executable_admission_i1_golden.json d66f7ea83a1b9188741ada99051d28bcd60b8573 54759bc6aea5416f44d06c9ddd984a53db90c77ea68d754a49e053f36917fb20  Fixtures/d5b_executable_admission_i1_golden.json
+2026-12-03T03:21:22.8097853Z d5b_plan_authority_adapter_v2.json 109b79368e6a4924e1f2c4bd70e8e35112c0b2eb 5d503e64bc0cf04e67ee2bdefd18cc3ae24a66bcdcebf7114b2191ee7f456ad8  d5b_plan_authority_adapter_v2.json
+2026-12-03T03:21:22.8187582Z ##[group]Run python3 -I -S -B Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_admission_contract.py -v
+2026-12-03T03:21:22.8188433Z [36;1mpython3 -I -S -B Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_admission_contract.py -v[0m
+2026-12-03T03:21:22.8234425Z shell: /usr/bin/bash -e {0}
+2026-12-03T03:21:22.8234697Z env:
+2026-12-03T03:21:22.8234976Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T03:21:22.8235457Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-03T03:21:22.8235926Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T03:21:22.8236332Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T03:21:22.8236735Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-03T03:21:22.8237168Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-03T03:21:22.8237518Z ##[endgroup]
+2026-12-03T03:21:23.2568558Z test_archived_originals_pins_and_builder_match (__main__.GoldenAdmissionFixture.test_archived_originals_pins_and_builder_match) ... ok
+2026-12-03T03:21:26.6275927Z test_m02_null_substitution_at_each_nonnull_golden_field (__main__.GoldenAdmissionFixture.test_m02_null_substitution_at_each_nonnull_golden_field) ... ok
+2026-12-03T03:21:26.6461970Z test_m04_contradictory_git_object_types_trees_and_digest_pairs (__main__.GoldenAdmissionFixture.test_m04_contradictory_git_object_types_trees_and_digest_pairs) ... ok
+2026-12-03T03:21:26.6508512Z test_m01_originals_validate_with_every_authority_gate_closed (__main__.ImmutableAdmissionContractTests.test_m01_originals_validate_with_every_authority_gate_closed) ... ok
+2026-12-03T03:21:26.6597737Z test_m01_public_api_has_no_observed_filesystem_transport_or_time_calls (__main__.ImmutableAdmissionContractTests.test_m01_public_api_has_no_observed_filesystem_transport_or_time_calls) ... ok
+2026-12-03T03:21:26.6893220Z test_m01_whitespace_requires_new_external_pin_and_downstream_originals (__main__.ImmutableAdmissionContractTests.test_m01_whitespace_requires_new_external_pin_and_downstream_originals) ... ok
+2026-12-03T03:21:26.8417895Z test_m02_byte_limit_before_decode_and_inclusive_maximum (__main__.ImmutableAdmissionContractTests.test_m02_byte_limit_before_decode_and_inclusive_maximum) ... ok
+2026-12-03T03:21:26.8905253Z test_m02_exact_schemas_reject_unknown_and_missing_fields_in_every_role (__main__.ImmutableAdmissionContractTests.test_m02_exact_schemas_reject_unknown_and_missing_fields_in_every_role) ... ok
+2026-12-03T03:21:26.8919950Z test_m02_late_pin_failure_prevents_any_parser_call (__main__.ImmutableAdmissionContractTests.test_m02_late_pin_failure_prevents_any_parser_call) ... ok
+2026-12-03T03:21:26.8954515Z test_m02_role_inventory_pin_shapes_and_immutable_byte_inputs (__main__.ImmutableAdmissionContractTests.test_m02_role_inventory_pin_shapes_and_immutable_byte_inputs) ... ok
+2026-12-03T03:21:26.9209048Z test_m02_types_and_semantic_order_still_apply_with_fresh_pins (__main__.ImmutableAdmissionContractTests.test_m02_types_and_semantic_order_still_apply_with_fresh_pins) ... ok
+2026-12-03T03:21:26.9299321Z test_m02_utf8_json_grammar_and_complexity_fail_during_parse (__main__.ImmutableAdmissionContractTests.test_m02_utf8_json_grammar_and_complexity_fail_during_parse) ... ok
+2026-12-03T03:21:26.9347687Z test_m03_external_q_identity_is_outside_the_grant (__main__.ImmutableAdmissionContractTests.test_m03_external_q_identity_is_outside_the_grant) ... ok
+2026-12-03T03:21:26.9609002Z test_m03_future_identities_and_self_review_fields_reject (__main__.ImmutableAdmissionContractTests.test_m03_future_identities_and_self_review_fields_reject) ... ok
+2026-12-03T03:21:26.9654896Z test_m03_genuine_closed_s4_proposal_with_matching_literal (__main__.ImmutableAdmissionContractTests.test_m03_genuine_closed_s4_proposal_with_matching_literal) ... ok
+2026-12-03T03:21:26.9871030Z test_m03_publication_identity_and_handoff_paths_are_separate (__main__.ImmutableAdmissionContractTests.test_m03_publication_identity_and_handoff_paths_are_separate) ... ok
+2026-12-03T03:21:26.9921502Z test_m03_review_publication_commit_first_enters_the_subject (__main__.ImmutableAdmissionContractTests.test_m03_review_publication_commit_first_enters_the_subject) ... ok
+2026-12-03T03:21:27.0030115Z test_m04_data_rows_cannot_own_executable_callables (__main__.ImmutableAdmissionContractTests.test_m04_data_rows_cannot_own_executable_callables) ... ok
+2026-12-03T03:21:27.0286339Z test_m04_four_source_identities_and_writer_are_separately_bound (__main__.ImmutableAdmissionContractTests.test_m04_four_source_identities_and_writer_are_separately_bound) ... ok
+2026-12-03T03:21:27.0587622Z test_m04_independently_repinned_closure_identity_and_subject_substitutions (__main__.ImmutableAdmissionContractTests.test_m04_independently_repinned_closure_identity_and_subject_substitutions) ... ok
+2026-12-03T03:21:27.0634813Z test_m04_named_history_layout_allows_original_s_below_b1_base (__main__.ImmutableAdmissionContractTests.test_m04_named_history_layout_allows_original_s_below_b1_base) ... ok
+2026-12-03T03:21:27.0712124Z test_m04_reconstructed_source_and_approval_refs_must_be_distinct (__main__.ImmutableAdmissionContractTests.test_m04_reconstructed_source_and_approval_refs_must_be_distinct) ... ok
+2026-12-03T03:21:27.0857380Z test_m05_custody_covers_interval_and_has_separate_provenance (__main__.ImmutableAdmissionContractTests.test_m05_custody_covers_interval_and_has_separate_provenance) ... ok
+2026-12-03T03:21:27.0940825Z test_m05_decision_at_start_and_exclusive_end_without_a_trusted_clock (__main__.ImmutableAdmissionContractTests.test_m05_decision_at_start_and_exclusive_end_without_a_trusted_clock) ... ok
+2026-12-03T03:21:27.1296721Z test_m05_decision_is_bound_to_original_subject_actor_channel_and_interval (__main__.ImmutableAdmissionContractTests.test_m05_decision_is_bound_to_original_subject_actor_channel_and_interval) ... ok
+2026-12-03T03:21:27.1386158Z test_m05_positive_decision_from_a_different_reviewed_subject_rejects (__main__.ImmutableAdmissionContractTests.test_m05_positive_decision_from_a_different_reviewed_subject_rejects) ... ok
+2026-12-03T03:21:27.3217338Z test_m15_accepted_adapter_labels_and_absent_or_false_evidence (__main__.ImmutableAdmissionContractTests.test_m15_accepted_adapter_labels_and_absent_or_false_evidence) ... ok
+2026-12-03T03:21:27.3577149Z test_m15_self_asserted_substitutes_cannot_satisfy_a_missing_review (__main__.ImmutableAdmissionContractTests.test_m15_self_asserted_substitutes_cannot_satisfy_a_missing_review) ... ok
+2026-12-03T03:21:27.3578756Z 
+2026-12-03T03:21:27.3579203Z ----------------------------------------------------------------------
+2026-12-03T03:21:27.3580160Z Ran 28 tests in 4.106s
+2026-12-03T03:21:27.3580453Z 
+2026-12-03T03:21:27.3580622Z OK
+2026-12-03T03:21:27.3581712Z I1NullSubstitutions {"basis": 370, "closure": 248, "decision": 17, "envelope": 115, "grant": 32, "identity": 54, "review": 8, "subject": 301}
+2026-12-03T03:21:27.3827280Z Post job cleanup.
+2026-12-03T03:21:27.5036330Z (node:2521) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-03T03:21:27.5037495Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-03T03:21:27.5265238Z Post job cleanup.
+2026-12-03T03:21:27.6250606Z [command]/usr/bin/git version
+2026-12-03T03:21:27.6292602Z git version 2.56.1
+2026-12-03T03:21:27.6338023Z Temporarily overriding HOME='/home/runner/work/_temp/4ded3d3e-11bb-47ae-8c29-3bf3e40f721c' before making global git config changes
+2026-12-03T03:21:27.6339450Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-03T03:21:27.6344493Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hybridclr_demo/hybridclr_demo
+2026-12-03T03:21:27.6389823Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-03T03:21:27.6428060Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-03T03:21:27.7265769Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-03T03:21:27.7310379Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-03T03:21:27.8146688Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-03T03:21:27.8197397Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-03T03:21:27.9124678Z Cleaning up orphan processes
+2026-12-03T03:21:27.9488805Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
