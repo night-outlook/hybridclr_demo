@@ -1,3 +1,9 @@
+# Post-S4 increment 1 accepted at source scope
+
+**PassPostS4ImmutableAdmissionRecordsSourceOnly.** Independent rereview closes I1-R08 and M04 on `a4a689b8841e54df9abbe15a45eae8a76a385339`. All 26 packets match the expected stages, including the genuine `match` writer and the three reserved-target rejections. Local execution is closed. Increment 2 awaits separate user continuation. [Independent review](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_R08_CORRECTION_2026-12-03/INDEPENDENT_REVIEW.md) · [Machine evidence](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_R08_CORRECTION_2026-12-03/INDEPENDENT_EVIDENCE.json) · [Recorded verdict](Handoff/LOCAL_VALIDATION.md#post-s4-i1-r08-independent-rereview)
+
+---
+
 # Post-S4 increment 1 · I1-R08 ready for independent rereview
 
 The three returned names, `None`, `if` and `__debug__`, now reject during independent basis validation after all eight pins and parses, before any upstream structure or record completes. A rebuilt writer using `match` passes with authority closed. All 22 earlier packet outcomes and rejection messages are preserved. Tested source `a4a689b8841e54df9abbe15a45eae8a76a385339`. M04 awaits the independent verdict. [Primary report](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_R08_CORRECTION_2026-12-03/PRIMARY_REPORT.md) · [Exact packet replay](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_R08_CORRECTION_2026-12-03/PACKET_REPLAY.json) · [Independent review request](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_R08_CORRECTION_2026-12-03/INDEPENDENT_REVIEW_REQUEST.md)
