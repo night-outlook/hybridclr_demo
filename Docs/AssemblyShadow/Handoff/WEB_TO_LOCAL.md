@@ -1,3 +1,28 @@
+# Post-S4 increment 2 · Independent source review
+
+## [HANDOFF: Primary Implementation -> Independently Review]
+
+Primary submitted post-S4 increment 2 for independent source review on `d1681ad97019848714dc0c3e2e23ec7643a63589`, tree `6c20da6db2ed320118ae264a384652f03f83bb56`. Both real runner entry paths denied output after consuming the pinned plan and profile. Stable observations matched across five checkouts. The changed plan and incomplete returned trace each stopped at their expected stage. The feature HEAD containing this handoff is the evidence-only sole child of the tested demo commit. Verify its parent and that its entire difference is under `Docs/AssemblyShadow/`. The other three feature heads below are the unchanged package and native pins. The Mac locations are recorded checkout paths and remain physically unverified.
+
+| Repository | Recorded Mac checkout | Branch | Exact tested source |
+|---|---|---|---|
+| night-outlook/hybridclr_demo | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `codex/assembly-shadow-r01b-h1` | `d1681ad97019848714dc0c3e2e23ec7643a63589` |
+| night-outlook/hybridclr | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | `codex/assembly-shadow-r01b-h1` | `c3c232023724cbad565b85e9b2c3beea8ce2789a` |
+| night-outlook/hybridclr_unity | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | `codex/assembly-shadow-r01b-h1` | `948c0e3b4f8891481301770115e8ba4945eea6de` |
+| night-outlook/il2cpp_plus | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | `codex/assembly-shadow-r01b-h1` | `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3` |
+
+Read [the project README](../README.md) first, this entry second, then [current status](../Plan/CURRENT_STATUS.md), the independent I1 pass at `b87e9d60286bcd851cdf3924800faa4677d2b277`, the [increment plan](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/PLAN.md), the [verification matrix](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/VERIFICATION_MATRIX.md) and the increment 2 reports. [Primary report](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I2_RUNNER_PUBLICATION_CLOSURE_2026-12-03/PRIMARY_REPORT.md) · [Machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I2_RUNNER_PUBLICATION_CLOSURE_2026-12-03/PRIMARY_EVIDENCE.json) · [Independent review request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I2_RUNNER_PUBLICATION_CLOSURE_2026-12-03/INDEPENDENT_REVIEW_REQUEST.md)
+
+Inspect the nine new Python files under `Tools/AssemblyShadow/R03IR/D5Local/` and `.github/workflows/r03-d5b-executable-runner-source-host.yml`. The Primary report lists every path and blob. Compare E, the observed two-leaf H/A transform, the closure and identity originals, the actual configuration call traces and the complete AP5 maps in STABLE.json, CHANGED.json and TRUNCATED.json. Cross-check GIT_REPLAY.json, raw host/CI transcripts, and published objects. Expected ref counts are 20, 10 and 10. The late plan change must retain the completed runner and reject during post-identity. The truncated report must reject during the runner stage before post-identity begins.
+
+The five semantic pins, retained literals, original fixture inputs and exact tested trees are in PRIMARY_EVIDENCE.json. The modeled target is macOS arm64, Unity 2022.3.62f2, IL2CPP Release, diagnostics 2, Low stripping and a developer Player. C binds the currently closed runner. A controller, client, physical qualification and final executable authority descriptor belong to later authorized work.
+
+Record the source-only pass or material return in the two independent files under `Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I2_RUNNER_PUBLICATION_CLOSURE_2026-12-03` and append the verdict to LOCAL_VALIDATION.md. For a material issue, update RETURN_TO_WEB.md with the precise object, original input, failed stage and correction. Primary owns implementation fixes. Required review operations are inspection of pushed Git objects and existing evidence. No Local commands, reruns, CI dispatch, Unity operations or Local implementation fixes are assigned.
+
+The disposable demo and runner used real Git, as did the three checkouts of pinned sibling histories. All fixture ref queries used private file remotes. The Unity path contained inert fixture bytes. Production HTTPS through the observer, physical custody and Mac checkout state remain unverified. Native, Unity and Player work remain `NotRun`. All 18 real Player cells retain `NoCoverage`. Production publication, grant, claim, writer dispatch and product output counts are zero. Local execution is closed. Increment 3 requires independent acceptance and separate user continuation.
+
+---
+
 # Post-S4 increment 1 · I1-R08 source rereview
 
 ## [HANDOFF: Primary Implementation -> Independently Review]
