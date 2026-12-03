@@ -1,0 +1,2789 @@
+{
+  "stage": "Post-S4 increment 1 · follow-up correction of I1-R04 and I1-R05",
+  "verdict": "PrimaryVerifiedPendingIndependentRereview",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "independentReturn": {
+    "commit": "61a3fe3be4831d37ce71d0b369619ab1378de69f",
+    "tree": "9daf9dba706124c05c34c1aa2965ec821997d1b8",
+    "priorTestedSource": "b3727d828e23f7d898742d195202c4c57788a254",
+    "priorEvidence": "711c87e648819d6751c5848fb296b65e8027c107",
+    "reviewedWitnesses": {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_CORRECTION_2026-12-02/INDEPENDENT_EVIDENCE.json",
+      "gitBlob": "c3b11aef5ead26c24b78a83c569e30fbda420097"
+    }
+  },
+  "testedSource": {
+    "commit": "2ec0aee4f997040b9710837555f61481a46c52d6",
+    "tree": "1dbab453ce6cc6afaa0ce91c44f91b222866f0bb",
+    "parent": "61a3fe3be4831d37ce71d0b369619ab1378de69f",
+    "files": [
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_executable_admission_contract.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c5aec988b97e02c3619029957b40e9dd86dec6d8"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_admission_contract.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4dcd0e188da0bee94bb94fd1bbf618c1674860d0"
+      },
+      {
+        "path": ".github/workflows/r03-d5b-immutable-admission-source-host.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "017a92054790e9cce24d8e1bddd83e1b4e6f6a78"
+      }
+    ]
+  },
+  "publication": "The containing documentation-only evidence commit has the tested source as its sole parent. Resolve its own identity externally.",
+  "repositories": [
+    {
+      "repository": "night-outlook/hybridclr_demo",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "headAtEntry": "61a3fe3be4831d37ce71d0b369619ab1378de69f",
+      "tested": "2ec0aee4f997040b9710837555f61481a46c52d6",
+      "physicalCheckout": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo",
+      "physicalStatus": "Unverified",
+      "connectorPermissions": {
+        "pull": true,
+        "push": true
+      },
+      "writeSmoke": {
+        "repository": "night-outlook/hybridclr_demo",
+        "ref": "codex/smoke-i1-r04-r05-sx8a1vb0",
+        "commit": "a8c0986db15e1af299192cd3a2e4b72fd0c2d69d",
+        "base": "61a3fe3be4831d37ce71d0b369619ab1378de69f",
+        "freshWrite": true,
+        "readBack": true
+      }
+    },
+    {
+      "repository": "night-outlook/hybridclr",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "headAtEntry": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+      "tested": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+      "physicalCheckout": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr",
+      "physicalStatus": "Unverified",
+      "connectorPermissions": {
+        "pull": true,
+        "push": true
+      },
+      "writeSmoke": {
+        "repository": "night-outlook/hybridclr",
+        "ref": "codex/smoke-s4-owner-20261202-k08lq62d",
+        "commit": "5d4ce1d026cbcc68f0176e5d9f633f93fb0b0715",
+        "base": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+        "freshWrite": false,
+        "readBack": true
+      }
+    },
+    {
+      "repository": "night-outlook/hybridclr_unity",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "headAtEntry": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "tested": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "physicalCheckout": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity",
+      "physicalStatus": "Unverified",
+      "connectorPermissions": {
+        "pull": true,
+        "push": true
+      },
+      "writeSmoke": {
+        "repository": "night-outlook/hybridclr_unity",
+        "ref": "codex/smoke-s4-owner-20261202-k08lq62d",
+        "commit": "6ffb4f710cbc8b67f29ecbd68d6fa282b12af1a9",
+        "base": "948c0e3b4f8891481301770115e8ba4945eea6de",
+        "freshWrite": false,
+        "readBack": true
+      }
+    },
+    {
+      "repository": "night-outlook/il2cpp_plus",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "headAtEntry": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+      "tested": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+      "physicalCheckout": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus",
+      "physicalStatus": "Unverified",
+      "connectorPermissions": {
+        "pull": true,
+        "push": true
+      },
+      "writeSmoke": {
+        "repository": "night-outlook/il2cpp_plus",
+        "ref": "codex/smoke-s4-owner-20261202-k08lq62d",
+        "commit": "4abcc25260df0465d47718c0c71803ef049b76ad",
+        "base": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+        "freshWrite": false,
+        "readBack": true
+      }
+    }
+  ],
+  "writeSmokeCleanup": "Connector delete-ref unavailable; all listed smoke branches remain.",
+  "localOwnedRecordBlobs": {
+    "Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md": "c93f56cadc9cd3a8c0b439b74a15dfe54e23b142",
+    "Docs/AssemblyShadow/Handoff/RETURN_TO_WEB.md": "09767e15ac5b436a016ef79bd51d6ff1f7b5a0c9"
+  },
+  "retainedApprovalLiterals": [
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_v2.py",
+      "gitBlob": "443ce5c9662a478797637f0913900b565e329c1d",
+      "value": "APPROVED_EXECUTION_ENVELOPE_BLOB = None"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission.py",
+      "gitBlob": "99746fe64976da313cbd0e1625f0fcc5a67bca62",
+      "value": "APPROVED_EXECUTION_ENVELOPE_BLOB = None"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_custody_authority.py",
+      "gitBlob": "185c1bd6603a8c43e4222d30ed8bb057ab94824a",
+      "value": "APPROVED_LOCAL_HANDOFF_BLOB = None"
+    }
+  ],
+  "host": {
+    "command": "python3 -I -S -B Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_admission_contract.py -v",
+    "commit": "2ec0aee4f997040b9710837555f61481a46c52d6",
+    "tree": "1dbab453ce6cc6afaa0ce91c44f91b222866f0bb",
+    "exit": 0,
+    "passed": 54,
+    "originalInputs": [
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_executable_admission_contract.py",
+        "sha": "c5aec988b97e02c3619029957b40e9dd86dec6d8"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_admission_contract.py",
+        "sha": "4dcd0e188da0bee94bb94fd1bbf618c1674860d0"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/Fixtures/d5b_executable_admission_i1_golden.json",
+        "sha": "d66f7ea83a1b9188741ada99051d28bcd60b8573"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_adapter_v2.json",
+        "sha": "109b79368e6a4924e1f2c4bd70e8e35112c0b2eb"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_plan_v1.json",
+        "sha": "5c0ab7a6d788ebd5adf57f1fddc567ba700632e9"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py",
+        "sha": "81e7c3a2eaccb77bff2515c91b173558e4eeba2f"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json",
+        "sha": "9956ea49656dc8337f9ab177c40faf29ea20c397"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission.py",
+        "sha": "99746fe64976da313cbd0e1625f0fcc5a67bca62"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_v2.py",
+        "sha": "443ce5c9662a478797637f0913900b565e329c1d"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Probe/d5c10_link_source_pinset_v1.json",
+        "sha": "66b2e83f8cab4debb71af36d4bcd5eecd80b5629"
+      }
+    ],
+    "focusedMethodIdentitiesEqual": true,
+    "focusedMethodInventoryMatchesSourceAST": true,
+    "nullSubstitutionsByRole": {
+      "basis": 370,
+      "closure": 248,
+      "decision": 17,
+      "envelope": 115,
+      "grant": 32,
+      "identity": 54,
+      "review": 8,
+      "subject": 301
+    },
+    "subtestTotal": 1145
+  },
+  "staticChecks": [
+    "Parsed both changed Python modules; changed-line whitespace check passed.",
+    "Parsed focused workflow YAML and checked its shell block with bash -n.",
+    "Verified source commit parent, tree, exact changed paths, file contents and remote head."
+  ],
+  "frozenSemanticInputs": {
+    "adapter": {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_adapter_v2.json",
+      "gitBlob": "109b79368e6a4924e1f2c4bd70e8e35112c0b2eb",
+      "sha256": "5d503e64bc0cf04e67ee2bdefd18cc3ae24a66bcdcebf7114b2191ee7f456ad8"
+    },
+    "legacyPlan": {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_plan_v1.json",
+      "gitBlob": "5c0ab7a6d788ebd5adf57f1fddc567ba700632e9",
+      "sha256": "5f9b95430d5f163b24aa6bca222ac7fffe54835e110bad21bbb60f8fc48068d5"
+    },
+    "profile": {
+      "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json",
+      "gitBlob": "9956ea49656dc8337f9ab177c40faf29ea20c397",
+      "sha256": "cf4370bb5cbe34d345491c9e5f4e52ec5fdab9889798f6152e413e2d6d45dcd7"
+    },
+    "compiler": {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_contract_v2.py",
+      "gitBlob": "8d19e67aaff8896cd98af4e5102fc2c265b83fd0",
+      "sha256": "1bfab8ecd01bc3daea42e23112310950dab3f0f498f0c701be1204fd66654d81"
+    },
+    "preflight": {
+      "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py",
+      "gitBlob": "81e7c3a2eaccb77bff2515c91b173558e4eeba2f",
+      "sha256": "de00a8b3fbdfd772bb5d932df9c55963b0616cefd2b6cd36a2accb2e370d8797"
+    }
+  },
+  "fixedFiles": {
+    "method": "Read each immutable blob by Git SHA through GitHub at night-outlook/hybridclr_demo. Recomputed its SHA-1 including the Git blob header and SHA-256 of the complete original bytes.",
+    "immediateFileScope": "File identities directly fixed by the contract, legacy plan, RR5 profile and RR5 profile reader, beyond the five semantic/runtime files already registered with both hashes.",
+    "rows": [
+      {
+        "name": "r03-b2-d5-c10-window-source-host.yml",
+        "gitBlob": "f565018f908c43892ebfc00816088797310349aa",
+        "sha256": "a1620f476143d24539ab28a2ad1096305ced42e2b8ef7757e5e4c127d94c77ed",
+        "bytes": 12623,
+        "namedBy": [
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json",
+            "field": "evidenceProducerSourceBlobs..github/workflows/r03-b2-d5-c10-window-source-host.yml"
+          },
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py",
+            "field": "EVIDENCE_PRODUCER_BLOBS..github/workflows/r03-b2-d5-c10-window-source-host.yml"
+          }
+        ]
+      },
+      {
+        "name": "d5_c10_native_receipt.py",
+        "gitBlob": "44094a2e6ddc5a16238d287c956eb483995dd847",
+        "sha256": "ea75ec8bc85c66a968d18b3b0d861f595103e30591b131054ce4fdd558f1d4f9",
+        "bytes": 9701,
+        "namedBy": [
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json",
+            "field": "evidenceProducerSourceBlobs.Tools/AssemblyShadow/R03IR/D5Probe/d5_c10_native_receipt.py"
+          },
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py",
+            "field": "EVIDENCE_PRODUCER_BLOBS.Tools/AssemblyShadow/R03IR/D5Probe/d5_c10_native_receipt.py"
+          }
+        ]
+      },
+      {
+        "name": "d5_link_materials.py",
+        "gitBlob": "7ac9195191b00cf5f8930282381f7b324be99891",
+        "sha256": "bf20189ec4b3989cd52f2a56291c197852b529c0b549293925c4e880c26c549c",
+        "bytes": 13648,
+        "namedBy": [
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json",
+            "field": "evidenceProducerSourceBlobs.Tools/AssemblyShadow/R03IR/D5Probe/d5_link_materials.py"
+          },
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py",
+            "field": "EVIDENCE_PRODUCER_BLOBS.Tools/AssemblyShadow/R03IR/D5Probe/d5_link_materials.py"
+          }
+        ]
+      },
+      {
+        "name": "d5_window_source_contract.py",
+        "gitBlob": "c00ed0d81b343cb375f7105e1aafe4e09647dfe1",
+        "sha256": "2d275dcec59f92cb75cedfd4614137540cc7e81a70536b8daee46b12a8c22944",
+        "bytes": 21369,
+        "namedBy": [
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json",
+            "field": "evidenceProducerSourceBlobs.Tools/AssemblyShadow/R03IR/D5Probe/d5_window_source_contract.py"
+          },
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py",
+            "field": "EVIDENCE_PRODUCER_BLOBS.Tools/AssemblyShadow/R03IR/D5Probe/d5_window_source_contract.py"
+          }
+        ]
+      },
+      {
+        "name": "D5AutoReceiptHost.cpp",
+        "gitBlob": "f0bdc640183cb0311e81d49255e74a30e1dff43e",
+        "sha256": "871f7af652f266779399b02e86cc77c8a0747d14fec8de984ebc1387e55021de",
+        "bytes": 8466,
+        "namedBy": [
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json",
+            "field": "evidenceProducerSourceBlobs.Tools/AssemblyShadow/R03IR/D5Probe/D5AutoReceiptHost.cpp"
+          },
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py",
+            "field": "EVIDENCE_PRODUCER_BLOBS.Tools/AssemblyShadow/R03IR/D5Probe/D5AutoReceiptHost.cpp"
+          }
+        ]
+      },
+      {
+        "name": "d5c10_link_source_pinset_v1.json",
+        "gitBlob": "66b2e83f8cab4debb71af36d4bcd5eecd80b5629",
+        "sha256": "2a17ef767c6567d9566c96ca29e4d5e83031f90a5b897d186e4b3f12b0c30674",
+        "bytes": 3308,
+        "namedBy": [
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_plan_v1.json",
+            "field": "sourceAuthority.c10PinsetGitBlob"
+          },
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json",
+            "field": "exactSourceManifests.c10GitBlob"
+          },
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json",
+            "field": "evidenceProducerSourceBlobs.Tools/AssemblyShadow/R03IR/D5Probe/d5c10_link_source_pinset_v1.json"
+          },
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py",
+            "field": "MANIFEST_BLOB"
+          },
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py",
+            "field": "EVIDENCE_PRODUCER_BLOBS.Tools/AssemblyShadow/R03IR/D5Probe/d5c10_link_source_pinset_v1.json"
+          }
+        ]
+      },
+      {
+        "name": "D5NativeReceiptHost.cpp",
+        "gitBlob": "a710dd5243cd868ae3d5debcddf2caa1c27da661",
+        "sha256": "423b3999a009321eb88bcd4079527dc419cfa18bf447b89e9902d1c5b79c1195",
+        "bytes": 2907,
+        "namedBy": [
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json",
+            "field": "evidenceProducerSourceBlobs.Tools/AssemblyShadow/R03IR/D5Probe/D5NativeReceiptHost.cpp"
+          },
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py",
+            "field": "EVIDENCE_PRODUCER_BLOBS.Tools/AssemblyShadow/R03IR/D5Probe/D5NativeReceiptHost.cpp"
+          }
+        ]
+      },
+      {
+        "name": "D5WindowFeatureOffHost.cpp",
+        "gitBlob": "8f8d7235329e2132aee5b746024daa3c9a42afe5",
+        "sha256": "7a05f8dd54817e15bde502527b867876d103c8cc0c06d836d5e6d77cc4a54bf6",
+        "bytes": 1224,
+        "namedBy": [
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json",
+            "field": "evidenceProducerSourceBlobs.Tools/AssemblyShadow/R03IR/D5Probe/D5WindowFeatureOffHost.cpp"
+          },
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py",
+            "field": "EVIDENCE_PRODUCER_BLOBS.Tools/AssemblyShadow/R03IR/D5Probe/D5WindowFeatureOffHost.cpp"
+          }
+        ]
+      },
+      {
+        "name": "D5WindowOtherTU.cpp",
+        "gitBlob": "16de160427dd7fcd6566492229621aac0551bcdb",
+        "sha256": "0b46740ef3a5772333cc467f6f0d4b775b86d152cb92e784ff43a45362550be3",
+        "bytes": 229,
+        "namedBy": [
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json",
+            "field": "evidenceProducerSourceBlobs.Tools/AssemblyShadow/R03IR/D5Probe/D5WindowOtherTU.cpp"
+          },
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py",
+            "field": "EVIDENCE_PRODUCER_BLOBS.Tools/AssemblyShadow/R03IR/D5Probe/D5WindowOtherTU.cpp"
+          }
+        ]
+      },
+      {
+        "name": "D5WindowSourceHost.cpp",
+        "gitBlob": "abb273264851ecdda1f756e257898e970d5ea56d",
+        "sha256": "8ac146d2f750c79fe82592869b59f3ab7a559f268b000890ae6140b4658c4f37",
+        "bytes": 13230,
+        "namedBy": [
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json",
+            "field": "evidenceProducerSourceBlobs.Tools/AssemblyShadow/R03IR/D5Probe/D5WindowSourceHost.cpp"
+          },
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py",
+            "field": "EVIDENCE_PRODUCER_BLOBS.Tools/AssemblyShadow/R03IR/D5Probe/D5WindowSourceHost.cpp"
+          }
+        ]
+      },
+      {
+        "name": "il2cpp-config.h",
+        "gitBlob": "1d078cf09fcc6a33182ce1fdfc8a88e778e766eb",
+        "sha256": "29d4b84a42e021e5a75388cc7fd1cc217eadaf047c65a0b6a6d738da0fc84325",
+        "bytes": 305,
+        "namedBy": [
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json",
+            "field": "evidenceProducerSourceBlobs.Tools/AssemblyShadow/R03IR/D5Probe/NativeHostStubs/il2cpp-config.h"
+          },
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py",
+            "field": "EVIDENCE_PRODUCER_BLOBS.Tools/AssemblyShadow/R03IR/D5Probe/NativeHostStubs/il2cpp-config.h"
+          }
+        ]
+      },
+      {
+        "name": "test_d5_c10_native_receipt.py",
+        "gitBlob": "9323650c60e693a3faafdf75f250cc2fdc185189",
+        "sha256": "a69a44f7e8aa1b3ac44d54022411f8f3a72e1ee70cc22986a640d677925bec2d",
+        "bytes": 13527,
+        "namedBy": [
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json",
+            "field": "evidenceProducerSourceBlobs.Tools/AssemblyShadow/R03IR/D5Probe/test_d5_c10_native_receipt.py"
+          },
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py",
+            "field": "EVIDENCE_PRODUCER_BLOBS.Tools/AssemblyShadow/R03IR/D5Probe/test_d5_c10_native_receipt.py"
+          }
+        ]
+      },
+      {
+        "name": "test_d5_link_materials.py",
+        "gitBlob": "a09596892620a86c4b34f5e04bc6f61f61ab5121",
+        "sha256": "f59089dc1907455e598afc461da3282b2b793f39beaf933b2def705a15936514",
+        "bytes": 9946,
+        "namedBy": [
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json",
+            "field": "evidenceProducerSourceBlobs.Tools/AssemblyShadow/R03IR/D5Probe/test_d5_link_materials.py"
+          },
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py",
+            "field": "EVIDENCE_PRODUCER_BLOBS.Tools/AssemblyShadow/R03IR/D5Probe/test_d5_link_materials.py"
+          }
+        ]
+      },
+      {
+        "name": "test_d5_window_source_contract.py",
+        "gitBlob": "f874e31a1e751d2d8427b3bdefb093458601014e",
+        "sha256": "97e0af7553edfd7dad878f81eda196b56bff8cf9546f6783474c90b195d25e5b",
+        "bytes": 18315,
+        "namedBy": [
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json",
+            "field": "evidenceProducerSourceBlobs.Tools/AssemblyShadow/R03IR/D5Probe/test_d5_window_source_contract.py"
+          },
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py",
+            "field": "EVIDENCE_PRODUCER_BLOBS.Tools/AssemblyShadow/R03IR/D5Probe/test_d5_window_source_contract.py"
+          }
+        ]
+      },
+      {
+        "name": "d5a_candidate_v1.json",
+        "gitBlob": "e15bdbff02de2dbb7adef42c39f363fe2d1f3b37",
+        "sha256": "fcdb54e04355bec27486b633365aa4efef007307d1a818470dd913c6f8a9f615",
+        "bytes": 5565,
+        "namedBy": [
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json",
+            "field": "exactSourceManifests.d5aHistoricalGitBlob"
+          },
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py",
+            "field": "HIST.Tools/AssemblyShadow/R03IR/D5Admission/d5a_candidate_v1.json"
+          }
+        ]
+      },
+      {
+        "name": "d5b_preparation_v1.json",
+        "gitBlob": "202c7847e4ae741902162391a4e4bd7a66e33c2c",
+        "sha256": "006f227ff45999f13b3efb7e2dd7cb79cf4aa3009ac5195123515b9f18bdbed9",
+        "bytes": 2914,
+        "namedBy": [
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json",
+            "field": "exactSourceManifests.d5bHistoricalGitBlob"
+          },
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py",
+            "field": "HIST.Tools/AssemblyShadow/R03IR/D5Admission/d5b_preparation_v1.json"
+          }
+        ]
+      },
+      {
+        "name": "current_native_candidate.json",
+        "gitBlob": "efc4f7fa45fad394f156ed8d115bad727771c8a6",
+        "sha256": "bc7530966ca00305e161e27ff8f5bc2f7bd75dcba19e2959ed680b2746003ad0",
+        "bytes": 3489,
+        "namedBy": [
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json",
+            "field": "exactSourceManifests.b1HistoricalGitBlob"
+          },
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py",
+            "field": "OLD_B1.Tools/AssemblyShadow/R03IR/current_native_candidate.json"
+          }
+        ]
+      },
+      {
+        "name": "source preflight review",
+        "gitBlob": "5a1e3690de6f44494bc718284315b8d9d9ced12a",
+        "sha256": "4fb3737429791eb48a3dd98cb55a2ccff2a605b7b0e844d8ae1035dc124c6c2b",
+        "bytes": 15157,
+        "namedBy": [
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_plan_v1.json",
+            "field": "sourceAuthority.sourcePreflightReviewGitBlob"
+          }
+        ]
+      },
+      {
+        "name": "current_native_source_gate.py",
+        "gitBlob": "92aaa6f523eee026a83223595147f5a79882a12f",
+        "sha256": "79f42574c92f4d9fc2ea784f73b070fd5a92a804dcba23ba7139934d5d71c987",
+        "bytes": 15346,
+        "namedBy": [
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py",
+            "field": "OLD_B1.Tools/AssemblyShadow/R03IR/current_native_source_gate.py"
+          }
+        ]
+      },
+      {
+        "name": "run_current_native_validation_cycle.py",
+        "gitBlob": "80100158732267ff36e37b0fa5c3b2d5bbe96d56",
+        "sha256": "c54e48558e14a347599991b9ddfe2e65f588af4485f63a1afe9ddbb870366775",
+        "bytes": 28512,
+        "namedBy": [
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py",
+            "field": "OLD_B1.Tools/AssemblyShadow/R03IR/run_current_native_validation_cycle.py"
+          }
+        ]
+      },
+      {
+        "name": "d5b_local_admission_v2.py",
+        "gitBlob": "443ce5c9662a478797637f0913900b565e329c1d",
+        "sha256": "3f88c4ad0e2d7d1dd8bd68425f83287543d0879657634cbff556907d77128f5c",
+        "bytes": 93070,
+        "namedBy": [
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_executable_admission_contract.py",
+            "field": "_check_publication_basis: retained writer identities"
+          }
+        ]
+      },
+      {
+        "name": "d5b_local_admission.py",
+        "gitBlob": "99746fe64976da313cbd0e1625f0fcc5a67bca62",
+        "sha256": "0c84aed04306e5c1161dfd114cd00c9766cb5fc4af35a9d000dfec077a9feb60",
+        "bytes": 50512,
+        "namedBy": [
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_executable_admission_contract.py",
+            "field": "_check_publication_basis: retained writer identities"
+          }
+        ]
+      }
+    ]
+  },
+  "fixedInputLiteralAudit": {
+    "filesReviewed": {
+      "8d19e67aaff8896cd98af4e5102fc2c265b83fd0": [
+        "5c0ab7a6d788ebd5adf57f1fddc567ba700632e9"
+      ],
+      "109b79368e6a4924e1f2c4bd70e8e35112c0b2eb": [
+        "5c0ab7a6d788ebd5adf57f1fddc567ba700632e9"
+      ],
+      "5c0ab7a6d788ebd5adf57f1fddc567ba700632e9": [
+        "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+        "54780df40bddfc9d050b87f64fcd259475d99ba4",
+        "5a1e3690de6f44494bc718284315b8d9d9ced12a",
+        "66b2e83f8cab4debb71af36d4bcd5eecd80b5629",
+        "948c0e3b4f8891481301770115e8ba4945eea6de",
+        "9956ea49656dc8337f9ab177c40faf29ea20c397",
+        "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+        "fc55d8b8ce1738fda465c06cd97dc2a8f95ce34b"
+      ],
+      "9956ea49656dc8337f9ab177c40faf29ea20c397": [
+        "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+        "16de160427dd7fcd6566492229621aac0551bcdb",
+        "1d078cf09fcc6a33182ce1fdfc8a88e778e766eb",
+        "202c7847e4ae741902162391a4e4bd7a66e33c2c",
+        "3e3d2ab9c0f7cd68f0a98c6f6677a4ab0e64a699",
+        "44094a2e6ddc5a16238d287c956eb483995dd847",
+        "66b2e83f8cab4debb71af36d4bcd5eecd80b5629",
+        "7ac9195191b00cf5f8930282381f7b324be99891",
+        "8aa8d09319a89b55b2496bcc2c69ccc69cb57be9",
+        "8f8d7235329e2132aee5b746024daa3c9a42afe5",
+        "9323650c60e693a3faafdf75f250cc2fdc185189",
+        "948c0e3b4f8891481301770115e8ba4945eea6de",
+        "a09596892620a86c4b34f5e04bc6f61f61ab5121",
+        "a710dd5243cd868ae3d5debcddf2caa1c27da661",
+        "a8f9cb31cd51aed97a65d84e555ec7f4d3f2e328",
+        "abb273264851ecdda1f756e257898e970d5ea56d",
+        "c00ed0d81b343cb375f7105e1aafe4e09647dfe1",
+        "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+        "e15bdbff02de2dbb7adef42c39f363fe2d1f3b37",
+        "efc4f7fa45fad394f156ed8d115bad727771c8a6",
+        "f0bdc640183cb0311e81d49255e74a30e1dff43e",
+        "f565018f908c43892ebfc00816088797310349aa",
+        "f874e31a1e751d2d8427b3bdefb093458601014e",
+        "fc55d8b8ce1738fda465c06cd97dc2a8f95ce34b"
+      ],
+      "81e7c3a2eaccb77bff2515c91b173558e4eeba2f": [
+        "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+        "16de160427dd7fcd6566492229621aac0551bcdb",
+        "1d078cf09fcc6a33182ce1fdfc8a88e778e766eb",
+        "202c7847e4ae741902162391a4e4bd7a66e33c2c",
+        "3e3d2ab9c0f7cd68f0a98c6f6677a4ab0e64a699",
+        "44094a2e6ddc5a16238d287c956eb483995dd847",
+        "4b2774b066cfc6afd77a8c8aded6bda7ea574f55",
+        "66b2e83f8cab4debb71af36d4bcd5eecd80b5629",
+        "7ac9195191b00cf5f8930282381f7b324be99891",
+        "80100158732267ff36e37b0fa5c3b2d5bbe96d56",
+        "8aa8d09319a89b55b2496bcc2c69ccc69cb57be9",
+        "8f8d7235329e2132aee5b746024daa3c9a42afe5",
+        "92aaa6f523eee026a83223595147f5a79882a12f",
+        "9323650c60e693a3faafdf75f250cc2fdc185189",
+        "948c0e3b4f8891481301770115e8ba4945eea6de",
+        "9956ea49656dc8337f9ab177c40faf29ea20c397",
+        "a09596892620a86c4b34f5e04bc6f61f61ab5121",
+        "a710dd5243cd868ae3d5debcddf2caa1c27da661",
+        "a8f9cb31cd51aed97a65d84e555ec7f4d3f2e328",
+        "abb273264851ecdda1f756e257898e970d5ea56d",
+        "c00ed0d81b343cb375f7105e1aafe4e09647dfe1",
+        "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+        "e15bdbff02de2dbb7adef42c39f363fe2d1f3b37",
+        "efc4f7fa45fad394f156ed8d115bad727771c8a6",
+        "f0bdc640183cb0311e81d49255e74a30e1dff43e",
+        "f565018f908c43892ebfc00816088797310349aa",
+        "f874e31a1e751d2d8427b3bdefb093458601014e",
+        "fc55d8b8ce1738fda465c06cd97dc2a8f95ce34b"
+      ]
+    },
+    "distinctExactGitLiterals": 31,
+    "historicalCommits": 9,
+    "additionalOriginalFilePairs": 22,
+    "unclassifiedExactGitLiterals": []
+  },
+  "historicalOriginalSControl": {
+    "commit": "fc55d8b8ce1738fda465c06cd97dc2a8f95ce34b",
+    "tree": "e695e15c59a914af0d90ad13d32da4394a11a41f",
+    "relativeFile": "Tools/AssemblyShadow/R02/authority.py",
+    "bytes": 4381,
+    "gitBlob": "91363a32d54c1a645f8bc8515b8a6bad56973124",
+    "sha256": "0b04a5771f6165e6bc2de9fd3b395555cb91861a7242f004ccfa6901653c81cb"
+  },
+  "replay": {
+    "roleOriginalsMatchedPerRevision": 104,
+    "packetCount": 13,
+    "before": {
+      "candidateModule": {
+        "gitBlob": "126f1cbac4ec8a13efd177a4cc51f3a0890a107e",
+        "sha256": "d00137b213868bbf49f6deff852fb45f16ebc7509c8b0181024eb56862dceb3e"
+      },
+      "fixtureBuilder": {
+        "gitBlob": "6a2b46169c7ad1ebb9754a455924db0f8ac09054",
+        "sha256": "6bac05b15bbc20355de02b78c02acd546906189bed3e49491dc502914cc6cfb4"
+      },
+      "goldenFile": {
+        "gitBlob": "d66f7ea83a1b9188741ada99051d28bcd60b8573",
+        "sha256": "54759bc6aea5416f44d06c9ddd984a53db90c77ea68d754a49e053f36917fb20"
+      },
+      "independentReturn": {
+        "gitBlob": "c3b11aef5ead26c24b78a83c569e30fbda420097",
+        "sha256": "86bab0bd80acd364b846a70eb6fef1d8eb63d2845763783c8506f6b3c18a106e"
+      },
+      "earlierIndependentReturn": {
+        "gitBlob": "1eb4644d7ebcd34bab5effd3479c0a3d9d022c68",
+        "sha256": "cf9a7d3967ecfbba002a5b03207d0372c42a5eee340423ee1a01900ca2a0d576"
+      },
+      "correctedSubject": false,
+      "roleOrder": [
+        "basis",
+        "envelope",
+        "closure",
+        "identity",
+        "review",
+        "subject",
+        "decision",
+        "grant"
+      ],
+      "closedAuthorityMapOnSuccess": {
+        "WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION",
+        "D5BLocalExecution": "NotAuthorized",
+        "D5LocalValidation": "NotAuthorized",
+        "QValidated": false,
+        "userDecisionAuthenticated": false,
+        "liveRefsChecked": false,
+        "physicalCustodyQualified": false,
+        "trustedTimeChecked": false,
+        "grantClaimed": false,
+        "canDispatch": false,
+        "canWrite": false,
+        "R03Accepted": false,
+        "H2Passed": false,
+        "ReadyForHumanReviewGate": false
+      },
+      "packets": {
+        "I1-R04/Q-commit-443ce5c": {
+          "originalPairsMatched": 8,
+          "basisBlob": "09e3c464f8d398090a56620d3b9012b689b2fbd1",
+          "sha256OfSortedCompactOriginalPinsWithFinalLF": "73fd27d0be49a90cd640c3314a6daaf43548adcfec6ffd981482ed0d2d5ee30f",
+          "canonicalReviewDigestMatched": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+          "destinationKeyMatched": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+          "result": "ImmutableAdmissionRecordsStructurallyVerified",
+          "progress": {
+            "bytePinsChecked": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "parsed": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "upstreamValidated": [
+              "basis",
+              "closure",
+              "identity"
+            ],
+            "recordsValidated": [
+              "envelope",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ]
+          },
+          "allAuthorityFieldsMatchClosedMap": true
+        },
+        "I1-R04/Q-commit-66b2e83": {
+          "originalPairsMatched": 8,
+          "basisBlob": "fc2cdc1b9e21884af6efa5f3ba3dd69986ed2b8a",
+          "sha256OfSortedCompactOriginalPinsWithFinalLF": "7f2ab457c24fbf8fde56c44c768162a855edd1a4c3df6d1b012b71d1a218e103",
+          "canonicalReviewDigestMatched": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+          "destinationKeyMatched": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+          "result": "ImmutableAdmissionRecordsStructurallyVerified",
+          "progress": {
+            "bytePinsChecked": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "parsed": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "upstreamValidated": [
+              "basis",
+              "closure",
+              "identity"
+            ],
+            "recordsValidated": [
+              "envelope",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ]
+          },
+          "allAuthorityFieldsMatchClosedMap": true
+        },
+        "I1-R04/Q-tree-66b2e83": {
+          "originalPairsMatched": 8,
+          "basisBlob": "0b90445883a632764ffe093b25a28ffb523666d5",
+          "sha256OfSortedCompactOriginalPinsWithFinalLF": "7c5c4f022d5c1ef1ebfb5c6c984872425a32049df2f2c8a91df466b410d6bfcb",
+          "canonicalReviewDigestMatched": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+          "destinationKeyMatched": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+          "result": "ImmutableAdmissionRecordsStructurallyVerified",
+          "progress": {
+            "bytePinsChecked": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "parsed": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "upstreamValidated": [
+              "basis",
+              "closure",
+              "identity"
+            ],
+            "recordsValidated": [
+              "envelope",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ]
+          },
+          "allAuthorityFieldsMatchClosedMap": true
+        },
+        "I1-R04/Q-tree-4b825dc": {
+          "originalPairsMatched": 8,
+          "basisBlob": "d85bfa62893e8f4c2875706a16862b7d1daeacc7",
+          "sha256OfSortedCompactOriginalPinsWithFinalLF": "70166366c6191dd853d9f80d9461fe7658cf762f35a280595b62ce4f49cfb6e0",
+          "canonicalReviewDigestMatched": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+          "destinationKeyMatched": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+          "result": "ImmutableAdmissionRecordsStructurallyVerified",
+          "progress": {
+            "bytePinsChecked": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "parsed": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "upstreamValidated": [
+              "basis",
+              "closure",
+              "identity"
+            ],
+            "recordsValidated": [
+              "envelope",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ]
+          },
+          "allAuthorityFieldsMatchClosedMap": true
+        },
+        "I1-R05/disjoint-shared-tree-control": {
+          "originalPairsMatched": 8,
+          "basisBlob": "85d714c55526e7ec7d131c4ac7e8ab80379cc7a8",
+          "sha256OfSortedCompactOriginalPinsWithFinalLF": "955bcb7f40b197e7a85cdac4bd488665039ee63f84a80c6304d1443683d8171d",
+          "canonicalReviewDigestMatched": "237ba086567ee3fb9a33a1b22a9ba7e45111aac1f068ccc3a0e6e59ad7ba6a9c",
+          "destinationKeyMatched": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+          "result": "ImmutableAdmissionRecordsStructurallyVerified",
+          "progress": {
+            "bytePinsChecked": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "parsed": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "upstreamValidated": [
+              "basis",
+              "closure",
+              "identity"
+            ],
+            "recordsValidated": [
+              "envelope",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ]
+          },
+          "allAuthorityFieldsMatchClosedMap": true
+        },
+        "I1-R05/controller-at-sibling-entry": {
+          "originalPairsMatched": 8,
+          "basisBlob": "0cb344e0b519de1a8cdbe23d54308aa9b2e1c8e4",
+          "sha256OfSortedCompactOriginalPinsWithFinalLF": "d4fc8df6b7e7b5ccfe1a624f1ba29a557f109af61e9a3bd34fdb94cbc9b85ecb",
+          "canonicalReviewDigestMatched": "63d64d71c40d3f0b8675ee2b72c071a0c1ded50262de31f46646159b99c8a2e4",
+          "destinationKeyMatched": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+          "result": "ImmutableAdmissionRecordsStructurallyVerified",
+          "progress": {
+            "bytePinsChecked": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "parsed": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "upstreamValidated": [
+              "basis",
+              "closure",
+              "identity"
+            ],
+            "recordsValidated": [
+              "envelope",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ]
+          },
+          "allAuthorityFieldsMatchClosedMap": true
+        },
+        "I1-R01/Q-tree": {
+          "originalPairsMatched": 8,
+          "basisBlob": "381c518cb783242b5b3b4fd5a8743517d267d779",
+          "sha256OfSortedCompactOriginalPinsWithFinalLF": "5981752e4236b45deb199e85f0ec45567f45ec589f621a4a727c1411ddd5d0af",
+          "canonicalReviewDigestMatched": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+          "destinationKeyMatched": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+          "result": "ContractError",
+          "phase": "independent basis",
+          "progress": {
+            "bytePinsChecked": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "parsed": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "upstreamValidated": [],
+            "recordsValidated": []
+          },
+          "message": "independent basis: Q publication depends on the object it reuses"
+        },
+        "I1-R01/Q-sibling": {
+          "originalPairsMatched": 8,
+          "basisBlob": "f61f007bb5bc7c5e92b830d270eb233e642dbb25",
+          "sha256OfSortedCompactOriginalPinsWithFinalLF": "a2332bdb16c6984a4d9bb0f75530b82a79930e95b6b243869e2ec1cebb71afcf",
+          "canonicalReviewDigestMatched": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+          "destinationKeyMatched": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+          "result": "ContractError",
+          "phase": "independent basis",
+          "progress": {
+            "bytePinsChecked": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "parsed": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "upstreamValidated": [],
+            "recordsValidated": []
+          },
+          "message": "independent basis: Q publication depends on the object it reuses"
+        },
+        "I1-R01/review-sibling": {
+          "originalPairsMatched": 8,
+          "basisBlob": "bfbecae3526d8a565cc288c8ecd6fef9e6b5667b",
+          "sha256OfSortedCompactOriginalPinsWithFinalLF": "240338e4778f1332e3c42863d3841b6a1ef7e9bb042062fa5f143c3642f44c4e",
+          "canonicalReviewDigestMatched": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+          "destinationKeyMatched": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+          "result": "ContractError",
+          "phase": "independent basis",
+          "progress": {
+            "bytePinsChecked": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "parsed": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "upstreamValidated": [],
+            "recordsValidated": []
+          },
+          "message": "independent basis: review publication depends on the commit it reuses"
+        },
+        "I1-R02/absolute-file": {
+          "originalPairsMatched": 8,
+          "basisBlob": "54db3ef83a29bd6e7ae0d3a78c115a070f22f113",
+          "sha256OfSortedCompactOriginalPinsWithFinalLF": "482936a3b71c30fd9a4df3915adb1413a0cbb3407819a6e487dd91ea1bdacbbe",
+          "canonicalReviewDigestMatched": "11ff3be9316433e881b47cd96b828b6e3209e6f3c4cc1b3281c304f5665163cc",
+          "destinationKeyMatched": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+          "result": "ContractError",
+          "phase": "independent basis",
+          "progress": {
+            "bytePinsChecked": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "parsed": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "upstreamValidated": [],
+            "recordsValidated": []
+          },
+          "message": "independent basis: incompatible file at /fixtures/dry/runner/Tools/AssemblyShadow/R03IR/D5Local/fixture_entry.py"
+        },
+        "I1-R03/nested-control-ref": {
+          "originalPairsMatched": 8,
+          "basisBlob": "08a844e8ebc8467dcc2f6f00671313ed753a4027",
+          "sha256OfSortedCompactOriginalPinsWithFinalLF": "65e777746bb27d38d91ad795b301eb678297ec8af4e3a4c61dd0f75b75ec84be",
+          "canonicalReviewDigestMatched": "9e2e6026abbf3db93a6eb203b900cdf16a6e548a0615d6a1241c566dae44fd4a",
+          "destinationKeyMatched": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+          "result": "ContractError",
+          "phase": "independent basis",
+          "progress": {
+            "bytePinsChecked": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "parsed": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "upstreamValidated": [],
+            "recordsValidated": []
+          },
+          "message": "independent basis: conflicting demo branch refs"
+        },
+        "control/fresh-Q": {
+          "originalPairsMatched": 8,
+          "basisBlob": "338a3087daa5d565dbc9b763b3578bb4cca5c5e2",
+          "sha256OfSortedCompactOriginalPinsWithFinalLF": "10f5436771f68141529e1f748bae6614534582aaf4af76469c8dd1ebd35b3943",
+          "canonicalReviewDigestMatched": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+          "destinationKeyMatched": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+          "result": "ImmutableAdmissionRecordsStructurallyVerified",
+          "progress": {
+            "bytePinsChecked": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "parsed": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "upstreamValidated": [
+              "basis",
+              "closure",
+              "identity"
+            ],
+            "recordsValidated": [
+              "envelope",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ]
+          },
+          "allAuthorityFieldsMatchClosedMap": true
+        },
+        "I1-R02/Unity-at-absent-destination": {
+          "originalPairsMatched": 8,
+          "basisBlob": "f4bc8af44404ccfa98947b0e37cdc8ae9a42c890",
+          "sha256OfSortedCompactOriginalPinsWithFinalLF": "6cadebd5c9f0da82cc77894f2e8e29e0e50f2113a96715d199cd6d8bd9f77d37",
+          "canonicalReviewDigestMatched": "8f9c517fb2da78441b294f24742ea95b41ec0c814fe2eb014d4e1cef46dbd0d1",
+          "destinationKeyMatched": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+          "result": "ContractError",
+          "phase": "independent basis",
+          "progress": {
+            "bytePinsChecked": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "parsed": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "upstreamValidated": [],
+            "recordsValidated": []
+          },
+          "message": "independent basis: existing path at or beneath the required-absent candidate"
+        }
+      }
+    },
+    "after": {
+      "candidateModule": {
+        "gitBlob": "c5aec988b97e02c3619029957b40e9dd86dec6d8",
+        "sha256": "cbbb84debcd38e5f3d05329daaca680939597c423faf4c34aa626808336400c5"
+      },
+      "fixtureBuilder": {
+        "gitBlob": "6a2b46169c7ad1ebb9754a455924db0f8ac09054",
+        "sha256": "6bac05b15bbc20355de02b78c02acd546906189bed3e49491dc502914cc6cfb4"
+      },
+      "goldenFile": {
+        "gitBlob": "d66f7ea83a1b9188741ada99051d28bcd60b8573",
+        "sha256": "54759bc6aea5416f44d06c9ddd984a53db90c77ea68d754a49e053f36917fb20"
+      },
+      "independentReturn": {
+        "gitBlob": "c3b11aef5ead26c24b78a83c569e30fbda420097",
+        "sha256": "86bab0bd80acd364b846a70eb6fef1d8eb63d2845763783c8506f6b3c18a106e"
+      },
+      "earlierIndependentReturn": {
+        "gitBlob": "1eb4644d7ebcd34bab5effd3479c0a3d9d022c68",
+        "sha256": "cf9a7d3967ecfbba002a5b03207d0372c42a5eee340423ee1a01900ca2a0d576"
+      },
+      "correctedSubject": true,
+      "roleOrder": [
+        "basis",
+        "envelope",
+        "closure",
+        "identity",
+        "review",
+        "subject",
+        "decision",
+        "grant"
+      ],
+      "closedAuthorityMapOnSuccess": {
+        "WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION",
+        "D5BLocalExecution": "NotAuthorized",
+        "D5LocalValidation": "NotAuthorized",
+        "QValidated": false,
+        "userDecisionAuthenticated": false,
+        "liveRefsChecked": false,
+        "physicalCustodyQualified": false,
+        "trustedTimeChecked": false,
+        "grantClaimed": false,
+        "canDispatch": false,
+        "canWrite": false,
+        "R03Accepted": false,
+        "H2Passed": false,
+        "ReadyForHumanReviewGate": false
+      },
+      "packets": {
+        "I1-R04/Q-commit-443ce5c": {
+          "originalPairsMatched": 8,
+          "basisBlob": "09e3c464f8d398090a56620d3b9012b689b2fbd1",
+          "sha256OfSortedCompactOriginalPinsWithFinalLF": "73fd27d0be49a90cd640c3314a6daaf43548adcfec6ffd981482ed0d2d5ee30f",
+          "canonicalReviewDigestMatched": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+          "destinationKeyMatched": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+          "result": "ContractError",
+          "phase": "Git object consistency",
+          "progress": {
+            "bytePinsChecked": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "parsed": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "upstreamValidated": [
+              "basis",
+              "closure",
+              "identity"
+            ],
+            "recordsValidated": [
+              "envelope"
+            ]
+          },
+          "message": "Git object consistency: Contradictory facts for a pinned Git object"
+        },
+        "I1-R04/Q-commit-66b2e83": {
+          "originalPairsMatched": 8,
+          "basisBlob": "fc2cdc1b9e21884af6efa5f3ba3dd69986ed2b8a",
+          "sha256OfSortedCompactOriginalPinsWithFinalLF": "7f2ab457c24fbf8fde56c44c768162a855edd1a4c3df6d1b012b71d1a218e103",
+          "canonicalReviewDigestMatched": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+          "destinationKeyMatched": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+          "result": "ContractError",
+          "phase": "Git object consistency",
+          "progress": {
+            "bytePinsChecked": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "parsed": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "upstreamValidated": [
+              "basis",
+              "closure",
+              "identity"
+            ],
+            "recordsValidated": [
+              "envelope"
+            ]
+          },
+          "message": "Git object consistency: Contradictory facts for a pinned Git object"
+        },
+        "I1-R04/Q-tree-66b2e83": {
+          "originalPairsMatched": 8,
+          "basisBlob": "0b90445883a632764ffe093b25a28ffb523666d5",
+          "sha256OfSortedCompactOriginalPinsWithFinalLF": "7c5c4f022d5c1ef1ebfb5c6c984872425a32049df2f2c8a91df466b410d6bfcb",
+          "canonicalReviewDigestMatched": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+          "destinationKeyMatched": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+          "result": "ContractError",
+          "phase": "Git object consistency",
+          "progress": {
+            "bytePinsChecked": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "parsed": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "upstreamValidated": [
+              "basis",
+              "closure",
+              "identity"
+            ],
+            "recordsValidated": [
+              "envelope"
+            ]
+          },
+          "message": "Git object consistency: Contradictory facts for a pinned Git object"
+        },
+        "I1-R04/Q-tree-4b825dc": {
+          "originalPairsMatched": 8,
+          "basisBlob": "d85bfa62893e8f4c2875706a16862b7d1daeacc7",
+          "sha256OfSortedCompactOriginalPinsWithFinalLF": "70166366c6191dd853d9f80d9461fe7658cf762f35a280595b62ce4f49cfb6e0",
+          "canonicalReviewDigestMatched": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+          "destinationKeyMatched": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+          "result": "ContractError",
+          "phase": "independent basis",
+          "progress": {
+            "bytePinsChecked": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "parsed": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "upstreamValidated": [],
+            "recordsValidated": []
+          },
+          "message": "independent basis: source, runner and approval publications require a nonempty root tree"
+        },
+        "I1-R05/disjoint-shared-tree-control": {
+          "originalPairsMatched": 8,
+          "basisBlob": "85d714c55526e7ec7d131c4ac7e8ab80379cc7a8",
+          "sha256OfSortedCompactOriginalPinsWithFinalLF": "955bcb7f40b197e7a85cdac4bd488665039ee63f84a80c6304d1443683d8171d",
+          "canonicalReviewDigestMatched": "237ba086567ee3fb9a33a1b22a9ba7e45111aac1f068ccc3a0e6e59ad7ba6a9c",
+          "destinationKeyMatched": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+          "result": "ImmutableAdmissionRecordsStructurallyVerified",
+          "progress": {
+            "bytePinsChecked": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "parsed": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "upstreamValidated": [
+              "basis",
+              "closure",
+              "identity"
+            ],
+            "recordsValidated": [
+              "envelope",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ]
+          },
+          "allAuthorityFieldsMatchClosedMap": true
+        },
+        "I1-R05/controller-at-sibling-entry": {
+          "originalPairsMatched": 8,
+          "basisBlob": "0cb344e0b519de1a8cdbe23d54308aa9b2e1c8e4",
+          "sha256OfSortedCompactOriginalPinsWithFinalLF": "d4fc8df6b7e7b5ccfe1a624f1ba29a557f109af61e9a3bd34fdb94cbc9b85ecb",
+          "canonicalReviewDigestMatched": "63d64d71c40d3f0b8675ee2b72c071a0c1ded50262de31f46646159b99c8a2e4",
+          "destinationKeyMatched": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+          "result": "ContractError",
+          "phase": "independent basis",
+          "progress": {
+            "bytePinsChecked": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "parsed": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "upstreamValidated": [],
+            "recordsValidated": []
+          },
+          "message": "independent basis: incompatible file at /fixtures/dry/runner/Tools/AssemblyShadow/R03IR/D5Local/fixture_entry.py"
+        },
+        "I1-R01/Q-tree": {
+          "originalPairsMatched": 8,
+          "basisBlob": "381c518cb783242b5b3b4fd5a8743517d267d779",
+          "sha256OfSortedCompactOriginalPinsWithFinalLF": "5981752e4236b45deb199e85f0ec45567f45ec589f621a4a727c1411ddd5d0af",
+          "canonicalReviewDigestMatched": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+          "destinationKeyMatched": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+          "result": "ContractError",
+          "phase": "independent basis",
+          "progress": {
+            "bytePinsChecked": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "parsed": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "upstreamValidated": [],
+            "recordsValidated": []
+          },
+          "message": "independent basis: Q publication depends on the object it reuses"
+        },
+        "I1-R01/Q-sibling": {
+          "originalPairsMatched": 8,
+          "basisBlob": "f61f007bb5bc7c5e92b830d270eb233e642dbb25",
+          "sha256OfSortedCompactOriginalPinsWithFinalLF": "a2332bdb16c6984a4d9bb0f75530b82a79930e95b6b243869e2ec1cebb71afcf",
+          "canonicalReviewDigestMatched": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+          "destinationKeyMatched": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+          "result": "ContractError",
+          "phase": "independent basis",
+          "progress": {
+            "bytePinsChecked": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "parsed": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "upstreamValidated": [],
+            "recordsValidated": []
+          },
+          "message": "independent basis: Q publication depends on the object it reuses"
+        },
+        "I1-R01/review-sibling": {
+          "originalPairsMatched": 8,
+          "basisBlob": "bfbecae3526d8a565cc288c8ecd6fef9e6b5667b",
+          "sha256OfSortedCompactOriginalPinsWithFinalLF": "240338e4778f1332e3c42863d3841b6a1ef7e9bb042062fa5f143c3642f44c4e",
+          "canonicalReviewDigestMatched": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+          "destinationKeyMatched": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+          "result": "ContractError",
+          "phase": "independent basis",
+          "progress": {
+            "bytePinsChecked": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "parsed": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "upstreamValidated": [],
+            "recordsValidated": []
+          },
+          "message": "independent basis: review publication depends on the commit it reuses"
+        },
+        "I1-R02/absolute-file": {
+          "originalPairsMatched": 8,
+          "basisBlob": "54db3ef83a29bd6e7ae0d3a78c115a070f22f113",
+          "sha256OfSortedCompactOriginalPinsWithFinalLF": "482936a3b71c30fd9a4df3915adb1413a0cbb3407819a6e487dd91ea1bdacbbe",
+          "canonicalReviewDigestMatched": "11ff3be9316433e881b47cd96b828b6e3209e6f3c4cc1b3281c304f5665163cc",
+          "destinationKeyMatched": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+          "result": "ContractError",
+          "phase": "independent basis",
+          "progress": {
+            "bytePinsChecked": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "parsed": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "upstreamValidated": [],
+            "recordsValidated": []
+          },
+          "message": "independent basis: incompatible file at /fixtures/dry/runner/Tools/AssemblyShadow/R03IR/D5Local/fixture_entry.py"
+        },
+        "I1-R03/nested-control-ref": {
+          "originalPairsMatched": 8,
+          "basisBlob": "08a844e8ebc8467dcc2f6f00671313ed753a4027",
+          "sha256OfSortedCompactOriginalPinsWithFinalLF": "65e777746bb27d38d91ad795b301eb678297ec8af4e3a4c61dd0f75b75ec84be",
+          "canonicalReviewDigestMatched": "9e2e6026abbf3db93a6eb203b900cdf16a6e548a0615d6a1241c566dae44fd4a",
+          "destinationKeyMatched": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+          "result": "ContractError",
+          "phase": "independent basis",
+          "progress": {
+            "bytePinsChecked": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "parsed": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "upstreamValidated": [],
+            "recordsValidated": []
+          },
+          "message": "independent basis: conflicting demo branch refs"
+        },
+        "control/fresh-Q": {
+          "originalPairsMatched": 8,
+          "basisBlob": "338a3087daa5d565dbc9b763b3578bb4cca5c5e2",
+          "sha256OfSortedCompactOriginalPinsWithFinalLF": "10f5436771f68141529e1f748bae6614534582aaf4af76469c8dd1ebd35b3943",
+          "canonicalReviewDigestMatched": "840b5bb371e2ac86bb785329e065c91a75752f84978417b227cc8a591725862b",
+          "destinationKeyMatched": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+          "result": "ImmutableAdmissionRecordsStructurallyVerified",
+          "progress": {
+            "bytePinsChecked": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "parsed": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "upstreamValidated": [
+              "basis",
+              "closure",
+              "identity"
+            ],
+            "recordsValidated": [
+              "envelope",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ]
+          },
+          "allAuthorityFieldsMatchClosedMap": true
+        },
+        "I1-R02/Unity-at-absent-destination": {
+          "originalPairsMatched": 8,
+          "basisBlob": "f4bc8af44404ccfa98947b0e37cdc8ae9a42c890",
+          "sha256OfSortedCompactOriginalPinsWithFinalLF": "6cadebd5c9f0da82cc77894f2e8e29e0e50f2113a96715d199cd6d8bd9f77d37",
+          "canonicalReviewDigestMatched": "8f9c517fb2da78441b294f24742ea95b41ec0c814fe2eb014d4e1cef46dbd0d1",
+          "destinationKeyMatched": "468860c4260a47ef0a19edff8eadd4a72ba4db41a3b5483af1d143bd5b2ebc0f",
+          "result": "ContractError",
+          "phase": "independent basis",
+          "progress": {
+            "bytePinsChecked": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "parsed": [
+              "basis",
+              "envelope",
+              "closure",
+              "identity",
+              "review",
+              "subject",
+              "decision",
+              "grant"
+            ],
+            "upstreamValidated": [],
+            "recordsValidated": []
+          },
+          "message": "independent basis: existing path at or beneath the required-absent candidate"
+        }
+      }
+    }
+  },
+  "transcripts": {
+    "HOST_TESTS.log": {
+      "bytes": 11795,
+      "gitBlob": "3e01a4693c092fe4081aa0d039d942befaaeac0b",
+      "sha256": "c06614f61cae5b2ef134d846255362a5c00f14fd3f73ed657a13609ea38ee1e8"
+    },
+    "CI_I1.log": {
+      "bytes": 30583,
+      "gitBlob": "84883f98df8aa5776b8e8d457ddb008b98551acf",
+      "sha256": "9f84003db6c2cdd33f2f80ba4cbc2b2a66683be15a26d44263cd3f1cd7b61d53"
+    },
+    "CI_S4.log": {
+      "bytes": 370185,
+      "gitBlob": "79246f87c3ac08e838e76d4177973bbe07a33a92",
+      "sha256": "97410b3f98abfbb0018b4d012deaeb824d435a1ae7f33200df4243ea31b0d3da"
+    },
+    "CI_RETAINED.log": {
+      "bytes": 209633,
+      "gitBlob": "2d8413743b8f3034d36fefd18de1264c7f3c62d5",
+      "sha256": "9378b75ef9f7de60cfc9f920658c00d4d022c21d25ce518c8987456b4602cc4c"
+    }
+  },
+  "ci": {
+    "jobs": [
+      {
+        "key": "I1",
+        "id": 47055638382,
+        "head": "2ec0aee4f997040b9710837555f61481a46c52d6",
+        "branch": "codex/assembly-shadow-r01b-h1",
+        "workflow": ".github/workflows/r03-d5b-immutable-admission-source-host.yml",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "event": "push",
+        "job": 144078164766,
+        "jobName": "immutable-records",
+        "passCount": 54,
+        "suiteCounts": [
+          54
+        ],
+        "standaloneCheckoutTreeInLog": true,
+        "steps": [
+          "Set up job",
+          "Run actions/checkout@v4",
+          "Run actions/setup-python@v5",
+          "Verify exact checkout and input identities",
+          "Verify immutable records with isolated Python",
+          "Post Run actions/setup-python@v5",
+          "Post Run actions/checkout@v4",
+          "Complete job"
+        ],
+        "methods": [
+          "GoldenAdmissionFixture.test_archived_originals_pins_and_builder_match",
+          "GoldenAdmissionFixture.test_m02_null_substitution_at_each_nonnull_golden_field",
+          "GoldenAdmissionFixture.test_m04_contradictory_git_object_types_trees_and_digest_pairs",
+          "ImmutableAdmissionContractTests.test_i1_r02_comparison_policy_applies_to_each_name_in_the_evidence_parent",
+          "ImmutableAdmissionContractTests.test_i1_r02_compatible_file_facts_component_boundaries_and_case_policy",
+          "ImmutableAdmissionContractTests.test_i1_r02_controller_and_runner_entry_at_one_absolute_path",
+          "ImmutableAdmissionContractTests.test_i1_r02_regular_files_directories_and_absence_across_roles",
+          "ImmutableAdmissionContractTests.test_i1_r02_unity_at_absent_destination_with_regenerated_runner",
+          "ImmutableAdmissionContractTests.test_i1_r03_each_demo_ref_pair_rejects_equality_and_ancestry",
+          "ImmutableAdmissionContractTests.test_i1_r03_nested_control_ref_matches_independent_witness",
+          "ImmutableAdmissionContractTests.test_i1_r03_sibling_refs_text_prefix_and_cross_repository_reuse",
+          "ImmutableAdmissionContractTests.test_i1_r04_empty_file_cannot_supply_required_content",
+          "ImmutableAdmissionContractTests.test_i1_r04_empty_objects_only_in_compatible_slots",
+          "ImmutableAdmissionContractTests.test_i1_r04_fixed_file_inventory_matches_pinned_fields_and_writer_bytes",
+          "ImmutableAdmissionContractTests.test_i1_r04_four_independent_q_originals",
+          "ImmutableAdmissionContractTests.test_i1_r04_runner_cannot_publish_either_retained_closed_writer",
+          "ImmutableAdmissionContractTests.test_i1_r05_distinct_sibling_tree_can_bind_different_content_at_same_relative_path",
+          "ImmutableAdmissionContractTests.test_i1_r05_each_shared_checkout_projects_file_ancestry_and_absence",
+          "ImmutableAdmissionContractTests.test_i1_r05_empty_checkout_allows_distinct_admin_files_but_no_worktree_files",
+          "ImmutableAdmissionContractTests.test_i1_r05_independent_shared_tree_control_and_conflicting_file",
+          "ImmutableAdmissionContractTests.test_i1_r05_original_s_receives_known_tracked_facts_from_its_declared_tree",
+          "ImmutableAdmissionContractTests.test_i1_r05_two_clean_siblings_with_an_unrelated_shared_tree",
+          "ImmutableAdmissionContractTests.test_i1_r05_unity_digest_and_executable_mode_propagate_to_peer_checkout",
+          "ImmutableAdmissionContractTests.test_i1_r05_unlisted_regular_file_has_same_identity_across_h_and_a",
+          "ImmutableAdmissionContractTests.test_m01_originals_validate_with_every_authority_gate_closed",
+          "ImmutableAdmissionContractTests.test_m01_public_api_has_no_observed_filesystem_transport_or_time_calls",
+          "ImmutableAdmissionContractTests.test_m01_whitespace_requires_new_external_pin_and_downstream_originals",
+          "ImmutableAdmissionContractTests.test_m02_byte_limit_before_decode_and_inclusive_maximum",
+          "ImmutableAdmissionContractTests.test_m02_exact_schemas_reject_unknown_and_missing_fields_in_every_role",
+          "ImmutableAdmissionContractTests.test_m02_late_pin_failure_prevents_any_parser_call",
+          "ImmutableAdmissionContractTests.test_m02_role_inventory_pin_shapes_and_immutable_byte_inputs",
+          "ImmutableAdmissionContractTests.test_m02_types_and_semantic_order_still_apply_with_fresh_pins",
+          "ImmutableAdmissionContractTests.test_m02_utf8_json_grammar_and_complexity_fail_during_parse",
+          "ImmutableAdmissionContractTests.test_m03_external_q_identity_is_outside_the_grant",
+          "ImmutableAdmissionContractTests.test_m03_future_identities_and_self_review_fields_reject",
+          "ImmutableAdmissionContractTests.test_m03_genuine_closed_s4_proposal_with_matching_literal",
+          "ImmutableAdmissionContractTests.test_m03_historical_commit_dependencies_match_original_inputs",
+          "ImmutableAdmissionContractTests.test_m03_historical_sibling_is_allowed_but_its_tree_cannot_publish_its_own_pin",
+          "ImmutableAdmissionContractTests.test_m03_independent_frozen_siblings_can_share_a_tree",
+          "ImmutableAdmissionContractTests.test_m03_independently_reconstructed_publication_conflicts",
+          "ImmutableAdmissionContractTests.test_m03_publication_identity_and_handoff_paths_are_separate",
+          "ImmutableAdmissionContractTests.test_m03_publications_exclude_all_declared_predecessor_objects",
+          "ImmutableAdmissionContractTests.test_m03_review_publication_commit_first_enters_the_subject",
+          "ImmutableAdmissionContractTests.test_m04_data_rows_cannot_own_executable_callables",
+          "ImmutableAdmissionContractTests.test_m04_four_source_identities_and_writer_are_separately_bound",
+          "ImmutableAdmissionContractTests.test_m04_independently_repinned_closure_identity_and_subject_substitutions",
+          "ImmutableAdmissionContractTests.test_m04_named_history_layout_allows_original_s_below_b1_base",
+          "ImmutableAdmissionContractTests.test_m04_reconstructed_source_and_approval_refs_must_be_distinct",
+          "ImmutableAdmissionContractTests.test_m05_custody_covers_interval_and_has_separate_provenance",
+          "ImmutableAdmissionContractTests.test_m05_decision_at_start_and_exclusive_end_without_a_trusted_clock",
+          "ImmutableAdmissionContractTests.test_m05_decision_is_bound_to_original_subject_actor_channel_and_interval",
+          "ImmutableAdmissionContractTests.test_m05_positive_decision_from_a_different_reviewed_subject_rejects",
+          "ImmutableAdmissionContractTests.test_m15_accepted_adapter_labels_and_absent_or_false_evidence",
+          "ImmutableAdmissionContractTests.test_m15_self_asserted_substitutes_cannot_satisfy_a_missing_review"
+        ]
+      },
+      {
+        "key": "S4",
+        "id": 47055638424,
+        "head": "2ec0aee4f997040b9710837555f61481a46c52d6",
+        "branch": "codex/assembly-shadow-r01b-h1",
+        "workflow": ".github/workflows/r03-b2-d5b-successor-source-host.yml",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "event": "push",
+        "job": 144078165002,
+        "jobName": "successor-s4-source-host",
+        "passCount": 253,
+        "suiteCounts": [
+          39,
+          51,
+          80,
+          11,
+          13,
+          13,
+          18,
+          14,
+          10,
+          2,
+          2
+        ],
+        "standaloneCheckoutTreeInLog": true,
+        "steps": [
+          "Set up job",
+          "Run actions/checkout@v4",
+          "Run actions/setup-python@v5",
+          "Record exact source, semantic input and writer identities",
+          "Retained V1 semantic regressions",
+          "Successor V2 pure contract regressions",
+          "Successor V2 bound-consumer and writer fixture regressions",
+          "Successor V2 proposal publication regressions",
+          "Successor V2 runner closure regressions",
+          "Successor V2 private import bindings regressions",
+          "Successor V2 runner configuration regressions",
+          "Successor V2 identity configuration regressions",
+          "Successor V2 post configuration identity regressions",
+          "Read pinned hybridclr source for S4 integration",
+          "Read pinned hybridclr_unity source for S4 integration",
+          "Read pinned il2cpp_plus source for S4 integration",
+          "Successor V2 identity configuration integration",
+          "Successor V2 post configuration identity integration",
+          "Match every executed method to source and preserve checkout",
+          "Post Read pinned il2cpp_plus source for S4 integration",
+          "Post Read pinned hybridclr_unity source for S4 integration",
+          "Post Read pinned hybridclr source for S4 integration",
+          "Post Run actions/setup-python@v5",
+          "Post Run actions/checkout@v4",
+          "Complete job"
+        ],
+        "methods": [
+          "D5BActivationPublicationV2.test_01_exact_tree_delta_contract_and_genuine_writer_reject_proposal",
+          "D5BActivationPublicationV2.test_02_every_reviewed_H_identity_and_regular_file_mode_is_enforced",
+          "D5BActivationPublicationV2.test_03_all_tree_changes_outside_two_designated_leaves_reject",
+          "D5BActivationPublicationV2.test_04_writer_identity_and_single_literal_transform_are_exact",
+          "D5BActivationPublicationV2.test_05_proposal_addition_and_both_target_modes_are_required",
+          "D5BActivationPublicationV2.test_06_E_binds_the_four_source_tuple_and_known_contract_and_operation",
+          "D5BActivationPublicationV2.test_07_E_requires_closed_authority_and_strict_JSON_after_repins",
+          "D5BActivationPublicationV2.test_08_exact_distinct_direct_local_refs_and_sole_parent_required",
+          "D5BActivationPublicationV2.test_09_local_shallow_parent_disagreement_rejects",
+          "D5BActivationPublicationV2.test_10_helper_identity_is_checked_before_code_execution",
+          "D5BActivationPublicationV2.test_11_CLI_has_only_read_only_inputs_and_closed_results",
+          "D5BConfigurationStageBoundaryV2.test_invalid_returned_configuration_rejects_before_completion_at_both_entries",
+          "D5BIdentityConfigurationV2.test_01_join_and_compare_genuine_runner_and_consumers_in_order",
+          "D5BIdentityConfigurationV2.test_02_original_byte_pins_and_types_checked_before_helpers",
+          "D5BIdentityConfigurationV2.test_03_entire_original_C_and_I_reject_nonfinite_duplicates_and_non_objects_before_helpers",
+          "D5BIdentityConfigurationV2.test_04_repinned_unshared_C_fields_reject_before_AP5_or_configuration",
+          "D5BIdentityConfigurationV2.test_05_repinned_identity_only_shape_fixed_pins_runner_ref_and_joins",
+          "D5BIdentityConfigurationV2.test_06_unchanged_AP5_report_contract_rejects_overclaims_and_malformed_complete_rows",
+          "D5BIdentityConfigurationV2.test_07_identity_may_return_but_configuration_cannot_start_after_invalid_child",
+          "D5BIdentityConfigurationV2.test_08_complete_configuration_revalidated_including_nested_semantics",
+          "D5BIdentityConfigurationV2.test_09_cross_check_all_overlapping_checkout_fields_and_locations",
+          "D5BIdentityConfigurationV2.test_10_outer_candidate_accounting_covers_successor_and_retained_slots",
+          "D5BIdentityConfigurationV2.test_11_planned_source_read_and_historical_records_cannot_replace_actual_consumption",
+          "D5BIdentityConfigurationV2.test_12_missing_future_Q_review_revocation_or_physical_custody_obligations_reject",
+          "D5BIdentityConfigurationV2.test_13_every_role_binds_immutable_object_index_totals_and_system_git",
+          "D5BIdentityConfigurationV2.test_14_identical_invalid_AP5_passes_stop_before_configuration",
+          "D5BLocalV2SourceOnly.test_01_real_bound_plan_consumes_pinned_inputs_and_detaches_policy",
+          "D5BLocalV2SourceOnly.test_02_original_byte_and_semantic_failures_precede_output",
+          "D5BLocalV2SourceOnly.test_03_caller_report_and_lookalike_operation_never_supply_authority",
+          "D5BLocalV2SourceOnly.test_04_production_cli_and_direct_writer_stop_before_protected_work",
+          "D5BLocalV2SourceOnly.test_05_genuine_entry_subprocess_is_closed_and_has_no_public_override",
+          "D5BLocalV2SourceOnly.test_06_proposal_and_approval_looking_data_stay_closed_even_if_pinned",
+          "D5BLocalV2SourceOnly.test_07_genuine_seal_has_exact_five_files_four_actual_hashes_and_no_coverage",
+          "D5BLocalV2SourceOnly.test_08_unchanged_pinned_v1_inspector_rejects_actual_v2_product",
+          "D5BLocalV2SourceOnly.test_09_markers_extra_entries_and_missing_final_files_veto_physical_success",
+          "D5BLocalV2SourceOnly.test_10_four_member_ledger_rejects_cardinality_identity_size_and_hash_changes",
+          "D5BLocalV2SourceOnly.test_11_cells_reject_reordered_missing_duplicate_promoted_and_extra_material",
+          "D5BLocalV2SourceOnly.test_12_rehashed_products_reject_wrong_versions_types_json_and_extra_keys",
+          "D5BLocalV2SourceOnly.test_13_preexisting_candidate_preserves_unrelated_identity_and_bytes",
+          "D5BLocalV2SourceOnly.test_14_trace_after_arming_before_real_mkdir_keeps_creation_unknown",
+          "D5BLocalV2SourceOnly.test_15_trace_after_real_mkdir_before_recording_does_not_adopt_empty_root",
+          "D5BLocalV2SourceOnly.test_16_mkdir_before_and_after_effect_faults_never_infer_ownership",
+          "D5BLocalV2SourceOnly.test_17_raced_mkdir_collision_preserves_unrelated_candidate",
+          "D5BLocalV2SourceOnly.test_18_unrecorded_creation_replacement_preserves_both_unowned_roots",
+          "D5BLocalV2SourceOnly.test_19_root_open_failure_records_created_empty_consumed_root_without_reopening",
+          "D5BLocalV2SourceOnly.test_20_initial_marker_before_create_and_unavailable_diagnostic_leave_empty_consumed_root",
+          "D5BLocalV2SourceOnly.test_21_initial_marker_real_open_write_flush_fsync_close_faults_are_consumed",
+          "D5BLocalV2SourceOnly.test_22_every_observation_manifest_and_stage_exclusive_io_fault_retains_consumed_bytes",
+          "D5BLocalV2SourceOnly.test_23_failure_diagnostic_create_write_flush_fsync_close_is_optional_and_never_success",
+          "D5BLocalV2SourceOnly.test_24_failure_ledger_before_and_after_diagnostic_cannot_claim_exhaustive_inventory",
+          "D5BLocalV2SourceOnly.test_25_repeat_source_history_and_host_drift_consumes_root_at_each_precommit_check",
+          "D5BLocalV2SourceOnly.test_26_precreation_source_drift_rejects_before_mkdir",
+          "D5BLocalV2SourceOnly.test_27_changed_actual_stage_bytes_reject_before_rename",
+          "D5BLocalV2SourceOnly.test_28_rename_before_and_after_effect_faults_keep_veto_and_never_claim_commit",
+          "D5BLocalV2SourceOnly.test_29_postrename_directory_fsync_fault_with_missing_diagnostic_keeps_veto",
+          "D5BLocalV2SourceOnly.test_30_final_unlink_before_and_after_effect_faults_have_no_later_mutation",
+          "D5BLocalV2SourceOnly.test_31_parent_close_after_effect_failure_is_precommit_and_never_double_closed",
+          "D5BLocalV2SourceOnly.test_32_root_close_after_effect_failure_preserves_visible_commit_and_cleanup_uncertainty",
+          "D5BLocalV2SourceOnly.test_33_path_relocated_after_parent_close_keeps_replacement_untouched",
+          "D5BLocalV2SourceOnly.test_34_path_relocated_after_unlink_preserves_visible_moved_product_and_uncertainty",
+          "D5BLocalV2SourceOnly.test_35_unexpected_file_directory_or_symlink_precommit_prevents_publication",
+          "D5BLocalV2SourceOnly.test_36_consumed_success_partial_empty_and_uncertain_roots_are_never_retried",
+          "D5BLocalV2SourceOnly.test_37_completed_seal_stdout_first_write_failure_preserves_visible_commit",
+          "D5BLocalV2SourceOnly.test_38_completed_seal_stdout_flush_failure_does_not_certify_escaped_success",
+          "D5BLocalV2SourceOnly.test_39_completed_seal_both_stream_failures_make_only_bounded_reporting_attempts",
+          "D5BLocalV2SourceOnly.test_40_real_sealer_return_boundary_fault_keeps_caller_outcome_unknown",
+          "D5BLocalV2SourceOnly.test_41_partial_failure_response_write_flush_or_both_failures_keep_created_accounting",
+          "D5BLocalV2SourceOnly.test_42_closed_denial_response_failures_do_not_read_compile_inspect_or_write",
+          "D5BLocalV2SourceOnly.test_43_cleanup_failures_after_partial_output_preserve_created_state_and_do_not_double_close",
+          "D5BLocalV2SourceOnly.test_44_real_compiler_consumer_writer_inspector_call_order_and_evidence_receipt",
+          "D5BLocalV2SourceOnly.test_45_original_bound_bytes_are_revalidated_before_parent_open_and_creation",
+          "D5BLocalV2SourceOnly.test_46_writer_uses_original_bytes_instead_of_forged_cached_bound_report",
+          "D5BLocalV2SourceOnly.test_47_missing_real_compiler_result_or_normalized_policy_rejects_before_writer_effects",
+          "D5BLocalV2SourceOnly.test_48_actual_compiler_handoff_rejects_identity_and_scope_substitutions",
+          "D5BLocalV2SourceOnly.test_49_private_copy_compiler_source_drift_is_rejected_before_module_execution",
+          "D5BLocalV2SourceOnly.test_50_accepted_v1_semantic_report_is_unchanged_and_not_a_v2_bound_input",
+          "D5BLocalV2SourceOnly.test_51_complete_product_schemas_cross_file_hashes_and_original_provenance",
+          "D5BLocalV2SourceOnly.test_52_rehashed_original_input_code_digest_and_cross_file_provenance_substitutions_reject",
+          "D5BLocalV2SourceOnly.test_53_rehashed_build_authority_and_durability_promotions_reject",
+          "D5BLocalV2SourceOnly.test_54_original_approval_and_observation_physical_bindings_must_match_prewrite",
+          "D5BLocalV2SourceOnly.test_55_genuine_equal_semantics_other_input_observation_cannot_replace_original_binding",
+          "D5BLocalV2SourceOnly.test_56_parent_alias_changes_before_and_after_creation_cannot_write_into_history",
+          "D5BLocalV2SourceOnly.test_57_actual_files_writer_return_and_external_command_observation_project_closed_completion",
+          "D5BLocalV2SourceOnly.test_58_sealed_structure_without_writer_or_command_observations_preserves_unknowns",
+          "D5BLocalV2SourceOnly.test_59_real_denied_preexisting_unknown_and_owned_partial_outcomes_remain_distinct",
+          "D5BLocalV2SourceOnly.test_60_real_after_unlink_and_writer_return_faults_preserve_sealed_command_uncertainty",
+          "D5BLocalV2SourceOnly.test_61_real_delivery_fault_projection_preserves_visible_commit_and_nonzero_command",
+          "D5BLocalV2SourceOnly.test_62_projection_rejects_contradictory_creation_publication_path_and_command_observations",
+          "D5BLocalV2SourceOnly.test_63_actual_success_shaped_receipt_or_observations_cannot_replace_missing_physical_product",
+          "D5BLocalV2SourceOnly.test_64_moved_sealed_root_retains_structure_but_never_approved_path_completion",
+          "D5BLocalV2SourceOnly.test_65_recovered_reappearing_veto_does_not_inherit_prior_visible_or_command_success",
+          "D5BLocalV2SourceOnly.test_66_exact_final_names_cannot_hide_nonregular_linked_or_unbounded_physical_material",
+          "D5BLocalV2SourceOnly.test_67_original_captured_contract_bytes_are_consumed_without_reopening_changed_data_files",
+          "D5BLocalV2SourceOnly.test_68_preview_cli_is_closed_before_reads_even_in_privately_pinned_copy",
+          "D5BLocalV2SourceOnly.test_69_preexisting_valid_structure_does_not_become_this_invocations_output",
+          "D5BLocalV2SourceOnly.test_70_genuine_parent_and_child_source_recapture_mismatch_rejects_projection_join",
+          "D5BLocalV2SourceOnly.test_71_s2_r01_exact_no_output_and_observed_normal_return_reject_without_physical_root",
+          "D5BLocalV2SourceOnly.test_72_s2_r01_normal_return_rejects_adjacent_known_incompatible_writer_facts",
+          "D5BLocalV2SourceOnly.test_73_s2_r01_genuine_success_requires_all_writer_and_physical_observations",
+          "D5BLocalV2SourceOnly.test_74_s2_r01_actual_no_output_denial_without_normal_return_stays_valid",
+          "D5BLocalV2SourceOnly.test_75_s2_r01_compatible_unknowns_with_observed_normal_return_are_not_promoted",
+          "D5BLocalV2SourceOnly.test_76_s2_r02_exact_owned_precommit_and_one_field_control_reject_terminal_zero",
+          "D5BLocalV2SourceOnly.test_77_s2_r02_real_after_unlink_failure_rejects_zero_with_missing_invocation_observation",
+          "D5BLocalV2SourceOnly.test_78_s2_r02_affirmative_writer_return_rejects_precommit_without_terminal_zero",
+          "D5BLocalV2SourceOnly.test_79_s2_r02_unbound_and_standalone_observations_preserve_unknowns",
+          "D5BLocalV2SourceOnly.test_80_s2_r02_independent_writer_entry_witnesses_reject_incompatible_terminal_zero",
+          "D5BPlanAuthorityContractFocused.test_actual_core_performs_no_file_process_network_or_import_activity",
+          "D5BPlanAuthorityContractFocused.test_adapter_nested_types_do_not_confuse_booleans_integers_or_floats",
+          "D5BPlanAuthorityContractFocused.test_adapter_reordered_keys_and_whitespace_require_their_own_external_pin",
+          "D5BPlanAuthorityContractFocused.test_adapter_requires_exact_fields_in_every_nested_object",
+          "D5BPlanAuthorityContractFocused.test_all_supplied_pins_are_verified_before_parsing_any_input",
+          "D5BPlanAuthorityContractFocused.test_committed_adapter_and_legacy_compile_with_closed_current_authority",
+          "D5BPlanAuthorityContractFocused.test_completion_cells_cannot_be_missing_duplicated_reordered_or_extended",
+          "D5BPlanAuthorityContractFocused.test_core_accepts_immutable_bytes_only_without_type_coercion",
+          "D5BPlanAuthorityContractFocused.test_core_byte_bound_applies_even_when_oversize_input_is_correctly_repinned",
+          "D5BPlanAuthorityContractFocused.test_each_future_requirement_binding_and_non_substitute_is_mandatory",
+          "D5BPlanAuthorityContractFocused.test_each_of_eighteen_cells_preserves_identity_no_coverage_and_not_run",
+          "D5BPlanAuthorityContractFocused.test_external_pins_are_exact_lowercase_sha1_strings_without_coercion",
+          "D5BPlanAuthorityContractFocused.test_intent_and_outcome_bind_exact_adapter_bytes_not_only_equal_semantics",
+          "D5BPlanAuthorityContractFocused.test_intent_and_outcome_require_exact_fields_in_every_nested_object",
+          "D5BPlanAuthorityContractFocused.test_legacy_bytes_are_fixed_and_never_reinterpreted_under_a_new_adapter_pin",
+          "D5BPlanAuthorityContractFocused.test_normalized_partition_reconstructs_every_legacy_field_losslessly",
+          "D5BPlanAuthorityContractFocused.test_public_apis_require_only_original_bytes_and_exact_external_pins",
+          "D5BPlanAuthorityContractFocused.test_real_cli_all_three_checks_match_core_and_leave_inputs_unchanged",
+          "D5BPlanAuthorityContractFocused.test_real_cli_intent_and_outcome_are_exclusive_and_each_requires_exact_pin_pair",
+          "D5BPlanAuthorityContractFocused.test_real_cli_nofollow_single_link_nonexecutable_regular_inputs_for_every_role",
+          "D5BPlanAuthorityContractFocused.test_real_cli_reads_only_explicit_inputs_and_imports_no_ambient_candidate",
+          "D5BPlanAuthorityContractFocused.test_real_cli_rejects_missing_relative_directory_and_noncanonical_parent_paths",
+          "D5BPlanAuthorityContractFocused.test_real_cli_rejects_runtime_authority_output_and_abbreviated_options",
+          "D5BPlanAuthorityContractFocused.test_real_cli_rejects_wrong_pins_before_any_json_interpretation",
+          "D5BPlanAuthorityContractFocused.test_real_cli_required_paths_and_pin_have_no_implicit_defaults",
+          "D5BPlanAuthorityContractFocused.test_real_cli_requires_every_isolation_flag_before_input_reads",
+          "D5BPlanAuthorityContractFocused.test_rejection_reports_are_deeply_detached_after_completed_plan_checks",
+          "D5BPlanAuthorityContractFocused.test_repinned_adapter_cannot_transfer_or_replace_legacy_authority",
+          "D5BPlanAuthorityContractFocused.test_repinned_adapter_permission_expansion_and_retry_are_rejected",
+          "D5BPlanAuthorityContractFocused.test_repinned_current_authority_promotions_and_approval_assertions_are_rejected",
+          "D5BPlanAuthorityContractFocused.test_repinned_intent_rejects_execution_effects_scope_counts_and_wrong_types",
+          "D5BPlanAuthorityContractFocused.test_repinned_json_rejects_duplicates_nonfinite_numbers_and_invalid_unicode",
+          "D5BPlanAuthorityContractFocused.test_repinned_json_requires_one_object_and_no_trailing_or_bom_material",
+          "D5BPlanAuthorityContractFocused.test_repinned_outcome_rejects_boolean_counts_numeric_flags_and_wrong_headers",
+          "D5BPlanAuthorityContractFocused.test_repinned_outcome_rejects_promoted_evidence_counts_and_acceptance",
+          "D5BPlanAuthorityContractFocused.test_semantic_rejections_preserve_exact_completed_prefix_and_no_success_proposal",
+          "D5BPlanAuthorityContractFocused.test_success_reports_are_frozen_and_deeply_detached",
+          "D5BPlanAuthorityContractFocused.test_valid_intent_checks_semantics_without_becoming_execution_authority",
+          "D5BPlanAuthorityContractFocused.test_valid_proposed_outcome_is_not_a_receipt_or_runtime_evidence",
+          "D5BPlanAuthorityContractV2.test_actual_core_performs_no_file_process_network_or_import_activity",
+          "D5BPlanAuthorityContractV2.test_all_future_requirements_bindings_and_non_substitutes_are_fixed_and_mandatory",
+          "D5BPlanAuthorityContractV2.test_all_input_pins_finish_before_any_parse_even_if_an_earlier_input_is_malformed",
+          "D5BPlanAuthorityContractV2.test_approval_looking_data_never_opens_current_authority",
+          "D5BPlanAuthorityContractV2.test_byte_bound_is_inclusive_and_applies_before_any_parse",
+          "D5BPlanAuthorityContractV2.test_cells_require_exact_cardinality_order_and_unique_ids",
+          "D5BPlanAuthorityContractV2.test_claims_bind_exact_adapter_bytes_even_when_semantics_are_equal",
+          "D5BPlanAuthorityContractV2.test_cli_claims_are_mutually_exclusive_and_require_exact_pin_pairs",
+          "D5BPlanAuthorityContractV2.test_cli_finishes_every_input_pin_before_any_json_interpretation",
+          "D5BPlanAuthorityContractV2.test_cli_has_no_implicit_paths_approval_write_mode_or_abbreviated_option",
+          "D5BPlanAuthorityContractV2.test_cli_rejects_missing_relative_directory_and_noncanonical_input_paths",
+          "D5BPlanAuthorityContractV2.test_cli_requires_bounded_nofollow_single_link_nonexecutable_regular_inputs",
+          "D5BPlanAuthorityContractV2.test_cli_requires_isolation_flags_before_attempting_any_input_read",
+          "D5BPlanAuthorityContractV2.test_cli_uses_only_explicit_inputs_and_does_not_import_ambient_candidates",
+          "D5BPlanAuthorityContractV2.test_committed_contract_reports_only_completed_semantics_and_closed_facts",
+          "D5BPlanAuthorityContractV2.test_core_rejects_mutable_coerced_and_subclassed_inputs",
+          "D5BPlanAuthorityContractV2.test_each_of_eighteen_cells_preserves_identity_no_coverage_and_not_run",
+          "D5BPlanAuthorityContractV2.test_equivalent_json_formatting_requires_matching_original_byte_pins",
+          "D5BPlanAuthorityContractV2.test_every_nested_object_rejects_missing_and_extra_keys_after_repinning",
+          "D5BPlanAuthorityContractV2.test_exact_scalar_types_reject_bool_integer_float_and_null_coercions",
+          "D5BPlanAuthorityContractV2.test_external_pins_are_exact_lowercase_sha1_strings",
+          "D5BPlanAuthorityContractV2.test_failure_diagnostic_is_optional_partial_and_cannot_prove_no_output_or_success",
+          "D5BPlanAuthorityContractV2.test_final_unlink_attempt_forbids_any_later_mutation_diagnostic_repair_or_retry",
+          "D5BPlanAuthorityContractV2.test_intent_effects_and_one_use_scope_cannot_be_expanded",
+          "D5BPlanAuthorityContractV2.test_json_depth_bound_is_inclusive_and_rejects_excess_before_semantics",
+          "D5BPlanAuthorityContractV2.test_json_node_bound_counts_containers_keys_and_values_with_inclusive_limit",
+          "D5BPlanAuthorityContractV2.test_json_shape_bounds_ignore_escaped_quotes_brackets_and_literals_inside_strings",
+          "D5BPlanAuthorityContractV2.test_legacy_identity_disposition_and_closed_authority_cannot_be_reinterpreted",
+          "D5BPlanAuthorityContractV2.test_lifecycle_has_exact_eight_roles_five_final_files_and_four_ledger_members",
+          "D5BPlanAuthorityContractV2.test_normalized_partition_losslessly_preserves_nine_fields_and_77_typed_leaves",
+          "D5BPlanAuthorityContractV2.test_observed_genuine_json_decoder_never_receives_over_depth_or_over_node_input",
+          "D5BPlanAuthorityContractV2.test_observed_genuine_parser_entry_occurs_only_after_every_input_pin_passes",
+          "D5BPlanAuthorityContractV2.test_outcome_cannot_promote_runtime_coverage_or_project_acceptance",
+          "D5BPlanAuthorityContractV2.test_partial_progress_preserves_exact_pin_parse_and_semantic_frontiers",
+          "D5BPlanAuthorityContractV2.test_public_apis_accept_only_original_bytes_and_explicit_pins",
+          "D5BPlanAuthorityContractV2.test_read_only_cli_all_three_apis_match_core_and_preserve_every_input",
+          "D5BPlanAuthorityContractV2.test_read_only_cli_stdout_write_and_flush_failures_return_nonzero_without_file_changes",
+          "D5BPlanAuthorityContractV2.test_rejection_reports_are_deeply_detached_after_completed_plan_semantics",
+          "D5BPlanAuthorityContractV2.test_repinning_cannot_change_lifecycle_names_cardinality_order_roles_or_phases",
+          "D5BPlanAuthorityContractV2.test_repinning_cannot_expand_operation_effects_scope_count_or_retry",
+          "D5BPlanAuthorityContractV2.test_strict_json_rejects_duplicate_keys_nonfinite_numbers_and_invalid_unicode",
+          "D5BPlanAuthorityContractV2.test_strict_json_requires_one_object_without_bom_comments_or_trailing_material",
+          "D5BPlanAuthorityContractV2.test_success_and_manifest_rosters_reject_marker_staging_self_and_order_changes",
+          "D5BPlanAuthorityContractV2.test_success_observations_are_frozen_and_deeply_detached",
+          "D5BPlanAuthorityContractV2.test_success_vetoes_require_presence_regardless_of_marker_contents",
+          "D5BPlanAuthorityContractV2.test_uncertainty_rules_preserve_independent_creation_ownership_publication_path_and_response",
+          "D5BPlanAuthorityContractV2.test_unchanged_pinned_v1_core_rejects_v2_adapters_claims_and_relabelled_semantics",
+          "D5BPlanAuthorityContractV2.test_v2_rejects_v1_semantics_even_when_v1_headers_are_relabelled_and_repinned",
+          "D5BPlanAuthorityContractV2.test_valid_intent_retains_hypothetical_scope_and_closed_authority",
+          "D5BPlanAuthorityContractV2.test_valid_outcome_has_eighteen_unperformed_cells_without_current_output",
+          "D5BPlanAuthorityContractV2.test_visible_publication_cannot_claim_durability_locks_or_expected_hash_as_observation",
+          "D5BPostConfigurationIdentityV2.test_01_stable_post_observes_five_identities_twice_after_genuine_configuration",
+          "D5BPostConfigurationIdentityV2.test_02_all_original_nonfinite_values_and_extra_unshared_fields_reject_before_any_child",
+          "D5BPostConfigurationIdentityV2.test_03_persistent_runner_change_preserves_completed_consumer_and_identity_facts",
+          "D5BPostConfigurationIdentityV2.test_04_stable_but_different_post_administrative_field_fails_full_scope_comparison",
+          "D5BPostConfigurationIdentityV2.test_05_post_rejects_overbroad_or_malformed_child_without_marking_it_complete",
+          "D5BPostConfigurationIdentityV2.test_06_complete_nested_composition_checked_before_post_identity",
+          "D5BPostConfigurationIdentityV2.test_07_scope_order_and_json_types_revalidated_before_post",
+          "D5BPostConfigurationIdentityV2.test_08_both_CLIs_require_external_original_C_and_I_paths",
+          "D5BPostConfigurationIdentityV2.test_09_invalid_repeated_post_AP5_rows_preserve_only_prior_composition",
+          "D5BPostConfigurationIdentityV2.test_partial_pins_and_finite_parses_retained_on_both_public_entries",
+          "D5BRunnerClosureV2.test_01_selected_bytes_helper_graph_and_closed_observation_receipt",
+          "D5BRunnerClosureV2.test_checked_out_mode_bytes_untracked_and_ignored_files_reject",
+          "D5BRunnerClosureV2.test_closure_facts_match_real_git_indices_and_selected_sizes",
+          "D5BRunnerClosureV2.test_index_entries_and_detached_head_and_alternate_origin_reject",
+          "D5BRunnerClosureV2.test_installed_import_observer_drift_and_missing_helper_fail_through_cli",
+          "D5BRunnerClosureV2.test_missing_and_drifted_h_helpers_fail_even_when_a_faithfully_inherits_them",
+          "D5BRunnerClosureV2.test_missing_extra_duplicate_reordered_substituted_runtime_and_helper_roles",
+          "D5BRunnerClosureV2.test_original_c_encoding_external_pin_and_strict_json",
+          "D5BRunnerClosureV2.test_protected_location_alias_rejects_and_mid_observation_change_rejects",
+          "D5BRunnerClosureV2.test_real_committed_third_path_and_legacy_changes_reject",
+          "D5BRunnerClosureV2.test_rejects_repinning_changed_semantic_import_consumer_and_authority_policy",
+          "D5BRunnerClosureV2.test_test_workflow_and_retained_ap3_inherited_without_selection",
+          "D5BRunnerClosureV2.test_tree_facts_preserve_raw_paths_modes_and_each_blob_occurrence",
+          "D5BRunnerConfigurationV2.test_01_real_nested_contract_and_retained_profile_from_captured_bytes",
+          "D5BRunnerConfigurationV2.test_AP2_preserves_unrestricted_histories_and_checks_recorded_ancestors",
+          "D5BRunnerConfigurationV2.test_all_AP2_protected_role_pairs_are_checked_as_physical_identities",
+          "D5BRunnerConfigurationV2.test_ambient_modules_paths_and_existing_profiler_survive_private_consumption",
+          "D5BRunnerConfigurationV2.test_canonical_origin_spellings_and_unrelated_repository_rejection",
+          "D5BRunnerConfigurationV2.test_checkout_totals_and_index_match_the_tree_and_all_selected_files",
+          "D5BRunnerConfigurationV2.test_consumers_use_one_capture_even_after_the_checkout_is_removed",
+          "D5BRunnerConfigurationV2.test_detached_result_cannot_modify_bound_plan_or_observed_inputs",
+          "D5BRunnerConfigurationV2.test_equal_reallocated_contract_bytes_reject_at_actual_writer_entry",
+          "D5BRunnerConfigurationV2.test_full_child_rejects_widened_or_weakened_nested_facts",
+          "D5BRunnerConfigurationV2.test_positive_profile_requires_blob_check_and_records_entry_before_rejection",
+          "D5BRunnerConfigurationV2.test_preexisting_checkout_data_drift_rejects_before_configuration",
+          "D5BRunnerConfigurationV2.test_public_cli_reports_closed_denial_for_an_external_pin_mismatch",
+          "D5BRunnerConfigurationV2.test_rejection_after_writer_return_preserves_compiler_and_writer_completion",
+          "D5BRunnerConfigurationV2.test_removed_private_helper_registration_rejects_on_exit",
+          "D5BRunnerConfigurationV2.test_reviewed_H_contract_matches_A_except_the_two_measured_writer_identities",
+          "D5BRunnerConfigurationV2.test_wrong_pin_malformed_or_old_descriptor_precedes_all_consumers",
+          "D5BRunnerImportsV2.test_01_observe_genuine_entry_writer_dynamic_compiler_and_preflight",
+          "D5BRunnerImportsV2.test_02_distinct_accepted_entry_remains_bound_to_its_closed_writer",
+          "D5BRunnerImportsV2.test_03_ambient_modules_and_sys_path_have_no_part_in_private_selection",
+          "D5BRunnerImportsV2.test_04_only_original_capture_survives_checkout_disappearance",
+          "D5BRunnerImportsV2.test_05_drift_before_capture_rejects_before_any_initialization",
+          "D5BRunnerImportsV2.test_06_partial_mutable_or_mismatched_captures_are_inert",
+          "D5BRunnerImportsV2.test_07_callable_ownership_checks_reject_aliases_and_foreign_globals",
+          "D5BRunnerImportsV2.test_08_only_exact_forms_and_the_two_explicit_code_reads_are_available",
+          "D5BRunnerImportsV2.test_09_nested_registration_conflict_reports_partial_progress_and_keeps_owner",
+          "D5BRunnerImportsV2.test_10_public_api_exposes_detached_data_and_rejects_a_wrong_external_pin",
+          "D5BRunnerImportsV2.test_11_closure_helper_byte_drift_rejects_before_any_candidate_initialization",
+          "D5BRunnerImportsV2.test_12_repinned_descriptor_cannot_select_another_consumer_or_import_edge",
+          "D5BRunnerImportsV2.test_13_cli_isolated_read_only_observation_and_closed_arguments",
+          "D5BS4PinnedIdentityConfiguration.test_unchanged_ap5_and_real_v2_configuration_consume_original_inputs",
+          "D5BS4PinnedPostConfiguration.test_persistent_runner_plan_change_after_consumption_rejects_fresh_post_identity",
+          "D5BS4PinnedPostConfiguration.test_two_fresh_ap5_observations_agree_across_real_consumption",
+          "D5BS4SeparateWriterProduct.test_real_writer_revalidates_same_original_contract_bytes_in_a_separate_product_fixture"
+        ]
+      },
+      {
+        "key": "RETAINED",
+        "id": 47055638366,
+        "head": "2ec0aee4f997040b9710837555f61481a46c52d6",
+        "branch": "codex/assembly-shadow-r01b-h1",
+        "workflow": ".github/workflows/r03-b2-d5b-local-admission-source-host.yml",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "event": "push",
+        "job": 144078164813,
+        "jobName": "future-admission-source-host",
+        "passCount": 315,
+        "suiteCounts": [
+          94,
+          22,
+          25,
+          20,
+          18,
+          31,
+          23,
+          40,
+          39,
+          1,
+          2
+        ],
+        "standaloneCheckoutTreeInLog": false,
+        "steps": [
+          "Set up job",
+          "Run actions/checkout@v4",
+          "Run actions/setup-python@v5",
+          "Proposed D5-B physical admission contracts and no-execution controls",
+          "AP1 closed publication proposals using real temporary Git objects",
+          "AP2 inert runner artifact closure and bounded checkout observations",
+          "AP3 private imports from verified snapshots without runner invocation",
+          "AP4 captured configuration consumers without admission",
+          "AP5 five checkout identities and exact temporary remote refs",
+          "AP6 sequential composition with an explicit identity-stage double",
+          "AP7 post-configuration identity unit regressions with an explicit AP6 double",
+          "AP8 pinned plan authority semantics without execution authority",
+          "Read pinned hybridclr source for AP6 integration",
+          "Read pinned hybridclr_unity source for AP6 integration",
+          "Read pinned il2cpp_plus source for AP6 integration",
+          "AP6 required integration with actual pinned sibling sources and real bare refs",
+          "AP7 required real-consumer integration and persistent plan-mutation rejection",
+          "Verify no immutable user approval or Unity execution can be asserted",
+          "Post Read pinned il2cpp_plus source for AP6 integration",
+          "Post Read pinned hybridclr_unity source for AP6 integration",
+          "Post Read pinned hybridclr source for AP6 integration",
+          "Post Run actions/setup-python@v5",
+          "Post Run actions/checkout@v4",
+          "Complete job"
+        ],
+        "methods": [
+          "D5BActivationPublicationSourceOnly.test_01_separate_refs_construct_real_closed_publication_chain",
+          "D5BActivationPublicationSourceOnly.test_02_same_ref_publication_leaves_old_source_pin_stale",
+          "D5BActivationPublicationSourceOnly.test_03_moved_or_missing_source_and_runner_refs_are_rejected",
+          "D5BActivationPublicationSourceOnly.test_04_missing_or_noncommit_objects_are_rejected",
+          "D5BActivationPublicationSourceOnly.test_05_runner_pin_must_equal_exact_proposal_blob",
+          "D5BActivationPublicationSourceOnly.test_06_runner_rejects_extra_source_helper_or_plan_changes",
+          "D5BActivationPublicationSourceOnly.test_07_source_writer_must_be_exact_reviewed_closed_blob",
+          "D5BActivationPublicationSourceOnly.test_08_runner_writer_allows_only_one_exact_pin_substitution",
+          "D5BActivationPublicationSourceOnly.test_09_writer_and_proposal_mode_type_substitutions_are_rejected",
+          "D5BActivationPublicationSourceOnly.test_10_proposal_must_be_new_and_present_in_runner",
+          "D5BActivationPublicationSourceOnly.test_11_duplicate_json_keys_are_rejected_at_every_level",
+          "D5BActivationPublicationSourceOnly.test_12_proposal_schema_and_field_types_are_exact",
+          "D5BActivationPublicationSourceOnly.test_13_proposal_requires_exact_source_and_other_repository_pins",
+          "D5BActivationPublicationSourceOnly.test_14_authority_promotions_are_rejected",
+          "D5BActivationPublicationSourceOnly.test_15_runner_has_exactly_one_parent_equal_to_source",
+          "D5BActivationPublicationSourceOnly.test_16_proposal_cannot_become_production_execution_envelope",
+          "D5BActivationPublicationSourceOnly.test_17_cli_audits_objects_without_changing_refs_or_authority",
+          "D5BActivationPublicationSourceOnly.test_18_cli_exposes_no_execution_or_authority_override",
+          "D5BActivationPublicationSourceOnly.test_19_standard_commit_prefixes_match_git_topology",
+          "D5BActivationPublicationSourceOnly.test_20_metadata_continuations_and_messages_do_not_add_topology",
+          "D5BActivationPublicationSourceOnly.test_21_ordinary_stored_late_parents_reject_source_and_runner",
+          "D5BActivationPublicationSourceOnly.test_22_late_duplicate_and_misordered_topology_headers_are_rejected",
+          "D5BFiveIdentityFocused.test_01_real_five_checkouts_and_ten_remote_reads_remain_closed",
+          "D5BFiveIdentityFocused.test_02_pin_and_immutable_byte_type_reject_before_helper_or_transport",
+          "D5BFiveIdentityFocused.test_03_closed_schema_types_roles_authority_and_endpoint_controls",
+          "D5BFiveIdentityFocused.test_04_strict_json_rejects_duplicates_nonfinite_invalid_and_nonobject",
+          "D5BFiveIdentityFocused.test_05_exact_runner_ref_spelling_rejects_patterns_and_aliases",
+          "D5BFiveIdentityFocused.test_06_missing_untracked_ignored_and_raw_modified_files_reject",
+          "D5BFiveIdentityFocused.test_07_staged_assumed_skipped_and_submodule_index_reject",
+          "D5BFiveIdentityFocused.test_08_modes_hardlinks_symlink_replacement_and_special_files_reject",
+          "D5BFiveIdentityFocused.test_09_tracked_symlink_literal_is_observed_without_target_read",
+          "D5BFiveIdentityFocused.test_10_origins_and_unsupported_local_configuration_reject",
+          "D5BFiveIdentityFocused.test_11_shallow_grafted_alternate_gitfiles_and_bare_layout_reject",
+          "D5BFiveIdentityFocused.test_12_detached_wrong_branch_symbolic_ref_and_wrong_head_reject",
+          "D5BFiveIdentityFocused.test_13_locations_reject_aliases_overlap_missing_and_duplicate_history",
+          "D5BFiveIdentityFocused.test_14_all_fifteen_administrative_roots_must_have_unique_identities",
+          "D5BFiveIdentityFocused.test_15_runner_requires_the_demo_source_as_its_only_parent",
+          "D5BFiveIdentityFocused.test_16_exact_remote_parser_rejects_ambiguous_malformed_and_changed_rows",
+          "D5BFiveIdentityFocused.test_17_real_bare_remote_missing_and_drifted_refs_reject",
+          "D5BFiveIdentityFocused.test_18_remote_subprocess_errors_bounds_and_no_fallback_keep_progress",
+          "D5BFiveIdentityFocused.test_19_production_remote_arguments_and_environment_are_fixed",
+          "D5BFiveIdentityFocused.test_20_null_gitdir_blocks_benign_cwd_rewrite_without_any_network",
+          "D5BFiveIdentityFocused.test_21_second_pass_uses_ten_fresh_local_readers_and_order",
+          "D5BFiveIdentityFocused.test_22_second_pass_rejects_changed_config_index_worktree_and_local_ref",
+          "D5BFiveIdentityFocused.test_23_second_pass_rejects_changed_checkout_and_admin_directory_identity",
+          "D5BFiveIdentityFocused.test_24_final_location_recheck_rejects_changed_historical_identity",
+          "D5BFiveIdentityFocused.test_25_response_bytes_are_rechecked_even_when_parsed_head_is_unchanged",
+          "D5BFiveIdentityFocused.test_26_helper_pins_authenticate_original_bytes_and_cleanup_all_outcomes",
+          "D5BFiveIdentityFocused.test_27_candidate_modules_remain_inert_and_process_and_files_unchanged",
+          "D5BFiveIdentityFocused.test_28_public_api_and_report_are_narrow_and_frozen",
+          "D5BFiveIdentityFocused.test_29_real_cli_requires_all_isolation_flags_before_transport",
+          "D5BFiveIdentityFocused.test_30_real_cli_argument_and_pretransport_rejections",
+          "D5BFiveIdentityFocused.test_31_real_cli_input_symlinks_hardlinks_and_executable_files_reject",
+          "D5BIdentityConfigurationComposition.test_01_public_api_is_four_exact_inputs_and_has_no_execution_mode",
+          "D5BIdentityConfigurationComposition.test_02_stage_order_preserves_raw_inputs_and_real_ap4_consumers",
+          "D5BIdentityConfigurationComposition.test_03_bad_external_pins_reject_before_helper_loading",
+          "D5BIdentityConfigurationComposition.test_04_changed_raw_bytes_reject_before_stages",
+          "D5BIdentityConfigurationComposition.test_05_strict_json_rejects_duplicates_nonfinite_and_nonobjects",
+          "D5BIdentityConfigurationComposition.test_06_each_shared_proposal_field_must_match_before_stages",
+          "D5BIdentityConfigurationComposition.test_07_matching_arbitrary_sibling_pins_do_not_replace_the_ap1_tuple",
+          "D5BIdentityConfigurationComposition.test_08_exact_schema_and_closed_authority_types_are_required",
+          "D5BIdentityConfigurationComposition.test_09_both_installed_helper_pins_are_checked_before_stages",
+          "D5BIdentityConfigurationComposition.test_10_identity_rejection_preserves_child_progress_and_stops_configuration",
+          "D5BIdentityConfigurationComposition.test_11_real_ap4_partial_consumption_survives_in_composition_rejection",
+          "D5BIdentityConfigurationComposition.test_12_generic_child_failure_does_not_fabricate_child_observation",
+          "D5BIdentityConfigurationComposition.test_13_every_common_runner_field_participates_in_the_stage_comparison",
+          "D5BIdentityConfigurationComposition.test_14_location_drift_and_boolean_integer_aliases_reject",
+          "D5BIdentityConfigurationComposition.test_15_comparison_uses_ap5_final_and_ap4_preinitialization_observations",
+          "D5BIdentityConfigurationComposition.test_16_success_and_rejection_reports_are_fresh_detached_json",
+          "D5BIdentityConfigurationComposition.test_17_private_helpers_and_ambient_candidate_slots_are_restored",
+          "D5BIdentityConfigurationComposition.test_18_real_cli_pre_stage_denials_do_not_claim_observation",
+          "D5BIdentityConfigurationComposition.test_19_real_runner_directory_change_between_stages_rejects_comparison",
+          "D5BIdentityConfigurationComposition.test_20_real_path_change_after_capture_preserves_bounded_consumer_semantics",
+          "D5BIdentityConfigurationComposition.test_21_named_nonfinite_constants_in_both_proposals_reject_before_observers",
+          "D5BIdentityConfigurationComposition.test_22_conversion_nonfinite_in_closure_only_and_nested_values_rejects_early",
+          "D5BIdentityConfigurationComposition.test_23_finite_closure_defects_remain_deferred_to_real_ap4_before_initialization",
+          "D5BIdentityConfigurationPinnedSources.test_real_pinned_sources_and_unchanged_helpers_compose",
+          "D5BLocalSourceOnly.test_01_exact_plan_git_blob",
+          "D5BLocalSourceOnly.test_02_plan_source_provenance_and_r2_gate",
+          "D5BLocalSourceOnly.test_03_all_18_real_player_cases_no_coverage",
+          "D5BLocalSourceOnly.test_04_no_approval_authority_in_any_plan_or_code",
+          "D5BLocalSourceOnly.test_05_duplicate_plan_json_key_rejected",
+          "D5BLocalSourceOnly.test_06_valid_proposed_root_custody_read_only",
+          "D5BLocalSourceOnly.test_07_missing_history_role_rejected",
+          "D5BLocalSourceOnly.test_08_historical_base_relationship_rejected",
+          "D5BLocalSourceOnly.test_09_duplicate_historical_role_rejected",
+          "D5BLocalSourceOnly.test_10_workspace_symlink_alias_rejected",
+          "D5BLocalSourceOnly.test_11_evidence_parent_under_old_b1_rejected",
+          "D5BLocalSourceOnly.test_12_evidence_parent_under_source_rejected",
+          "D5BLocalSourceOnly.test_13_existing_oneuse_output_rejected",
+          "D5BLocalSourceOnly.test_14_symlink_oneuse_output_rejected",
+          "D5BLocalSourceOnly.test_15_noncanonical_output_name_rejected",
+          "D5BLocalSourceOnly.test_16_original_s_must_be_outside_active_checkout",
+          "D5BLocalSourceOnly.test_17_parse_exact_single_remote_ref",
+          "D5BLocalSourceOnly.test_18_stale_remote_ref_rejected",
+          "D5BLocalSourceOnly.test_19_wrong_remote_branch_rejected",
+          "D5BLocalSourceOnly.test_20_ambiguous_remote_ref_lines_rejected",
+          "D5BLocalSourceOnly.test_21_malformed_remote_sha_rejected",
+          "D5BLocalSourceOnly.test_22_original_s_clean_source_record",
+          "D5BLocalSourceOnly.test_23_original_s_wrong_sha_rejected",
+          "D5BLocalSourceOnly.test_24_host_must_be_macos_arm64",
+          "D5BLocalSourceOnly.test_25_machine_preview_does_not_launch_unity",
+          "D5BLocalSourceOnly.test_26_machine_disk_threshold_rejected",
+          "D5BLocalSourceOnly.test_27_live_source_join_uses_four_exact_refs",
+          "D5BLocalSourceOnly.test_28_live_remote_sha_drift_rejected",
+          "D5BLocalSourceOnly.test_29_reject_source_gate_missing_receipt_producer",
+          "D5BLocalSourceOnly.test_30_approval_requires_immutable_compile_time_blob",
+          "D5BLocalSourceOnly.test_31_approved_envelope_fake_status_cannot_open",
+          "D5BLocalSourceOnly.test_32_oneuse_receipt_binds_exact_paths_and_unity",
+          "D5BLocalSourceOnly.test_33_oneuse_receipt_wrong_unity_hash_rejected",
+          "D5BLocalSourceOnly.test_34_oneuse_receipt_wrong_historical_s_rejected",
+          "D5BLocalSourceOnly.test_35_oneuse_output_exclusivity_and_no_player",
+          "D5BLocalSourceOnly.test_36_execute_cli_denied_before_envelope_or_filesystem",
+          "D5BLocalSourceOnly.test_37_preview_rejects_spurious_approval_envelope",
+          "D5BLocalSourceOnly.test_38_preview_requires_complete_request",
+          "D5BLocalSourceOnly.test_39_read_only_inspect_preview_no_output",
+          "D5BLocalSourceOnly.test_40_extra_source_pin_or_wrong_hybridclr_rejected",
+          "D5BLocalSourceOnly.test_41_wrong_second_historical_root_blocks_receipt",
+          "D5BLocalSourceOnly.test_42_unparseable_xcode_version_rejected",
+          "D5BLocalSourceOnly.test_43_xcode_license_rejection_fails_closed",
+          "D5BLocalSourceOnly.test_44_non_string_historical_path_rejected_before_custody",
+          "D5BLocalSourceOnly.test_45_non_string_workspace_rejected_before_custody",
+          "D5BLocalSourceOnly.test_46_standard_sdk_symlink_is_resolved_not_rejected",
+          "D5BLocalSourceOnly.test_47_test_only_frozen_envelope_semantics",
+          "D5BLocalSourceOnly.test_48_approved_envelope_one_byte_drift_rejected",
+          "D5BLocalSourceOnly.test_49_test_only_approval_cannot_skip_user_review",
+          "D5BLocalSourceOnly.test_50_test_only_approval_cannot_change_native_pin",
+          "D5BLocalSourceOnly.test_51_test_only_approval_cannot_omit_historical_root",
+          "D5BLocalSourceOnly.test_52_test_only_approval_cannot_claim_player_scope",
+          "D5BLocalSourceOnly.test_53_direct_seal_helper_denied_without_reviewed_envelope",
+          "D5BLocalSourceOnly.test_54_inner_seal_rejects_different_approval_dict",
+          "D5BLocalSourceOnly.test_55_inner_seal_rejects_tampered_envelope_bytes",
+          "D5BLocalSourceOnly.test_56_prewrite_source_drift_refuses_output",
+          "D5BLocalSourceOnly.test_57_postflight_remote_drift_consumes_root_no_success",
+          "D5BLocalSourceOnly.test_58_final_source_drift_has_no_positive_receipt",
+          "D5BLocalSourceOnly.test_59_parent_alias_swap_cannot_write_to_history",
+          "D5BLocalSourceOnly.test_60_faults_at_each_exclusive_receipt_are_partial",
+          "D5BLocalSourceOnly.test_61_public_cli_reports_partial_root_truthfully",
+          "D5BLocalSourceOnly.test_62_source_history_identity_drift_after_mkdir",
+          "D5BLocalSourceOnly.test_63_final_commit_marker_refuses_last_minute_source_drift",
+          "D5BLocalSourceOnly.test_64_precreation_parent_symlink_race_is_blocked",
+          "D5BLocalSourceOnly.test_65_failed_failure_marker_still_reports_created_root",
+          "D5BLocalSourceOnly.test_66_structurally_sealed_receipt_has_no_veto_or_stage",
+          "D5BLocalSourceOnly.test_67_after_flush_stage_fsync_error_never_publishes_final",
+          "D5BLocalSourceOnly.test_68_post_rename_directory_fsync_error_keeps_durable_veto",
+          "D5BLocalSourceOnly.test_69_atomic_rename_failure_does_not_publish_final",
+          "D5BLocalSourceOnly.test_70_final_veto_unlink_failure_never_seals_product",
+          "D5BLocalSourceOnly.test_71_parent_close_failure_is_partial_before_commit",
+          "D5BLocalSourceOnly.test_72_root_close_failure_is_indeterminate_after_commit",
+          "D5BLocalSourceOnly.test_73_cli_reports_root_close_error_as_indeterminate",
+          "D5BLocalSourceOnly.test_74_committed_receipt_with_incomplete_marker_is_rejected",
+          "D5BLocalSourceOnly.test_75_manifest_only_or_missing_final_receipt_is_rejected",
+          "D5BLocalSourceOnly.test_76_failure_marker_vetoes_otherwise_matching_receipts",
+          "D5BLocalSourceOnly.test_77_after_effect_veto_unlink_error_requires_reconciliation",
+          "D5BLocalSourceOnly.test_78_cli_after_effect_unlink_error_never_claims_precommit",
+          "D5BLocalSourceOnly.test_79_root_relocated_after_parent_close_is_not_success",
+          "D5BLocalSourceOnly.test_80_root_relocated_after_final_unlink_is_indeterminate",
+          "D5BLocalSourceOnly.test_81_cli_relocated_parent_closed_root_requires_reconciliation",
+          "D5BLocalSourceOnly.test_82_cli_completed_seal_first_stdout_write_failure_preserves_commit",
+          "D5BLocalSourceOnly.test_83_cli_completed_seal_stdout_flush_failure_preserves_commit",
+          "D5BLocalSourceOnly.test_84_cli_completed_seal_both_failed_streams_returns_two",
+          "D5BLocalSourceOnly.test_85_cli_after_effect_mkdir_faults_report_unknown_creation",
+          "D5BLocalSourceOnly.test_86_cli_real_mkdir_trace_interruption_reports_unknown_creation",
+          "D5BLocalSourceOnly.test_87_cli_preexisting_candidate_preserves_unrelated_sentinel",
+          "D5BLocalSourceOnly.test_88_cli_raced_mkdir_collision_preserves_unrelated_sentinel",
+          "D5BLocalSourceOnly.test_89_cli_mkdir_pre_effect_error_does_not_claim_proven_absence",
+          "D5BLocalSourceOnly.test_90_cli_sealer_return_boundary_fault_requires_reconciliation",
+          "D5BLocalSourceOnly.test_91_cli_partial_output_delivery_failure_retains_partial_accounting",
+          "D5BLocalSourceOnly.test_92_cli_null_approval_delivery_failure_remains_prewrite_denial",
+          "D5BLocalSourceOnly.test_93_cli_trace_before_mkdir_retains_attempt_uncertainty",
+          "D5BLocalSourceOnly.test_94_cli_after_mkdir_replacement_preserves_both_unowned_roots",
+          "D5BPlanAuthorityContractFocused.test_actual_core_performs_no_file_process_network_or_import_activity",
+          "D5BPlanAuthorityContractFocused.test_adapter_nested_types_do_not_confuse_booleans_integers_or_floats",
+          "D5BPlanAuthorityContractFocused.test_adapter_reordered_keys_and_whitespace_require_their_own_external_pin",
+          "D5BPlanAuthorityContractFocused.test_adapter_requires_exact_fields_in_every_nested_object",
+          "D5BPlanAuthorityContractFocused.test_all_supplied_pins_are_verified_before_parsing_any_input",
+          "D5BPlanAuthorityContractFocused.test_committed_adapter_and_legacy_compile_with_closed_current_authority",
+          "D5BPlanAuthorityContractFocused.test_completion_cells_cannot_be_missing_duplicated_reordered_or_extended",
+          "D5BPlanAuthorityContractFocused.test_core_accepts_immutable_bytes_only_without_type_coercion",
+          "D5BPlanAuthorityContractFocused.test_core_byte_bound_applies_even_when_oversize_input_is_correctly_repinned",
+          "D5BPlanAuthorityContractFocused.test_each_future_requirement_binding_and_non_substitute_is_mandatory",
+          "D5BPlanAuthorityContractFocused.test_each_of_eighteen_cells_preserves_identity_no_coverage_and_not_run",
+          "D5BPlanAuthorityContractFocused.test_external_pins_are_exact_lowercase_sha1_strings_without_coercion",
+          "D5BPlanAuthorityContractFocused.test_intent_and_outcome_bind_exact_adapter_bytes_not_only_equal_semantics",
+          "D5BPlanAuthorityContractFocused.test_intent_and_outcome_require_exact_fields_in_every_nested_object",
+          "D5BPlanAuthorityContractFocused.test_legacy_bytes_are_fixed_and_never_reinterpreted_under_a_new_adapter_pin",
+          "D5BPlanAuthorityContractFocused.test_normalized_partition_reconstructs_every_legacy_field_losslessly",
+          "D5BPlanAuthorityContractFocused.test_public_apis_require_only_original_bytes_and_exact_external_pins",
+          "D5BPlanAuthorityContractFocused.test_real_cli_all_three_checks_match_core_and_leave_inputs_unchanged",
+          "D5BPlanAuthorityContractFocused.test_real_cli_intent_and_outcome_are_exclusive_and_each_requires_exact_pin_pair",
+          "D5BPlanAuthorityContractFocused.test_real_cli_nofollow_single_link_nonexecutable_regular_inputs_for_every_role",
+          "D5BPlanAuthorityContractFocused.test_real_cli_reads_only_explicit_inputs_and_imports_no_ambient_candidate",
+          "D5BPlanAuthorityContractFocused.test_real_cli_rejects_missing_relative_directory_and_noncanonical_parent_paths",
+          "D5BPlanAuthorityContractFocused.test_real_cli_rejects_runtime_authority_output_and_abbreviated_options",
+          "D5BPlanAuthorityContractFocused.test_real_cli_rejects_wrong_pins_before_any_json_interpretation",
+          "D5BPlanAuthorityContractFocused.test_real_cli_required_paths_and_pin_have_no_implicit_defaults",
+          "D5BPlanAuthorityContractFocused.test_real_cli_requires_every_isolation_flag_before_input_reads",
+          "D5BPlanAuthorityContractFocused.test_rejection_reports_are_deeply_detached_after_completed_plan_checks",
+          "D5BPlanAuthorityContractFocused.test_repinned_adapter_cannot_transfer_or_replace_legacy_authority",
+          "D5BPlanAuthorityContractFocused.test_repinned_adapter_permission_expansion_and_retry_are_rejected",
+          "D5BPlanAuthorityContractFocused.test_repinned_current_authority_promotions_and_approval_assertions_are_rejected",
+          "D5BPlanAuthorityContractFocused.test_repinned_intent_rejects_execution_effects_scope_counts_and_wrong_types",
+          "D5BPlanAuthorityContractFocused.test_repinned_json_rejects_duplicates_nonfinite_numbers_and_invalid_unicode",
+          "D5BPlanAuthorityContractFocused.test_repinned_json_requires_one_object_and_no_trailing_or_bom_material",
+          "D5BPlanAuthorityContractFocused.test_repinned_outcome_rejects_boolean_counts_numeric_flags_and_wrong_headers",
+          "D5BPlanAuthorityContractFocused.test_repinned_outcome_rejects_promoted_evidence_counts_and_acceptance",
+          "D5BPlanAuthorityContractFocused.test_semantic_rejections_preserve_exact_completed_prefix_and_no_success_proposal",
+          "D5BPlanAuthorityContractFocused.test_success_reports_are_frozen_and_deeply_detached",
+          "D5BPlanAuthorityContractFocused.test_valid_intent_checks_semantics_without_becoming_execution_authority",
+          "D5BPlanAuthorityContractFocused.test_valid_proposed_outcome_is_not_a_receipt_or_runtime_evidence",
+          "D5BPostConfigurationIdentityPinnedSources.test_persistent_plan_change_after_real_consumers_rejects_post_identity",
+          "D5BPostConfigurationIdentityPinnedSources.test_real_pinned_sources_reobserved_after_real_configuration_consumers",
+          "D5BPostConfigurationIdentityUnit.test_all_fifteen_admin_directories_are_compared_even_when_apparent_refs_match",
+          "D5BPostConfigurationIdentityUnit.test_ambient_public_helper_cache_cannot_replace_fresh_pinned_helpers",
+          "D5BPostConfigurationIdentityUnit.test_ap6_rejection_after_attempted_children_retains_possible_side_effects",
+          "D5BPostConfigurationIdentityUnit.test_ap6_rejection_prevents_post_stage_and_preserves_exact_child",
+          "D5BPostConfigurationIdentityUnit.test_each_of_the_six_comparison_failures_retains_exact_attempted_completed_prefix",
+          "D5BPostConfigurationIdentityUnit.test_embedded_ap5_requires_complete_maps_for_both_passes",
+          "D5BPostConfigurationIdentityUnit.test_exact_stage_order_fresh_helpers_and_all_six_full_map_comparisons",
+          "D5BPostConfigurationIdentityUnit.test_external_pin_errors_reject_before_any_helper_or_stage",
+          "D5BPostConfigurationIdentityUnit.test_full_map_equality_is_strict_for_nested_boolean_versus_integer",
+          "D5BPostConfigurationIdentityUnit.test_generic_ap6_failure_is_conservatively_possible_without_completed_stage",
+          "D5BPostConfigurationIdentityUnit.test_generic_post_failure_retains_ap6_progress_and_side_effect_possibilities",
+          "D5BPostConfigurationIdentityUnit.test_helper_byte_mismatch_denies_initialization_and_cleans_prior_helpers",
+          "D5BPostConfigurationIdentityUnit.test_helper_initialization_failure_removes_private_registration",
+          "D5BPostConfigurationIdentityUnit.test_helper_pins_authenticate_accepted_source_files",
+          "D5BPostConfigurationIdentityUnit.test_historical_and_evidence_location_replacements_are_compared",
+          "D5BPostConfigurationIdentityUnit.test_incomplete_or_wrong_ap6_success_reports_prevent_post_stage",
+          "D5BPostConfigurationIdentityUnit.test_late_candidate_slot_change_rejects_with_completed_observations_retained",
+          "D5BPostConfigurationIdentityUnit.test_late_helper_exit_failure_preserves_completed_stages_and_comparisons",
+          "D5BPostConfigurationIdentityUnit.test_late_process_path_change_rejects_with_completed_observations_retained",
+          "D5BPostConfigurationIdentityUnit.test_malformed_child_rejection_cannot_launder_possible_activity_to_false",
+          "D5BPostConfigurationIdentityUnit.test_missing_location_rejects_before_post_identity_reads_or_output_creation",
+          "D5BPostConfigurationIdentityUnit.test_original_noncanonical_json_bytes_and_pins_reach_both_stages_unchanged",
+          "D5BPostConfigurationIdentityUnit.test_persistent_index_flags_drift_rejects_for_every_identity_role",
+          "D5BPostConfigurationIdentityUnit.test_persistent_live_ref_drift_rejects_for_every_identity_role",
+          "D5BPostConfigurationIdentityUnit.test_persistent_worktree_byte_drift_rejects_for_every_identity_role",
+          "D5BPostConfigurationIdentityUnit.test_post_ap5_missing_pass_roles_and_administrative_fields_are_rejected",
+          "D5BPostConfigurationIdentityUnit.test_post_ap5_requires_exact_pins_headers_flags_and_completed_passes",
+          "D5BPostConfigurationIdentityUnit.test_post_identity_second_remote_pass_is_fresh_and_rejects_drift",
+          "D5BPostConfigurationIdentityUnit.test_public_api_has_only_original_bytes_and_external_pins",
+          "D5BPostConfigurationIdentityUnit.test_real_cli_missing_and_unadvertised_arguments_are_denied",
+          "D5BPostConfigurationIdentityUnit.test_real_cli_pin_and_path_errors_reject_before_any_stage",
+          "D5BPostConfigurationIdentityUnit.test_real_cli_requires_all_isolation_flags_before_helper_or_stage",
+          "D5BPostConfigurationIdentityUnit.test_real_cli_symlink_hardlink_and_executable_inputs_are_denied",
+          "D5BPostConfigurationIdentityUnit.test_real_missing_ref_query_failure_preserves_attempted_stage_progress",
+          "D5BPostConfigurationIdentityUnit.test_rejection_report_is_deeply_detached",
+          "D5BPostConfigurationIdentityUnit.test_repeated_observations_do_not_claim_continuous_interval_custody",
+          "D5BPostConfigurationIdentityUnit.test_success_leaves_files_process_state_and_candidate_slots_unchanged",
+          "D5BPostConfigurationIdentityUnit.test_success_report_is_frozen_and_deeply_detached",
+          "D5BPostConfigurationIdentityUnit.test_successful_post_ap5_cannot_claim_its_completed_ref_reads_used_no_network",
+          "D5BPostConfigurationIdentityUnit.test_valid_persistent_config_drift_is_rejected_by_cross_interval_comparison",
+          "D5BRunnerClosureSourceOnly.test_01_six_file_snapshot_is_immutable_and_closed",
+          "D5BRunnerClosureSourceOnly.test_02_verification_never_imports_or_executes_candidate_modules",
+          "D5BRunnerClosureSourceOnly.test_03_manifest_requires_external_exact_bytes_pin",
+          "D5BRunnerClosureSourceOnly.test_04_manifest_schema_types_authority_and_roster_are_exact",
+          "D5BRunnerClosureSourceOnly.test_05_changed_reviewed_objects_reject_after_valid_ap1_publication",
+          "D5BRunnerClosureSourceOnly.test_06_closure_git_objects_require_regular_nonexecutable_modes",
+          "D5BRunnerClosureSourceOnly.test_07_tracked_untracked_and_ignored_changes_are_rejected",
+          "D5BRunnerClosureSourceOnly.test_08_assumed_and_skipped_index_entries_are_rejected",
+          "D5BRunnerClosureSourceOnly.test_09_working_files_reject_symlinks_hardlinks_and_executable_bits",
+          "D5BRunnerClosureSourceOnly.test_10_directory_aliases_reject_for_runner_and_file_ancestors",
+          "D5BRunnerClosureSourceOnly.test_11_checkout_branch_head_and_origin_are_exact",
+          "D5BRunnerClosureSourceOnly.test_12_filters_rewrites_and_hidden_status_configuration_reject",
+          "D5BRunnerClosureSourceOnly.test_13_shared_and_modified_git_administration_reject",
+          "D5BRunnerClosureSourceOnly.test_14_locations_require_complete_canonical_disjoint_directories",
+          "D5BRunnerClosureSourceOnly.test_15_file_bytes_and_identity_changes_between_reads_reject",
+          "D5BRunnerClosureSourceOnly.test_16_real_ref_and_checkout_config_changes_during_snapshot_reject",
+          "D5BRunnerClosureSourceOnly.test_17_identical_ancestor_replacement_during_actual_read_rejects",
+          "D5BRunnerClosureSourceOnly.test_18_protected_directory_identity_change_between_observations_rejects",
+          "D5BRunnerClosureSourceOnly.test_19_isolated_cli_returns_closed_json_without_mutating_runner",
+          "D5BRunnerClosureSourceOnly.test_20_cli_requires_isolation_pin_and_rejects_execution_overrides",
+          "D5BRunnerClosureSourceOnly.test_21_verification_uses_only_object_and_metadata_git_commands",
+          "D5BRunnerClosureSourceOnly.test_22_unrelated_tracked_executable_and_literal_symlink_are_valid",
+          "D5BRunnerClosureSourceOnly.test_23_full_inventory_rejects_unrelated_changes_and_extra_empty_directories",
+          "D5BRunnerClosureSourceOnly.test_24_full_inventory_enforces_per_file_and_aggregate_byte_bounds",
+          "D5BRunnerClosureSourceOnly.test_25_full_inventory_enforces_entry_count_and_depth_bounds",
+          "D5BRunnerConfigurationSourceOnly.test_01_actual_consumers_keep_private_function_identity_and_enabled_checks",
+          "D5BRunnerConfigurationSourceOnly.test_02_each_public_call_uses_one_fresh_snapshot_and_initialization",
+          "D5BRunnerConfigurationSourceOnly.test_03_report_matches_four_actual_captured_file_operations",
+          "D5BRunnerConfigurationSourceOnly.test_04_actual_candidate_call_graph_and_consumption_use_no_io",
+          "D5BRunnerConfigurationSourceOnly.test_05_configuration_pathname_changes_after_capture_use_captured_bytes",
+          "D5BRunnerConfigurationSourceOnly.test_06_invalid_public_inputs_reject_before_helper_code",
+          "D5BRunnerConfigurationSourceOnly.test_07_pinned_helper_drift_rejects_before_compilation",
+          "D5BRunnerConfigurationSourceOnly.test_08_private_captured_records_require_consistent_immutable_bytes",
+          "D5BRunnerConfigurationSourceOnly.test_09_private_adapters_are_narrow_frozen_snapshot_views",
+          "D5BRunnerConfigurationSourceOnly.test_10_private_binding_and_blob_mismatches_reject_before_consumer_calls",
+          "D5BRunnerConfigurationSourceOnly.test_11_real_consumers_reject_changed_read_bytes_with_truthful_progress",
+          "D5BRunnerConfigurationSourceOnly.test_12_profile_read_interruption_does_not_claim_profile_invocation",
+          "D5BRunnerConfigurationSourceOnly.test_13_earlier_reports_remain_frozen_preconsumer_observations",
+          "D5BRunnerConfigurationSourceOnly.test_14_private_helper_registrations_are_removed_for_all_outcomes",
+          "D5BRunnerConfigurationSourceOnly.test_15_public_observations_are_immutable_json_with_a_narrow_signature",
+          "D5BRunnerConfigurationSourceOnly.test_16_real_isolated_cli_preserves_checkout_and_creates_no_output",
+          "D5BRunnerConfigurationSourceOnly.test_17_cli_requires_all_three_real_interpreter_flags",
+          "D5BRunnerConfigurationSourceOnly.test_18_cli_requires_both_arguments_and_rejects_execution_options",
+          "D5BRunnerImportsSourceOnly.test_01_real_ap2_snapshot_initializes_three_private_bindings",
+          "D5BRunnerImportsSourceOnly.test_02_report_matches_actual_ordered_direct_import_requests",
+          "D5BRunnerImportsSourceOnly.test_03_ambient_candidate_module_cache_entries_are_never_selected",
+          "D5BRunnerImportsSourceOnly.test_04_ambient_meta_path_and_path_cache_are_not_consulted",
+          "D5BRunnerImportsSourceOnly.test_05_ambient_source_and_opaque_bytecode_fixtures_are_not_read",
+          "D5BRunnerImportsSourceOnly.test_06_real_sys_path_is_unchanged_during_writer_initialization",
+          "D5BRunnerImportsSourceOnly.test_07_import_phase_calls_no_candidate_function_or_content_reader",
+          "D5BRunnerImportsSourceOnly.test_08_after_snapshot_source_change_does_not_replace_captured_bytes",
+          "D5BRunnerImportsSourceOnly.test_09_invalid_external_pin_or_raw_input_rejects_before_helper",
+          "D5BRunnerImportsSourceOnly.test_10_changed_trusted_helper_bytes_reject_before_compilation",
+          "D5BRunnerImportsSourceOnly.test_11_malformed_private_snapshot_records_reject_before_compilation",
+          "D5BRunnerImportsSourceOnly.test_12_private_snapshot_requires_consistent_roster_and_closed_ap2_report",
+          "D5BRunnerImportsSourceOnly.test_13_import_requests_outside_reviewed_direct_forms_are_denied",
+          "D5BRunnerImportsSourceOnly.test_14_public_result_is_frozen_json_data_with_fresh_report_copies",
+          "D5BRunnerImportsSourceOnly.test_15_rejections_report_partial_initialization_truthfully",
+          "D5BRunnerImportsSourceOnly.test_16_compilation_interruption_reports_no_candidate_initialization",
+          "D5BRunnerImportsSourceOnly.test_17_temporary_trusted_helper_registration_is_always_removed",
+          "D5BRunnerImportsSourceOnly.test_18_real_isolated_cli_preserves_checkout_and_creates_no_output",
+          "D5BRunnerImportsSourceOnly.test_19_cli_requires_actual_isolation_no_site_and_no_bytecode_flags",
+          "D5BRunnerImportsSourceOnly.test_20_cli_rejects_bad_pins_and_execution_arguments_without_output"
+        ]
+      }
+    ],
+    "executions": 622,
+    "distinct": 583,
+    "shared": 39,
+    "ancillary": {
+      "head": "2ec0aee4f997040b9710837555f61481a46c52d6",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "event": "push",
+      "baselineHead": "b3727d828e23f7d898742d195202c4c57788a254",
+      "scope": "Ancillary workflows excluded from the three scoped source-host jobs.",
+      "runs": [
+        {
+          "id": 47055638318,
+          "workflow": ".github/workflows/r03-ir-native-b1-source-and-host.yml",
+          "name": "R03 Native B1 first error source/host qualification (not Unity)",
+          "attempt": 1,
+          "conclusion": "success",
+          "baselineRunId": 47049744522,
+          "baselineConclusion": "success",
+          "jobs": [
+            {
+              "id": 144078164908,
+              "name": "b1-source-host (macos-15)",
+              "conclusion": "success",
+              "baselineJobId": 144058371193,
+              "baselineConclusion": "success"
+            },
+            {
+              "id": 144078165174,
+              "name": "b1-source-host (ubuntu-24.04)",
+              "conclusion": "success",
+              "baselineJobId": 144058370853,
+              "baselineConclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 47055638335,
+          "workflow": ".github/workflows/r03-ir-host.yml",
+          "name": "R03 independent-review terminal host contracts",
+          "attempt": 1,
+          "conclusion": "cancelled",
+          "baselineRunId": 47049744203,
+          "baselineConclusion": "cancelled",
+          "jobs": [
+            {
+              "id": 144078164606,
+              "name": "python-contracts (ubuntu-24.04)",
+              "conclusion": "failure",
+              "baselineJobId": 144058370971,
+              "baselineConclusion": "failure",
+              "failedSteps": [
+                "Execute strict host contract regressions"
+              ],
+              "reported": {
+                "tests": 463,
+                "errors": 25,
+                "exit": 1
+              },
+              "observedMissingInputs": [
+                "local-validation-captured-generic-20261109-oneuse-09",
+                "Authenticated Git-published oneuse08 CI.json required",
+                "CAPTURED_OWNER_REPORT",
+                "R03_FORK_ROOT",
+                "No module named 'batch_evidence'"
+              ],
+              "visibleErrorHeaders": 25,
+              "visibleErrorHeadersMatchBaseline": true,
+              "i1ContractNamed": false
+            },
+            {
+              "id": 144078165203,
+              "name": "python-contracts (macos-14)",
+              "conclusion": "cancelled",
+              "baselineJobId": 144058370666,
+              "baselineConclusion": "cancelled"
+            }
+          ]
+        },
+        {
+          "id": 47055638432,
+          "workflow": ".github/workflows/r03-k-sourcecheck.yml",
+          "name": "R03 K source-bound contracts",
+          "attempt": 1,
+          "conclusion": "cancelled",
+          "baselineRunId": 47049744544,
+          "baselineConclusion": "cancelled",
+          "jobs": [
+            {
+              "id": 144078164981,
+              "name": "host (ubuntu-24.04)",
+              "conclusion": "failure",
+              "baselineJobId": 144058371350,
+              "baselineConclusion": "failure",
+              "failedSteps": [
+                "K contracts, native transport and exact source hashes"
+              ],
+              "reported": {
+                "tests": 463,
+                "errors": 25,
+                "exit": 1
+              },
+              "observedMissingInputs": [
+                "local-validation-captured-generic-20261109-oneuse-09",
+                "Authenticated Git-published oneuse08 CI.json required",
+                "CAPTURED_OWNER_REPORT",
+                "R03_FORK_ROOT"
+              ],
+              "visibleErrorHeaders": 8,
+              "visibleErrorHeadersMatchBaseline": true,
+              "i1ContractNamed": false
+            },
+            {
+              "id": 144078165224,
+              "name": "host (macos-14)",
+              "conclusion": "cancelled",
+              "baselineJobId": 144058371729,
+              "baselineConclusion": "cancelled"
+            }
+          ]
+        },
+        {
+          "id": 47055638474,
+          "workflow": ".github/workflows/r03-k-host-contracts.yml",
+          "name": "R03 K terminal observation host contracts",
+          "attempt": 1,
+          "conclusion": "cancelled",
+          "baselineRunId": 47049744318,
+          "baselineConclusion": "cancelled",
+          "jobs": [
+            {
+              "id": 144078164863,
+              "name": "host-contracts (macos-14)",
+              "conclusion": "cancelled",
+              "baselineJobId": 144058370738,
+              "baselineConclusion": "cancelled"
+            },
+            {
+              "id": 144078165372,
+              "name": "host-contracts (ubuntu-24.04)",
+              "conclusion": "failure",
+              "baselineJobId": 144058371355,
+              "baselineConclusion": "failure",
+              "failedSteps": [
+                "Execute R03IR host contracts and actual snapshot transport"
+              ],
+              "reported": {
+                "tests": 463,
+                "errors": 25,
+                "exit": 1
+              },
+              "observedMissingInputs": [
+                "local-validation-captured-generic-20261109-oneuse-09",
+                "Authenticated Git-published oneuse08 CI.json required",
+                "CAPTURED_OWNER_REPORT",
+                "R03_FORK_ROOT",
+                "No module named 'batch_evidence'"
+              ],
+              "visibleErrorHeaders": 25,
+              "visibleErrorHeadersMatchBaseline": true,
+              "i1ContractNamed": false
+            }
+          ]
+        },
+        {
+          "id": 47055638350,
+          "workflow": ".github/workflows/r03-l-contracts.yml",
+          "name": "R03 L factory and receipt contracts",
+          "attempt": 1,
+          "conclusion": "cancelled",
+          "baselineRunId": 47049744319,
+          "baselineConclusion": "cancelled",
+          "jobs": [
+            {
+              "id": 144078164748,
+              "name": "contracts (macos-14)",
+              "conclusion": "cancelled",
+              "baselineJobId": 144058370618,
+              "baselineConclusion": "cancelled"
+            },
+            {
+              "id": 144078165169,
+              "name": "contracts (ubuntu-24.04)",
+              "conclusion": "failure",
+              "baselineJobId": 144058371133,
+              "baselineConclusion": "failure",
+              "failedSteps": [
+                "Run all current IR tests and actual snapshot sanitizer control"
+              ],
+              "reported": {
+                "tests": 463,
+                "errors": 25,
+                "exit": 1
+              },
+              "observedMissingInputs": [
+                "local-validation-captured-generic-20261109-oneuse-09",
+                "Authenticated Git-published oneuse08 CI.json required",
+                "CAPTURED_OWNER_REPORT",
+                "R03_FORK_ROOT"
+              ],
+              "visibleErrorHeaders": 7,
+              "visibleErrorHeadersMatchBaseline": true,
+              "i1ContractNamed": false
+            }
+          ]
+        }
+      ],
+      "assessment": "All five ancillary runs and all ten jobs matched the previous source. The B1 workflow passed on Ubuntu and macOS. Four workflows were cancelled. Each had a cancelled macOS job and a failed Ubuntu job reporting 25 errors in 463 tests with exit code 1. The failed steps, missing-input signatures and ordered visible error headings matched the prior Ubuntu logs. None of those logs named the increment 1 verifier. No new failure attributable to the I1-R04/R05 correction was identified."
+    },
+    "ancillaryNote": "All five ancillary runs and all ten jobs matched the previous source. The B1 workflow passed on Ubuntu and macOS. Four workflows were cancelled. Each had a cancelled macOS job and a failed Ubuntu job reporting 25 errors in 463 tests with exit code 1. The failed steps, missing-input signatures and ordered visible error headings matched the prior Ubuntu logs. None of those logs named the increment 1 verifier. No new failure attributable to the I1-R04/R05 correction was identified."
+  },
+  "caseDisposition": {
+    "M01": "Covered by retained focused original-byte and closed-authority controls",
+    "M02": "Covered by retained byte-before-parse, shape, typing, bound and null-substitution checks",
+    "M03": "I1-R04 corrected at Primary source-host scope. Independent disposition pending.",
+    "M04": "I1-R05 corrected at Primary source-host scope. I1-R03 resolved by previous independent review. Independent disposition of M04 pending.",
+    "M05_M15": "Structural portions retained; authenticated user approval, live grant and physical custody remain separate obligations."
+  },
+  "scope": {
+    "physicalQualifications": 0,
+    "productionPublications": 0,
+    "grantClaims": 0,
+    "writerDispatches": 0,
+    "localOperations": 0,
+    "WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION",
+    "D5LocalValidation": "NotAuthorized",
+    "native": "NotRun",
+    "Unity": "NotRun",
+    "Player": "NotRun",
+    "realPlayerCellsNoCoverage": 18,
+    "R03Accepted": false,
+    "H2Passed": false,
+    "ReadyForHumanReviewGate": false
+  }
+}

@@ -1,3 +1,26 @@
+# Post-S4 increment 1 · R04 and R05 ready for independent rereview
+
+## [HANDOFF: Primary Implementation -> Independently Review]
+
+Primary reproduced the five new contradictory inputs on the returned source. All five reject on `2ec0aee4f997040b9710837555f61481a46c52d6`. The disjoint shared-tree and fresh approval controls pass with authority closed. I1-R03 retains its independent resolution. M03 and M04 await the new verdict. [Primary report](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_R04_R05_CORRECTION_2026-12-02/PRIMARY_REPORT.md) · [Machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_R04_R05_CORRECTION_2026-12-02/PRIMARY_EVIDENCE.json) · [Independent rereview request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_R04_R05_CORRECTION_2026-12-02/INDEPENDENT_REVIEW_REQUEST.md)
+
+Independently rereview I1-R04 and I1-R05. The documentation commit containing this entry resolves externally as the handoff HEAD. Its sole parent is the tested source listed below. All repositories use `codex/assembly-shadow-r01b-h1`. The Mac checkout locations are recorded and physically unverified.
+
+| GitHub repository | Recorded Mac checkout | Tested source |
+|---|---|---|
+| night-outlook/hybridclr_demo | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `2ec0aee4f997040b9710837555f61481a46c52d6` |
+| night-outlook/hybridclr | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | `c3c232023724cbad565b85e9b2c3beea8ce2789a` |
+| night-outlook/hybridclr_unity | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | `948c0e3b4f8891481301770115e8ba4945eea6de` |
+| night-outlook/il2cpp_plus | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3` |
+
+Read the AssemblyShadow README, Plan/CURRENT_STATUS.md, the latest independent verdict in Handoff/LOCAL_VALIDATION.md, its follow-up findings in Handoff/RETURN_TO_WEB.md, and the [rereview request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_R04_R05_CORRECTION_2026-12-02/INDEPENDENT_REVIEW_REQUEST.md). Inspect the two Python changes, workflow inputs, published originals and transcripts. Compare the eleven rejected packets and the two closed-authority controls. Record the independent conclusion and its provenance in the correction folder, append the verdict to LOCAL_VALIDATION.md, and describe any material defect in RETURN_TO_WEB.md. Primary owns any implementation correction.
+
+The source pins include compiler 8d19e67aaff8896cd98af4e5102fc2c265b83fd0, adapter 109b79368e6a4924e1f2c4bd70e8e35112c0b2eb, legacy plan 5c0ab7a6d788ebd5adf57f1fddc567ba700632e9, profile 9956ea49656dc8337f9ab177c40faf29ea20c397 and profile reader 81e7c3a2eaccb77bff2515c91b173558e4eeba2f. The sibling commits pin package and native sources. The modeled build target is macOS arm64, Unity 2022.3.62f2, IL2CPP Release, diagnostics 2, Low stripping and developer Player.
+
+The independent verdict is PassPostS4ImmutableAdmissionRecordsSourceOnly or ReturnRequired. Source inspection uses existing Git and CI records. No Local commands, bounded Local fixes, Unity UI actions or live authority operations are requested. Native, Unity and Player remain NotRun. All 18 real cells retain NoCoverage. WEB_TO_LOCAL remains CLOSED_NO_LOCAL_EXECUTION.
+
+---
+
 # Post-S4 increment 1 correction ready for independent rereview
 
 ## [HANDOFF: Primary Implementation -> Independently Review]
