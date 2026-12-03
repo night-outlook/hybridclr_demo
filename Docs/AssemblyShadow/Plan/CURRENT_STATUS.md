@@ -1,3 +1,11 @@
+# Post-S4 executable dry-admission design ready for independent review
+
+**S4 passed at source scope. The next decision is independent review of the post-S4 design.** Primary proposes a separately versioned executable envelope and external approval record, with serialized one-use claim and dispatch, withdrawal at use and independent physical custody. The first proposed source increment validates immutable records. All twenty cases are planned. Production approval and Local execution remain closed.
+
+[Design](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/DESIGN.md) · [Implementation plan](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/PLAN.md) · [Verification matrix](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/VERIFICATION_MATRIX.md) · [Independent design review request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/INDEPENDENT_REVIEW_REQUEST.md)
+
+---
+
 # Independent S4 correction rereview passed at source scope
 
 **PassSuccessorS4ConfigurationIdentitySourceOnly.** S4-R01 and S4-R02 are resolved on tested source `8ed0d2a1b6921fd0c74a34986ea490da23e99286`. Invalid identity and configuration children now stop before the parent records completion. A genuine change between valid snapshots still reaches the runner comparison. PI-08 and PI-09 pass at source scope. P-N01 and PI-07 were reconfirmed. Local execution and the Human Review Gate remain closed. [Independent review](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_R01_R02_CORRECTION_2026-12-02/INDEPENDENT_REVIEW.md) · [Machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_R01_R02_CORRECTION_2026-12-02/INDEPENDENT_EVIDENCE.json) · [Local verdict](../Handoff/LOCAL_VALIDATION.md#successor-s4-correction-independent-source-only-verdict)

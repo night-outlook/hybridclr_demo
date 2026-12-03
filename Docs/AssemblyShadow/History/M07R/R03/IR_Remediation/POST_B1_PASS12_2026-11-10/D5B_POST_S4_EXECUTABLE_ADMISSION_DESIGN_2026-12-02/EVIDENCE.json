@@ -1,0 +1,260 @@
+{
+  "scope": "Post-S4 executable dry-admission design and implementation plan",
+  "publicationDatePacific": "2026-12-02",
+  "status": "IndependentDesignReviewPending",
+  "baseline": {
+    "repository": "night-outlook/hybridclr_demo",
+    "branch": "codex/assembly-shadow-r01b-h1",
+    "commit": "f8d654c69563b0f90fa3db7deacfc511a665d7f7",
+    "tree": "d2b03793f51f0550c5d34c071089598f3c89f81e",
+    "independentVerdict": "PassSuccessorS4ConfigurationIdentitySourceOnly",
+    "testedSource": "8ed0d2a1b6921fd0c74a34986ea490da23e99286",
+    "testedTree": "c26ac1bae47d0490ecddc7a84d37cac6a5fbb00a",
+    "primaryEvidenceCommit": "bcd8930cc97fe958d6715a3aac89de9222296792"
+  },
+  "repositories": [
+    {
+      "repository": "night-outlook/hybridclr_demo",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "verifiedRemoteHeadAtEntry": "f8d654c69563b0f90fa3db7deacfc511a665d7f7",
+      "recordedMacCheckout": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo",
+      "physicalPathStatus": "Unverified",
+      "connectorPull": true,
+      "connectorPush": true,
+      "writeSmoke": {
+        "ref": "codex/smoke-post-s4-design-20261202-gtuyxckv",
+        "base": "f8d654c69563b0f90fa3db7deacfc511a665d7f7",
+        "commit": "b1828df22d2c40a17f781672994e948640bd9b4c",
+        "scope": "Fresh same-tree commit at design baseline; ref and commit read back"
+      }
+    },
+    {
+      "repository": "night-outlook/hybridclr",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "verifiedRemoteHeadAtEntry": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+      "recordedMacCheckout": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr",
+      "physicalPathStatus": "Unverified",
+      "connectorPull": true,
+      "connectorPush": true,
+      "writeSmoke": {
+        "ref": "codex/smoke-s4-owner-20261202-k08lq62d",
+        "commit": "5d4ce1d026cbcc68f0176e5d9f633f93fb0b0715",
+        "base": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+        "scope": "Prior same-session smoke at same feature head; exact ref and commit reread this cycle"
+      }
+    },
+    {
+      "repository": "night-outlook/hybridclr_unity",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "verifiedRemoteHeadAtEntry": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "recordedMacCheckout": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity",
+      "physicalPathStatus": "Unverified",
+      "connectorPull": true,
+      "connectorPush": true,
+      "writeSmoke": {
+        "ref": "codex/smoke-s4-owner-20261202-k08lq62d",
+        "commit": "6ffb4f710cbc8b67f29ecbd68d6fa282b12af1a9",
+        "base": "948c0e3b4f8891481301770115e8ba4945eea6de",
+        "scope": "Prior same-session smoke at same feature head; exact ref and commit reread this cycle"
+      }
+    },
+    {
+      "repository": "night-outlook/il2cpp_plus",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "verifiedRemoteHeadAtEntry": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+      "recordedMacCheckout": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus",
+      "physicalPathStatus": "Unverified",
+      "connectorPull": true,
+      "connectorPush": true,
+      "writeSmoke": {
+        "ref": "codex/smoke-s4-owner-20261202-k08lq62d",
+        "commit": "4abcc25260df0465d47718c0c71803ef049b76ad",
+        "base": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+        "scope": "Prior same-session smoke at same feature head; exact ref and commit reread this cycle"
+      }
+    }
+  ],
+  "smokeCleanup": "The Connector exposes no delete-ref operation. The listed disposable refs remain. The preceding demo smoke ref also remains at its earlier base.",
+  "sourceBlobsAtBaseline": {
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_ACTIVATION_PUBLICATION_AP1_DESIGN_2026-11-25.md": "c972b5f5894edc0d289ca88b326991cea640ec42",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_FIVE_IDENTITY_AP5_DESIGN_2026-11-26.md": "bb72ff55828a7881b314cbd870bd46ef229883c4",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_DESIGN_PLAN_2026-11-30/PLAN.md": "ddb4bc1296b7dfe8574629e00ce656c1ae0dc867",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_DESIGN_PLAN_2026-11-30/DESIGN.md": "032949353b009e662934028f82ece2db0bb2a096",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_DESIGN_PLAN_2026-11-30/VERIFICATION_MATRIX.md": "391ce1305f37a513b3203b4ba6920f5960911600",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_R01_R02_CORRECTION_2026-12-02/INDEPENDENT_REVIEW.md": "4f6b8c4c261931da3fd8abb91b362f4957dad397",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_R01_R02_CORRECTION_2026-12-02/INDEPENDENT_EVIDENCE.json": "6817ef45580e04edc2b5146f031b5c566c7294bd",
+    "Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md": "393b9548de4f6e139925ff8c9daada402ad7441d",
+    "Docs/AssemblyShadow/Handoff/RETURN_TO_WEB.md": "863088b19be9c4f063806688a1ecc564a354db64",
+    "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_v2.py": "443ce5c9662a478797637f0913900b565e329c1d",
+    "Tools/AssemblyShadow/R03IR/D5Local/d5b_activation_publication_v2.py": "33a83a6a1f836e30db7783afd3bd7b25aae08b5d",
+    "Tools/AssemblyShadow/R03IR/D5Local/run_d5_local_v2.py": "a84d459bd183fdd3b4100ed34103c23d5628cd13",
+    "Tools/AssemblyShadow/R03IR/D5Local/d5b_runner_closure_v2.py": "3849a1a24e0d8c315e2b2aac08cd9bf0327bd1e1",
+    "Tools/AssemblyShadow/R03IR/D5Local/d5b_runner_imports_v2.py": "f6272447c87a0ba834df6d4d7ab961dc64275d7f",
+    "Tools/AssemblyShadow/R03IR/D5Local/d5b_runner_configuration_v2.py": "6f649bcecb7c4edd8e8cc0c7556aa627215b648c",
+    "Tools/AssemblyShadow/R03IR/D5Local/d5b_five_identity.py": "ab4e9cbf796d4ab91602a14a9294d3773e75879c",
+    "Tools/AssemblyShadow/R03IR/D5Local/d5b_identity_configuration_v2.py": "1f21f5dc12f6c7390f071926e9069efaba1e763a",
+    "Tools/AssemblyShadow/R03IR/D5Local/d5b_post_configuration_identity_v2.py": "875e67abedddfd5c511eb79a79d7217b85b0a384",
+    "Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_contract_v2.py": "8d19e67aaff8896cd98af4e5102fc2c265b83fd0",
+    "Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_adapter_v2.json": "109b79368e6a4924e1f2c4bd70e8e35112c0b2eb",
+    "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_plan_v1.json": "5c0ab7a6d788ebd5adf57f1fddc567ba700632e9",
+    "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission.py": "99746fe64976da313cbd0e1625f0fcc5a67bca62",
+    "Tools/AssemblyShadow/R03IR/D5Admission/d5b_custody_authority.py": "185c1bd6603a8c43e4222d30ed8bb057ab94824a",
+    "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json": "9956ea49656dc8337f9ab177c40faf29ea20c397",
+    "Docs/AssemblyShadow/README.md": "cab4e18e5a7f6382449840d4e7f09afd50431a6f",
+    "Docs/AssemblyShadow/Plan/CURRENT_STATUS.md": "75c9d27b8807242f5bf63289c60b89a97f0ac18b",
+    "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md": "149a47f061a5c0e9ab51c7e35618dfccde7e629f"
+  },
+  "documentDelta": {
+    "newPacket": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/",
+    "canonicalPrefixes": [
+      {
+        "path": "Docs/AssemblyShadow/README.md",
+        "originalBlob": "cab4e18e5a7f6382449840d4e7f09afd50431a6f",
+        "originalBytes": 431266,
+        "prefixBytes": 1118
+      },
+      {
+        "path": "Docs/AssemblyShadow/Plan/CURRENT_STATUS.md",
+        "originalBlob": "75c9d27b8807242f5bf63289c60b89a97f0ac18b",
+        "originalBytes": 325504,
+        "prefixBytes": 1130
+      },
+      {
+        "path": "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md",
+        "originalBlob": "149a47f061a5c0e9ab51c7e35618dfccde7e629f",
+        "originalBytes": 384998,
+        "prefixBytes": 4317
+      }
+    ],
+    "preserveAllOtherPaths": true,
+    "reviewerOwnedRecordsPreserved": true
+  },
+  "packetDocumentBlobsExcludingThisRecord": {
+    "README.md": "c63dd1a333ca9f4a31ac90aebc4916c0fcbf0b2b",
+    "DESIGN.md": "50c6295ccf4e1f84f66eebc4e8ed4faf27cc51f0",
+    "PLAN.md": "af8e2128cef922622ff81d4d9829fff3fec84261",
+    "VERIFICATION_MATRIX.md": "5003bfaa785b008024970b4a0d75e9257f556740",
+    "INDEPENDENT_REVIEW_REQUEST.md": "8d2fd7119004eb41cdb1994c804d67e52245c381"
+  },
+  "approvalLiterals": [
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_v2.py",
+      "literal": "APPROVED_EXECUTION_ENVELOPE_BLOB = None"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission.py",
+      "literal": "APPROVED_EXECUTION_ENVELOPE_BLOB = None"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_custody_authority.py",
+      "literal": "APPROVED_LOCAL_HANDOFF_BLOB = None"
+    }
+  ],
+  "designVerification": [
+    {
+      "id": "M01",
+      "status": "Planned_NotRun"
+    },
+    {
+      "id": "M02",
+      "status": "Planned_NotRun"
+    },
+    {
+      "id": "M03",
+      "status": "Planned_NotRun"
+    },
+    {
+      "id": "M04",
+      "status": "Planned_NotRun"
+    },
+    {
+      "id": "M05",
+      "status": "Planned_NotRun"
+    },
+    {
+      "id": "M06",
+      "status": "Planned_NotRun"
+    },
+    {
+      "id": "M07",
+      "status": "Planned_NotRun"
+    },
+    {
+      "id": "M08",
+      "status": "Planned_NotRun"
+    },
+    {
+      "id": "M09",
+      "status": "Planned_NotRun"
+    },
+    {
+      "id": "M10",
+      "status": "Planned_NotRun"
+    },
+    {
+      "id": "M11",
+      "status": "Planned_NotRun"
+    },
+    {
+      "id": "M12",
+      "status": "Planned_NotRun"
+    },
+    {
+      "id": "M13",
+      "status": "Planned_NotRun"
+    },
+    {
+      "id": "M14",
+      "status": "Planned_NotRun"
+    },
+    {
+      "id": "M15",
+      "status": "Planned_NotRun"
+    },
+    {
+      "id": "M16",
+      "status": "Planned_NotRun"
+    },
+    {
+      "id": "M17",
+      "status": "Planned_NotRun"
+    },
+    {
+      "id": "M18",
+      "status": "Planned_NotRun"
+    },
+    {
+      "id": "M19",
+      "status": "Planned_NotRun"
+    },
+    {
+      "id": "M20",
+      "status": "Planned_NotRun"
+    }
+  ],
+  "historicalS4Counts": {
+    "hostMethods": 523,
+    "successorCIMethods": 253,
+    "retainedCIMethods": 315,
+    "sharedCIMethods": 39,
+    "distinctCIMethods": 529,
+    "successorRun": "46843890575",
+    "retainedRun": "46843890578"
+  },
+  "current": {
+    "productTestsExecuted": 0,
+    "workflowDispatches": 0,
+    "productionRecordsPublished": 0,
+    "physicalQualifications": 0,
+    "localOperations": 0,
+    "webToLocal": "CLOSED_NO_LOCAL_EXECUTION",
+    "localValidation": "NotAuthorized",
+    "native": "NotRun",
+    "unity": "NotRun",
+    "player": "NotRun",
+    "realPlayerCellsNoCoverage": 18,
+    "R03Accepted": false,
+    "H2Passed": false,
+    "ReadyForHumanReviewGate": false
+  }
+}

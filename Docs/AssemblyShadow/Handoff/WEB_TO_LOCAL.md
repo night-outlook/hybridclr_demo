@@ -1,3 +1,28 @@
+# Post-S4 executable dry-admission design ready for independent review
+
+**S4 passed at source scope. The next decision is independent review of the post-S4 design.** Primary proposes a separately versioned executable envelope and external approval record, with serialized one-use claim and dispatch, withdrawal at use and independent physical custody. The first proposed source increment validates immutable records. All twenty cases are planned. Production approval and Local execution remain closed.
+
+[Design](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/DESIGN.md) · [Implementation plan](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/PLAN.md) · [Verification matrix](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/VERIFICATION_MATRIX.md) · [Independent design review request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/INDEPENDENT_REVIEW_REQUEST.md)
+
+## Design review handoff
+
+Review the documentation commit containing this entry. Its sole parent is the accepted S4 rereview at `f8d654c69563b0f90fa3db7deacfc511a665d7f7`, its tested predecessor is identified in the packet, and its containing commit is resolved externally. All four repositories use `codex/assembly-shadow-r01b-h1`. Physical Mac paths remain unverified.
+
+| Repository | Recorded Mac checkout | Verified feature HEAD on entry |
+|---|---|---|
+| night-outlook/hybridclr_demo | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `f8d654c69563b0f90fa3db7deacfc511a665d7f7` |
+| night-outlook/hybridclr | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | `c3c232023724cbad565b85e9b2c3beea8ce2789a` |
+| night-outlook/hybridclr_unity | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | `948c0e3b4f8891481301770115e8ba4945eea6de` |
+| night-outlook/il2cpp_plus | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3` |
+
+Read the current README and CURRENT_STATUS, the appended S4 correction verdict in LOCAL_VALIDATION, then the [design packet](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/README.md) and [review request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/INDEPENDENT_REVIEW_REQUEST.md). Primary added this documentation packet and prefixed the three canonical Primary documents. The three sibling pins above govern package and native source. The [evidence inventory](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02/EVIDENCE.json) pins the legacy plan, compiler, adapter, source writer, profile and other inspected inputs. The recorded target is Unity 2022.3.62f2, macOS arm64 IL2CPP Release, diagnostics 2, Low stripping and developer Player. No build or physical target observation was performed.
+
+Use immutable Git objects, source and archived evidence. Compare the complete documentation delta with its sole parent and verify all prior canonical document bodies. Examine the decision-subject bindings, both compare-and-swap races, real writer entry points, physical custody interval and all twenty planned cases. Review the proposed controller as one implementation candidate. Accept only if its assumptions and fail-closed boundaries can be tested as specified. Required results are PassPostS4ExecutableAdmissionDesignSourceOnly or ReturnRequired. Publish INDEPENDENT_REVIEW.md and INDEPENDENT_EVIDENCE.json in the design packet. Record the verdict in LOCAL_VALIDATION.md and material findings in RETURN_TO_WEB.md. Include the exact design clause, counterexample and requested correction for any material return.
+
+This handoff is for independent design review. Repository code changes belong to Primary. Project execution, CI dispatch, physical qualification, production publication and Local operation are outside this handoff. WEB_TO_LOCAL=CLOSED_NO_LOCAL_EXECUTION. Current native, Unity and Player work is NotRun and the eighteen real Player cells retain NoCoverage.
+
+---
+
 # S4 return correction ready for independent source rereview
 
 **Primary verification passed. Independent S4 source rereview is pending. Local execution is closed.** S4-R01 binds returned identity observations to the pinned Git objects and their checkout limits. S4-R02 checks the complete captured runner and the protected directory relationships before the parent may store a successful configuration.
