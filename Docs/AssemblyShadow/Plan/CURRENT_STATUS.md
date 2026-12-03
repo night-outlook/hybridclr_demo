@@ -1,3 +1,9 @@
+# Post-S4 increment 1 · Independent R06 and R07 rereview
+
+**ReturnRequired.** I1-R06 and the returned I1-R07 writer-content contradiction are resolved on `841c70cc96d54d4b26ee5ec559550c15c9b4ea64`. All 22 packets reach the expected stages. Primary owns I1-R08 because the verifier accepts a reserved Python name as the declared writer assignment target. M04 remains open. [Independent review](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_R06_R07_CORRECTION_2026-12-03/INDEPENDENT_REVIEW.md) · [Machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_R06_R07_CORRECTION_2026-12-03/INDEPENDENT_EVIDENCE.json) · [Return to Primary](../Handoff/RETURN_TO_WEB.md#post-s4-i1-r06-r07-return-to-primary)
+
+---
+
 # Post-S4 increment 1 · I1-R06 and I1-R07 ready for independent rereview
 
 The verifier now rejects all seven new contradictions at the independent basis check, after eight original pin checks and eight parses. The eleven earlier negatives retain their expected rejection stages. All four positive controls pass with execution authority closed. Tested source `841c70cc96d54d4b26ee5ec559550c15c9b4ea64`. Independent acceptance of M03 and M04 is pending. [Primary report](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_R06_R07_CORRECTION_2026-12-03/PRIMARY_REPORT.md) · [Packet replay](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_R06_R07_CORRECTION_2026-12-03/PACKET_REPLAY.json) · [Independent review request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_R06_R07_CORRECTION_2026-12-03/INDEPENDENT_REVIEW_REQUEST.md)
