@@ -3529,3 +3529,14 @@ The v2 semantic bridge/seal/formal-authority proof and corrected historical stri
 | I1-R03 · M04 | Reject same-repository ref equality and slash-component ancestry for demo source, runner and approval. Exercise every pairing in both directions and retain cross-repository name reuse and valid common text prefixes. |
 
 On the tested source all examples can finish structural validation. Each should reject within the independent basis after eight pin checks and parses, before any upstream structure or admission record completes. Primary owns the corrections, exact-source regression evidence and a fresh independent source review request. Local execution remains closed.
+
+## Post-S4 increment 1 correction return to Primary
+
+**ReturnRequired** at `b3727d828e23f7d898742d195202c4c57788a254`, with published evidence at `711c87e648819d6751c5848fb296b65e8027c107`. The six original negatives now reject as requested. The complete ref-name correction resolves I1-R03. [Independent rereview](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_CORRECTION_2026-12-02/INDEPENDENT_REVIEW.md) · [Exact input definitions, pin pairs, control and expected progress](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_CORRECTION_2026-12-02/INDEPENDENT_EVIDENCE.json)
+
+| Finding | Evidence and bounded correction |
+|---|---|
+| I1-R04 · Q object identity | Set only the golden external Q commit to retained V2 writer blob `443ce5c9662a478797637f0913900b565e329c1d`. Resulting basis blob `09e3c464f8d398090a56620d3b9012b689b2fbd1`. All seven remaining originals are byte-identical. Reconcile known fixed file pins against the commit/tree slots, including the explicitly pinned C10 file, and reject the canonical empty root for Q’s required files. At the existing Git consistency check, both descriptors and E have completed. A basis check can reject earlier. The empty Q root should reject before basis completion. Keep the admissible fresh Q positive. |
+| I1-R05 · Shared tree and checkout path | The positive and negative share H’s tree `44f8ca9e1ce9e18d00a3fd18337e560a13b67154` with a distinct sibling commit. Move the trusted controller onto that sibling’s tracked `fixture_entry.py`. The witness basis becomes `0cb344e0b519de1a8cdbe23d54308aa9b2e1c8e4`. Carry known entries and H-envelope absence by tree identity to every supplied checkout of that tree. The negative should stop in independent basis after eight pins and parses with neither completion list populated. Keep the disjoint paired control. |
+
+The new packets reach structural success by static tracing on the reviewed source. All execution flags stay closed. Primary owns the corrections, exact-source regression evidence and a fresh independent review request.
