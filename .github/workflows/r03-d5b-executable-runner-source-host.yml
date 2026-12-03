@@ -1,0 +1,86 @@
+name: R03 D5-B executable runner publication and closed configuration
+on:
+  push:
+    branches: [codex/assembly-shadow-r01b-h1]
+    paths:
+      - 'Tools/AssemblyShadow/R03IR/D5Local/**'
+      - 'Tools/AssemblyShadow/R03IR/D5Admission/**'
+      - 'Tools/AssemblyShadow/R03IR/D5Probe/d5c10_link_source_pinset_v1.json'
+      - '.github/workflows/r03-d5b-executable-runner-source-host.yml'
+permissions:
+  contents: read
+jobs:
+  executable-runner:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: _demo
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            Tools/AssemblyShadow/R03IR/D5Local/
+            Tools/AssemblyShadow/R03IR/D5Admission/
+            Tools/AssemblyShadow/R03IR/D5Probe/d5c10_link_source_pinset_v1.json
+            Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_PLAN_AUTHORITY_CONTRACT_AP8_INDEPENDENT_REVIEW_2026-11-30.md
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify source and run publication, closure and immutable-record regressions
+        shell: bash
+        working-directory: _demo
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD HEAD^{tree}
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
+          cd Tools/AssemblyShadow/R03IR/D5Local
+          python3 -I -S -B test_d5b_executable_admission_contract.py -v
+          python3 -I -S -B test_d5b_executable_publication_v3.py -v
+          python3 -I -S -B test_d5b_runner_closure_v3.py -v
+      - uses: actions/checkout@v4
+        with:
+          repository: night-outlook/hybridclr
+          ref: c3c232023724cbad565b85e9b2c3beea8ce2789a
+          path: _i2_siblings/hybridclr
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: night-outlook/hybridclr_unity
+          ref: 948c0e3b4f8891481301770115e8ba4945eea6de
+          path: _i2_siblings/hybridclr_unity
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: night-outlook/il2cpp_plus
+          ref: 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3
+          path: _i2_siblings/il2cpp_plus
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the stable runner and the post-consumer change with the pinned siblings
+        shell: bash
+        working-directory: _demo
+        env:
+          I2_PINNED_SIBLINGS: ${{ github.workspace }}/_i2_siblings
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          export I2_EVIDENCE_DIR="$RUNNER_TEMP/i2-evidence"
+          mkdir "$I2_EVIDENCE_DIR"
+          python3 -I -S -B Tools/AssemblyShadow/R03IR/D5Local/integration_d5b_executable_identity_configuration_v3.py -v
+          python3 -I -S -B - <<'PY'
+          import base64, gzip, hashlib, json, os
+          from pathlib import Path
+
+          for name in ("stable", "changed"):
+              raw = (Path(os.environ["I2_EVIDENCE_DIR"]) / (name + ".json")).read_bytes()
+              json.loads(raw)
+              encoded = base64.b64encode(gzip.compress(raw, mtime=0)).decode("ascii")
+              print("I2_RECEIPT", name, len(raw), hashlib.sha256(raw).hexdigest())
+              for offset in range(0, len(encoded), 4000):
+                  print("I2_BYTES", name, offset, encoded[offset:offset + 4000])
+          PY
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
