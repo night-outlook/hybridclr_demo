@@ -195,15 +195,28 @@ _SEMANTIC_SHA256 = {
 }
 _ENVELOPE_PATH = _LOCAL + "d5b_executable_envelope_v3.json"
 _ORIGINAL_S = "fc55d8b8ce1738fda465c06cd97dc2a8f95ce34b"
+# Commit-valued fields in the pinned legacy plan, RR5 profile and its reader.
+# These bytes are already in H. The originals test verifies this projection.
+_FROZEN_INPUT_COMMITS = frozenset((
+    _ORIGINAL_S,
+    "54780df40bddfc9d050b87f64fcd259475d99ba4",  # plan: sourcePreflightCodeCommit
+    "a8f9cb31cd51aed97a65d84e555ec7f4d3f2e328",  # profile: reviewed demo
+    "c3c232023724cbad565b85e9b2c3beea8ce2789a",  # reviewed hybridclr
+    "948c0e3b4f8891481301770115e8ba4945eea6de",  # reviewed hybridclr_unity
+    "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",  # reviewed il2cpp_plus
+    "8aa8d09319a89b55b2496bcc2c69ccc69cb57be9",  # profile: b1NativePin
+    "3e3d2ab9c0f7cd68f0a98c6f6677a4ab0e64a699",  # profile: d5aNativePin
+    "4b2774b066cfc6afd77a8c8aded6bda7ea574f55",  # reader: historical B1 hybridclrPin
+))
 
 
-def _separate_paths(paths):
-    # Lexical ancestry only. Actual volume equivalence, absence, inode and
-    # continuous custody need independently qualified live observations.
+def _separate_paths(paths, message="overlapping paths"):
+    # Compare whole slash-delimited components. Physical target paths and
+    # repository refs each need separate live qualification.
     for index, left in enumerate(paths):
         for right in paths[index + 1:]:
             require(left != right and not left.startswith(right + "/")
-                    and not right.startswith(left + "/"), "overlapping paths")
+                    and not right.startswith(left + "/"), message)
 
 
 def _check_locations(locations):
@@ -251,8 +264,6 @@ def _check_publication_basis(basis):
     git_id(runner["commit"])
     git_id(runner["tree"])
     exact(runner["parent"], demo["commit"])
-    require(runner["ref"] != demo["ref"] and runner["commit"] != demo["commit"]
-            and runner["tree"] != demo["tree"], "runner must differ from H")
     for writer in (basis["sourceWriter"], runner["writer"]):
         keys(writer, "path", "mode", "blob")
         repo_path(writer["path"])
@@ -460,6 +471,70 @@ def validate_basis(basis):
     validate_authorization(basis["authorization"], basis)
 
 
+def _check_target_paths(basis, envelope_pin):
+    """Check only the file, directory and absence facts the packet itself declares."""
+    locations = basis["locations"]
+    workspace = locations["workspace"]
+    runner_root = locations["runnerRoot"]
+    source_root = workspace + "/" + basis["sources"][0]["role"]
+    parent_prefix = locations["evidenceParent"] + "/"
+    insensitive = basis["authorization"]["custody"]["nameComparison"] == "AsciiCaseInsensitive"
+    ascii_fold = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")
+
+    def path_key(path):
+        # The comparison policy describes names in this parent only. No case
+        # rule is known for components above it or for a child's own entries.
+        if insensitive and path.startswith(parent_prefix):
+            first, slash, rest = path[len(parent_prefix):].partition("/")
+            return parent_prefix + first.translate(ascii_fold) + slash + rest
+        return path
+
+    files = {}
+
+    def regular(path, **facts):
+        # Multiple roles may describe one file. All known identity facts must agree.
+        known = files.setdefault(path_key(path), {})
+        for field, value in facts.items():
+            require(field not in known or known[field] == value, "incompatible file at " + path)
+            known[field] = value
+
+    for row in basis["closure"]["runtime"]:
+        facts = {field: row[field] for field in ("mode", "blob", "sha256")}
+        if row["scope"] == "trustedHost":
+            regular(row["path"], **facts)
+            continue
+        regular(runner_root + "/" + row["path"], **facts)
+        # The designated writer changes between H and A. All other runner
+        # inventory files keep their identities in the declared transformation.
+        if row["path"] == basis["sourceWriter"]["path"]:
+            facts = {field: basis["sourceWriter"][field] for field in ("blob", "mode")}
+        regular(source_root + "/" + row["path"], **facts)
+
+    envelope_path = basis["envelopePath"]
+    regular(runner_root + "/" + envelope_path, mode="100644",
+            blob=envelope_pin["gitBlob"], sha256=envelope_pin["sha256"])
+    unity = locations["unityPath"]
+    regular(unity, sha256=locations["unitySha256"])
+    require(files[path_key(unity)].get("mode", "100755") == "100755", "Unity path must be executable")
+
+    directories = [workspace, runner_root, locations["evidenceParent"],
+                   *locations["historicalRoots"].values(),
+                   *(workspace + "/" + row["role"] for row in basis["sources"])]
+    directories = [path_key(path) for path in directories]
+    _separate_paths(sorted(files))
+    for directory in directories:
+        require(all(directory != path and not directory.startswith(path + "/") for path in files),
+                "a regular file is required as a directory")
+
+    absent_envelope = source_root + "/" + envelope_path
+    absent_candidate = path_key(parent_prefix + locations["candidateBasename"])
+    for path in (*files, *directories):
+        require(path != absent_envelope and not path.startswith(absent_envelope + "/"),
+                "the source must lack the envelope path")
+        require(path != absent_candidate and not path.startswith(absent_candidate + "/"),
+                "existing path at or beneath the required-absent candidate")
+
+
 def _validate_descriptors(values, identities, progress):
     """Join the complete original C and I to independent expected facts and E's byte pin."""
     basis = values["basis"]
@@ -559,8 +634,6 @@ def validate_authorization(authority, basis):
     _provenance(review)
     exact(review["repository"], basis["sources"][0]["repository"])
     git_id(review["commit"])
-    predecessors = (basis["sources"][0]["commit"], basis["runner"]["commit"])
-    require(review["commit"] not in predecessors, "review aliases a prior demo commit")
     repo_path(review["path"])
 
     decision = authority["decision"]
@@ -578,8 +651,8 @@ def validate_authorization(authority, basis):
     keys(approval, "repository", "ref", "grantPath", "handoffPath", "publisher", "channel")
     exact(approval["repository"], basis["sources"][0]["repository"])
     head_ref(approval["ref"])
-    require(approval["ref"] not in (basis["sources"][0]["ref"], basis["runner"]["ref"]),
-            "approval ref overlaps frozen demo history")
+    _separate_paths([basis["sources"][0]["ref"], basis["runner"]["ref"], approval["ref"]],
+                    "conflicting demo branch refs")
     repo_path(approval["grantPath"])
     repo_path(approval["handoffPath"])
     exact(approval["handoffPath"], "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md")
@@ -597,10 +670,35 @@ def validate_authorization(authority, basis):
     exact(handoff["repository"], approval["repository"])
     exact(handoff["ref"], approval["ref"])
     git_id(handoff["commit"])
-    require(handoff["commit"] not in (*predecessors, review["commit"]),
-            "Q aliases a prior demo or review commit")
     git_id(handoff["tree"])
     text_id(handoff["channel"])
+
+    _check_publication_order(basis["sources"], basis["runner"], review, handoff)
+
+
+def _check_publication_order(sources, runner, review, handoff):
+    # H already contains the frozen semantic inputs. A sibling row may
+    # supply a root tree for one of the commit identities they reference.
+    frozen_input_trees = {row["tree"] for row in sources if row["commit"] in _FROZEN_INPUT_COMMITS}
+    require(sources[0]["commit"] not in _FROZEN_INPUT_COMMITS
+            and sources[0]["tree"] not in frozen_input_trees,
+            "source publication depends on the object it reuses")
+
+    # A's tree contains E, which names every frozen source commit. Each of
+    # those commits already determines its root tree, even across repositories.
+    predecessor_commits = _FROZEN_INPUT_COMMITS | {row["commit"] for row in sources}
+    source_trees = {row["tree"] for row in sources}
+    require(runner["commit"] not in predecessor_commits and runner["tree"] not in source_trees,
+            "runner publication depends on the source object it reuses")
+
+    # The review binds A. Q also binds the published review. Only the
+    # source and runner root trees are supplied for these predecessors.
+    reviewed_commits = predecessor_commits | {runner["commit"]}
+    require(review["commit"] not in reviewed_commits,
+            "review publication depends on the commit it reuses")
+    require(handoff["commit"] not in reviewed_commits and handoff["commit"] != review["commit"]
+            and handoff["tree"] not in source_trees and handoff["tree"] != runner["tree"],
+            "Q publication depends on the object it reuses")
 
 
 def _review_packet(basis, pins):
@@ -723,7 +821,8 @@ def _consistent_git_objects(basis, originals):
         commit(row["commit"], row["tree"])
     authority = basis["authorization"]
     assign(kinds, authority["review"]["commit"], "commit")
-    assign(kinds, _ORIGINAL_S, "commit")
+    for oid in _FROZEN_INPUT_COMMITS:
+        assign(kinds, oid, "commit")
     q = authority["externalHandoff"]
     commit(q["commit"], q["tree"])
     for role in ("hostEvidence", "namespaceEvidence"):
@@ -762,6 +861,7 @@ def validate_admission_records(raw_by_role, pins_by_role):
             progress["parsed"].append(role)
         phase = "independent basis"
         validate_basis(values["basis"])
+        _check_target_paths(values["basis"], identities["envelope"])
         progress["upstreamValidated"].append("basis")
         phase = "envelope"
         _validate_envelope(values)

@@ -4,6 +4,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import re
 import unittest
 from unittest import mock
 
@@ -44,7 +45,7 @@ def _fixture_commit_id(tree, parent=None):
     return _fixture_object_id(b"commit", "\n".join(headers).encode("ascii"))
 
 
-def make_basis(encode=None):
+def make_basis(encode=None, *, edit_basis=None):
     """An independent disposable inventory. Paths, commits, principals and devices are modeled."""
     local = "Tools/AssemblyShadow/R03IR/D5Local/"
     admission = "Tools/AssemblyShadow/R03IR/D5Admission/"
@@ -146,6 +147,8 @@ def make_basis(encode=None):
     files[writer_path] = basis["sourceWriter"]["blob"]
     sources[0]["tree"] = _fixture_tree_id(files)
     sources[0]["commit"] = _fixture_commit_id(sources[0]["tree"])
+    if edit_basis is not None:
+        edit_basis(basis)
     envelope = fixture_envelope(basis)
     e_raw = _fixture_canonical(envelope) + b"\n" if encode is None else encode("envelope", envelope)
     envelope_blob = _fixture_identities(e_raw)["gitBlob"]
@@ -428,6 +431,14 @@ class ImmutableAdmissionContractTests(unittest.TestCase):
         completed = self.ROLES[:self.ROLES.index(failed_role)]
         self.assertEqual(progress["upstreamValidated"], [r for r in completed if r not in self.VALIDATED])
         self.assertEqual(progress["recordsValidated"], [r for r in completed if r in self.VALIDATED])
+
+    def assert_basis_rejected(self, records, pattern="^independent basis:"):
+        with self.assertRaisesRegex(verifier.ContractError, pattern) as error:
+            verifier.validate_admission_records(records, input_pins(records))
+        self.assertEqual(error.exception.progress, {
+            "bytePinsChecked": list(self.ROLES), "parsed": list(self.ROLES),
+            "upstreamValidated": [], "recordsValidated": [],
+        })
 
     def altered(self, role, edit):
         value = json.loads(self.raw[role])
@@ -731,14 +742,134 @@ class ImmutableAdmissionContractTests(unittest.TestCase):
     def test_m03_external_q_identity_is_outside_the_grant(self):
         changed = copy.deepcopy(self.basis)
         handoff = changed["authorization"]["externalHandoff"]
-        handoff.update(commit="9" * 40, tree="a" * 40)
+        handoff.update(commit="93" * 20, tree="94" * 20)
         records = make_records(changed)
-        self.assertNotEqual(records["basis"], self.raw["basis"])
+        self.assertEqual(original_pin(records["basis"])["gitBlob"],
+                         "338a3087daa5d565dbc9b763b3578bb4cca5c5e2")
         for role in self.ROLES[1:]:
             self.assertEqual(records[role], self.raw[role], role)
         report = verifier.validate_admission_records(records, input_pins(records))
         self.assertIs(report["authority"]["QValidated"], False)
         self.assertIs(report["authority"]["grantClaimed"], False)
+
+    def test_m03_independently_reconstructed_publication_conflicts(self):
+        # Expected Git blob IDs from the independent return. Both hashes supplied
+        # to the verifier are recomputed over each original, including its newline.
+        sibling = self.basis["sources"][1]
+        cases = (
+            ("externalHandoff", {"tree": self.basis["runner"]["tree"]},
+             {"basis": "381c518cb783242b5b3b4fd5a8743517d267d779"}),
+            ("externalHandoff", {key: sibling[key] for key in ("commit", "tree")},
+             {"basis": "f61f007bb5bc7c5e92b830d270eb233e642dbb25"}),
+            ("review", {"commit": sibling["commit"]},
+             {"basis": "bfbecae3526d8a565cc288c8ecd6fef9e6b5667b",
+              "subject": "a24bb05faea20385a08f977f17fac831b7d198dc",
+              "decision": "012e3f3c5f5c5638b9d5ef3de21f7e7732521c90",
+              "grant": "b68c6ed9a8951f6a1696f2fe11eae3da3bd2254e"}),
+        )
+        for publication, edits, changed in cases:
+            with self.subTest(publication=publication, edits=edits):
+                basis = copy.deepcopy(self.basis)
+                basis["authorization"][publication].update(edits)
+                records = make_records(basis)
+                for role in self.ROLES:
+                    if role in changed:
+                        self.assertEqual(original_pin(records[role])["gitBlob"], changed[role])
+                    else:
+                        self.assertEqual(records[role], self.raw[role])
+                self.assert_basis_rejected(records)
+
+    def test_m03_publications_exclude_all_declared_predecessor_objects(self):
+        runner = self.basis["runner"]
+        authority = self.basis["authorization"]
+        original_s = json.loads(self.raw["identity"])["originalSCommit"]
+        frozen = self.basis["sources"]
+        checks = []
+        for row in frozen:
+            for key in ("commit", "tree"):
+                checks.append(("runner", key, row[key]))
+        for row in [*frozen, runner]:
+            checks.extend((("review", "commit", row["commit"]),
+                           ("externalHandoff", "commit", row["commit"]),
+                           ("externalHandoff", "tree", row["tree"])))
+        checks.extend((("review", "commit", original_s), ("externalHandoff", "commit", original_s),
+                       ("externalHandoff", "commit", authority["review"]["commit"])))
+        for publication, field, oid in checks:
+            with self.subTest(publication=publication, field=field, oid=oid):
+                basis = copy.deepcopy(self.basis)
+                row = basis["runner"] if publication == "runner" else basis["authorization"][publication]
+                row[field] = oid
+                self.assert_basis_rejected(make_records(basis))
+
+    def test_m03_historical_commit_dependencies_match_original_inputs(self):
+        def pinned_bytes(path, blob):
+            data = path.read_bytes()
+            self.assertEqual(original_pin(data)["gitBlob"], blob)
+            return data
+
+        plan = json.loads(pinned_bytes(HERE / "d5b_local_admission_plan_v1.json",
+                                       "5c0ab7a6d788ebd5adf57f1fddc567ba700632e9"))
+        admission = HERE.parent / "D5Admission"
+        profile = json.loads(pinned_bytes(admission / "d5b_rr5_source_preflight_v1.json",
+                                          "9956ea49656dc8337f9ab177c40faf29ea20c397"))
+        reader = pinned_bytes(admission / "d5b_rr5_source_preflight.py",
+                              "81e7c3a2eaccb77bff2515c91b173558e4eeba2f")
+        # The B1 hybridclr commit is checked in the reader and is absent from
+        # the profile. Select its field comparison without executing the reader.
+        b1_pins = re.findall(rb'historical_b1\.get\("hybridclrPin"\)\s*==\s*"([a-f0-9]{40})"', reader)
+        self.assertEqual(len(b1_pins), 1)
+        b1_hybridclr = b1_pins[0].decode("ascii")
+
+        siblings = ("hybridclr", "hybridclr_unity", "il2cpp_plus")
+        authority = plan["sourceAuthority"]
+        reviewed = profile["reviewed"]
+        history = profile["historicalBaseline"]
+        self.assertEqual(plan["custody"]["originalSCommit"], history["originalS"])
+        self.assertEqual([authority[k] for k in siblings], [reviewed[k] for k in siblings])
+        expected = {history["originalS"], authority["sourcePreflightCodeCommit"],
+                    reviewed["hybridclr_demo_reviewed_code"], history["b1NativePin"],
+                    history["d5aNativePin"], b1_hybridclr, *(reviewed[k] for k in siblings)}
+        self.assertEqual(verifier._FROZEN_INPUT_COMMITS, expected)
+        for oid in sorted(expected):
+            for publication in ("source", "runner", "review", "externalHandoff"):
+                with self.subTest(commit=oid, publication=publication):
+                    if publication == "source":
+                        # Rebind the runner's sole parent, E, writer, tree and
+                        # commit starting with the contradictory H identity.
+                        def change_source(basis):
+                            basis["sources"][0]["commit"] = oid
+
+                        basis = make_basis(edit_basis=change_source)
+                    else:
+                        basis = copy.deepcopy(self.basis)
+                        row = basis["runner"] if publication == "runner" else basis["authorization"][publication]
+                        row["commit"] = oid
+                    self.assert_basis_rejected(make_records(basis))
+
+    def test_m03_historical_sibling_is_allowed_but_its_tree_cannot_publish_its_own_pin(self):
+        # The recorded hybridclr commit and tree may be used by the independent
+        # source role. Its explicitly supplied tree cannot simultaneously be H.
+        def use_reviewed_sibling(basis):
+            basis["sources"][1].update(commit="c3c232023724cbad565b85e9b2c3beea8ce2789a",
+                                       tree="49a93f813700f18e05151f0abbdb34c071c89b08")
+
+        basis = make_basis(edit_basis=use_reviewed_sibling)
+        records = make_records(basis)
+        report = verifier.validate_admission_records(records, input_pins(records))
+        self.assertIs(report["authority"]["canWrite"], False)
+        basis["sources"][1]["tree"] = basis["sources"][0]["tree"]
+        self.assert_basis_rejected(make_records(basis))
+
+    def test_m03_independent_frozen_siblings_can_share_a_tree(self):
+        basis = copy.deepcopy(self.basis)
+        left, right = basis["sources"][1:3]
+        right["tree"] = left["tree"]
+        self.assertNotEqual(right["commit"], left["commit"])
+        records = make_records(basis)
+        self.assertEqual(records["envelope"], self.raw["envelope"])
+        result = verifier.validate_admission_records(records, input_pins(records))
+        self.assertEqual(result["progress"]["recordsValidated"], list(self.VALIDATED))
+        self.assertIs(result["authority"]["canWrite"], False)
 
     def test_m03_review_publication_commit_first_enters_the_subject(self):
         changed = copy.deepcopy(self.basis)
@@ -758,6 +889,65 @@ class ImmutableAdmissionContractTests(unittest.TestCase):
                 authority["approval"]["ref"] = ref
                 authority["externalHandoff"]["ref"] = ref
                 self.reject(make_records(basis))
+
+    def records_for_demo_refs(self, source, runner, approval):
+        def edit_source(basis):
+            basis["sources"][0]["ref"] = source
+
+        # The source ref is in E. Rebuild A's writer, tree and commit from E
+        # before assigning the two later refs and rebuilding all eight records.
+        basis = make_basis(edit_basis=edit_source)
+        basis["runner"]["ref"] = runner
+        for role in ("approval", "externalHandoff"):
+            basis["authorization"][role]["ref"] = approval
+        return make_records(basis)
+
+    def test_i1_r03_nested_control_ref_matches_independent_witness(self):
+        source = self.basis["sources"][0]["ref"]
+        records = self.records_for_demo_refs(source, self.basis["runner"]["ref"], source + "/control")
+        # Independent review's rebuilt originals. E, C and I keep their golden bytes.
+        changed = {
+            "basis": ("08a844e8ebc8467dcc2f6f00671313ed753a4027",
+                      "320cb30ebe13bc3ec46899000e24f25f0606f6aa97df766392c76b3960ac1f87"),
+            "review": ("c9fcc0dafded9212e20ee024a32a46f5509c95ea",
+                       "540a747cd3d0811a7b39a0b4acc9a634d7299fae3750b1b138582b32a6370bde"),
+            "subject": ("cff01d44557f9dead9bd77a3f3e1bb48c8916959",
+                        "0cda2e3c6cd5d6dd952a921eca1a0e9e943a41182cc3b701fcb35ee887424cd1"),
+            "decision": ("d036fa4c4fe922a88132985a88287fca5798f668",
+                         "6728f939f3665ba763415cb448f791fdb49a4294d6374e168820c1e260acef8b"),
+            "grant": ("e3c3f2c851e587be2a7be3158049bbec1b982ab3",
+                      "8e450092dcb890ecb4e929facbd6997232a3122782b0aaf89d01cf216b27a22e"),
+        }
+        for role, (blob, digest) in changed.items():
+            self.assertEqual(original_pin(records[role]), {"gitBlob": blob, "sha256": digest}, role)
+        for role in ("envelope", "closure", "identity"):
+            self.assertEqual(records[role], self.raw[role], role)
+        self.assertEqual(json.loads(records["review"])["reviewedPacketSha256"],
+                         "9e2e6026abbf3db93a6eb203b900cdf16a6e548a0615d6a1241c566dae44fd4a")
+        self.assert_basis_rejected(records, "conflicting demo branch refs$")
+
+    def test_i1_r03_each_demo_ref_pair_rejects_equality_and_ancestry(self):
+        parent = "refs/heads/topic/feature"
+        child = parent + "/control/review"
+        for first, second in (("source", "runner"), ("source", "approval"), ("runner", "approval")):
+            for left, right in ((parent, parent), (parent, child), (child, parent)):
+                with self.subTest(first=first, second=second, left=left, right=right):
+                    refs = {role: "refs/heads/" + role for role in ("source", "runner", "approval")}
+                    refs[first], refs[second] = left, right
+                    records = self.records_for_demo_refs(**refs)
+                    self.assert_basis_rejected(records, "conflicting demo branch refs$")
+
+    def test_i1_r03_sibling_refs_text_prefix_and_cross_repository_reuse(self):
+        source = self.basis["sources"][0]["ref"]
+        for names in ((source, source + "2", source + "-approval"),
+                      ("refs/heads/team/main", "refs/heads/team/run", "refs/heads/team/review/control")):
+            with self.subTest(names=names):
+                records = self.records_for_demo_refs(*names)
+                sources = json.loads(records["basis"])["sources"]
+                self.assertEqual([row["ref"] for row in sources[1:]], [source] * 3)
+                result = verifier.validate_admission_records(records, input_pins(records))
+                self.assertEqual(result["progress"]["recordsValidated"], list(self.VALIDATED))
+                self.assertIs(result["authority"]["liveRefsChecked"], False)
 
     def test_m15_self_asserted_substitutes_cannot_satisfy_a_missing_review(self):
         for substitute in self.basis["policy"]["nonSubstitutes"]:
@@ -816,13 +1006,142 @@ class ImmutableAdmissionContractTests(unittest.TestCase):
         self.assertEqual(self.reject(raw)["recordsValidated"], ["envelope", "review", "subject"])
 
     def test_m04_named_history_layout_allows_original_s_below_b1_base(self):
-        basis = copy.deepcopy(self.basis)
-        roots = basis["locations"]["historicalRoots"]
-        roots["originalS"] = roots["b1EvidenceBase"] + "/freshly-modeled-original-S"
-        records = make_records(basis)
+        def move_original(basis):
+            roots = basis["locations"]["historicalRoots"]
+            roots["originalS"] = roots["b1EvidenceBase"] + "/freshly-modeled-original-S"
+
+        records = make_records(make_basis(edit_basis=move_original))
         report = verifier.validate_admission_records(records, input_pins(records))
         self.assertEqual(report["progress"]["recordsValidated"], list(self.VALIDATED))
         self.assertIs(report["authority"]["physicalCustodyQualified"], False)
+
+    def test_i1_r02_controller_and_runner_entry_at_one_absolute_path(self):
+        basis = self.basis
+        rows = {row["module"]: row for row in basis["closure"]["runtime"]}
+        controller, entry = rows["controller"], rows["entry"]
+        controller["path"] = basis["locations"]["runnerRoot"] + "/" + entry["path"]
+        self.assertNotEqual(controller["blob"], entry["blob"])
+        records = make_records(basis)
+        pins = input_pins(records)
+        # Fingerprint the full eight-role pin map reconstructed in the independent return.
+        self.assertEqual(hashlib.sha256(fixture_json(pins)).hexdigest(),
+                         "2a305b3a63639ea99b9e6e785e3a76c5adb95c4f5c859ccc5bdee714c92793ad")
+        self.assertEqual({r for r in records if records[r] == self.raw[r]}, {"envelope", "identity"})
+        self.assert_basis_rejected(records)
+
+    def test_i1_r02_unity_at_absent_destination_with_regenerated_runner(self):
+        def place_unity(basis):
+            locations = basis["locations"]
+            locations["unityPath"] = locations["evidenceParent"] + "/" + locations["candidateBasename"]
+
+        basis = make_basis(edit_basis=place_unity)
+        self.assertEqual(basis["sources"], self.basis["sources"])
+        runner = basis["runner"]
+        self.assertEqual(runner["writer"]["blob"], "22f2043b87d557d286c9911b1b9a43f2e4e343f1")
+        self.assertEqual(runner["tree"], "9625c14e593516c4924c237348c24b7138f6d243")
+        self.assertEqual(runner["commit"], "6e285dc3db2510c2fd2019449f173929c60a182c")
+        records = make_records(basis)
+        pins = input_pins(records)
+        self.assertEqual(hashlib.sha256(fixture_json(pins)).hexdigest(),
+                         "b0150d13da7eb30993599d81aead340f0cc3b1a60a6f34f040ab2d968ab08fe9")
+        self.assertTrue(all(records[r] != self.raw[r] for r in records))
+        self.assert_basis_rejected(records)
+
+    def test_i1_r02_regular_files_directories_and_absence_across_roles(self):
+        loc = self.basis["locations"]
+        rows = {row["module"]: row for row in self.basis["closure"]["runtime"]}
+        runner = loc["runnerRoot"]
+        demo = loc["workspace"] + "/hybridclr_demo"
+        candidate = loc["evidenceParent"] + "/" + loc["candidateBasename"]
+        cases = {
+            "host-as-runner-dir": runner + "/Tools",
+            "host-under-runner-file": runner + "/" + rows["compiler"]["path"] + "/nested",
+            "host-at-runner-envelope": runner + "/" + self.basis["envelopePath"],
+            "host-at-source-writer": demo + "/" + self.basis["sourceWriter"]["path"],
+            "host-at-source-input": demo + "/" + rows["profile"]["path"],
+            "host-at-source-envelope": demo + "/" + self.basis["envelopePath"],
+            "host-at-workspace": loc["workspace"],
+            "host-at-source-checkout": loc["workspace"] + "/il2cpp_plus",
+            "host-at-runner": runner,
+            "host-at-historical-dir": loc["historicalRoots"]["originalS"],
+            "host-above-historical-dir": loc["historicalRoots"]["b1EvidenceBase"].rsplit("/", 1)[0],
+            "host-at-evidence-parent": loc["evidenceParent"],
+            "host-at-candidate": candidate,
+            "host-beneath-candidate": candidate + "/nested",
+            "host-beneath-folded-candidate": loc["evidenceParent"] + "/" + loc["candidateBasename"].swapcase() + "/nested",
+            "host-at-unity": loc["unityPath"],
+            "host-below-unity": loc["unityPath"] + "/nested",
+            "host-above-unity": loc["unityPath"].rsplit("/", 1)[0],
+        }
+        for name, path in cases.items():
+            with self.subTest(name=name):
+                basis = copy.deepcopy(self.basis)
+                controller = next(row for row in basis["closure"]["runtime"] if row["module"] == "controller")
+                controller["path"] = path
+                self.assert_basis_rejected(make_records(basis))
+
+    def test_i1_r02_compatible_file_facts_component_boundaries_and_case_policy(self):
+        bootstrap_bytes = b"# fixture-only bootstrap\n"
+
+        def set_unity_digest(basis):
+            basis["locations"]["unitySha256"] = original_pin(bootstrap_bytes)["sha256"]
+
+        basis = make_basis(edit_basis=set_unity_digest)
+        loc = basis["locations"]
+        prefix = loc["evidenceParent"] + "/"
+        candidate = loc["candidateBasename"]
+        rows = {row["module"]: row for row in basis["closure"]["runtime"]}
+        controller, bootstrap = rows["controller"], rows["bootstrap"]
+        # The modeled Unity binary and a host dependency agree on content and executability.
+        self.assertEqual(bootstrap["sha256"], loc["unitySha256"])
+        bootstrap.update(path=loc["unityPath"], mode="100755")
+        for path, comparison in ((prefix + candidate + "-tools/controller", "AsciiCaseInsensitive"),
+                                 (prefix + candidate.swapcase() + "/controller", "AsciiCaseSensitive"),
+                                 (loc["runnerRoot"] + "-host/controller", "AsciiCaseInsensitive")):
+            with self.subTest(path=path, comparison=comparison):
+                controller["path"] = path
+                basis["authorization"]["custody"]["nameComparison"] = comparison
+                records = make_records(basis)
+                report = verifier.validate_admission_records(records, input_pins(records))
+                self.assertEqual(report["progress"]["recordsValidated"], list(self.VALIDATED))
+                self.assertIs(report["authority"]["physicalCustodyQualified"], False)
+        bootstrap["mode"] = "100644"
+        self.assert_basis_rejected(make_records(basis))
+
+    def test_i1_r02_comparison_policy_applies_to_each_name_in_the_evidence_parent(self):
+        def locate_unity(basis):
+            loc = basis["locations"]
+            loc["unityPath"] = loc["evidenceParent"] + "/Tool"
+            loc["unitySha256"] = original_pin(b"# fixture-only bootstrap\n")["sha256"]
+
+        basis = make_basis(edit_basis=locate_unity)
+        prefix = basis["locations"]["evidenceParent"] + "/"
+        rows = {row["module"]: row for row in basis["closure"]["runtime"]}
+        bootstrap, controller = rows["bootstrap"], rows["controller"]
+        bootstrap.update(path=prefix + "tOOL", mode="100755")
+        for mode, host_path, accepts in (
+                ("AsciiCaseInsensitive", prefix + "tool", False),
+                ("AsciiCaseInsensitive", prefix + "tool/helper", False),
+                ("AsciiCaseSensitive", prefix + "tool", True),
+                ("AsciiCaseSensitive", prefix + "tool/helper", True),
+                ("AsciiCaseInsensitive", prefix + "toolchain/helper", True)):
+            with self.subTest(mode=mode, path=host_path):
+                controller["path"] = host_path
+                basis["authorization"]["custody"]["nameComparison"] = mode
+                records = make_records(basis)
+                if accepts:
+                    verifier.validate_admission_records(records, input_pins(records))
+                else:
+                    self.assert_basis_rejected(records)
+
+        basis["authorization"]["custody"]["nameComparison"] = "AsciiCaseInsensitive"
+        for first, second in (("Modules/Tool", "modules/tool/helper"),
+                              ("ÄTool", "ätool"), ("Mixed/FILE", "mixed/file")):
+            with self.subTest(first=first, second=second):
+                bootstrap["path"] = prefix + first
+                controller["path"] = prefix + second
+                records = make_records(basis)
+                verifier.validate_admission_records(records, input_pins(records))
 
     def test_m04_data_rows_cannot_own_executable_callables(self):
         for data_module in ("adapter", "legacyPlan", "profile"):

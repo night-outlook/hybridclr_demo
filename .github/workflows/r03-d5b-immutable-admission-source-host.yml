@@ -7,6 +7,9 @@ on:
       - Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_admission_contract.py
       - Tools/AssemblyShadow/R03IR/D5Local/Fixtures/d5b_executable_admission_i1_golden.json
       - Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_adapter_v2.json
+      - Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_plan_v1.json
+      - Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json
+      - Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py
       - .github/workflows/r03-d5b-immutable-admission-source-host.yml
 permissions:
   contents: read
@@ -25,6 +28,9 @@ jobs:
             /Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_admission_contract.py
             /Tools/AssemblyShadow/R03IR/D5Local/Fixtures/d5b_executable_admission_i1_golden.json
             /Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_adapter_v2.json
+            /Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_plan_v1.json
+            /Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json
+            /Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -37,7 +43,16 @@ jobs:
           git diff --exit-code
           test -z "$(git status --porcelain=v1 --untracked-files=all)"
           cd Tools/AssemblyShadow/R03IR/D5Local
-          for path in d5b_executable_admission_contract.py test_d5b_executable_admission_contract.py Fixtures/d5b_executable_admission_i1_golden.json d5b_plan_authority_adapter_v2.json; do
+          inputs=(
+            d5b_executable_admission_contract.py
+            test_d5b_executable_admission_contract.py
+            Fixtures/d5b_executable_admission_i1_golden.json
+            d5b_plan_authority_adapter_v2.json
+            d5b_local_admission_plan_v1.json
+            ../D5Admission/d5b_rr5_source_preflight_v1.json
+            ../D5Admission/d5b_rr5_source_preflight.py
+          )
+          for path in "${inputs[@]}"; do
             echo "$path $(git hash-object "$path") $(sha256sum "$path")"
           done
           test "$(git hash-object d5b_plan_authority_adapter_v2.json)" = 109b79368e6a4924e1f2c4bd70e8e35112c0b2eb
