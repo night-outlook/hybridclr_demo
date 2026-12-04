@@ -1,0 +1,97 @@
+name: R03 D5-B controller and dry writer source-host fixtures
+on:
+  push:
+    branches: [codex/assembly-shadow-r01b-h1]
+    paths:
+      - 'Tools/AssemblyShadow/R03IR/D5Local/**'
+      - 'Tools/AssemblyShadow/R03IR/D5Admission/**'
+      - 'Tools/AssemblyShadow/R03IR/D5Probe/d5c10_link_source_pinset_v1.json'
+      - '.github/workflows/r03-d5b-controller-source-host.yml'
+permissions:
+  contents: read
+jobs:
+  controller-writer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      I3_EVIDENCE_DIR: ${{ runner.temp }}/i3-evidence
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: _demo
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            Tools/AssemblyShadow/R03IR/D5Local/
+            Tools/AssemblyShadow/R03IR/D5Admission/
+            Tools/AssemblyShadow/R03IR/D5Probe/d5c10_link_source_pinset_v1.json
+            Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_PLAN_AUTHORITY_CONTRACT_AP8_INDEPENDENT_REVIEW_2026-11-30.md
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify source and exercise the controller, process channel and dry writer
+        shell: bash
+        working-directory: _demo
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD HEAD^{tree}
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
+          mkdir "$I3_EVIDENCE_DIR"
+          cd Tools/AssemblyShadow/R03IR/D5Local
+          python3 -I -S -B test_d5b_executable_publication_v4.py -v
+          python3 -I -S -B test_d5b_authority_controller_v4.py -v
+          python3 -I -S -B test_d5b_controller_client_v4.py -v
+          python3 -I -S -B test_d5b_trusted_bootstrap_v4.py -v
+          python3 -I -S -B test_d5b_local_admission_v4.py -v
+      - uses: actions/checkout@v4
+        with:
+          repository: night-outlook/hybridclr
+          ref: c3c232023724cbad565b85e9b2c3beea8ce2789a
+          path: _i3_siblings/hybridclr
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: night-outlook/hybridclr_unity
+          ref: 948c0e3b4f8891481301770115e8ba4945eea6de
+          path: _i3_siblings/hybridclr_unity
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: night-outlook/il2cpp_plus
+          ref: 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3
+          path: _i3_siblings/il2cpp_plus
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Exercise genuine five-checkout dispatch, withdrawal and process loss
+        shell: bash
+        working-directory: _demo
+        env:
+          I3_PINNED_SIBLINGS: ${{ github.workspace }}/_i3_siblings
+        run: |
+          set -euo pipefail
+          python3 -I -S -B Tools/AssemblyShadow/R03IR/D5Local/integration_d5b_controller_writer_v4.py -v
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
+      - name: Preserve original fixture evidence and verify the source remained unchanged
+        if: always()
+        shell: bash
+        working-directory: _demo
+        run: |
+          set -euo pipefail
+          python3 -I -S -B - <<'PY'
+          import base64, hashlib, json, lzma, os
+          from pathlib import Path
+
+          for path in sorted(Path(os.environ["I3_EVIDENCE_DIR"]).glob("*.json")):
+              raw = path.read_bytes()
+              json.loads(raw)
+              encoded = base64.b64encode(lzma.compress(raw)).decode("ascii")
+              print("I3_RECEIPT", path.stem, len(raw), hashlib.sha256(raw).hexdigest(), "xz")
+              for offset in range(0, len(encoded), 4000):
+                  print("I3_BYTES", path.stem, offset, encoded[offset:offset + 4000])
+          PY
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
