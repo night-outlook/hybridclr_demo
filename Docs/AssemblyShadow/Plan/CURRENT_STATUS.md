@@ -1,3 +1,19 @@
+# Current checkpoint — post-S4 increment 3, source-only independent review
+
+**December 3, 2026 (America/Los_Angeles). Primary verification completed; independent source acceptance is pending. `CLOSED_NO_LOCAL_EXECUTION` remains in force.**
+
+The final tested demo source is `522528f1346cbd0b6d4ca20a03078f14c879cfeb`, tree `d1415485cd49eade57c6dcaeb961b8e636bc3655`. The containing evidence commit is its documentation-only sole child. Resolve that containing commit externally and verify its parent and complete comparison; this source pin is not represented as the feature branch's later documentation HEAD. No source changes belong to this evidence publication.
+
+This increment supplies the fixture authority controller, process-bound client/bootstrap and actual one-use dry writer, with bounded corrections for witness-path aliases, concurrent release, startup transfer, workflow context and frozen predeath evidence. The Primary packet records exact source-host and hosted-fixture results, raw logs, original bytes, method identities and the open physical qualifications.
+
+The next action is independent inspection of pushed source and existing evidence. The requested disposition is `PassPostS4AuthorityControllerAndOneUseWriterSourceOnly` or `ReturnRequired`. Internal Primary review and tests do not supply that disposition. Increment 4 requires an independent disposition and a separate continuation.
+
+Current records: [Primary report](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I3_CONTROLLER_WRITER_2026-12-03/PRIMARY_REPORT.md), [machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I3_CONTROLLER_WRITER_2026-12-03/PRIMARY_EVIDENCE.json), [scope matrix](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I3_CONTROLLER_WRITER_2026-12-03/VERIFICATION_STATUS.md) and [independent request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I3_CONTROLLER_WRITER_2026-12-03/INDEPENDENT_REVIEW_REQUEST.md). The prior records below are preserved as history and do not supersede this current checkpoint.
+
+No production admission publication, grant, claim, writer dispatch or product output has been issued. Real-environment validation and Human Review Gate readiness remain unestablished.
+
+---
+
 # Post-S4 increment 2 accepted at source scope
 
 **PassPostS4RunnerPublicationAndClosureSourceOnly.** Independent review accepts the implemented M06–M09 checkpoint on `d1681ad97019848714dc0c3e2e23ec7643a63589`. The original E/C/I bytes and complete Git replay reconcile; stable, changed-plan and truncated-return receipts have the expected completion stages. Three issued CI logs match their archives and record 654 successful method executions across 615 distinct methods. Both entries deny output. Local execution remains closed. Increment 3 awaits a separate user continuation. [Independent review](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I2_RUNNER_PUBLICATION_CLOSURE_2026-12-03/INDEPENDENT_REVIEW.md) · [Machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I2_RUNNER_PUBLICATION_CLOSURE_2026-12-03/INDEPENDENT_EVIDENCE.json) · [Recorded verdict](../Handoff/LOCAL_VALIDATION.md#post-s4-increment-2-independent-source-verdict)

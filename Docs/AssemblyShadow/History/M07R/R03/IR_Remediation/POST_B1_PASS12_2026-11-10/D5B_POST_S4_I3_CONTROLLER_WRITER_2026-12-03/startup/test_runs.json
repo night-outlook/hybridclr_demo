@@ -1,0 +1,66 @@
+{
+  "interpreter": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "runs": [
+    {
+      "label": "focused_startup",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "-S",
+        "-B",
+        "/workspace/scratch/d3f2bb93487e/connector_source/hybridclr_demo/Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py",
+        "-v",
+        "StartupPipeTransfer"
+      ],
+      "cwd": "/workspace/scratch/d3f2bb93487e/connector_source/hybridclr_demo",
+      "startedUtc": "2026-12-04T05:47:32.679854+00:00",
+      "pid": 6,
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 0.3734168779999436,
+      "streams": {
+        "stdout": {
+          "path": "/workspace/scratch/d3f2bb93487e/startup_fix_evidence/focused_startup.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/workspace/scratch/d3f2bb93487e/startup_fix_evidence/focused_startup.stderr.log",
+          "bytes": 730,
+          "sha256": "250a99b03cc17e9e0bae94a8005a9ec84283fb40d14d2f62d127773a500abb9c"
+        }
+      },
+      "testsRun": 4
+    },
+    {
+      "label": "bootstrap_suite",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "-S",
+        "-B",
+        "/workspace/scratch/d3f2bb93487e/connector_source/hybridclr_demo/Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/d3f2bb93487e/connector_source/hybridclr_demo",
+      "startedUtc": "2026-12-04T05:47:33.054074+00:00",
+      "pid": 15,
+      "exitCode": 0,
+      "timedOut": false,
+      "elapsedSeconds": 0.4360838780000904,
+      "streams": {
+        "stdout": {
+          "path": "/workspace/scratch/d3f2bb93487e/startup_fix_evidence/bootstrap_suite.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/workspace/scratch/d3f2bb93487e/startup_fix_evidence/bootstrap_suite.stderr.log",
+          "bytes": 3803,
+          "sha256": "b27e8bbbe40cc7e1ee2b72c0772426faef8791b28f61b4ca4382c77ca6fc1c4f"
+        }
+      },
+      "testsRun": 21
+    }
+  ]
+}

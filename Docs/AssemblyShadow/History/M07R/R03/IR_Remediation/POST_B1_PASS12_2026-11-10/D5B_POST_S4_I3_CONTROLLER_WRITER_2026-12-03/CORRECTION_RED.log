@@ -1,0 +1,23 @@
+FF
+======================================================================
+FAIL: test_m13_symlink_git_repository_cannot_contain_witness (__main__.ControllerTests.test_m13_symlink_git_repository_cannot_contain_witness)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d3f2bb93487e/connector_source/hybridclr_demo/Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py", line 754, in test_m13_symlink_git_repository_cannot_contain_witness
+    with self.assertRaisesRegex(authority.AuthorityError, "WitnessMustBeOutsideGitRepository"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AuthorityError not raised
+
+======================================================================
+FAIL: test_m09_simultaneous_dispatch_verification_releases_once (__main__.ControllerTests.test_m09_simultaneous_dispatch_verification_releases_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d3f2bb93487e/connector_source/hybridclr_demo/Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py", line 533, in test_m09_simultaneous_dispatch_verification_releases_once
+    self.assertEqual(sum(type(result) is dict for result in results), 1)
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.933s
+
+FAILED (failures=2)
+{"controllerEvidence": "/workspace/scratch/d3f2bb93487e/controller_fix_evidence/red/controller_races.json", "sha256": "db9d8230f42b85882fdaf3b3ebb6f9d17e8adb5de8d9c255d6e65ca7456009ee", "cases": 2}

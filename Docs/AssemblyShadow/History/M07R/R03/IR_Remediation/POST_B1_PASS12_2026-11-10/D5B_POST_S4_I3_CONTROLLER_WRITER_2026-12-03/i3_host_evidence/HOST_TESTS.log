@@ -1,0 +1,137 @@
+Primary source-host verification
+Source: 522528f1346cbd0b6d4ca20a03078f14c879cfeb
+Tree: d1415485cd49eade57c6dcaeb961b8e636bc3655
+Python: 3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]
+Platform: Linux-6.18.64-x86_64-with-glibc2.41
+
+Command: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -I -S -B /workspace/scratch/d3f2bb93487e/connector_source/hybridclr_demo/Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_publication_v4.py -v
+test_actual_sole_parent_two_path_delta_and_all_retained_source_bytes (__main__.ExecutablePublicationV4.test_actual_sole_parent_two_path_delta_and_all_retained_source_bytes) ... ok
+test_complete_tree_audit_rejects_an_extra_empty_directory (__main__.ExecutablePublicationV4.test_complete_tree_audit_rejects_an_extra_empty_directory) ... ok
+test_decision_from_different_subject_rejects_before_any_q_issue (__main__.ExecutablePublicationV4.test_decision_from_different_subject_rejects_before_any_q_issue) ... ok
+test_missing_or_wrong_independent_runtime_catalog_rejects (__main__.ExecutablePublicationV4.test_missing_or_wrong_independent_runtime_catalog_rejects) ... ok
+test_mode_second_parent_second_literal_and_third_path_reject (__main__.ExecutablePublicationV4.test_mode_second_parent_second_literal_and_third_path_reject) ... ok
+test_original_envelope_encoding_and_external_pin_are_independent (__main__.ExecutablePublicationV4.test_original_envelope_encoding_and_external_pin_are_independent) ... ok
+test_preexisting_future_ids_and_wrong_authority_parent_reject (__main__.ExecutablePublicationV4.test_preexisting_future_ids_and_wrong_authority_parent_reject) ... ok
+test_qualification_original_and_explicit_origin_provider_are_required (__main__.ExecutablePublicationV4.test_qualification_original_and_explicit_origin_provider_are_required) ... ok
+test_real_review_and_q_objects_complete_originals_and_closed_authority (__main__.ExecutablePublicationV4.test_real_review_and_q_objects_complete_originals_and_closed_authority) ... ok
+test_runtime_original_or_complete_graph_omission_rejects (__main__.ExecutablePublicationV4.test_runtime_original_or_complete_graph_omission_rejects) ... ok
+test_whitespace_repins_all_downstream_records_without_regenerating_h_or_a (__main__.ExecutablePublicationV4.test_whitespace_repins_all_downstream_records_without_regenerating_h_or_a) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.930s
+
+OK
+I3ImmutablePublicationReceipt {"allRequired": {"combination": "AllRequired", "nonSubstitutes": ["LegacyPlanValidity", "AdapterValidity", "IntentConformance", "ProposedOutcomeConformance", "EnvelopeBlobMatch", "ApprovalStrings", "SourceOnlyObservations", "HistoricalB1Evidence"], "requiredBindings": ["fourSourceCommitsAndRefs", "runnerCommitAndRef", "envelopeGitBlob", "legacyPlanGitBlob", "adapterGitBlob", "executableImportConfigurationClosure", "operationAndOneUseOutput", "userDecisionEvidence", "independentReviewEvidence", "externalQCommitAndRef"], "requirements": ["ReviewedSuccessorPublicationContract", "ExactFrozenFourSourceTupleAndDistinctRunner", "ReviewedAdapterExecutableImportConfigurationClosure", "ActualAdapterConsumerIntegrationQualified", "FreshPhysicalAndLiveRefQualification", "ControlledEvidenceNamespaceAndIndependentPhysicalCustody", "ExternallyPinnedQValidatedForExactTuple", "CommittedIndependentExecutableAdmissionReview", "ExplicitUserApprovalForExactTupleAndOperation", "RevocationAndDriftRecheckedAtUse"]}, "originalPins": {"basis": {"gitBlob": "02a0f61a81e6d5a3f7b62aceffbbb4a3d6c265bd", "sha256": "b341a968a722425a25d50ce65963c8971701fa7f733cbf716c8a75a820e78ea5"}, "closure": {"gitBlob": "47cddf9f4747077a1cd51468d0ebf51e68977e7f", "sha256": "62ed13fead4011ce1dbd943cf4389872a7c6fb9c473bff7ec438376b46927b71"}, "decision": {"gitBlob": "de5326ee586d318211811a55ec876daae01dab9d", "sha256": "413eef80fdab1fdf612eb4dbf1a119a7a84ad5eadb94b5652e7fe087c11d0981"}, "envelope": {"gitBlob": "b9db193d01cd22d636527615d87c7aa25214ce6c", "sha256": "1b86b03fb4fd49ebcab1ed6b5c8781c6a61226bfc7876799449da70fb69713f3"}, "grant": {"gitBlob": "a8b68f39a050d60029c7523ba2fb38723ab89025", "sha256": "13fafbca8a709eb79cfdf0da9b1d64e4296daa2d65084002f75a3469fde908a6"}, "identity": {"gitBlob": "760b18095228868076129314f27f53fb801f9aa7", "sha256": "66d7055cadf5284e3604d246f64acaf7d077a20be98c44beb73652394c3e564d"}, "review": {"gitBlob": "bdfe4b7af39cf5ffb1325d09a3c9843994962d57", "sha256": "54ca8da8e049ab1fac4750dc451b5f670dfe2070acb29e5e3ea48b5e19efa64f"}, "subject": {"gitBlob": "0da350ad19f6dcc0f3a15fcdf2d28847594ca66b", "sha256": "f380df496064227402ad542acae11921a6e672f89d07e9643b354585c4f170f3"}}, "productionAuthority": false, "q": {"channel": "fixture-external-handoff-channel", "commit": "6448c71c4833eff6068c57ff70d9efe8b0750d20", "grantPath": "fixture/authority/grant.json", "handoffPath": "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md", "ref": "refs/heads/codex/i3-disposable-approval", "repository": "night-outlook/hybridclr_demo", "tree": "e4eb83142cfb6588345df5c2896b898d880900a7"}, "qPublished": false, "review": "c36c958561c8c69914c9a9afacc7ec97d870737c", "runner": "8f0cb4fa7903f718032d2176e8bfb4026237b195", "scope": "ActualGitAndOriginalBytes_ModeledExecutableAndProvenance", "source": "e97f9973b54219deb2126551c9779791e29239bf"}
+
+Command: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -I -S -B /workspace/scratch/d3f2bb93487e/connector_source/hybridclr_demo/Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py -v
+test_issue_cleanup_error_burns_name_and_blocks_use (__main__.ControllerTests.test_issue_cleanup_error_burns_name_and_blocks_use) ... ok
+test_m01_m04_complete_originals_actual_q_and_external_witness (__main__.ControllerTests.test_m01_m04_complete_originals_actual_q_and_external_witness) ... ok
+test_m02_all_provider_originals_authenticate_before_any_provider_parser (__main__.ControllerTests.test_m02_all_provider_originals_authenticate_before_any_provider_parser) ... ok
+test_m02_parser_authenticates_originals_before_provider_or_git_effects (__main__.ControllerTests.test_m02_parser_authenticates_originals_before_provider_or_git_effects) ... ok
+test_m04_exact_q_tree_and_handoff_original_required (__main__.ControllerTests.test_m04_exact_q_tree_and_handoff_original_required) ... ok
+test_m04_q_with_extra_empty_tree_rejects_despite_exact_grant_and_handoff (__main__.ControllerTests.test_m04_q_with_extra_empty_tree_rejects_despite_exact_grant_and_handoff) ... ok
+test_m05_expiry_exactly_at_boundary_unavailable_and_regressing_time (__main__.ControllerTests.test_m05_expiry_exactly_at_boundary_unavailable_and_regressing_time) ... ok
+test_m05_wrong_actor_channel_or_unsigned_payload_never_claims (__main__.ControllerTests.test_m05_wrong_actor_channel_or_unsigned_payload_never_claims) ... ok
+test_m09_dictionaries_copied_results_and_restarted_sessions_cannot_release (__main__.ControllerTests.test_m09_dictionaries_copied_results_and_restarted_sessions_cannot_release) ... ok
+test_m09_simultaneous_dispatch_verification_releases_once (__main__.ControllerTests.test_m09_simultaneous_dispatch_verification_releases_once) ... ok
+test_m10_m13_restored_old_tip_is_detected_and_cannot_be_unquarantined (__main__.ControllerTests.test_m10_m13_restored_old_tip_is_detected_and_cannot_be_unquarantined) ... ok
+test_m10_q_parent_after_author_is_not_a_valid_cas_predecessor (__main__.ControllerTests.test_m10_q_parent_after_author_is_not_a_valid_cas_predecessor) ... ok
+test_m11_claim_and_revoke_compete_in_both_orders (__main__.ControllerTests.test_m11_claim_and_revoke_compete_in_both_orders) ... ok
+test_m11_claim_before_revoke_remains_spent_and_no_replay (__main__.ControllerTests.test_m11_claim_before_revoke_remains_spent_and_no_replay) ... ok
+test_m11_two_real_claim_processes_one_cas_winner (__main__.ControllerTests.test_m11_two_real_claim_processes_one_cas_winner) ... ok
+test_m12_claim_remote_success_lost_ack_never_dispatches_or_adopts (__main__.ControllerTests.test_m12_claim_remote_success_lost_ack_never_dispatches_or_adopts) ... ok
+test_m12_process_crash_after_git_claim_leaves_uncertain_witness (__main__.ControllerTests.test_m12_process_crash_after_git_claim_leaves_uncertain_witness) ... ok
+test_m13_parent_replacement_and_alias_namespace_reject (__main__.ControllerTests.test_m13_parent_replacement_and_alias_namespace_reject) ... ok
+test_m13_permanent_name_and_ascii_alias_survive_revocation_and_restart (__main__.ControllerTests.test_m13_permanent_name_and_ascii_alias_survive_revocation_and_restart) ... ok
+test_m13_spent_destination_stays_reserved_after_candidate_deletion (__main__.ControllerTests.test_m13_spent_destination_stays_reserved_after_candidate_deletion) ... ok
+test_m13_symlink_git_repository_cannot_contain_witness (__main__.ControllerTests.test_m13_symlink_git_repository_cannot_contain_witness) ... ok
+test_m14_custody_or_identity_loss_after_claim_prevents_dispatch (__main__.ControllerTests.test_m14_custody_or_identity_loss_after_claim_prevents_dispatch) ... ok
+test_m14_dispatch_ack_loss_never_releases_and_stays_spent (__main__.ControllerTests.test_m14_dispatch_ack_loss_never_releases_and_stays_spent) ... ok
+test_m14_observed_custody_loss_cannot_be_erased_by_restoring_signed_assertion (__main__.ControllerTests.test_m14_observed_custody_loss_cannot_be_erased_by_restoring_signed_assertion) ... ok
+test_m14_post_dispatch_recheck_allows_existing_candidate_but_never_releases_twice (__main__.ControllerTests.test_m14_post_dispatch_recheck_allows_existing_candidate_but_never_releases_twice) ... ok
+test_m14_real_dispatch_withdrawal_race_dispatch_first (__main__.ControllerTests.test_m14_real_dispatch_withdrawal_race_dispatch_first) ... ok
+test_m14_real_dispatch_withdrawal_race_withdrawal_first (__main__.ControllerTests.test_m14_real_dispatch_withdrawal_race_withdrawal_first) ... ok
+test_m15_committed_review_missing_wrong_blob_or_executable_mode_rejects_fresh_packets (__main__.ControllerTests.test_m15_committed_review_missing_wrong_blob_or_executable_mode_rejects_fresh_packets) ... ok
+test_m15_review_blob_removed_after_claim_blocks_dispatch (__main__.ControllerTests.test_m15_review_blob_removed_after_claim_blocks_dispatch) ... ok
+test_m15_review_commit_removed_after_dispatch_blocks_release (__main__.ControllerTests.test_m15_review_commit_removed_after_dispatch_blocks_release) ... ok
+test_m15_review_commit_removed_after_issue_blocks_claim (__main__.ControllerTests.test_m15_review_commit_removed_after_issue_blocks_claim) ... ok
+test_m15_review_parent_after_metadata_rejects_consistently_repinned_packet (__main__.ControllerTests.test_m15_review_parent_after_metadata_rejects_consistently_repinned_packet) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 15.282s
+
+OK
+{"controllerEvidence": "/workspace/scratch/d3f2bb93487e/i3_host_evidence/receipts/controller_races.json", "sha256": "1d19d472fb270bdaf5a3243f101244879e0250c3db2bd0b9a721e53e4d3a9119", "cases": 32}
+
+Command: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -I -S -B /workspace/scratch/d3f2bb93487e/connector_source/hybridclr_demo/Tools/AssemblyShadow/R03IR/D5Local/test_d5b_controller_client_v4.py -v
+test_01_actual_authenticated_exchange_single_release_and_postflight (__main__.ClientV4.test_01_actual_authenticated_exchange_single_release_and_postflight) ... ok
+test_02_public_dict_callback_foreign_object_and_forged_constructor_deny (__main__.ClientV4.test_02_public_dict_callback_foreign_object_and_forged_constructor_deny) ... ok
+test_03_changed_original_pin_burns_before_any_channel_message (__main__.ClientV4.test_03_changed_original_pin_burns_before_any_channel_message) ... ok
+test_04_real_mac_wrong_key_nonce_pid_and_exact_sequence_reject (__main__.ClientV4.test_04_real_mac_wrong_key_nonce_pid_and_exact_sequence_reject) ... ok
+test_05_a_valid_authenticated_message_cannot_be_replayed_at_the_next_sequence (__main__.ClientV4.test_05_a_valid_authenticated_message_cannot_be_replayed_at_the_next_sequence) ... ok
+test_06_lost_confirmation_burns_the_session_and_cannot_retry (__main__.ClientV4.test_06_lost_confirmation_burns_the_session_and_cannot_retry) ... ok
+test_07_authentic_but_wrong_subject_or_transition_cannot_release (__main__.ClientV4.test_07_authentic_but_wrong_subject_or_transition_cannot_release) ... ok
+test_08_real_fork_cannot_adopt_the_parent_session (__main__.ClientV4.test_08_real_fork_cannot_adopt_the_parent_session) ... ok
+test_09_malformed_framing_duplicate_keys_and_message_tamper_reject (__main__.ClientV4.test_09_malformed_framing_duplicate_keys_and_message_tamper_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.107s
+
+OK
+
+Command: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -I -S -B /workspace/scratch/d3f2bb93487e/connector_source/hybridclr_demo/Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py -v
+test_06_real_inventoried_function_frame_has_the_expected_owner (__main__.ActualCallableOwner.test_06_real_inventoried_function_frame_has_the_expected_owner) ... ok
+test_07_same_filename_same_source_same_name_foreign_module_is_rejected (__main__.ActualCallableOwner.test_07_same_filename_same_source_same_name_foreign_module_is_rejected) ... ok
+test_08_rebound_callable_or_wrong_code_filename_cannot_qualify_an_old_frame (__main__.ActualCallableOwner.test_08_rebound_callable_or_wrong_code_filename_cannot_qualify_an_old_frame) ... ok
+test_09_real_client_method_frame_binds_to_the_inventoried_class (__main__.ActualCallableOwner.test_09_real_client_method_frame_binds_to_the_inventoried_class) ... ok
+test_10_private_compiler_frame_requires_the_captured_source_namespace (__main__.ActualCallableOwner.test_10_private_compiler_frame_requires_the_captured_source_namespace) ... ok
+test_11_standalone_bootstrap_denies_before_controller_or_output_work (__main__.ClosedExternalEntries.test_11_standalone_bootstrap_denies_before_controller_or_output_work) ... ok
+test_12_standalone_cli_success_shaped_evidence_has_no_live_session (__main__.ClosedExternalEntries.test_12_standalone_cli_success_shaped_evidence_has_no_live_session) ... ok
+test_01_all_five_original_rows_join_both_phases_without_mutation (__main__.OriginalIdentityJoin.test_01_all_five_original_rows_join_both_phases_without_mutation) ... ok
+test_02_changed_original_ref_tree_commit_root_and_repository_cannot_join (__main__.OriginalIdentityJoin.test_02_changed_original_ref_tree_commit_root_and_repository_cannot_join) ... ok
+test_03_a_changed_before_or_after_observation_cannot_use_the_other_phase (__main__.OriginalIdentityJoin.test_03_a_changed_before_or_after_observation_cannot_use_the_other_phase) ... ok
+test_04_missing_extra_duplicate_and_unknown_roles_reject (__main__.OriginalIdentityJoin.test_04_missing_extra_duplicate_and_unknown_roles_reject) ... ok
+test_05_head_or_branch_metadata_does_not_replace_missing_identity_fields (__main__.OriginalIdentityJoin.test_05_head_or_branch_metadata_does_not_replace_missing_identity_fields) ... ok
+test_18_real_child_receives_exact_startup_bytes_and_eof (__main__.StartupPipeTransfer.test_18_real_child_receives_exact_startup_bytes_and_eof) ... ok
+test_19_nonreading_real_child_times_out_and_stdin_is_detached (__main__.StartupPipeTransfer.test_19_nonreading_real_child_times_out_and_stdin_is_detached) ... ok
+test_20_real_child_reader_loss_closes_and_detaches_stdin (__main__.StartupPipeTransfer.test_20_real_child_reader_loss_closes_and_detaches_stdin) ... ok
+test_21_invalid_startup_bytes_or_deadline_send_nothing_and_close (__main__.StartupPipeTransfer.test_21_invalid_startup_bytes_or_deadline_send_nothing_and_close) ... ok
+test_13_exact_wrapper_rejects_extra_missing_mistyped_and_wrong_entry_fields (__main__.WorkerResponseBoundary.test_13_exact_wrapper_rejects_extra_missing_mistyped_and_wrong_entry_fields) ... ok
+test_14_schema_trace_rows_cannot_claim_uninventoried_owners_paths_or_imports (__main__.WorkerResponseBoundary.test_14_schema_trace_rows_cannot_claim_uninventoried_owners_paths_or_imports) ... ok
+test_15_return_exception_and_entry_status_observations_cannot_contradict (__main__.WorkerResponseBoundary.test_15_return_exception_and_entry_status_observations_cannot_contradict) ... ok
+test_16_known_failure_ownership_requires_exact_types_destination_and_ledger (__main__.WorkerResponseBoundary.test_16_known_failure_ownership_requires_exact_types_destination_and_ledger) ... ok
+test_17_worker_json_rejects_duplicate_nonfinite_truncated_and_unbounded_bytes (__main__.WorkerResponseBoundary.test_17_worker_json_rejects_duplicate_nonfinite_truncated_and_unbounded_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.251s
+
+OK
+
+Command: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -I -S -B /workspace/scratch/d3f2bb93487e/connector_source/hybridclr_demo/Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v4.py -v
+test_01_public_source_foreign_objects_dicts_callbacks_and_admission_deny (__main__.V4Writer.test_01_public_source_foreign_objects_dicts_callbacks_and_admission_deny) ... ok
+test_02_actual_reader_originals_profile_products_and_inspector (__main__.V4Writer.test_02_actual_reader_originals_profile_products_and_inspector) ... ok
+test_03_original_change_cached_configuration_and_pid_copy_cannot_enter (__main__.V4Writer.test_03_original_change_cached_configuration_and_pid_copy_cannot_enter) ... ok
+test_04_expired_or_withdrawn_release_precedes_parent_open (__main__.V4Writer.test_04_expired_or_withdrawn_release_precedes_parent_open) ... ok
+test_05_mkdir_before_and_after_effect_and_collision_never_adopt (__main__.V4Writer.test_05_mkdir_before_and_after_effect_and_collision_never_adopt) ... ok
+test_06_root_open_failure_preserves_created_empty_root (__main__.V4Writer.test_06_root_open_failure_preserves_created_empty_root) ... ok
+test_07_actual_product_io_faults_and_optional_failure_diagnostic (__main__.V4Writer.test_07_actual_product_io_faults_and_optional_failure_diagnostic) ... ok
+test_08_repeated_custody_loss_preserves_spent_partial_output (__main__.V4Writer.test_08_repeated_custody_loss_preserves_spent_partial_output) ... ok
+test_09_rename_before_and_after_effect_retains_veto (__main__.V4Writer.test_09_rename_before_and_after_effect_retains_veto) ... ok
+test_10_final_unlink_before_and_after_effect_has_no_later_mutation (__main__.V4Writer.test_10_final_unlink_before_and_after_effect_has_no_later_mutation) ... ok
+test_11_parent_and_root_close_after_effect_never_double_close (__main__.V4Writer.test_11_parent_and_root_close_after_effect_never_double_close) ... ok
+test_12_relocation_after_unlink_keeps_replacement_untouched (__main__.V4Writer.test_12_relocation_after_unlink_keeps_replacement_untouched) ... ok
+test_13_actual_inspector_failure_after_commit_never_reports_no_output (__main__.V4Writer.test_13_actual_inspector_failure_after_commit_never_reports_no_output) ... ok
+test_14_read_only_configuration_contains_exact_original_byte_identities (__main__.V4Writer.test_14_read_only_configuration_contains_exact_original_byte_identities) ... ok
+test_15_trace_armed_mkdir_and_effect_before_recording_keep_ownership_unknown (__main__.V4Writer.test_15_trace_armed_mkdir_and_effect_before_recording_keep_ownership_unknown) ... ok
+test_16_changed_actual_staging_bytes_reject_before_rename (__main__.V4Writer.test_16_changed_actual_staging_bytes_reject_before_rename) ... ok
+test_17_postrename_directory_fsync_loss_retains_the_veto (__main__.V4Writer.test_17_postrename_directory_fsync_loss_retains_the_veto) ... ok
+test_18_relocation_after_parent_close_preserves_both_directories (__main__.V4Writer.test_18_relocation_after_parent_close_preserves_both_directories) ... ok
+test_19_success_and_lost_return_have_no_mutation_after_final_unlink (__main__.V4Writer.test_19_success_and_lost_return_have_no_mutation_after_final_unlink) ... ok
+test_20_actual_cli_runs_the_same_writer_and_preserves_the_closed_direct_entry (__main__.V4Writer.test_20_actual_cli_runs_the_same_writer_and_preserves_the_closed_direct_entry) ... ok
+test_21_actual_cli_write_and_flush_loss_preserve_the_completed_receipt (__main__.V4Writer.test_21_actual_cli_write_and_flush_loss_preserve_the_completed_receipt) ... ok
+test_22_escaped_worker_failure_and_real_failed_delivery_exit_preserve_unknowns (__main__.V4Writer.test_22_escaped_worker_failure_and_real_failed_delivery_exit_preserve_unknowns) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 3.250s
+
+OK

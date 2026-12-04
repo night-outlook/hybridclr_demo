@@ -1,0 +1,885 @@
+{
+  "kind": "PrimaryConnectorCIObservations",
+  "source": {
+    "commit": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+    "tree": "d1415485cd49eade57c6dcaeb961b8e636bc3655",
+    "parent": "9e4e333e8f23ae3fe2897ce22b1bbb5a13cd6742",
+    "files": [
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/integration_d5b_controller_writer_v4.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "804c0f0d973978e395263147c764dc09c57c341c"
+      }
+    ],
+    "remoteVerified": true
+  },
+  "scopedJobs": [
+    {
+      "group": "CI_I3",
+      "run": {
+        "id": 47277338313,
+        "name": "R03 D5-B controller and dry writer source-host fixtures",
+        "html_url": "https://github.com/night-outlook/hybridclr_demo/actions/runs/47277338313",
+        "path": ".github/workflows/r03-d5b-controller-source-host.yml",
+        "head_sha": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+        "status": "completed",
+        "conclusion": "success",
+        "event": "push",
+        "run_attempt": 1,
+        "created_at": "2026-12-04T05:54:52Z",
+        "updated_at": "2026-12-04T06:03:08Z",
+        "run_started_at": "2026-12-04T05:54:52Z"
+      },
+      "job": {
+        "id": 144854188721,
+        "name": "controller-writer",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47277338313,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Verify source and exercise the controller, process channel and dry writer",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Exercise genuine five-checkout dispatch, withdrawal and process loss",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Preserve original fixture evidence and verify the source remained unchanged",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          }
+        ]
+      }
+    },
+    {
+      "group": "CI_I2",
+      "run": {
+        "id": 47277338326,
+        "name": "R03 D5-B executable runner publication and closed configuration",
+        "html_url": "https://github.com/night-outlook/hybridclr_demo/actions/runs/47277338326",
+        "path": ".github/workflows/r03-d5b-executable-runner-source-host.yml",
+        "head_sha": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+        "status": "completed",
+        "conclusion": "success",
+        "event": "push",
+        "run_attempt": 1,
+        "created_at": "2026-12-04T05:54:52Z",
+        "updated_at": "2026-12-04T05:55:35Z",
+        "run_started_at": "2026-12-04T05:54:52Z"
+      },
+      "job": {
+        "id": 144854188897,
+        "name": "executable-runner",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47277338326,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Verify source and run publication, closure and immutable-record regressions",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Verify the stable runner and the post-consumer change with the pinned siblings",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          }
+        ]
+      }
+    },
+    {
+      "group": "CI_S4",
+      "run": {
+        "id": 47277338271,
+        "name": "R03 D5-B successor S4 configuration and identity (NO LOCAL EXECUTION)",
+        "html_url": "https://github.com/night-outlook/hybridclr_demo/actions/runs/47277338271",
+        "path": ".github/workflows/r03-b2-d5b-successor-source-host.yml",
+        "head_sha": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+        "status": "completed",
+        "conclusion": "success",
+        "event": "push",
+        "run_attempt": 1,
+        "created_at": "2026-12-04T05:54:52Z",
+        "updated_at": "2026-12-04T05:56:49Z",
+        "run_started_at": "2026-12-04T05:54:52Z"
+      },
+      "job": {
+        "id": 144854188692,
+        "name": "successor-s4-source-host",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47277338271,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Record exact source, semantic input and writer identities",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Retained V1 semantic regressions",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Successor V2 pure contract regressions",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Successor V2 bound-consumer and writer fixture regressions",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Successor V2 proposal publication regressions",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Successor V2 runner closure regressions",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Successor V2 private import bindings regressions",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Successor V2 runner configuration regressions",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Successor V2 identity configuration regressions",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Successor V2 post configuration identity regressions",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Read pinned hybridclr source for S4 integration",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Read pinned hybridclr_unity source for S4 integration",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          },
+          {
+            "name": "Read pinned il2cpp_plus source for S4 integration",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "Successor V2 identity configuration integration",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          },
+          {
+            "name": "Successor V2 post configuration identity integration",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "Match every executed method to source and preserve checkout",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          },
+          {
+            "name": "Post Read pinned il2cpp_plus source for S4 integration",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 34
+          },
+          {
+            "name": "Post Read pinned hybridclr_unity source for S4 integration",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 35
+          },
+          {
+            "name": "Post Read pinned hybridclr source for S4 integration",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 36
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 37
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 38
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 39
+          }
+        ]
+      }
+    },
+    {
+      "group": "CI_RETAINED",
+      "run": {
+        "id": 47277338368,
+        "name": "R03 D5-B future Local dry admission source-host (NO LOCAL EXECUTION)",
+        "html_url": "https://github.com/night-outlook/hybridclr_demo/actions/runs/47277338368",
+        "path": ".github/workflows/r03-b2-d5b-local-admission-source-host.yml",
+        "head_sha": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+        "status": "completed",
+        "conclusion": "success",
+        "event": "push",
+        "run_attempt": 1,
+        "created_at": "2026-12-04T05:54:52Z",
+        "updated_at": "2026-12-04T05:56:48Z",
+        "run_started_at": "2026-12-04T05:54:52Z"
+      },
+      "job": {
+        "id": 144854188657,
+        "name": "future-admission-source-host",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47277338368,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Proposed D5-B physical admission contracts and no-execution controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "AP1 closed publication proposals using real temporary Git objects",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "AP2 inert runner artifact closure and bounded checkout observations",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "AP3 private imports from verified snapshots without runner invocation",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "AP4 captured configuration consumers without admission",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "AP5 five checkout identities and exact temporary remote refs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "AP6 sequential composition with an explicit identity-stage double",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "AP7 post-configuration identity unit regressions with an explicit AP6 double",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "AP8 pinned plan authority semantics without execution authority",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Read pinned hybridclr source for AP6 integration",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Read pinned hybridclr_unity source for AP6 integration",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Read pinned il2cpp_plus source for AP6 integration",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          },
+          {
+            "name": "AP6 required integration with actual pinned sibling sources and real bare refs",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "AP7 required real-consumer integration and persistent plan-mutation rejection",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          },
+          {
+            "name": "Verify no immutable user approval or Unity execution can be asserted",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "Post Read pinned il2cpp_plus source for AP6 integration",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 32
+          },
+          {
+            "name": "Post Read pinned hybridclr_unity source for AP6 integration",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 33
+          },
+          {
+            "name": "Post Read pinned hybridclr source for AP6 integration",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 34
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 35
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 36
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 37
+          }
+        ]
+      }
+    }
+  ],
+  "finalSourceAllRuns": [
+    {
+      "id": 47277338326,
+      "name": "R03 D5-B executable runner publication and closed configuration",
+      "html_url": "https://github.com/night-outlook/hybridclr_demo/actions/runs/47277338326",
+      "path": ".github/workflows/r03-d5b-executable-runner-source-host.yml",
+      "head_sha": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "run_attempt": 1,
+      "created_at": "2026-12-04T05:54:52Z",
+      "updated_at": "2026-12-04T05:55:35Z",
+      "run_started_at": "2026-12-04T05:54:52Z"
+    },
+    {
+      "id": 47277338313,
+      "name": "R03 D5-B controller and dry writer source-host fixtures",
+      "html_url": "https://github.com/night-outlook/hybridclr_demo/actions/runs/47277338313",
+      "path": ".github/workflows/r03-d5b-controller-source-host.yml",
+      "head_sha": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "run_attempt": 1,
+      "created_at": "2026-12-04T05:54:52Z",
+      "updated_at": "2026-12-04T06:03:08Z",
+      "run_started_at": "2026-12-04T05:54:52Z"
+    },
+    {
+      "id": 47277338277,
+      "name": "R03 Native B1 first error source/host qualification (not Unity)",
+      "html_url": "https://github.com/night-outlook/hybridclr_demo/actions/runs/47277338277",
+      "path": ".github/workflows/r03-ir-native-b1-source-and-host.yml",
+      "head_sha": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "run_attempt": 1,
+      "created_at": "2026-12-04T05:54:52Z",
+      "updated_at": "2026-12-04T05:55:26Z",
+      "run_started_at": "2026-12-04T05:54:52Z"
+    },
+    {
+      "id": 47277338290,
+      "name": "R03 independent-review terminal host contracts",
+      "html_url": "https://github.com/night-outlook/hybridclr_demo/actions/runs/47277338290",
+      "path": ".github/workflows/r03-ir-host.yml",
+      "head_sha": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "event": "push",
+      "run_attempt": 1,
+      "created_at": "2026-12-04T05:54:52Z",
+      "updated_at": "2026-12-04T05:55:19Z",
+      "run_started_at": "2026-12-04T05:54:52Z"
+    },
+    {
+      "id": 47277338366,
+      "name": "R03 L factory and receipt contracts",
+      "html_url": "https://github.com/night-outlook/hybridclr_demo/actions/runs/47277338366",
+      "path": ".github/workflows/r03-l-contracts.yml",
+      "head_sha": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "event": "push",
+      "run_attempt": 1,
+      "created_at": "2026-12-04T05:54:52Z",
+      "updated_at": "2026-12-04T05:55:43Z",
+      "run_started_at": "2026-12-04T05:54:52Z"
+    },
+    {
+      "id": 47277338323,
+      "name": "R03 K source-bound contracts",
+      "html_url": "https://github.com/night-outlook/hybridclr_demo/actions/runs/47277338323",
+      "path": ".github/workflows/r03-k-sourcecheck.yml",
+      "head_sha": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "event": "push",
+      "run_attempt": 1,
+      "created_at": "2026-12-04T05:54:52Z",
+      "updated_at": "2026-12-04T05:55:34Z",
+      "run_started_at": "2026-12-04T05:54:52Z"
+    },
+    {
+      "id": 47277338375,
+      "name": "R03 K terminal observation host contracts",
+      "html_url": "https://github.com/night-outlook/hybridclr_demo/actions/runs/47277338375",
+      "path": ".github/workflows/r03-k-host-contracts.yml",
+      "head_sha": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "event": "push",
+      "run_attempt": 1,
+      "created_at": "2026-12-04T05:54:52Z",
+      "updated_at": "2026-12-04T05:55:36Z",
+      "run_started_at": "2026-12-04T05:54:52Z"
+    },
+    {
+      "id": 47277338368,
+      "name": "R03 D5-B future Local dry admission source-host (NO LOCAL EXECUTION)",
+      "html_url": "https://github.com/night-outlook/hybridclr_demo/actions/runs/47277338368",
+      "path": ".github/workflows/r03-b2-d5b-local-admission-source-host.yml",
+      "head_sha": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "run_attempt": 1,
+      "created_at": "2026-12-04T05:54:52Z",
+      "updated_at": "2026-12-04T05:56:48Z",
+      "run_started_at": "2026-12-04T05:54:52Z"
+    },
+    {
+      "id": 47277338271,
+      "name": "R03 D5-B successor S4 configuration and identity (NO LOCAL EXECUTION)",
+      "html_url": "https://github.com/night-outlook/hybridclr_demo/actions/runs/47277338271",
+      "path": ".github/workflows/r03-b2-d5b-successor-source-host.yml",
+      "head_sha": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "run_attempt": 1,
+      "created_at": "2026-12-04T05:54:52Z",
+      "updated_at": "2026-12-04T05:56:49Z",
+      "run_started_at": "2026-12-04T05:54:52Z"
+    }
+  ],
+  "historicalI3": [
+    {
+      "run": {
+        "id": 47260458722,
+        "name": ".github/workflows/r03-d5b-controller-source-host.yml",
+        "html_url": "https://github.com/night-outlook/hybridclr_demo/actions/runs/47260458722",
+        "path": ".github/workflows/r03-d5b-controller-source-host.yml",
+        "head_sha": "21598d2451359564316ca47840300f32a60d9811",
+        "status": "completed",
+        "conclusion": "failure",
+        "event": "push",
+        "run_attempt": 1,
+        "created_at": "2026-12-04T03:36:33Z",
+        "updated_at": "2026-12-04T03:36:33Z",
+        "run_started_at": "2026-12-04T03:36:33Z"
+      },
+      "jobs": [],
+      "scope": "Initial invalid workflow; zero jobs; annotation unavailable; source/documentation diagnosis recorded"
+    },
+    {
+      "run": {
+        "id": 47274636106,
+        "name": "R03 D5-B controller and dry writer source-host fixtures",
+        "html_url": "https://github.com/night-outlook/hybridclr_demo/actions/runs/47274636106",
+        "path": ".github/workflows/r03-d5b-controller-source-host.yml",
+        "head_sha": "48a3edc54bf0846895f1ef9973607ced464727b5",
+        "status": "completed",
+        "conclusion": "success",
+        "event": "push",
+        "run_attempt": 1,
+        "created_at": "2026-12-04T05:32:39Z",
+        "updated_at": "2026-12-04T05:43:51Z",
+        "run_started_at": "2026-12-04T05:32:39Z"
+      },
+      "jobId": 144845305062,
+      "methods": 101,
+      "log": "i3_ci_evidence/CI_I3_INTERMEDIATE.log",
+      "scope": "Historical controller/workflow correction; contains documented predeath projection discrepancy"
+    },
+    {
+      "run": {
+        "id": 47276564314,
+        "name": "R03 D5-B controller and dry writer source-host fixtures",
+        "html_url": "https://github.com/night-outlook/hybridclr_demo/actions/runs/47276564314",
+        "path": ".github/workflows/r03-d5b-controller-source-host.yml",
+        "head_sha": "9e4e333e8f23ae3fe2897ce22b1bbb5a13cd6742",
+        "status": "completed",
+        "conclusion": "success",
+        "event": "push",
+        "run_attempt": 1,
+        "created_at": "2026-12-04T05:48:24Z",
+        "updated_at": "2026-12-04T05:57:20Z",
+        "run_started_at": "2026-12-04T05:48:24Z"
+      },
+      "job": {
+        "id": 144851625557,
+        "name": "controller-writer",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47276564314,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Verify source and exercise the controller, process channel and dry writer",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Exercise genuine five-checkout dispatch, withdrawal and process loss",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Preserve original fixture evidence and verify the source remained unchanged",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          }
+        ]
+      },
+      "methods": 105,
+      "log": "i3_ci_evidence/CI_I3_STARTUP_INTERMEDIATE.log",
+      "scope": "Historical startup correction; superseded by final predeath projection correction"
+    }
+  ],
+  "logsAcquisition": "GitHub Connector job logs decoded as UTF-8, then re-encoded without normalization; BOM/newlines retained",
+  "notAllRepositoryCIIsPassed": true,
+  "sourceHostIsNotUnityOrPlayer": true
+}

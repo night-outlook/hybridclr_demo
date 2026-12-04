@@ -1,0 +1,598 @@
+{
+  "schemaVersion": 1,
+  "kind": "PostS4Increment3PrimaryEvidence",
+  "date": "2026-12-03",
+  "timezone": "America/Los_Angeles",
+  "source": {
+    "commit": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+    "tree": "d1415485cd49eade57c6dcaeb961b8e636bc3655",
+    "parent": "9e4e333e8f23ae3fe2897ce22b1bbb5a13cd6742",
+    "files": [
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/integration_d5b_controller_writer_v4.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "804c0f0d973978e395263147c764dc09c57c341c"
+      }
+    ],
+    "remoteVerified": true
+  },
+  "acceptedIncrement2": "4ae60ec49cd632db9523b4864a05c681e82788c1",
+  "primaryVerification": "PassedSourceHostFixtureScopeOnly",
+  "independentSourceReview": "Pending",
+  "proposedIndependentVerdict": "PassPostS4AuthorityControllerAndOneUseWriterSourceOnly",
+  "containingEvidenceCommitRule": "Documentation-only sole child of the tested source; SHA is resolved externally after publication.",
+  "WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION",
+  "D5BLocalExecution": "NotAuthorized",
+  "D5LocalValidation": "NotAuthorized",
+  "productionOperationCounts": {
+    "publication": 0,
+    "grant": 0,
+    "claim": 0,
+    "writerDispatch": 0,
+    "productOutput": 0
+  },
+  "nativeBuildAndLink": "NotRun",
+  "realUnityBuild": "NotRun",
+  "Player": "NotRun",
+  "realPlayerCells": {
+    "total": 18,
+    "passed": 0,
+    "result": "NoCoverage"
+  },
+  "R03Accepted": false,
+  "H2Passed": false,
+  "ReadyForHumanReviewGate": false,
+  "fullLegacyRegressionAccepted": false,
+  "increment4Started": false,
+  "host": {
+    "sourceCommit": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+    "sourceTree": "d1415485cd49eade57c6dcaeb961b8e636bc3655",
+    "results": [
+      {
+        "suite": "test_d5b_executable_publication_v4.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-I",
+          "-S",
+          "-B",
+          "/workspace/scratch/d3f2bb93487e/connector_source/hybridclr_demo/Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_publication_v4.py",
+          "-v"
+        ],
+        "exitCode": 0,
+        "durationSeconds": 3.039,
+        "logBytes": 4846,
+        "logSha256": "0a60d62b009301f25831777b9a5354de1defbde2c0b20af9930b5b750be24606"
+      },
+      {
+        "suite": "test_d5b_authority_controller_v4.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-I",
+          "-S",
+          "-B",
+          "/workspace/scratch/d3f2bb93487e/connector_source/hybridclr_demo/Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py",
+          "-v"
+        ],
+        "exitCode": 0,
+        "durationSeconds": 15.454,
+        "logBytes": 5457,
+        "logSha256": "5f9ef0243f42a7ae8c9a5dbc4a769230f0ad600575deb622a5b59cbb8d133453"
+      },
+      {
+        "suite": "test_d5b_controller_client_v4.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-I",
+          "-S",
+          "-B",
+          "/workspace/scratch/d3f2bb93487e/connector_source/hybridclr_demo/Tools/AssemblyShadow/R03IR/D5Local/test_d5b_controller_client_v4.py",
+          "-v"
+        ],
+        "exitCode": 0,
+        "durationSeconds": 0.156,
+        "logBytes": 1513,
+        "logSha256": "a5b7a1beaedb8c100ebeb438716efc6cff2d4a07645a3f73a6f6ed2f519991ec"
+      },
+      {
+        "suite": "test_d5b_trusted_bootstrap_v4.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-I",
+          "-S",
+          "-B",
+          "/workspace/scratch/d3f2bb93487e/connector_source/hybridclr_demo/Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py",
+          "-v"
+        ],
+        "exitCode": 0,
+        "durationSeconds": 0.31,
+        "logBytes": 3803,
+        "logSha256": "fd5e037667ac4a36e2d58e97e402fdb7855285c04eb734687b854fc230d16d5b"
+      },
+      {
+        "suite": "test_d5b_local_admission_v4.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-I",
+          "-S",
+          "-B",
+          "/workspace/scratch/d3f2bb93487e/connector_source/hybridclr_demo/Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v4.py",
+          "-v"
+        ],
+        "exitCode": 0,
+        "durationSeconds": 3.365,
+        "logBytes": 3585,
+        "logSha256": "86bb41fb838904a4b185991306d1e02c27f56a2a78b9ef649ebe5a43810c5e5c"
+      }
+    ],
+    "sourceInputsUnchanged": true,
+    "allPassed": true
+  },
+  "methodTotals": {
+    "allCapturedExecutionOccurrencesExcludingIndividualCopies": 854,
+    "allDistinctMethods": 720,
+    "ciDistinctMethods": 720,
+    "ciExecutionOccurrences": 759,
+    "pairwiseOverlaps": [
+      {
+        "count": 95,
+        "identities": [
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_issue_cleanup_error_burns_name_and_blocks_use",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m01_m04_complete_originals_actual_q_and_external_witness",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m02_all_provider_originals_authenticate_before_any_provider_parser",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m02_parser_authenticates_originals_before_provider_or_git_effects",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m04_exact_q_tree_and_handoff_original_required",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m04_q_with_extra_empty_tree_rejects_despite_exact_grant_and_handoff",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m05_expiry_exactly_at_boundary_unavailable_and_regressing_time",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m05_wrong_actor_channel_or_unsigned_payload_never_claims",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m09_dictionaries_copied_results_and_restarted_sessions_cannot_release",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m09_simultaneous_dispatch_verification_releases_once",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m10_m13_restored_old_tip_is_detected_and_cannot_be_unquarantined",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m10_q_parent_after_author_is_not_a_valid_cas_predecessor",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m11_claim_and_revoke_compete_in_both_orders",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m11_claim_before_revoke_remains_spent_and_no_replay",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m11_two_real_claim_processes_one_cas_winner",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m12_claim_remote_success_lost_ack_never_dispatches_or_adopts",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m12_process_crash_after_git_claim_leaves_uncertain_witness",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m13_parent_replacement_and_alias_namespace_reject",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m13_permanent_name_and_ascii_alias_survive_revocation_and_restart",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m13_spent_destination_stays_reserved_after_candidate_deletion",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m13_symlink_git_repository_cannot_contain_witness",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m14_custody_or_identity_loss_after_claim_prevents_dispatch",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m14_dispatch_ack_loss_never_releases_and_stays_spent",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m14_observed_custody_loss_cannot_be_erased_by_restoring_signed_assertion",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m14_post_dispatch_recheck_allows_existing_candidate_but_never_releases_twice",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m14_real_dispatch_withdrawal_race_dispatch_first",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m14_real_dispatch_withdrawal_race_withdrawal_first",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m15_committed_review_missing_wrong_blob_or_executable_mode_rejects_fresh_packets",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m15_review_blob_removed_after_claim_blocks_dispatch",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m15_review_commit_removed_after_dispatch_blocks_release",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m15_review_commit_removed_after_issue_blocks_claim",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py::ControllerTests.test_m15_review_parent_after_metadata_rejects_consistently_repinned_packet",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_controller_client_v4.py::ClientV4.test_01_actual_authenticated_exchange_single_release_and_postflight",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_controller_client_v4.py::ClientV4.test_02_public_dict_callback_foreign_object_and_forged_constructor_deny",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_controller_client_v4.py::ClientV4.test_03_changed_original_pin_burns_before_any_channel_message",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_controller_client_v4.py::ClientV4.test_04_real_mac_wrong_key_nonce_pid_and_exact_sequence_reject",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_controller_client_v4.py::ClientV4.test_05_a_valid_authenticated_message_cannot_be_replayed_at_the_next_sequence",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_controller_client_v4.py::ClientV4.test_06_lost_confirmation_burns_the_session_and_cannot_retry",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_controller_client_v4.py::ClientV4.test_07_authentic_but_wrong_subject_or_transition_cannot_release",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_controller_client_v4.py::ClientV4.test_08_real_fork_cannot_adopt_the_parent_session",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_controller_client_v4.py::ClientV4.test_09_malformed_framing_duplicate_keys_and_message_tamper_reject",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_publication_v4.py::ExecutablePublicationV4.test_actual_sole_parent_two_path_delta_and_all_retained_source_bytes",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_publication_v4.py::ExecutablePublicationV4.test_complete_tree_audit_rejects_an_extra_empty_directory",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_publication_v4.py::ExecutablePublicationV4.test_decision_from_different_subject_rejects_before_any_q_issue",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_publication_v4.py::ExecutablePublicationV4.test_missing_or_wrong_independent_runtime_catalog_rejects",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_publication_v4.py::ExecutablePublicationV4.test_mode_second_parent_second_literal_and_third_path_reject",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_publication_v4.py::ExecutablePublicationV4.test_original_envelope_encoding_and_external_pin_are_independent",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_publication_v4.py::ExecutablePublicationV4.test_preexisting_future_ids_and_wrong_authority_parent_reject",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_publication_v4.py::ExecutablePublicationV4.test_qualification_original_and_explicit_origin_provider_are_required",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_publication_v4.py::ExecutablePublicationV4.test_real_review_and_q_objects_complete_originals_and_closed_authority",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_publication_v4.py::ExecutablePublicationV4.test_runtime_original_or_complete_graph_omission_rejects",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_publication_v4.py::ExecutablePublicationV4.test_whitespace_repins_all_downstream_records_without_regenerating_h_or_a",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v4.py::V4Writer.test_01_public_source_foreign_objects_dicts_callbacks_and_admission_deny",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v4.py::V4Writer.test_02_actual_reader_originals_profile_products_and_inspector",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v4.py::V4Writer.test_03_original_change_cached_configuration_and_pid_copy_cannot_enter",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v4.py::V4Writer.test_04_expired_or_withdrawn_release_precedes_parent_open",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v4.py::V4Writer.test_05_mkdir_before_and_after_effect_and_collision_never_adopt",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v4.py::V4Writer.test_06_root_open_failure_preserves_created_empty_root",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v4.py::V4Writer.test_07_actual_product_io_faults_and_optional_failure_diagnostic",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v4.py::V4Writer.test_08_repeated_custody_loss_preserves_spent_partial_output",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v4.py::V4Writer.test_09_rename_before_and_after_effect_retains_veto",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v4.py::V4Writer.test_10_final_unlink_before_and_after_effect_has_no_later_mutation",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v4.py::V4Writer.test_11_parent_and_root_close_after_effect_never_double_close",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v4.py::V4Writer.test_12_relocation_after_unlink_keeps_replacement_untouched",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v4.py::V4Writer.test_13_actual_inspector_failure_after_commit_never_reports_no_output",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v4.py::V4Writer.test_14_read_only_configuration_contains_exact_original_byte_identities",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v4.py::V4Writer.test_15_trace_armed_mkdir_and_effect_before_recording_keep_ownership_unknown",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v4.py::V4Writer.test_16_changed_actual_staging_bytes_reject_before_rename",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v4.py::V4Writer.test_17_postrename_directory_fsync_loss_retains_the_veto",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v4.py::V4Writer.test_18_relocation_after_parent_close_preserves_both_directories",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v4.py::V4Writer.test_19_success_and_lost_return_have_no_mutation_after_final_unlink",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v4.py::V4Writer.test_20_actual_cli_runs_the_same_writer_and_preserves_the_closed_direct_entry",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v4.py::V4Writer.test_21_actual_cli_write_and_flush_loss_preserve_the_completed_receipt",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v4.py::V4Writer.test_22_escaped_worker_failure_and_real_failed_delivery_exit_preserve_unknowns",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py::ActualCallableOwner.test_06_real_inventoried_function_frame_has_the_expected_owner",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py::ActualCallableOwner.test_07_same_filename_same_source_same_name_foreign_module_is_rejected",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py::ActualCallableOwner.test_08_rebound_callable_or_wrong_code_filename_cannot_qualify_an_old_frame",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py::ActualCallableOwner.test_09_real_client_method_frame_binds_to_the_inventoried_class",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py::ActualCallableOwner.test_10_private_compiler_frame_requires_the_captured_source_namespace",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py::ClosedExternalEntries.test_11_standalone_bootstrap_denies_before_controller_or_output_work",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py::ClosedExternalEntries.test_12_standalone_cli_success_shaped_evidence_has_no_live_session",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py::OriginalIdentityJoin.test_01_all_five_original_rows_join_both_phases_without_mutation",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py::OriginalIdentityJoin.test_02_changed_original_ref_tree_commit_root_and_repository_cannot_join",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py::OriginalIdentityJoin.test_03_a_changed_before_or_after_observation_cannot_use_the_other_phase",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py::OriginalIdentityJoin.test_04_missing_extra_duplicate_and_unknown_roles_reject",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py::OriginalIdentityJoin.test_05_head_or_branch_metadata_does_not_replace_missing_identity_fields",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py::StartupPipeTransfer.test_18_real_child_receives_exact_startup_bytes_and_eof",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py::StartupPipeTransfer.test_19_nonreading_real_child_times_out_and_stdin_is_detached",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py::StartupPipeTransfer.test_20_real_child_reader_loss_closes_and_detaches_stdin",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py::StartupPipeTransfer.test_21_invalid_startup_bytes_or_deadline_send_nothing_and_close",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py::WorkerResponseBoundary.test_13_exact_wrapper_rejects_extra_missing_mistyped_and_wrong_entry_fields",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py::WorkerResponseBoundary.test_14_schema_trace_rows_cannot_claim_uninventoried_owners_paths_or_imports",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py::WorkerResponseBoundary.test_15_return_exception_and_entry_status_observations_cannot_contradict",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py::WorkerResponseBoundary.test_16_known_failure_ownership_requires_exact_types_destination_and_ledger",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py::WorkerResponseBoundary.test_17_worker_json_rejects_duplicate_nonfinite_truncated_and_unbounded_bytes"
+        ],
+        "left": "HOST",
+        "right": "CI_I3"
+      },
+      {
+        "count": 0,
+        "identities": [],
+        "left": "HOST",
+        "right": "CI_I2"
+      },
+      {
+        "count": 0,
+        "identities": [],
+        "left": "HOST",
+        "right": "CI_S4"
+      },
+      {
+        "count": 0,
+        "identities": [],
+        "left": "HOST",
+        "right": "CI_RETAINED"
+      },
+      {
+        "count": 0,
+        "identities": [],
+        "left": "CI_I3",
+        "right": "CI_I2"
+      },
+      {
+        "count": 0,
+        "identities": [],
+        "left": "CI_I3",
+        "right": "CI_S4"
+      },
+      {
+        "count": 0,
+        "identities": [],
+        "left": "CI_I3",
+        "right": "CI_RETAINED"
+      },
+      {
+        "count": 0,
+        "identities": [],
+        "left": "CI_I2",
+        "right": "CI_S4"
+      },
+      {
+        "count": 0,
+        "identities": [],
+        "left": "CI_I2",
+        "right": "CI_RETAINED"
+      },
+      {
+        "count": 39,
+        "identities": [
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_actual_core_performs_no_file_process_network_or_import_activity",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_adapter_nested_types_do_not_confuse_booleans_integers_or_floats",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_adapter_reordered_keys_and_whitespace_require_their_own_external_pin",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_adapter_requires_exact_fields_in_every_nested_object",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_all_supplied_pins_are_verified_before_parsing_any_input",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_committed_adapter_and_legacy_compile_with_closed_current_authority",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_completion_cells_cannot_be_missing_duplicated_reordered_or_extended",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_core_accepts_immutable_bytes_only_without_type_coercion",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_core_byte_bound_applies_even_when_oversize_input_is_correctly_repinned",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_each_future_requirement_binding_and_non_substitute_is_mandatory",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_each_of_eighteen_cells_preserves_identity_no_coverage_and_not_run",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_external_pins_are_exact_lowercase_sha1_strings_without_coercion",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_intent_and_outcome_bind_exact_adapter_bytes_not_only_equal_semantics",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_intent_and_outcome_require_exact_fields_in_every_nested_object",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_legacy_bytes_are_fixed_and_never_reinterpreted_under_a_new_adapter_pin",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_normalized_partition_reconstructs_every_legacy_field_losslessly",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_public_apis_require_only_original_bytes_and_exact_external_pins",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_real_cli_all_three_checks_match_core_and_leave_inputs_unchanged",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_real_cli_intent_and_outcome_are_exclusive_and_each_requires_exact_pin_pair",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_real_cli_nofollow_single_link_nonexecutable_regular_inputs_for_every_role",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_real_cli_reads_only_explicit_inputs_and_imports_no_ambient_candidate",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_real_cli_rejects_missing_relative_directory_and_noncanonical_parent_paths",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_real_cli_rejects_runtime_authority_output_and_abbreviated_options",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_real_cli_rejects_wrong_pins_before_any_json_interpretation",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_real_cli_required_paths_and_pin_have_no_implicit_defaults",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_real_cli_requires_every_isolation_flag_before_input_reads",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_rejection_reports_are_deeply_detached_after_completed_plan_checks",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_repinned_adapter_cannot_transfer_or_replace_legacy_authority",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_repinned_adapter_permission_expansion_and_retry_are_rejected",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_repinned_current_authority_promotions_and_approval_assertions_are_rejected",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_repinned_intent_rejects_execution_effects_scope_counts_and_wrong_types",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_repinned_json_rejects_duplicates_nonfinite_numbers_and_invalid_unicode",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_repinned_json_requires_one_object_and_no_trailing_or_bom_material",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_repinned_outcome_rejects_boolean_counts_numeric_flags_and_wrong_headers",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_repinned_outcome_rejects_promoted_evidence_counts_and_acceptance",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_semantic_rejections_preserve_exact_completed_prefix_and_no_success_proposal",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_success_reports_are_frozen_and_deeply_detached",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_valid_intent_checks_semantics_without_becoming_execution_authority",
+          "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_valid_proposed_outcome_is_not_a_receipt_or_runtime_evidence"
+        ],
+        "left": "CI_S4",
+        "right": "CI_RETAINED"
+      }
+    ],
+    "repeatedCIMethods": [
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_actual_core_performs_no_file_process_network_or_import_activity",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_adapter_nested_types_do_not_confuse_booleans_integers_or_floats",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_adapter_reordered_keys_and_whitespace_require_their_own_external_pin",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_adapter_requires_exact_fields_in_every_nested_object",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_all_supplied_pins_are_verified_before_parsing_any_input",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_committed_adapter_and_legacy_compile_with_closed_current_authority",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_completion_cells_cannot_be_missing_duplicated_reordered_or_extended",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_core_accepts_immutable_bytes_only_without_type_coercion",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_core_byte_bound_applies_even_when_oversize_input_is_correctly_repinned",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_each_future_requirement_binding_and_non_substitute_is_mandatory",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_each_of_eighteen_cells_preserves_identity_no_coverage_and_not_run",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_external_pins_are_exact_lowercase_sha1_strings_without_coercion",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_intent_and_outcome_bind_exact_adapter_bytes_not_only_equal_semantics",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_intent_and_outcome_require_exact_fields_in_every_nested_object",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_legacy_bytes_are_fixed_and_never_reinterpreted_under_a_new_adapter_pin",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_normalized_partition_reconstructs_every_legacy_field_losslessly",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_public_apis_require_only_original_bytes_and_exact_external_pins",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_real_cli_all_three_checks_match_core_and_leave_inputs_unchanged",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_real_cli_intent_and_outcome_are_exclusive_and_each_requires_exact_pin_pair",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_real_cli_nofollow_single_link_nonexecutable_regular_inputs_for_every_role",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_real_cli_reads_only_explicit_inputs_and_imports_no_ambient_candidate",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_real_cli_rejects_missing_relative_directory_and_noncanonical_parent_paths",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_real_cli_rejects_runtime_authority_output_and_abbreviated_options",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_real_cli_rejects_wrong_pins_before_any_json_interpretation",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_real_cli_required_paths_and_pin_have_no_implicit_defaults",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_real_cli_requires_every_isolation_flag_before_input_reads",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_rejection_reports_are_deeply_detached_after_completed_plan_checks",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_repinned_adapter_cannot_transfer_or_replace_legacy_authority",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_repinned_adapter_permission_expansion_and_retry_are_rejected",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_repinned_current_authority_promotions_and_approval_assertions_are_rejected",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_repinned_intent_rejects_execution_effects_scope_counts_and_wrong_types",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_repinned_json_rejects_duplicates_nonfinite_numbers_and_invalid_unicode",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_repinned_json_requires_one_object_and_no_trailing_or_bom_material",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_repinned_outcome_rejects_boolean_counts_numeric_flags_and_wrong_headers",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_repinned_outcome_rejects_promoted_evidence_counts_and_acceptance",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_semantic_rejections_preserve_exact_completed_prefix_and_no_success_proposal",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_success_reports_are_frozen_and_deeply_detached",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_valid_intent_checks_semantics_without_becoming_execution_authority",
+        "occurrences": 2
+      },
+      {
+        "identity": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py::D5BPlanAuthorityContractFocused.test_valid_proposed_outcome_is_not_a_receipt_or_runtime_evidence",
+        "occurrences": 2
+      }
+    ]
+  },
+  "finalCIJobs": [
+    {
+      "group": "CI_I3",
+      "runId": 47277338313,
+      "jobId": 144854188721,
+      "conclusion": "success",
+      "methods": 105
+    },
+    {
+      "group": "CI_I2",
+      "runId": 47277338326,
+      "jobId": 144854188897,
+      "conclusion": "success",
+      "methods": 86
+    },
+    {
+      "group": "CI_S4",
+      "runId": 47277338271,
+      "jobId": 144854188692,
+      "conclusion": "success",
+      "methods": 253
+    },
+    {
+      "group": "CI_RETAINED",
+      "runId": 47277338368,
+      "jobId": 144854188657,
+      "conclusion": "success",
+      "methods": 315
+    }
+  ],
+  "sourceInputs": {
+    "path": "SOURCE_INPUTS.json",
+    "count": 84,
+    "bytes": 24656,
+    "sha256": "b400f08bd74fce861c5ba83a0cc082476368a56725ed49845df7ae52af1fd2e9",
+    "gitBlob": "e1cbe792a8c8ebf4de8260b16bac63c35b00f88d"
+  },
+  "reconciliation": {
+    "path": "EVIDENCE_RECONCILIATION.json",
+    "result": "SupportedEvidenceChecksAgree",
+    "complete": true,
+    "bytes": 2082721,
+    "sha256": "730afd995eb94460cb757cb055c745cc3e4680edf1690d87e4ba6e950359110b",
+    "gitBlob": "5ebd855a58991f319b2b0594ddbcb515eb08cd6e"
+  },
+  "originalArchiveCount": 15,
+  "integrationOriginalCount": 10,
+  "controllerRedGreen": {
+    "red": {
+      "methods": 2,
+      "failed": 2,
+      "exitCode": 1
+    },
+    "green": {
+      "methods": 2,
+      "passed": 2,
+      "exitCode": 0
+    },
+    "exactInputs": [
+      "CORRECTION_RED_RUN.json",
+      "CORRECTION_GREEN_RUN.json"
+    ]
+  },
+  "startupSupportingEvidence": {
+    "focusedMethods": 4,
+    "completeBootstrapMethods": 21,
+    "originalBlockingTransferReproduced": true,
+    "childrenReaped": true,
+    "path": "startup/test_runs.json",
+    "includedInFinalSourceTotals": false
+  },
+  "projectionCorrection": "PROJECTION_CORRECTION.json",
+  "unresolvedPinOnlyRows": [
+    {
+      "case": "changed",
+      "gitBlob": "d6ac0f8ebf6ab60e53c4fbb735d7132765885d3b",
+      "pointer": "/failureInjection/after",
+      "sha256": "f9b9f84607b97cdd09f64d68a2f5f0b80734684f2f8fca2a1ef5ee36fcbded1e"
+    }
+  ],
+  "internalReviewIsIndependentAcceptance": false,
+  "localOwnedCanonicalBlobsPreserved": {
+    "localValidation": "7b42c756ea6d9e1beb4133f957e6c364077182e0",
+    "returnToWeb": "e937db403195a3de8ea6d1ac44cceaaee7c95b22"
+  },
+  "remainingRequirements": [
+    "Independent source/evidence disposition",
+    "Separate continuation before increment 4",
+    "Later authorized physical/transport/custody/toolchain qualification",
+    "Later explicit Local execution authorization"
+  ],
+  "records": [
+    "PRIMARY_REPORT.md",
+    "VERIFICATION_STATUS.md",
+    "INDEPENDENT_REVIEW_REQUEST.md",
+    "FILE_CHANGES.json",
+    "BOOTSTRAP.json",
+    "CI_METADATA.json",
+    "METHOD_INVENTORY.json",
+    "CASE_OUTCOMES.json",
+    "EVIDENCE_ARCHIVES.json",
+    "EVIDENCE_FORMAT.md",
+    "STATIC_CHECKS.json"
+  ],
+  "productionOperationCountScope": "Production admission H/A/Q and dry-writer authority only; GitHub source/evidence publication and disposable fixture operations are separate."
+}

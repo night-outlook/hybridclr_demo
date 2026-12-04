@@ -1,3 +1,59 @@
+# Current checkpoint — post-S4 increment 3, source-only independent review
+
+**December 3, 2026 (America/Los_Angeles). Primary verification completed; independent source acceptance is pending. `CLOSED_NO_LOCAL_EXECUTION` remains in force.**
+
+The final tested demo source is `522528f1346cbd0b6d4ca20a03078f14c879cfeb`, tree `d1415485cd49eade57c6dcaeb961b8e636bc3655`. The containing evidence commit is its documentation-only sole child. Resolve that containing commit externally and verify its parent and complete comparison; this source pin is not represented as the feature branch's later documentation HEAD. No source changes belong to this evidence publication.
+
+This increment supplies the fixture authority controller, process-bound client/bootstrap and actual one-use dry writer, with bounded corrections for witness-path aliases, concurrent release, startup transfer, workflow context and frozen predeath evidence. The Primary packet records exact source-host and hosted-fixture results, raw logs, original bytes, method identities and the open physical qualifications.
+
+The next action is independent inspection of pushed source and existing evidence. The requested disposition is `PassPostS4AuthorityControllerAndOneUseWriterSourceOnly` or `ReturnRequired`. Internal Primary review and tests do not supply that disposition. Increment 4 requires an independent disposition and a separate continuation.
+
+## [HANDOFF: Primary Implementation -> Independently Review]
+
+### Objective and exact source pins
+
+Independently review the increment 3 authority-controller and one-use dry-writer source checkpoint and archived source-host evidence. All four repository identities, branch access and Connector write paths were checked. The table records immutable tested source pins. The final chat handoff separately supplies the externally resolved latest pushed containing evidence commit for the demo. Physical Mac paths below are recorded locations, not freshly inspected checkouts.
+
+| Repository | Recorded checkout path | Branch | Exact tested source |
+|---|---|---|---|
+| `night-outlook/hybridclr_demo` | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `codex/assembly-shadow-r01b-h1` | `522528f1346cbd0b6d4ca20a03078f14c879cfeb` |
+| `night-outlook/hybridclr` | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | `codex/assembly-shadow-r01b-h1` | `c3c232023724cbad565b85e9b2c3beea8ce2789a` |
+| `night-outlook/hybridclr_unity` | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | `codex/assembly-shadow-r01b-h1` | `948c0e3b4f8891481301770115e8ba4945eea6de` |
+| `night-outlook/il2cpp_plus` | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | `codex/assembly-shadow-r01b-h1` | `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3` |
+
+
+Canonical remotes are `https://github.com/night-outlook/<repository>.git`. The three sibling source pins are unchanged. Package, native-library and build-output pins: no new packages, compiled libraries, generated native output or Player builds were produced in this source-only cycle; their real-environment qualification is `NotRun`. Historical package/toolchain records remain historical and confer no new acceptance.
+
+### Read order
+
+1. `Docs/AssemblyShadow/README.md`, this current handoff section, and `Docs/AssemblyShadow/Plan/CURRENT_STATUS.md`.
+2. The accepted post-S4 `DESIGN.md`, `PLAN.md` and `VERIFICATION_MATRIX.md` in `D5B_POST_S4_EXECUTABLE_ADMISSION_DESIGN_2026-12-02` under the same history parent as the packet.
+3. The increment 2 independent disposition appended to `Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md`, and relevant resolved records in `RETURN_TO_WEB.md`.
+4. `Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I3_CONTROLLER_WRITER_2026-12-03/PRIMARY_REPORT.md`, `PRIMARY_EVIDENCE.json`, `SOURCE_INPUTS.json`, `FILE_CHANGES.json`, `VERIFICATION_STATUS.md` and `INDEPENDENT_REVIEW_REQUEST.md`.
+5. Exact source blobs, issued logs and original archives identified by `EVIDENCE_ARCHIVES.json`, `EVIDENCE_FORMAT.md`, `CI_METADATA.json` and `METHOD_INVENTORY.json`.
+
+### Implementation, changed modules and diagnostics
+
+The source increment adds six V4 runtime/protocol files (publication, controller, client, bootstrap, writer and CLI), a fixture builder, five unit suites, a ten-case integration suite and the dedicated CI workflow. `FILE_CHANGES.json` enumerates every changed path and final blob. The final source includes the five bounded corrections documented in `PRIMARY_REPORT.md`; retained V1/V2/V3 sources remain unchanged. Counterexamples, RED/GREEN observations, real-child startup evidence, the intermediate projection discrepancy and final original receipts are preserved separately.
+
+### Required validation, operations and expected result
+
+Required work is **independent source/evidence inspection only**. Use the Connector to resolve the containing evidence commit, verify its sole parent is `522528f1346cbd0b6d4ca20a03078f14c879cfeb` and verify the child changes only `Docs/AssemblyShadow/` while preserving `LOCAL_VALIDATION.md` and `RETURN_TO_WEB.md`. Check all four remote branch heads against the final prompt. Inspect source and perform inert JSON/AST/hash/Git evidence arithmetic; `EVIDENCE_FORMAT.md` explains lossless decoding without importing project modules.
+
+No project tests, new CI dispatch, Local validation commands, Unity/IL2CPP/native compilation, Editor/Player operations, physical host/namespace qualification or actual grant/writer execution is assigned. There are no required Local runtime commands or UI operations in this handoff. Existing completed host/CI runs are evidence to inspect, not instructions to rerun them.
+
+Expected disposition: `PassPostS4AuthorityControllerAndOneUseWriterSourceOnly` or `ReturnRequired`, limited to the implemented source-host portions of M01–M20. Distinguish passed fixture behavior, failed counterexamples, cancelled ancillary CI, not-run real environments and uncovered real Player cells. A source-only pass does not authorize Local execution or increment 4.
+
+### Failure evidence, output paths and ownership
+
+Write the independent report and machine evidence to `Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I3_CONTROLLER_WRITER_2026-12-03/INDEPENDENT_REVIEW.md` and `Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I3_CONTROLLER_WRITER_2026-12-03/INDEPENDENT_EVIDENCE.json`. Append the independent disposition to `Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md`. A material issue must also be recorded in `Docs/AssemblyShadow/Handoff/RETURN_TO_WEB.md` with the exact repository/commit/blob or original byte identity, failing stage, source trace or counterexample, observed-versus-expected result and bounded Primary correction request. Preserve raw originals, uncertainty and successful evidence that remains valid.
+
+Candidates and selection criteria: one reviewed implementation checkpoint; no alternative candidate is proposed. Permitted Local implementation fixes: none at this source-only checkpoint. Primary owns implementation corrections. Forbidden changes include modifying source/runtime pins, treating fixtures as production authority, reconstructing missing results as passed, executing the closed Local path or advancing the next increment. Existing Local-owned canonical records remain unchanged by this Primary publication.
+
+Known limits: trusted Python/stdlib/OS and independent installation; signed fixture providers and private-file transport; unqualified production HTTPS/ref administration, continuous custody, real clock/decision provenance, Mac/toolchain facts and physical namespace exclusion; ordinary rename without added no-replace/power-loss guarantees. Read the full limitations in `PRIMARY_REPORT.md` and `VERIFICATION_STATUS.md`. No production grant, claim, dispatch or product output is created. `D5BLocalExecution`/`D5LocalValidation` remain `NotAuthorized`, all eighteen real cells remain `NoCoverage`, runtime work remains `NotRun`, and R03/H2/Human Review Gate acceptance remains false.
+
+---
+
 # Post-S4 increment 2 · Independent source review
 
 ## [HANDOFF: Primary Implementation -> Independently Review]

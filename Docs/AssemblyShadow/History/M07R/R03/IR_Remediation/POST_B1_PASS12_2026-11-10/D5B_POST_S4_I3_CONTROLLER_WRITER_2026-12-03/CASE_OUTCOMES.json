@@ -1,0 +1,1604 @@
+{
+  "kind": "PrimaryOriginalReceiptProjection",
+  "source": {
+    "commit": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+    "tree": "d1415485cd49eade57c6dcaeb961b8e636bc3655",
+    "parent": "9e4e333e8f23ae3fe2897ce22b1bbb5a13cd6742",
+    "files": [
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/integration_d5b_controller_writer_v4.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "804c0f0d973978e395263147c764dc09c57c341c"
+      }
+    ],
+    "remoteVerified": true
+  },
+  "nullMeansRecordedUnknown": true,
+  "missingFieldMeansNotRecorded": true,
+  "fixtureOutcomeIsNotProductionAuthorization": true,
+  "cases": [
+    {
+      "case": "changed",
+      "sourceCommit": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+      "original": {
+        "bytes": 222728,
+        "sha256": "e92023da8551fbe778815c959c3bfbd50261eab8c122d47d24f03c79b6cb7614",
+        "gitBlob": "66871ea3420333e58eb5b595f3d67a3d7de84c6b"
+      },
+      "archive": "archives/ci_changed.json.xz.b64",
+      "scope": "RealGitProcessesAndDryWriter_ExplicitFixtureProvidersAndPrivateFileTransport",
+      "productionAuthority": "Unavailable",
+      "actualRemoteTransport": "private file",
+      "productionHttpsExercised": false,
+      "physicalCustodyQualified": false,
+      "finalAuditState": "granted",
+      "authorityQuarantine": "",
+      "reservedDestinationCount": 1,
+      "queryCountIncludingFollowups": 10,
+      "genuineEventCountsIncludingFollowups": {
+        "ActualInspectionReturned": 1,
+        "IdentityEntered": 2,
+        "IdentityReturned": 1
+      },
+      "output": {
+        "exists": false,
+        "files": {}
+      },
+      "returnedReports": [
+        {
+          "result": "ControllerWriterRejected",
+          "reason": "Tracked working bytes differ from A: Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_plan_v1.json",
+          "completed": [
+            "controller",
+            "originalsAndPublication",
+            "initialIdentity",
+            "configuration"
+          ],
+          "commandPresent": true,
+          "command": {
+            "processExitCode": 2,
+            "responseDelivery": "Received",
+            "stdoutBytes": 2126,
+            "stdoutSha256": "cc38b89796a0ae47a43f108c6888c3317e0e40adf5ee6e6c50998431a036ca12",
+            "stderrBytes": 0,
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "completionPresent": true,
+          "completion": {
+            "result": "NoOutputCreatedByThisInvocationV2_NoExecutionAuthority",
+            "commandCompleted": false,
+            "writerReturnedSuccessfully": false,
+            "physicalStructureVerified": false,
+            "outputCreated": false,
+            "publicationVisible": false,
+            "commitOutcome": "NotCommitted",
+            "retryAllowed": false,
+            "requiresPhysicalReconciliation": false,
+            "cells": null,
+            "realPlayerCellsPassed": 0,
+            "realPlayerCellsNoCoverage": null
+          }
+        }
+      ]
+    },
+    {
+      "case": "claim_unknown",
+      "sourceCommit": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+      "original": {
+        "bytes": 257192,
+        "sha256": "f0ed23defdc4cde493084ad0685322775bc2808bf41ce0d88dca27f8f0ba88f5",
+        "gitBlob": "49b5385697fc0e109aeb5fffa804fead9d1432d0"
+      },
+      "archive": "archives/ci_claim_unknown.json.xz.b64",
+      "scope": "RealGitProcessesAndDryWriter_ExplicitFixtureProvidersAndPrivateFileTransport",
+      "productionAuthority": "Unavailable",
+      "actualRemoteTransport": "private file",
+      "productionHttpsExercised": false,
+      "physicalCustodyQualified": false,
+      "finalAuditState": "granted",
+      "authorityQuarantine": "UnknownAuthorityTransitionOutcome",
+      "reservedDestinationCount": 1,
+      "queryCountIncludingFollowups": 20,
+      "genuineEventCountsIncludingFollowups": {
+        "ActualInspectionReturned": 1,
+        "IdentityEntered": 2,
+        "IdentityReturned": 2
+      },
+      "output": {
+        "exists": false,
+        "files": {}
+      },
+      "returnedReports": [
+        {
+          "result": "ControllerWriterRejected",
+          "reason": "Claim confirmation unavailable",
+          "completed": [
+            "controller",
+            "originalsAndPublication",
+            "initialIdentity",
+            "configuration",
+            "postIdentity"
+          ],
+          "commandPresent": true,
+          "command": {
+            "processExitCode": 2,
+            "responseDelivery": "Received",
+            "stdoutBytes": 2052,
+            "stdoutSha256": "5b432168efac3d1adbbd71ed320e8e16711048227bb5baac745cdd50d1710b98",
+            "stderrBytes": 0,
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "completionPresent": true,
+          "completion": {
+            "result": "NoOutputCreatedByThisInvocationV2_NoExecutionAuthority",
+            "commandCompleted": false,
+            "writerReturnedSuccessfully": false,
+            "physicalStructureVerified": false,
+            "outputCreated": false,
+            "publicationVisible": false,
+            "commitOutcome": "NotCommitted",
+            "retryAllowed": false,
+            "requiresPhysicalReconciliation": false,
+            "cells": null,
+            "realPlayerCellsPassed": 0,
+            "realPlayerCellsNoCoverage": null
+          }
+        },
+        {
+          "result": "ControllerWriterRejected",
+          "reason": "AuthorityQuarantined: UnknownAuthorityTransitionOutcome",
+          "completed": [],
+          "commandPresent": false,
+          "completionPresent": false
+        }
+      ]
+    },
+    {
+      "case": "controller_after_mkdir",
+      "sourceCommit": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+      "original": {
+        "bytes": 635285,
+        "sha256": "91330195a44a71037e60b387bdfbb1807c0f07164b94090a0d91616166678055",
+        "gitBlob": "ecf019feeea77ea25f847eb1c7153d25890d3cd3"
+      },
+      "archive": "archives/ci_controller_after_mkdir.json.xz.b64",
+      "scope": "RealGitProcessesAndDryWriter_ExplicitFixtureProvidersAndPrivateFileTransport",
+      "productionAuthority": "Unavailable",
+      "actualRemoteTransport": "private file",
+      "productionHttpsExercised": false,
+      "physicalCustodyQualified": false,
+      "finalAuditState": "dispatch_committed",
+      "authorityQuarantine": "",
+      "reservedDestinationCount": 1,
+      "queryCountIncludingFollowups": 40,
+      "genuineEventCountsIncludingFollowups": {
+        "ActualClaimReturned": 1,
+        "ActualDispatchReturned": 2,
+        "ActualInspectionReturned": 2,
+        "IdentityEntered": 4,
+        "IdentityReturned": 4
+      },
+      "output": {
+        "exists": true,
+        "files": {
+          "ADMISSION.json": {
+            "bytes": 4283,
+            "sha256": "2f6424bb2b7ad56565923b0b577a98b0c82459dd1741a68d4183ed0a3fa4efbc",
+            "gitBlob": "a1c4c4e00e3a90342a86b32ca72965024803250a"
+          },
+          "CELLS.json": {
+            "bytes": 2883,
+            "sha256": "aa0f41b8607310370dea5763743ea775e96cc9ccd55b44df7fa6a7916c4ab403",
+            "gitBlob": "4327ec11c4dc87d59a8f3c6341c63a0332c91b65"
+          },
+          "FAILURE.json": {
+            "bytes": 1690,
+            "sha256": "beade8a2bc3452c28b583985765fa809a2b8a91cfbd7b0dc37d69799f744ff2b",
+            "gitBlob": "afda399024ba5fb5aa582b59d2731aefc828eb01"
+          },
+          "INCOMPLETE.json": {
+            "bytes": 1097,
+            "sha256": "5a494d182b45fb9146862e7c9e288b5f73ae2a240d3e2e3855a7a9ac496e4b08",
+            "gitBlob": "3a7f067acce2688209d11b3f10aa150f05ee994c"
+          }
+        }
+      },
+      "returnedReports": [
+        {
+          "result": "ControllerWriterRejected",
+          "reason": "SessionStateChanged",
+          "completed": [
+            "controller",
+            "originalsAndPublication",
+            "initialIdentity"
+          ],
+          "commandPresent": true,
+          "command": {
+            "processExitCode": 2,
+            "responseDelivery": "Received",
+            "stdoutBytes": 1470,
+            "stdoutSha256": "25e092b561a006a232fa4ef773df4cf280cea114ff337a7ac6d4321b8ce2e592",
+            "stderrBytes": 0,
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "completionPresent": true,
+          "completion": {
+            "result": "NoOutputCreatedByThisInvocationV2_NoExecutionAuthority",
+            "commandCompleted": false,
+            "writerReturnedSuccessfully": false,
+            "physicalStructureVerified": false,
+            "outputCreated": false,
+            "publicationVisible": false,
+            "commitOutcome": "NotCommitted",
+            "retryAllowed": false,
+            "requiresPhysicalReconciliation": false,
+            "cells": null,
+            "realPlayerCellsPassed": 0,
+            "realPlayerCellsNoCoverage": null
+          }
+        }
+      ],
+      "controllerSupervision": {
+        "bootstrapReturned": false,
+        "predeathKind": "InProgressBootstrapObservation_NotReturnedResult",
+        "predeathOriginalEquality": true,
+        "predeathEventCount": 11,
+        "predeathQueryCount": 30,
+        "controllerProcessExitCode": -9,
+        "workerProcessExitCode": 2,
+        "workerResult": "WorkerRaised",
+        "restartDenials": {
+          "claimAdoption": "ClaimNotOwnedByThisLiveController",
+          "dispatchRelease": "DispatchNotOwnedByThisLiveController"
+        },
+        "readOnlyReconciliation": {
+          "result": "OwnedPartialOutputV2_RequiresReconciliation",
+          "commandCompleted": false,
+          "writerReturnedSuccessfully": false,
+          "physicalStructureVerified": false,
+          "outputCreated": true,
+          "publicationVisible": false,
+          "commitOutcome": "NotCommitted",
+          "retryAllowed": false,
+          "requiresPhysicalReconciliation": true,
+          "cells": null,
+          "realPlayerCellsPassed": 0,
+          "realPlayerCellsNoCoverage": null
+        },
+        "laterReturnedReportsAreSeparateFollowupAttempts": true
+      }
+    },
+    {
+      "case": "dispatch_unknown",
+      "sourceCommit": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+      "original": {
+        "bytes": 300222,
+        "sha256": "90ffc4c0f2e57244fddd3ea226e9936f640452a4d0c522905d9622448f215b64",
+        "gitBlob": "51e3cbda07074f86b242625309f77dddf792eccb"
+      },
+      "archive": "archives/ci_dispatch_unknown.json.xz.b64",
+      "scope": "RealGitProcessesAndDryWriter_ExplicitFixtureProvidersAndPrivateFileTransport",
+      "productionAuthority": "Unavailable",
+      "actualRemoteTransport": "private file",
+      "productionHttpsExercised": false,
+      "physicalCustodyQualified": false,
+      "finalAuditState": "claimed",
+      "authorityQuarantine": "UnknownAuthorityTransitionOutcome",
+      "reservedDestinationCount": 1,
+      "queryCountIncludingFollowups": 30,
+      "genuineEventCountsIncludingFollowups": {
+        "ActualClaimReturned": 1,
+        "ActualInspectionReturned": 1,
+        "IdentityEntered": 3,
+        "IdentityReturned": 3
+      },
+      "output": {
+        "exists": false,
+        "files": {}
+      },
+      "returnedReports": [
+        {
+          "result": "ControllerWriterRejected",
+          "reason": "Dispatch confirmation unavailable",
+          "completed": [
+            "controller",
+            "originalsAndPublication",
+            "initialIdentity",
+            "configuration",
+            "postIdentity",
+            "claim",
+            "releaseIdentity"
+          ],
+          "commandPresent": true,
+          "command": {
+            "processExitCode": 2,
+            "responseDelivery": "Received",
+            "stdoutBytes": 2055,
+            "stdoutSha256": "20d39248a9ba16a1c9be54e7ae92301db124b4d2d28f1c81d44be28c26725a1a",
+            "stderrBytes": 0,
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "completionPresent": true,
+          "completion": {
+            "result": "NoOutputCreatedByThisInvocationV2_NoExecutionAuthority",
+            "commandCompleted": false,
+            "writerReturnedSuccessfully": false,
+            "physicalStructureVerified": false,
+            "outputCreated": false,
+            "publicationVisible": false,
+            "commitOutcome": "NotCommitted",
+            "retryAllowed": false,
+            "requiresPhysicalReconciliation": false,
+            "cells": null,
+            "realPlayerCellsPassed": 0,
+            "realPlayerCellsNoCoverage": null
+          }
+        },
+        {
+          "result": "ControllerWriterRejected",
+          "reason": "AuthorityQuarantined: UnknownAuthorityTransitionOutcome",
+          "completed": [],
+          "commandPresent": false,
+          "completionPresent": false
+        }
+      ]
+    },
+    {
+      "case": "stable_cli",
+      "sourceCommit": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+      "original": {
+        "bytes": 561140,
+        "sha256": "1323021b5366de07075fbe7229dccb2a0604269d315a2e45fe7b33639f208255",
+        "gitBlob": "02309177a87d9cf21bb0f4b166932b8977ce40c8"
+      },
+      "archive": "archives/ci_stable_cli.json.xz.b64",
+      "scope": "RealGitProcessesAndDryWriter_ExplicitFixtureProvidersAndPrivateFileTransport",
+      "productionAuthority": "Unavailable",
+      "actualRemoteTransport": "private file",
+      "productionHttpsExercised": false,
+      "physicalCustodyQualified": false,
+      "finalAuditState": "dispatch_committed",
+      "authorityQuarantine": "",
+      "reservedDestinationCount": 1,
+      "queryCountIncludingFollowups": 40,
+      "genuineEventCountsIncludingFollowups": {
+        "ActualClaimReturned": 1,
+        "ActualDispatchReturned": 2,
+        "ActualInspectionReturned": 5,
+        "IdentityEntered": 4,
+        "IdentityReturned": 4
+      },
+      "output": {
+        "exists": true,
+        "files": {
+          "ADMISSION.json": {
+            "bytes": 4283,
+            "sha256": "a4485cbb30661986592e920979ef56e84655a014291eacea830139426964df6c",
+            "gitBlob": "e1f7b6c0fff3caee58dd626b9f86d40996809dd9"
+          },
+          "CELLS.json": {
+            "bytes": 2883,
+            "sha256": "0f9acef4707c6e752a51d4be9ae018406a2e61f9dc65a8331b79c244c89cd142",
+            "gitBlob": "1e409e25e4c02484aea878e357e300910baa8439"
+          },
+          "LOCAL_BATCH_RESULT.json": {
+            "bytes": 4275,
+            "sha256": "c90f2b96f765932d5bee5d4c97ce18ae9ca8d18f78effd7295531a6335c2f390",
+            "gitBlob": "4c7aeebbe306f89ff39295f59d85447a951b6c71"
+          },
+          "MANIFEST.json": {
+            "bytes": 1994,
+            "sha256": "063749f7657f5dc071e67486e1496725776c928286317f401a61309ab19d23e9",
+            "gitBlob": "fb2b9a0c4d61f14a9ae29998a213fe3e39296ff5"
+          },
+          "POSTFLIGHT.json": {
+            "bytes": 4274,
+            "sha256": "c048881e03b3558c34d9f1c7cd4dd990974c0319dfb781e31cc9a03709646f7c",
+            "gitBlob": "4ed104ec98d9ac3d8640f9ff1dd3ce81dca30d3c"
+          }
+        }
+      },
+      "returnedReports": [
+        {
+          "result": "FixtureControllerWriterCompleted_NoLocalAuthority",
+          "completed": [
+            "controller",
+            "originalsAndPublication",
+            "initialIdentity",
+            "configuration",
+            "postIdentity",
+            "claim",
+            "releaseIdentity",
+            "dispatch",
+            "worker"
+          ],
+          "commandPresent": true,
+          "command": {
+            "processExitCode": 0,
+            "responseDelivery": "Received",
+            "stdoutBytes": 66155,
+            "stdoutSha256": "3862d30efb073f09342258b425cea615ee9ef8aac9a3949c81b681acb0b302c3",
+            "stderrBytes": 0,
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "completionPresent": true,
+          "completion": {
+            "result": "DryAdmissionCommandCompletedV2_NoExecutionAuthority",
+            "commandCompleted": true,
+            "writerReturnedSuccessfully": true,
+            "physicalStructureVerified": true,
+            "outputCreated": true,
+            "publicationVisible": true,
+            "commitOutcome": "Visible",
+            "retryAllowed": false,
+            "requiresPhysicalReconciliation": false,
+            "cells": [
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C01",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C02",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C03",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C04",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C05",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C06",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C07",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C08",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C09",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C10",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C11",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C12",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C13",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C14",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C15",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C16",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C17",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C18",
+                "result": "NoCoverage"
+              }
+            ],
+            "realPlayerCellsPassed": 0,
+            "realPlayerCellsNoCoverage": 18
+          }
+        },
+        {
+          "result": "ControllerWriterRejected",
+          "reason": "SessionStateChanged",
+          "completed": [
+            "controller",
+            "originalsAndPublication",
+            "initialIdentity"
+          ],
+          "commandPresent": true,
+          "command": {
+            "processExitCode": 2,
+            "responseDelivery": "Received",
+            "stdoutBytes": 1470,
+            "stdoutSha256": "a3e7494df1c367172e65679614f5dd3d382bc3caeb294bcc6f31dbe7c4468a87",
+            "stderrBytes": 0,
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "completionPresent": true,
+          "completion": {
+            "result": "NoOutputCreatedByThisInvocationV2_NoExecutionAuthority",
+            "commandCompleted": false,
+            "writerReturnedSuccessfully": false,
+            "physicalStructureVerified": true,
+            "outputCreated": false,
+            "publicationVisible": false,
+            "commitOutcome": "NotCommitted",
+            "retryAllowed": false,
+            "requiresPhysicalReconciliation": false,
+            "cells": [
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C01",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C02",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C03",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C04",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C05",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C06",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C07",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C08",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C09",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C10",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C11",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C12",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C13",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C14",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C15",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C16",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C17",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C18",
+                "result": "NoCoverage"
+              }
+            ],
+            "realPlayerCellsPassed": 0,
+            "realPlayerCellsNoCoverage": 18
+          }
+        }
+      ]
+    },
+    {
+      "case": "stable_direct",
+      "sourceCommit": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+      "original": {
+        "bytes": 561150,
+        "sha256": "80ef490068ec149e0decc9a834d7e74a9831449af27a476f590cf61b57e5339e",
+        "gitBlob": "a576b279d9488374d28e7e87acbdc538b2d624ec"
+      },
+      "archive": "archives/ci_stable_direct.json.xz.b64",
+      "scope": "RealGitProcessesAndDryWriter_ExplicitFixtureProvidersAndPrivateFileTransport",
+      "productionAuthority": "Unavailable",
+      "actualRemoteTransport": "private file",
+      "productionHttpsExercised": false,
+      "physicalCustodyQualified": false,
+      "finalAuditState": "dispatch_committed",
+      "authorityQuarantine": "",
+      "reservedDestinationCount": 1,
+      "queryCountIncludingFollowups": 40,
+      "genuineEventCountsIncludingFollowups": {
+        "ActualClaimReturned": 1,
+        "ActualDispatchReturned": 2,
+        "ActualInspectionReturned": 5,
+        "IdentityEntered": 4,
+        "IdentityReturned": 4
+      },
+      "output": {
+        "exists": true,
+        "files": {
+          "ADMISSION.json": {
+            "bytes": 4283,
+            "sha256": "29ee21a134aba9275080839a4b7efea4ebbcc5325c5ae05689ae3ce93d3ddb9c",
+            "gitBlob": "b2296bb488aaaac9642dcb9ad53e99a056de4171"
+          },
+          "CELLS.json": {
+            "bytes": 2883,
+            "sha256": "dd41e9742a538edc9db042b4a8b50d3876cb435308a570d945be031daf0caf8c",
+            "gitBlob": "2ef31d3e53cc3ca7044d21c2e6b3d4d92eff5e0a"
+          },
+          "LOCAL_BATCH_RESULT.json": {
+            "bytes": 4275,
+            "sha256": "d95e01aa1d612caf72fcc1becfbaac3aa271147a6afaf58a11205c4450439d7b",
+            "gitBlob": "24da49d5260d85be2de05ff88120e3fcaec8c368"
+          },
+          "MANIFEST.json": {
+            "bytes": 1994,
+            "sha256": "6bbccebfc5702fbba2d4b0c962927a8356bd3f3e4c9b195b68e96e8c2316a05e",
+            "gitBlob": "0f3dfc82d18c94c952f5ce93736e57ec042a4b39"
+          },
+          "POSTFLIGHT.json": {
+            "bytes": 4274,
+            "sha256": "040f06439543c1c6b55b8c42593c61d76ed715d96e042498b2c0232247849337",
+            "gitBlob": "69991bb9c2306c68f8fefb2dce6612cb8f58d040"
+          }
+        }
+      },
+      "returnedReports": [
+        {
+          "result": "FixtureControllerWriterCompleted_NoLocalAuthority",
+          "completed": [
+            "controller",
+            "originalsAndPublication",
+            "initialIdentity",
+            "configuration",
+            "postIdentity",
+            "claim",
+            "releaseIdentity",
+            "dispatch",
+            "worker"
+          ],
+          "commandPresent": true,
+          "command": {
+            "processExitCode": 0,
+            "responseDelivery": "Received",
+            "stdoutBytes": 65955,
+            "stdoutSha256": "7a2f84ab7dc33e2ec1b37eec15c383e13674d7bc59a0958f5c68bbdbd243ee2f",
+            "stderrBytes": 0,
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "completionPresent": true,
+          "completion": {
+            "result": "DryAdmissionCommandCompletedV2_NoExecutionAuthority",
+            "commandCompleted": true,
+            "writerReturnedSuccessfully": true,
+            "physicalStructureVerified": true,
+            "outputCreated": true,
+            "publicationVisible": true,
+            "commitOutcome": "Visible",
+            "retryAllowed": false,
+            "requiresPhysicalReconciliation": false,
+            "cells": [
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C01",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C02",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C03",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C04",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C05",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C06",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C07",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C08",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C09",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C10",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C11",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C12",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C13",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C14",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C15",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C16",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C17",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C18",
+                "result": "NoCoverage"
+              }
+            ],
+            "realPlayerCellsPassed": 0,
+            "realPlayerCellsNoCoverage": 18
+          }
+        },
+        {
+          "result": "ControllerWriterRejected",
+          "reason": "SessionStateChanged",
+          "completed": [
+            "controller",
+            "originalsAndPublication",
+            "initialIdentity"
+          ],
+          "commandPresent": true,
+          "command": {
+            "processExitCode": 2,
+            "responseDelivery": "Received",
+            "stdoutBytes": 1673,
+            "stdoutSha256": "7142ff4a7458efc9c00b6bc8126a87623e2695554b756c628979060fda230086",
+            "stderrBytes": 0,
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "completionPresent": true,
+          "completion": {
+            "result": "NoOutputCreatedByThisInvocationV2_NoExecutionAuthority",
+            "commandCompleted": false,
+            "writerReturnedSuccessfully": false,
+            "physicalStructureVerified": true,
+            "outputCreated": false,
+            "publicationVisible": false,
+            "commitOutcome": "NotCommitted",
+            "retryAllowed": false,
+            "requiresPhysicalReconciliation": false,
+            "cells": [
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C01",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C02",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C03",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C04",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C05",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C06",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C07",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C08",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C09",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C10",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C11",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C12",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C13",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C14",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C15",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C16",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C17",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C18",
+                "result": "NoCoverage"
+              }
+            ],
+            "realPlayerCellsPassed": 0,
+            "realPlayerCellsNoCoverage": 18
+          }
+        }
+      ]
+    },
+    {
+      "case": "truncated_response",
+      "sourceCommit": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+      "original": {
+        "bytes": 695990,
+        "sha256": "e091af7f576c28edfc7933fffc8bc3e932ff5c810ffa3a31f6dd2f2627a1b972",
+        "gitBlob": "05d4e449ffd74ce54adc840284cc9f1642996749"
+      },
+      "archive": "archives/ci_truncated_response.json.xz.b64",
+      "scope": "RealGitProcessesAndDryWriter_ExplicitFixtureProvidersAndPrivateFileTransport",
+      "productionAuthority": "Unavailable",
+      "actualRemoteTransport": "private file",
+      "productionHttpsExercised": false,
+      "physicalCustodyQualified": false,
+      "finalAuditState": "dispatch_committed",
+      "authorityQuarantine": "",
+      "reservedDestinationCount": 1,
+      "queryCountIncludingFollowups": 40,
+      "genuineEventCountsIncludingFollowups": {
+        "ActualClaimReturned": 1,
+        "ActualDispatchReturned": 2,
+        "ActualInspectionReturned": 5,
+        "IdentityEntered": 4,
+        "IdentityReturned": 4
+      },
+      "output": {
+        "exists": true,
+        "files": {
+          "ADMISSION.json": {
+            "bytes": 4283,
+            "sha256": "fa375ed3dd5887867a5b1b62e5cc7bbf552b1c9eeb9802a93f59c8aaa7edd6a8",
+            "gitBlob": "c42569f47cc3dbe3954899bef29190002a73a734"
+          },
+          "CELLS.json": {
+            "bytes": 2883,
+            "sha256": "9e65ba559998fa2df87a7661abd3b7c78502d6f41fb655d1fa4cb044dc0b0f1c",
+            "gitBlob": "c52e28e30f93e88b477cfa04b5dfa432633ef66f"
+          },
+          "LOCAL_BATCH_RESULT.json": {
+            "bytes": 4275,
+            "sha256": "aa898c0275cfc129a7973f48a39735cc99e59d8afebff14144f22a1cec94fc10",
+            "gitBlob": "d9bddde8cb69a3525bb6546ac14a557a359feda7"
+          },
+          "MANIFEST.json": {
+            "bytes": 1994,
+            "sha256": "93fac29a6086c11faa662d9dadc97ea3cd5de677f1ba104fd2246dfc400b7f32",
+            "gitBlob": "52fa7dcc8335e22c4f44c0fe0e3e9a7eef64ad0a"
+          },
+          "POSTFLIGHT.json": {
+            "bytes": 4274,
+            "sha256": "8793fd16260e2a690bb9491a56a404c178ed20e8e6f699893c3b94e084cde95d",
+            "gitBlob": "8d5da4c250b00ae76ab97952e131fdc32543c4a7"
+          }
+        }
+      },
+      "returnedReports": [
+        {
+          "result": "ControllerWriterRejected",
+          "reason": "Writer or response delivery did not complete",
+          "completed": [
+            "controller",
+            "originalsAndPublication",
+            "initialIdentity",
+            "configuration",
+            "postIdentity",
+            "claim",
+            "releaseIdentity",
+            "dispatch"
+          ],
+          "commandPresent": true,
+          "command": {
+            "processExitCode": 0,
+            "responseDelivery": "Received",
+            "stdoutBytes": 66153,
+            "stdoutSha256": "9532717db9b2c7ddbc5730c21358eaeb9bff6454dbad6a4d9b1b2313a4efb063",
+            "stderrBytes": 0,
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "completionPresent": true,
+          "completion": {
+            "result": "WriterOrCreationOutcomeUnknownV2_RequiresReconciliation",
+            "commandCompleted": null,
+            "writerReturnedSuccessfully": null,
+            "physicalStructureVerified": true,
+            "outputCreated": null,
+            "publicationVisible": null,
+            "commitOutcome": "NotObserved",
+            "retryAllowed": false,
+            "requiresPhysicalReconciliation": true,
+            "cells": [
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C01",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C02",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C03",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C04",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C05",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C06",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C07",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C08",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C09",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C10",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C11",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C12",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C13",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C14",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C15",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C16",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C17",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C18",
+                "result": "NoCoverage"
+              }
+            ],
+            "realPlayerCellsPassed": 0,
+            "realPlayerCellsNoCoverage": 18
+          }
+        },
+        {
+          "result": "ControllerWriterRejected",
+          "reason": "SessionStateChanged",
+          "completed": [
+            "controller",
+            "originalsAndPublication",
+            "initialIdentity"
+          ],
+          "commandPresent": true,
+          "command": {
+            "processExitCode": 2,
+            "responseDelivery": "Received",
+            "stdoutBytes": 1470,
+            "stdoutSha256": "e19c947f472c4b05616ae99d2923e188ab677131af5ce3397a9b7f18665adb86",
+            "stderrBytes": 0,
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "completionPresent": true,
+          "completion": {
+            "result": "NoOutputCreatedByThisInvocationV2_NoExecutionAuthority",
+            "commandCompleted": false,
+            "writerReturnedSuccessfully": false,
+            "physicalStructureVerified": true,
+            "outputCreated": false,
+            "publicationVisible": false,
+            "commitOutcome": "NotCommitted",
+            "retryAllowed": false,
+            "requiresPhysicalReconciliation": false,
+            "cells": [
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C01",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C02",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C03",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C04",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C05",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C06",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C07",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C08",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C09",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C10",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C11",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C12",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C13",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C14",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C15",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C16",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C17",
+                "result": "NoCoverage"
+              },
+              {
+                "evidenceClass": "NotRun",
+                "id": "D5-C18",
+                "result": "NoCoverage"
+              }
+            ],
+            "realPlayerCellsPassed": 0,
+            "realPlayerCellsNoCoverage": 18
+          }
+        }
+      ]
+    },
+    {
+      "case": "withdrawn",
+      "sourceCommit": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+      "original": {
+        "bytes": 352463,
+        "sha256": "fb5376258c376b0ef0b5cf4f133fb83d38908416f49fa9b38418c60395f97066",
+        "gitBlob": "c823418bff923241b9aefc0eff90c031120a22fb"
+      },
+      "archive": "archives/ci_withdrawn.json.xz.b64",
+      "scope": "RealGitProcessesAndDryWriter_ExplicitFixtureProvidersAndPrivateFileTransport",
+      "productionAuthority": "Unavailable",
+      "actualRemoteTransport": "private file",
+      "productionHttpsExercised": false,
+      "physicalCustodyQualified": false,
+      "finalAuditState": "withdrawn_spent",
+      "authorityQuarantine": "",
+      "reservedDestinationCount": 1,
+      "queryCountIncludingFollowups": 40,
+      "genuineEventCountsIncludingFollowups": {
+        "ActualClaimReturned": 1,
+        "ActualInspectionReturned": 1,
+        "IdentityEntered": 4,
+        "IdentityReturned": 4
+      },
+      "output": {
+        "exists": false,
+        "files": {}
+      },
+      "returnedReports": [
+        {
+          "result": "ControllerWriterRejected",
+          "reason": "ExpectedAuthorityHeadChanged",
+          "completed": [
+            "controller",
+            "originalsAndPublication",
+            "initialIdentity",
+            "configuration",
+            "postIdentity",
+            "claim",
+            "releaseIdentity"
+          ],
+          "commandPresent": true,
+          "command": {
+            "processExitCode": 2,
+            "responseDelivery": "Received",
+            "stdoutBytes": 2050,
+            "stdoutSha256": "1a14b13d04a68550fa58a88e70efd423471e51a5d0385561ff7eb94d5e5eef84",
+            "stderrBytes": 0,
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "completionPresent": true,
+          "completion": {
+            "result": "NoOutputCreatedByThisInvocationV2_NoExecutionAuthority",
+            "commandCompleted": false,
+            "writerReturnedSuccessfully": false,
+            "physicalStructureVerified": false,
+            "outputCreated": false,
+            "publicationVisible": false,
+            "commitOutcome": "NotCommitted",
+            "retryAllowed": false,
+            "requiresPhysicalReconciliation": false,
+            "cells": null,
+            "realPlayerCellsPassed": 0,
+            "realPlayerCellsNoCoverage": null
+          }
+        },
+        {
+          "result": "ControllerWriterRejected",
+          "reason": "SessionStateChanged",
+          "completed": [
+            "controller",
+            "originalsAndPublication",
+            "initialIdentity"
+          ],
+          "commandPresent": true,
+          "command": {
+            "processExitCode": 2,
+            "responseDelivery": "Received",
+            "stdoutBytes": 1470,
+            "stdoutSha256": "6681a1fb6c744e1cd3976ef44da11a93e1c3507a23cd7a8c4fdc50acbb699735",
+            "stderrBytes": 0,
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "completionPresent": true,
+          "completion": {
+            "result": "NoOutputCreatedByThisInvocationV2_NoExecutionAuthority",
+            "commandCompleted": false,
+            "writerReturnedSuccessfully": false,
+            "physicalStructureVerified": false,
+            "outputCreated": false,
+            "publicationVisible": false,
+            "commitOutcome": "NotCommitted",
+            "retryAllowed": false,
+            "requiresPhysicalReconciliation": false,
+            "cells": null,
+            "realPlayerCellsPassed": 0,
+            "realPlayerCellsNoCoverage": null
+          }
+        }
+      ]
+    },
+    {
+      "case": "worker_after_mkdir",
+      "sourceCommit": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+      "original": {
+        "bytes": 386631,
+        "sha256": "afa14d8377e22d5dd414e9914a675457057c0be9352ab0518d4592f895dd1a1d",
+        "gitBlob": "0f032ec9526023d258e576b16b3e67d43c161b55"
+      },
+      "archive": "archives/ci_worker_after_mkdir.json.xz.b64",
+      "scope": "RealGitProcessesAndDryWriter_ExplicitFixtureProvidersAndPrivateFileTransport",
+      "productionAuthority": "Unavailable",
+      "actualRemoteTransport": "private file",
+      "productionHttpsExercised": false,
+      "physicalCustodyQualified": false,
+      "finalAuditState": "dispatch_committed",
+      "authorityQuarantine": "",
+      "reservedDestinationCount": 1,
+      "queryCountIncludingFollowups": 40,
+      "genuineEventCountsIncludingFollowups": {
+        "ActualClaimReturned": 1,
+        "ActualDispatchReturned": 2,
+        "ActualInspectionReturned": 2,
+        "IdentityEntered": 4,
+        "IdentityReturned": 4
+      },
+      "output": {
+        "exists": true,
+        "files": {
+          "ADMISSION.json": {
+            "bytes": 4283,
+            "sha256": "3c9f6d25f55536a97c85e38a88b5a9ad3a77b763a1edda4b9fe23699ce31e282",
+            "gitBlob": "2233cec98e9536648f3da4588868c8cfb5612efa"
+          },
+          "CELLS.json": {
+            "bytes": 2883,
+            "sha256": "f0ad524a227f2a5a135268ae9af321accd1c1186d78a960bcd70834d50754867",
+            "gitBlob": "57a24ee8a7745f635195ce9c0b96d4d71fe38bb0"
+          },
+          "INCOMPLETE.json": {
+            "bytes": 1097,
+            "sha256": "79145cd193abaa7c340971293d61358ec8772dadcf3aa0e9c32c832866ff9b17",
+            "gitBlob": "c99b47d26246d45f3628d468050ad3573532bfd2"
+          }
+        }
+      },
+      "returnedReports": [
+        {
+          "result": "ControllerWriterRejected",
+          "reason": "Writer or response delivery did not complete",
+          "completed": [
+            "controller",
+            "originalsAndPublication",
+            "initialIdentity",
+            "configuration",
+            "postIdentity",
+            "claim",
+            "releaseIdentity",
+            "dispatch"
+          ],
+          "commandPresent": true,
+          "command": {
+            "processExitCode": -9,
+            "responseDelivery": "Unavailable",
+            "stdoutBytes": 0,
+            "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderrBytes": 0,
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "completionPresent": true,
+          "completion": {
+            "result": "WriterOrCreationOutcomeUnknownV2_RequiresReconciliation",
+            "commandCompleted": null,
+            "writerReturnedSuccessfully": null,
+            "physicalStructureVerified": false,
+            "outputCreated": null,
+            "publicationVisible": null,
+            "commitOutcome": "NotObserved",
+            "retryAllowed": false,
+            "requiresPhysicalReconciliation": true,
+            "cells": null,
+            "realPlayerCellsPassed": 0,
+            "realPlayerCellsNoCoverage": null
+          }
+        },
+        {
+          "result": "ControllerWriterRejected",
+          "reason": "SessionStateChanged",
+          "completed": [
+            "controller",
+            "originalsAndPublication",
+            "initialIdentity"
+          ],
+          "commandPresent": true,
+          "command": {
+            "processExitCode": 2,
+            "responseDelivery": "Received",
+            "stdoutBytes": 1470,
+            "stdoutSha256": "a3a2cbe358eacb98ec095cb07ef514ce2ae8297e9a72a3aaa15a7a064770ef6f",
+            "stderrBytes": 0,
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "completionPresent": true,
+          "completion": {
+            "result": "NoOutputCreatedByThisInvocationV2_NoExecutionAuthority",
+            "commandCompleted": false,
+            "writerReturnedSuccessfully": false,
+            "physicalStructureVerified": false,
+            "outputCreated": false,
+            "publicationVisible": false,
+            "commitOutcome": "NotCommitted",
+            "retryAllowed": false,
+            "requiresPhysicalReconciliation": false,
+            "cells": null,
+            "realPlayerCellsPassed": 0,
+            "realPlayerCellsNoCoverage": null
+          }
+        }
+      ]
+    },
+    {
+      "case": "worker_before_mkdir",
+      "sourceCommit": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+      "original": {
+        "bytes": 360427,
+        "sha256": "463b0d391437fb41945b0b8414308fd920331bd8cd2c2029169725f7677a7520",
+        "gitBlob": "f0ad69b309f26a7848d52692be4fce2dd4d5813f"
+      },
+      "archive": "archives/ci_worker_before_mkdir.json.xz.b64",
+      "scope": "RealGitProcessesAndDryWriter_ExplicitFixtureProvidersAndPrivateFileTransport",
+      "productionAuthority": "Unavailable",
+      "actualRemoteTransport": "private file",
+      "productionHttpsExercised": false,
+      "physicalCustodyQualified": false,
+      "finalAuditState": "dispatch_committed",
+      "authorityQuarantine": "",
+      "reservedDestinationCount": 1,
+      "queryCountIncludingFollowups": 40,
+      "genuineEventCountsIncludingFollowups": {
+        "ActualClaimReturned": 1,
+        "ActualDispatchReturned": 2,
+        "ActualInspectionReturned": 1,
+        "IdentityEntered": 4,
+        "IdentityReturned": 4
+      },
+      "output": {
+        "exists": false,
+        "files": {}
+      },
+      "returnedReports": [
+        {
+          "result": "ControllerWriterRejected",
+          "reason": "Writer or response delivery did not complete",
+          "completed": [
+            "controller",
+            "originalsAndPublication",
+            "initialIdentity",
+            "configuration",
+            "postIdentity",
+            "claim",
+            "releaseIdentity",
+            "dispatch"
+          ],
+          "commandPresent": true,
+          "command": {
+            "processExitCode": -9,
+            "responseDelivery": "Unavailable",
+            "stdoutBytes": 0,
+            "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderrBytes": 0,
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "completionPresent": true,
+          "completion": {
+            "result": "WriterOrCreationOutcomeUnknownV2_RequiresReconciliation",
+            "commandCompleted": null,
+            "writerReturnedSuccessfully": null,
+            "physicalStructureVerified": false,
+            "outputCreated": null,
+            "publicationVisible": null,
+            "commitOutcome": "NotObserved",
+            "retryAllowed": false,
+            "requiresPhysicalReconciliation": true,
+            "cells": null,
+            "realPlayerCellsPassed": 0,
+            "realPlayerCellsNoCoverage": null
+          }
+        },
+        {
+          "result": "ControllerWriterRejected",
+          "reason": "SessionStateChanged",
+          "completed": [
+            "controller",
+            "originalsAndPublication",
+            "initialIdentity"
+          ],
+          "commandPresent": true,
+          "command": {
+            "processExitCode": 2,
+            "responseDelivery": "Received",
+            "stdoutBytes": 1470,
+            "stdoutSha256": "7940b495babd91e6d599a2f0688d88aeacb7c4a92ff22155f24234b6709e95cb",
+            "stderrBytes": 0,
+            "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "completionPresent": true,
+          "completion": {
+            "result": "NoOutputCreatedByThisInvocationV2_NoExecutionAuthority",
+            "commandCompleted": false,
+            "writerReturnedSuccessfully": false,
+            "physicalStructureVerified": false,
+            "outputCreated": false,
+            "publicationVisible": false,
+            "commitOutcome": "NotCommitted",
+            "retryAllowed": false,
+            "requiresPhysicalReconciliation": false,
+            "cells": null,
+            "realPlayerCellsPassed": 0,
+            "realPlayerCellsNoCoverage": null
+          }
+        }
+      ]
+    }
+  ]
+}

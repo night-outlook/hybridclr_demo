@@ -1,0 +1,73 @@
+{
+  "kind": "PrimaryReadOnlyProjectionAliasReproduction",
+  "projectCodeImported": false,
+  "projectTestsRun": false,
+  "intermediateSource": "48a3edc54bf0846895f1ef9973607ced464727b5",
+  "originalIntegrationBlob": "f745616ed14d76c3f95f2e7feee16806d9f8a0d3",
+  "correctedSource": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+  "correctedIntegrationBlob": "804c0f0d973978e395263147c764dc09c57c341c",
+  "intermediateReceipt": {
+    "path": "archives/intermediate_controller_after_mkdir.json.xz.b64",
+    "bytes": 640782,
+    "sha256": "d78ed1cde0c5ff1b96aa1c1157bb54d656ebf79128f1675a670b6509f35e64c9"
+  },
+  "sidecarOriginal": {
+    "bytes": 189181,
+    "gitBlob": "90d7087b19695aaed061014d64fb092965de64cf",
+    "sha256": "cb38216ca1535473795cee97d4d3cbab880ff72f9e9be9d19d75ce1082e0ec22"
+  },
+  "sidecarOriginalAuthenticated": true,
+  "counts": {
+    "genuineEvents": {
+      "original": 11,
+      "expandedIntermediateProjection": 13
+    },
+    "fileRefQueries": {
+      "original": 30,
+      "expandedIntermediateProjection": 40
+    }
+  },
+  "oldListAliasExactlyReproducedIntermediateProjection": true,
+  "detachedListReplayPreservedFullOriginal": true,
+  "correctedIntegrationAssertions": "Compare full parsed sidecar before processing and after restart/duplicate checks before save_evidence",
+  "finalSourceIntegrationEvidence": {
+    "archive": "archives/ci_controller_after_mkdir.json.xz.b64",
+    "original": {
+      "bytes": 635285,
+      "sha256": "91330195a44a71037e60b387bdfbb1807c0f07164b94090a0d91616166678055",
+      "gitBlob": "ecf019feeea77ea25f847eb1c7153d25890d3cd3"
+    },
+    "observations": {
+      "bootstrapReturned": false,
+      "predeathKind": "InProgressBootstrapObservation_NotReturnedResult",
+      "predeathOriginalEquality": true,
+      "predeathEventCount": 11,
+      "predeathQueryCount": 30,
+      "controllerProcessExitCode": -9,
+      "workerProcessExitCode": 2,
+      "workerResult": "WorkerRaised",
+      "restartDenials": {
+        "claimAdoption": "ClaimNotOwnedByThisLiveController",
+        "dispatchRelease": "DispatchNotOwnedByThisLiveController"
+      },
+      "readOnlyReconciliation": {
+        "result": "OwnedPartialOutputV2_RequiresReconciliation",
+        "commandCompleted": false,
+        "writerReturnedSuccessfully": false,
+        "physicalStructureVerified": false,
+        "outputCreated": true,
+        "publicationVisible": false,
+        "commitOutcome": "NotCommitted",
+        "retryAllowed": false,
+        "requiresPhysicalReconciliation": true,
+        "cells": null,
+        "realPlayerCellsPassed": 0,
+        "realPlayerCellsNoCoverage": null
+      },
+      "laterReturnedReportsAreSeparateFollowupAttempts": true
+    },
+    "runId": 47277338313,
+    "jobId": 144854188721
+  },
+  "intermediateOriginalUnchanged": true
+}
