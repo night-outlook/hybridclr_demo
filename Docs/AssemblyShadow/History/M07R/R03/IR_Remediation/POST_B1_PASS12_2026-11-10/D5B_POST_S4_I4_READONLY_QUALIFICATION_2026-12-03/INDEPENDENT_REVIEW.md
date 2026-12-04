@@ -154,3 +154,72 @@ The following remain unchanged: `approvedEnvelopeGitBlob=null`; `independentlyRe
 Recorded Mac paths, physical qualification, production HTTPS, protected source/runner/approval refs and administrative/recovery routes, independent custody and exclusion, trusted time, authenticated decision/review origins and executable admission remain open. These limits are preserved even for the source/evidence portions that reconciled successfully.
 
 **Copyable continuation for Primary:** `Read Handoff/LOCAL_VALIDATION.md and Handoff/RETURN_TO_WEB.md at the latest pushed review commit, correct I4-R01 only, republish exact source/evidence for independent rereview, and keep CLOSED_NO_LOCAL_EXECUTION.`
+
+---
+
+## Independent reinspection of the pinned handoff — 2026-12-04
+
+**Disposition: `ReturnRequired`. I4-R01 remains open and owned by Primary Implementation.** This fresh review independently confirms the missing physical ancestor comparison between the four B1 child histories. No additional material finding was established in the pure assessor, host collector, receipt reconciliation, preservation, or original-evidence checks described here. The valid recorded evidence remains valid within its stated fixture/source scope.
+
+### Submitted revision and observed publication state
+
+The reviewed implementation remains `ec37ebe69fd98d21fdf92c6b4b561e099c5c3f56`, tree `7a221e353fa7e5921369b1c39a517547586fff7f`. The submitted evidence remains `62c340c10d25e829572a1efa39e9ddd877cdd72f`, tree `eef4ac020ea78c790f414ac900caa8941bb6355e`. The source's sole parent is accepted base `f62c7c467574d2fb3d6222a64f88cd98a02d0d0c`; the submitted evidence's sole parent is that exact tested source.
+
+At this review's initial branch read, the demo branch had already advanced to `b725561f380e09278342faa1689ae0d3cbeb19ac`, an existing independent-review child of the submitted evidence. Its entire delta contains the two review files and the two Local-owned handoff records. It changes no source or original Primary packet input. The three sibling feature heads still match `c3c232023724cbad565b85e9b2c3beea8ce2789a`, `948c0e3b4f8891481301770115e8ba4945eea6de`, and `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3` respectively. The submitted evidence commit was therefore not relabeled as the current branch head.
+
+This publication extends that existing review state. It preserves the preceding report text and both complete Local-owned records as exact byte prefixes, retains the earlier machine audit sections, and records the earlier publication metadata explicitly before updating the current publication/report identities. The new `independentReinspection` object in [INDEPENDENT_EVIDENCE.json](INDEPENDENT_EVIDENCE.json) contains this review's independent calculations and scope. Source reviewers established their source traces before consulting the previous report for publication preservation. The recorded Mac checkout paths remain physically unverified.
+
+### Independent confirmation of I4-R01
+
+The accepted design requires the B1 evidence base's four child roles to be pairwise physically disjoint. At the tested source, `d5b_qualification_observations_v1.py::observe_locations` (lines 348–376; blob `032e7d99e1f976653141b9222829b7faa27c4dbd`) composes two checks:
+
+- AP5 `_observe_locations` checks that the six history endpoints have distinct `(device, inode)` identities (`d5b_five_identity.py`, lines 182–194; blob `ab4e9cbf796d4ab91602a14a9294d3773e75879c`).
+- Retained V2 `check_custody` checks the B1 children's lexical ancestry and calls lexical `separate()` on their six pairs (`d5b_local_admission_v2.py`, lines 502–537; blob `443ce5c9662a478797637f0913900b565e329c1d`).
+
+Distinct endpoints do not prove disjoint directory subtrees. In the conditional filesystem model described above, `/vol/history/B1/Child` and `/vol/history/B1/child/Nested` can have different endpoint identities while the first endpoint equals an ancestor identity of the second. Both path strings are beneath the declared B1 base, the lexical separation predicate succeeds, and repeated samples can be stable. The actual omitted fact is physical ancestry. This remains a static source counterexample with explicit alias assumptions; this review did not run a regression or inspect a real Mac volume.
+
+The request schema, actual collector-return checks, outer before/after comparison, and pure assessor supply no compensating physical ancestor comparison. The current history regression covers missing roles, duplicate root spelling, outside roots, runner overlap, and an evidence parent equal to the B1 base. It does not cover distinct endpoints joined by an aliased ancestor (`test_d5b_qualification_observations_v1.py`, lines 312–332; blob `14976bbcf3a2aa55eb30182ce0c32d28c11ca3ba`).
+
+The retained AP2 `_separate()` already compares each endpoint identity with the other path's ancestor identities (`d5b_runner_closure.py`, lines 106–114; blob `2535bc14c31f1ff2d73fdb8c7be1d7dab605d990`). Applying that comparison in the new I4 observation layer is a bounded correction. The issue concerns an advertised observation-time check; continuous custody, production authentication, and live execution authority remain separate open requirements.
+
+### Independently checked source and evidence relationships
+
+The live Git-tree inspection reconstructed **57 complete nonrecursive tree objects**, compared **38 tree pairs**, and resolved **158 fetched-source/evidence/canonical paths** to their exact blobs and modes. These counts include the later review-document boundary and supporting path resolutions. The implementation boundary independently yields exactly **12 regular-file additions**, zero existing-path modifications or deletions, and all **84 retained inputs unchanged**. The evidence boundary independently yields exactly **60 Docs-only changes: 57 additions and three modified canonical headers**. The three old canonical suffixes and the two incoming Local-owned originals match their recorded byte lengths, SHA-256 values, and Git blobs.
+
+The fixed V4 catalogs retain **18 runtime entries, 19 import edges, and 11 dependency edges**. All catalog pins match captured originals and the retained-input audit; no new I4 module enters the executable dependency graph. The new collector's three fixed leaves and observation helper's nine fixed inputs match their literal pins. Static review confirms capture and authentication before leaf execution, fixed collection order, real return-value joins, failure retention, and the successful observation's 4 MiB bound. This review did not execute those paths.
+
+All five CI runs were independently read through the provider, including job/step records and original issued decoded UTF-8 logs. Every issued log is byte-for-byte equal to its committed copy, including the preserved BOM and line endings; every run is successful at the exact tested source.
+
+| Group | Existing run | Recorded method executions |
+|---|---|---:|
+| I4 qualification | [47291854503](https://github.com/night-outlook/hybridclr_demo/actions/runs/47291854503) | 121 |
+| I3 controller/writer | [47291854577](https://github.com/night-outlook/hybridclr_demo/actions/runs/47291854577) | 105 |
+| I2 executable runner | [47291854452](https://github.com/night-outlook/hybridclr_demo/actions/runs/47291854452) | 86 |
+| S4 | [47291854420](https://github.com/night-outlook/hybridclr_demo/actions/runs/47291854420) | 253 |
+| Retained source-host | [47291854485](https://github.com/night-outlook/hybridclr_demo/actions/runs/47291854485) | 315 |
+| **Five scoped CI groups** | | **880** |
+| Separate recorded I4 source-host run | `logs/HOST_TESTS.log` / `HOST_METADATA.json` | **121** |
+
+The method inventory was derived independently from source AST, exact workflow invocation order, raw method/result lines, and unittest summaries before comparison with the supplied inventory. The CI union contains **841 distinct identities**; exactly **39 V1 plan methods** occur in both S4 and retained CI. The host run repeats exactly the I4 identities, giving **1,001 combined executions and the same 841 distinct methods**. The source inventory also contains three out-of-scope D5Admission test files; their 133 methods are excluded from these execution totals. Both docstring display occurrences match their source AST. All four host-suite bodies match their recorded lengths and hashes after separating the combined log's command headers and one separator LF per suite.
+
+Each I4 run reports **334 + 42 = 376 subtest rows** from two instrumented suites. The other two suites do not publish row totals, so the all-four-suite row count remains `Unknown`. No subtest row or inert review calculation is counted as a new project test success. Ancillary workflows remain outside the five scoped totals.
+
+All **29 archives** passed archived-file, compressed-stream, and decoded-original identity checks with exactly one complete XZ stream. Direct log extraction matches all **21 I4 archive references to 15 distinct decoded records**, and all **11 I3 receipt originals** match the original `I3_RECEIPT`/ordered `I3_BYTES` blocks. The independent byte audit verifies **2,065 unique originals totaling 5,860,166 bytes**, every **3,919 indexed reference**, declared original metadata, and available complete/prefix stream labels. Index paths containing literal slashes in harness filenames were resolved uniquely against original dictionary keys; no original was reserialized to create an identity.
+
+The retained integration inspection checks ten controller/writer cases and 32 controller-race cases. It joins the available H/E/A/C/I/Q originals, transformed writer, runtime catalogs, commit parents, transition records, product manifests, and exact cell originals. The evidence contains **34 complete AP5 observations and 340 private-file ref query rows**, including the predeath sidecar once. Stable returns, changed-plan rejection before claim, uncertain claim/dispatch acknowledgements, withdrawal, truncated response, worker deaths, and controller death remain separate recorded outcomes. The valid full truncated-response original differs from delivered bytes by exactly two trailing bytes; existing products do not turn the controller's rejected completion into success. The dead controller has no returned result, and its captured sidecar remains explicitly in progress. These are inert checks of recorded outcomes and joins, with no semantic runtime replay.
+
+### Assessor and receipt conclusions
+
+The pure assessor authenticates all four originals before parsing; the collection request has seven fields and precedes observation, downstream review/subject, later basis, and claims. The archived six-original chain, all ordered pins, and operation references reconcile. Exact retained inventories remain ten obligations, ten bindings, and eight non-substitutes. The strongest result remains `ConsistentDeclaredBindings_Unqualified`; collector-stage payloads and referenced subject/review/control contents do not receive semantic or production authentication credit.
+
+Receipt reconciliation consumes the genuine retained V2 projection and preserves exactly five successful physical files, four ordered manifest members excluding the manifest, and eighteen `NoCoverage`/`NotRun` cells. Original-byte capture joins the inspected ledger and brackets directory identity. Current path mismatch remains separate from `relocationHistory=Unknown`. Structure supplies no unknown creation count, ownership, prior custody, cleanup, writer return, command exit, response delivery, retry permission, or power-loss durability. No additional material receipt finding was established.
+
+### Bounded Primary return and stop
+
+Primary should add physical ancestor separation for every pair of the four B1 child roots during both I4 location passes, preserve the retained helper bytes, add the omitted ancestor-alias regression with truthful fixture labels, update the changed I4 leaf/collector pins, and republish corrected immutable source plus renewed exact-source evidence and method inventories. A new independent review must assess that corrected checkpoint. This review performs no correction.
+
+The inherited after-mutation plan entry remains **pin-only**. The first internal RED sequence still lacks its exact old source original; its failure log is preserved and receives no exact-source replay credit. The separate acyclic RED source/test originals and their recorded failed log are independently hashed but were not executed. OS/interpreter/tool trust, cooperative read limits, retained Git capture limits, actual Mac/volume properties, production HTTPS/ref administration, independent origins/current time, and continuous custody remain open as documented.
+
+`approvedEnvelopeGitBlob=null`; `independentlyReviewedExecutableAdmission=Pending`; `explicitUserLocalApproval=NotAuthorized`; `WEB_TO_LOCAL=CLOSED_NO_LOCAL_EXECUTION`; `D5BLocalExecution=NotAuthorized`; `D5LocalValidation=NotAuthorized`; `R03Accepted=false`; `H2Passed=false`; `ReadyForHumanReviewGate=false`. Claim, dispatch, write, native-build, Player-launch, origin-authentication and production-qualification permission remain false. Native/Unity/Player operations remain `NotRun`; all 18 real Player cells remain `NoCoverage`/`NotRun`.
+
+**Stopped after independent source-review publication.** No project test rerun, CI dispatch, project import/evaluation, collector/assessor/reconciler invocation, physical probe, candidate creation, implementation fix, authority publication, native build, Unity operation, or Player operation was performed.

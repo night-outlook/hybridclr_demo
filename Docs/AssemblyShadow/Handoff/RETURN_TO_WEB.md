@@ -3634,3 +3634,30 @@ These valid controls and all five successful CI groups remain valid evidence of 
 The independent reviewer did not make the fix, run tests, dispatch CI or perform Local validation. This return asks Primary to handle implementation and its source-host evidence in its own continuation; it does not authorize any physical or runtime operation.
 
 `CLOSED_NO_LOCAL_EXECUTION` remains in force. `approvedEnvelopeGitBlob=null`; executable independent admission is `Pending`; explicit Local approval, D5B Local execution and D5 Local validation are `NotAuthorized`; R03, H2 and Human Review Gate acceptance remain false. Production ref/custody/time/origin controls, physical qualification and executable admission remain open. Native/Unity/Player are `NotRun`, with all eighteen real Player cells `NoCoverage`. Stop at the source-review gate pending correction and independent rereview.
+
+---
+
+## Post-S4 I4-R01 independent confirmation — 2026-12-04
+
+**`ReturnRequired`; owner: Primary Implementation.** The fresh read-only review confirms the existing I4-R01 on tested source `ec37ebe69fd98d21fdf92c6b4b561e099c5c3f56` / tree `7a221e353fa7e5921369b1c39a517547586fff7f`, using submitted evidence `62c340c10d25e829572a1efa39e9ddd877cdd72f`. Existing review commit `b725561f380e09278342faa1689ae0d3cbeb19ac` and its canonical records are preserved. This confirmation adds no new implementation assignment beyond the bounded correction below.
+
+### Exact source provenance and expected behavior
+
+- `Tools/AssemblyShadow/R03IR/D5Local/d5b_qualification_observations_v1.py`, blob `032e7d99e1f976653141b9222829b7faa27c4dbd`, `observe_locations`, lines 348–376: the new I4 composition invokes AP5 and V2 custody observations during both passes without a B1 child-to-ancestor physical comparison.
+- `d5b_five_identity.py`, blob `ab4e9cbf796d4ab91602a14a9294d3773e75879c`, lines 182–194: six distinct history endpoint identities do not establish separation of their directory subtrees.
+- `d5b_local_admission_v2.py`, blob `443ce5c9662a478797637f0913900b565e329c1d`, lines 502–537: B1 pairs use lexical `Path` equality/parents through `separate()`.
+- `d5b_runner_closure.py`, blob `2535bc14c31f1ff2d73fdb8c7be1d7dab605d990`, `_separate`, lines 106–114: the retained physical ancestor-identity comparison already exists.
+- `test_d5b_qualification_observations_v1.py`, blob `14976bbcf3a2aa55eb30182ce0c32d28c11ca3ba`, lines 312–332: the current history regression lacks a distinct-endpoint/aliased-ancestor case.
+
+The expected behavior is rejection of physically overlapping B1 child histories at the first affected location pass. A stable identity model can give `/vol/history/B1/Child` a different endpoint inode from `/vol/history/B1/child/Nested`, while the former inode appears in the latter's ancestor chain. The current lexical predicate and endpoint-uniqueness check can both pass under the explicitly stated alias assumptions. This is a source trace and conditional counterexample, not an executed regression or a claim about the recorded Mac volume. Matching repeated samples do not close the missing check.
+
+### Bounded correction request
+
+1. Apply the physical ancestor-separation predicate to all six pairs of the four B1 child roots in both I4 location passes. Keep the correction in the new I4 observation layer and preserve the retained AP2/AP5/V2 source originals.
+2. Add focused source-host coverage for distinct endpoints with an aliased ancestor, preserving prior/failed stage diagnostics. Label any synthetic path/identity substitution and keep actual Mac-volume qualification separate.
+3. Update the changed observation leaf and collector pins and any directly affected tests. Preserve the 84 retained inputs and the V4 18 runtime / 19 import / 11 dependency catalog.
+4. Publish corrected immutable source followed by its evidence publication; regenerate required exact-source host/CI evidence, original archives, and method inventories for independent rereview. Old green logs remain historical evidence for the old source. Do not run or authorize the closed Local/native/Unity/Player path.
+
+All five existing scoped CI records and original logs, the 880/841 plus 121 method arithmetic, exact 12/60 Git deltas, all 29 archives, 2,065 unique originals/3,919 references, and 11 I3 receipts remain consistent within the reviewed source/fixture scope. No additional material source or evidence finding was established. Full provenance and independently performed checks are in [INDEPENDENT_REVIEW.md](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I4_READONLY_QUALIFICATION_2026-12-03/INDEPENDENT_REVIEW.md#independent-reinspection-of-the-pinned-handoff--2026-12-04) and [INDEPENDENT_EVIDENCE.json](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I4_READONLY_QUALIFICATION_2026-12-03/INDEPENDENT_EVIDENCE.json), `independentReinspection`.
+
+`CLOSED_NO_LOCAL_EXECUTION` remains in force. Physical qualification, authenticated origin/time, production ref controls, continuous custody and executable admission remain open; all 18 real Player cells remain `NoCoverage`/`NotRun`. No reviewer fix or new project execution was performed. Stop at the source-review gate; Primary owns the next correction cycle.
