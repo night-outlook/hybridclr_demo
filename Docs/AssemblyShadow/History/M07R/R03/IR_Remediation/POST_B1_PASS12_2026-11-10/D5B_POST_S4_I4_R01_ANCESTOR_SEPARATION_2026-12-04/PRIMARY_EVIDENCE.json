@@ -1,0 +1,90 @@
+{
+  "authority": {
+    "D5BLocalExecution": "NotAuthorized",
+    "D5LocalValidation": "NotAuthorized",
+    "H2Passed": false,
+    "Player": "NotRun",
+    "R03Accepted": false,
+    "ReadyForHumanReviewGate": false,
+    "Unity": "NotRun",
+    "WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION",
+    "approvedEnvelopeGitBlob": null,
+    "explicitUserLocalApproval": "NotAuthorized",
+    "independentlyReviewedExecutableAdmission": "Pending",
+    "native": "NotRun",
+    "productionClaims": 0,
+    "productionGrants": 0,
+    "productionProductOutputs": 0,
+    "productionPublications": 0,
+    "productionWriterDispatches": 0,
+    "realPlayerCellsNoCoverage": 18
+  },
+  "baseCommit": "96fd736dcc9793a85f43f33556052c34c5e613c9",
+  "baseTree": "c3790f2e19f6ea0f5a081f21afb6c574b0629303",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "counts": {
+    "ciDistinctMethods": 844,
+    "ciExecutions": 883,
+    "combinedDistinctMethods": 844,
+    "combinedGreenExecutions": 1007,
+    "hostGreenDistinctMethods": 124,
+    "hostGreenExecutions": 124,
+    "redMixedHarnessExecutions": 4,
+    "redMixedHarnessFailedMethods": 2,
+    "redMixedHarnessPassedControls": 2
+  },
+  "documents": [
+    "PRIMARY_REPORT.md",
+    "VERIFICATION_STATUS.md",
+    "SOURCE_TREE_DELTA.json",
+    "SOURCE_INPUTS.json",
+    "RETAINED_PRESERVATION.json",
+    "CI_METADATA.json",
+    "HOST_METADATA.json",
+    "METHOD_INVENTORY.json",
+    "RED_HARNESS.json",
+    "EVIDENCE_ARCHIVES.json",
+    "EVIDENCE_RECONCILIATION.json",
+    "CANONICAL_PREFIX_PRESERVATION.json",
+    "INDEPENDENT_REVIEW_REQUEST.md"
+  ],
+  "evidencePublication": {
+    "identity": "Resolve the containing commit through the external handoff.",
+    "requiredDeltaScope": "Documentation only",
+    "requiredSoleParent": "66a2c8ee0a624a6c1dd2628fc14430b492cfd789"
+  },
+  "finding": "I4-R01",
+  "independentDisposition": "Pending",
+  "kind": "PostS4I4R01PrimaryCorrectionEvidence",
+  "primaryResult": "CorrectionVerified_SourceHostOnly_AwaitingIndependentRereview",
+  "regressions": {
+    "collectorNegatives": 4,
+    "correctedRuntime": "All 28 reject at expected stages; controls pass",
+    "genuineDisjointControls": 2,
+    "leafNegatives": 24,
+    "oldRuntime": "24 Observed and 4 Collected; negative assertions fail, controls pass"
+  },
+  "repository": "night-outlook/hybridclr_demo",
+  "schemaVersion": 1,
+  "siblingPins": {
+    "hybridclr": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+    "hybridclr_unity": "948c0e3b4f8891481301770115e8ba4945eea6de",
+    "il2cpp_plus": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3"
+  },
+  "sourceDelta": {
+    "addedCorrectionDocuments": 1,
+    "modifiedPythonFiles": 4,
+    "retainedInputsUnchanged": 84,
+    "unchangedV4Graph": {
+      "dependencies": 11,
+      "imports": 19,
+      "runtime": 18
+    },
+    "verifiedNonrecursiveGitTrees": 25
+  },
+  "testedSource": "66a2c8ee0a624a6c1dd2628fc14430b492cfd789",
+  "testedSourceParents": [
+    "96fd736dcc9793a85f43f33556052c34c5e613c9"
+  ],
+  "testedSourceTree": "9b11745b4b85d549eaba706a9316c3c372679c15"
+}

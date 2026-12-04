@@ -1,0 +1,707 @@
+{
+  "ancillaryRunsExcluded": [
+    {
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "conclusion": "cancelled",
+      "event": "push",
+      "excludedFromScopedTotals": true,
+      "name": "R03 independent-review terminal host contracts",
+      "runAttempt": 1,
+      "runId": 47310631580,
+      "runUrl": "https://github.com/night-outlook/hybridclr_demo/actions/runs/47310631580",
+      "sourceCommit": "66a2c8ee0a624a6c1dd2628fc14430b492cfd789",
+      "sourceRecord": "records/runs_for_source.original.json",
+      "status": "completed",
+      "workflowPath": ".github/workflows/r03-ir-host.yml"
+    },
+    {
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "conclusion": "cancelled",
+      "event": "push",
+      "excludedFromScopedTotals": true,
+      "name": "R03 K source-bound contracts",
+      "runAttempt": 1,
+      "runId": 47310631590,
+      "runUrl": "https://github.com/night-outlook/hybridclr_demo/actions/runs/47310631590",
+      "sourceCommit": "66a2c8ee0a624a6c1dd2628fc14430b492cfd789",
+      "sourceRecord": "records/runs_for_source.original.json",
+      "status": "completed",
+      "workflowPath": ".github/workflows/r03-k-sourcecheck.yml"
+    },
+    {
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "conclusion": "cancelled",
+      "event": "push",
+      "excludedFromScopedTotals": true,
+      "name": "R03 K terminal observation host contracts",
+      "runAttempt": 1,
+      "runId": 47310631779,
+      "runUrl": "https://github.com/night-outlook/hybridclr_demo/actions/runs/47310631779",
+      "sourceCommit": "66a2c8ee0a624a6c1dd2628fc14430b492cfd789",
+      "sourceRecord": "records/runs_for_source.original.json",
+      "status": "completed",
+      "workflowPath": ".github/workflows/r03-k-host-contracts.yml"
+    },
+    {
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "conclusion": "cancelled",
+      "event": "push",
+      "excludedFromScopedTotals": true,
+      "name": "R03 L factory and receipt contracts",
+      "runAttempt": 1,
+      "runId": 47310631664,
+      "runUrl": "https://github.com/night-outlook/hybridclr_demo/actions/runs/47310631664",
+      "sourceCommit": "66a2c8ee0a624a6c1dd2628fc14430b492cfd789",
+      "sourceRecord": "records/runs_for_source.original.json",
+      "status": "completed",
+      "workflowPath": ".github/workflows/r03-l-contracts.yml"
+    },
+    {
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "conclusion": "success",
+      "event": "push",
+      "excludedFromScopedTotals": true,
+      "name": "R03 Native B1 first error source/host qualification (not Unity)",
+      "runAttempt": 1,
+      "runId": 47310631758,
+      "runUrl": "https://github.com/night-outlook/hybridclr_demo/actions/runs/47310631758",
+      "sourceCommit": "66a2c8ee0a624a6c1dd2628fc14430b492cfd789",
+      "sourceRecord": "records/runs_for_source.original.json",
+      "status": "completed",
+      "workflowPath": ".github/workflows/r03-ir-native-b1-source-and-host.yml"
+    }
+  ],
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "fullManifestPath": "CI_EVIDENCE_MANIFEST.json",
+  "i4RegressionCounts": {
+    "negativeObserverOutcomes": 24,
+    "negativeWholeCollectorOutcomes": 4,
+    "positiveObserverControls": 1
+  },
+  "i4RegressionMetadataPath": "i4_alias_regression_summary.json",
+  "instrumentedSubtests": [
+    {
+      "methods": 48,
+      "prefix": "I4_EVIDENCE_TEST_COUNTS_V1",
+      "recordPath": "transcripts/I4/I4_EVIDENCE_TEST_COUNTS_V1__01.original.record.json",
+      "subtestRows": 334,
+      "successful": true
+    },
+    {
+      "methods": 17,
+      "prefix": "I4_OBSERVATION_TEST_COUNTS_V1",
+      "recordPath": "transcripts/I4/I4_OBSERVATION_TEST_COUNTS_V1__01.original.record.json",
+      "subtestRows": 66,
+      "successful": true
+    }
+  ],
+  "limits": {
+    "independentAcceptanceAsserted": false,
+    "physicalMacPathsInspected": false,
+    "productionPhysicalQualificationAsserted": false,
+    "projectExecutionPerformed": false,
+    "repositoryMutationPerformed": false,
+    "workflowDispatchOrRerunPerformed": false
+  },
+  "reconstructedReceipts": [
+    {
+      "bytes": 222734,
+      "declaredIdentitiesMatch": true,
+      "fragmentCount": 9,
+      "fragmentOffsetsContiguous": true,
+      "gitBlobSha1": "bfb6e2d17f0f52c43838a8bc8f62430feb5192ef",
+      "jobId": 144964765920,
+      "name": "changed",
+      "path": "reconstructed_receipts/I3/changed.original.json",
+      "runId": 47310631596,
+      "sha256": "94c70eea810e31debfcd12cddfb2961497e16c017023d9bb94d8a87a91325642",
+      "sourceHeader": {
+        "bytes": 222734,
+        "compression": "xz",
+        "headerLogLine": 1129,
+        "sha256": "94c70eea810e31debfcd12cddfb2961497e16c017023d9bb94d8a87a91325642"
+      }
+    },
+    {
+      "bytes": 257207,
+      "declaredIdentitiesMatch": true,
+      "fragmentCount": 10,
+      "fragmentOffsetsContiguous": true,
+      "gitBlobSha1": "053be03e1e4ca6fb64fe8a6d65ff27a90e73f860",
+      "jobId": 144964765920,
+      "name": "claim_unknown",
+      "path": "reconstructed_receipts/I3/claim_unknown.original.json",
+      "runId": 47310631596,
+      "sha256": "01bdb729f09eafb9813d8056a5479738cd821371eb2ee05167712fa80212db4b",
+      "sourceHeader": {
+        "bytes": 257207,
+        "compression": "xz",
+        "headerLogLine": 1139,
+        "sha256": "01bdb729f09eafb9813d8056a5479738cd821371eb2ee05167712fa80212db4b"
+      }
+    },
+    {
+      "bytes": 635307,
+      "declaredIdentitiesMatch": true,
+      "fragmentCount": 13,
+      "fragmentOffsetsContiguous": true,
+      "gitBlobSha1": "82eb19ae502ede4d64d706f6221e242a3b992e7b",
+      "jobId": 144964765920,
+      "name": "controller_after_mkdir",
+      "path": "reconstructed_receipts/I3/controller_after_mkdir.original.json",
+      "runId": 47310631596,
+      "sha256": "d19387f763d833f7ee71a5effce27d37d39825b6170183f5e45d6d7481833115",
+      "sourceHeader": {
+        "bytes": 635307,
+        "compression": "xz",
+        "headerLogLine": 1150,
+        "sha256": "d19387f763d833f7ee71a5effce27d37d39825b6170183f5e45d6d7481833115"
+      }
+    },
+    {
+      "bytes": 10437648,
+      "declaredIdentitiesMatch": true,
+      "fragmentCount": 113,
+      "fragmentOffsetsContiguous": true,
+      "gitBlobSha1": "284f0dd29306f67f5684e49cf0a0e36db42c791f",
+      "jobId": 144964765920,
+      "name": "controller_races",
+      "path": "reconstructed_receipts/I3/controller_races.original.json",
+      "runId": 47310631596,
+      "sha256": "3af7c23b77b85bfade7dec97690493557ae4bb31565feb272799306bc9eee631",
+      "sourceHeader": {
+        "bytes": 10437648,
+        "compression": "xz",
+        "headerLogLine": 1164,
+        "sha256": "3af7c23b77b85bfade7dec97690493557ae4bb31565feb272799306bc9eee631"
+      }
+    },
+    {
+      "bytes": 300239,
+      "declaredIdentitiesMatch": true,
+      "fragmentCount": 10,
+      "fragmentOffsetsContiguous": true,
+      "gitBlobSha1": "bacc05b402ff54765498a63d2a535c13242a1d3d",
+      "jobId": 144964765920,
+      "name": "dispatch_unknown",
+      "path": "reconstructed_receipts/I3/dispatch_unknown.original.json",
+      "runId": 47310631596,
+      "sha256": "879d89682b37ca102c4b714f8ef831f57dd7452e4ce2d5e4213e720f2507dffb",
+      "sourceHeader": {
+        "bytes": 300239,
+        "compression": "xz",
+        "headerLogLine": 1278,
+        "sha256": "879d89682b37ca102c4b714f8ef831f57dd7452e4ce2d5e4213e720f2507dffb"
+      }
+    },
+    {
+      "bytes": 561164,
+      "declaredIdentitiesMatch": true,
+      "fragmentCount": 16,
+      "fragmentOffsetsContiguous": true,
+      "gitBlobSha1": "37209925931159c17001ccccc313d9d783dfe68f",
+      "jobId": 144964765920,
+      "name": "stable_cli",
+      "path": "reconstructed_receipts/I3/stable_cli.original.json",
+      "runId": 47310631596,
+      "sha256": "4326ba7e9af04340989318c6ec04cf161303e107f0bdb40609dffb72ebae7176",
+      "sourceHeader": {
+        "bytes": 561164,
+        "compression": "xz",
+        "headerLogLine": 1289,
+        "sha256": "4326ba7e9af04340989318c6ec04cf161303e107f0bdb40609dffb72ebae7176"
+      }
+    },
+    {
+      "bytes": 561174,
+      "declaredIdentitiesMatch": true,
+      "fragmentCount": 16,
+      "fragmentOffsetsContiguous": true,
+      "gitBlobSha1": "0c2bbc0580979a55e0b81a3cf45952b9c54a6283",
+      "jobId": 144964765920,
+      "name": "stable_direct",
+      "path": "reconstructed_receipts/I3/stable_direct.original.json",
+      "runId": 47310631596,
+      "sha256": "f112dbaa364abb4e3234142af670fff88c3150bbb291ccf2313944dc5e304563",
+      "sourceHeader": {
+        "bytes": 561174,
+        "compression": "xz",
+        "headerLogLine": 1306,
+        "sha256": "f112dbaa364abb4e3234142af670fff88c3150bbb291ccf2313944dc5e304563"
+      }
+    },
+    {
+      "bytes": 696014,
+      "declaredIdentitiesMatch": true,
+      "fragmentCount": 16,
+      "fragmentOffsetsContiguous": true,
+      "gitBlobSha1": "02c4323b7bcc02c6c301f2e76aa25b417d5e9390",
+      "jobId": 144964765920,
+      "name": "truncated_response",
+      "path": "reconstructed_receipts/I3/truncated_response.original.json",
+      "runId": 47310631596,
+      "sha256": "d2698b57cc14b46ffcaaab88befb37e8943425726194b9b47cac795765d944c2",
+      "sourceHeader": {
+        "bytes": 696014,
+        "compression": "xz",
+        "headerLogLine": 1323,
+        "sha256": "d2698b57cc14b46ffcaaab88befb37e8943425726194b9b47cac795765d944c2"
+      }
+    },
+    {
+      "bytes": 352479,
+      "declaredIdentitiesMatch": true,
+      "fragmentCount": 10,
+      "fragmentOffsetsContiguous": true,
+      "gitBlobSha1": "06ebf67c3988920099a23dbd62da13fd38681305",
+      "jobId": 144964765920,
+      "name": "withdrawn",
+      "path": "reconstructed_receipts/I3/withdrawn.original.json",
+      "runId": 47310631596,
+      "sha256": "4baa55c71b97aeead16a8660a7c8360a4f59d449e72bc117989e36ee3cc8ca34",
+      "sourceHeader": {
+        "bytes": 352479,
+        "compression": "xz",
+        "headerLogLine": 1340,
+        "sha256": "4baa55c71b97aeead16a8660a7c8360a4f59d449e72bc117989e36ee3cc8ca34"
+      }
+    },
+    {
+      "bytes": 386653,
+      "declaredIdentitiesMatch": true,
+      "fragmentCount": 10,
+      "fragmentOffsetsContiguous": true,
+      "gitBlobSha1": "263376c438a55914a060eb30940253ddca6c1967",
+      "jobId": 144964765920,
+      "name": "worker_after_mkdir",
+      "path": "reconstructed_receipts/I3/worker_after_mkdir.original.json",
+      "runId": 47310631596,
+      "sha256": "b9ac59f1d811a93665f726a55b078a2db12530f1bfaea58954cb7aa3db58f550",
+      "sourceHeader": {
+        "bytes": 386653,
+        "compression": "xz",
+        "headerLogLine": 1351,
+        "sha256": "b9ac59f1d811a93665f726a55b078a2db12530f1bfaea58954cb7aa3db58f550"
+      }
+    },
+    {
+      "bytes": 360456,
+      "declaredIdentitiesMatch": true,
+      "fragmentCount": 10,
+      "fragmentOffsetsContiguous": true,
+      "gitBlobSha1": "93516b5307b8c24c87fbcd75e4d48f3c34e15e99",
+      "jobId": 144964765920,
+      "name": "worker_before_mkdir",
+      "path": "reconstructed_receipts/I3/worker_before_mkdir.original.json",
+      "runId": 47310631596,
+      "sha256": "35d4477a33c9a814d557ca43b143725a2977aa24df97dcc30eafdca3ec8be819",
+      "sourceHeader": {
+        "bytes": 360456,
+        "compression": "xz",
+        "headerLogLine": 1362,
+        "sha256": "35d4477a33c9a814d557ca43b143725a2977aa24df97dcc30eafdca3ec8be819"
+      }
+    },
+    {
+      "bytes": 177318,
+      "declaredIdentitiesMatch": true,
+      "fragmentCount": 8,
+      "fragmentOffsetsContiguous": true,
+      "gitBlobSha1": "d80e10256c8b107708052663b36056917ad7b641",
+      "jobId": 144964766197,
+      "name": "stable",
+      "path": "reconstructed_receipts/I2/stable.original.json",
+      "runId": 47310631739,
+      "sha256": "aa35eeac726c543295486b390608d25d1a297a46da18524cf7fb35dfb980d181",
+      "sourceHeader": {
+        "bytes": 177318,
+        "compression": "gzip",
+        "headerLogLine": 1070,
+        "sha256": "aa35eeac726c543295486b390608d25d1a297a46da18524cf7fb35dfb980d181"
+      }
+    },
+    {
+      "bytes": 162131,
+      "declaredIdentitiesMatch": true,
+      "fragmentCount": 9,
+      "fragmentOffsetsContiguous": true,
+      "gitBlobSha1": "2e805378940fa93ecc9dc7cff60cb00e26736401",
+      "jobId": 144964766197,
+      "name": "changed",
+      "path": "reconstructed_receipts/I2/changed.original.json",
+      "runId": 47310631739,
+      "sha256": "6fcb23a16eff04e3304f4f418a85bd94c93fb28b23d0257728f617b26d1bc3ae",
+      "sourceHeader": {
+        "bytes": 162131,
+        "compression": "gzip",
+        "headerLogLine": 1079,
+        "sha256": "6fcb23a16eff04e3304f4f418a85bd94c93fb28b23d0257728f617b26d1bc3ae"
+      }
+    },
+    {
+      "bytes": 48901,
+      "declaredIdentitiesMatch": true,
+      "fragmentCount": 3,
+      "fragmentOffsetsContiguous": true,
+      "gitBlobSha1": "33c96f944a57f1a08576f031e199df8779396f28",
+      "jobId": 144964766197,
+      "name": "truncated",
+      "path": "reconstructed_receipts/I2/truncated.original.json",
+      "runId": 47310631739,
+      "sha256": "57b08a4eea5c36632d7a3169a4b874fd3029f2cc1b78bb43cf2d127704442335",
+      "sourceHeader": {
+        "bytes": 48901,
+        "compression": "gzip",
+        "headerLogLine": 1089,
+        "sha256": "57b08a4eea5c36632d7a3169a4b874fd3029f2cc1b78bb43cf2d127704442335"
+      }
+    }
+  ],
+  "repeatedSuites": [
+    {
+      "runIds": [
+        47310631644,
+        47310631602
+      ],
+      "sourcePath": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py"
+    }
+  ],
+  "repository": "night-outlook/hybridclr_demo",
+  "runs": [
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "push",
+      "jobId": 144964765492,
+      "jobName": "readonly-qualification",
+      "label": "I4",
+      "log": {
+        "bytes": 1731189,
+        "crlfCount": 0,
+        "endsWithLf": true,
+        "gitBlobSha1": "86131dacb83334494240bb4a41cd65c275b61cea",
+        "identityBasis": "Exact UTF-8 encoding of Connector-issued decoded log string",
+        "lfCount": 405,
+        "path": "records/logs/47310631650.original.log",
+        "sha256": "ee76ea5a4d4a7278efc381455ebd9681c856525df52383cc85b7b4bb47665c55",
+        "utf8BomPresent": true
+      },
+      "methodExecutionCount": 124,
+      "runId": 47310631650,
+      "runUrl": "https://github.com/night-outlook/hybridclr_demo/actions/runs/47310631650",
+      "stepCount": 9,
+      "suiteInvocationCount": 4,
+      "suites": [
+        {
+          "gitBlob": "73268a49013705c1ea1052756700b28255541a54",
+          "methodCount": 48,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_qualification_evidence_v1.py"
+        },
+        {
+          "gitBlob": "1e801cc5cd83a7944287b21c491541fb05dadcb6",
+          "methodCount": 27,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_qualification_host_v1.py"
+        },
+        {
+          "gitBlob": "f8fc494908d4208472905e9bb8ed2184bffea9fd",
+          "methodCount": 17,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_qualification_observations_v1.py"
+        },
+        {
+          "gitBlob": "c6d3c8cb00e66f03bc41a04d28ba2f2c8f18c5c2",
+          "methodCount": 32,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_readonly_qualification_v1.py"
+        }
+      ],
+      "workflowGitBlob": "18fc962fcfc5c15b0cd37e2e8fbb007166d8023e",
+      "workflowPath": ".github/workflows/r03-d5b-qualification-source-host.yml"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "push",
+      "jobId": 144964765920,
+      "jobName": "controller-writer",
+      "label": "I3",
+      "log": {
+        "bytes": 1054871,
+        "crlfCount": 0,
+        "endsWithLf": true,
+        "gitBlobSha1": "dbf06920951f50e47376279ee895036435f40cb3",
+        "identityBasis": "Exact UTF-8 encoding of Connector-issued decoded log string",
+        "lfCount": 1425,
+        "path": "records/logs/47310631596.original.log",
+        "sha256": "2300bf98bb25845b6207b7e5fa3a6104cf61edf824df4ce693208ceef42c7b5f",
+        "utf8BomPresent": true
+      },
+      "methodExecutionCount": 105,
+      "runId": 47310631596,
+      "runUrl": "https://github.com/night-outlook/hybridclr_demo/actions/runs/47310631596",
+      "stepCount": 15,
+      "suiteInvocationCount": 6,
+      "suites": [
+        {
+          "gitBlob": "9fa2a22cf832fa6a8ebc85c83034f27ea70f0b84",
+          "methodCount": 11,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_publication_v4.py"
+        },
+        {
+          "gitBlob": "e643be347f26abd203889623d32a9d478769781a",
+          "methodCount": 32,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py"
+        },
+        {
+          "gitBlob": "3871e766d216d0a1fef480dd715a9ee856b7650f",
+          "methodCount": 9,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_controller_client_v4.py"
+        },
+        {
+          "gitBlob": "053ea29b93541f2020440937b1d3fe892cdeb6fa",
+          "methodCount": 21,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py"
+        },
+        {
+          "gitBlob": "f1adecc7e5e172c099685b8921213ab0d48edb26",
+          "methodCount": 22,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v4.py"
+        },
+        {
+          "gitBlob": "804c0f0d973978e395263147c764dc09c57c341c",
+          "methodCount": 10,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/integration_d5b_controller_writer_v4.py"
+        }
+      ],
+      "workflowGitBlob": "5cfcb588ebee7cd708b49c81d8d043951a453876",
+      "workflowPath": ".github/workflows/r03-d5b-controller-source-host.yml"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "push",
+      "jobId": 144964766197,
+      "jobName": "executable-runner",
+      "label": "I2",
+      "log": {
+        "bytes": 203559,
+        "crlfCount": 0,
+        "endsWithLf": true,
+        "gitBlobSha1": "668900b9d42722d7f78b31b62ba71c8419060eb6",
+        "identityBasis": "Exact UTF-8 encoding of Connector-issued decoded log string",
+        "lfCount": 1145,
+        "path": "records/logs/47310631739.original.log",
+        "sha256": "c8d9d2ed8d7b40cb265797a9481c75d67a24b7beaea9e19ed7978965180a1c9c",
+        "utf8BomPresent": true
+      },
+      "methodExecutionCount": 86,
+      "runId": 47310631739,
+      "runUrl": "https://github.com/night-outlook/hybridclr_demo/actions/runs/47310631739",
+      "stepCount": 14,
+      "suiteInvocationCount": 4,
+      "suites": [
+        {
+          "gitBlob": "52a93d82518f9848ead70c8ed484a6943a203643",
+          "methodCount": 65,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_admission_contract.py"
+        },
+        {
+          "gitBlob": "6d9422d337434efb8e7ab22735e46f351f3ce3e4",
+          "methodCount": 8,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_publication_v3.py"
+        },
+        {
+          "gitBlob": "cfe60625ff4a84c209162b3808d8773ab7a1d0ce",
+          "methodCount": 7,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_runner_closure_v3.py"
+        },
+        {
+          "gitBlob": "d7ee64a72e95d2688c28f1b7acb471e4c2508cd0",
+          "methodCount": 6,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/integration_d5b_executable_identity_configuration_v3.py"
+        }
+      ],
+      "workflowGitBlob": "e3ce6cf29b42982ff3e265c7589c9cb1be0ee973",
+      "workflowPath": ".github/workflows/r03-d5b-executable-runner-source-host.yml"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "push",
+      "jobId": 144964765975,
+      "jobName": "successor-s4-source-host",
+      "label": "S4",
+      "log": {
+        "bytes": 371682,
+        "crlfCount": 0,
+        "endsWithLf": true,
+        "gitBlobSha1": "2ea6a694dc149892b520c86a0c257df00faa6814",
+        "identityBasis": "Exact UTF-8 encoding of Connector-issued decoded log string",
+        "lfCount": 1560,
+        "path": "records/logs/47310631644.original.log",
+        "sha256": "121275f9ce5e077edd9bdd6748f31386e8ece8fc62886c01bf536e9fb1498a60",
+        "utf8BomPresent": true
+      },
+      "methodExecutionCount": 253,
+      "runId": 47310631644,
+      "runUrl": "https://github.com/night-outlook/hybridclr_demo/actions/runs/47310631644",
+      "stepCount": 25,
+      "suiteInvocationCount": 11,
+      "suites": [
+        {
+          "gitBlob": "1acdbac75f19969e1c112aefd5ee2d5263601d50",
+          "methodCount": 39,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py"
+        },
+        {
+          "gitBlob": "add5793ff9dff95a0a7525425e0097ccea2f910e",
+          "methodCount": 51,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract_v2.py"
+        },
+        {
+          "gitBlob": "19c87b1b83b118616e6370b2657f23162131e8e3",
+          "methodCount": 80,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v2.py"
+        },
+        {
+          "gitBlob": "6880d6676b1f2400bdfdec9994da0fa62afadbb3",
+          "methodCount": 11,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_activation_publication_v2.py"
+        },
+        {
+          "gitBlob": "a33b264581b7521567718fe9c22a022d4b2d02ab",
+          "methodCount": 13,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_runner_closure_v2.py"
+        },
+        {
+          "gitBlob": "b8080acbcac5aaf63034d2f2ac6fb95081033959",
+          "methodCount": 13,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_runner_imports_v2.py"
+        },
+        {
+          "gitBlob": "5fe5da207d4f51fee02a7e9852a10c0e4f2f4d80",
+          "methodCount": 18,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_runner_configuration_v2.py"
+        },
+        {
+          "gitBlob": "d689df45a7e3ba7e66a6af1249f0c54858261fb1",
+          "methodCount": 14,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_identity_configuration_v2.py"
+        },
+        {
+          "gitBlob": "799519a97bf02a568654c788134d1679a86a8263",
+          "methodCount": 10,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_post_configuration_identity_v2.py"
+        },
+        {
+          "gitBlob": "f24f0e7ba697166cae01f3873b381785a4d71bb7",
+          "methodCount": 2,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/integration_d5b_identity_configuration_v2.py"
+        },
+        {
+          "gitBlob": "9482fa597ab6d939174d4e0364e9e4939fc4d47a",
+          "methodCount": 2,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/integration_d5b_post_configuration_identity_v2.py"
+        }
+      ],
+      "workflowGitBlob": "dfedc2a0ca944008b7299f3c10147bfc5f85071b",
+      "workflowPath": ".github/workflows/r03-b2-d5b-successor-source-host.yml"
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "push",
+      "jobId": 144964765502,
+      "jobName": "future-admission-source-host",
+      "label": "retained",
+      "log": {
+        "bytes": 211169,
+        "crlfCount": 0,
+        "endsWithLf": true,
+        "gitBlobSha1": "a7d58291e088e6c20cdacf87f1ca382038c09512",
+        "identityBasis": "Exact UTF-8 encoding of Connector-issued decoded log string",
+        "lfCount": 1607,
+        "path": "records/logs/47310631602.original.log",
+        "sha256": "3797bf1617489a47b3b728552b04755ed1ee34018dda20d73b8c661aa001fea2",
+        "utf8BomPresent": true
+      },
+      "methodExecutionCount": 315,
+      "runId": 47310631602,
+      "runUrl": "https://github.com/night-outlook/hybridclr_demo/actions/runs/47310631602",
+      "stepCount": 24,
+      "suiteInvocationCount": 11,
+      "suites": [
+        {
+          "gitBlob": "06aaf4f3ef4df3cc7306fe8d83d56f35ce1e0e0c",
+          "methodCount": 94,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission.py"
+        },
+        {
+          "gitBlob": "ef0b562951afd5deb49528e5b8acf013a015eadb",
+          "methodCount": 22,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_activation_publication.py"
+        },
+        {
+          "gitBlob": "ed503a5d5eeeeff07a2e5c11be38bf7aba6b5976",
+          "methodCount": 25,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_runner_closure.py"
+        },
+        {
+          "gitBlob": "86840e72285b99ea885469390b66c42d1f3d681f",
+          "methodCount": 20,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_runner_imports.py"
+        },
+        {
+          "gitBlob": "595ba10093825d4d1c3940587ede8aa66bc6ac83",
+          "methodCount": 18,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_runner_configuration.py"
+        },
+        {
+          "gitBlob": "28945bc7bd29ac5404996f2c40cf81e2600917f4",
+          "methodCount": 31,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_five_identity.py"
+        },
+        {
+          "gitBlob": "53f13c578795e1b1fd304f4a6b034848ea45f2d5",
+          "methodCount": 23,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_identity_configuration.py"
+        },
+        {
+          "gitBlob": "8f52060a0bbc3cbdfebe00e9fbbc8241f59c082b",
+          "methodCount": 40,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_post_configuration_identity.py"
+        },
+        {
+          "gitBlob": "1acdbac75f19969e1c112aefd5ee2d5263601d50",
+          "methodCount": 39,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py"
+        },
+        {
+          "gitBlob": "0119bb0bd4d471f456fd400a3f46abdf78d69810",
+          "methodCount": 1,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/integration_d5b_identity_configuration.py"
+        },
+        {
+          "gitBlob": "228f0a1d9531ce3ca0ef6a1790937d0775ac0b75",
+          "methodCount": 2,
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/integration_d5b_post_configuration_identity.py"
+        }
+      ],
+      "workflowGitBlob": "db525cef4208f4d4fdd89c96720ff8a9cd49d5fc",
+      "workflowPath": ".github/workflows/r03-b2-d5b-local-admission-source-host.yml"
+    }
+  ],
+  "sourceCommit": "66a2c8ee0a624a6c1dd2628fc14430b492cfd789",
+  "sourceTree": "9b11745b4b85d549eaba706a9316c3c372679c15",
+  "totals": {
+    "decodedJobLogBytes": 3572470,
+    "exactOkFooters": 36,
+    "instrumentedI4SubtestRows": 400,
+    "jobs": 5,
+    "methodExecutions": 883,
+    "repeatedMethodExecutionsBeyondFirst": 39,
+    "scopedSuccessfulPushRuns": 5,
+    "successfulSteps": 87,
+    "suiteInvocations": 36,
+    "uniqueSourceQualifiedMethods": 844,
+    "uniqueSuiteFiles": 35
+  }
+}

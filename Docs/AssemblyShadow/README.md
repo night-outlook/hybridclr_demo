@@ -1,3 +1,21 @@
+# Current checkpoint — I4-R01 correction awaits independent rereview
+
+**Primary correction and exact-source verification are complete. Independent I4 acceptance remains pending; `CLOSED_NO_LOCAL_EXECUTION` remains in force.** December 4, 2026 (America/Los_Angeles).
+
+Corrected tested source is `66a2c8ee0a624a6c1dd2628fc14430b492cfd789`, tree `9b11745b4b85d549eaba706a9316c3c372679c15`, sole child of incoming independent return `96fd736dcc9793a85f43f33556052c34c5e613c9`. The containing evidence publication is its documentation-only sole child; resolve that publication's exact pushed HEAD from the external handoff. A later documentation HEAD does not replace the tested source. The three sibling feature pins remain unchanged.
+
+The observation leaf now checks physical endpoint/ancestor separation for all six B1 child pairs in both inner samples, through the unchanged pinned AP2 predicate. Collector leaf pins bind the corrected bytes. All 24 modeled leaf negatives and four outer/inner collector negatives reject at the expected stage; genuine disjoint controls pass. The exact old-runtime/new-test RED harness preserves the prior 24 Observed and four Collected results, with two expected-failing methods and two passing controls.
+
+Five scoped exact-source CI groups pass 883 method executions across 844 distinct methods. The fresh 124-method I4 host run repeats exactly the I4 CI set, giving 1,007 combined corrected-source executions across the same 844 methods. Per I4 GREEN run, 400 instrumented subtest rows cover two suites only and are not additional methods. All 84 retained inputs and the V4 18/19/11 execution graph remain unchanged. Prior source evidence and both independent returns retain their original identities and scope.
+
+Read the [Primary report](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I4_R01_ANCESTOR_SEPARATION_2026-12-04/PRIMARY_REPORT.md), [machine evidence](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I4_R01_ANCESTOR_SEPARATION_2026-12-04/PRIMARY_EVIDENCE.json), [verification scope](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I4_R01_ANCESTOR_SEPARATION_2026-12-04/VERIFICATION_STATUS.md), [original evidence format](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I4_R01_ANCESTOR_SEPARATION_2026-12-04/EVIDENCE_FORMAT.md) and [independent rereview request](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I4_R01_ANCESTOR_SEPARATION_2026-12-04/INDEPENDENT_REVIEW_REQUEST.md). The next disposition is `PassPostS4ReadOnlyQualificationToolingSourceOnly` or `ReturnRequired`, explicitly adjudicating I4-R01.
+
+No production H/E/A/Q publication, grant, claim, writer dispatch or product output was issued. Actual Mac/volume, production HTTPS/ref control, continuous custody and authenticated origin/time remain unqualified. Native/Unity/Player are NotRun; all 18 real Player cells remain NoCoverage; D5BLocalExecution and D5LocalValidation remain NotAuthorized; R03/H2/Human Review Gate flags remain false. A later physical-qualification proposal or operation requires its own continuation and scope. Earlier entries below remain preserved history and do not supersede this checkpoint.
+
+Current handoff: [WEB_TO_LOCAL](Handoff/WEB_TO_LOCAL.md). [Preservation manifest](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I4_R01_ANCESTOR_SEPARATION_2026-12-04/CANONICAL_PREFIX_PRESERVATION.json) binds the complete prior canonical suffixes and unchanged Local-owned files.
+
+---
+
 # Current checkpoint — post-S4 increment 4 awaits independent source review
 
 **Primary implementation and source-host verification completed. Independent source acceptance is pending. `CLOSED_NO_LOCAL_EXECUTION` remains in force.** This continuation began on December 3, 2026 (America/Los_Angeles) from accepted I3 checkpoint `f62c7c467574d2fb3d6222a64f88cd98a02d0d0c`; original provider UTC timestamps remain in the evidence.
