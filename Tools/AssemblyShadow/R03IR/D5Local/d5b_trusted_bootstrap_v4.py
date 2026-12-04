@@ -15,10 +15,12 @@ import math
 import os
 from pathlib import Path
 import secrets
+import selectors
 import socket
 import stat
 import subprocess
 import sys
+import time
 from types import ModuleType
 
 
@@ -373,6 +375,44 @@ def _compare_identities(first, later):
                     "Five-identity observation changed: " + field)
 
 
+def _send_worker_startup(process, raw, *, timeout=120):
+    """Send exact bounded bytes through fresh stdin under one transfer deadline.
+
+    The caller has not written through this stream's Python buffer. Direct
+    nonblocking writes leave no buffered bytes for close to flush. Detach first
+    so later communicate/cleanup never retries this stdin, including on failure.
+    """
+    stream = process.stdin
+    process.stdin = None
+    try:
+        require(stream is not None, "Worker startup stdin is unavailable")
+        require(type(raw) is bytes and 0 < len(raw) <= 24 * LIMIT,
+                "Bounded original worker startup bytes required")
+        require(type(timeout) in (int, float) and math.isfinite(timeout) and timeout > 0,
+                "Positive finite worker startup timeout required")
+        descriptor = stream.fileno()
+        os.set_blocking(descriptor, False)
+        deadline = time.monotonic() + timeout
+        view, offset = memoryview(raw), 0
+        with selectors.DefaultSelector() as writable:
+            writable.register(descriptor, selectors.EVENT_WRITE)
+            while offset < len(view):
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise TimeoutError("Worker startup pipe transfer timed out")
+                if not writable.select(remaining):
+                    continue
+                try:
+                    written = os.write(descriptor, view[offset:offset + 65536])
+                except (BlockingIOError, InterruptedError):
+                    continue
+                require(written > 0, "Worker startup pipe made no progress")
+                offset += written
+    finally:
+        if stream is not None:
+            stream.close()
+
+
 def _worker_main(channel_fd):
     """Private trusted-host entry, passed only captured inputs over inherited descriptors."""
     startup_raw = sys.stdin.buffer.read(24 * LIMIT + 1)
@@ -616,9 +656,7 @@ def execute(descriptor, q_commit, *, entry="cli"):
                 startup = {"parentPid": os.getpid(), "entry": entry, "key": key.hex(), "nonce": nonce,
                            "bindings": bindings, "catalog": catalog, "inventory": inventory, "pins": pins,
                            "originals": {role: base64.b64encode(value).decode() for role, value in originals.items()}}
-                process.stdin.write(canonical(startup))
-                process.stdin.close()
-                process.stdin = None
+                _send_worker_startup(process, canonical(startup))
                 with _module(Path(paths["client"]), raw["client"], "hostChannel") as channel:
                     sequence, claim, dispatch, released = 0, None, None, False
                     while True:

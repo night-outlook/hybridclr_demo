@@ -6,6 +6,7 @@ presented to AP5 or accepted as a successful observer/worker result. Ownership
 tests use real executing Python frames compiled in disposable ModuleType
 namespaces; no frame, compiler-success, AP5-success or worker-success double is
 used. Complete real-Git composition is exercised by the integration suite.
+Startup-transfer tests use real disposable child processes and no authority.
 """
 from __future__ import annotations
 
@@ -15,9 +16,11 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import selectors
 import subprocess
 import sys
 import tempfile
+import time
 from types import ModuleType
 import unittest
 
@@ -314,6 +317,82 @@ class WorkerResponseBoundary(unittest.TestCase):
             with self.subTest(type=type(invalid).__name__, length=len(invalid)):
                 with self.assertRaises((ValueError, UnicodeError)):
                     BOOTSTRAP._worker_json(invalid)
+
+
+class StartupPipeTransfer(unittest.TestCase):
+    def child(self, program):
+        process = subprocess.Popen([sys.executable, "-I", "-S", "-B", "-c", program],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            cwd="/", env={"PATH": os.defpath, "LC_ALL": "C"})
+        self.addCleanup(self.reap, process)
+        return process
+
+    def reap(self, process):
+        if process.poll() is None:
+            process.kill()
+        stream, process.stdin = process.stdin, None
+        if stream is not None:
+            stream.close()
+        process.communicate(timeout=5)
+        self.assertIsNotNone(process.returncode)
+
+    def ready(self, process):
+        with selectors.DefaultSelector() as readable:
+            readable.register(process.stdout, selectors.EVENT_READ)
+            self.assertTrue(readable.select(5), "Disposable child did not become ready")
+        self.assertEqual(os.read(process.stdout.fileno(), 6), b"READY\n")
+
+    def test_18_real_child_receives_exact_startup_bytes_and_eof(self):
+        process = self.child("import sys\nraw = sys.stdin.buffer.read()\n"
+                             "sys.stdout.buffer.write(raw)\nsys.stdout.buffer.flush()\n")
+        stream = process.stdin
+        raw = bytes(range(256)) * 2048 + b"\x00exact startup ending\xff"
+        BOOTSTRAP._send_worker_startup(process, raw, timeout=5)
+        self.assertIsNone(process.stdin)
+        self.assertTrue(stream.closed)
+        stdout, stderr = process.communicate(timeout=5)
+        self.assertEqual(process.returncode, 0)
+        self.assertEqual(stdout, raw)
+        self.assertEqual(stderr, b"")
+
+    def test_19_nonreading_real_child_times_out_and_stdin_is_detached(self):
+        process = self.child("import os, signal\nos.write(1, b'READY\\n')\nsignal.pause()\n")
+        self.ready(process)
+        stream = process.stdin
+        raw = b"x" * (24 * BOOTSTRAP.LIMIT)
+        started = time.monotonic()
+        with self.assertRaisesRegex(TimeoutError, "startup pipe transfer timed out"):
+            BOOTSTRAP._send_worker_startup(process, raw, timeout=0.1)
+        self.assertLess(time.monotonic() - started, 5)
+        self.assertIsNone(process.stdin)
+        self.assertTrue(stream.closed)
+        self.assertIsNone(process.poll())
+
+    def test_20_real_child_reader_loss_closes_and_detaches_stdin(self):
+        process = self.child("import os, signal\nos.close(0)\n"
+                             "os.write(1, b'READY\\n')\nsignal.pause()\n")
+        self.ready(process)
+        stream = process.stdin
+        with self.assertRaises(BrokenPipeError):
+            BOOTSTRAP._send_worker_startup(process, b"reader already closed", timeout=1)
+        self.assertIsNone(process.stdin)
+        self.assertTrue(stream.closed)
+        self.assertIsNone(process.poll())
+
+    def test_21_invalid_startup_bytes_or_deadline_send_nothing_and_close(self):
+        cases = (("empty", b"", 1), ("mutable", bytearray(b"x"), 1),
+                 ("oversized", b"x" * (24 * BOOTSTRAP.LIMIT + 1), 1),
+                 ("infiniteDeadline", b"x", float("inf")), ("booleanDeadline", b"x", True))
+        for label, raw, timeout in cases:
+            with self.subTest(case=label):
+                process = self.child("import sys\nsys.stdout.buffer.write(sys.stdin.buffer.read())\n")
+                stream = process.stdin
+                with self.assertRaises(ValueError):
+                    BOOTSTRAP._send_worker_startup(process, raw, timeout=timeout)
+                self.assertIsNone(process.stdin)
+                self.assertTrue(stream.closed)
+                stdout, stderr = process.communicate(timeout=5)
+                self.assertEqual((process.returncode, stdout, stderr), (0, b"", b""))
 
 
 if __name__ == "__main__":
