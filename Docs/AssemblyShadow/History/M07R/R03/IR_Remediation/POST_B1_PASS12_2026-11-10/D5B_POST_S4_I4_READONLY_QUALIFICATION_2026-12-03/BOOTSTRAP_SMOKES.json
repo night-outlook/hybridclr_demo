@@ -1,0 +1,399 @@
+{
+  "schemaVersion": 1,
+  "kind": "PrimaryIncrement4ConnectorWriteSmokes",
+  "scope": "OperationalConnectorTransportOnly",
+  "startedAt": "2026-12-04 07:01:59 UTC",
+  "completedAt": "2026-12-04 07:04:40 UTC",
+  "result": "Passed",
+  "repositoryCount": 4,
+  "branch": "codex/connector-smoke-20261203-primary-i4-d3f2bb93487e",
+  "featureBranch": "codex/assembly-shadow-r01b-h1",
+  "transport": "GitHub Connector",
+  "localExecution": "CLOSED_NO_LOCAL_EXECUTION",
+  "featureRefWritesPerformed": false,
+  "implementationFilesChanged": false,
+  "explicitBranchDeletionToolAvailable": false,
+  "cleanup": "All four disposable smoke branches retained; no explicit branch/ref deletion tool is available.",
+  "repositories": [
+    {
+      "repository": "night-outlook/hybridclr_demo",
+      "canonicalUrl": "https://github.com/night-outlook/hybridclr_demo",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "readAccessVerified": true,
+      "featureBranch": "codex/assembly-shadow-r01b-h1",
+      "expectedBase": "f62c7c467574d2fb3d6222a64f88cd98a02d0d0c",
+      "observedBase": "f62c7c467574d2fb3d6222a64f88cd98a02d0d0c",
+      "baseTree": "338942ec6aae86c7fcc648130a47b4f62e605366",
+      "smokeBranch": "codex/connector-smoke-20261203-primary-i4-d3f2bb93487e",
+      "smokePath": "connector-smoke/primary-i4.txt",
+      "smokeAbsentBeforeCreate": true,
+      "absenceHttpStatus": 404,
+      "operations": [
+        {
+          "operation": "create_branch",
+          "result": "Success",
+          "head": "f62c7c467574d2fb3d6222a64f88cd98a02d0d0c"
+        },
+        {
+          "operation": "create_blob",
+          "result": "Success",
+          "sha": "1152f205219fd53fa6c3a95fd4295da238ba68ec"
+        },
+        {
+          "operation": "create_tree",
+          "result": "Success",
+          "baseTree": "338942ec6aae86c7fcc648130a47b4f62e605366",
+          "sha": "27c797d035e31f0c9047d01c802d4e175b088cca",
+          "changedPath": "connector-smoke/primary-i4.txt"
+        },
+        {
+          "operation": "create_commit",
+          "result": "Success",
+          "parent": "f62c7c467574d2fb3d6222a64f88cd98a02d0d0c",
+          "tree": "27c797d035e31f0c9047d01c802d4e175b088cca",
+          "sha": "c9d7e2ecb104a52ff3bf3160910fc474a8629e86"
+        },
+        {
+          "operation": "update_ref",
+          "result": "Success",
+          "expectedSha": "f62c7c467574d2fb3d6222a64f88cd98a02d0d0c",
+          "sha": "c9d7e2ecb104a52ff3bf3160910fc474a8629e86",
+          "force": false
+        },
+        {
+          "operation": "exact_remote_readback",
+          "result": "Success",
+          "sha": "c9d7e2ecb104a52ff3bf3160910fc474a8629e86",
+          "onlyAddedPath": "connector-smoke/primary-i4.txt"
+        }
+      ],
+      "result": "Passed",
+      "createdBranchHead": "f62c7c467574d2fb3d6222a64f88cd98a02d0d0c",
+      "content": "Unity-Solutions Primary increment 4 Connector transport smoke.\nOperational transport evidence only.\nRepository: night-outlook/hybridclr_demo\nBase branch: codex/assembly-shadow-r01b-h1\nBase commit: f62c7c467574d2fb3d6222a64f88cd98a02d0d0c\nDisposable branch: codex/connector-smoke-20261203-primary-i4-d3f2bb93487e\nNo implementation change or Local execution authorization.\n",
+      "smokeBlob": "1152f205219fd53fa6c3a95fd4295da238ba68ec",
+      "smokeTree": "27c797d035e31f0c9047d01c802d4e175b088cca",
+      "commitMessage": "chore: verify Primary increment 4 Connector transport [skip ci]",
+      "smokeSha": "c9d7e2ecb104a52ff3bf3160910fc474a8629e86",
+      "readbackSha": "c9d7e2ecb104a52ff3bf3160910fc474a8629e86",
+      "readbackTree": "27c797d035e31f0c9047d01c802d4e175b088cca",
+      "readbackParents": [
+        "f62c7c467574d2fb3d6222a64f88cd98a02d0d0c"
+      ],
+      "exactReadbackVerified": true,
+      "changedPaths": [
+        {
+          "path": "connector-smoke/primary-i4.txt",
+          "status": "added",
+          "blob": "1152f205219fd53fa6c3a95fd4295da238ba68ec"
+        }
+      ],
+      "writePathVerified": true,
+      "smokeBranchRetained": true,
+      "cleanup": {
+        "status": "Retained",
+        "reason": "No explicit GitHub Connector branch/ref deletion tool is available."
+      },
+      "featureHeadAfter": "f62c7c467574d2fb3d6222a64f88cd98a02d0d0c",
+      "featureHeadUnchanged": true,
+      "urls": {
+        "repository": "https://github.com/night-outlook/hybridclr_demo",
+        "featureRef": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/ref/heads/codex/assembly-shadow-r01b-h1",
+        "baseCommit": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/commits/f62c7c467574d2fb3d6222a64f88cd98a02d0d0c",
+        "smokeRef": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/ref/heads/codex/connector-smoke-20261203-primary-i4-d3f2bb93487e",
+        "smokeCommit": "https://github.com/night-outlook/hybridclr_demo/commit/c9d7e2ecb104a52ff3bf3160910fc474a8629e86",
+        "compare": "https://github.com/night-outlook/hybridclr_demo/compare/f62c7c467574d2fb3d6222a64f88cd98a02d0d0c...c9d7e2ecb104a52ff3bf3160910fc474a8629e86"
+      }
+    },
+    {
+      "repository": "night-outlook/hybridclr",
+      "canonicalUrl": "https://github.com/night-outlook/hybridclr",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "readAccessVerified": true,
+      "featureBranch": "codex/assembly-shadow-r01b-h1",
+      "expectedBase": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+      "observedBase": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+      "baseTree": "49a93f813700f18e05151f0abbdb34c071c89b08",
+      "smokeBranch": "codex/connector-smoke-20261203-primary-i4-d3f2bb93487e",
+      "smokePath": "connector-smoke/primary-i4.txt",
+      "smokeAbsentBeforeCreate": true,
+      "absenceHttpStatus": 404,
+      "operations": [
+        {
+          "operation": "create_branch",
+          "result": "Success",
+          "head": "c3c232023724cbad565b85e9b2c3beea8ce2789a"
+        },
+        {
+          "operation": "create_blob",
+          "result": "Success",
+          "sha": "333b0d90266e113554e360337f7e9a71ac9cfdda"
+        },
+        {
+          "operation": "create_tree",
+          "result": "Success",
+          "baseTree": "49a93f813700f18e05151f0abbdb34c071c89b08",
+          "sha": "50561f66ab13ae41c6999515c12c2abad891602d",
+          "changedPath": "connector-smoke/primary-i4.txt"
+        },
+        {
+          "operation": "create_commit",
+          "result": "Success",
+          "parent": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+          "tree": "50561f66ab13ae41c6999515c12c2abad891602d",
+          "sha": "e6f2876292e0ada93f01962035f5b4032f5daf51"
+        },
+        {
+          "operation": "update_ref",
+          "result": "Success",
+          "expectedSha": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+          "sha": "e6f2876292e0ada93f01962035f5b4032f5daf51",
+          "force": false
+        },
+        {
+          "operation": "exact_remote_readback",
+          "result": "Success",
+          "sha": "e6f2876292e0ada93f01962035f5b4032f5daf51",
+          "onlyAddedPath": "connector-smoke/primary-i4.txt"
+        }
+      ],
+      "result": "Passed",
+      "createdBranchHead": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+      "content": "Unity-Solutions Primary increment 4 Connector transport smoke.\nOperational transport evidence only.\nRepository: night-outlook/hybridclr\nBase branch: codex/assembly-shadow-r01b-h1\nBase commit: c3c232023724cbad565b85e9b2c3beea8ce2789a\nDisposable branch: codex/connector-smoke-20261203-primary-i4-d3f2bb93487e\nNo implementation change or Local execution authorization.\n",
+      "smokeBlob": "333b0d90266e113554e360337f7e9a71ac9cfdda",
+      "smokeTree": "50561f66ab13ae41c6999515c12c2abad891602d",
+      "commitMessage": "chore: verify Primary increment 4 Connector transport [skip ci]",
+      "smokeSha": "e6f2876292e0ada93f01962035f5b4032f5daf51",
+      "readbackSha": "e6f2876292e0ada93f01962035f5b4032f5daf51",
+      "readbackTree": "50561f66ab13ae41c6999515c12c2abad891602d",
+      "readbackParents": [
+        "c3c232023724cbad565b85e9b2c3beea8ce2789a"
+      ],
+      "exactReadbackVerified": true,
+      "changedPaths": [
+        {
+          "path": "connector-smoke/primary-i4.txt",
+          "status": "added",
+          "blob": "333b0d90266e113554e360337f7e9a71ac9cfdda"
+        }
+      ],
+      "writePathVerified": true,
+      "smokeBranchRetained": true,
+      "cleanup": {
+        "status": "Retained",
+        "reason": "No explicit GitHub Connector branch/ref deletion tool is available."
+      },
+      "featureHeadAfter": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+      "featureHeadUnchanged": true,
+      "urls": {
+        "repository": "https://github.com/night-outlook/hybridclr",
+        "featureRef": "https://api.github.com/repos/night-outlook/hybridclr/git/ref/heads/codex/assembly-shadow-r01b-h1",
+        "baseCommit": "https://api.github.com/repos/night-outlook/hybridclr/git/commits/c3c232023724cbad565b85e9b2c3beea8ce2789a",
+        "smokeRef": "https://api.github.com/repos/night-outlook/hybridclr/git/ref/heads/codex/connector-smoke-20261203-primary-i4-d3f2bb93487e",
+        "smokeCommit": "https://github.com/night-outlook/hybridclr/commit/e6f2876292e0ada93f01962035f5b4032f5daf51",
+        "compare": "https://github.com/night-outlook/hybridclr/compare/c3c232023724cbad565b85e9b2c3beea8ce2789a...e6f2876292e0ada93f01962035f5b4032f5daf51"
+      }
+    },
+    {
+      "repository": "night-outlook/hybridclr_unity",
+      "canonicalUrl": "https://github.com/night-outlook/hybridclr_unity",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "readAccessVerified": true,
+      "featureBranch": "codex/assembly-shadow-r01b-h1",
+      "expectedBase": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "observedBase": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "baseTree": "2e1d5e6e250810294914b6e32f5f21c5b1c9e5fa",
+      "smokeBranch": "codex/connector-smoke-20261203-primary-i4-d3f2bb93487e",
+      "smokePath": "connector-smoke/primary-i4.txt",
+      "smokeAbsentBeforeCreate": true,
+      "absenceHttpStatus": 404,
+      "operations": [
+        {
+          "operation": "create_branch",
+          "result": "Success",
+          "head": "948c0e3b4f8891481301770115e8ba4945eea6de"
+        },
+        {
+          "operation": "create_blob",
+          "result": "Success",
+          "sha": "4ac6b758679572109b2317b9a669eb7f5418572e"
+        },
+        {
+          "operation": "create_tree",
+          "result": "Success",
+          "baseTree": "2e1d5e6e250810294914b6e32f5f21c5b1c9e5fa",
+          "sha": "9498830a8c50710206015b8cba7dc08201b13270",
+          "changedPath": "connector-smoke/primary-i4.txt"
+        },
+        {
+          "operation": "create_commit",
+          "result": "Success",
+          "parent": "948c0e3b4f8891481301770115e8ba4945eea6de",
+          "tree": "9498830a8c50710206015b8cba7dc08201b13270",
+          "sha": "e38141223bf30bebf814363394eb5f1fd08a50c0"
+        },
+        {
+          "operation": "update_ref",
+          "result": "Success",
+          "expectedSha": "948c0e3b4f8891481301770115e8ba4945eea6de",
+          "sha": "e38141223bf30bebf814363394eb5f1fd08a50c0",
+          "force": false
+        },
+        {
+          "operation": "exact_remote_readback",
+          "result": "Success",
+          "sha": "e38141223bf30bebf814363394eb5f1fd08a50c0",
+          "onlyAddedPath": "connector-smoke/primary-i4.txt"
+        }
+      ],
+      "result": "Passed",
+      "createdBranchHead": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "content": "Unity-Solutions Primary increment 4 Connector transport smoke.\nOperational transport evidence only.\nRepository: night-outlook/hybridclr_unity\nBase branch: codex/assembly-shadow-r01b-h1\nBase commit: 948c0e3b4f8891481301770115e8ba4945eea6de\nDisposable branch: codex/connector-smoke-20261203-primary-i4-d3f2bb93487e\nNo implementation change or Local execution authorization.\n",
+      "smokeBlob": "4ac6b758679572109b2317b9a669eb7f5418572e",
+      "smokeTree": "9498830a8c50710206015b8cba7dc08201b13270",
+      "commitMessage": "chore: verify Primary increment 4 Connector transport [skip ci]",
+      "smokeSha": "e38141223bf30bebf814363394eb5f1fd08a50c0",
+      "readbackSha": "e38141223bf30bebf814363394eb5f1fd08a50c0",
+      "readbackTree": "9498830a8c50710206015b8cba7dc08201b13270",
+      "readbackParents": [
+        "948c0e3b4f8891481301770115e8ba4945eea6de"
+      ],
+      "exactReadbackVerified": true,
+      "changedPaths": [
+        {
+          "path": "connector-smoke/primary-i4.txt",
+          "status": "added",
+          "blob": "4ac6b758679572109b2317b9a669eb7f5418572e"
+        }
+      ],
+      "writePathVerified": true,
+      "smokeBranchRetained": true,
+      "cleanup": {
+        "status": "Retained",
+        "reason": "No explicit GitHub Connector branch/ref deletion tool is available."
+      },
+      "featureHeadAfter": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "featureHeadUnchanged": true,
+      "urls": {
+        "repository": "https://github.com/night-outlook/hybridclr_unity",
+        "featureRef": "https://api.github.com/repos/night-outlook/hybridclr_unity/git/ref/heads/codex/assembly-shadow-r01b-h1",
+        "baseCommit": "https://api.github.com/repos/night-outlook/hybridclr_unity/git/commits/948c0e3b4f8891481301770115e8ba4945eea6de",
+        "smokeRef": "https://api.github.com/repos/night-outlook/hybridclr_unity/git/ref/heads/codex/connector-smoke-20261203-primary-i4-d3f2bb93487e",
+        "smokeCommit": "https://github.com/night-outlook/hybridclr_unity/commit/e38141223bf30bebf814363394eb5f1fd08a50c0",
+        "compare": "https://github.com/night-outlook/hybridclr_unity/compare/948c0e3b4f8891481301770115e8ba4945eea6de...e38141223bf30bebf814363394eb5f1fd08a50c0"
+      }
+    },
+    {
+      "repository": "night-outlook/il2cpp_plus",
+      "canonicalUrl": "https://github.com/night-outlook/il2cpp_plus",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "readAccessVerified": true,
+      "featureBranch": "codex/assembly-shadow-r01b-h1",
+      "expectedBase": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+      "observedBase": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+      "baseTree": "f9633c5087dc6754a46aef41d0f87e69c90b8b11",
+      "smokeBranch": "codex/connector-smoke-20261203-primary-i4-d3f2bb93487e",
+      "smokePath": "connector-smoke/primary-i4.txt",
+      "smokeAbsentBeforeCreate": true,
+      "absenceHttpStatus": 404,
+      "operations": [
+        {
+          "operation": "create_branch",
+          "result": "Success",
+          "head": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3"
+        },
+        {
+          "operation": "create_blob",
+          "result": "Success",
+          "sha": "561687a325179b8b0d4841d45750a939fd321fb9"
+        },
+        {
+          "operation": "create_tree",
+          "result": "Success",
+          "baseTree": "f9633c5087dc6754a46aef41d0f87e69c90b8b11",
+          "sha": "42b57deac5f7b76850fce9b0e96bec80e73fa36e",
+          "changedPath": "connector-smoke/primary-i4.txt"
+        },
+        {
+          "operation": "create_commit",
+          "result": "Success",
+          "parent": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+          "tree": "42b57deac5f7b76850fce9b0e96bec80e73fa36e",
+          "sha": "880b3359c6a2e110fdbaaecccec1817f6763bd83"
+        },
+        {
+          "operation": "update_ref",
+          "result": "Success",
+          "expectedSha": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+          "sha": "880b3359c6a2e110fdbaaecccec1817f6763bd83",
+          "force": false
+        },
+        {
+          "operation": "exact_remote_readback",
+          "result": "Success",
+          "sha": "880b3359c6a2e110fdbaaecccec1817f6763bd83",
+          "onlyAddedPath": "connector-smoke/primary-i4.txt"
+        }
+      ],
+      "result": "Passed",
+      "createdBranchHead": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+      "content": "Unity-Solutions Primary increment 4 Connector transport smoke.\nOperational transport evidence only.\nRepository: night-outlook/il2cpp_plus\nBase branch: codex/assembly-shadow-r01b-h1\nBase commit: 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3\nDisposable branch: codex/connector-smoke-20261203-primary-i4-d3f2bb93487e\nNo implementation change or Local execution authorization.\n",
+      "smokeBlob": "561687a325179b8b0d4841d45750a939fd321fb9",
+      "smokeTree": "42b57deac5f7b76850fce9b0e96bec80e73fa36e",
+      "commitMessage": "chore: verify Primary increment 4 Connector transport [skip ci]",
+      "smokeSha": "880b3359c6a2e110fdbaaecccec1817f6763bd83",
+      "readbackSha": "880b3359c6a2e110fdbaaecccec1817f6763bd83",
+      "readbackTree": "42b57deac5f7b76850fce9b0e96bec80e73fa36e",
+      "readbackParents": [
+        "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3"
+      ],
+      "exactReadbackVerified": true,
+      "changedPaths": [
+        {
+          "path": "connector-smoke/primary-i4.txt",
+          "status": "added",
+          "blob": "561687a325179b8b0d4841d45750a939fd321fb9"
+        }
+      ],
+      "writePathVerified": true,
+      "smokeBranchRetained": true,
+      "cleanup": {
+        "status": "Retained",
+        "reason": "No explicit GitHub Connector branch/ref deletion tool is available."
+      },
+      "featureHeadAfter": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+      "featureHeadUnchanged": true,
+      "urls": {
+        "repository": "https://github.com/night-outlook/il2cpp_plus",
+        "featureRef": "https://api.github.com/repos/night-outlook/il2cpp_plus/git/ref/heads/codex/assembly-shadow-r01b-h1",
+        "baseCommit": "https://api.github.com/repos/night-outlook/il2cpp_plus/git/commits/1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+        "smokeRef": "https://api.github.com/repos/night-outlook/il2cpp_plus/git/ref/heads/codex/connector-smoke-20261203-primary-i4-d3f2bb93487e",
+        "smokeCommit": "https://github.com/night-outlook/il2cpp_plus/commit/880b3359c6a2e110fdbaaecccec1817f6763bd83",
+        "compare": "https://github.com/night-outlook/il2cpp_plus/compare/1268dd417ffe9090fcd9ea2d49542c97ed3cccb3...880b3359c6a2e110fdbaaecccec1817f6763bd83"
+      }
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "base": "f62c7c467574d2fb3d6222a64f88cd98a02d0d0c",
+  "sourceCommit": "ec37ebe69fd98d21fdf92c6b4b561e099c5c3f56",
+  "sourceTree": "7a221e353fa7e5921369b1c39a517547586fff7f",
+  "sourceParentReadback": {
+    "sha": "ec37ebe69fd98d21fdf92c6b4b561e099c5c3f56",
+    "node_id": "C_kwDOUFsAuNoAKGVjMzdlYmU2OWZkOThkMjFmZGY5MmM2YjRiNTYxZTA5OWM1YzNmNTY",
+    "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/commits/ec37ebe69fd98d21fdf92c6b4b561e099c5c3f56",
+    "html_url": "https://github.com/night-outlook/hybridclr_demo/commit/ec37ebe69fd98d21fdf92c6b4b561e099c5c3f56",
+    "author": {
+      "name": "night-outlook",
+      "email": "wangxingfred.night@outlook.com",
+      "date": "2026-12-04T07:45:36Z"
+    },
+    "committer": {
+      "name": "night-outlook",
+      "email": "wangxingfred.night@outlook.com",
+      "date": "2026-12-04T07:45:36Z"
+    },
+    "tree": {
+      "sha": "7a221e353fa7e5921369b1c39a517547586fff7f",
+      "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/trees/7a221e353fa7e5921369b1c39a517547586fff7f"
+    },
+    "message": "Add post-S4 I4 read-only qualification tooling and operator procedure",
+    "parents": [
+      {
+        "sha": "f62c7c467574d2fb3d6222a64f88cd98a02d0d0c",
+        "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/commits/f62c7c467574d2fb3d6222a64f88cd98a02d0d0c",
+        "html_url": "https://github.com/night-outlook/hybridclr_demo/commit/f62c7c467574d2fb3d6222a64f88cd98a02d0d0c"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "sourceCompare": {
+    "repository_full_name": "night-outlook/hybridclr_demo",
+    "base": "f62c7c467574d2fb3d6222a64f88cd98a02d0d0c",
+    "head": "ec37ebe69fd98d21fdf92c6b4b561e099c5c3f56",
+    "status": "ahead",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "too_large": null,
+    "base_commit": {
+      "sha": "f62c7c467574d2fb3d6222a64f88cd98a02d0d0c",
+      "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/commits/f62c7c467574d2fb3d6222a64f88cd98a02d0d0c",
+      "html_url": "https://github.com/night-outlook/hybridclr_demo/commit/f62c7c467574d2fb3d6222a64f88cd98a02d0d0c"
+    },
+    "merge_base_commit": {
+      "sha": "f62c7c467574d2fb3d6222a64f88cd98a02d0d0c",
+      "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/commits/f62c7c467574d2fb3d6222a64f88cd98a02d0d0c",
+      "html_url": "https://github.com/night-outlook/hybridclr_demo/commit/f62c7c467574d2fb3d6222a64f88cd98a02d0d0c"
+    },
+    "files": [
+      {
+        "filename": ".github/workflows/r03-d5b-qualification-source-host.yml",
+        "status": "added",
+        "additions": 87,
+        "deletions": 0,
+        "changes": 87,
+        "previous_filename": null
+      },
+      {
+        "filename": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I4_READONLY_QUALIFICATION_2026-12-03/IMPLEMENTATION.md",
+        "status": "added",
+        "additions": 87,
+        "deletions": 0,
+        "changes": 87,
+        "previous_filename": null
+      },
+      {
+        "filename": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I4_READONLY_QUALIFICATION_2026-12-03/OPERATOR_PROCEDURE.md",
+        "status": "added",
+        "additions": 94,
+        "deletions": 0,
+        "changes": 94,
+        "previous_filename": null
+      },
+      {
+        "filename": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I4_READONLY_QUALIFICATION_2026-12-03/RETAINED_INPUTS.json",
+        "status": "added",
+        "additions": 600,
+        "deletions": 0,
+        "changes": 600,
+        "previous_filename": null
+      },
+      {
+        "filename": "Tools/AssemblyShadow/R03IR/D5Local/d5b_qualification_evidence_v1.py",
+        "status": "added",
+        "additions": 590,
+        "deletions": 0,
+        "changes": 590,
+        "previous_filename": null
+      },
+      {
+        "filename": "Tools/AssemblyShadow/R03IR/D5Local/d5b_qualification_host_v1.py",
+        "status": "added",
+        "additions": 436,
+        "deletions": 0,
+        "changes": 436,
+        "previous_filename": null
+      },
+      {
+        "filename": "Tools/AssemblyShadow/R03IR/D5Local/d5b_qualification_observations_v1.py",
+        "status": "added",
+        "additions": 419,
+        "deletions": 0,
+        "changes": 419,
+        "previous_filename": null
+      },
+      {
+        "filename": "Tools/AssemblyShadow/R03IR/D5Local/d5b_readonly_qualification_v1.py",
+        "status": "added",
+        "additions": 504,
+        "deletions": 0,
+        "changes": 504,
+        "previous_filename": null
+      },
+      {
+        "filename": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_qualification_evidence_v1.py",
+        "status": "added",
+        "additions": 622,
+        "deletions": 0,
+        "changes": 622,
+        "previous_filename": null
+      },
+      {
+        "filename": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_qualification_host_v1.py",
+        "status": "added",
+        "additions": 487,
+        "deletions": 0,
+        "changes": 487,
+        "previous_filename": null
+      },
+      {
+        "filename": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_qualification_observations_v1.py",
+        "status": "added",
+        "additions": 579,
+        "deletions": 0,
+        "changes": 579,
+        "previous_filename": null
+      },
+      {
+        "filename": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_readonly_qualification_v1.py",
+        "status": "added",
+        "additions": 919,
+        "deletions": 0,
+        "changes": 919,
+        "previous_filename": null
+      }
+    ]
+  },
+  "sourceRefReadback": {
+    "ref": "refs/heads/codex/assembly-shadow-r01b-h1",
+    "node_id": "REF_kwDOUFsAuNoAKHJlZnMvaGVhZHMvY29kZXgvYXNzZW1ibHktc2hhZG93LXIwMWItaDE",
+    "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/refs/heads/codex/assembly-shadow-r01b-h1",
+    "object": {
+      "sha": "ec37ebe69fd98d21fdf92c6b4b561e099c5c3f56",
+      "type": "commit",
+      "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/commits/ec37ebe69fd98d21fdf92c6b4b561e099c5c3f56"
+    }
+  },
+  "beforePublicationHeads": [
+    {
+      "repository": "night-outlook/hybridclr_demo",
+      "head": "f62c7c467574d2fb3d6222a64f88cd98a02d0d0c"
+    },
+    {
+      "repository": "night-outlook/hybridclr",
+      "head": "c3c232023724cbad565b85e9b2c3beea8ce2789a"
+    },
+    {
+      "repository": "night-outlook/hybridclr_unity",
+      "head": "948c0e3b4f8891481301770115e8ba4945eea6de"
+    },
+    {
+      "repository": "night-outlook/il2cpp_plus",
+      "head": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3"
+    }
+  ],
+  "bootstrapRepositories": [
+    {
+      "repository": "night-outlook/hybridclr_demo",
+      "canonicalHttps": "https://github.com/night-outlook/hybridclr_demo.git",
+      "id": 1348141240,
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "head": "f62c7c467574d2fb3d6222a64f88cd98a02d0d0c"
+    },
+    {
+      "repository": "night-outlook/hybridclr",
+      "canonicalHttps": "https://github.com/night-outlook/hybridclr.git",
+      "id": 1348129832,
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "head": "c3c232023724cbad565b85e9b2c3beea8ce2789a"
+    },
+    {
+      "repository": "night-outlook/hybridclr_unity",
+      "canonicalHttps": "https://github.com/night-outlook/hybridclr_unity.git",
+      "id": 1348129913,
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "head": "948c0e3b4f8891481301770115e8ba4945eea6de"
+    },
+    {
+      "repository": "night-outlook/il2cpp_plus",
+      "canonicalHttps": "https://github.com/night-outlook/il2cpp_plus.git",
+      "id": 1348286302,
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "head": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3"
+    }
+  ],
+  "newFiles": [
+    {
+      "path": ".github/workflows/r03-d5b-qualification-source-host.yml",
+      "mode": "100644",
+      "gitBlob": "18fc962fcfc5c15b0cd37e2e8fbb007166d8023e",
+      "sha256": "18c5eb46dada986926f323347542e208563b0e35af690f7586e0c94d8a606114",
+      "bytes": 4607
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I4_READONLY_QUALIFICATION_2026-12-03/IMPLEMENTATION.md",
+      "mode": "100644",
+      "gitBlob": "13041d923bcab4c4321e67c6ef178239d5666912",
+      "sha256": "d5fefcf7f7b311638753854a43517ee5bb8679ed9b434a88ed07949178371d99",
+      "bytes": 14428
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I4_READONLY_QUALIFICATION_2026-12-03/OPERATOR_PROCEDURE.md",
+      "mode": "100644",
+      "gitBlob": "bfe1b8ae0c1554a4acab02b4d2fb81dc29d7e16f",
+      "sha256": "3d42152af4d5d9f47880e9339e7ceb99fdc4786d97477448788cad25216bf611",
+      "bytes": 16156
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I4_READONLY_QUALIFICATION_2026-12-03/RETAINED_INPUTS.json",
+      "mode": "100644",
+      "gitBlob": "6869bc65a6766186fee5ff999bbabbc2959844dd",
+      "sha256": "954a32dca2c4f80242a2750c75328e6d04b05bea10d139b7a595c1ab546d9a03",
+      "bytes": 24759
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_qualification_evidence_v1.py",
+      "mode": "100644",
+      "gitBlob": "500e4fe2163bc5f19afaee551a67fdb1d0a7ce13",
+      "sha256": "affedb279345349607e38e78bb12aa08a9d2f1dd188c59868cffc4cb94f20ae4",
+      "bytes": 33459
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_qualification_host_v1.py",
+      "mode": "100644",
+      "gitBlob": "95274c17648433f6705f77343cf40dcba5b17a49",
+      "sha256": "2fd8332b202e84ce62f319fb1ad827533fe4141faadb6cd111d352ed13bc7044",
+      "bytes": 20721
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_qualification_observations_v1.py",
+      "mode": "100644",
+      "gitBlob": "032e7d99e1f976653141b9222829b7faa27c4dbd",
+      "sha256": "55a843dce27563730453b4d286efb76bed605edc59e26a59c05412bfe2bf9365",
+      "bytes": 22648
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_readonly_qualification_v1.py",
+      "mode": "100644",
+      "gitBlob": "0cd2350587baa355b2c0298f65759a8242dcc06b",
+      "sha256": "0543fb3ffedd51b08363e11fd74bef324bb2c7e64f4124514323c4b2e1917765",
+      "bytes": 28094
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_qualification_evidence_v1.py",
+      "mode": "100644",
+      "gitBlob": "73268a49013705c1ea1052756700b28255541a54",
+      "sha256": "ab97afc80ebb5484891e3fbdf38cbdbb629527fc445772e59c0a4bdcfd56b1e6",
+      "bytes": 37041
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_qualification_host_v1.py",
+      "mode": "100644",
+      "gitBlob": "1e801cc5cd83a7944287b21c491541fb05dadcb6",
+      "sha256": "71760a7736825b16fc68bb86f4598ffcaee624cf16650a1f9db295f54496f19d",
+      "bytes": 27300
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_qualification_observations_v1.py",
+      "mode": "100644",
+      "gitBlob": "14976bbcf3a2aa55eb30182ce0c32d28c11ca3ba",
+      "sha256": "f50f086975cde1ee355208f44ed12857bae57211bac9a1b856c6759d3f1c2136",
+      "bytes": 33939
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_readonly_qualification_v1.py",
+      "mode": "100644",
+      "gitBlob": "efa416c5f7219f5500d5ab3466be716faa78a075",
+      "sha256": "1bbf687ed56cc72d117f47595c4bdb6bed5a3953f5c1bc0e1e4479cde5c9f217",
+      "bytes": 57501
+    }
+  ]
+}
