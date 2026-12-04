@@ -10,6 +10,7 @@ only disposable fixtures; the observation APIs have no mutation path.
 from __future__ import annotations
 
 import base64
+from contextlib import contextmanager
 import copy
 import hashlib
 import json
@@ -29,6 +30,7 @@ SUBJECT = HERE / "d5b_qualification_observations_v1.py"
 SOURCE_REF = "refs/heads/codex/assembly-shadow-r01b-h1"
 RUNNER_REF = "refs/heads/codex/i4-disposable-runner"
 PRODUCTION_ORIGINAL_S = "fc55d8b8ce1738fda465c06cd97dc2a8f95ce34b"
+B1_CHILD_ROLES = ("b1Oneuse12", "b1NativeHostRaw", "b1B2HostRaw", "b1Preflight")
 SUBSTITUTIONS = {
     "originalS": "Named private leaf copy substitutes the disposable historical commit",
     "remoteTransport": "Named private AP5 copy uses actual file transport; requestedTransport remains https",
@@ -553,6 +555,154 @@ def _run_remote(command, environment):
         self.assertNotIn("receiptOriginals", report)
         for path in (root, retained):
             self.assertEqual({entry.name: entry.read_bytes() for entry in path.iterdir()}, originals)
+
+    def _nested_b1_request(self):
+        request = copy.deepcopy(self.request)
+        for role in B1_CHILD_ROLES:
+            path = self.history["b1EvidenceBase"] / ("container-" + role) / "child"
+            path.mkdir(parents=True)
+            request["locations"]["historicalRoots"][role] = str(path)
+        identities = {}
+        for role, value in request["locations"]["historicalRoots"].items():
+            info = Path(value).stat()
+            identities[role] = {"path": value, "device": info.st_dev, "inode": info.st_ino}
+        self.assertEqual(len({(row["device"], row["inode"]) for row in identities.values()}), 6)
+        return request, identities
+
+    @contextmanager
+    def _named_b1_ancestor_identity_double(self, request, endpoint_role, nested_role, target_sample):
+        """Only a captured private AP2 _directory result changes; predicates stay genuine."""
+        history = request["locations"]["historicalRoots"]
+        endpoint, ancestor = Path(history[endpoint_role]), Path(history[nested_role]).parent
+        info = endpoint.stat()
+        substitute = (info.st_dev, info.st_ino)
+        trace = {"fixture": "NamedPrivateAP2DirectoryAncestorIdentityDouble",
+                 "endpointRole": endpoint_role, "nestedRole": nested_role,
+                 "ancestorPath": str(ancestor), "targetSample": target_sample,
+                 "substitutedIdentity": {"device": substitute[0], "inode": substitute[1]},
+                 "sampleCalls": [], "ap5LocationMaps": {}, "ancestorSubstitutions": []}
+        real_helpers = self.subject._helpers
+
+        @contextmanager
+        def named_fixture_helpers(progress, *, receipt=False):
+            with real_helpers(progress, receipt=receipt) as (modules, captured):
+                ap2, ap5 = modules["ap2"], modules["ap5"]
+                real_directory, real_locations = ap2._directory, ap5._observe_locations
+                current = {"sample": None}
+
+                def observe_genuine_ap5_locations(*args):
+                    self.assertLess(len(trace["sampleCalls"]), 2)
+                    sample = ("before", "after")[len(trace["sampleCalls"])]
+                    current["sample"] = sample
+                    trace["sampleCalls"].append(sample)
+                    observed = real_locations(*args)
+                    trace["ap5LocationMaps"][sample] = copy.deepcopy(observed)
+                    return observed
+
+                def named_directory_identity_double(value):
+                    path, identity = real_directory(value)
+                    if path == ancestor and current["sample"] == target_sample:
+                        self.assertNotEqual(identity, substitute)
+                        trace["ancestorSubstitutions"].append({
+                            "sample": current["sample"], "path": str(path),
+                            "actualIdentity": {"device": identity[0], "inode": identity[1]},
+                            "reportedIdentity": {"device": substitute[0], "inode": substitute[1]}})
+                        return path, substitute
+                    return path, identity
+
+                with mock.patch.object(ap2, "_directory", side_effect=named_directory_identity_double), \
+                     mock.patch.object(ap5, "_observe_locations", side_effect=observe_genuine_ap5_locations):
+                    yield modules, captured
+
+        with mock.patch.object(self.subject, "_helpers", side_effect=named_fixture_helpers):
+            yield trace
+
+    def _emit_b1_location_archive(self, fixture, request, identities, outcomes):
+        archive = {
+            "schemaVersion": 1, "fixture": fixture,
+            "scope": "DisposableHostLocationObservations_NoPhysicalQualification_NoLocalExecution",
+            "originalSSubstitution": {"productionCommit": PRODUCTION_ORIGINAL_S,
+                                      "fixtureCommit": self.original_commit},
+            "identityCheckouts": "Source and runner roots are real empty directories; no five-identity check is invoked",
+            "requestedTransport": "https in request repository identity only",
+            "actualRemoteTransport": "NotUsed_LocationOnly",
+            "retainedFunctions": "Genuine pinned AP5 location map, AP2 separation predicate, V2 custody and original-S reader",
+            "productionQualification": False, "continuousCustodyVerified": False,
+            "sourceOriginal": original(SUBJECT.read_bytes()),
+            "regressionTestOriginal": original(Path(__file__).read_bytes()),
+            "fixtureLeafOriginal": original(self.leaf_path.read_bytes()),
+            "requestOriginal": original(canonical(request)),
+            "actualHistoryEndpoints": identities, "outcomes": outcomes,
+        }
+        raw = json.dumps(archive, sort_keys=True, separators=(",", ":"), allow_nan=False)
+        self.assertLess(len(raw.encode()), 2 * 1024 * 1024)
+        print("\nI4_B1_CHILD_LOCATION_REGRESSION_V1 " + raw, flush=True)
+
+    def test_16_b1_child_ancestor_aliases_reject_all_pairs_directions_and_samples(self):
+        request, identities = self._nested_b1_request()
+        pairs = [(left, right) for index, left in enumerate(B1_CHILD_ROLES)
+                 for right in B1_CHILD_ROLES[index + 1:]]
+        outcomes = []
+        for left, right in pairs:
+            for endpoint_role, nested_role in ((left, right), (right, left)):
+                for sample in ("before", "after"):
+                    with self.subTest(pair=(left, right), endpointRole=endpoint_role, sample=sample):
+                        before = inventory(self.base)
+                        with self._named_b1_ancestor_identity_double(
+                                request, endpoint_role, nested_role, sample) as trace:
+                            try:
+                                report = self._call("observe_locations", request)
+                            except self.subject.Rejected as error:
+                                report = error.report
+                        unchanged = before == inventory(self.base)
+                        outcomes.append({"pair": [left, right], "endpointRole": endpoint_role,
+                                         "nestedRole": nested_role, "sample": sample,
+                                         "expectedResult": "Rejected", "actualResult": report["result"],
+                                         "namespaceAndBytesUnchanged": unchanged,
+                                         "identityDouble": trace, "report": report})
+                        self.assertTrue(unchanged)
+                        self.assertTrue(trace["ancestorSubstitutions"])
+                        self.assertEqual(report["result"], "Rejected")
+                        for value in (left, right, sample):
+                            self.assertIn(value, report["reason"])
+                        observed_samples = ["before"] if sample == "before" else ["before", "after"]
+                        self.assertEqual(trace["sampleCalls"], observed_samples)
+                        self.assertEqual(set(report["namespaceSamples"]), set(observed_samples))
+                        self.assertEqual(set(report["locationSamples"]), set(observed_samples))
+                        self.assertEqual(report["locationSamples"][sample], trace["ap5LocationMaps"][sample])
+                        self.assertNotIn("retainedV2CustodyObservation", report["locationSamples"][sample])
+                        self.assertNotIn("namespaceObservation", report)
+                        self.assertEqual(set(report["originalSSamples"]), set(observed_samples[:-1]))
+                        if sample == "after":
+                            prior = copy.deepcopy(report["locationSamples"]["before"])
+                            self.assertIn("retainedV2CustodyObservation", prior)
+                            prior.pop("retainedV2CustodyObservation")
+                            self.assertEqual(prior, trace["ap5LocationMaps"]["before"])
+                        for observed in trace["ap5LocationMaps"].values():
+                            for role, expected in identities.items():
+                                self.assertEqual(observed["history:" + role], expected)
+        self.assertEqual(len(outcomes), 24)
+        self._emit_b1_location_archive("I4-R01_AllSixPairs_TwoAncestorDirections_TwoInnerSamples",
+                                       request, identities, outcomes)
+
+    def test_17_b1_distinct_nested_children_genuine_disjoint_control(self):
+        request, identities = self._nested_b1_request()
+        before = inventory(self.base)
+        report = self._call("observe_locations", request)
+        unchanged = before == inventory(self.base)
+        self.assertTrue(unchanged)
+        self.assertEqual(report["result"], "Observed")
+        self.assertEqual(report["locationSamples"]["before"], report["locationSamples"]["after"])
+        self.assertEqual(report["originalSSamples"]["before"], report["originalSSamples"]["after"])
+        self.assertEqual(report["namespaceObservation"], report["namespaceSamples"]["after"])
+        for sample in ("before", "after"):
+            self.assertIn("retainedV2CustodyObservation", report["locationSamples"][sample])
+            for role, expected in identities.items():
+                self.assertEqual(report["locationSamples"][sample]["history:" + role], expected)
+        self._emit_b1_location_archive("I4-R01_GenuineDisjointNestedChildren_NoIdentityDouble",
+                                       request, identities, [{"expectedResult": "Observed",
+                                       "actualResult": report["result"], "identityDouble": None,
+                                       "namespaceAndBytesUnchanged": unchanged, "report": report}])
 
 
 class _Result(unittest.TextTestResult):

@@ -39,8 +39,8 @@ LEAF_PINS = {
                  "affedb279345349607e38e78bb12aa08a9d2f1dd188c59868cffc4cb94f20ae4"),
     "host": ("d5b_qualification_host_v1.py", "95274c17648433f6705f77343cf40dcba5b17a49",
              "2fd8332b202e84ce62f319fb1ad827533fe4141faadb6cd111d352ed13bc7044"),
-    "observations": ("d5b_qualification_observations_v1.py", "032e7d99e1f976653141b9222829b7faa27c4dbd",
-                     "55a843dce27563730453b4d286efb76bed605edc59e26a59c05412bfe2bf9365"),
+    "observations": ("d5b_qualification_observations_v1.py", "7eeac1053f008d1ddfbcd36a413eeb2c9fffa14e",
+                     "46ea27d8e0e099c06d9c3afff388a08fed1545032dc1099c23246516b9b93ef5"),
 }
 ALIASES = {role: "_d5b_i4_readonly_private_" + role for role in LEAF_PINS}
 STAGES = ("locationsBefore", "host", "identities", "locationsAfter")

@@ -37,6 +37,7 @@ Q = importlib.util.module_from_spec(Q_SPEC)
 Q_SPEC.loader.exec_module(Q)
 _ARCHIVE = None
 _WHOLE_ARCHIVE = None
+_R01_COLLECTOR_ARCHIVES = []
 
 
 def original(raw):
@@ -707,6 +708,16 @@ class ActualCollectorComposition(unittest.TestCase):
     """Real collector/leaves/Git/files; named file-transport and host metadata doubles."""
 
     def test_whole_collect_real_locations_ap5_file_refs_and_genuine_host_reader(self):
+        self._whole_collect()
+
+    def test_whole_collect_b1_ancestor_alias_at_each_location_pass(self):
+        """Named identity model; genuine AP2 predicate and collector failure path."""
+        for outer in ("locationsBefore", "locationsAfter"):
+            for inner in ("before", "after"):
+                with self.subTest(outer=outer, inner=inner):
+                    self._whole_collect(alias_case={"outer": outer, "inner": inner})
+
+    def _whole_collect(self, *, alias_case=None):
         global _WHOLE_ARCHIVE
         git_executable = shutil.which("git", path=os.defpath)
         self.assertIsNotNone(git_executable)
@@ -758,6 +769,15 @@ class ActualCollectorComposition(unittest.TestCase):
             for role in Q.HISTORY[2:]:
                 histories[role] = histories["b1EvidenceBase"] / role
                 histories[role].mkdir()
+            alias_parent = None
+            if alias_case is not None:
+                # These are genuinely separate Linux directories. Only the
+                # explicitly named AP2 identity double below models an alias.
+                alias_parent = histories["b1EvidenceBase"] / "B1ONEUSE12"
+                alias_parent.mkdir()
+                histories["b1NativeHostRaw"].rmdir()
+                histories["b1NativeHostRaw"] = alias_parent / "Nested"
+                histories["b1NativeHostRaw"].mkdir()
             request["locations"] = {"workspace": str(workspace), "runnerRoot": str(runner),
                 "historicalRoots": {key: str(path) for key, path in histories.items()}, "evidenceParent": str(parent)}
             remotes, endpoint_map = {}, {}
@@ -831,10 +851,54 @@ def _run_remote(command, environment):
             sdk.mkdir()
             request["target"].update(unityExecutable=str(unity), unitySha256=hashlib.sha256(unity.read_bytes()).hexdigest())
             host_calls = []
+            alias_reads = []
+            location_calls = []
             native_execute = driver._execute_leaf
+
+            def install_named_b1_ancestor_identity_double(module):
+                native_locations, native_helpers = module.observe_locations, module._helpers
+                state = {"outer": None}
+
+                def locations(value):
+                    state["outer"] = "locationsBefore" if not location_calls else "locationsAfter"
+                    location_calls.append(state["outer"])
+                    return native_locations(value)
+
+                @contextmanager
+                def helpers(*arguments, **keywords):
+                    with native_helpers(*arguments, **keywords) as (modules, captured):
+                        ap2, ap5 = modules["ap2"], modules["ap5"]
+                        native_directory, native_ap5_locations = ap2._directory, ap5._observe_locations
+                        sample = {"count": 0, "inner": None}
+
+                        def ap5_locations(*args, **kwargs):
+                            sample["inner"] = "before" if sample["count"] == 0 else "after"
+                            sample["count"] += 1
+                            return native_ap5_locations(*args, **kwargs)
+
+                        def directory(value):
+                            path, identity = native_directory(value)
+                            if (path == alias_parent and state["outer"] == alias_case["outer"]
+                                    and sample["inner"] == alias_case["inner"]):
+                                modeled = native_directory(str(histories["b1Oneuse12"]))[1]
+                                self.assertNotEqual(identity, modeled)
+                                alias_reads.append({"outer": state["outer"], "inner": sample["inner"],
+                                    "path": str(path), "actualDirectoryIdentity": list(identity),
+                                    "modeledDirectoryIdentity": list(modeled),
+                                    "sameModeledObjectAs": str(histories["b1Oneuse12"])})
+                                return path, modeled
+                            return path, identity
+
+                        with mock.patch.object(ap2, "_directory", side_effect=directory), \
+                             mock.patch.object(ap5, "_observe_locations", side_effect=ap5_locations):
+                            yield modules, captured
+
+                module.observe_locations, module._helpers = locations, helpers
 
             def host_doubles_after_genuine_module_load(role, path, raw):
                 module = native_execute(role, path, raw)
+                if role == "observations" and alias_case is not None:
+                    install_named_b1_ancestor_identity_double(module)
                 if role != "host":
                     return module
                 genuine_executable = module._executable
@@ -882,6 +946,59 @@ def _run_remote(command, environment):
                  mock.patch.object(sys, "platform", "darwin"), mock.patch.object(platform, "machine", return_value="arm64"), \
                  mock.patch.object(shutil, "disk_usage", return_value=SimpleNamespace(free=20 * 1024**3)):
                 result = driver.collect(request_raw, Q.blob(request_raw))
+            if alias_case is not None:
+                archive = {"schemaVersion": 1, "kind": "I4R01CollectorAncestorAliasRegressionV1",
+                    "scope": "NamedAP2AncestorIdentityDouble_GenuinePredicateAndCollector_NoPhysicalQualification",
+                    "case": dict(alias_case), "expectedResult": "Rejected", "actualResult": result["result"],
+                    "requestOriginal": original(request_raw), "observationOriginal": original(Q.canonical(result)),
+                    "fixtureSourceOriginals": {"collector": original(driver_fixture), "observer": original(leaf_fixture),
+                                               "ap5": original(ap5_fixture)},
+                    "productionSourcePins": {name: {key: value for key, value in original((HERE / name).read_bytes()).items()
+                                                       if key != "utf8"}
+                        for name in ("d5b_readonly_qualification_v1.py", "d5b_qualification_observations_v1.py",
+                                     "test_d5b_readonly_qualification_v1.py")},
+                    "retainedPhysicalComparatorGitBlob": helpers["ap2"][1],
+                    "genuineAP2SeparateUsed": True, "directoryIdentitySubstitution": alias_reads,
+                    "actualDistinctEndpointIdentities": {role: [histories[role].stat().st_dev, histories[role].stat().st_ino]
+                                                          for role in Q.HISTORY},
+                    "locationCalls": location_calls, "hostMetadataCalls": host_calls, "fileRefQueries": trace.queries,
+                    "filesystemInventoryUnchanged": before == inventory(),
+                    "filesystemInventoryBeforeSha256": hashlib.sha256(Q.canonical(before)).hexdigest(),
+                    "candidateAbsent": list(parent.iterdir()) == [],
+                    "substitutions": ["private installed observer/collector bind a disposable original-S commit",
+                        "private AP5 uses real temporary file remotes for requested HTTPS",
+                        "host platform, fixed metadata tools and free-space outcomes are synthetic",
+                        "only AP2 _directory's alias-parent identity is modeled in the selected outer/inner pass; its _separate implementation is unchanged",
+                        "actual Linux directories are disjoint; no case-insensitive Mac volume is claimed"]}
+                _R01_COLLECTOR_ARCHIVES.append(json.dumps(archive, sort_keys=True, separators=(",", ":"), allow_nan=False))
+                self.assertEqual(result["result"], "Rejected", json.dumps(result, sort_keys=True)[-12000:])
+                self.assertEqual(result["authority"], Q.closed())
+                expected = (["Rejected", "NotRun", "NotRun", "NotRun"] if alias_case["outer"] == "locationsBefore"
+                            else ["Observed", "Observed", "Observed", "Rejected"])
+                self.assertEqual([result["stages"][stage]["status"] for stage in driver.STAGES], expected)
+                self.assertEqual(location_calls, ["locationsBefore"] if alias_case["outer"] == "locationsBefore"
+                                 else ["locationsBefore", "locationsAfter"])
+                self.assertEqual(len(host_calls), 0 if alias_case["outer"] == "locationsBefore" else 8)
+                self.assertEqual(len(trace.queries), 0 if alias_case["outer"] == "locationsBefore" else 10)
+                self.assertTrue(alias_reads)
+                failed = result["stages"][alias_case["outer"]]["report"]
+                self.assertEqual((failed["result"], failed["operation"]), ("Rejected", "locations"))
+                self.assertIn("b1Oneuse12", failed["reason"])
+                self.assertIn("b1NativeHostRaw", failed["reason"])
+                self.assertIn(alias_case["inner"], failed["reason"])
+                attempted = {"before"} if alias_case["inner"] == "before" else {"before", "after"}
+                self.assertEqual(set(failed["namespaceSamples"]), attempted)
+                self.assertEqual(set(failed["locationSamples"]), attempted)
+                self.assertEqual(set(failed["originalSSamples"]), set() if alias_case["inner"] == "before" else {"before"})
+                self.assertNotIn("retainedV2CustodyObservation", failed["locationSamples"][alias_case["inner"]])
+                self.assertNotIn("namespaceObservation", failed)
+                self.assertTrue(failed["importStateRestored"])
+                self.assertEqual(result["namespaceObservation"],
+                    failed["namespaceSamples"]["before"] if alias_case["outer"] == "locationsBefore" else
+                    result["stages"]["locationsBefore"]["report"]["namespaceObservation"])
+                self.assertEqual(before, inventory())
+                self.assertEqual(list(parent.iterdir()), [])
+                return
             self.assertEqual(result["result"], "Collected", json.dumps(result, sort_keys=True)[-12000:])
             self.assertEqual(result["authority"], Q.closed())
             self.assertEqual(len(trace.queries), 10)
@@ -917,3 +1034,5 @@ if __name__ == "__main__":
             print("I4_COLLECTOR_FIXTURE_V1 " + _ARCHIVE, flush=True)
         if _WHOLE_ARCHIVE is not None:
             print("I4_WHOLE_COLLECTOR_V1 " + _WHOLE_ARCHIVE, flush=True)
+        for archive in _R01_COLLECTOR_ARCHIVES:
+            print("I4_R01_COLLECTOR_B1_ANCESTOR_V1 " + archive, flush=True)

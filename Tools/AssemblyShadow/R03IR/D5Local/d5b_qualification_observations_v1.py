@@ -353,6 +353,7 @@ def observe_locations(request: dict) -> dict:
             checked = _request(request, modules)
             progress["requestValidated"] = True
             proposal, locations = _proposal(checked, modules), checked["locations"]
+            b1_children = ("b1Oneuse12", "b1NativeHostRaw", "b1B2HostRaw", "b1Preflight")
             for stage in ("before", "after"):
                 progress["namespaceSamples"][stage] = _namespace(
                     modules["ap2"], locations, checked["candidateBasename"])
@@ -360,6 +361,13 @@ def observe_locations(request: dict) -> dict:
                       "Candidate collision; read-only reconciliation is a separate operation")
                 progress["locationSamples"][stage] = modules["ap5"]._observe_locations(
                     modules["ap2"], proposal, modules["ap5"]._identities(proposal))
+                for index, left in enumerate(b1_children):
+                    for right in b1_children[index + 1:]:
+                        _need(modules["ap2"]._separate(
+                            Path(locations["historicalRoots"][left]),
+                            Path(locations["historicalRoots"][right])),
+                            "Historical B1 child roles overlap or alias during " + stage +
+                            ": " + left + ", " + right)
                 custody = modules["receipt"].check_custody(
                     Path(locations["workspace"]),
                     {role: Path(path) for role, path in locations["historicalRoots"].items()},
