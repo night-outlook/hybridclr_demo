@@ -1,0 +1,600 @@
+{
+  "acceptedBase": "f62c7c467574d2fb3d6222a64f88cd98a02d0d0c",
+  "files": [
+    {
+      "bytes": 14776,
+      "gitBlob": "db525cef4208f4d4fdd89c96720ff8a9cd49d5fc",
+      "mode": "100644",
+      "path": ".github/workflows/r03-b2-d5b-local-admission-source-host.yml",
+      "sha256": "b7d52fb3717b8aa2ab0dc0214efcb61392746b093153a524ed8763935f899edd"
+    },
+    {
+      "bytes": 13215,
+      "gitBlob": "dfedc2a0ca944008b7299f3c10147bfc5f85071b",
+      "mode": "100644",
+      "path": ".github/workflows/r03-b2-d5b-successor-source-host.yml",
+      "sha256": "f96490c974e407e027e6d10a6a6d6dd71f30d9f5292202bb08dcc8fcdaaffb00"
+    },
+    {
+      "bytes": 4220,
+      "gitBlob": "5cfcb588ebee7cd708b49c81d8d043951a453876",
+      "mode": "100644",
+      "path": ".github/workflows/r03-d5b-controller-source-host.yml",
+      "sha256": "bceeba6113257aa6dd5e896d9b175d6db937d74910617fa85d136c510d9c70ee"
+    },
+    {
+      "bytes": 3685,
+      "gitBlob": "e3ce6cf29b42982ff3e265c7589c9cb1be0ee973",
+      "mode": "100644",
+      "path": ".github/workflows/r03-d5b-executable-runner-source-host.yml",
+      "sha256": "1cf4047ffc397fa4b2254bbf648ce65cef0fed7ab1573d688deeec358745c7f5"
+    },
+    {
+      "bytes": 75919,
+      "gitBlob": "105131f710a561e00582b36742d54f8b3ff23bb0",
+      "mode": "100644",
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_PLAN_AUTHORITY_CONTRACT_AP8_INDEPENDENT_REVIEW_2026-11-30.md",
+      "sha256": "e127bc41d9072e85a9e5b449de4d1dc0249c91a14701f7d0f9fa733fcb9a6cc2"
+    },
+    {
+      "bytes": 5565,
+      "gitBlob": "e15bdbff02de2dbb7adef42c39f363fe2d1f3b37",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5a_candidate_v1.json",
+      "sha256": "fcdb54e04355bec27486b633365aa4efef007307d1a818470dd913c6f8a9f615"
+    },
+    {
+      "bytes": 7919,
+      "gitBlob": "dbdfd51b85b1a8dfc9caedd9916842e1b0d042fc",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5a_fixture_registry_v1.json",
+      "sha256": "e70c95f598a9c6b8a33b0fb3a458d7161b2132e4c45ae035833db61f6332f923"
+    },
+    {
+      "bytes": 17873,
+      "gitBlob": "8e1fa91c8fe3158c7095dab2116f95af80fd1e00",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5a_source_gate.py",
+      "sha256": "7bcc6b0d3ff4714a714872b00ee9346edbb32570601d7429d45d4bfa816b9057"
+    },
+    {
+      "bytes": 17119,
+      "gitBlob": "185c1bd6603a8c43e4222d30ed8bb057ab94824a",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_custody_authority.py",
+      "sha256": "894033f67daf6663b6bc057ebda804dd5e8c7bf8c4fd376f21de338fc77077da"
+    },
+    {
+      "bytes": 2914,
+      "gitBlob": "202c7847e4ae741902162391a4e4bd7a66e33c2c",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_preparation_v1.json",
+      "sha256": "006f227ff45999f13b3efb7e2dd7cb79cf4aa3009ac5195123515b9f18bdbed9"
+    },
+    {
+      "bytes": 17360,
+      "gitBlob": "81e7c3a2eaccb77bff2515c91b173558e4eeba2f",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight.py",
+      "sha256": "de00a8b3fbdfd772bb5d932df9c55963b0616cefd2b6cd36a2accb2e370d8797"
+    },
+    {
+      "bytes": 5123,
+      "gitBlob": "9956ea49656dc8337f9ab177c40faf29ea20c397",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Admission/d5b_rr5_source_preflight_v1.json",
+      "sha256": "cf4370bb5cbe34d345491c9e5f4e52ec5fdab9889798f6152e413e2d6d45dcd7"
+    },
+    {
+      "bytes": 11232,
+      "gitBlob": "5fae18301dd96fda27cac9657968659cfd735a12",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Admission/test_d5a_source_gate.py",
+      "sha256": "00c8b8b05df32f9625643a66566f92cfd6b44160638b5192b0738092c79da2c2"
+    },
+    {
+      "bytes": 16832,
+      "gitBlob": "d89da965d336ddc50e906036deecc5d8a18f5e46",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Admission/test_d5b_custody_authority.py",
+      "sha256": "8a82f95bea79d675241499bef08b1399b7dc9b21a4ed55d2c0a7f3cadb458254"
+    },
+    {
+      "bytes": 17295,
+      "gitBlob": "d5e8ca47861470db84d7a46221b2d340bfc602aa",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Admission/test_d5b_rr5_source_preflight.py",
+      "sha256": "03815882f8fad8e558923687fa978ecd836a67dddc68f9efd2762ff516d06b9c"
+    },
+    {
+      "bytes": 39896,
+      "gitBlob": "d66f7ea83a1b9188741ada99051d28bcd60b8573",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/Fixtures/d5b_executable_admission_i1_golden.json",
+      "sha256": "54759bc6aea5416f44d06c9ddd984a53db90c77ea68d754a49e053f36917fb20"
+    },
+    {
+      "bytes": 22533,
+      "gitBlob": "ecf36a7a51f1750c6e8425ee79e9ac8938102b54",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_activation_publication.py",
+      "sha256": "a2a7260a4c8a0d72f2e37e50ba13fb18a191bb7634c0f2533e8d6da9beddfe09"
+    },
+    {
+      "bytes": 12088,
+      "gitBlob": "33a83a6a1f836e30db7783afd3bd7b25aae08b5d",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_activation_publication_v2.py",
+      "sha256": "22967fc17930bb592f511fb2c6f546f83538acc9210d5191b5f9b9a2458fc2dc"
+    },
+    {
+      "bytes": 55919,
+      "gitBlob": "a9a25327b08d105811f95e666082be16d57dfd06",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_authority_controller_v4.py",
+      "sha256": "2958a0cb001502abe99cff0a83dff58e6db0b121f2de2a78753fd0b95671039a"
+    },
+    {
+      "bytes": 617,
+      "gitBlob": "ea144daf2e3c08f4cde91ef03914633d1b47c464",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_closed_authority_v3.py",
+      "sha256": "d5d280f4c8baf5ff707f7bb86ab70b415ce9fa8442a40a8e2c80c1bf02878c27"
+    },
+    {
+      "bytes": 7099,
+      "gitBlob": "71bc4a559aabd822dbeae7b122609c8ec8193d64",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_controller_client_v4.py",
+      "sha256": "0025dac05512d5d0840af5f127877f631978de5ff921b308d81d7ac48cd16ae5"
+    },
+    {
+      "bytes": 49021,
+      "gitBlob": "c73d140bd0299c0e1b8243374c14c053ee875327",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_executable_admission_contract.py",
+      "sha256": "07bc0af0457c47c5ebedd349f0e78a52119eb8da9509da89079202213856ca82"
+    },
+    {
+      "bytes": 16359,
+      "gitBlob": "44844c7d4da1f97b41ce03635f5d7f864e3d9bc0",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_executable_identity_configuration_v3.py",
+      "sha256": "695e196fcf109152fbe23b81909ccbedac4e28e610b90288eb7f71ebd35d4378"
+    },
+    {
+      "bytes": 11041,
+      "gitBlob": "9e7996e5e7bcf00729d98ec51eb975e9019f6105",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_executable_publication_v3.py",
+      "sha256": "461dc20fd7d043c7e9193a6d4bc17d06c436f06b577441fe5625ee96ff7fb8a3"
+    },
+    {
+      "bytes": 12912,
+      "gitBlob": "ebfd1febe34b2f7fb951f222ca1b725642321ba4",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_executable_publication_v4.py",
+      "sha256": "df20878d65ccfe28c1f347549af57f7d8c4cc6a2651242b341fdd6417a8c4a9b"
+    },
+    {
+      "bytes": 25854,
+      "gitBlob": "ab4e9cbf796d4ab91602a14a9294d3773e75879c",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_five_identity.py",
+      "sha256": "b5385066406e9267430759a29b0c1a94f2fe96b516572ea42581d59c293a34ea"
+    },
+    {
+      "bytes": 28988,
+      "gitBlob": "a92b754d437a1b90386004c6f096fa7cba10c676",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_i3_fixture.py",
+      "sha256": "816940d4b8f33cd33f6852829f030597a5c7b4a8f3c673db46ab18cc3a7c6b5b"
+    },
+    {
+      "bytes": 19497,
+      "gitBlob": "6965ba4a09c13a87efcaba7268e6bc636db2fca4",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_identity_configuration.py",
+      "sha256": "741a58ed84ff6f0eb2dc080cf7944046b396a2e8c6aae18656eb8ee2df97f304"
+    },
+    {
+      "bytes": 26158,
+      "gitBlob": "1f21f5dc12f6c7390f071926e9069efaba1e763a",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_identity_configuration_v2.py",
+      "sha256": "f8454fc0c9b9304b320fc468eff4218ad3ef13dadd4e7f7a7114a7e48284659a"
+    },
+    {
+      "bytes": 50512,
+      "gitBlob": "99746fe64976da313cbd0e1625f0fcc5a67bca62",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission.py",
+      "sha256": "0c84aed04306e5c1161dfd114cd00c9766cb5fc4af35a9d000dfec077a9feb60"
+    },
+    {
+      "bytes": 2948,
+      "gitBlob": "5c0ab7a6d788ebd5adf57f1fddc567ba700632e9",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_plan_v1.json",
+      "sha256": "5f9b95430d5f163b24aa6bca222ac7fffe54835e110bad21bbb60f8fc48068d5"
+    },
+    {
+      "bytes": 93070,
+      "gitBlob": "443ce5c9662a478797637f0913900b565e329c1d",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_v2.py",
+      "sha256": "3f88c4ad0e2d7d1dd8bd68425f83287543d0879657634cbff556907d77128f5c"
+    },
+    {
+      "bytes": 3122,
+      "gitBlob": "5137dc0426b0c482784fdb88fad0998f018c420d",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_v3.py",
+      "sha256": "9092e25de79d0cda9242e8e42d0e59295ecc4f775b21b5412f2a9741bb289dd7"
+    },
+    {
+      "bytes": 17407,
+      "gitBlob": "f1a7ec55dab00f1ed7de9f17b05c8e4cbaff6490",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_local_admission_v4.py",
+      "sha256": "640a71851413d81e73340971f2d4d648fd96a904d1f38a42b8d80c9a48e6481d"
+    },
+    {
+      "bytes": 5741,
+      "gitBlob": "82c1832dad544f33f7213ffef371e1b2999a5dcc",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_adapter_v1.json",
+      "sha256": "3ffe5eb2450c0f574e09e75cc69e81bb191596c9dafef5158e198396c901fb6d"
+    },
+    {
+      "bytes": 9581,
+      "gitBlob": "109b79368e6a4924e1f2c4bd70e8e35112c0b2eb",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_adapter_v2.json",
+      "sha256": "5d503e64bc0cf04e67ee2bdefd18cc3ae24a66bcdcebf7114b2191ee7f456ad8"
+    },
+    {
+      "bytes": 28900,
+      "gitBlob": "26dc13684c3a2cb44a67f28b306ba56f9ef7361c",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_contract.py",
+      "sha256": "b96066e329dcaf1914dd508e41726657909c6933abf3b83c78978202d861fc09"
+    },
+    {
+      "bytes": 33253,
+      "gitBlob": "8d19e67aaff8896cd98af4e5102fc2c265b83fd0",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_plan_authority_contract_v2.py",
+      "sha256": "1bfab8ecd01bc3daea42e23112310950dab3f0f498f0c701be1204fd66654d81"
+    },
+    {
+      "bytes": 25460,
+      "gitBlob": "a075b2f43b8d49ef81c168a86791c9c7043416cb",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_post_configuration_identity.py",
+      "sha256": "7ee5072d2ac2a676a937041c607f82acba9e7eae741caa3231675bcd3c8a6eaf"
+    },
+    {
+      "bytes": 8974,
+      "gitBlob": "875e67abedddfd5c511eb79a79d7217b85b0a384",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_post_configuration_identity_v2.py",
+      "sha256": "4429a5d17eb1c0ab80cb83d7293203aa94929d50e25d1f52d3a7a336ecdfa1f9"
+    },
+    {
+      "bytes": 30031,
+      "gitBlob": "2535bc14c31f1ff2d73fdb8c7be1d7dab605d990",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_runner_closure.py",
+      "sha256": "cabae97c578ee670a98c4e967d58e1b1e17785f9df4bbb68e39f58d1a347a913"
+    },
+    {
+      "bytes": 19931,
+      "gitBlob": "3849a1a24e0d8c315e2b2aac08cd9bf0327bd1e1",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_runner_closure_v2.py",
+      "sha256": "d251046033d8865c3030697831a32bd7fa70f1dfe52fe287e8f925ea2fcd6eae"
+    },
+    {
+      "bytes": 13987,
+      "gitBlob": "7571a9d97111bf978cc8f2ca5ce10493a607385d",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_runner_closure_v3.py",
+      "sha256": "23bddd874ca3a44b7132419d3e8283ba70a785dcebd11b28259c77063cc3e7f7"
+    },
+    {
+      "bytes": 18268,
+      "gitBlob": "5263742017950a28bd9750eeeaefe50df4f4fa49",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_runner_configuration.py",
+      "sha256": "96aaa7e172d94613e3a974e17187529091498e008959b1c75a318bfc10e86682"
+    },
+    {
+      "bytes": 21287,
+      "gitBlob": "6f649bcecb7c4edd8e8cc0c7556aa627215b648c",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_runner_configuration_v2.py",
+      "sha256": "1f1bcc83dd1ce65b6e8da1b75c8195880a5acb51b564a2cfc10bc41391080ab8"
+    },
+    {
+      "bytes": 20050,
+      "gitBlob": "22ad93598131a59b2d5c46174a45187aede848a6",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_runner_imports.py",
+      "sha256": "34022e6cd17af28420c165e7be80f94c56acd7846d1b782a4cf4b9acb59f981c"
+    },
+    {
+      "bytes": 25617,
+      "gitBlob": "f6272447c87a0ba834df6d4d7ab961dc64275d7f",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_runner_imports_v2.py",
+      "sha256": "a3e9aca2bd9e3d775f4849eaaa434bba35415740a30365962e275b1eec22346a"
+    },
+    {
+      "bytes": 51834,
+      "gitBlob": "951467838b6e03a0c4f806f2b218bcf72ac10ffd",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/d5b_trusted_bootstrap_v4.py",
+      "sha256": "b1974dcf80da273c7d79c53667b6bb05df2c0a4fac02143422f9b410bdeacab2"
+    },
+    {
+      "bytes": 48874,
+      "gitBlob": "804c0f0d973978e395263147c764dc09c57c341c",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/integration_d5b_controller_writer_v4.py",
+      "sha256": "f24809033ebf8a3f752e1e768cbd570a2344f0b408190d3e2d9baf1d464da72e"
+    },
+    {
+      "bytes": 17817,
+      "gitBlob": "d7ee64a72e95d2688c28f1b7acb471e4c2508cd0",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/integration_d5b_executable_identity_configuration_v3.py",
+      "sha256": "9058b09bf7f2c3028e6df7e32a6dfa706e6268dba8ee5dc8539b9b741d1d2eba"
+    },
+    {
+      "bytes": 11500,
+      "gitBlob": "0119bb0bd4d471f456fd400a3f46abdf78d69810",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/integration_d5b_identity_configuration.py",
+      "sha256": "41a28ddf784f3d1ef7da47578245e912727f3f11e6aeb819d0458c5407a4d6e3"
+    },
+    {
+      "bytes": 18840,
+      "gitBlob": "f24f0e7ba697166cae01f3873b381785a4d71bb7",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/integration_d5b_identity_configuration_v2.py",
+      "sha256": "6e3a5176f277387d493f8e55cf5bce879924332fc328c7abab919d1486249547"
+    },
+    {
+      "bytes": 31138,
+      "gitBlob": "228f0a1d9531ce3ca0ef6a1790937d0775ac0b75",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/integration_d5b_post_configuration_identity.py",
+      "sha256": "3a78e56f83b8d727180378fab508df815f960dfce664880ac87c8f0a4f93ef73"
+    },
+    {
+      "bytes": 5754,
+      "gitBlob": "9482fa597ab6d939174d4e0364e9e4939fc4d47a",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/integration_d5b_post_configuration_identity_v2.py",
+      "sha256": "fc638794a117aed05d0b5e9e4a1fbf37cf836157bf89a2c06f59488fc338c2e8"
+    },
+    {
+      "bytes": 460,
+      "gitBlob": "519e6a4a8a11e3c821adb02fe1bf9e9d5b685b39",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/run_d5_local.py",
+      "sha256": "158c3ccfaf334ad108487571347257df3f4581ecf1ce74e726827f0a98c5db08"
+    },
+    {
+      "bytes": 517,
+      "gitBlob": "a84d459bd183fdd3b4100ed34103c23d5628cd13",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/run_d5_local_v2.py",
+      "sha256": "c98aefb6bc3f675a14af2904567f1d135b63b490af1bbd5673e891e1fbf4c7c6"
+    },
+    {
+      "bytes": 977,
+      "gitBlob": "8d43d7bb45d6a9d91b5636e22a620de85cfd1483",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/run_d5_local_v3.py",
+      "sha256": "4b3f7a84ba0a218cb9a4f9b6ccfc5e25bf37f4d5b2be0dfb68bc6679a0f11816"
+    },
+    {
+      "bytes": 1013,
+      "gitBlob": "4d813136c0177a812056140c1f06325816fd9ebd",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/run_d5_local_v4.py",
+      "sha256": "6208ca1aad849e22dc296eb98f220a864a3678cb39cbb69bc2bb5b7ed8995451"
+    },
+    {
+      "bytes": 38488,
+      "gitBlob": "ef0b562951afd5deb49528e5b8acf013a015eadb",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_activation_publication.py",
+      "sha256": "c50db5031b0e450b25267e4fb4e1fee2bb4d881756a8c93e632540d136d3113a"
+    },
+    {
+      "bytes": 22802,
+      "gitBlob": "6880d6676b1f2400bdfdec9994da0fa62afadbb3",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_activation_publication_v2.py",
+      "sha256": "d6e2f41ab15da7820795a2f4b1e9492cf0d7262d61527adc7d626fc397e242f0"
+    },
+    {
+      "bytes": 50333,
+      "gitBlob": "e643be347f26abd203889623d32a9d478769781a",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_authority_controller_v4.py",
+      "sha256": "af9d688cc6d87eded587bb334002b0e8a041b3a38f3d377fbf0486c809b15338"
+    },
+    {
+      "bytes": 10939,
+      "gitBlob": "3871e766d216d0a1fef480dd715a9ee856b7650f",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_controller_client_v4.py",
+      "sha256": "9e2ac5eaf852b50964ab20344493f30bfeb345fa7ab3d96ad7214e593a61ab16"
+    },
+    {
+      "bytes": 102320,
+      "gitBlob": "52a93d82518f9848ead70c8ed484a6943a203643",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_admission_contract.py",
+      "sha256": "14c6b9ee2b13fa3c1813b34763e400e9b8dc5c59bdae002e6bac457298428182"
+    },
+    {
+      "bytes": 12230,
+      "gitBlob": "6d9422d337434efb8e7ab22735e46f351f3ce3e4",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_publication_v3.py",
+      "sha256": "f94f523d579cdf76db2405036a8072f866743ebdaf40a8b17734de89ecd236cd"
+    },
+    {
+      "bytes": 16956,
+      "gitBlob": "9fa2a22cf832fa6a8ebc85c83034f27ea70f0b84",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_executable_publication_v4.py",
+      "sha256": "c3afe4f3c4fc2a436333d43836a9d2d7550efa086fb6846ebf1b9f8ccbb69023"
+    },
+    {
+      "bytes": 54685,
+      "gitBlob": "28945bc7bd29ac5404996f2c40cf81e2600917f4",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_five_identity.py",
+      "sha256": "1d84455a61a6191d33c1f75762e6ab5a4d4593784a8a67e46867b2051ca1ceca"
+    },
+    {
+      "bytes": 42941,
+      "gitBlob": "53f13c578795e1b1fd304f4a6b034848ea45f2d5",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_identity_configuration.py",
+      "sha256": "d3bbf3d2c13e10c70e460050d589a6efcec659e6e04730b1ca256fc4a91dc872"
+    },
+    {
+      "bytes": 21962,
+      "gitBlob": "d689df45a7e3ba7e66a6af1249f0c54858261fb1",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_identity_configuration_v2.py",
+      "sha256": "5051d17226fed61634b354e51d4bac77391b3fa485eb758798fea82e341a3b2b"
+    },
+    {
+      "bytes": 85467,
+      "gitBlob": "06aaf4f3ef4df3cc7306fe8d83d56f35ce1e0e0c",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission.py",
+      "sha256": "91ef72a19d33e1259aefde0d0bf3efeec2cb265b1f7c10c4d0f12fabbd44007a"
+    },
+    {
+      "bytes": 163551,
+      "gitBlob": "19c87b1b83b118616e6370b2657f23162131e8e3",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v2.py",
+      "sha256": "ee7ef3704e9eca074e6f8b4599d2fb884d14acef6907636175be8305b8dbceec"
+    },
+    {
+      "bytes": 33620,
+      "gitBlob": "f1adecc7e5e172c099685b8921213ab0d48edb26",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_local_admission_v4.py",
+      "sha256": "b924fcdaf52fa18e5753478be06527e63e95e5b7b612364364c8d1d0f3fc124e"
+    },
+    {
+      "bytes": 47154,
+      "gitBlob": "1acdbac75f19969e1c112aefd5ee2d5263601d50",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract.py",
+      "sha256": "cfd8a58f414272b18a286e94666a030637e9ce3aefbfaa7f0dbb364c23bb1282"
+    },
+    {
+      "bytes": 76857,
+      "gitBlob": "add5793ff9dff95a0a7525425e0097ccea2f910e",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_plan_authority_contract_v2.py",
+      "sha256": "5bb6a852fc7eaf6edb5156cb7c462c63efc70fe184ff88980ad4fa97c4baa798"
+    },
+    {
+      "bytes": 57840,
+      "gitBlob": "8f52060a0bbc3cbdfebe00e9fbbc8241f59c082b",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_post_configuration_identity.py",
+      "sha256": "31abbfa531599d767ee21758640ad8db3bb694eed9f4627f69d5e2eb8238a375"
+    },
+    {
+      "bytes": 13051,
+      "gitBlob": "799519a97bf02a568654c788134d1679a86a8263",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_post_configuration_identity_v2.py",
+      "sha256": "f161ae870094ee7cab9686a17f586c96c2dde58640609ba73ee67d6f6197a2aa"
+    },
+    {
+      "bytes": 42800,
+      "gitBlob": "ed503a5d5eeeeff07a2e5c11be38bf7aba6b5976",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_runner_closure.py",
+      "sha256": "e839732c5a280720022f319cd812787f7c8ef7a8e029ada665e253f313a15763"
+    },
+    {
+      "bytes": 22752,
+      "gitBlob": "a33b264581b7521567718fe9c22a022d4b2d02ab",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_runner_closure_v2.py",
+      "sha256": "eb7ef48adc3bbe09cd46a231bd70e96f251d1cf6a0285bee2db0d202476257aa"
+    },
+    {
+      "bytes": 8289,
+      "gitBlob": "cfe60625ff4a84c209162b3808d8773ab7a1d0ce",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_runner_closure_v3.py",
+      "sha256": "5488ae80d7755ce3fea889c314ad434147ae6e8c28dc2987b0c65c3fa803c619"
+    },
+    {
+      "bytes": 49154,
+      "gitBlob": "595ba10093825d4d1c3940587ede8aa66bc6ac83",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_runner_configuration.py",
+      "sha256": "d38fc9d0f2e1cf0d5da52a041d9f1e552f7abd3628cf0fa17e21b64fad200798"
+    },
+    {
+      "bytes": 24857,
+      "gitBlob": "5fe5da207d4f51fee02a7e9852a10c0e4f2f4d80",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_runner_configuration_v2.py",
+      "sha256": "fd5aa578c3fc5f14ff0680a5f32ec5ebf74e61439dc83e9a1349d2f7ba5edc5b"
+    },
+    {
+      "bytes": 40342,
+      "gitBlob": "86840e72285b99ea885469390b66c42d1f3d681f",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_runner_imports.py",
+      "sha256": "62c2f53f9425d7c7b2780c7e848cb4d6243b65b0bed9b6292c2cf2b0ec8c4192"
+    },
+    {
+      "bytes": 19498,
+      "gitBlob": "b8080acbcac5aaf63034d2f2ac6fb95081033959",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_runner_imports_v2.py",
+      "sha256": "83becfa0127decae2be81a668e2d3bc52adfa0846743d13499d72ce190dfc1d1"
+    },
+    {
+      "bytes": 22085,
+      "gitBlob": "053ea29b93541f2020440937b1d3fe892cdeb6fa",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/test_d5b_trusted_bootstrap_v4.py",
+      "sha256": "e3968096c16ddc0abf97ff1b7c3de59fb388a76256326fc004f8b1201dc1cae3"
+    },
+    {
+      "bytes": 3308,
+      "gitBlob": "66b2e83f8cab4debb71af36d4bcd5eecd80b5629",
+      "mode": "100644",
+      "path": "Tools/AssemblyShadow/R03IR/D5Probe/d5c10_link_source_pinset_v1.json",
+      "sha256": "2a17ef767c6567d9566c96ca29e4d5e83031f90a5b897d186e4b3f12b0c30674"
+    }
+  ],
+  "kind": "I4RetainedConnectorInputCatalog",
+  "originalSourceCommit": "522528f1346cbd0b6d4ca20a03078f14c879cfeb",
+  "originalSourceTree": "d1415485cd49eade57c6dcaeb961b8e636bc3655",
+  "repository": "night-outlook/hybridclr_demo",
+  "schemaVersion": 1,
+  "scope": "The 84 previously captured source/workflow/fixture inputs; not a full repository tree. I3 evidence and independent-review successors changed Docs only. All these inputs retain exact bytes in I4.",
+  "transport": "GitHub Connector; local copies are verification staging only"
+}

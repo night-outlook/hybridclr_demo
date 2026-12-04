@@ -1,0 +1,87 @@
+name: R03 D5-B I4 read-only qualification source-host fixtures
+on:
+  push:
+    branches: [codex/assembly-shadow-r01b-h1]
+    paths:
+      - 'Tools/AssemblyShadow/R03IR/D5Local/**'
+      - 'Tools/AssemblyShadow/R03IR/D5Admission/**'
+      - '.github/workflows/r03-d5b-qualification-source-host.yml'
+      - 'Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I4_READONLY_QUALIFICATION_2026-12-03/RETAINED_INPUTS.json'
+permissions:
+  contents: read
+jobs:
+  readonly-qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: _demo
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/workflows/
+            Tools/AssemblyShadow/R03IR/D5Local/
+            Tools/AssemblyShadow/R03IR/D5Admission/
+            Tools/AssemblyShadow/R03IR/D5Probe/d5c10_link_source_pinset_v1.json
+            Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_PLAN_AUTHORITY_CONTRACT_AP8_INDEPENDENT_REVIEW_2026-11-30.md
+            Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I4_READONLY_QUALIFICATION_2026-12-03/RETAINED_INPUTS.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Bind exact source and retained execution graph
+        working-directory: _demo
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD HEAD^{tree}
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
+          python3 -I -S -B - <<'PY'
+          import ast, hashlib, json
+          from pathlib import Path
+
+          packet = Path("Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I4_READONLY_QUALIFICATION_2026-12-03")
+          catalog_raw = (packet / "RETAINED_INPUTS.json").read_bytes()
+          catalog = json.loads(catalog_raw)
+          assert catalog["acceptedBase"] == "f62c7c467574d2fb3d6222a64f88cd98a02d0d0c"
+          assert len(catalog["files"]) == 84
+          checked = []
+          for row in catalog["files"]:
+              raw = Path(row["path"]).read_bytes()
+              actual = hashlib.sha1(b"blob %d\0" % len(raw) + raw).hexdigest()
+              assert actual == row["gitBlob"] and len(raw) == row["bytes"]
+              assert hashlib.sha256(raw).hexdigest() == row["sha256"]
+              checked.append({"path": row["path"], "gitBlob": actual})
+          source = Path("Tools/AssemblyShadow/R03IR/D5Local/d5b_trusted_bootstrap_v4.py").read_text()
+          nodes = {node.targets[0].id: node.value for node in ast.parse(source).body
+                   if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)}
+          counts = {"runtime": len(nodes["RUNTIME_FILES"].keys), "imports": len(nodes["IMPORTS"].elts),
+                    "dependencies": len(nodes["DEPENDENCIES"].elts)}
+          assert counts == {"runtime": 18, "imports": 19, "dependencies": 11}
+          for group in ("RUNTIME_FILES", "IMPORTS", "DEPENDENCIES"):
+              assert not any(isinstance(node, ast.Constant) and isinstance(node.value, str)
+                             and ("qualification" in node.value or "readonly" in node.value)
+                             for node in ast.walk(nodes[group]))
+          print("I4_RETAINED_INPUT_AUDIT_V1 " + json.dumps({"catalogGitBlob": hashlib.sha1(b"blob %d\0" % len(catalog_raw) + catalog_raw).hexdigest(),
+                  "checked": checked, "unchangedV4Graph": counts, "I4RuntimeDependencyAdded": False}, sort_keys=True))
+          PY
+      - name: Exercise supplied originals, target tools, five identities, receipts and fixed CLI
+        working-directory: _demo/Tools/AssemblyShadow/R03IR/D5Local
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -S -B test_d5b_qualification_evidence_v1.py -v
+          python3 -I -S -B test_d5b_qualification_host_v1.py -v
+          python3 -I -S -B test_d5b_qualification_observations_v1.py -v
+          python3 -I -S -B test_d5b_readonly_qualification_v1.py -v
+      - name: Verify exact source remained unchanged
+        if: always()
+        working-directory: _demo
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain=v1 --untracked-files=all)"
