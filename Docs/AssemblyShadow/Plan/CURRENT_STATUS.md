@@ -1,3 +1,15 @@
+# Current checkpoint — post-S4 increment 3 accepted at source scope
+
+**PassPostS4AuthorityControllerAndOneUseWriterSourceOnly.** Independent review accepts tested source `522528f1346cbd0b6d4ca20a03078f14c879cfeb`, tree `d1415485cd49eade57c6dcaeb961b8e636bc3655`, and verifies its documentation-only evidence child `e25e78163e2617fce217b5ed461c787f3faa929d`. No material finding remains within this source checkpoint. The complete prior records below are preserved as history; this is the current independent disposition.
+
+All ten integration originals reconcile, including the exact publication/record joins, failure stages, complete five-checkout observations and preserved predeath sidecar. Four issued scoped CI logs match their archives: 759 successful method executions across 720 distinct methods. The 95-method host run repeats I3 methods, giving 854 combined executions and the same 720 distinct methods. The four cancelled ancillary workflows remain excluded. The changed-plan after-mutation row remains pin-only.
+
+[Independent review](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I3_CONTROLLER_WRITER_2026-12-03/INDEPENDENT_REVIEW.md) · [Machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I3_CONTROLLER_WRITER_2026-12-03/INDEPENDENT_EVIDENCE.json) · [Recorded final verdict](../Handoff/LOCAL_VALIDATION.md#post-s4-increment-3-independent-source-verdict)
+
+Local execution remains `CLOSED_NO_LOCAL_EXECUTION`. Physical Mac paths, production HTTPS and custody remain unverified. Native, Unity and Player are `NotRun`; all 18 real Player cells retain `NoCoverage`. Production publication/grant/claim/dispatch/output counts remain zero; `D5BLocalExecution` and `D5LocalValidation` remain `NotAuthorized`; R03/H2/Human Review Gate flags remain false. Increment 4, qualification tooling and admission evidence, requires a separate user continuation to Primary Implementation.
+
+---
+
 # Current checkpoint — post-S4 increment 3, source-only independent review
 
 **December 3, 2026 (America/Los_Angeles). Primary verification completed; independent source acceptance is pending. `CLOSED_NO_LOCAL_EXECUTION` remains in force.**
