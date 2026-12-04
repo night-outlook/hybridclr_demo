@@ -6912,3 +6912,50 @@ All 15 archives match stored/compressed/decoded pins and all 11 final issued rec
 Witness aliases, concurrent release, startup transfer, workflow context and predeath evidence preservation are resolved within the submitted scope. Provider MAC keys are intentionally absent, so source validation and payload joins were inspected without recomputing signatures. The same-instance release result does not assert arbitrary concurrency support for all controller APIs. The bootstrap serializes its requests. Production providers, HTTPS/ref governance, witness restoration policy, real volume rules and continuous physical custody remain qualification work. RETURN_TO_WEB receives no new material return and remains unchanged; Primary-owned WEB_TO_LOCAL and existing packet evidence remain preserved.
 
 Reviewer project executions, test runs, CI dispatches, implementation edits and physical/Unity operations were zero. Physical Mac paths remain unverified. WEB_TO_LOCAL=CLOSED_NO_LOCAL_EXECUTION; D5BLocalExecution and D5LocalValidation remain NotAuthorized. Native, Unity and Player are NotRun; all 18 real Player cells retain NoCoverage. Production publication/grant/claim/dispatch/product-output counts remain zero. R03Accepted, H2Passed and ReadyForHumanReviewGate remain false. Increment 3 is accepted at source scope. Increment 4 requires a separate user continuation to Primary Implementation for qualification tooling and admission evidence; Local execution stays closed.
+
+---
+
+## 2026-12-04 — Post-S4 increment 4 independent source review: ReturnRequired
+
+**Final independent result: `ReturnRequired`.** I4 source acceptance is withheld for **I4-R01**, the missing physical ancestor-separation check between B1 child histories. Primary Implementation owns the bounded correction. This is the final result for the exact submitted T/M pair below; earlier accepted source-only checkpoints do not accept this I4 source.
+
+### Reviewed immutable state
+
+| Item | Exact identity |
+|---|---|
+| Accepted base | `f62c7c467574d2fb3d6222a64f88cd98a02d0d0c` |
+| Tested demo source | `ec37ebe69fd98d21fdf92c6b4b561e099c5c3f56` |
+| Tested source tree | `7a221e353fa7e5921369b1c39a517547586fff7f` |
+| Submitted documentation-only evidence child | `62c340c10d25e829572a1efa39e9ddd877cdd72f` |
+| Evidence tree | `eef4ac020ea78c790f414ac900caa8941bb6355e` |
+| `night-outlook/hybridclr` | `c3c232023724cbad565b85e9b2c3beea8ce2789a` |
+| `night-outlook/hybridclr_unity` | `948c0e3b4f8891481301770115e8ba4945eea6de` |
+| `night-outlook/il2cpp_plus` | `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3` |
+
+The branch is `codex/assembly-shadow-r01b-h1` for all four repositories. Recorded Mac paths remain `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/<repository basename>` and were not physically inspected. The later commit containing this review is a documentation-only child of the submitted evidence commit; its pushed identity is in the external final handoff. It does not become the tested source.
+
+Evidence packet: [INDEPENDENT_REVIEW.md](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I4_READONLY_QUALIFICATION_2026-12-03/INDEPENDENT_REVIEW.md) and [INDEPENDENT_EVIDENCE.json](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I4_READONLY_QUALIFICATION_2026-12-03/INDEPENDENT_EVIDENCE.json). The material return and exact source chain are in the appended **I4-R01** entry of [RETURN_TO_WEB.md](RETURN_TO_WEB.md).
+
+### Material result
+
+`d5b_qualification_observations_v1.py` at blob `032e7d99e1f976653141b9222829b7faa27c4dbd`, `observe_locations` lines 348–376, delegates B1 pair separation to retained V2 `check_custody`. That predicate compares lexical path equality/parents. AP5 checks six distinct historical endpoint identities but does not compare each B1 endpoint identity to the other B1 children's ancestor identities. The enclosing collector's stable-map checks do not add that comparison.
+
+A stable conditional model has `B1/Child=(device 1,inode 102)` and `B1/child/Nested=(1,103)`, with `B1/child=(1,102)`. All six history roots can have different identities, and every B1 child can lexically descend from B1, while one B1 role is physically beneath another. The existing source has no rejection of that condition and can report `Observed`/`Collected` if unrelated checks succeed. This is static source inference, not an executed test, an observed Mac state, or a current authority bypass.
+
+The defect violates the I4 point-in-time disjointness promise in IMPLEMENTATION line 49, OPERATOR_PROCEDURE line 42 and accepted M16. It is distinct from the deferred qualification of actual volume naming, continuous custody or production origin. The retained AP2 `_separate` helper already implements physical endpoint/ancestor comparison for other protected pairs. Primary can add the missing check in new I4 code for all six unordered B1 child pairs, retaining all 84 inherited inputs, and publish focused negative/positive and failure-stage evidence with updated new-module pins.
+
+### Verification completed without project execution
+
+Fresh Connector Git-object and complete tree inspection confirmed the sole-parent relationships, exactly twelve B→T additions and exactly sixty T→M Docs-only changes. All 96 source inputs, all 84 retained entries and the V4 graph reconcile. Both Local-owned record originals are unchanged across B/T/M; this reviewer only appends to them.
+
+All five scoped CI provider records and newly retrieved issued logs match T and the published originals. Exact source/workflow/log reconciliation gives I4 121, I3 105, I2 86, S4 253 and retained 315: **880 CI executions, 841 distinct methods**. The separate I4 host run is **121 methods**, producing **1,001 combined executions across the same 841 methods**. The 39 duplicate CI method identities and separate 334+42 instrumented subtest rows are accounted for. The ancillary B1 success and four cancelled ancillary workflows are excluded.
+
+All 29 archives, 2,065 distinct original byte sequences (5,860,166 bytes) and all 3,919 original-reference pointers were checked. Twenty-one I4 transcript records map to fifteen distinct originals; eleven fresh I3 receipts total 14,766,042 decoded bytes. Source, acyclic six-original joins, actual captured-leaf transformations, four collector stages, host and receipt scope, retained record/Git-tree relationships, 34 complete AP5 observations and the 32-case controller ledger reconcile within their stated fixture limits. Successful evidence integrity does not resolve the omitted B1 case.
+
+The first four internal RED findings still lack their exact old source original. The fifth acyclic RED source/test originals are present and pinned; none was executed. The inherited changed-plan after-mutation observation remains pin-only, with no reconstructed raw original promoted to evidence. Physical Mac, production HTTPS, origin/time/ref/custody qualifications and executable admission remain unverified.
+
+### Closed exit state and next owner
+
+`WEB_TO_LOCAL=CLOSED_NO_LOCAL_EXECUTION`; `D5BLocalExecution=NotAuthorized`; `D5LocalValidation=NotAuthorized`; `explicitUserLocalApproval=NotAuthorized`; `approvedEnvelopeGitBlob=null`; `independentlyReviewedExecutableAdmission=Pending`; `R03Accepted=false`; `H2Passed=false`; `ReadyForHumanReviewGate=false`. Claim, dispatch, write, native build, Player launch, production qualification and origin authentication remain false. Native, Unity and Player are `NotRun`; all eighteen real Player cells remain `NoCoverage`.
+
+No project import/execution, test rerun, CI dispatch, physical probe, Local fix, implementation edit or runtime operation was performed. Only published originals and reviewer-authored inert JSON/AST/hash/Git arithmetic were used. The review publishes its two packet files and append-only Local-owned records; Primary-owned handoff/source/evidence bytes remain untouched. **Stop at the source-review gate.** Primary must correct I4-R01, republish exact source/evidence and obtain independent rereview. No later milestone or physical operation follows from this disposition.

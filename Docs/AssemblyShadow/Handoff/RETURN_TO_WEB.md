@@ -3559,3 +3559,78 @@ For both fixes, a basis-stage rejection should show eight original-pin checks an
 Change only `basis.closure.transformation.literal` in the golden basis, then rebind the dependent records. For `"None"`, the basis Git blob is `9f6e6d4902c48f8e5ec470ae45b9e3e03fb07719`, SHA-256 is `105b2f174a987985a60c78b6024082aa04c7026c7363a6c7992560dbb30ec55e`, and the pin-map fingerprint is `a648d3eddfd1d9280495351141479a7dafbb3c631e158615d3b22cc32f3c59b8`. Independent static tracing yields eight pins, eight parses, three upstream completions, five record completions and closed authority. The machine evidence supplies every role pin for this example, the `if` and `__debug__` cases, and a genuine assignable `match` control. [Finding and progress](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_R06_R07_CORRECTION_2026-12-03/INDEPENDENT_REVIEW.md#i1-r08-assignment-target) · [Exact original pins](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I1_R06_R07_CORRECTION_2026-12-03/INDEPENDENT_EVIDENCE.json)
 
 Primary should reject hard Python keywords and `__debug__` specifically in the assignment-target field. Keep the genuine and alternate valid controls. The negative should stop during independent basis after eight pins and parses and before either completion list gains an entry. Publish corrected source, exact-source regression evidence and a fresh independent rereview request. Local execution is closed.
+
+---
+
+## 2026-12-04 — I4-R01: B1 child physical ancestor overlap — ReturnRequired
+
+**Returned to Primary Implementation. Final independent disposition: `ReturnRequired`.** Scope: post-S4 increment 4 read-only qualification tooling at tested demo source `ec37ebe69fd98d21fdf92c6b4b561e099c5c3f56`, tree `7a221e353fa7e5921369b1c39a517547586fff7f`; submitted evidence child `62c340c10d25e829572a1efa39e9ddd877cdd72f`, tree `eef4ac020ea78c790f414ac900caa8941bb6355e`. Accepted base is `f62c7c467574d2fb3d6222a64f88cd98a02d0d0c`.
+
+All four repositories use `codex/assembly-shadow-r01b-h1`. Sibling pins remain hybridclr `c3c232023724cbad565b85e9b2c3beea8ce2789a`, hybridclr_unity `948c0e3b4f8891481301770115e8ba4945eea6de` and il2cpp_plus `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3`. Recorded Mac paths under `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/` remain physically unverified.
+
+Review originals: [INDEPENDENT_REVIEW.md](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I4_READONLY_QUALIFICATION_2026-12-03/INDEPENDENT_REVIEW.md) and [INDEPENDENT_EVIDENCE.json](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I4_READONLY_QUALIFICATION_2026-12-03/INDEPENDENT_EVIDENCE.json). The structured finding contains full length/SHA-256/Git-blob identities, exact source excerpts, a conditional filesystem model, the source-layer trace, test coverage gap and separate peer adjudication. The observer subreview calls this `I4-M16-01`; the final review normalizes that same issue to **I4-R01**.
+
+### Required condition and exact source provenance
+
+The accepted M16 case includes historical aliases. I4 IMPLEMENTATION line 49 says the four B1 child histories are strict, pairwise-disjoint descendants of the B1 base. OPERATOR_PROCEDURE line 42 requires rejection of aliasing and overlapping physical identities. Relevant original Git blobs are IMPLEMENTATION `13041d923bcab4c4321e67c6ef178239d5666912`, OPERATOR_PROCEDURE `bfe1b8ae0c1554a4acab02b4d2fb81dc29d7e16f`, and accepted VERIFICATION_MATRIX `5003bfaa785b008024970b4a0d75e9257f556740`.
+
+Code paths below have prefix `Tools/AssemblyShadow/R03IR/D5Local/` and were read at exact T:
+
+| Source/symbol | Git blob | Source locations and behavior |
+|---|---|---|
+| `d5b_qualification_observations_v1.py` / `observe_locations` | `032e7d99e1f976653141b9222829b7faa27c4dbd` | Lines 348–376; calls AP5 then V2 custody checking for each sample, compares repeated maps. |
+| `d5b_local_admission_v2.py` / `separate`, `check_custody` | `443ce5c9662a478797637f0913900b565e329c1d` | Lines 502–503, 527–537; B1 pair predicate uses lexical equality and `Path.parents` only. |
+| `d5b_five_identity.py` / `_observe_locations` | `ab4e9cbf796d4ab91602a14a9294d3773e75879c` | Lines 182–194; six historical endpoint IDs must be distinct; physical checks otherwise concern checkouts and workspace/history. |
+| `d5b_runner_closure.py` / `_directory`, `_separate`, `_observe_locations` | `2535bc14c31f1ff2d73fdb8c7be1d7dab605d990` | Lines 94–114, 132–150; physical endpoint/ancestor comparator exists, but its calls do not compare B1 child pairs. |
+| `d5b_readonly_qualification_v1.py` / `_locations`, `collect` | `0cd2350587baa355b2c0298f65759a8242dcc06b` | Lines 244–269 and collection flow; returned paths/IDs and repeated observations are joined, without the missing B1 ancestor check. |
+
+The defect is in the new I4 composition's unqualified reliance on the retained lexical child-pair predicate. No retained helper modification was made by this reviewer. No copied or regenerated source body was used as an authoritative substitute for the exact fetched blobs.
+
+### Static counterexample and stages
+
+This is a **conditional source counterexample only**. No project code, filesystem probe, Mac operation or regression was executed. Assume a stable non-symlink case-insensitive directory tree whose resolution preserves the submitted spelling:
+
+| Role | Declared path | Device/inode |
+|---|---|---|
+| `originalS` | `/vol/history/OriginalS` | `(1,100)` |
+| `b1EvidenceBase` | `/vol/history/B1` | `(1,101)` |
+| `b1Oneuse12` | `/vol/history/B1/Child` | `(1,102)` |
+| `b1NativeHostRaw` | `/vol/history/B1/child/Nested` | `(1,103)` |
+| `b1B2HostRaw` | `/vol/history/B1/Other1` | `(1,104)` |
+| `b1Preflight` | `/vol/history/B1/Other2` | `(1,105)` |
+
+The ancestor `/vol/history/B1/child` has `(1,102)`, the same physical identity as `b1Oneuse12`. Therefore `b1NativeHostRaw` physically lies beneath that other B1 child role. Workspace `/vol/ws`, runner `/vol/runner` and evidence parent `/vol/evidence` can all be outside the histories, and original S can satisfy its independent exact Git/index/worktree checks.
+
+1. All path spellings are normalized absolute strings and have no symlinks. All four B1 child strings strictly descend from `/vol/history/B1`.
+2. The six historical root IDs are distinct, so AP5's history root-uniqueness predicate does not reject.
+3. V2's child-pair comparison sees `Child` and the ancestor string `child` as different POSIX path spellings. Neither submitted child path appears lexically in the other's parent list, so the pair predicate accepts them.
+4. The physical comparator is applied to runner/protected, evidence-parent/protected, checkout/checkout and workspace/history pairs. None of those pairs overlaps in this model; none is the missing B1 child pair.
+5. The actual overlap remains unchanged across every sample, so repeated identity/map equality also passes.
+
+**Current source consequence:** no rejection at `locationsBefore`'s initial or repeated custody observation; no missing comparison is added by the identities leaf or `locationsAfter`. If unrelated host and identity requirements succeed, the location leaf can return `Observed` and the whole collector `Collected`. Those are source-inferred possible outcomes, not captured reports from a reviewer run.
+
+**Required corrected boundary:** reject the overlapping pair during the initial location stage, before host and later identity/collection calls; preserve attempted/completed and partial observation evidence accurately. If the same condition first appears at a later sample, reject at that actual sample and retain prior observations without fabricating later completion.
+
+This condition is present at the observation point. Deferred proof of candidate-volume equivalence, continuous custody, namespace exclusion or production origin cannot supply the omitted comparison. AP2's existing `_separate` comment and implementation expressly compare identities for alias/case-folding cases. Its physical comparison would reject this model without a naming experiment or new production provider.
+
+### Existing evidence and coverage gap
+
+The observation suite source is blob `14976bbcf3a2aa55eb30182ce0c32d28c11ca3ba`; the collector suite source is `efa416c5f7219f5500d5ab3466be716faa78a075`. Existing history regressions cover identical lexical paths, an outside-base path, runner/evidence-parent overlap and symlinks. The two whole-collector originals use separate sibling B1 directories and explicit host/original-S/file-transport substitutions. They have decoded identities:
+
+| Whole-collector original | Git blob | SHA-256 |
+|---|---|---|
+| First distinct original | `427e7d59c35ff9c2cef3a6803eba9814d7056a84` | `de7c39d44081265792eaf8ed1c1977919b49edbf340e1035fe353a4544a40ed3` |
+| Second distinct original | `5422aee4d463a423e983bac3cfcbaf6857b5c1fb` | `fa4f0aecc85b6880d7a788475374dbc228f521efef63d426d6bfd92d7ca7cfc9` |
+
+These valid controls and all five successful CI groups remain valid evidence of the cases actually recorded. They provide no distinct-endpoint/aliased-ancestor negative. The five issued CI logs reconcile to 880 executions/841 distinct methods and the separate I4 host log to 121 methods; none was rerun. All 29 archives and original-reference checks reconcile. This is a new source finding, not a transcript mismatch or a claim that an existing test failed.
+
+### Bounded correction request to Primary
+
+1. Add physical endpoint/ancestor separation for **all six unordered pairs of the four B1 child roles** in I4-owned code. The retained AP2 `_separate` helper is suitable, or implement an equivalent bounded comparison. Keep each child's legitimate strict descent beneath the common B1 base. Preserve all 84 retained input bytes and the accepted V4 graph.
+2. Add an explicitly labeled deterministic alias/ancestor regression with distinct root IDs, meaningful role/order coverage and a disjoint positive control. Preserve exact rejection-stage and progress observations. Do not claim that a synthetic identity model qualifies a real Mac volume.
+3. Update the affected new module and collector literal pins, publish the corrected tested source, run only the source-host verification authorized to Primary, and archive original inputs/outcomes, affected failure observations and required CI receipts. Publish a documentation-only evidence child with exact parent/tree/file relationships.
+4. Request independent rereview with the corrected T/M tuple and the bounded I4-R01 evidence. Do not silently mark this return resolved from a source patch alone or reuse old test counts as execution evidence for changed source.
+
+The independent reviewer did not make the fix, run tests, dispatch CI or perform Local validation. This return asks Primary to handle implementation and its source-host evidence in its own continuation; it does not authorize any physical or runtime operation.
+
+`CLOSED_NO_LOCAL_EXECUTION` remains in force. `approvedEnvelopeGitBlob=null`; executable independent admission is `Pending`; explicit Local approval, D5B Local execution and D5 Local validation are `NotAuthorized`; R03, H2 and Human Review Gate acceptance remain false. Production ref/custody/time/origin controls, physical qualification and executable admission remain open. Native/Unity/Player are `NotRun`, with all eighteen real Player cells `NoCoverage`. Stop at the source-review gate pending correction and independent rereview.
