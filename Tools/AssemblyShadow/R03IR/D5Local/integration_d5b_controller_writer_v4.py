@@ -746,11 +746,14 @@ class ControllerWriterPinnedSources(unittest.TestCase):
         supervised = self.supervise_controller_after_mkdir()
         self.controller_supervision = supervised
         observed = supervised["predeathObservation"]
+        self.assertEqual(observed, json.loads(supervised["predeathSidecarOriginal"]["utf8"]))
         self.assertEqual(observed["kind"], "InProgressBootstrapObservation_NotReturnedResult")
         self.assertIs(observed["bootstrapReturned"], False)
         self.assertIs(observed["controlReplySentForCompletedInspection"], False)
         self.assertIs(observed["released"], True)
-        self.events, self.ref_calls = observed["genuineEvents"], observed["fileRefQueries"]
+        # Later restart/duplicate traces must not mutate the predeath projection.
+        self.events = deepcopy(observed["genuineEvents"])
+        self.ref_calls = deepcopy(observed["fileRefQueries"])
         self.assertEqual(len(self.ref_calls), 30)
         in_progress = observed["report"]
         self.assertIn("dispatch", in_progress["completed"])
@@ -815,6 +818,8 @@ class ControllerWriterPinnedSources(unittest.TestCase):
         self.assert_no_second_dispatch()
         self.assertEqual(self.snapshot_output(), output)
         self.assert_originals_preserved()
+        self.assertEqual(supervised["predeathObservation"],
+                         json.loads(supervised["predeathSidecarOriginal"]["utf8"]))
         self.save_evidence("controller_after_mkdir")
 
 
