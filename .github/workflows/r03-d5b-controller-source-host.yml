@@ -14,7 +14,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      I3_EVIDENCE_DIR: ${{ runner.temp }}/i3-evidence
       GIT_TERMINAL_PROMPT: '0'
     steps:
       - uses: actions/checkout@v4
@@ -33,6 +32,8 @@ jobs:
       - name: Verify source and exercise the controller, process channel and dry writer
         shell: bash
         working-directory: _demo
+        env:
+          I3_EVIDENCE_DIR: ${{ runner.temp }}/i3-evidence
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
@@ -70,6 +71,7 @@ jobs:
         shell: bash
         working-directory: _demo
         env:
+          I3_EVIDENCE_DIR: ${{ runner.temp }}/i3-evidence
           I3_PINNED_SIBLINGS: ${{ github.workspace }}/_i3_siblings
         run: |
           set -euo pipefail
@@ -79,6 +81,8 @@ jobs:
         if: always()
         shell: bash
         working-directory: _demo
+        env:
+          I3_EVIDENCE_DIR: ${{ runner.temp }}/i3-evidence
         run: |
           set -euo pipefail
           python3 -I -S -B - <<'PY'

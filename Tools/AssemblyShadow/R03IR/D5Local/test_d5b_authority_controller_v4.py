@@ -4,6 +4,8 @@ These tests exercise actual competing OS processes and actual Git ref updates.
 They do not qualify production approval credentials, protected HTTPS refs, Mac
 namespace control, or restoration of the independent monotonic witness itself.
 """
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from copy import deepcopy
 from dataclasses import replace
 import base64
@@ -18,6 +20,7 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from unittest.mock import patch
@@ -503,6 +506,33 @@ class ControllerTests(unittest.TestCase):
         with self.assertRaisesRegex(authority.AuthorityError, "DispatchAlreadyReleased"):
             self.call_controller(self.controller, "verify_dispatch", dispatched, session)
 
+    def test_m09_simultaneous_dispatch_verification_releases_once(self):
+        session, claim = self.claim()
+        dispatched = self.call_controller(self.controller, "dispatch", claim.commit, "fixture-attempt-001", session)
+        rendezvous = threading.Barrier(2)
+        original_db = self.controller._db
+
+        @contextmanager
+        def concurrent_release_db():
+            # Both calls must reach the witness transaction before either can
+            # finish. This deterministically exposes an earlier unguarded check.
+            rendezvous.wait(timeout=10)
+            with original_db() as db:
+                yield db
+
+        def release():
+            try:
+                return self.call_controller(self.controller, "verify_dispatch", dispatched, session)
+            except authority.AuthorityError as error:
+                return error.code
+
+        with patch.object(self.controller, "_db", concurrent_release_db):
+            with ThreadPoolExecutor(max_workers=2) as workers:
+                futures = [workers.submit(release) for _ in range(2)]
+                results = [future.result(timeout=30) for future in futures]
+        self.assertEqual(sum(type(result) is dict for result in results), 1)
+        self.assertEqual([result for result in results if type(result) is str], ["DispatchAlreadyReleased"])
+
     def test_m11_two_real_claim_processes_one_cas_winner(self):
         self.issue()
         barrier = self.custodian.enable_barrier("before_cas")
@@ -714,6 +744,17 @@ class ControllerTests(unittest.TestCase):
         with self.assertRaisesRegex(authority.AuthorityError, "AmbiguousNamespaceAlias"):
             authority.FixtureAuthority.create(self.root / "alias-authority", self.fixture.approval_root,
                 self.fixture.approval_ref, new, authority.trust_from_originals(self.bundle["originals"]))
+
+    def test_m13_symlink_git_repository_cannot_contain_witness(self):
+        alias = self.root / "aliased-approval.git"
+        alias.symlink_to(self.fixture.approval_root, target_is_directory=True)
+        nested_witness = self.fixture.approval_root / "nested-witness"
+        enrolled = self.custodian.config["namespaces"][0]
+        namespaces = [{key: enrolled[key] for key in ("namespaceId", "parent", "nameComparison")}]
+        with self.assertRaisesRegex(authority.AuthorityError, "WitnessMustBeOutsideGitRepository"):
+            authority.FixtureAuthority.create(nested_witness, alias, self.fixture.approval_ref,
+                namespaces, authority.trust_from_originals(self.bundle["originals"]))
+        self.assertFalse(nested_witness.exists())
 
     def test_m10_m13_restored_old_tip_is_detected_and_cannot_be_unquarantined(self):
         self.issue()

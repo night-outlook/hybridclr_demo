@@ -349,7 +349,9 @@ class FixtureAuthority:
 
     @classmethod
     def create(cls, root, git_dir, ref, namespaces, trust):
-        root, git_dir = Path(root).absolute(), Path(git_dir).absolute()
+        # Compare and retain resolved paths so a Git-directory symlink cannot
+        # hide a witness inside the repository that a restore would replace.
+        root, git_dir = Path(root).resolve(), Path(git_dir).resolve()
         _need(not root.exists(), "FixtureAuthorityAlreadyExists")
         _need(root not in git_dir.parents and git_dir not in root.parents and root != git_dir,
               "WitnessMustBeOutsideGitRepository")
@@ -942,8 +944,8 @@ class Controller:
         remembered = self._dispatches.get(result.commit)
         _need(remembered is not None and remembered[0] is result and remembered[1] is session,
               "DispatchNotOwnedByThisLiveController")
-        _need(result.commit not in self._released, "DispatchAlreadyReleased")
         with self._db() as db:
+            _need(result.commit not in self._released, "DispatchAlreadyReleased")
             meta, actual = self._check_head(db, result.commit)
             _need(meta["state"] == "dispatch_committed" and actual == result.commit,
                   "DispatchNoLongerCurrent")
@@ -951,8 +953,9 @@ class Controller:
             values, provenance = self._authenticate(db, originals, pins)
             self._observe(db, "ReleaseRechecked", {"commit": result.commit, "session": session.descriptor(),
                                                   "prerequisites": provenance})
-        # Mark before returning.  A delivery loss never permits another release.
-        self._released.add(result.commit)
+            # Consume while the witness transaction still serializes callers.
+            # Commit or delivery loss must never permit another release.
+            self._released.add(result.commit)
         return {"scope": SCOPE, "dispatchCommit": result.commit, "Q": remembered[2],
                 "subjectSha256": sha256(originals["subject"]),
                 "destination": values["subject"]["packet"]["destination"],

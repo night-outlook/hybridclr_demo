@@ -28,7 +28,7 @@ ADMISSION = "Tools/AssemblyShadow/R03IR/D5Admission/"
 ENVELOPE = LOCAL + "d5b_executable_envelope_v3.json"
 LIMIT = 1024 * 1024
 CONTRACT_BLOB = "c73d140bd0299c0e1b8243374c14c053ee875327"
-CONTROLLER_BLOB = "b763e13734bb55f36e3b51ee2a71a504fb1329f4"
+CONTROLLER_BLOB = "a9a25327b08d105811f95e666082be16d57dfd06"
 RUNTIME_FILES = {
     "entry": ("runner", LOCAL + "run_d5_local_v4.py"),
     "writer": ("runner", LOCAL + "d5b_local_admission_v4.py"),
