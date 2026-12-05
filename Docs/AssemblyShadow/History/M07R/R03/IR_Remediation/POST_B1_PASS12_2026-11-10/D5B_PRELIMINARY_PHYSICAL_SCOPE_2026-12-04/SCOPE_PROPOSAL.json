@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "kind": "D5BPreliminaryInventoryScopeProposalV1",
+  "scopeId": "D5B-PRELIMINARY-INVENTORY-20261204-P01",
+  "classification": "PlanningOnly_NotAnI4CollectionRequest_NotAnExecutableEnvelope",
+  "status": "Proposed_AwaitingSeparateUserScopeDecision",
+  "currentAuthorization": {
+    "preliminaryMacInventory": "NotAuthorized",
+    "evidenceSinkCreation": "NotAuthorized",
+    "publication": "NotAuthorized",
+    "WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION",
+    "D5BLocalExecution": "NotAuthorized",
+    "D5LocalValidation": "NotAuthorized",
+    "explicitUserLocalApproval": "NotAuthorized",
+    "approvedEnvelopeGitBlob": null,
+    "independentlyReviewedExecutableAdmission": "Pending",
+    "R03Accepted": false,
+    "H2Passed": false,
+    "ReadyForHumanReviewGate": false
+  },
+  "sourceAcceptance": {
+    "reviewCommit": "61ffa7f007cdf1a1085a00e34b415cb85c194eb6",
+    "testedSourceCommit": "66a2c8ee0a624a6c1dd2628fc14430b492cfd789",
+    "evidenceCommit": "b8002c90b1948129b3cc26af41f242ecf2b80302",
+    "disposition": "PassPostS4ReadOnlyQualificationToolingSourceOnly",
+    "I4R01": "ResolvedAtSourceScope"
+  },
+  "proposedPhysicalSession": {
+    "designation": "The user-assigned Local Validation Mac for ah with the recorded Assembly Shadow workspace",
+    "workspace": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r",
+    "remoteAccessMethod": null,
+    "machineId": null,
+    "bootSessionId": null,
+    "operatorIdentity": null,
+    "independentCustodianIdentity": null,
+    "rule": "Approval must identify this actual Local session. Do not select a different machine merely because its path spelling matches. Observe UUIDs within the approved inventory; no historical UUID is promoted."
+  },
+  "fourSourcePlanningSnapshot": [
+    {
+      "role": "hybridclr_demo",
+      "repository": "night-outlook/hybridclr_demo",
+      "canonicalHttps": "https://github.com/night-outlook/hybridclr_demo.git",
+      "fullRef": "refs/heads/codex/assembly-shadow-r01b-h1",
+      "incomingCommit": "61ffa7f007cdf1a1085a00e34b415cb85c194eb6",
+      "incomingTree": "ae4ee4dc0a247d13824c05b4d0c64f973162e487",
+      "recordedMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo",
+      "physicalState": "Unverified",
+      "frozen": false
+    },
+    {
+      "role": "hybridclr",
+      "repository": "night-outlook/hybridclr",
+      "canonicalHttps": "https://github.com/night-outlook/hybridclr.git",
+      "fullRef": "refs/heads/codex/assembly-shadow-r01b-h1",
+      "incomingCommit": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+      "incomingTree": "49a93f813700f18e05151f0abbdb34c071c89b08",
+      "recordedMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr",
+      "physicalState": "Unverified",
+      "frozen": false
+    },
+    {
+      "role": "hybridclr_unity",
+      "repository": "night-outlook/hybridclr_unity",
+      "canonicalHttps": "https://github.com/night-outlook/hybridclr_unity.git",
+      "fullRef": "refs/heads/codex/assembly-shadow-r01b-h1",
+      "incomingCommit": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "incomingTree": "2e1d5e6e250810294914b6e32f5f21c5b1c9e5fa",
+      "recordedMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity",
+      "physicalState": "Unverified",
+      "frozen": false
+    },
+    {
+      "role": "il2cpp_plus",
+      "repository": "night-outlook/il2cpp_plus",
+      "canonicalHttps": "https://github.com/night-outlook/il2cpp_plus.git",
+      "fullRef": "refs/heads/codex/assembly-shadow-r01b-h1",
+      "incomingCommit": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+      "incomingTree": "f9633c5087dc6754a46aef41d0f87e69c90b8b11",
+      "recordedMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus",
+      "physicalState": "Unverified",
+      "frozen": false
+    }
+  ],
+  "futureFifthIdentity": {
+    "role": "runner",
+    "repository": "night-outlook/hybridclr_demo",
+    "canonicalHttps": "https://github.com/night-outlook/hybridclr_demo.git",
+    "proposedFullRef": "refs/heads/codex/assembly-shadow-d5b-runner-v4",
+    "proposedRoot": "/Users/ah/GitHub/hybridclr/assembly_shadow_d5b_runner_v4/hybridclr_demo",
+    "commit": null,
+    "tree": null,
+    "status": "ProposedOnly_NoMatchingBranchReturnedBySearch_NoPhysicalObservation",
+    "readOnlyInventory": "Inspect named path and existing ancestors only; do not create or materialize a runner"
+  },
+  "futureApprovalHistory": {
+    "repository": "night-outlook/hybridclr_demo",
+    "proposedFullRef": "refs/heads/codex/assembly-shadow-d5b-approval-v4",
+    "commit": null,
+    "status": "ProposedOnly_NoMatchingBranchReturnedBySearch_ControlUnqualified"
+  },
+  "locations": {
+    "workspace": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r",
+    "historicalRoots": {
+      "originalS": "/Users/ah/GitHub/hybridclr/r03-local-validation/OriginalS-20261026-fc55-oneuse",
+      "b1EvidenceBase": "/Users/ah/GitHub/hybridclr/r03-local-validation",
+      "b1Oneuse12": "/Users/ah/GitHub/hybridclr/r03-local-validation/R03IR-NativeB1-20261110-oneuse-12",
+      "b1NativeHostRaw": "/Users/ah/GitHub/hybridclr/r03-local-validation/R03IR-NativeB1-20261110-oneuse-12-native-host-raw",
+      "b1B2HostRaw": "/Users/ah/GitHub/hybridclr/r03-local-validation/R03IR-NativeB1-20261110-oneuse-12-b2-host-raw",
+      "b1Preflight": "/Users/ah/GitHub/hybridclr/r03-local-validation/Preflight-NativeB1-12"
+    },
+    "proposedEvidenceParent": "/Users/ah/GitHub/hybridclr/d5b-dry-receipts",
+    "candidateBasename": "R03-B2-D5-20261204-PQ01",
+    "proposedCandidate": "/Users/ah/GitHub/hybridclr/d5b-dry-receipts/R03-B2-D5-20261204-PQ01",
+    "proposedRunnerRoot": "/Users/ah/GitHub/hybridclr/assembly_shadow_d5b_runner_v4/hybridclr_demo",
+    "proposedEvidenceSink": "/Users/ah/GitHub/hybridclr/d5b-qualification-inventory-20261204-p01"
+  },
+  "targetConstraints": {
+    "platform": "macOS",
+    "architecture": "arm64",
+    "unityVersion": "2022.3.62f2",
+    "unityExecutableLead": "/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/MacOS/Unity",
+    "unitySha256": null,
+    "machineId": null,
+    "bootSessionId": null,
+    "backend": "IL2CPP",
+    "configuration": "Release",
+    "diagnostics": 2,
+    "stripping": "Low",
+    "developerPlayer": true,
+    "minimumEvidenceVolumeFreeBytes": 21474836480
+  },
+  "readScope": {
+    "recursiveCheckoutOrHistoryScan": false,
+    "projectImportsOrTests": false,
+    "physicalReads": "Named roots and their ancestors, local Git administrative metadata, selected installed metadata executables, exact Unity binary, selected SDK and clang identities",
+    "networkDuringMacInventory": "None required; production five-ref HTTPS observations remain a later scope",
+    "metadataCommandSource": "PRELIMINARY_INVENTORY.md",
+    "existingCollectorInvocation": "NotPermittedBeforeRealRunnerAndCompleteRequestExist"
+  },
+  "proposedWrites": {
+    "onlySink": "/Users/ah/GitHub/hybridclr/d5b-qualification-inventory-20261204-p01",
+    "createAtMostOneFreshSinkDirectory": true,
+    "permittedChildDirectories": [],
+    "createOnlyIfAbsentCanonicalAndDisjoint": true,
+    "maximumTotalEvidenceBytes": 33554432,
+    "exclusiveCreateNoOverwrite": true,
+    "sourceHistoryRunnerParentCandidateWrites": false,
+    "reportGitPublication": "Later evidence-only documentation commit under this packet after authorization; immutable raw originals retained at named sink. Do not publish raw machine/config identifiers or credentials as part of the preliminary report."
+  },
+  "executionSupport": {
+    "type": "FixedManualMetadataProtocol",
+    "preliminaryCliExists": false,
+    "fullCollectorCanBootstrap": false,
+    "requiredCapture": "Existing independently trusted Local capture facility; exact interpreter/facility identity is a start prerequisite, not inferred from Linux source checks",
+    "ifCaptureUnavailable": "Record Unavailable for affected reads and stop those reads; do not author or execute an improvised wrapper or capture raw ioreg to the transcript"
+  },
+  "expectedResult": "PreliminaryInventoryRecorded_NoProductionQualification or PartialOrBlockedPreliminaryInventory",
+  "notProduced": [
+    "FrozenSourceH",
+    "ExecutableEnvelopeE",
+    "RunnerA",
+    "ProductionClosureC",
+    "ProductionIdentityI",
+    "DecisionSubject",
+    "ProductionReview",
+    "UserOperationDecision",
+    "ApprovalQ",
+    "Grant",
+    "Claim",
+    "Dispatch",
+    "ProductReceipt",
+    "UnityBuild",
+    "PlayerCoverage"
+  ],
+  "remainingPhysicalFacts": [
+    "Actual machine and boot identity",
+    "Current source and history identities",
+    "Raw index/worktree cleanliness",
+    "Real volume filename equivalence",
+    "Actual ref and approval control including administrator/recovery routes",
+    "Independent namespace exclusion and loss behavior",
+    "Trusted installation, clock, review and decision channels",
+    "Permanent destination history"
+  ]
+}

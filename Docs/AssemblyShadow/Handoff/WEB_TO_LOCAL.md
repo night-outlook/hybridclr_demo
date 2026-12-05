@@ -1,3 +1,61 @@
+# Current checkpoint — source tooling accepted; preliminary physical inventory proposed
+
+**I4-R01 is resolved at source scope. A concrete preliminary inventory scope is ready for the user's separate decision; `CLOSED_NO_LOCAL_EXECUTION` remains in force.** December 4, 2026 (America/Los_Angeles).
+
+Independent verdict `PassPostS4ReadOnlyQualificationToolingSourceOnly` was published at `61ffa7f007cdf1a1085a00e34b415cb85c194eb6`, reviewing corrected source `66a2c8ee0a624a6c1dd2628fc14430b492cfd789` and evidence `b8002c90b1948129b3cc26af41f242ecf2b80302`. No material source return remains. Earlier `ReturnRequired` and pending-review text below are preserved history for their original tuples; they do not supersede this accepted checkpoint. The containing current publication changes documentation only and does not become a new tested source.
+
+Primary has prepared scope `D5B-PRELIMINARY-INVENTORY-20261204-P01` with exact source/history path leads, a proposed separate evidence sink, fixed metadata-read protocol, future runner/approval names, preservation requirements and a separate publication boundary. The accepted plan permits preliminary location/host inventory before the real runner exists. The existing full collector cannot bootstrap an absent fifth identity, and no new preliminary CLI is claimed.
+
+Fresh remote branch records report all four source branches `protected=false`; ruleset listings are empty and detailed branch-protection reads are inaccessible to this integration. Production ref freeze/control is unqualified. The Mac, actual namespace/volume, trusted deployment, authenticated origins/time and continuous custody remain unobserved. A historical sparse Original-S record is a lead to inspect, not authority to repair it.
+
+The next decision is approval/amendment of the named preliminary inventory on a concrete Local Mac/session. The requirement comes from the accepted PLAN's Later production decisions §1 and I4 OPERATOR_PROCEDURE §§1/3. No new independent source-review round is requested for this documentation-only proposal. A separate publication decision follows actual preliminary facts. No source freeze, H/E/A/C/I/Q publication, custody acquisition, grant, claim, dispatch, candidate creation, native build, Unity or Player operation is authorized by this packet.
+
+`D5BLocalExecution=NotAuthorized`; `D5LocalValidation=NotAuthorized`; `explicitUserLocalApproval=NotAuthorized`; `approvedEnvelopeGitBlob=null`; `independentlyReviewedExecutableAdmission=Pending`; R03Accepted/H2Passed/ReadyForHumanReviewGate are false. Native/Unity/Player remain NotRun and all 18 real Player cells remain NoCoverage.
+
+Read the [accepted independent verdict](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I4_R01_ANCESTOR_SEPARATION_2026-12-04/INDEPENDENT_REVIEW.md), [scope proposal](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_PRELIMINARY_PHYSICAL_SCOPE_2026-12-04/SCOPE_PROPOSAL.md), [exact planning register](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_PRELIMINARY_PHYSICAL_SCOPE_2026-12-04/SCOPE_PROPOSAL.json), [fixed inventory protocol](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_PRELIMINARY_PHYSICAL_SCOPE_2026-12-04/PRELIMINARY_INVENTORY.md), [future publication boundary](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_PRELIMINARY_PHYSICAL_SCOPE_2026-12-04/FUTURE_PUBLICATION.md) and [Primary verification](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_PRELIMINARY_PHYSICAL_SCOPE_2026-12-04/PRIMARY_REPORT.md).
+
+## Closed handoff — preliminary scope decision pending
+
+### Objective and exact repository identities
+
+Prepare for one bounded preliminary read-only inventory after the user's specific scope decision. This document does not itself authorize a Local command. The exact incoming remote state is:
+
+| Repository | Recorded Mac root | Incoming commit | Tree |
+|---|---|---|---|
+| `night-outlook/hybridclr_demo` | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `61ffa7f007cdf1a1085a00e34b415cb85c194eb6` | `ae4ee4dc0a247d13824c05b4d0c64f973162e487` |
+| `night-outlook/hybridclr` | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | `c3c232023724cbad565b85e9b2c3beea8ce2789a` | `49a93f813700f18e05151f0abbdb34c071c89b08` |
+| `night-outlook/hybridclr_unity` | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | `948c0e3b4f8891481301770115e8ba4945eea6de` | `2e1d5e6e250810294914b6e32f5f21c5b1c9e5fa` |
+| `night-outlook/il2cpp_plus` | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3` | `f9633c5087dc6754a46aef41d0f87e69c90b8b11` |
+
+All branches are `codex/assembly-shadow-r01b-h1`. Canonical remotes are `https://github.com/night-outlook/<repository basename>.git`. The final external handoff supplies the latest pushed documentation HEAD, which is a sole child of `61ffa7f007cdf1a1085a00e34b415cb85c194eb6`. Verify that complete delta is confined to the listed documentation paths before using the proposal. The source/package/native pins remain the accepted tested demo T and the three unchanged sibling commits above. No compiled output, package, installed runtime or build pin is newly produced. The Mac paths are recorded leads; physical checkout status remains unverified.
+
+### Next-agent read order
+
+1. Read the current README, this prefix and CURRENT_STATUS. Read the final appended I4-R01 Pass in LOCAL_VALIDATION and preserved historical returns in RETURN_TO_WEB.
+2. Read the accepted I4-R01 INDEPENDENT_REVIEW, then this packet's SCOPE_PROPOSAL.md and SCOPE_PROPOSAL.json.
+3. Read PRELIMINARY_INVENTORY.md, FUTURE_PUBLICATION.md, REMOTE_SNAPSHOT.json and PRIMARY_REPORT.md.
+4. Verify all four latest remote identities from the external handoff, the documentation-only delta and canonical preservation. Establish an actual user-approved Local session/scope before any Mac read or sink creation.
+
+### Proposed Local validation and evidence
+
+The exact command/read groups, roots, output limits, installed-tool requirements, failure retention and expected dispositions are in PRELIMINARY_INVENTORY.md. The proposed sink is `/Users/ah/GitHub/hybridclr/d5b-qualification-inventory-20261204-p01`. The six history paths are explicit in the planning register; all remain unverified. The proposed candidate `/Users/ah/GitHub/hybridclr/d5b-dry-receipts/R03-B2-D5-20261204-PQ01` and runner `/Users/ah/GitHub/hybridclr/assembly_shadow_d5b_runner_v4/hybridclr_demo` are read leads only. Full five-identity `collect` is unavailable before the real runner exists and is not requested here. No placeholder request or new wrapper is to be executed.
+
+Required eventual evidence: actual approved scope/session and capture identity; named-path/ancestor observations; local Git metadata; bounded host metadata; original index and exact command/failure outcomes; a concise preliminary report. Return findings under this packet in a later documentation-only publication and append LOCAL_VALIDATION. Add RETURN_TO_WEB only for a material design/source issue. Preserve originals and all previous Local records. Do not publish raw machine identifiers or unrelated configuration from the preliminary archive into public Git documentation.
+
+Expected result is PreliminaryInventoryRecorded_NoProductionQualification or PartialOrBlockedPreliminaryInventory. Unknown/unavailable states remain explicit. Current source tests are retained at T; this documentation cycle performs no project test or CI rerun and adds no new coverage. No alternative implementation or candidate comparison is proposed.
+
+### Permitted work, unresolved prerequisites and stop
+
+Before the user's decision: document reading only. After a decision explicitly approving this scope: only the named preliminary protocol, using an already trusted Local capture facility whose actual identity and bounded private-capture capability are recorded first. Unavailable capture/tooling, a different machine, a colliding sink, unexpected aliases or missing physical inputs return as findings. No improvised wrapper, source edit, checkout synchronization, sparse restoration, new parent/runner, ref administration, custody experiment or product operation is an implicit bounded fix.
+
+The four source branches currently report unprotected. Actual administrative controls, fresh raw checkout/history qualification, volume equivalence, continuous custody, permanent destination history, trusted time and authenticated origins are unresolved. Historical evidence cannot fill them. Primary owns the resulting exact publication proposal or material correction.
+
+The Connector write path was freshly tested on the demo's disposable branch `codex/connector-smoke-d5b-scope-20261204-0d7925ea`; prior four-repository smoke commits were freshly read back. REMOTE_SNAPSHOT.json records exact identities and remaining branches. No branch deletion capability is exposed; operational smoke evidence is not product qualification.
+
+Stop at the preliminary scope decision now. After a separately approved inventory, stop at its factual return. No new independent source review of unchanged implementation is requested; final executable admission review remains a later required gate. Local execution/acceptance flags stay closed throughout this proposal.
+
+---
+
 # Current checkpoint — I4-R01 correction awaits independent rereview
 
 **Primary correction and exact-source verification are complete. Independent I4 acceptance remains pending; `CLOSED_NO_LOCAL_EXECUTION` remains in force.** December 4, 2026 (America/Los_Angeles).

@@ -1,3 +1,25 @@
+# Current checkpoint — source tooling accepted; preliminary physical inventory proposed
+
+**I4-R01 is resolved at source scope. A concrete preliminary inventory scope is ready for the user's separate decision; `CLOSED_NO_LOCAL_EXECUTION` remains in force.** December 4, 2026 (America/Los_Angeles).
+
+Independent verdict `PassPostS4ReadOnlyQualificationToolingSourceOnly` was published at `61ffa7f007cdf1a1085a00e34b415cb85c194eb6`, reviewing corrected source `66a2c8ee0a624a6c1dd2628fc14430b492cfd789` and evidence `b8002c90b1948129b3cc26af41f242ecf2b80302`. No material source return remains. Earlier `ReturnRequired` and pending-review text below are preserved history for their original tuples; they do not supersede this accepted checkpoint. The containing current publication changes documentation only and does not become a new tested source.
+
+Primary has prepared scope `D5B-PRELIMINARY-INVENTORY-20261204-P01` with exact source/history path leads, a proposed separate evidence sink, fixed metadata-read protocol, future runner/approval names, preservation requirements and a separate publication boundary. The accepted plan permits preliminary location/host inventory before the real runner exists. The existing full collector cannot bootstrap an absent fifth identity, and no new preliminary CLI is claimed.
+
+Fresh remote branch records report all four source branches `protected=false`; ruleset listings are empty and detailed branch-protection reads are inaccessible to this integration. Production ref freeze/control is unqualified. The Mac, actual namespace/volume, trusted deployment, authenticated origins/time and continuous custody remain unobserved. A historical sparse Original-S record is a lead to inspect, not authority to repair it.
+
+The next decision is approval/amendment of the named preliminary inventory on a concrete Local Mac/session. The requirement comes from the accepted PLAN's Later production decisions §1 and I4 OPERATOR_PROCEDURE §§1/3. No new independent source-review round is requested for this documentation-only proposal. A separate publication decision follows actual preliminary facts. No source freeze, H/E/A/C/I/Q publication, custody acquisition, grant, claim, dispatch, candidate creation, native build, Unity or Player operation is authorized by this packet.
+
+`D5BLocalExecution=NotAuthorized`; `D5LocalValidation=NotAuthorized`; `explicitUserLocalApproval=NotAuthorized`; `approvedEnvelopeGitBlob=null`; `independentlyReviewedExecutableAdmission=Pending`; R03Accepted/H2Passed/ReadyForHumanReviewGate are false. Native/Unity/Player remain NotRun and all 18 real Player cells remain NoCoverage.
+
+Read the [accepted independent verdict](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_POST_S4_I4_R01_ANCESTOR_SEPARATION_2026-12-04/INDEPENDENT_REVIEW.md), [scope proposal](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_PRELIMINARY_PHYSICAL_SCOPE_2026-12-04/SCOPE_PROPOSAL.md), [exact planning register](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_PRELIMINARY_PHYSICAL_SCOPE_2026-12-04/SCOPE_PROPOSAL.json), [fixed inventory protocol](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_PRELIMINARY_PHYSICAL_SCOPE_2026-12-04/PRELIMINARY_INVENTORY.md), [future publication boundary](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_PRELIMINARY_PHYSICAL_SCOPE_2026-12-04/FUTURE_PUBLICATION.md) and [Primary verification](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_PRELIMINARY_PHYSICAL_SCOPE_2026-12-04/PRIMARY_REPORT.md).
+
+## Current ownership
+
+Primary proposal preparation is complete. The user selects/approves the concrete preliminary Local session and scope. Local execution stays closed until that separate decision; Local then owns factual inventory evidence only within the approved scope. Primary owns any capture-tool implementation, source repair, new physical preparation or publication proposal. The existing source acceptance is retained and no new independent proposal-review gate is inserted.
+
+---
+
 # Current checkpoint — I4-R01 correction awaits independent rereview
 
 **Primary correction and exact-source verification are complete. Independent I4 acceptance remains pending; `CLOSED_NO_LOCAL_EXECUTION` remains in force.** December 4, 2026 (America/Los_Angeles).
