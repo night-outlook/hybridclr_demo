@@ -1,3 +1,77 @@
+# Current handoff — C01-R04 exact child boundary with preserved deployment
+
+**Verify the pinned R04 continuation in the same approved Local Mac session, preserving all five deployed Capture 1.0.1 files.** C01-A, C01-B and bounded P01 approval remain in force. Continue only when all verification, independent provenance, admission and full-selfcheck prerequisites pass. Local result publication is a separate decision. Production is **CLOSED_NO_LOCAL_EXECUTION**.
+
+## Returned prerequisite state
+
+The latest user return reports one R03 invocation: all four remote heads and pinned source/commands/five release files matched; parent normalized; original verifier exit 0; Python/Git paths and hashes matched independent Mac checks. The child saw all four required entries unchanged plus only __CF_USER_TEXT_ENCODING, cwd `/`, EOF stdin and exit 17. Capture completed without timeout, truncation or interruption; child reaped, pipes closed. Outer exit 2 with empty stderr. The original environment fixture did not run. Admission, approval, verification and P01 sink remain absent; P01 NotRun; no retry or Local publication.
+
+These are user-returned facts requiring current reconciliation, not new Primary measurements or a published Local validation report. The CF value, numeric shape and UID validity are not established by a name-only probe. R04 checks them in each child. Historical CoreFoundation source supports a possible startup mechanism but does not identify the installed producer or authenticate it.
+
+## Authoritative source identities and paths
+
+- **R04 continuation P:** `91e580cdc0d2d7fa561c4f194f2e926980542026`; tree `a4971112d84a873b9daa72c23dc46bf6050d2d0f`; sole parent `9ffaca39c1708b3aa61ba156fb220a42a4f91d71`. Complete delta: thirteen additions, zero existing-file changes. Every new original was fetched back and matched; [receipt](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R04_CHILD_ENVIRONMENT_2026-12-05/SOURCE_PUBLICATION_RECEIPT.json).
+- **Preserved R03 source:** `a902f52e1b63a2183973a25a62b73945e560c10b`. R02/R03 source/test/commands remain historical originals; use R04 commands for this continuation.
+- **Retained Capture 1.0.1 S1:** `5d313a07b3713e9629b6bacc2f3f4de4e4eb93fb`. Five deployed hashes, original helpers/fixture bodies/manifest, capture limits and P01 command roster remain unchanged.
+- **Containing handoff H:** documentation-only sole child of P, with exactly README, WEB_TO_LOCAL, SOURCE_PUBLICATION_RECEIPT and CANONICAL_PRESERVATION changed/added. The external final prompt supplies H's actual latest pushed SHA. Verify this relationship before Local use.
+
+All four branches: **codex/assembly-shadow-r01b-h1**. Canonical remotes: `https://github.com/night-outlook/<repository basename>.git`.
+
+| Repository | Recorded Mac root | Source identity; latest demo documentation is H above |
+|---|---|---|
+| night-outlook/hybridclr_demo | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo | R04 `91e580cdc0d2d7fa561c4f194f2e926980542026`; retained capture `5d313a07b3713e9629b6bacc2f3f4de4e4eb93fb` |
+| night-outlook/hybridclr | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr | c3c232023724cbad565b85e9b2c3beea8ce2789a |
+| night-outlook/hybridclr_unity | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity | 948c0e3b4f8891481301770115e8ba4945eea6de |
+| night-outlook/il2cpp_plus | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus | 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3 |
+
+Use remote commits for authoritative source; inspect physical roots as found. No Mac checkout synchronization, fetch into, reset, configuration change or worktree creation is assigned. Capture comparison baseline remains demo d579a8893958b0031fc63ccd99579c1b2a8e4e08 and sibling pins above; Original-S expects fc55d8b8ce1738fda465c06cd97dc2a8f95ce34b. Accepted I4 source 66a2c8ee0a624a6c1dd2628fc14430b492cfd789 and verdict 61ffa7f007cdf1a1085a00e34b415cb85c194eb6 retain their original scope. No compiled package/native/build pin is produced by this correction.
+
+## Read order and new executable pins
+
+1. Current README and this prefix; unchanged Local-owned LOCAL_VALIDATION/RETURN_TO_WEB for historical scope.
+2. [DIAGNOSIS](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R04_CHILD_ENVIRONMENT_2026-12-05/DIAGNOSIS.md), [RESEARCH_REFERENCES](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R04_CHILD_ENVIRONMENT_2026-12-05/RESEARCH_REFERENCES.json), [SCOPE_DELTA](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R04_CHILD_ENVIRONMENT_2026-12-05/SCOPE_DELTA.json), source-publication and preservation receipts.
+3. [RESUME_EXISTING](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R04_CHILD_ENVIRONMENT_2026-12-05/RESUME_EXISTING.md), [VERIFICATION](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R04_CHILD_ENVIRONMENT_2026-12-05/VERIFICATION.json), [INTERNAL_REVIEW](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R04_CHILD_ENVIRONMENT_2026-12-05/INTERNAL_REVIEW.md), and immutable [COMMANDS_R04.json](https://github.com/night-outlook/hybridclr_demo/blob/91e580cdc0d2d7fa561c4f194f2e926980542026/Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/resume/COMMANDS_R04.json).
+4. The unchanged [R01 admission template](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R01_SYSTEM_ENTRYPOINTS_2026-12-04/LOCAL_ADMISSION.template.json) and [fixed P01 protocol](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_PRELIMINARY_PHYSICAL_SCOPE_2026-12-04/PRELIMINARY_INVENTORY.md). Earlier absent-deployment, direct-script, R02 and R03 command instructions are superseded for this continuation.
+
+Inline source `Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/resume/p01_resume_r04.py`: **54069 bytes**, SHA-256 **`de1ff0932dbc70cdad7f6f1b0ff9ffd15f41bec86aae57d072bf8b0d7baa8cda`**, Git blob **`2a57d9fc4a28a4b78181b96b542badf1b365112a`**.
+
+Command record `Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/resume/COMMANDS_R04.json`: **182221 bytes**, SHA-256 **`276da301408da7250e69179b584a17f0641a2af643b0380a4557cae2f67f241e`**, Git blob **`c435de2516bf3f843e5768458644fbdc0ad25fbd`**.
+
+Shared child bootstrap SHA-256: **`4ce20381bbbf1b63c7c3e1d4e4946933208705176372b2fefd8b3efd742c37eb`**. Complete probe source SHA-256: **`72bf72efdca789d322c4f3962ba935c6845974dddf7dc23d200584583ff1bf64`**. All eight original body hashes and actual composed child commands are in COMMANDS_R04. Source and source hashes contain no observed environment values.
+
+Decode and check literal argv[10] against the inline source bytes from P. Pass the array directly through the existing facility with the fixed /usr/bin/env -i assignments and /usr/bin/python3 -I -S -B -c, cwd `/`, EOF stdin and bounded status capture. No shell reconstruction or saved helper. The only future input is the independently observed admission digest in the later run command.
+
+## Required Local sequence
+
+1. **Reconcile preserved state.** Same deployment `/Users/ah/GitHub/hybridclr/d5b-p01-capture-1.0.0`, exact five files/134,210 bytes, unchanged manifest `438bc81239034cc791dc0ea9c413ca00bd3a783ab1eeee89a9aeb0204a09ec1c`. Recheck no-follow ancestry, named/held identities, 0700/0600 owner/modes, ordinary single links, pins and physical/lexical separation. Reconfirm admission, approval, verification and P01 sink absent. Preserve originals; no recopy/overwrite. Independent launcher/interpreter/stdlib/Git provenance remains required. R01 system-entrypoint link exception applies only to the two named launcher/Git roles.
+2. **Run verify-existing once.** R03 parent policy stays unchanged: exact required HOST_ENV; only four bounded opaque tool keys plus validated CF admitted for removal; complete snapshot stability before exact parent reset. Original verifier must pass and agree with independent runtime/Git observations.
+3. **Require both child prerequisites.** The new metadata probe uses 5 seconds/16 KiB per stream/5 seconds cleanup. It validates exact four required entries, only optional CF with bounded numeric/current-UID form, removes only CF and establishes exact CHILD_ENV. It reports startup/final key metadata and CF predicates, cwd/EOF without values. Then the unchanged original environment body runs once through the same bootstrap at 5 seconds/256 bytes/5 seconds cleanup. Parent-only tool keys remain forbidden. A silent fixture bootstrap refusal or any incomplete capture fails. Proceed only with complete status, actual exit 0 and final ExistingDeploymentAndEnvironmentPreflightPassed plus all component passes. No files are written by this verify operation.
+4. **Complete existing admission.** Bind genuine same-session R04 source/command/verification references in unchanged bootstrapEvidence schema and all original provenance/approval fields. Prepare completed LOCAL_ADMISSION.json <=65,536 bytes and APPROVED_SCOPE.txt <=32,768 bytes in memory; after fresh path/absence/separation checks, exclusively create complete 0600 single-link files. Independently verify the admission digest. No fabricated record or new evidence file is introduced.
+5. **Run composed P01 once.** Use runP01.argv with only actual admission SHA-256 substituted. The reader rechecks exactly seven inputs, excluding any verification entry; separately reconfirm sink absence in Local preflight. Original runtime/admission checks then apply. Explicit R04 orchestration passes its narrow adapter to original full selfcheck, which creates its original verification subtree and archives actual bootstrapped argv. Fixture files remain unchanged bodies. Require full pass, complete adapter roster, report/ledger pairing and no reserved bootstrap refusal exit 86, including a timeout/refusal coincidence. Only then give the original unadapted process helper to original Inventory, which repeats sink absence/separation checks before Git/host capture and exclusive evidence creation. Returned selfcheck composition provenance enters existing CAPTURE_IDENTITY if archived. No new sink file or helper is added.
+6. **Return factual outcomes and stop.** Keep source-host evidence, actual Mac prerequisite/selfcheck results and P01 results separate. Preserve every partial effect after failure/interruption; no automatic retry, cleanup, overwrite, alternative tool/destination or Local source change. Return through the authorized Local channel without Local result publication.
+
+## Execution contract, evidence and limits
+
+The exact child environment contract is retained at the explicit post-removal boundary before original fixture execution. The four required names/values must already be correct; the bootstrap never repairs them. Supplied subprocess environments remain exact. Startup can have the one admitted CF entry before removal; earlier startup effects and later native mutation are not authenticated or reversed. The same bootstrap policy covers the probe and all original fixture bodies. No second interpreter starts after normalization.
+
+Five deployed sources and original fixture bodies are unchanged; actual synthetic argv and top-level run orchestration change. The original selfcheck explicitly accepts the process dependency. Its shared argv-list reference lets the adapter record the full launched command without rewriting original code or report serializers. The existing selfcheck report retains its schema and exact body files; the returned selfcheck additionally carries a bounded source-hash composition ledger. No claim is made that the original standalone run main executed unchanged.
+
+The verify → admission → run gate is procedural. Run does not attest the earlier process or repeat the read-only probe; original runtime/admission checks and all full-selfcheck fixtures execute again. A changed session invalidates the prior observations. A no-direct-writes continuation status does not mean an admitted run had no effects.
+
+Full selfcheck: fixed deployment/verification subtree; original **525,500-byte reservation / 4 MiB ceiling / 512 KiB report cap** and roster, including the sole specified symlink fixture. Longer actual argv must fit the original limit; source-host integration checks it. Each command stays 5 seconds except the 0.25-second timeout fixture, 256 bytes per stream and up to 5 seconds cleanup.
+
+P01 sink: `/Users/ah/GitHub/hybridclr/d5b-qualification-inventory-20261204-p01`; absent and separate before exclusive creation; **32 MiB total**, ordinary stream reservation **28 MiB**, original eight records plus needed flat STREAM files, no child directory. Fixed Git/host arguments, replacement environments, cwd `/`, EOF, **30-second Git / 45-second host deadlines**, **1 MiB per stdout/stderr stream** and recorded exit/timeout/truncation/interruption/cleanup outcomes are unchanged. Raw ioreg streams remain private bounded memory only; retain only permitted metadata and one uniquely valid UUID after complete success. No raw/encoded original enters files or transcripts.
+
+Actual P01 disposition remains PreliminaryInventoryRecorded_NoProductionQualification, PartialOrBlockedPreliminaryInventory or PartialEvidenceArchive. Source/identity matching, child reaping and point-in-time checks do not establish installation authentication, descendant extinction or continuous custody. Any new key, changed required value, invalid CF, mismatched source, incomplete capture or failed fixture returns as a blocker with bounded factual evidence. No Local publication is authorized.
+
+## Primary verification and closed gates
+
+Fresh Linux/Python 3.12.16: **78 passing distinct focused methods**, including original R03 source reproduction with synthetic CF, strict child negatives, actual bounded original fixture execution through the adapter, full temporary selfcheck/report provenance and explicit composition/failure gates. Fifteen retained capture/R02/R03 tool inputs match byte-for-byte. Python 3.9 syntax checks pass; no runtime matrix is claimed. Independent code review is documented in INTERNAL_REVIEW. Historical 92-method capture evidence is reused, not rerun or added. Actual Mac R04 result, CF validation, full selfcheck and P01 remain pending Local verification.
+
+Production stays CLOSED_NO_LOCAL_EXECUTION; D5BLocalExecution/D5LocalValidation NotAuthorized, approvedEnvelopeGitBlob null, independentlyReviewedExecutableAdmission Pending, R03Accepted/H2Passed/ReadyForHumanReviewGate false. Native/Unity/Player NotRun, 18 real Player cells NoCoverage. No new runner/candidate/grant/claim/dispatch, checkout repair, native build, Unity/Player execution or Local report publication follows from this source correction.
+
+---
+
 # Current handoff — C01-R03 bounded removal of observed parent tool keys
 
 **Verify the new pinned R03 continuation against the preserved five-file deployment in the same approved Local Mac session.** C01-A, C01-B and the original P01 approval remain in force. Continue to the bounded P01 inventory only if every prerequisite passes. Local result publication and production execution remain separate; production is **CLOSED_NO_LOCAL_EXECUTION**.
