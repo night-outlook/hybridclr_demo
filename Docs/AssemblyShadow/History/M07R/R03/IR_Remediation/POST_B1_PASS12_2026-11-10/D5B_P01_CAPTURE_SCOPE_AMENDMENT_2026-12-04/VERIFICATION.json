@@ -1,0 +1,104 @@
+{
+  "P01InventoryExecuted": false,
+  "actualRuntime": {
+    "machine": "x86_64",
+    "platform": "linux",
+    "pythonExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "pythonVersion": "3.12.16"
+  },
+  "captureDeployed": false,
+  "classification": "LinuxSyntheticSourceVerificationOnly",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/workspace/scratch/1c2fb5a01e20/p01_capture/review/tests",
+    "-p",
+    "test_capture_*.py",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/1c2fb5a01e20/p01_capture/review",
+  "distinctTestMethods": 76,
+  "elapsedMonotonicNs": 3947101383,
+  "exitCode": 0,
+  "internalSourceReview": {
+    "formalProjectIndependentAcceptance": false,
+    "result": "NoRemainingBlockingDefectFoundInReviewedChangedPaths",
+    "type": "CollaboratingAgentReadOnlyReview"
+  },
+  "limits": [
+    "Tests use Linux temporary filesystem fixtures, disposable child processes, and mocks; they are not evidence from the Local Mac.",
+    "Only Python 3.12.16 was executed. Python 3.9 syntax parsing is not multi-version runtime verification.",
+    "The 76 count is test methods, not distinct subprocess executions or real Player cells.",
+    "No source cleanliness, physical custody, authenticated origin, trusted clock, or production admission is established."
+  ],
+  "macSessionTested": false,
+  "newProductionQualification": false,
+  "publishedToGit": false,
+  "python39SyntaxChecks": {
+    "files": [
+      "source/p01_capture_v1.py",
+      "source/p01_capture_process.py",
+      "source/p01_capture_fs.py",
+      "source/p01_capture_selfcheck.py",
+      "tests/test_capture_driver.py",
+      "tests/test_capture_process.py",
+      "tests/test_capture_fs.py",
+      "tests/test_capture_selfcheck.py"
+    ],
+    "result": "Passed",
+    "runtimeCompatibilityProved": false
+  },
+  "releaseManifest": {
+    "bytes": 1412,
+    "gitBlob": "a3486aee72663e229afaa096a3464b5862b7ffe0",
+    "sha256": "5384dd2c48fe21b97dd726312902b3ec6b9b99d169fceb72ed334696e7b72b26"
+  },
+  "result": "Passed",
+  "schemaVersion": 1,
+  "stderr": {
+    "bytes": 12451,
+    "gitBlob": "1e792fe27e6a74fd571a70742348caad5c3fe2e5",
+    "sha256": "aa546552d31e7a9e450de45a2933d1ec57c05009ed0af1e72491aada82093cfb"
+  },
+  "stdin": "DEVNULL",
+  "stdout": {
+    "bytes": 0,
+    "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "suiteCounts": {
+    "driver": 21,
+    "filesystem": 27,
+    "process": 16,
+    "selfcheck": 12
+  },
+  "testedSourcePins": {
+    "p01_capture_fs.py": {
+      "bytes": 37430,
+      "gitBlob": "d5bb5a3bf81b0d6dd8e97573bc61d3e8bf64c43f",
+      "sha256": "f61385a488f5ae53d09e2afcee0fecc19f079071b49be9b219d74b357bb684cb"
+    },
+    "p01_capture_process.py": {
+      "bytes": 15441,
+      "gitBlob": "17b4bc9d4f6f3e7f5f1c8784fa45cada32898892",
+      "sha256": "e651ddab5876033e61b2b605f011686acd467481ecaa6e0b2f2bfd6dad7a5683"
+    },
+    "p01_capture_selfcheck.py": {
+      "bytes": 25790,
+      "gitBlob": "663454fb736997ce056b5cf701635209a57cc405",
+      "sha256": "78b9417467c4213bf46003386b9f9482238e3b3524ceb237e7b33b71fbbe426d"
+    },
+    "p01_capture_v1.py": {
+      "bytes": 50431,
+      "gitBlob": "ca1f494c1849abc6f6487864bbb1cf8006b214d4",
+      "sha256": "efa2d4b476cfad3f7c65fb2c05fd61ea02361561c60fa22fa838509bec8f6e62"
+    }
+  },
+  "testsRun": 76,
+  "timedOut": false,
+  "timeoutSeconds": 60
+}

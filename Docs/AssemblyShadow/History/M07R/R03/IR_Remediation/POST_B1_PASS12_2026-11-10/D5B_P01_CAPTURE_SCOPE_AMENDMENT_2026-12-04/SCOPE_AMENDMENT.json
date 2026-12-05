@@ -1,0 +1,146 @@
+{
+  "additionalGitReads": {
+    "administrationBoundary": "/Users/ah/GitHub/hybridclr",
+    "completeGitReadConfinementClaimed": false,
+    "configMaximumBytesEach": 262144,
+    "exactOwningRoots": [
+      "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo",
+      "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr",
+      "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity",
+      "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus",
+      "/Users/ah/GitHub/hybridclr/r03-local-validation/OriginalS-20261026-fc55-oneuse"
+    ],
+    "pointerAndHeadMaximumBytes": 4096,
+    "rawFiles": [
+      ".git (if regular pointer)",
+      "<gitDir>/commondir (optional)",
+      "<gitDir>/gitdir (linked-worktree backlink)",
+      "<gitDir>/HEAD",
+      "<commonDir>/config",
+      "<gitDir>/config.worktree (optional)"
+    ],
+    "retention": "Digests, byte counts, admitted path and identity projections; no configuration raw original"
+  },
+  "amendmentId": "D5B-P01-CAPTURE-C01",
+  "commandLimits": {
+    "cleanupWaitSeconds": 5,
+    "gitDeadlineSeconds": 30,
+    "hostDeadlineSeconds": 45,
+    "kernelAndSchedulingLimit": "Deadlines cannot preempt a stalled kernel call; uncertainty is preserved",
+    "maximumBytesPerStdoutOrStderr": 1048576
+  },
+  "currentResult": "PartialOrBlockedPreliminaryInventory",
+  "decisions": [
+    {
+      "approved": false,
+      "id": "D5B-P01-CAPTURE-C01-A",
+      "scope": "Source-only publication of exact PUBLICATION_PLAN.json file set"
+    },
+    {
+      "approved": false,
+      "id": "D5B-P01-CAPTURE-C01-B",
+      "scope": "Conditional one-time Local deployment/verification plus bounded administrative reads described here"
+    }
+  ],
+  "existingFacility": {
+    "finding": "No independently trusted facility established; Primary has no current Mac execution surface",
+    "identity": null,
+    "qualified": null
+  },
+  "existingP01Approval": "Explicitly confirmed by current user handoff for the same Local Mac session",
+  "existingP01Evidence": {
+    "approvalRetained": true,
+    "flatExclusiveFilesOnly": true,
+    "maximumOrdinaryOriginalStreamBytes": 29360128,
+    "maximumTotalBytes": 33554432,
+    "path": "/Users/ah/GitHub/hybridclr/d5b-qualification-inventory-20261204-p01"
+  },
+  "ioregRetention": {
+    "privateBoundedMemoryOnly": true,
+    "rawStreamsInFiles": false,
+    "rawStreamsInTranscript": false,
+    "retained": "At most one validated UUID per successful sample and permitted stream metadata"
+  },
+  "newLocalWrites": {
+    "deploymentDirectoriesMode": "0700",
+    "deploymentFilesMaximumBytes": 2097152,
+    "deploymentFilesMode": "0600",
+    "fixtureRosterFile": "FIXTURE_ROSTER.json",
+    "locallyCompletedFiles": {
+      "APPROVED_SCOPE.txt": 32768,
+      "LOCAL_ADMISSION.json": 65536
+    },
+    "sourceFiles": [
+      "p01_capture_v1.py",
+      "p01_capture_process.py",
+      "p01_capture_fs.py",
+      "p01_capture_selfcheck.py",
+      "RELEASE_MANIFEST.json"
+    ],
+    "verificationMaximumBytes": 4194304,
+    "verificationReservedBytes": 525500,
+    "verificationRoot": "/Users/ah/GitHub/hybridclr/d5b-p01-capture-1.0.0/verification"
+  },
+  "notGranted": [
+    "Local result publication",
+    "Python/developer tool install or upgrade",
+    "Source checkout/index/config changes",
+    "New runner or receipt candidate",
+    "Cleanup/retry/adoption",
+    "D5B execution",
+    "D5LocalValidation",
+    "Production admission",
+    "Native/Unity/Player execution"
+  ],
+  "originalScopeId": "D5B-PRELIMINARY-INVENTORY-20261204-P01",
+  "proposedFacility": {
+    "actualGitExecutable": null,
+    "actualMacInterpreter": null,
+    "actualMacVersion": null,
+    "allowedRuntime": "Installed CPython 3.9 through 3.14 on darwin arm64; no install or fallback",
+    "deploymentRoot": "/Users/ah/GitHub/hybridclr/d5b-p01-capture-1.0.0",
+    "entry": "/Users/ah/GitHub/hybridclr/d5b-p01-capture-1.0.0/p01_capture_v1.py",
+    "launcher": "/usr/bin/python3",
+    "launcherCwd": "/",
+    "launcherFlags": [
+      "-I",
+      "-S",
+      "-B"
+    ],
+    "name": "D5B P01 Capture",
+    "releaseManifest": {
+      "bytes": 1412,
+      "gitBlob": "a3486aee72663e229afaa096a3464b5862b7ffe0",
+      "sha256": "5384dd2c48fe21b97dd726312902b3ec6b9b99d169fceb72ed334696e7b72b26"
+    },
+    "replacementEnvironment": {
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/usr/bin:/bin:/usr/sbin:/sbin"
+    },
+    "sourcePublicationCommit": null,
+    "version": "1.0.0"
+  },
+  "resumeCondition": "After an authoritative reviewed source handoff and explicit C01-B approval, Local verifies installed provenance and all deployed pins in the same approved Mac session, then only the previously approved bounded P01 inventory may run.",
+  "schemaVersion": 1,
+  "state": {
+    "D5BLocalExecution": "NotAuthorized",
+    "D5LocalValidation": "NotAuthorized",
+    "H2Passed": false,
+    "R03Accepted": false,
+    "ReadyForHumanReviewGate": false,
+    "WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION",
+    "independentlyReviewedExecutableAdmission": "Pending",
+    "realPlayerCellsNoCoverage": 18
+  },
+  "status": "AwaitingSeparateDecisions",
+  "stopRules": [
+    "Missing existing trusted runtime/provenance",
+    "No source-publication decision or no deployment decision",
+    "Existing or unsafe deployment/verification/evidence leaf",
+    "Unsupported runtime, Git administration or system executable",
+    "Failed selfcheck",
+    "Capture timeout/truncation/error/cleanup uncertainty",
+    "Unsafe sink separation or budget"
+  ]
+}

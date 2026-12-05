@@ -1,0 +1,75 @@
+{
+  "directories": [
+    ".",
+    "results"
+  ],
+  "expectedAbsent": [
+    "budget-refusal"
+  ],
+  "fixedFixtureFileBytes": 1196,
+  "maximumReservedFileAndSymlinkBytes": 525500,
+  "maximumTotalFileBytes": 4194304,
+  "regularFiles": [
+    {
+      "bytes": 425,
+      "path": "fixture_environment.py",
+      "sha256": "82868f4ebbaeb89ae6e979a4726d3fd6b191fee6eb3cb45619eb1f846b65c9a4"
+    },
+    {
+      "bytes": 68,
+      "path": "fixture_normal.py",
+      "sha256": "14298569eb3e0e3707b861094f586651e8bfa904998c3514ad58f1d0443662c6"
+    },
+    {
+      "bytes": 87,
+      "path": "fixture_nonzero.py",
+      "sha256": "f40a48a948d1a65fd1ed5ac7ab7d0156ff1a42e2be91e274813604b3aaa191d8"
+    },
+    {
+      "bytes": 34,
+      "path": "fixture_stdout_limit.py",
+      "sha256": "239b2be4079cbc51d46f10d2e8ca5578108390ec678e86073992ea5a5a463cea"
+    },
+    {
+      "bytes": 34,
+      "path": "fixture_stderr_limit.py",
+      "sha256": "8f5175986792448630474531631e83ee0672c269ca67b02d15f32e5190a173f0"
+    },
+    {
+      "bytes": 28,
+      "path": "fixture_timeout.py",
+      "sha256": "eab3911bdc0de47f49444ed5fbc5582f7e183c990cc62144e7b1ccd0d52eb300"
+    },
+    {
+      "bytes": 204,
+      "path": "fixture_uuid_unique.py",
+      "sha256": "263735dcb34d246a2804cf9bc77416a83347178c9aca0656b5d325b6c3d10673"
+    },
+    {
+      "bytes": 265,
+      "path": "fixture_uuid_duplicate.py",
+      "sha256": "1ebfdee8bb99093b5fe0c8187819062d35aadb74f14c3767458ddce0bdb97767"
+    },
+    {
+      "bytes": 23,
+      "path": "read_fixture.bin",
+      "sha256": "b8b69e78dae4cc847d523eb8bfaf229b42619e15354148e1c567b36cd8be18b7"
+    },
+    {
+      "bytes": 28,
+      "path": "exclusive_fixture.bin",
+      "sha256": "a4efa658182bf9c1fdf540e152ebe9e92fa59b048b54cd3d2d7b2e1cd5342830"
+    }
+  ],
+  "report": {
+    "maximumBytes": 524288,
+    "path": "results/selfcheck_report.json"
+  },
+  "symlinks": [
+    {
+      "path": "nofollow-link",
+      "target": "read_fixture.bin",
+      "targetBytes": 16
+    }
+  ]
+}
