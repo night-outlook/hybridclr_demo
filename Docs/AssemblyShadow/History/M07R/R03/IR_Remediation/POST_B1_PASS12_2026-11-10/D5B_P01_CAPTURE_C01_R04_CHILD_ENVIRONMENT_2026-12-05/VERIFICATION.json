@@ -1,0 +1,309 @@
+{
+  "CIDispatchedByPrimary": false,
+  "LocalResultPublished": false,
+  "MacEnvironmentValuesObserved": false,
+  "MacFilesChanged": false,
+  "MacVerificationPerformed": false,
+  "P01Executed": false,
+  "actualRuntime": {
+    "machine": "x86_64",
+    "platform": "linux",
+    "pythonExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "pythonVersion": "3.12.16"
+  },
+  "automaticCIExecution": "NotClaimed",
+  "classification": "LinuxSyntheticChildBootstrapAndExplicitCompositionOnly",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "resume/tests",
+    "-p",
+    "test_resume_r04.py",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/1c2fb5a01e20/p01_capture/c01r04/work/Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1",
+  "elapsedMonotonicNs": 8047459736,
+  "exitCode": 0,
+  "freshDistinctTestMethods": 78,
+  "freshTestMethods": 78,
+  "historicalEvidence": {
+    "R03Methods": "HistoricalExecution_NotAddedToFreshCount",
+    "capture92Methods": "ReusedExactSourceEvidence_NotRerunForR04",
+    "portedCasesInNewSuite": "Counted once as fresh R04 tests; no historical execution totals added"
+  },
+  "incomingHandoff": "9ffaca39c1708b3aa61ba156fb220a42a4f91d71",
+  "limits": [
+    "CF additions in tests are synthetic process environments or test-only startup prefixes, not observations of macOS startup.",
+    "Real bounded children and temporary full-selfcheck archives run on Linux; they do not establish Mac release/runtime provenance or future Mac fixture success.",
+    "The original fixture bodies and all five release files are unchanged; the child command and run-p01 orchestration explicitly change.",
+    "The exact child environment is established after admitted CF deletion before original fixture code; earlier startup and later native changes are not erased or authenticated.",
+    "Gate tests use controlled source-host dependencies for otherwise Mac-only admission/inventory orchestration. They perform no P01 host or Git inventory.",
+    "Python 3.9 syntax parsing is not runtime matrix validation. No continuous custody, descendant extinction, Local publication or production acceptance is claimed."
+  ],
+  "newTestedInputs": {
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/resume/p01_resume_r04.py": {
+      "bytes": 54069,
+      "gitBlob": "2a57d9fc4a28a4b78181b96b542badf1b365112a",
+      "sha256": "de1ff0932dbc70cdad7f6f1b0ff9ffd15f41bec86aae57d072bf8b0d7baa8cda"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/resume/tests/test_resume_r04.py": {
+      "bytes": 111857,
+      "gitBlob": "d4acd2b40776f18438b76e896abc559396dd1afc",
+      "sha256": "744b6c85edc23501372d8edcedcd6e8881855928fa7dce2dcc728375d4555750"
+    }
+  },
+  "priorResumeSource": "a902f52e1b63a2183973a25a62b73945e560c10b",
+  "procedureId": "C01-R04",
+  "productionExecution": "CLOSED_NO_LOCAL_EXECUTION",
+  "python39SyntaxChecks": {
+    "files": [
+      "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/resume/p01_resume_r04.py",
+      "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/resume/tests/test_resume_r04.py"
+    ],
+    "result": "Passed",
+    "runtimeCompatibilityMatrixProved": false
+  },
+  "result": "Passed",
+  "retainedByteIdenticalInputs": {
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/RELEASE_MANIFEST.json": {
+      "bytes": 1500,
+      "gitBlob": "0227b5228f1d33caa4040ced3d60215b7506d18d",
+      "sha256": "438bc81239034cc791dc0ea9c413ca00bd3a783ab1eeee89a9aeb0204a09ec1c"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/resume/COMMANDS.json": {
+      "bytes": 58774,
+      "gitBlob": "046de634b0f16dfff44618b00d4bb67805c2aba1",
+      "sha256": "71292c8a94267c2e7cce3f017519f166356325f2867eeff24f09a4c119a4f3ef"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/resume/COMMANDS_R03.json": {
+      "bytes": 59855,
+      "gitBlob": "0f4cf64a039368c200b9aaca04ccdf6d2151702c",
+      "sha256": "e105edaf5152797f0273a543d7274c4bb9861b9e7a8ede1e3b1b67d4a19c6b7c"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/resume/p01_resume_r03.py": {
+      "bytes": 26525,
+      "gitBlob": "1c147d70b675507fb875fcf57d67993d3ebe05b5",
+      "sha256": "5693aca5f81e02e2e499b38ee048306381fbd1f0f35cd1993191c1cd09bf99e0"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/resume/p01_resume_v1.py": {
+      "bytes": 26008,
+      "gitBlob": "6adb0607e1ac05a6b164871899680e5e52dbbaa1",
+      "sha256": "2eaefd8857a111133f14f1d5582d95e6c7a04a59e3e57ffc83193b307b8f6117"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/resume/tests/test_resume.py": {
+      "bytes": 35245,
+      "gitBlob": "d7486f9adfa7e15a551e3b827b47c40ee05e7b2f",
+      "sha256": "369b253f5f10e0862012619a1d0c6bd33c41c0e405b1e9dec34d6a3df4b1356f"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/resume/tests/test_resume_r03.py": {
+      "bytes": 58389,
+      "gitBlob": "68bb863b5626114777ac49115b94613cbfaad1f7",
+      "sha256": "5702d6adc0f0b344eeaa7ae4af6ad6fc8bc21adfea5ab45338b4396ad917fdb5"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_fs.py": {
+      "bytes": 39914,
+      "gitBlob": "4510d88d9a24c1a7f4c96d00bcbfdbe63cdeeafe",
+      "sha256": "34bd17cac8122ebdabd8ba7cf2772f741c0180143f6598f72b70e942afa7098a"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_process.py": {
+      "bytes": 15441,
+      "gitBlob": "17b4bc9d4f6f3e7f5f1c8784fa45cada32898892",
+      "sha256": "e651ddab5876033e61b2b605f011686acd467481ecaa6e0b2f2bfd6dad7a5683"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_selfcheck.py": {
+      "bytes": 25790,
+      "gitBlob": "663454fb736997ce056b5cf701635209a57cc405",
+      "sha256": "78b9417467c4213bf46003386b9f9482238e3b3524ceb237e7b33b71fbbe426d"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_v1.py": {
+      "bytes": 51565,
+      "gitBlob": "54e89654f284dea376a84537f0648587e621bf40",
+      "sha256": "b05da9035f9ea2a5d9ffecaacf008b9783cb8951ea5c808e37a752f9eb1e9f96"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/tests/test_capture_driver.py": {
+      "bytes": 31187,
+      "gitBlob": "f1d028f61be823cc2eec978c8d7bc161f870658c",
+      "sha256": "de69d7ef8036f3c877aeb8211591984beb189e85e7dd38aa4089e92a40d3bd7e"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/tests/test_capture_fs.py": {
+      "bytes": 36218,
+      "gitBlob": "9912079c101a297231f374de5eb966c447af22cd",
+      "sha256": "39bcfffcd9a526eb0c3ad66327d600bac46f736c736d6a71ef571f818150934f"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/tests/test_capture_process.py": {
+      "bytes": 19360,
+      "gitBlob": "36f0f451890edcb7d9e7df494a6594d278fea369",
+      "sha256": "f307772d070571d5925970cacc6396e26ed4839437990e250ea60c84704d3aeb"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/tests/test_capture_selfcheck.py": {
+      "bytes": 15552,
+      "gitBlob": "41d15ab25b2d44e934236297aee0afc53f284e77",
+      "sha256": "742e4ff8f94677873b567222f8bd660f013f5ce1357afdd5985f7178ca1cbf5b"
+    }
+  },
+  "retainedCaptureSource": "5d313a07b3713e9629b6bacc2f3f4de4e4eb93fb",
+  "retainedCaptureVersion": "1.0.1",
+  "retainedReleaseOriginals": {
+    "RELEASE_MANIFEST.json": {
+      "bytes": 1500,
+      "gitBlob": "0227b5228f1d33caa4040ced3d60215b7506d18d",
+      "sha256": "438bc81239034cc791dc0ea9c413ca00bd3a783ab1eeee89a9aeb0204a09ec1c"
+    },
+    "p01_capture_fs.py": {
+      "bytes": 39914,
+      "gitBlob": "4510d88d9a24c1a7f4c96d00bcbfdbe63cdeeafe",
+      "sha256": "34bd17cac8122ebdabd8ba7cf2772f741c0180143f6598f72b70e942afa7098a"
+    },
+    "p01_capture_process.py": {
+      "bytes": 15441,
+      "gitBlob": "17b4bc9d4f6f3e7f5f1c8784fa45cada32898892",
+      "sha256": "e651ddab5876033e61b2b605f011686acd467481ecaa6e0b2f2bfd6dad7a5683"
+    },
+    "p01_capture_selfcheck.py": {
+      "bytes": 25790,
+      "gitBlob": "663454fb736997ce056b5cf701635209a57cc405",
+      "sha256": "78b9417467c4213bf46003386b9f9482238e3b3524ceb237e7b33b71fbbe426d"
+    },
+    "p01_capture_v1.py": {
+      "bytes": 51565,
+      "gitBlob": "54e89654f284dea376a84537f0648587e621bf40",
+      "sha256": "b05da9035f9ea2a5d9ffecaacf008b9783cb8951ea5c808e37a752f9eb1e9f96"
+    }
+  },
+  "schemaVersion": 1,
+  "sourceDeltaCheck": {
+    "addedTopLevelFunctionsOrClasses": [
+      "FixtureProcessAdapter",
+      "child_probe",
+      "compose_fixture_source",
+      "continuation_provenance",
+      "emit_composite_status",
+      "load_driver_definitions",
+      "run_p01_composite",
+      "validate_fixture_contract",
+      "validate_fixture_records",
+      "validate_probe_environment"
+    ],
+    "changedTopLevelFunctionsOrClasses": [
+      "child_prerequisites",
+      "execute_driver",
+      "main",
+      "parse_probe"
+    ],
+    "parentPolicyDeploymentReaderCaptureProjectionAndCoreLimitsUnchanged": true,
+    "removedTopLevelFunctionsOrClasses": [],
+    "unchangedTopLevelFunctionsOrClasses": [
+      "DeploymentReader",
+      "Refused",
+      "capture_completed",
+      "directory_identity",
+      "emit",
+      "environment_diff",
+      "file_fingerprint",
+      "normalize_environment",
+      "parse_arguments",
+      "read_deployment",
+      "require",
+      "require_parent_environment",
+      "runtime_requirements",
+      "safe_capture"
+    ]
+  },
+  "stderr": {
+    "bytes": 14641,
+    "gitBlob": "7422d6ed10695ff081fa6a6e4e11f86a379b30f2",
+    "sha256": "2e6c573d8d817cd54c40057812fce96bfdb169102ac2189ae0eb84e756ee4c22"
+  },
+  "stdin": "DEVNULL",
+  "stdout": {
+    "bytes": 0,
+    "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "testMethods": [
+    "test_resume_r04.ChildBoundaryTests.test_cf_uid_and_uint32_range_mismatch_reject_before_body",
+    "test_resume_r04.ChildBoundaryTests.test_each_missing_or_changed_required_key_rejects_before_body",
+    "test_resume_r04.ChildBoundaryTests.test_exact_four_and_numeric_current_uid_cf_variants_pass",
+    "test_resume_r04.ChildBoundaryTests.test_exact_four_bootstrap_emits_nothing_before_unchanged_original_body",
+    "test_resume_r04.ChildBoundaryTests.test_large_and_unusual_extra_names_are_bounded_and_values_are_absent",
+    "test_resume_r04.ChildBoundaryTests.test_malformed_overlong_ambiguous_cf_rejects_before_original_body",
+    "test_resume_r04.ChildBoundaryTests.test_r03_cf_only_mismatch_is_reproduced_and_r04_passes_same_mapping",
+    "test_resume_r04.ChildBoundaryTests.test_success_deletes_only_cf_without_clear_update_or_required_entry_reassignment",
+    "test_resume_r04.ChildBoundaryTests.test_unknown_and_every_parent_only_tool_key_reject_at_child_boundary",
+    "test_resume_r04.DeploymentTests.test_exact_five_originals_are_rechecked_without_mutation",
+    "test_resume_r04.DeploymentTests.test_hardlink_file_and_wrong_file_or_directory_mode_refuse",
+    "test_resume_r04.DeploymentTests.test_held_deployment_ancestor_replacement_is_refused",
+    "test_resume_r04.DeploymentTests.test_read_limit_deadline_and_aggregate_budget_fail_closed",
+    "test_resume_r04.DeploymentTests.test_run_requires_exact_seven_strict_records_and_actual_admission_pin",
+    "test_resume_r04.DeploymentTests.test_same_bytes_named_inode_replacement_during_read_is_refused",
+    "test_resume_r04.DeploymentTests.test_size_and_hash_changes_in_source_or_manifest_refuse",
+    "test_resume_r04.DeploymentTests.test_symlink_file_and_ancestor_are_not_followed",
+    "test_resume_r04.DeploymentTests.test_unexpected_file_or_verification_directory_refuses",
+    "test_resume_r04.DriverExecutionTests.test_captured_entry_is_actual_main_with_fixed_file_argv_and_environment",
+    "test_resume_r04.DriverExecutionTests.test_nonexiting_or_text_exit_entry_is_not_misclassified_as_success",
+    "test_resume_r04.EnvironmentTests.test_difference_metadata_redacts_values_and_bounds_unusual_names",
+    "test_resume_r04.EnvironmentTests.test_exact_environment_and_recognized_cf_are_normalized_to_host3",
+    "test_resume_r04.EnvironmentTests.test_missing_changed_unknown_and_invalid_cf_refuse_without_mutation",
+    "test_resume_r04.EnvironmentTests.test_original_gate_rejects_extra_then_crosses_gate_after_exact_reset",
+    "test_resume_r04.EveryFixtureRefusalTests.test_all_eight_original_bodies_refuse_unknown_tool_and_invalid_cf_silently",
+    "test_resume_r04.ExplicitCompositionTests.test_claimed_selfcheck_success_without_all_eight_invocations_does_not_reach_inventory",
+    "test_resume_r04.ExplicitCompositionTests.test_continuation_is_added_only_after_original_report_archive_and_is_copied",
+    "test_resume_r04.ExplicitCompositionTests.test_original_admission_pin_runtime_and_approval_failures_gate_all_children",
+    "test_resume_r04.ExplicitCompositionTests.test_original_failed_selfcheck_preserves_existing_root_and_blocks_inventory",
+    "test_resume_r04.ExplicitCompositionTests.test_original_fixture_launch_interruption_preserves_failed_selfcheck_without_retry",
+    "test_resume_r04.ExplicitCompositionTests.test_original_release_and_runtime_failure_gate_admission_and_children",
+    "test_resume_r04.ExplicitCompositionTests.test_original_selfcheck_archive_interruption_preserves_partial_effects",
+    "test_resume_r04.ExplicitCompositionTests.test_original_timeout_accepts_refusal_race_but_r04_preserves_evidence_and_blocks_inventory",
+    "test_resume_r04.ExplicitCompositionTests.test_parent_environment_drift_at_each_composition_boundary_blocks_inventory",
+    "test_resume_r04.ExplicitCompositionTests.test_real_original_release_admission_and_full_selfcheck_gate_inventory_once",
+    "test_resume_r04.ExplicitCompositionTests.test_returned_original_argv_must_match_actual_ledger_before_inventory",
+    "test_resume_r04.FixtureAdapterTests.test_any_changed_executable_flags_body_environment_time_cap_or_privacy_refuses_before_launch",
+    "test_resume_r04.FixtureAdapterTests.test_changed_original_fixture_contract_is_rejected_before_launch",
+    "test_resume_r04.FixtureAdapterTests.test_exact_eight_requests_mutate_same_argv_and_forward_original_result",
+    "test_resume_r04.FixtureAdapterTests.test_interrupted_or_failed_original_call_is_not_retried_and_exception_is_unchanged",
+    "test_resume_r04.FixtureAdapterTests.test_no_duplicate_out_of_order_ninth_or_incomplete_requests",
+    "test_resume_r04.FixtureAdapterTests.test_real_original_process_runs_all_eight_fixed_fixtures_with_caps_timeout_and_private_uuid",
+    "test_resume_r04.FixtureAdapterTests.test_restricted_environment_roster_allows_one_original_preflight_only",
+    "test_resume_r04.FullOriginalSelfcheckTests.test_existing_verification_and_reservation_failure_launch_nothing",
+    "test_resume_r04.FullOriginalSelfcheckTests.test_full_selfcheck_accepts_simulated_valid_cf_in_every_child",
+    "test_resume_r04.FullOriginalSelfcheckTests.test_original_cleanup_and_private_retention_failures_remain_failed",
+    "test_resume_r04.FullOriginalSelfcheckTests.test_original_full_selfcheck_archives_actual_commands_and_unchanged_pinned_bodies",
+    "test_resume_r04.FullOriginalSelfcheckTests.test_original_launch_interruption_stops_at_first_fixture_and_keeps_archives",
+    "test_resume_r04.PreservedSourceTests.test_bootstrap_pin_and_composed_sources_match_and_python39_syntax_parses",
+    "test_resume_r04.PreservedSourceTests.test_loaded_original_driver_definitions_do_not_run_main_or_replace_helpers",
+    "test_resume_r04.PreservedSourceTests.test_parent_policy_deployment_reader_and_original_capture_metadata_guards_are_literal_r03",
+    "test_resume_r04.PreservedSourceTests.test_r03_artifacts_and_all_five_retained_release_files_are_unchanged",
+    "test_resume_r04.PreservedSourceTests.test_resume_contains_no_global_process_or_selfcheck_function_overrides",
+    "test_resume_r04.ProbeCaptureTests.test_bad_digest_stderr_exit_and_metadata_shape_are_rejected_safely",
+    "test_resume_r04.ProbeCaptureTests.test_cf_only_in_both_children_passes_and_does_not_change_parent_environment",
+    "test_resume_r04.ProbeCaptureTests.test_duplicate_extra_nonascii_constant_and_noncanonical_json_fail_closed",
+    "test_resume_r04.ProbeCaptureTests.test_later_fixture_bootstrap_refuses_new_extra_without_retry_or_original_body_output",
+    "test_resume_r04.ProbeCaptureTests.test_nonzero_rejection_requires_original_successful_failure_cleanup",
+    "test_resume_r04.ProbeCaptureTests.test_probe_interruption_preserves_metadata_without_launching_fixture",
+    "test_resume_r04.ProbeCaptureTests.test_probe_schema_flags_and_before_after_relationship_are_strict",
+    "test_resume_r04.ProbeCaptureTests.test_probe_then_one_adapted_environment_fixture_uses_real_original_process",
+    "test_resume_r04.ProbeCaptureTests.test_timeout_truncation_cleanup_and_incomplete_streams_never_pass",
+    "test_resume_r04.ProbeCaptureTests.test_zero_exit_rejects_failure_cleanup_even_when_errors_are_empty",
+    "test_resume_r04.R04MainTests.test_fixed_cli_has_no_arbitrary_operation_path_manifest_or_child_policy_switch",
+    "test_resume_r04.R04MainTests.test_invalid_parent_environment_stops_before_deployment_or_composition",
+    "test_resume_r04.R04MainTests.test_late_environment_difference_is_reported_without_retry",
+    "test_resume_r04.R04MainTests.test_main_interruption_and_arbitrary_exception_are_sanitized",
+    "test_resume_r04.R04MainTests.test_run_routes_once_to_composition_preserves_exit_without_extra_preflight_children",
+    "test_resume_r04.R04MainTests.test_successful_verifier_still_fails_if_child_probe_does_not_pass",
+    "test_resume_r04.R04MainTests.test_verified_five_files_and_parent_extras_pass_probe_and_fixture_without_mutation",
+    "test_resume_r04.RetainedParentMainTests.test_allowed_value_add_remove_or_change_during_reads_refuses_before_normalization",
+    "test_resume_r04.RetainedParentMainTests.test_before_metadata_is_bounded_names_only_and_redacts_values_and_digests",
+    "test_resume_r04.RetainedParentPolicyTests.test_all_five_synthetic_extras_are_removed_to_exact_host3",
+    "test_resume_r04.RetainedParentPolicyTests.test_character_bounds_accept_4096_each_and_refuse_4097_without_mutation",
+    "test_resume_r04.RetainedParentPolicyTests.test_every_subset_and_opaque_value_form_avoids_io_path_use_and_hashing",
+    "test_resume_r04.RetainedParentPolicyTests.test_original_gate_refuses_all_five_extras_then_accepts_only_exact_host3",
+    "test_resume_r04.RetainedParentPolicyTests.test_required_unknown_and_invalid_cf_refuse_with_all_tool_keys_without_mutation",
+    "test_resume_r04.RetainedParentPolicyTests.test_tool_values_require_exact_str_before_any_environment_mutation"
+  ],
+  "timedOut": false,
+  "timeoutSeconds": 90
+}

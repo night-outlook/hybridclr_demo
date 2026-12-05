@@ -1,0 +1,73 @@
+{
+  "classification": "PrimarySourceAnalysis_NotInstalledMacProvenance",
+  "limits": [
+    "No Mac environment values, value hashes, installed CF build, signatures or full startup producer chain were obtained by Primary.",
+    "R03 child name-only evidence establishes the difference at its Python observation boundary, not CF value shape or UID validity.",
+    "R04 removal occurs after interpreter startup; it neither prevents nor reverses earlier startup reads or other effects."
+  ],
+  "schemaVersion": 1,
+  "sourceAcquisition": "GitHub Connector exact committed files; Python official documentation retrieved with web lookup",
+  "sources": [
+    {
+      "commit": "a902f52e1b63a2183973a25a62b73945e560c10b",
+      "gitBlob": "1c147d70b675507fb875fcf57d67993d3ebe05b5",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/resume/p01_resume_r03.py",
+      "repository": "night-outlook/hybridclr_demo",
+      "supports": "R03 metadata child observes the startup mapping without normalizing it; child prerequisites refuse exact-env mismatch before the original environment fixture."
+    },
+    {
+      "commit": "5d313a07b3713e9629b6bacc2f3f4de4e4eb93fb",
+      "gitBlob": "663454fb736997ce056b5cf701635209a57cc405",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_selfcheck.py",
+      "repository": "night-outlook/hybridclr_demo",
+      "supports": "Original environment fixture checks exact four-entry mapping. Each of eight fixtures gets a new Python child. Explicit process dependency and shared argv-list reference permit accurate composed launch recording."
+    },
+    {
+      "commit": "dc54c6bb1c1e5e0b9486c1d26dd5bef110b20bf3",
+      "gitBlob": "876e204ed8dfdd782a1eddcf4deffec72eb72d11",
+      "path": "CFStringEncodings.c",
+      "repository": "apple-oss-distributions/CF",
+      "supports": "Historical Apple implementation reads a real-UID-prefixed encoding cache and may set the environment entry while resolving user defaults. This is a possible mechanism, not identification of the installed producer.",
+      "url": "https://github.com/apple-oss-distributions/CF/blob/dc54c6bb1c1e5e0b9486c1d26dd5bef110b20bf3/CFStringEncodings.c"
+    },
+    {
+      "commit": "dc54c6bb1c1e5e0b9486c1d26dd5bef110b20bf3",
+      "gitBlob": "ff61304c1416fd5ee87571c26930e30b72b7319a",
+      "path": "CFRuntime.c",
+      "repository": "apple-oss-distributions/CF",
+      "supports": "Historical initialization invokes the encoding lookup early and explicitly anticipates an environment mutation. It is not proof of the current Mac binary or its execution history.",
+      "url": "https://github.com/apple-oss-distributions/CF/blob/dc54c6bb1c1e5e0b9486c1d26dd5bef110b20bf3/CFRuntime.c"
+    },
+    {
+      "supports": "Deleting an os.environ item calls unsetenv. The mapping reflects its import-time capture and direct mapping modifications; it does not establish absence of later native environment mutation.",
+      "url": "https://docs.python.org/3.9/library/os.html#os.environ"
+    }
+  ],
+  "userReturn": {
+    "P01": "NotRun",
+    "captureComplete": true,
+    "childCwdRoot": true,
+    "childExit": 17,
+    "childExtraNames": [
+      "__CF_USER_TEXT_ENCODING"
+    ],
+    "childReaped": true,
+    "childStdinEOF": true,
+    "interrupted": false,
+    "originalEnvironmentFixture": "NotRun",
+    "originalVerifierExit": 0,
+    "outerExit": 2,
+    "outerStderrEmpty": true,
+    "pipesClosed": true,
+    "rawCFValueOrShape": "NotProvided_NotEstablishedByR03Probe",
+    "record": "Current C01-R03 Local-to-Primary message",
+    "requiredChildEntriesUnchanged": [
+      "PATH",
+      "LANG",
+      "LC_ALL",
+      "P01_SELFCHECK_ENV"
+    ],
+    "timedOut": false,
+    "truncated": false
+  }
+}
