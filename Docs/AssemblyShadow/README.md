@@ -1,3 +1,17 @@
+# Current checkpoint — approved C01 capture source published; Local verification pending
+
+**The user approved C01-A source publication and C01-B conditional deployment/verification, preserving the already-approved P01 inventory in the same Local Mac session.** Local result publication and production execution remain separate. CLOSED_NO_LOCAL_EXECUTION remains in force for production. December 4, 2026 (America/Los_Angeles).
+
+D5B P01 Capture 1.0.0 was published at **4fbf6149fdf61bbe1cfdae505a2fb8c07812ccd3**, tree **b7a676d34f1c24f67e1e3773ab9dcbdae63ef4e0**, a direct child of d579a8893958b0031fc63ccd99579c1b2a8e4e08. Its complete delta is the exact 20 approved additions; all originals were fetched and compared with the reviewed bytes. The manifest SHA-256 is **5384dd2c48fe21b97dd726312902b3ec6b9b99d169fceb72ed334696e7b72b26**. The frozen source evidence records 76 passing Linux/Python 3.12.16 methods and eight separate Python 3.9 syntax checks. No Mac deployment, fixture run or P01 inventory result is claimed.
+
+Read [WEB_TO_LOCAL](Handoff/WEB_TO_LOCAL.md) for the current conditional procedure and source relationships; [DECISION_RECORD.json](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/DECISION_RECORD.json) for the actual user decision; [SOURCE_PUBLICATION_RECEIPT.json](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/SOURCE_PUBLICATION_RECEIPT.json) for exact source/readback evidence; and [CANONICAL_PRESERVATION.json](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/CANONICAL_PRESERVATION.json) for the unchanged historical suffixes and Local-owned files. The original proposal's pending/unpublished statements remain historical originals and are superseded only by the recorded later decision.
+
+Local must independently verify the installed runtime/Git provenance, exact deployed release and actual synthetic selfcheck before the bounded P01 inventory. The only new deployment is /Users/ah/GitHub/hybridclr/d5b-p01-capture-1.0.0, with the exact files and limits in the [approved C01 procedure](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/C01_DEPLOYMENT.md). The original evidence sink is /Users/ah/GitHub/hybridclr/d5b-qualification-inventory-20261204-p01. Do not synchronize existing checkouts to the new remote documentation/source heads; inspect them as found and record differences.
+
+The containing handoff publication is a documentation-only direct child of the source commit; the final external handoff supplies its latest verified SHA and all four repository heads. No source repair, retry, cleanup, new runner/candidate, Local result publication or production operation is implied. The accepted I4 checkpoint and all previous evidence retain their original scope. D5B execution and D5LocalValidation remain NotAuthorized; executable admission remains pending; R03/H2/HumanReview flags remain false; Native/Unity/Player remain NotRun and all 18 real Player cells remain NoCoverage.
+
+---
+
 # Current checkpoint — source tooling accepted; preliminary physical inventory proposed
 
 **I4-R01 is resolved at source scope. A concrete preliminary inventory scope is ready for the user's separate decision; `CLOSED_NO_LOCAL_EXECUTION` remains in force.** December 4, 2026 (America/Los_Angeles).

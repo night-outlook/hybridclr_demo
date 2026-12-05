@@ -1,0 +1,67 @@
+{
+  "C01A": {
+    "exactNewFileCount": 20,
+    "sourceCommit": "4fbf6149fdf61bbe1cfdae505a2fb8c07812ccd3",
+    "sourceTree": "b7a676d34f1c24f67e1e3773ab9dcbdae63ef4e0",
+    "status": "Approved_SourcePublished"
+  },
+  "C01B": {
+    "actualSessionIdentity": "ToBeVerifiedByLocal_NotInventedByPrimary",
+    "deploymentPerformedByPrimary": false,
+    "samePreviouslyApprovedMacSessionOnly": true,
+    "sourceHandoffRequiredBeforeUse": true,
+    "status": "Approved_ConditionalLocalDeploymentAndVerification",
+    "verificationPerformedOnMac": false
+  },
+  "amendmentId": "D5B-P01-CAPTURE-C01",
+  "authenticatedOperatorIdentityClaimed": false,
+  "authority": {
+    "C01ConditionalDeployment": "Approved",
+    "D5BLocalExecution": "NotAuthorized",
+    "D5LocalValidation": "NotAuthorized",
+    "H2Passed": false,
+    "P01PreliminaryInventory": "Approved_PendingFacilityVerification",
+    "R03Accepted": false,
+    "ReadyForHumanReviewGate": false,
+    "WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION",
+    "approvedEnvelopeGitBlob": null,
+    "independentlyReviewedExecutableAdmission": "Pending",
+    "nativeUnityPlayer": "NotRun",
+    "realPlayerCellsNoCoverage": 18
+  },
+  "decisionText": "Approve D5B-P01-CAPTURE-C01-A source publication and D5B-P01-CAPTURE-C01-B conditional deployment and verification in the same approved Local Mac session. Preserve the existing P01 approval, require the authoritative source handoff before Local use, and keep Local result publication and production execution separate.",
+  "decisionTextUtf8Pin": {
+    "bytes": 318,
+    "gitBlob": "6c28615aacc92b443b2f82402177dddd3e7bf3a6",
+    "sha256": "d5db769d6fc2fb4a2aba8e70e8d4ce7161eff9d1de1fa4f0b4b4116129584282"
+  },
+  "existingP01Approval": {
+    "inventoryPerformedByPrimary": false,
+    "maximumEvidenceBytes": 33554432,
+    "originalEvidenceSink": "/Users/ah/GitHub/hybridclr/d5b-qualification-inventory-20261204-p01",
+    "sameSessionOnly": true,
+    "status": "Preserved_AlreadyApproved"
+  },
+  "localResultPublication": "SeparateDecisionRequired_NotAuthorized",
+  "observedAtUtc": "2026-12-05 05:53:38 UTC",
+  "preservedHistoricalProposal": "The exact approved proposal originals remain unchanged. Their pending/unpublished status describes the pre-decision snapshot; this later record and the current canonical prefix provide current authority.",
+  "productionExecution": "SeparateDecisionRequired_NotAuthorized",
+  "qualifiedClockClaimed": false,
+  "recordType": "PrimaryRecordOfExplicitUserDecision",
+  "releaseManifest": {
+    "bytes": 1412,
+    "gitBlob": "a3486aee72663e229afaa096a3464b5862b7ffe0",
+    "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/RELEASE_MANIFEST.json",
+    "sha256": "5384dd2c48fe21b97dd726312902b3ec6b9b99d169fceb72ed334696e7b72b26"
+  },
+  "remainingIndependentInputs": [
+    "Actual installed Python/interpreter/stdlib and Git provenance",
+    "Actual deployed file identities",
+    "Actual Mac selfcheck outcome",
+    "Physical P01 findings"
+  ],
+  "schemaVersion": 1,
+  "scopeId": "D5B-PRELIMINARY-INVENTORY-20261204-P01",
+  "source": "Explicit user message in this Primary Implementation conversation",
+  "userFacingDate": "2026-12-04 America/Los_Angeles"
+}

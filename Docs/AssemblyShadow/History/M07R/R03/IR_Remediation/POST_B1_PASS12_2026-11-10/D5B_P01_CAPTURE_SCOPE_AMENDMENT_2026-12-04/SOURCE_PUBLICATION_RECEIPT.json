@@ -1,0 +1,358 @@
+{
+  "all20OriginalsReadBackExactly": true,
+  "baseCommit": "d579a8893958b0031fc63ccd99579c1b2a8e4e08",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "classification": "PrimarySourcePublicationVerification_NoLocalExecution",
+  "completeDiff": {
+    "addedFiles": 20,
+    "aheadBy": 1,
+    "allFilenamesExactlyApproved": true,
+    "behindBy": 0,
+    "deletedFiles": 0,
+    "modifiedFiles": 0,
+    "status": "ahead",
+    "totalCommits": 1
+  },
+  "connectorProof": {
+    "method": "Same GitHub Connector tree/commit/ref transport; prior four-repository smoke proofs freshly reread",
+    "newSmokeBranchCreated": false,
+    "priorProofs": [
+      {
+        "expected": "3bbd3b687f6d2a6fc7056a239b6bd345feef53f6",
+        "observed": "3bbd3b687f6d2a6fc7056a239b6bd345feef53f6",
+        "repository": "night-outlook/hybridclr_demo",
+        "reusedPriorProof": true,
+        "smokeBranch": "codex/connector-smoke-i4-r01-20261204-42beee21",
+        "verified": true
+      },
+      {
+        "expected": "7718d1dc70a13302352192f1624deb1d316cf9ae",
+        "observed": "7718d1dc70a13302352192f1624deb1d316cf9ae",
+        "repository": "night-outlook/hybridclr",
+        "reusedPriorProof": true,
+        "smokeBranch": "codex/connector-smoke-i4-r01-20261204-42beee21",
+        "verified": true
+      },
+      {
+        "expected": "0f35f86907487a42708ffede221aefec1c8eb636",
+        "observed": "0f35f86907487a42708ffede221aefec1c8eb636",
+        "repository": "night-outlook/hybridclr_unity",
+        "reusedPriorProof": true,
+        "smokeBranch": "codex/connector-smoke-i4-r01-20261204-42beee21",
+        "verified": true
+      },
+      {
+        "expected": "0f4b5628b01ed82ba7566ad5dde735f06f4f1c71",
+        "observed": "0f4b5628b01ed82ba7566ad5dde735f06f4f1c71",
+        "repository": "night-outlook/il2cpp_plus",
+        "reusedPriorProof": true,
+        "smokeBranch": "codex/connector-smoke-i4-r01-20261204-42beee21",
+        "verified": true
+      }
+    ]
+  },
+  "exactNewFiles": [
+    {
+      "bytes": 50431,
+      "gitBlob": "ca1f494c1849abc6f6487864bbb1cf8006b214d4",
+      "local": "source/p01_capture_v1.py",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_v1.py",
+      "sha256": "efa2d4b476cfad3f7c65fb2c05fd61ea02361561c60fa22fa838509bec8f6e62"
+    },
+    {
+      "bytes": 15441,
+      "gitBlob": "17b4bc9d4f6f3e7f5f1c8784fa45cada32898892",
+      "local": "source/p01_capture_process.py",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_process.py",
+      "sha256": "e651ddab5876033e61b2b605f011686acd467481ecaa6e0b2f2bfd6dad7a5683"
+    },
+    {
+      "bytes": 37430,
+      "gitBlob": "d5bb5a3bf81b0d6dd8e97573bc61d3e8bf64c43f",
+      "local": "source/p01_capture_fs.py",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_fs.py",
+      "sha256": "f61385a488f5ae53d09e2afcee0fecc19f079071b49be9b219d74b357bb684cb"
+    },
+    {
+      "bytes": 25790,
+      "gitBlob": "663454fb736997ce056b5cf701635209a57cc405",
+      "local": "source/p01_capture_selfcheck.py",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_selfcheck.py",
+      "sha256": "78b9417467c4213bf46003386b9f9482238e3b3524ceb237e7b33b71fbbe426d"
+    },
+    {
+      "bytes": 21252,
+      "gitBlob": "ed8aa813f89bb983afc290c0cd8858faa7709399",
+      "local": "tests/test_capture_driver.py",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/tests/test_capture_driver.py",
+      "sha256": "4901582bd7d0315c9b387f09da1ff57d51576ffe350a1b99e2ec2686ddb00236"
+    },
+    {
+      "bytes": 19360,
+      "gitBlob": "36f0f451890edcb7d9e7df494a6594d278fea369",
+      "local": "tests/test_capture_process.py",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/tests/test_capture_process.py",
+      "sha256": "f307772d070571d5925970cacc6396e26ed4839437990e250ea60c84704d3aeb"
+    },
+    {
+      "bytes": 23511,
+      "gitBlob": "4ce8d488aae7ee3cb7073234e18f864b4ca3f7c6",
+      "local": "tests/test_capture_fs.py",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/tests/test_capture_fs.py",
+      "sha256": "368d4d44ab511bd510126b91cba25d06ef2d96418fd1bc9288f6e9fdb720ac33"
+    },
+    {
+      "bytes": 15552,
+      "gitBlob": "41d15ab25b2d44e934236297aee0afc53f284e77",
+      "local": "tests/test_capture_selfcheck.py",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/tests/test_capture_selfcheck.py",
+      "sha256": "742e4ff8f94677873b567222f8bd660f013f5ce1357afdd5985f7178ca1cbf5b"
+    },
+    {
+      "bytes": 1412,
+      "gitBlob": "a3486aee72663e229afaa096a3464b5862b7ffe0",
+      "local": "RELEASE_MANIFEST.json",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/RELEASE_MANIFEST.json",
+      "sha256": "5384dd2c48fe21b97dd726312902b3ec6b9b99d169fceb72ed334696e7b72b26"
+    },
+    {
+      "bytes": 15401,
+      "gitBlob": "85018b20fdb398e6112c4a78c3e7f419f7e14208",
+      "local": "C01_SCOPE_AMENDMENT.md",
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/C01_SCOPE_AMENDMENT.md",
+      "sha256": "c9c2608a75f0227e75889b443b1adb02db1a9cfacedbd42f37fb05d59ed040aa"
+    },
+    {
+      "bytes": 5503,
+      "gitBlob": "75d72b742c0d8b74866a8494c010063d4a2bd484",
+      "local": "SCOPE_AMENDMENT.json",
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/SCOPE_AMENDMENT.json",
+      "sha256": "bbec953e1d105e2125c6b69c389ee0d85fc9a6e1db23c919c8d9540cd5ecbbde"
+    },
+    {
+      "bytes": 10537,
+      "gitBlob": "d2a8dbdec5d6d255cdcee9b5a4dfd4632c1a2feb",
+      "local": "C01_DEPLOYMENT.md",
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/C01_DEPLOYMENT.md",
+      "sha256": "5efc48e379097628194d87beedc8ceb25d1ca4eef5a5ce4c5bea2c5b3da68250"
+    },
+    {
+      "bytes": 728,
+      "gitBlob": "81c20acc699c4622da137d1ed0f7f56edc2ccc02",
+      "local": "LOCAL_ADMISSION.template.json",
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/LOCAL_ADMISSION.template.json",
+      "sha256": "dafa4b630837f09fe5b43918c91f482253f16f85fb0673da495672d0617b28c5"
+    },
+    {
+      "bytes": 3553,
+      "gitBlob": "ebb2f6c9f4d8ca843ff51a3429b13bbc174ecb36",
+      "local": "VERIFICATION.json",
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/VERIFICATION.json",
+      "sha256": "65cbf7920e6b50cd755a5fe769385aa32cec5bae03e49d517a648ebd9320a338"
+    },
+    {
+      "bytes": 1992,
+      "gitBlob": "65fbef7d6ca6c21edb18c3730fb094d4c7834f27",
+      "local": "FIXTURE_ROSTER.json",
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/FIXTURE_ROSTER.json",
+      "sha256": "0ac251ee443d725986b47997626ca0222c217c8ebd8a68623db0ad32346c4884"
+    },
+    {
+      "bytes": 2374,
+      "gitBlob": "7ebcb73dc3d0e0f40b2cd7319d4033348a9e15f1",
+      "local": "REMOTE_STATE.json",
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/REMOTE_STATE.json",
+      "sha256": "76b41b0fa45f1c0f60795f4a87ce4a08c095e61b7b3c616f9a86d13ab659d0a0"
+    },
+    {
+      "bytes": 0,
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "local": "TEST_STDOUT.txt",
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/TEST_STDOUT.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 12451,
+      "gitBlob": "1e792fe27e6a74fd571a70742348caad5c3fe2e5",
+      "local": "TEST_STDERR.txt",
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/TEST_STDERR.txt",
+      "sha256": "aa546552d31e7a9e450de45a2933d1ec57c05009ed0af1e72491aada82093cfb"
+    },
+    {
+      "bytes": 5795,
+      "gitBlob": "2956a963dccf63cb290b614fdb59dad2e0799033",
+      "local": "INTERNAL_REVIEW.md",
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/INTERNAL_REVIEW.md",
+      "sha256": "2f2e2a803ea344af1a3d08ef3993f3925951589caa5153edd658327a9a98eec4"
+    },
+    {
+      "bytes": 8038,
+      "gitBlob": "c9a7d5c584e78f7bd294d1d9d37b1972b9b19ccd",
+      "local": "PUBLICATION_PLAN.json",
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/PUBLICATION_PLAN.json",
+      "sha256": "706c7422a52595b49c27f54f4a0f5293edbc2e0750c6729315a8a60771276350"
+    }
+  ],
+  "fileCount": 20,
+  "localResultPublicationPerformed": false,
+  "manifest": {
+    "bytes": 1412,
+    "gitBlob": "a3486aee72663e229afaa096a3464b5862b7ffe0",
+    "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/RELEASE_MANIFEST.json",
+    "sha256": "5384dd2c48fe21b97dd726312902b3ec6b9b99d169fceb72ed334696e7b72b26"
+  },
+  "newLocalCaptureDeploymentPerformed": false,
+  "newLocalInventoryPerformed": false,
+  "observedAtUtc": "2026-12-05 05:53:38 UTC",
+  "readback": [
+    {
+      "blob": "ca1f494c1849abc6f6487864bbb1cf8006b214d4",
+      "contentExactlyMatches": true,
+      "error": null,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_v1.py"
+    },
+    {
+      "blob": "17b4bc9d4f6f3e7f5f1c8784fa45cada32898892",
+      "contentExactlyMatches": true,
+      "error": null,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_process.py"
+    },
+    {
+      "blob": "d5bb5a3bf81b0d6dd8e97573bc61d3e8bf64c43f",
+      "contentExactlyMatches": true,
+      "error": null,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_fs.py"
+    },
+    {
+      "blob": "663454fb736997ce056b5cf701635209a57cc405",
+      "contentExactlyMatches": true,
+      "error": null,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_selfcheck.py"
+    },
+    {
+      "blob": "ed8aa813f89bb983afc290c0cd8858faa7709399",
+      "contentExactlyMatches": true,
+      "error": null,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/tests/test_capture_driver.py"
+    },
+    {
+      "blob": "36f0f451890edcb7d9e7df494a6594d278fea369",
+      "contentExactlyMatches": true,
+      "error": null,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/tests/test_capture_process.py"
+    },
+    {
+      "blob": "4ce8d488aae7ee3cb7073234e18f864b4ca3f7c6",
+      "contentExactlyMatches": true,
+      "error": null,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/tests/test_capture_fs.py"
+    },
+    {
+      "blob": "41d15ab25b2d44e934236297aee0afc53f284e77",
+      "contentExactlyMatches": true,
+      "error": null,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/tests/test_capture_selfcheck.py"
+    },
+    {
+      "blob": "a3486aee72663e229afaa096a3464b5862b7ffe0",
+      "contentExactlyMatches": true,
+      "error": null,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/RELEASE_MANIFEST.json"
+    },
+    {
+      "blob": "85018b20fdb398e6112c4a78c3e7f419f7e14208",
+      "contentExactlyMatches": true,
+      "error": null,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/C01_SCOPE_AMENDMENT.md"
+    },
+    {
+      "blob": "75d72b742c0d8b74866a8494c010063d4a2bd484",
+      "contentExactlyMatches": true,
+      "error": null,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/SCOPE_AMENDMENT.json"
+    },
+    {
+      "blob": "d2a8dbdec5d6d255cdcee9b5a4dfd4632c1a2feb",
+      "contentExactlyMatches": true,
+      "error": null,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/C01_DEPLOYMENT.md"
+    },
+    {
+      "blob": "81c20acc699c4622da137d1ed0f7f56edc2ccc02",
+      "contentExactlyMatches": true,
+      "error": null,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/LOCAL_ADMISSION.template.json"
+    },
+    {
+      "blob": "ebb2f6c9f4d8ca843ff51a3429b13bbc174ecb36",
+      "contentExactlyMatches": true,
+      "error": null,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/VERIFICATION.json"
+    },
+    {
+      "blob": "65fbef7d6ca6c21edb18c3730fb094d4c7834f27",
+      "contentExactlyMatches": true,
+      "error": null,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/FIXTURE_ROSTER.json"
+    },
+    {
+      "blob": "7ebcb73dc3d0e0f40b2cd7319d4033348a9e15f1",
+      "contentExactlyMatches": true,
+      "error": null,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/REMOTE_STATE.json"
+    },
+    {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "contentExactlyMatches": true,
+      "error": null,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/TEST_STDOUT.txt"
+    },
+    {
+      "blob": "1e792fe27e6a74fd571a70742348caad5c3fe2e5",
+      "contentExactlyMatches": true,
+      "error": null,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/TEST_STDERR.txt"
+    },
+    {
+      "blob": "2956a963dccf63cb290b614fdb59dad2e0799033",
+      "contentExactlyMatches": true,
+      "error": null,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/INTERNAL_REVIEW.md"
+    },
+    {
+      "blob": "c9a7d5c584e78f7bd294d1d9d37b1972b9b19ccd",
+      "contentExactlyMatches": true,
+      "error": null,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/PUBLICATION_PLAN.json"
+    }
+  ],
+  "repository": "night-outlook/hybridclr_demo",
+  "schemaVersion": 1,
+  "scope": "Approved source publication only. This is not Local inventory evidence or a production qualification.",
+  "soleParent": "d579a8893958b0031fc63ccd99579c1b2a8e4e08",
+  "sourceCommit": "4fbf6149fdf61bbe1cfdae505a2fb8c07812ccd3",
+  "sourceCommitUrl": "https://github.com/night-outlook/hybridclr_demo/commit/4fbf6149fdf61bbe1cfdae505a2fb8c07812ccd3",
+  "sourcePinnedMacLocationsVerified": false,
+  "sourceRefReadback": {
+    "ref": "refs/heads/codex/assembly-shadow-r01b-h1",
+    "sha": "4fbf6149fdf61bbe1cfdae505a2fb8c07812ccd3"
+  },
+  "sourceTree": "b7a676d34f1c24f67e1e3773ab9dcbdae63ef4e0",
+  "tests": {
+    "CIDispatchedByPrimary": false,
+    "automaticCIExecution": "NotClaimed",
+    "basis": "RetainedFinalFrozenPackageEvidence_ExactPublishedBytesVerified",
+    "macRun": false,
+    "passedMethods": 76,
+    "rerunThisPublicationTurn": false,
+    "runtime": "Linux x86_64 CPython 3.12.16",
+    "suites": {
+      "driver": 21,
+      "filesystem": 27,
+      "process": 16,
+      "selfcheck": 12
+    },
+    "syntaxChecks": 8,
+    "verificationBlob": "ebb2f6c9f4d8ca843ff51a3429b13bbc174ecb36"
+  }
+}
