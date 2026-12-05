@@ -1,5 +1,6 @@
 """Focused POSIX filesystem tests; no subprocesses, network, Git, or macOS host writes."""
 
+from contextlib import contextmanager
 import errno
 import hashlib
 import json
@@ -8,6 +9,7 @@ from pathlib import Path
 import stat
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest import mock
 
@@ -40,6 +42,55 @@ class CaptureFilesystemTests(unittest.TestCase):
             function(*args, **kwargs)
         self.assertEqual(caught.exception.code, code)
         json.dumps(caught.exception.as_dict())
+
+    @contextmanager
+    def system_entrypoints(self, contents=b"temporary system-entrypoint fixture"):
+        """Substitute a temporary root only in these tests, with real hardlinks.
+
+        Both logical /usr/bin paths still traverse real descriptors and named
+        entries with no-follow checks. Root ownership is modeled in stat views
+        so the suite also runs unprivileged; no installed tool is opened or
+        changed, and production has no path-map or ownership override.
+        """
+        root = Path(tempfile.mkdtemp(prefix="entrypoints-", dir=self.base))
+        binary_dir = root / "usr" / "bin"
+        binary_dir.mkdir(parents=True)
+        python = binary_dir / "python3"
+        git = binary_dir / "git"
+        python.write_bytes(contents)
+        python.chmod(0o755)
+        os.link(python, git)
+        original = python.stat()
+        fixture = SimpleNamespace(
+            root=root, binary_dir=binary_dir, python=python, git=git,
+            original=original, metadata={}, named_metadata={}, descriptor_metadata={},
+        )
+        real_open, real_stat, real_fstat = os.open, os.stat, os.fstat
+
+        def stat_view(value, extra):
+            if (value.st_dev, value.st_ino) != (original.st_dev, original.st_ino):
+                return value
+            fields = {name: getattr(value, name) for name in dir(value) if name.startswith("st_")}
+            fields.update(st_uid=0)
+            fields.update(fixture.metadata)
+            fields.update(extra)
+            return SimpleNamespace(**fields)
+
+        def mapped_open(path, flags, mode=0o777, *, dir_fd=None):
+            return real_open(root if path == "/" else path, flags, mode, dir_fd=dir_fd)
+
+        def mapped_stat(path, *, dir_fd=None, follow_symlinks=True):
+            value = real_stat(root if path == "/" else path,
+                              dir_fd=dir_fd, follow_symlinks=follow_symlinks)
+            return stat_view(value, fixture.named_metadata)
+
+        def mapped_fstat(fd):
+            return stat_view(real_fstat(fd), fixture.descriptor_metadata)
+
+        with mock.patch.object(fs.os, "open", side_effect=mapped_open), \
+                mock.patch.object(fs.os, "stat", side_effect=mapped_stat), \
+                mock.patch.object(fs.os, "fstat", side_effect=mapped_fstat):
+            yield fixture
 
     def test_canonical_spelling_is_accepted_without_resolution(self):
         self.assertEqual(fs.canonical_path(self.base), str(self.base))
@@ -429,7 +480,187 @@ class CaptureFilesystemTests(unittest.TestCase):
         self.assertEqual(requested, [fs.READ_CHUNK_BYTES, fs.READ_CHUNK_BYTES, 7])
         self.assertEqual(result["sha256"], hashlib.sha256(contents).hexdigest())
         self.assertEqual(result["sizeBytes"], len(contents))
+        self.assertEqual(result["linkPolicy"], "single_link")
+        self.assertEqual(result["identity"]["uid"], path.stat().st_uid)
+        self.assertEqual(result["identity"]["gid"], path.stat().st_gid)
         json.dumps(result)
+
+    def test_system_entrypoints_accept_shared_inode_and_keep_distinct_roles_and_paths(self):
+        contents = b"a" * (fs.READ_CHUNK_BYTES * 2 + 7)
+        real_read = os.read
+        requested = []
+
+        def recording_read(fd, size):
+            requested.append(size)
+            return real_read(fd, size)
+
+        with self.system_entrypoints(contents) as fixture:
+            self.assertGreater(fixture.original.st_nlink, 1)
+            reports = []
+            for role, path in (("python_launcher", "/usr/bin/python3"), ("system_git", "/usr/bin/git")):
+                with self.subTest(role=role):
+                    self.assertCode("unsafe_read_target", fs.read_file, path, len(contents))
+                    self.assertCode("unsafe_read_target", fs.hash_executable, path)
+                    with mock.patch.object(fs.os, "read", side_effect=recording_read):
+                        report = fs.hash_system_entrypoint(path, role)
+                    self.assertEqual(report["role"], role)
+                    self.assertEqual(report["path"], path)
+                    self.assertEqual(report["linkPolicy"], "stable_positive_system_entrypoint")
+                    self.assertEqual(report["identity"]["links"], fixture.original.st_nlink)
+                    self.assertEqual(report["identity"]["uid"], 0)
+                    self.assertEqual(report["identity"]["gid"], fixture.original.st_gid)
+                    self.assertEqual(report["identity"]["mode"], 0o755)
+                    self.assertEqual(report["sha256"], hashlib.sha256(contents).hexdigest())
+                    self.assertEqual(report["sizeBytes"], len(contents))
+                    self.assertTrue(report["beforeAfterChecksPassed"])
+                    json.dumps(report)
+                    reports.append(report)
+            self.assertEqual(reports[0]["identity"], reports[1]["identity"])
+        self.assertEqual(requested, [fs.READ_CHUNK_BYTES, fs.READ_CHUNK_BYTES, 7] * 2)
+
+    def test_system_entrypoint_role_and_exact_canonical_path_are_required_before_observation(self):
+        cases = (
+            ("/usr/bin/python3", "system_git"), ("/usr/bin/git", "python_launcher"),
+            ("/usr/bin/python3", "other"), ("/usr/bin/git", "git"),
+            ("/usr/bin/python", "python_launcher"), ("/usr/local/bin/git", "system_git"),
+            (str(self.protected / "python3"), "python_launcher"),
+            ("/usr/bin/python3", None), ("/usr/bin/git", []),
+        )
+        with mock.patch.object(fs, "observe_paths") as observe:
+            for path, role in cases:
+                with self.subTest(path=path, role=role):
+                    self.assertCode("invalid_system_entrypoint", fs.hash_system_entrypoint, path, role)
+            for path in ("usr/bin/python3", "/usr/bin/./python3", "/usr/bin/python3/", "//usr/bin/git"):
+                self.assertCode("noncanonical_path", fs.hash_system_entrypoint, path, "python_launcher")
+            observe.assert_not_called()
+
+    def test_system_entrypoint_rejects_endpoint_and_ancestor_symlinks(self):
+        for position in ("endpoint", "ancestor"):
+            with self.subTest(position=position), self.system_entrypoints() as fixture:
+                if position == "endpoint":
+                    fixture.python.unlink()
+                    fixture.python.symlink_to(fixture.git)
+                else:
+                    moved = fixture.binary_dir.with_name("old-bin")
+                    fixture.binary_dir.rename(moved)
+                    fixture.binary_dir.symlink_to(moved, target_is_directory=True)
+                self.assertCode("symlink_component", fs.hash_system_entrypoint,
+                                "/usr/bin/python3", "python_launcher")
+
+    def test_system_entrypoint_rejects_nonroot_writable_and_nonpositive_links(self):
+        cases = (
+            {"st_uid": 1}, {"st_mode": stat.S_IFREG | 0o775},
+            {"st_mode": stat.S_IFREG | 0o757}, {"st_nlink": 0}, {"st_nlink": -1},
+        )
+        with self.system_entrypoints() as fixture:
+            for metadata in cases:
+                with self.subTest(metadata=metadata):
+                    fixture.metadata.clear()
+                    fixture.metadata.update(metadata)
+                    with mock.patch.object(fs.os, "read") as read:
+                        self.assertCode("unsafe_system_entrypoint", fs.hash_system_entrypoint,
+                                        "/usr/bin/python3", "python_launcher")
+                        read.assert_not_called()
+
+    def test_system_entrypoint_requires_regular_nonempty_executable(self):
+        with self.system_entrypoints() as fixture:
+            fixture.python.write_bytes(b"")
+            self.assertCode("empty_executable", fs.hash_system_entrypoint,
+                            "/usr/bin/python3", "python_launcher")
+            fixture.python.write_bytes(b"fixture")
+            fixture.python.chmod(0o644)
+            self.assertCode("not_executable", fs.hash_system_entrypoint,
+                            "/usr/bin/python3", "python_launcher")
+            fixture.python.unlink()
+            fixture.python.mkdir()
+            self.assertCode("unsafe_system_entrypoint", fs.hash_system_entrypoint,
+                            "/usr/bin/python3", "python_launcher")
+
+    def test_system_entrypoint_rejects_real_link_count_drift_during_read(self):
+        real_read = os.read
+        for operation in ("add", "remove"):
+            with self.subTest(operation=operation), self.system_entrypoints() as fixture:
+                def changing_read(fd, size):
+                    block = real_read(fd, size)
+                    if operation == "add":
+                        os.link(fixture.python, fixture.binary_dir / "extra-hardlink")
+                    else:
+                        fixture.git.unlink()
+                    return block
+
+                with mock.patch.object(fs.os, "read", side_effect=changing_read):
+                    self.assertCode("file_drift", fs.hash_system_entrypoint,
+                                    "/usr/bin/python3", "python_launcher")
+
+    def test_system_entrypoint_rejects_link_drift_after_open_before_read(self):
+        with self.system_entrypoints() as fixture:
+            real_observe = fs.observe_paths
+
+            def changing_observe(*args, **kwargs):
+                observations = real_observe(*args, **kwargs)
+                os.link(fixture.python, fixture.binary_dir / "extra-hardlink")
+                return observations
+
+            with mock.patch.object(fs, "observe_paths", side_effect=changing_observe), \
+                    mock.patch.object(fs.os, "read") as read:
+                self.assertCode("file_drift", fs.hash_system_entrypoint,
+                                "/usr/bin/python3", "python_launcher")
+                read.assert_not_called()
+
+    def test_system_entrypoint_rejects_descriptor_and_named_metadata_drift(self):
+        real_read = os.read
+        for view in ("descriptor_metadata", "named_metadata"):
+            for field in ("st_uid", "st_gid", "st_nlink", "st_mode", "st_size", "st_mtime_ns", "st_ctime_ns"):
+                with self.subTest(view=view, field=field), self.system_entrypoints() as fixture:
+                    baseline = fixture.python.stat()
+
+                    def changing_read(fd, size):
+                        block = real_read(fd, size)
+                        getattr(fixture, view)[field] = getattr(baseline, field) + 1
+                        return block
+
+                    with mock.patch.object(fs.os, "read", side_effect=changing_read):
+                        self.assertCode("file_drift", fs.hash_system_entrypoint,
+                                        "/usr/bin/python3", "python_launcher")
+
+    def test_system_entrypoint_rejects_named_and_ancestor_rebinding(self):
+        real_read = os.read
+        for position in ("endpoint", "ancestor"):
+            with self.subTest(position=position), self.system_entrypoints() as fixture:
+                def replacing_read(fd, size):
+                    block = real_read(fd, size)
+                    if position == "endpoint":
+                        fixture.python.rename(fixture.binary_dir / "old-python3")
+                        fixture.python.write_bytes(b"replacement")
+                    else:
+                        fixture.binary_dir.rename(fixture.binary_dir.with_name("old-bin"))
+                        fixture.binary_dir.mkdir()
+                    return block
+
+                with mock.patch.object(fs.os, "read", side_effect=replacing_read):
+                    self.assertCode("path_drift", fs.hash_system_entrypoint,
+                                    "/usr/bin/python3", "python_launcher")
+
+    def test_system_entrypoint_retains_digest_cap_and_between_read_deadline(self):
+        with self.system_entrypoints(b"abc") as fixture:
+            with mock.patch.object(fs.os, "read") as read:
+                self.assertCode("read_limit", fs.hash_system_entrypoint,
+                                "/usr/bin/python3", "python_launcher", maximum_bytes=2)
+                self.assertCode("invalid_read_limit", fs.hash_system_entrypoint,
+                                "/usr/bin/python3", "python_launcher",
+                                maximum_bytes=fs.MAX_EXECUTABLE_BYTES + 1)
+                with fixture.python.open("wb") as handle:
+                    handle.truncate(fs.MAX_EXECUTABLE_BYTES + 1)
+                self.assertCode("read_limit", fs.hash_system_entrypoint,
+                                "/usr/bin/python3", "python_launcher")
+                read.assert_not_called()
+            fixture.python.write_bytes(b"abc")
+            for timeout in (0, -1, 121, float("inf"), float("nan")):
+                self.assertCode("invalid_deadline", fs.hash_system_entrypoint,
+                                "/usr/bin/python3", "python_launcher", timeout_seconds=timeout)
+            with mock.patch.object(fs.time, "monotonic", side_effect=[0, 0, 0, 121]):
+                self.assertCode("read_timeout", fs.hash_system_entrypoint,
+                                "/usr/bin/python3", "python_launcher")
 
     def test_hash_hard_cap_is_checked_before_reading_sparse_file(self):
         path = self.protected / "huge-program"

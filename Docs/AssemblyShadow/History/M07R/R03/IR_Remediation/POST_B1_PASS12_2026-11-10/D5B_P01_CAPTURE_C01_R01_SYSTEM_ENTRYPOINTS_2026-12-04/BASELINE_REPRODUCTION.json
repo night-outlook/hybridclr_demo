@@ -1,0 +1,59 @@
+{
+  "classification": "LinuxSyntheticBaselineReproductionOnly",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-c",
+    "import hashlib, importlib.util, json, os, pathlib, sys, tempfile\nsource = pathlib.Path(sys.argv[1])\nraw = source.read_bytes()\nassert hashlib.sha256(raw).hexdigest() == 'f61385a488f5ae53d09e2afcee0fecc19f079071b49be9b219d74b357bb684cb'\nspec = importlib.util.spec_from_file_location('_c01_baseline_fixture_fs', source)\nfs = importlib.util.module_from_spec(spec)\nspec.loader.exec_module(fs)\nwith tempfile.TemporaryDirectory(prefix='c01-r01-baseline-') as directory:\n    root = pathlib.Path(directory)\n    first, second = root / 'python3', root / 'git'\n    first.write_bytes(b'synthetic installed-entrypoint bytes\\n')\n    first.chmod(0o755)\n    os.link(first, second)\n    outcomes = []\n    for path in (first, second):\n        try:\n            fs.hash_executable(str(path))\n            outcomes.append({'fixtureName': path.name, 'result': 'UnexpectedAcceptance'})\n        except fs.CaptureError as error:\n            outcomes.append({'fixtureName': path.name, 'result': 'Rejected', 'code': error.code})\n    result = {'classification': 'LinuxSyntheticBaselineReproductionOnly',\n              'actualLinkCount': first.stat().st_nlink,\n              'sharedInode': (first.stat().st_dev, first.stat().st_ino) == (second.stat().st_dev, second.stat().st_ino),\n              'outcomes': outcomes, 'macObserved': False}\n    assert result['actualLinkCount'] == 2 and result['sharedInode']\n    assert all(item['code'] == 'unsafe_read_target' for item in outcomes)\n    print(json.dumps(result, sort_keys=True))\n",
+    "/workspace/scratch/1c2fb5a01e20/p01_capture/c01r01/base/Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_fs.py"
+  ],
+  "cwd": "/workspace/scratch/1c2fb5a01e20/p01_capture/c01r01",
+  "executedFixtureSource": "import hashlib, importlib.util, json, os, pathlib, sys, tempfile\nsource = pathlib.Path(sys.argv[1])\nraw = source.read_bytes()\nassert hashlib.sha256(raw).hexdigest() == 'f61385a488f5ae53d09e2afcee0fecc19f079071b49be9b219d74b357bb684cb'\nspec = importlib.util.spec_from_file_location('_c01_baseline_fixture_fs', source)\nfs = importlib.util.module_from_spec(spec)\nspec.loader.exec_module(fs)\nwith tempfile.TemporaryDirectory(prefix='c01-r01-baseline-') as directory:\n    root = pathlib.Path(directory)\n    first, second = root / 'python3', root / 'git'\n    first.write_bytes(b'synthetic installed-entrypoint bytes\\n')\n    first.chmod(0o755)\n    os.link(first, second)\n    outcomes = []\n    for path in (first, second):\n        try:\n            fs.hash_executable(str(path))\n            outcomes.append({'fixtureName': path.name, 'result': 'UnexpectedAcceptance'})\n        except fs.CaptureError as error:\n            outcomes.append({'fixtureName': path.name, 'result': 'Rejected', 'code': error.code})\n    result = {'classification': 'LinuxSyntheticBaselineReproductionOnly',\n              'actualLinkCount': first.stat().st_nlink,\n              'sharedInode': (first.stat().st_dev, first.stat().st_ino) == (second.stat().st_dev, second.stat().st_ino),\n              'outcomes': outcomes, 'macObserved': False}\n    assert result['actualLinkCount'] == 2 and result['sharedInode']\n    assert all(item['code'] == 'unsafe_read_target' for item in outcomes)\n    print(json.dumps(result, sort_keys=True))\n",
+  "exitCode": 0,
+  "fixtureSourcePin": {
+    "bytes": 1496,
+    "gitBlob": "c72da154814a72e9d03c1665051147da6d9ad6ec",
+    "sha256": "6729df9a9da0ea91397e5f9ec1835e61e5d69b6c4280cc06a6a9396bdff9cb2e"
+  },
+  "limit": "This reproduces the single-link reader refusal on two real Linux temporary hardlinks. It does not verify the reported Mac link count, inode, Apple signature, or runtime.",
+  "result": {
+    "actualLinkCount": 2,
+    "classification": "LinuxSyntheticBaselineReproductionOnly",
+    "macObserved": false,
+    "outcomes": [
+      {
+        "code": "unsafe_read_target",
+        "fixtureName": "python3",
+        "result": "Rejected"
+      },
+      {
+        "code": "unsafe_read_target",
+        "fixtureName": "git",
+        "result": "Rejected"
+      }
+    ],
+    "sharedInode": true
+  },
+  "schemaVersion": 1,
+  "sourceCommit": "4fbf6149fdf61bbe1cfdae505a2fb8c07812ccd3",
+  "sourcePath": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_fs.py",
+  "sourcePin": {
+    "bytes": 37430,
+    "gitBlob": "d5bb5a3bf81b0d6dd8e97573bc61d3e8bf64c43f",
+    "sha256": "f61385a488f5ae53d09e2afcee0fecc19f079071b49be9b219d74b357bb684cb"
+  },
+  "stderrOriginal": "",
+  "stderrPin": {
+    "bytes": 0,
+    "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdin": "DEVNULL",
+  "stdoutOriginal": "{\"actualLinkCount\": 2, \"classification\": \"LinuxSyntheticBaselineReproductionOnly\", \"macObserved\": false, \"outcomes\": [{\"code\": \"unsafe_read_target\", \"fixtureName\": \"python3\", \"result\": \"Rejected\"}, {\"code\": \"unsafe_read_target\", \"fixtureName\": \"git\", \"result\": \"Rejected\"}], \"sharedInode\": true}\n",
+  "stdoutPin": {
+    "bytes": 296,
+    "gitBlob": "fac711ec81e8e4ccfdd118215be35abda91acc5a",
+    "sha256": "ffb45a1d696dd8c19ba1732cb73aa4b5a36a0c37133a46172156802a10042b83"
+  },
+  "timeoutSeconds": 30
+}

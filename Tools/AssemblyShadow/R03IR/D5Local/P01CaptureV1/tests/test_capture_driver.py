@@ -11,7 +11,7 @@ import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 SOURCE = Path(__file__).resolve().parents[1] / "source"
 
@@ -40,6 +40,101 @@ def metadata(exit_code=0, launched=True):
 
 def inventory(core=process):
     return entry.Inventory(fs, core, {}, {}, b"fixture approval\n", {}, {})
+
+
+def system_record(path, role):
+    """Synthetic identity model, not an observed Mac or installation signature."""
+    return {"path": path, "sha256": "a" * 64, "role": role,
+            "linkPolicy": "stable_positive_system_entrypoint",
+            "identity": {"device": 1, "inode": 7, "kind": "regular_file", "mode": 0o555,
+                         "uid": 0, "gid": 0, "links": 78, "sizeBytes": 16,
+                         "mtimeNs": 10, "ctimeNs": 11}}
+
+
+class SystemEntrypointDriverTests(unittest.TestCase):
+    def test_runtime_keeps_named_launcher_git_and_actual_interpreter_routes(self):
+        import sysconfig
+        @contextlib.contextmanager
+        def observations(*args, **kwargs):
+            yield SimpleNamespace(report=lambda: {}, validate=lambda: None)
+        for actual in ("/usr/bin/python3", "/fixture/installed/python3"):
+            with self.subTest(actual=actual):
+                dedicated = Mock(side_effect=system_record)
+                strict = Mock(return_value={"path": actual, "sha256": "b" * 64})
+                fake = SimpleNamespace(hash_system_entrypoint=dedicated,
+                                       hash_executable=strict, observe_paths=observations)
+                with patch.object(entry.sys, "flags", SimpleNamespace(isolated=1, no_site=1)), \
+                     patch.object(entry.sys, "dont_write_bytecode", True), \
+                     patch.object(entry.sys, "platform", "darwin"), \
+                     patch.object(entry.sys, "executable", actual), \
+                     patch.object(entry.platform, "machine", return_value="arm64"), \
+                     patch.object(entry.os, "getcwd", return_value="/"), \
+                     patch.dict(entry.os.environ, entry.HOST_ENV, clear=True), \
+                     patch.object(entry.os.path, "realpath", side_effect=lambda path: path), \
+                     patch.object(entry.os, "stat", return_value=SimpleNamespace(st_uid=0, st_mode=0o555)), \
+                     patch.object(entry.shutil, "which", return_value="/usr/bin/git"), \
+                     patch.object(sysconfig, "get_path", return_value="/fixture/stdlib"):
+                    value = entry.runtime_observation(fake)
+                self.assertEqual(dedicated.call_args_list, [
+                    unittest.mock.call("/usr/bin/python3", "python_launcher"),
+                    unittest.mock.call("/usr/bin/git", "system_git")])
+                self.assertEqual(value["launcher"]["identity"], value["selectedGit"]["identity"])
+                self.assertNotEqual(value["launcher"]["path"], value["selectedGit"]["path"])
+                self.assertNotEqual(value["launcher"]["role"], value["selectedGit"]["role"])
+                self.assertFalse(value["installationProvenanceAuthenticatedByTool"])
+                if actual == "/usr/bin/python3":
+                    strict.assert_not_called()
+                    self.assertIs(value["actualInterpreter"], value["launcher"])
+                else:
+                    strict.assert_called_once_with(actual)
+
+    def test_other_git_path_is_refused_without_hash_or_launch(self):
+        fake = SimpleNamespace(hash_system_entrypoint=Mock(), hash_executable=Mock())
+        with self.assertRaisesRegex(entry.Refused, "SystemGitFixedPathRequired"):
+            entry.hash_system_git(fake, "/bin/git")
+        fake.hash_system_entrypoint.assert_not_called()
+        fake.hash_executable.assert_not_called()
+
+    def test_git_identity_drift_blocks_selection_and_query_before_launch(self):
+        admitted = system_record("/usr/bin/git", "system_git")
+        for field, changed in (("inode", 8), ("links", 79), ("uid", 1), ("uid", False)):
+            for stage in ("selection", "query"):
+                with self.subTest(field=field, stage=stage):
+                    observed = copy.deepcopy(admitted)
+                    observed["identity"][field] = changed
+                    launch = Mock()
+                    item = inventory(SimpleNamespace(run_command=launch))
+                    item.admission = {"git": {key: copy.deepcopy(admitted[key])
+                                               for key in ("path", "sha256", "identity")}}
+                    with patch.object(fs, "hash_system_entrypoint", return_value=observed), \
+                         patch.object(entry.shutil, "which", return_value="/usr/bin/git"):
+                        with self.assertRaisesRegex(entry.Refused, "GitAdmissionMismatch"):
+                            if stage == "selection":
+                                item.collect_git()
+                            else:
+                                item.query("git", "fixture-git", ["/usr/bin/git"], entry.git_environment(), 30)
+                    launch.assert_not_called()
+
+    def test_git_after_hash_refusal_preserves_completed_original_and_outcome(self):
+        admitted = system_record("/usr/bin/git", "system_git")
+        changed = copy.deepcopy(admitted)
+        changed["identity"]["links"] = 79
+        for after, code in ((entry.Refused("FixtureGitAfterHashFailure"), "FixtureGitAfterHashFailure"),
+                            (changed, "MetadataExecutableChanged")):
+            with self.subTest(code=code):
+                fake = SimpleNamespace(CaptureInterrupted=process.CaptureInterrupted,
+                    run_command=Mock(return_value={"metadata": metadata(),
+                                                   "originals": {"stdout": b"genuine-git\n", "stderr": b""}}))
+                item = inventory(fake)
+                item.admission = {"git": {key: copy.deepcopy(admitted[key])
+                                           for key in ("path", "sha256", "identity")}}
+                with patch.object(fs, "hash_system_entrypoint", side_effect=[admitted, after]):
+                    with self.assertRaisesRegex(entry.Refused, code):
+                        item.query("git", "fixture-git", ["/usr/bin/git"], entry.git_environment(), 30)
+                self.assertEqual(item.streams["STREAM-0001-stdout.bin"], b"genuine-git\n")
+                self.assertEqual(item.commands[0]["capture"]["exitCode"], 0)
+                self.assertTrue(item.commands[0]["capture"]["cleanupCompleted"])
+
 
 class DriverCaptureTests(unittest.TestCase):
     def test_complete_response_rejects_boolean_exit_and_incomplete_stream(self):
@@ -257,6 +352,53 @@ class AdmissionTests(unittest.TestCase):
             entry.load_release(str(deployment), hashlib.sha256(manifest_raw).hexdigest())
         self.assertFalse(any(name in sys.modules for name in entry.MODULE_NAMES.values()))
 
+    def test_bootstrap_keeps_single_link_rule_for_deployment_originals(self):
+        original = self.base / "deployment.py"
+        original.write_bytes(b"fixture release original\n")
+        os.link(original, self.base / "alias.py")
+        with self.assertRaisesRegex(entry.Refused, "BootstrapFileShape"):
+            entry._bootstrap_read(str(original))
+
+    def test_local_admission_binds_both_named_entrypoint_identities(self):
+        launcher = system_record("/usr/bin/python3", "python_launcher")
+        git = system_record("/usr/bin/git", "system_git")
+        runtime = {"pythonVersion": [3, 9, 6], "sysExecutable": "/fixture/python3",
+                   "actualInterpreter": {"sha256": "b" * 64}, "launcher": launcher,
+                   "selectedGit": git, "gitSelectionPath": os.defpath,
+                   "sysBasePrefix": "/fixture/base", "stdlibRoot": "/fixture/stdlib"}
+        approval = b"Synthetic fixture approval; not a Local decision.\n"
+        good = {"schemaVersion": 1, "kind": "P01LocalDeploymentAdmissionV1",
+                "scopeId": entry.SCOPE_ID, "amendmentId": entry.AMENDMENT_ID,
+                **{key: "FixtureOnly" for key in ("sessionLabel", "operatorRecord", "deploymentDecisionRecord",
+                                                "p01DecisionRecord", "runtimeProvenanceRecord", "gitProvenanceRecord")},
+                "runtime": {"pythonVersion": runtime["pythonVersion"], "sysExecutable": runtime["sysExecutable"],
+                            "actualInterpreterSha256": "b" * 64, "launcherSha256": "a" * 64,
+                            "launcherIdentity": launcher["identity"], "sysBasePrefix": runtime["sysBasePrefix"],
+                            "stdlibRoot": runtime["stdlibRoot"]},
+                "git": {"path": git["path"], "sha256": git["sha256"], "identity": git["identity"],
+                        "selectionPath": os.defpath},
+                "bootstrapEvidence": [{"record": "FixtureOnly", "sha256": "c" * 64}],
+                "approvalTextSha256": hashlib.sha256(approval).hexdigest()}
+        (self.base / "APPROVED_SCOPE.txt").write_bytes(approval)
+        with patch.object(entry, "DEPLOYMENT_ROOT", str(self.base)):
+            def attempt(value):
+                raw = entry.json_bytes(value)
+                (self.base / "LOCAL_ADMISSION.json").write_bytes(raw)
+                return entry.load_admission(fs, hashlib.sha256(raw).hexdigest(), runtime)
+            self.assertEqual(attempt(good)[0], good)
+            for section, field, code in (("runtime", "launcherIdentity", "RuntimeAdmissionMismatch"),
+                                          ("git", "identity", "GitAdmissionMismatch")):
+                for identity_key, changed in (("links", 79), ("inode", 8), ("uid", False)):
+                    with self.subTest(section=section, identity_key=identity_key):
+                        altered = copy.deepcopy(good)
+                        altered[section][field][identity_key] = changed
+                        with self.assertRaisesRegex(entry.Refused, code):
+                            attempt(altered)
+                missing = copy.deepcopy(good)
+                del missing[section][field]
+                with self.assertRaisesRegex(entry.Refused, code):
+                    attempt(missing)
+
     def test_duplicate_manifest_key_is_refused(self):
         with self.assertRaisesRegex(entry.Refused, "DuplicateJsonKey"):
             entry.strict_json(b'{"key":1,"key":2}')
@@ -306,12 +448,18 @@ class LocationTests(unittest.TestCase):
             return {"metadata": observed, "originals": {"stdout": raw, "stderr": b""}}
         fake = SimpleNamespace(CaptureInterrupted=process.CaptureInterrupted, run_command=run)
         item = inventory(fake)
-        item.admission = {"git": {"path": git, "sha256": digest, "selectionPath": os.defpath}}
+        observed_git = system_record(git, "system_git")
+        item.admission = {"git": {"path": git, "sha256": digest, "selectionPath": os.defpath,
+                                   "identity": copy.deepcopy(observed_git["identity"])}}
         with patch.object(entry.shutil, "which", return_value=git), \
-             patch.object(fs, "hash_executable", return_value={"path": git, "sha256": digest}), \
+             patch.object(fs, "hash_system_entrypoint", return_value=observed_git) as dedicated, \
+             patch.object(fs, "hash_executable", side_effect=AssertionError("Git used the strict default reader")) as strict, \
              patch.object(entry, "admit_repository", side_effect=lambda _,root: {
                  "root": root, "gitDir": root + "/.git", "commonDir": root + "/.git"}):
             item.collect_git()
+        self.assertEqual(dedicated.call_count, 129)
+        self.assertTrue(all(call.args == (git, "system_git") for call in dedicated.call_args_list))
+        strict.assert_not_called()
         codes = {row["code"] for row in item.findings}
         self.assertTrue({"SourceHeadDiffersFromHandoff", "SourceRefMissingOrDiffersFromHandoff",
                          "SourceBranchMismatch", "SparseSettingPresentOrUnrecognized",

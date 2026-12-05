@@ -1,0 +1,9 @@
+# C01-R01 source review
+
+Collaborating-agent read-only review compared the changed driver, filesystem module and their tests against published base 126a184b5cac84ca639d6a43de8bc25fb3690a2c. No material code defect remained in the reviewed correction. This is internal source review, not formal project independent acceptance or actual Mac verification.
+
+The review confirmed the exact two role/path pairs, positive stable links with root ownership/non-022 permissions, retained no-follow/bounded checks, original/held/named metadata comparison, and UID/GID-inclusive fingerprints. Ordinary reads, bootstrap originals and archive outputs retain single-link rules. Actual-interpreter routing only reuses the exact launcher path; all Git selection/before/after sites use the dedicated reader. Local admission checks full identity fields and exact types, including rejection of Boolean-as-UID substitution. Completed genuine command originals and capture metadata survive an after-hash failure or link-count drift.
+
+The process/selfcheck modules and their tests were independently byte-compared and are unchanged. Test bodies cover temporary real hardlinks, modeled owner views, path/role boundaries, symlinks, metadata and ancestor drift, preserved limits, strict bootstrap, runtime routing, admission drift, all 129 hashes around 64 fixed Git queries, and post-capture failure retention. The reviewer did not rerun suites. Primary separately ran the exact final 92-method suite and eight Python 3.9 syntax checks; VERIFICATION.json records those fresh originals and input pins.
+
+This evidence does not verify the Local-reported shared inode or Apple signature, actual Mac dispatch through the installed launchers, full installation provenance, additional Python runtimes, continuous custody, or stalled-kernel-call preemption. The authoritative Local handoff retains those limits and the existing separate publication/production boundary.

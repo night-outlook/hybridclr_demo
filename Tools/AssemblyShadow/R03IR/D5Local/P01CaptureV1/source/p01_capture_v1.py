@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Proposed P01 capture facility 1.0.0. Deployment is separately approved.
+"""P01 capture facility 1.0.1. Deployment remains scoped to the C01 approval.
 
 The public CLI has fixed paths, command arguments and environments. It cannot
 select a different sink, command, transport, source tuple or module. Original
@@ -24,7 +24,7 @@ from types import ModuleType
 from urllib.parse import urlsplit
 
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 SCOPE_ID = "D5B-PRELIMINARY-INVENTORY-20261204-P01"
 AMENDMENT_ID = "D5B-P01-CAPTURE-C01"
 PROJECT_BASE = "/Users/ah/GitHub/hybridclr"
@@ -297,6 +297,24 @@ def load_release(root, expected_manifest_sha256):
     return manifest, modules, pin(original)
 
 
+def hash_system_git(fs, path):
+    """Keep the invoked Git name fixed even when installed entrypoints share bytes."""
+    require(path == "/usr/bin/git", "SystemGitFixedPathRequired")
+    return fs.hash_system_entrypoint(path, "system_git")
+
+
+def _same_file_identity(claimed, observed):
+    return (type(claimed) is dict and set(claimed) == set(observed)
+            and all(type(claimed[key]) is type(value) and claimed[key] == value
+                    for key, value in observed.items()))
+
+
+def require_admitted_git(observed, admitted):
+    require(observed["path"] == admitted["path"] and observed["sha256"] == admitted["sha256"]
+            and _same_file_identity(admitted.get("identity"), observed["identity"]),
+            "GitAdmissionMismatch")
+
+
 def runtime_observation(fs):
     """Observe identities; installation trust remains an external Local check."""
     require(sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode,
@@ -306,13 +324,14 @@ def runtime_observation(fs):
     require(sys.platform == "darwin" and platform.machine() == "arm64", "ActualMacArm64Required")
     require(os.getcwd() == "/", "LauncherCwdRootRequired")
     require(dict(os.environ) == HOST_ENV, "ExactLauncherEnvironmentRequired")
-    launcher = fs.hash_executable("/usr/bin/python3")
+    launcher = fs.hash_system_entrypoint("/usr/bin/python3", "python_launcher")
     actual_path = os.path.realpath(sys.executable)
-    actual = fs.hash_executable(actual_path)
+    # An identical pathname is one observation; a distinct interpreter stays single-link.
+    actual = launcher if actual_path == "/usr/bin/python3" else fs.hash_executable(actual_path)
     selected_git = shutil.which("git", path=os.defpath)
     require(selected_git is not None and selected_git == os.path.realpath(selected_git),
             "SystemGitUnavailableOrAlias")
-    git = fs.hash_executable(selected_git)
+    git = hash_system_git(fs, selected_git)
     import sysconfig
     stdlib_path = os.path.realpath(sysconfig.get_path("stdlib"))
     with fs.observe_paths({"basePrefix": os.path.realpath(sys.base_prefix),
@@ -359,12 +378,17 @@ def load_admission(fs, expected_sha256, runtime):
         "pythonVersion": runtime["pythonVersion"], "sysExecutable": runtime["sysExecutable"],
         "actualInterpreterSha256": runtime["actualInterpreter"]["sha256"],
         "launcherSha256": runtime["launcher"]["sha256"],
+        "launcherIdentity": runtime["launcher"]["identity"],
         "sysBasePrefix": runtime["sysBasePrefix"], "stdlibRoot": runtime["stdlibRoot"],
     }
-    require(value["runtime"] == expected_runtime, "RuntimeAdmissionMismatch")
+    require(value["runtime"] == expected_runtime and _same_file_identity(
+                value["runtime"]["launcherIdentity"], runtime["launcher"]["identity"]),
+            "RuntimeAdmissionMismatch")
     require(value["git"] == {"path": runtime["selectedGit"]["path"],
                             "sha256": runtime["selectedGit"]["sha256"],
+                            "identity": runtime["selectedGit"]["identity"],
                             "selectionPath": runtime["gitSelectionPath"]}, "GitAdmissionMismatch")
+    require_admitted_git(runtime["selectedGit"], value["git"])
     require(type(value["bootstrapEvidence"]) is list and 1 <= len(value["bootstrapEvidence"]) <= 16,
             "BootstrapEvidenceReferences")
     for item in value["bootstrapEvidence"]:
@@ -543,11 +567,10 @@ class Inventory:
                   "cwd": "/", "stdin": "Closed", "timeoutSeconds": timeout,
                   "maximumBytesPerStream": 1048576, "executableBefore": None, "executableAfter": None}
         self.commands.append(record)
-        record["executableBefore"] = self.fs.hash_executable(argv[0])
+        observe_executable = (lambda path: hash_system_git(self.fs, path)) if group == "git" else self.fs.hash_executable
+        record["executableBefore"] = observe_executable(argv[0])
         if group == "git":
-            require(argv[0] == self.admission["git"]["path"]
-                    and record["executableBefore"]["sha256"] == self.admission["git"]["sha256"],
-                    "GitAdmissionMismatch")
+            require_admitted_git(record["executableBefore"], self.admission["git"])
         try:
             result = self.process.run_command(list(argv), dict(environment), timeout,
                                               max_stream_bytes=1048576, private_uuid=private)
@@ -580,7 +603,7 @@ class Inventory:
                 self.streams[name] = raw
                 self.stream_bytes += len(raw)
                 record["originals"][role] = {"path": name, **pin(raw)}
-        record["executableAfter"] = self.fs.hash_executable(argv[0])
+        record["executableAfter"] = observe_executable(argv[0])
         require(record["executableBefore"] == record["executableAfter"], "MetadataExecutableChanged")
         require(_metadata_complete(result["metadata"], accepted), "MetadataCommandFailed")
         if private:
@@ -630,10 +653,8 @@ class Inventory:
         self.git["result"] = "Partial"
         executable = shutil.which("git", path=os.defpath)
         require(executable is not None and executable == os.path.realpath(executable), "SystemGitUnavailableOrAlias")
-        self.git["selectedExecutable"] = self.fs.hash_executable(executable)
-        require(executable == self.admission["git"]["path"]
-                and self.git["selectedExecutable"]["sha256"] == self.admission["git"]["sha256"],
-                "GitAdmissionMismatch")
+        self.git["selectedExecutable"] = hash_system_git(self.fs, executable)
+        require_admitted_git(self.git["selectedExecutable"], self.admission["git"])
         self.git["selection"] = {"method": "shutil.which", "path": os.defpath}
         roots = [(role, WORKSPACE + "/" + role) for role in SOURCE_ROLES] + [("originalS", HISTORIES["originalS"])]
         for role, root in roots:

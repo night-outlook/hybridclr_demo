@@ -1,0 +1,243 @@
+{
+  "CIDispatchedByPrimary": false,
+  "P01InventoryExecuted": false,
+  "actualRuntime": {
+    "machine": "x86_64",
+    "platform": "linux",
+    "pythonExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "pythonVersion": "3.12.16"
+  },
+  "automaticCIExecution": "NotClaimed",
+  "captureDeployed": false,
+  "classification": "LinuxSyntheticSourceVerificationOnly",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_capture_*.py",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/1c2fb5a01e20/p01_capture/c01r01/work/Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1",
+  "distinctTestMethods": 92,
+  "elapsedMonotonicNs": 3885783995,
+  "exitCode": 0,
+  "internalSourceReview": {
+    "formalProjectIndependentAcceptance": false,
+    "record": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R01_SYSTEM_ENTRYPOINTS_2026-12-04/INTERNAL_REVIEW.md",
+    "result": "NoRemainingMaterialCodeDefectFoundInReviewedCorrection",
+    "type": "CollaboratingAgentReadOnlyReview"
+  },
+  "limits": [
+    "All executed fixtures are on Linux, using temporary files, subprocesses and explicit test substitutions.",
+    "The 92 count is test methods, not subtest rows, subprocess count, or real Player cells.",
+    "Only this recorded Python version was executed; Python 3.9 syntax parsing is not a runtime matrix.",
+    "The reported Apple-signed shared inode and 78 links come from the user-supplied Local return, not this verification.",
+    "Independent installation provenance and actual Mac facility verification remain Local prerequisites."
+  ],
+  "localResultPublished": false,
+  "macSessionTested": false,
+  "newProductionQualification": false,
+  "python39SyntaxChecks": {
+    "files": [
+      "source/p01_capture_fs.py",
+      "source/p01_capture_process.py",
+      "source/p01_capture_selfcheck.py",
+      "source/p01_capture_v1.py",
+      "tests/test_capture_driver.py",
+      "tests/test_capture_fs.py",
+      "tests/test_capture_process.py",
+      "tests/test_capture_selfcheck.py"
+    ],
+    "result": "Passed",
+    "runtimeCompatibilityProved": false
+  },
+  "releaseManifest": {
+    "bytes": 1500,
+    "gitBlob": "0227b5228f1d33caa4040ced3d60215b7506d18d",
+    "sha256": "438bc81239034cc791dc0ea9c413ca00bd3a783ab1eeee89a9aeb0204a09ec1c"
+  },
+  "result": "Passed",
+  "schemaVersion": 1,
+  "stderr": {
+    "bytes": 15365,
+    "gitBlob": "2638246127edeacc502ef595183b51c405c3d269",
+    "sha256": "a1d19c0a40942942da279152dc5fac4c0e047fc901270f8c704919dfdd2a000e"
+  },
+  "stdin": "DEVNULL",
+  "stdout": {
+    "bytes": 0,
+    "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "suiteCounts": {
+    "driver": 27,
+    "fs": 37,
+    "process": 16,
+    "selfcheck": 12
+  },
+  "testMethods": [
+    "test_capture_driver.AdmissionTests.test_bootstrap_keeps_single_link_rule_for_deployment_originals",
+    "test_capture_driver.AdmissionTests.test_config_include_and_worktree_redirect_block_before_git",
+    "test_capture_driver.AdmissionTests.test_credential_url_comparison_has_no_raw_projection",
+    "test_capture_driver.AdmissionTests.test_duplicate_manifest_key_is_refused",
+    "test_capture_driver.AdmissionTests.test_linked_worktree_requires_exact_backlink",
+    "test_capture_driver.AdmissionTests.test_local_admission_binds_both_named_entrypoint_identities",
+    "test_capture_driver.AdmissionTests.test_public_cli_has_no_path_or_command_override",
+    "test_capture_driver.AdmissionTests.test_release_pin_checked_before_helper_execution",
+    "test_capture_driver.AdmissionTests.test_repository_raw_admission_records_digests_only",
+    "test_capture_driver.AdmissionTests.test_symlinked_config_and_external_pointer_are_refused",
+    "test_capture_driver.DriverCaptureTests.test_after_hash_failure_keeps_completed_original",
+    "test_capture_driver.DriverCaptureTests.test_aggregate_budget_refusal_preserves_capture_metadata",
+    "test_capture_driver.DriverCaptureTests.test_complete_response_rejects_boolean_exit_and_incomplete_stream",
+    "test_capture_driver.DriverCaptureTests.test_failed_launch_does_not_invent_empty_original_files",
+    "test_capture_driver.DriverCaptureTests.test_interruption_records_cleanup_without_after_hash_or_archive",
+    "test_capture_driver.DriverCaptureTests.test_nonzero_keeps_genuine_stream_and_failure_facts",
+    "test_capture_driver.DriverCaptureTests.test_original_index_covers_all_non_index_files",
+    "test_capture_driver.DriverCaptureTests.test_private_capture_never_reaches_archive_originals",
+    "test_capture_driver.DriverCaptureTests.test_safe_projection_omits_unapproved_fields",
+    "test_capture_driver.LocationTests.test_dangling_candidate_is_collision_and_no_sink_is_created",
+    "test_capture_driver.LocationTests.test_failed_selfcheck_preserves_partial_effects_in_cli_status",
+    "test_capture_driver.LocationTests.test_git_discrepancies_are_findings_without_repair",
+    "test_capture_driver.LocationTests.test_missing_history_parent_and_low_space_become_findings",
+    "test_capture_driver.SystemEntrypointDriverTests.test_git_after_hash_refusal_preserves_completed_original_and_outcome",
+    "test_capture_driver.SystemEntrypointDriverTests.test_git_identity_drift_blocks_selection_and_query_before_launch",
+    "test_capture_driver.SystemEntrypointDriverTests.test_other_git_path_is_refused_without_hash_or_launch",
+    "test_capture_driver.SystemEntrypointDriverTests.test_runtime_keeps_named_launcher_git_and_actual_interpreter_routes",
+    "test_capture_fs.CaptureFilesystemTests.test_archive_success_preserves_original_absent_protected_anchors",
+    "test_capture_fs.CaptureFilesystemTests.test_between_read_deadline_and_invalid_timeouts",
+    "test_capture_fs.CaptureFilesystemTests.test_canonical_spelling_is_accepted_without_resolution",
+    "test_capture_fs.CaptureFilesystemTests.test_dangling_sink_collision_refuses_before_mkdir",
+    "test_capture_fs.CaptureFilesystemTests.test_descriptor_space_and_child_lookup_absence_and_symlink",
+    "test_capture_fs.CaptureFilesystemTests.test_exclusive_file_collision_is_preserved_and_not_retried",
+    "test_capture_fs.CaptureFilesystemTests.test_existing_required_and_closed_observations_refuse",
+    "test_capture_fs.CaptureFilesystemTests.test_hardlinked_endpoint_alias_and_ancestry_are_rejected",
+    "test_capture_fs.CaptureFilesystemTests.test_hash_hard_cap_is_checked_before_reading_sparse_file",
+    "test_capture_fs.CaptureFilesystemTests.test_hash_streams_in_64k_chunks_and_requires_executable_mode",
+    "test_capture_fs.CaptureFilesystemTests.test_missing_aliases_are_compared_relative_to_existing_ancestors",
+    "test_capture_fs.CaptureFilesystemTests.test_missing_protected_leaf_appearance_after_mkdir_refuses",
+    "test_capture_fs.CaptureFilesystemTests.test_missing_suffix_has_no_invented_endpoint_identity",
+    "test_capture_fs.CaptureFilesystemTests.test_mkdir_error_reports_attempt_and_possible_effects",
+    "test_capture_fs.CaptureFilesystemTests.test_moved_and_rebound_parent_invalidates_held_observation",
+    "test_capture_fs.CaptureFilesystemTests.test_parent_is_never_created_and_protected_ancestry_refuses",
+    "test_capture_fs.CaptureFilesystemTests.test_parent_rebinding_after_mkdir_is_detected_without_cleanup",
+    "test_capture_fs.CaptureFilesystemTests.test_partial_write_failure_preserves_exact_observed_bytes",
+    "test_capture_fs.CaptureFilesystemTests.test_physical_endpoint_to_opposite_ancestor_is_bidirectional",
+    "test_capture_fs.CaptureFilesystemTests.test_preflight_refusals_have_no_effects",
+    "test_capture_fs.CaptureFilesystemTests.test_protected_root_rebinding_after_mkdir_preserves_empty_sink",
+    "test_capture_fs.CaptureFilesystemTests.test_read_detects_mutation_and_named_replacement",
+    "test_capture_fs.CaptureFilesystemTests.test_read_is_bounded_regular_single_link_and_no_follow",
+    "test_capture_fs.CaptureFilesystemTests.test_rebinding_between_write_chunks_stops_further_writes",
+    "test_capture_fs.CaptureFilesystemTests.test_replacement_of_completed_file_stops_later_writes",
+    "test_capture_fs.CaptureFilesystemTests.test_symlink_ancestor_and_dangling_component_are_rejected",
+    "test_capture_fs.CaptureFilesystemTests.test_system_entrypoint_rejects_descriptor_and_named_metadata_drift",
+    "test_capture_fs.CaptureFilesystemTests.test_system_entrypoint_rejects_endpoint_and_ancestor_symlinks",
+    "test_capture_fs.CaptureFilesystemTests.test_system_entrypoint_rejects_link_drift_after_open_before_read",
+    "test_capture_fs.CaptureFilesystemTests.test_system_entrypoint_rejects_named_and_ancestor_rebinding",
+    "test_capture_fs.CaptureFilesystemTests.test_system_entrypoint_rejects_nonroot_writable_and_nonpositive_links",
+    "test_capture_fs.CaptureFilesystemTests.test_system_entrypoint_rejects_real_link_count_drift_during_read",
+    "test_capture_fs.CaptureFilesystemTests.test_system_entrypoint_requires_regular_nonempty_executable",
+    "test_capture_fs.CaptureFilesystemTests.test_system_entrypoint_retains_digest_cap_and_between_read_deadline",
+    "test_capture_fs.CaptureFilesystemTests.test_system_entrypoint_role_and_exact_canonical_path_are_required_before_observation",
+    "test_capture_fs.CaptureFilesystemTests.test_system_entrypoints_accept_shared_inode_and_keep_distinct_roles_and_paths",
+    "test_capture_fs.CaptureFilesystemTests.test_unexpected_sink_entry_is_preserved_and_refused",
+    "test_capture_process.CaptureProcessTests.test_deadline_includes_wait_after_eof",
+    "test_capture_process.CaptureProcessTests.test_exact_cap_is_complete_but_cap_plus_one_is_truncated",
+    "test_capture_process.CaptureProcessTests.test_exact_replacement_environment_cwd_stdin_and_new_session",
+    "test_capture_process.CaptureProcessTests.test_group_cleanup_failure_is_not_hidden_by_successful_leader_reaping",
+    "test_capture_process.CaptureProcessTests.test_interruption_kills_and_reaps_child_and_exposes_only_safe_result",
+    "test_capture_process.CaptureProcessTests.test_invalid_configuration_has_fixed_errors_before_launch",
+    "test_capture_process.CaptureProcessTests.test_launch_interruption_without_handle_reports_cleanup_unknown",
+    "test_capture_process.CaptureProcessTests.test_leader_exit_with_child_holding_pipe_obeys_total_deadline",
+    "test_capture_process.CaptureProcessTests.test_nonzero_leader_cleans_same_group_child_after_pipe_eof",
+    "test_capture_process.CaptureProcessTests.test_normal_streams_and_nonzero_are_separate_outcomes",
+    "test_capture_process.CaptureProcessTests.test_private_duplicate_malformed_missing_uuid_never_select",
+    "test_capture_process.CaptureProcessTests.test_private_nonzero_timeout_and_either_stream_truncation_discard_everything",
+    "test_capture_process.CaptureProcessTests.test_private_valid_uuid_selects_only_complete_field",
+    "test_capture_process.CaptureProcessTests.test_simultaneous_large_stdout_stderr_have_independent_caps",
+    "test_capture_process.CaptureProcessTests.test_spawn_failure_does_not_retain_exception_or_arguments",
+    "test_capture_process.CaptureProcessTests.test_timeout_has_bounded_prefix_and_reaped_leader",
+    "test_capture_selfcheck.CaptureSelfcheckTests.test_archive_interruption_attaches_stage_and_unknown_effects_without_retry",
+    "test_capture_selfcheck.CaptureSelfcheckTests.test_bad_actual_check_is_failed_and_report_is_preserved",
+    "test_capture_selfcheck.CaptureSelfcheckTests.test_existing_root_is_not_adopted_overwritten_or_retried",
+    "test_capture_selfcheck.CaptureSelfcheckTests.test_fixed_process_requests_and_private_metadata",
+    "test_capture_selfcheck.CaptureSelfcheckTests.test_global_reservation_limit_refuses_before_any_creation",
+    "test_capture_selfcheck.CaptureSelfcheckTests.test_launch_interruption_preserves_unknown_cleanup_and_writes_no_report",
+    "test_capture_selfcheck.CaptureSelfcheckTests.test_missing_parent_and_symlink_ancestor_refuse_without_writes",
+    "test_capture_selfcheck.CaptureSelfcheckTests.test_partial_initial_archive_is_preserved_and_processes_do_not_run",
+    "test_capture_selfcheck.CaptureSelfcheckTests.test_partial_report_archive_downgrades_result_and_preserves_files",
+    "test_capture_selfcheck.CaptureSelfcheckTests.test_private_metadata_leak_is_detected_and_not_copied",
+    "test_capture_selfcheck.CaptureSelfcheckTests.test_real_checks_pass_with_exact_roster_and_bounded_retention",
+    "test_capture_selfcheck.CaptureSelfcheckTests.test_root_rebinding_after_fixture_archive_stops_checks"
+  ],
+  "testedInputs": {
+    "source/p01_capture_fs.py": {
+      "bytes": 39914,
+      "gitBlob": "4510d88d9a24c1a7f4c96d00bcbfdbe63cdeeafe",
+      "sha256": "34bd17cac8122ebdabd8ba7cf2772f741c0180143f6598f72b70e942afa7098a"
+    },
+    "source/p01_capture_process.py": {
+      "bytes": 15441,
+      "gitBlob": "17b4bc9d4f6f3e7f5f1c8784fa45cada32898892",
+      "sha256": "e651ddab5876033e61b2b605f011686acd467481ecaa6e0b2f2bfd6dad7a5683"
+    },
+    "source/p01_capture_selfcheck.py": {
+      "bytes": 25790,
+      "gitBlob": "663454fb736997ce056b5cf701635209a57cc405",
+      "sha256": "78b9417467c4213bf46003386b9f9482238e3b3524ceb237e7b33b71fbbe426d"
+    },
+    "source/p01_capture_v1.py": {
+      "bytes": 51565,
+      "gitBlob": "54e89654f284dea376a84537f0648587e621bf40",
+      "sha256": "b05da9035f9ea2a5d9ffecaacf008b9783cb8951ea5c808e37a752f9eb1e9f96"
+    },
+    "tests/test_capture_driver.py": {
+      "bytes": 31187,
+      "gitBlob": "f1d028f61be823cc2eec978c8d7bc161f870658c",
+      "sha256": "de69d7ef8036f3c877aeb8211591984beb189e85e7dd38aa4089e92a40d3bd7e"
+    },
+    "tests/test_capture_fs.py": {
+      "bytes": 36218,
+      "gitBlob": "9912079c101a297231f374de5eb966c447af22cd",
+      "sha256": "39bcfffcd9a526eb0c3ad66327d600bac46f736c736d6a71ef571f818150934f"
+    },
+    "tests/test_capture_process.py": {
+      "bytes": 19360,
+      "gitBlob": "36f0f451890edcb7d9e7df494a6594d278fea369",
+      "sha256": "f307772d070571d5925970cacc6396e26ed4839437990e250ea60c84704d3aeb"
+    },
+    "tests/test_capture_selfcheck.py": {
+      "bytes": 15552,
+      "gitBlob": "41d15ab25b2d44e934236297aee0afc53f284e77",
+      "sha256": "742e4ff8f94677873b567222f8bd660f013f5ce1357afdd5985f7178ca1cbf5b"
+    }
+  },
+  "testsRun": 92,
+  "timedOut": false,
+  "timeoutSeconds": 60,
+  "toolVersion": "1.0.1",
+  "unchangedFixedConstants": [
+    "HOST_ENV",
+    "HOST_QUERIES",
+    "GIT_QUERIES",
+    "SOURCE_PINS",
+    "PROJECT_BASE",
+    "DEPLOYMENT_ROOT",
+    "SINK",
+    "WORKSPACE",
+    "HISTORIES",
+    "UNITY",
+    "MAX_ARCHIVE_BYTES",
+    "MAX_STREAM_RETAINED_BYTES"
+  ],
+  "unchangedSourceAndTestOriginals": [
+    "source/p01_capture_process.py",
+    "source/p01_capture_selfcheck.py",
+    "tests/test_capture_process.py",
+    "tests/test_capture_selfcheck.py"
+  ]
+}

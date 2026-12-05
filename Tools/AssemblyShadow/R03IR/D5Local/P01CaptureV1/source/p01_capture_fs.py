@@ -107,7 +107,8 @@ def _identity_report(value: os.stat_result) -> Dict[str, Any]:
 def _file_metadata(value: os.stat_result) -> Dict[str, Any]:
     result = _identity_report(value)
     result.update(
-        mode=stat.S_IMODE(value.st_mode), links=value.st_nlink, sizeBytes=value.st_size,
+        mode=stat.S_IMODE(value.st_mode), uid=value.st_uid, gid=value.st_gid,
+        links=value.st_nlink, sizeBytes=value.st_size,
         mtimeNs=value.st_mtime_ns, ctimeNs=value.st_ctime_ns,
     )
     return result
@@ -115,7 +116,8 @@ def _file_metadata(value: os.stat_result) -> Dict[str, Any]:
 
 def _file_fingerprint(value: os.stat_result) -> Tuple[int, ...]:
     return (
-        value.st_dev, value.st_ino, value.st_mode, value.st_nlink, value.st_size,
+        value.st_dev, value.st_ino, value.st_mode, value.st_uid, value.st_gid,
+        value.st_nlink, value.st_size,
         value.st_mtime_ns, value.st_ctime_ns,
     )
 
@@ -441,6 +443,7 @@ def _read_bounds(maximum_bytes: int, timeout_seconds: float, hard_limit: Optiona
 
 def _read(
     path: Any, maximum_bytes: int, executable: bool, timeout_seconds: float, digest_only: bool,
+    *, system_entrypoint_role: Optional[str] = None,
 ) -> Any:
     _read_bounds(maximum_bytes, timeout_seconds, MAX_EXECUTABLE_BYTES if digest_only else None)
     deadline = time.monotonic() + timeout_seconds
@@ -449,12 +452,22 @@ def _read(
         if time.monotonic() >= deadline:
             raise CaptureError("read_timeout", "The between-read deadline was exceeded.")
 
-    with observe_paths({"readTarget": path}, allow_missing=False) as observations:
-        observed = observations._get("readTarget")
+    read_role = system_entrypoint_role if system_entrypoint_role is not None else "readTarget"
+    with observe_paths({read_role: path}, allow_missing=False) as observations:
+        observed = observations._get(read_role)
         node = observed.nodes[-1]
         before = os.fstat(node.fd)
-        if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
-            raise CaptureError("unsafe_read_target", "A read target must be a regular file with one hard link.")
+        if system_entrypoint_role is None:
+            if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
+                raise CaptureError("unsafe_read_target", "A read target must be a regular file with one hard link.")
+        elif (
+            not stat.S_ISREG(before.st_mode) or before.st_nlink <= 0
+            or before.st_uid != 0 or before.st_mode & 0o022
+        ):
+            raise CaptureError(
+                "unsafe_system_entrypoint",
+                "A system entrypoint must be a root-owned regular file with positive links and no group or other write permission.",
+            )
         if executable and not (before.st_mode & 0o111):
             raise CaptureError("not_executable", "An executable input has no executable permission bit.")
         if executable and before.st_size == 0:
@@ -464,7 +477,19 @@ def _read(
         check_deadline()
         observations.validate()
         baseline = _file_fingerprint(before)
-        if _file_fingerprint(os.fstat(node.fd)) != baseline:
+        if system_entrypoint_role is not None and _file_fingerprint(node.observed) != baseline:
+            raise CaptureError("file_drift", "A system entrypoint changed after its descriptor was opened.")
+
+        def fingerprint_matches() -> bool:
+            if _file_fingerprint(os.fstat(node.fd)) != baseline:
+                return False
+            if system_entrypoint_role is not None:
+                named = os.stat(node.name, dir_fd=observed.nodes[-2].fd, follow_symlinks=False)
+                if _file_fingerprint(named) != baseline:
+                    return False
+            return True
+
+        if not fingerprint_matches():
             raise CaptureError("file_drift", "A file changed before its read began.")
         hasher = hashlib.sha256() if digest_only else None
         chunks = []
@@ -483,7 +508,7 @@ def _read(
                     chunks.append(block)
             after = os.fstat(node.fd)
             observations.validate()
-            if _file_fingerprint(after) != baseline or _file_fingerprint(os.fstat(node.fd)) != baseline:
+            if _file_fingerprint(after) != baseline or not fingerprint_matches():
                 raise CaptureError("file_drift", "An input changed during its read.")
             check_deadline()
         except OSError as exc:
@@ -491,7 +516,9 @@ def _read(
         if hasher is None:
             return b"".join(chunks)
         return {
-            "path": observed.path, "sizeBytes": read_bytes, "sha256": hasher.hexdigest(),
+            "role": observed.role, "path": observed.path,
+            "linkPolicy": "stable_positive_system_entrypoint" if system_entrypoint_role is not None else "single_link",
+            "sizeBytes": read_bytes, "sha256": hasher.hexdigest(),
             "identity": _file_metadata(after), "maximumBytes": maximum_bytes,
             "chunkBytes": READ_CHUNK_BYTES, "deadlineSeconds": timeout_seconds,
             "beforeAfterChecksPassed": True,
@@ -515,6 +542,29 @@ def hash_executable(
         return _read(path, maximum_bytes, True, timeout_seconds, True)
     except OSError as exc:
         raise _os_error("read_failed", "A bounded executable observation or hash failed.", exc) from None
+
+
+def hash_system_entrypoint(
+    path: Any, role: str, maximum_bytes: int = MAX_EXECUTABLE_BYTES, timeout_seconds: float = 120,
+) -> Dict[str, Any]:
+    """Hash one fixed system entrypoint under a stable positive-link policy.
+
+    Only the canonical /usr/bin/python3 launcher and /usr/bin/git are admitted,
+    with their distinct roles. The root-owned, non-group/other-writable endpoint
+    is observed through the same no-follow descriptor chain and bounded reader.
+    This filesystem observation does not authenticate an Apple signature.
+    """
+    path = canonical_path(path)
+    if not isinstance(role, str) or (role, path) not in (
+        ("python_launcher", "/usr/bin/python3"), ("system_git", "/usr/bin/git"),
+    ):
+        raise CaptureError(
+            "invalid_system_entrypoint", "The role and path must identify a fixed system entrypoint.",
+        )
+    try:
+        return _read(path, maximum_bytes, True, timeout_seconds, True, system_entrypoint_role=role)
+    except OSError as exc:
+        raise _os_error("read_failed", "A bounded system-entrypoint observation or hash failed.", exc) from None
 
 
 def _same_observation(original: _Observation, fresh: _Observation) -> None:

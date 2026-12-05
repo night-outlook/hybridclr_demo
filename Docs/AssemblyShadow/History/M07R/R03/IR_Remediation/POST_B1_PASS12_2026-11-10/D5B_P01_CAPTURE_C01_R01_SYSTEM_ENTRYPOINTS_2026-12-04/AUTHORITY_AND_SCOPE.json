@@ -1,0 +1,76 @@
+{
+  "C01A": "Approved_SourcePublication",
+  "C01B": "Approved_ConditionalDeploymentAndVerification_SameMacSession",
+  "MacDeploymentPerformedByPrimary": false,
+  "MacVerificationPerformedByPrimary": false,
+  "P01": "ExistingApprovalPreserved_FacilityVerificationRequiredBeforeInventory",
+  "P01InventoryPerformedByPrimary": false,
+  "P01Sink": "/Users/ah/GitHub/hybridclr/d5b-qualification-inventory-20261204-p01",
+  "amendmentId": "D5B-P01-CAPTURE-C01",
+  "approvalDecisionText": "Approve D5B-P01-CAPTURE-C01-A source publication and D5B-P01-CAPTURE-C01-B conditional deployment and verification in the same approved Local Mac session. Preserve the existing P01 approval, require the authoritative source handoff before Local use, and keep Local result publication and production execution separate.",
+  "approvalDecisionTextPin": {
+    "bytes": 318,
+    "gitBlob": "6c28615aacc92b443b2f82402177dddd3e7bf3a6",
+    "sha256": "d5db769d6fc2fb4a2aba8e70e8d4ce7161eff9d1de1fa4f0b4b4116129584282"
+  },
+  "authority": {
+    "D5BLocalExecution": "NotAuthorized",
+    "D5LocalValidation": "NotAuthorized",
+    "H2Passed": false,
+    "R03Accepted": false,
+    "ReadyForHumanReviewGate": false,
+    "WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION",
+    "approvedEnvelopeGitBlob": null,
+    "independentlyReviewedExecutableAdmission": "Pending",
+    "nativeUnityPlayer": "NotRun",
+    "realPlayerCellsNoCoverage": 18
+  },
+  "authoritySource": "Explicit user messages in this Primary Implementation conversation",
+  "correctionId": "C01-R01",
+  "currentCorrectionInstruction": "Reconcile the fixed launcher and Git paths with the single-link rule. Preserve single-link checks for deployment and evidence files, then publish a newly pinned handoff for Local verification.",
+  "currentCorrectionInstructionPin": {
+    "bytes": 192,
+    "gitBlob": "edb61f74f72609fb0fe9b3c3b2e517503908afdc",
+    "sha256": "9231d0e97777a012f09877d13b87a37180a46af82ec68ecfdc9bd56d8910cf41"
+  },
+  "deploymentRoot": "/Users/ah/GitHub/hybridclr/d5b-p01-capture-1.0.0",
+  "localResultPublication": "SeparateDecisionRequired_NotAuthorized",
+  "localResultPublishedByPrimary": false,
+  "maximumDeploymentInputBytes": 2097152,
+  "maximumP01ArchiveBytes": 33554432,
+  "maximumVerificationBytes": 4194304,
+  "productionExecution": "SeparateDecisionRequired_NotAuthorized",
+  "publicationLimit": "Primary source correction and its handoff only. No Local report or raw Local evidence is published here.",
+  "recordType": "PrimaryImplementationAuthorityAndCorrectionScope",
+  "releaseManifest": {
+    "bytes": 1500,
+    "gitBlob": "0227b5228f1d33caa4040ced3d60215b7506d18d",
+    "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/RELEASE_MANIFEST.json",
+    "sha256": "438bc81239034cc791dc0ea9c413ca00bd3a783ab1eeee89a9aeb0204a09ec1c"
+  },
+  "schemaVersion": 1,
+  "scopeId": "D5B-PRELIMINARY-INVENTORY-20261204-P01",
+  "singleLinkRulePreservedFor": [
+    "deployment source and manifest",
+    "Local admission and approval originals",
+    "ordinary administrative inputs",
+    "ordinary executable reader",
+    "regular selfcheck fixture files",
+    "evidence and archive files"
+  ],
+  "sourceHandoffRequiredBeforeLocalUse": true,
+  "systemEntrypointPolicy": {
+    "fixedExpectedLinkCount": null,
+    "python_launcher": "/usr/bin/python3",
+    "required": [
+      "canonical no-follow path",
+      "regular nonempty executable",
+      "root UID",
+      "no group/other write bits",
+      "positive observed link count stable across named/descriptor checks"
+    ],
+    "signatureAuthenticatedByCaptureCode": false,
+    "system_git": "/usr/bin/git"
+  },
+  "toolVersion": "1.0.1"
+}
