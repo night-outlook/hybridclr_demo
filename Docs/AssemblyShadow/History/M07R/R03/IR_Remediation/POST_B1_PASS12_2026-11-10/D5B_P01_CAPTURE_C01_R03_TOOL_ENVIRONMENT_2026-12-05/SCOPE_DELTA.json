@@ -1,0 +1,201 @@
+{
+  "amendmentId": "D5B-P01-CAPTURE-C01",
+  "authority": {
+    "C01A": "AlreadyApprovedSourcePublication",
+    "C01B": "AlreadyApprovedConditionalDeploymentAndVerification",
+    "P01": "ExistingApprovalPreserved_SameApprovedMacSessionOnly",
+    "additionalApprovalRequested": false,
+    "currentPrimaryTask": "Account for the four additional observed parent keys and publish a pinned continuation for the preserved deployment",
+    "localResultPublication": "SeparateDecision_NotAuthorizedHere",
+    "productionExecution": "CLOSED_NO_LOCAL_EXECUTION"
+  },
+  "conditionalLaterWrites": {
+    "completedAdmission": {
+      "exclusiveOnce": true,
+      "maxBytes": 65536,
+      "path": "/Users/ah/GitHub/hybridclr/d5b-p01-capture-1.0.0/LOCAL_ADMISSION.json"
+    },
+    "completedApproval": {
+      "exclusiveOnce": true,
+      "maxBytes": 32768,
+      "path": "/Users/ah/GitHub/hybridclr/d5b-p01-capture-1.0.0/APPROVED_SCOPE.txt"
+    },
+    "onlyAfterSameSessionVerificationAndIndependentProvenancePass": true,
+    "originalFullSelfcheck": {
+      "capBytes": 4194304,
+      "reservationBytes": 525500,
+      "root": "/Users/ah/GitHub/hybridclr/d5b-p01-capture-1.0.0/verification"
+    },
+    "originalP01Sink": {
+      "mustBeAbsentAndSeparateBeforeExclusiveCreation": true,
+      "ordinaryStreamBytes": 29360128,
+      "root": "/Users/ah/GitHub/hybridclr/d5b-qualification-inventory-20261204-p01",
+      "totalBytes": 33554432
+    }
+  },
+  "dateAmericaLosAngeles": "2026-12-05",
+  "deployment": {
+    "deletes": [],
+    "directoryMode": "0700",
+    "freshNamedDescriptorAncestryAndSeparationChecksRequired": true,
+    "helperSavedOnMac": false,
+    "inputBytesCeiling": 2097152,
+    "newFilesOrDirectoriesForVerifyExisting": [],
+    "overwrites": [],
+    "regularFileLinkCount": 1,
+    "regularFileMode": "0600",
+    "renames": [],
+    "retainedReleaseOriginals": {
+      "RELEASE_MANIFEST.json": {
+        "bytes": 1500,
+        "gitBlob": "0227b5228f1d33caa4040ced3d60215b7506d18d",
+        "sha256": "438bc81239034cc791dc0ea9c413ca00bd3a783ab1eeee89a9aeb0204a09ec1c"
+      },
+      "p01_capture_fs.py": {
+        "bytes": 39914,
+        "gitBlob": "4510d88d9a24c1a7f4c96d00bcbfdbe63cdeeafe",
+        "sha256": "34bd17cac8122ebdabd8ba7cf2772f741c0180143f6598f72b70e942afa7098a"
+      },
+      "p01_capture_process.py": {
+        "bytes": 15441,
+        "gitBlob": "17b4bc9d4f6f3e7f5f1c8784fa45cada32898892",
+        "sha256": "e651ddab5876033e61b2b605f011686acd467481ecaa6e0b2f2bfd6dad7a5683"
+      },
+      "p01_capture_selfcheck.py": {
+        "bytes": 25790,
+        "gitBlob": "663454fb736997ce056b5cf701635209a57cc405",
+        "sha256": "78b9417467c4213bf46003386b9f9482238e3b3524ceb237e7b33b71fbbe426d"
+      },
+      "p01_capture_v1.py": {
+        "bytes": 51565,
+        "gitBlob": "54e89654f284dea376a84537f0648587e621bf40",
+        "sha256": "b05da9035f9ea2a5d9ffecaacf008b9783cb8951ea5c808e37a752f9eb1e9f96"
+      }
+    },
+    "retainedSource": "5d313a07b3713e9629b6bacc2f3f4de4e4eb93fb",
+    "retainedTotalBytes": 134210,
+    "root": "/Users/ah/GitHub/hybridclr/d5b-p01-capture-1.0.0",
+    "sourceOrManifestChanges": [],
+    "stateRequired": "ExistingExactVerifiedFiveFiles"
+  },
+  "failurePolicy": "Preserve all effects and return bounded factual metadata; no automatic retry, cleanup, alternate interpreter or deployment transition",
+  "inlineProcedure": {
+    "CFValueProvesOrigin": false,
+    "CFValueRule": "at most32 characters; UID:script:region; each uint32, 0 or unambiguous nonzero decimal or explicit 0x hexadecimal; UID equals os.getuid()",
+    "allowedParentEnvironmentExtras": [
+      "CPATH",
+      "LIBRARY_PATH",
+      "MANPATH",
+      "SDKROOT",
+      "__CF_USER_TEXT_ENCODING"
+    ],
+    "bytes": 26525,
+    "commandRecord": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/resume/COMMANDS_R03.json",
+    "commandRecordPin": {
+      "bytes": 59855,
+      "gitBlob": "0f4cf64a039368c200b9aaca04ccdf6d2151702c",
+      "sha256": "e105edaf5152797f0273a543d7274c4bb9861b9e7a8ede1e3b1b67d4a19c6b7c"
+    },
+    "diagnostics": "bounded key names/counts and fixed metadata; no environment values or value hashes",
+    "earlierWholeMapShapeFailureCode": "EnvironmentMapShape",
+    "gitBlob": "1c147d70b675507fb875fcf57d67993d3ebe05b5",
+    "inMemorySnapshotsExist": true,
+    "launchMode": "literal -c source, original launcher and flags",
+    "monkeyPatchesOrFunctionOverrides": false,
+    "otherMissingChangedExtraEnvironmentEntries": "Refuse",
+    "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/resume/p01_resume_r03.py",
+    "sameInterpreterExecutionOfCapturedUnchangedDriver": true,
+    "secureMemoryErasureClaimed": false,
+    "sha256": "5693aca5f81e02e2e499b38ee048306381fbd1f0f35cd1993191c1cd09bf99e0",
+    "toolKeyRecognitionAuthenticatesProducer": false,
+    "toolKeysForRemovalOnly": [
+      "CPATH",
+      "LIBRARY_PATH",
+      "MANPATH",
+      "SDKROOT"
+    ],
+    "toolValueContentRule": "opaque; type/length checks and snapshot equality only; no path interpretation, lookup, execution, hashing, serialization or propagation to driver environment",
+    "toolValueFailureCode": "ToolEnvironmentShape",
+    "toolValueRule": "exact str, 0..4096 Python characters per value; max4 hence16384 total; policy cap, actual Local lengths unknown"
+  },
+  "procedureId": "C01-R03",
+  "productionGates": {
+    "D5BLocalExecution": "NotAuthorized",
+    "D5LocalValidation": "NotAuthorized",
+    "H2Passed": false,
+    "NativeUnityPlayer": "NotRun",
+    "R03Accepted": false,
+    "ReadyForHumanReviewGate": false,
+    "approvedEnvelopeGitBlob": null,
+    "independentlyReviewedExecutableAdmission": "Pending",
+    "realPlayerCells": "18 NoCoverage"
+  },
+  "reportedStartingState": {
+    "CFValueValidation": "NotReachedBeforeEarlierKeyRefusal",
+    "LocalResultPublished": false,
+    "P01": "NotRun",
+    "P01SinkAbsent": true,
+    "R02VerifyExistingAttempts": 1,
+    "R02VerifyExistingExitCode": 2,
+    "actualEnvironmentValues": "NotProvided",
+    "admissionAbsent": true,
+    "approvalFileAbsent": true,
+    "childProbe": "NotRun",
+    "classification": "UserReturnedPrerequisiteState_NotPrimaryMacObservation",
+    "driver": "NotRun",
+    "extraNames": [
+      "CPATH",
+      "LIBRARY_PATH",
+      "MANPATH",
+      "SDKROOT",
+      "__CF_USER_TEXT_ENCODING"
+    ],
+    "failure": "UnexpectedEnvironmentKeys",
+    "fixture": "NotRun",
+    "releaseFiles": 5,
+    "releaseVersion": "1.0.1",
+    "requiredEntriesPresentAndUnchanged": [
+      "PATH",
+      "LANG",
+      "LC_ALL"
+    ],
+    "statusCapture": "Complete",
+    "stderr": "Empty",
+    "verificationAbsent": true
+  },
+  "schemaVersion": 1,
+  "scopeId": "D5B-PRELIMINARY-INVENTORY-20261204-P01",
+  "unchangedProtocol": {
+    "cwd": "/",
+    "exitTimeoutTruncationInterruptionAndCleanupOutcomes": "preserved",
+    "fixedCommandArguments": true,
+    "gitDeadlineSeconds": 30,
+    "hostDeadlineSeconds": 45,
+    "privateIoregRawStreams": "bounded memory only; never retained or printed; only permitted UUID and stream metadata",
+    "replacementEnvironments": true,
+    "stdin": "closed/EOF",
+    "streamCapBytesEach": 1048576
+  },
+  "verificationPrerequisites": {
+    "metadataOnlyPythonChild": {
+      "cleanupSeconds": 5,
+      "deadlineSeconds": 5,
+      "maximumLaunches": 1,
+      "streamBytesEach": 16384
+    },
+    "normalizesChildEnvironment": false,
+    "originalDriverVerification": true,
+    "overallRequiredExit": 0,
+    "overallRequiredResult": "ExistingDeploymentAndEnvironmentPreflightPassed",
+    "priorVerificationEnforcedByRunCode": false,
+    "priorVerificationRequiredByProcedureAndAdmissionEvidence": true,
+    "unchangedEnvironmentFixture": {
+      "cleanupSeconds": 5,
+      "deadlineSeconds": 5,
+      "maximumLaunches": 1,
+      "onlyAfterChildProbePasses": true,
+      "streamBytesEach": 256
+    },
+    "writesAdmissionFixturesOrSink": false
+  }
+}

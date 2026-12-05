@@ -1,0 +1,103 @@
+{
+  "classification": "PrimarySourceContextAndConsumerSemantics_NotInstalledLauncherProof",
+  "limits": [
+    "The exact producing component for CPATH, LIBRARY_PATH, MANPATH and SDKROOT in this Mac invocation is not established.",
+    "The --sdk documentation does not establish default SDK selection in the reported fixed Python invocation.",
+    "Consumer source is not evidence that clang or man ran in the observed invocation.",
+    "No Local value, path, value length, active developer directory or installed version is inferred from these sources.",
+    "No xcrun/man/xcode-select command, cache change, selected-developer-directory change or added launch option is proposed.",
+    "The historical bundled clang.1 statement about ignored empty components conflicts with its inspected implementation; no policy relies on that statement."
+  ],
+  "officialDocumentation": [
+    {
+      "claim": "Historical Apple documentation describes /usr/bin developer-tool shims selecting corresponding tools inside Xcode.",
+      "url": "https://developer.apple.com/library/archive/technotes/tn2339/_index.html"
+    },
+    {
+      "claim": "Historical Apple release notes document xcrun passing an explicitly requested --sdk selection through SDKROOT.",
+      "url": "https://developer.apple.com/library/archive/documentation/Xcode/Conceptual/RN-Xcode-Archive/Chapters/xc5_release_notes.html"
+    },
+    {
+      "claim": "Upstream Clang documents CPATH search lists and current-directory meaning for empty list components; this is not proof of an installed Apple version.",
+      "url": "https://clang.llvm.org/docs/CommandGuide/clang.html#environment"
+    }
+  ],
+  "pinnedSources": [
+    {
+      "commit": "8204159ac8569f29fddc48862412243c2b79ce8c",
+      "gitBlob": "3b1627939c15003fd7eea10f9b0b090acdd27572",
+      "path": "src/tools/clang/lib/Driver/Tools.cpp",
+      "ranges": [
+        [
+          170,
+          226
+        ],
+        [
+          257,
+          269
+        ],
+        [
+          470,
+          482
+        ]
+      ],
+      "repository": "apple-oss-distributions/clang",
+      "role": "HistoricalConsumerSemantics_NotLauncherProducerProof",
+      "url": "https://github.com/apple-oss-distributions/clang/blob/8204159ac8569f29fddc48862412243c2b79ce8c/src/tools/clang/lib/Driver/Tools.cpp"
+    },
+    {
+      "commit": "8204159ac8569f29fddc48862412243c2b79ce8c",
+      "gitBlob": "62475ee129d199c67f653c9c5e921461c93b2e33",
+      "path": "src/tools/clang/lib/Driver/ToolChains.cpp",
+      "ranges": [
+        [
+          505,
+          530
+        ]
+      ],
+      "repository": "apple-oss-distributions/clang",
+      "role": "HistoricalSDKConsumer_NotInstalledToolObservation",
+      "url": "https://github.com/apple-oss-distributions/clang/blob/8204159ac8569f29fddc48862412243c2b79ce8c/src/tools/clang/lib/Driver/ToolChains.cpp"
+    },
+    {
+      "commit": "248fab9b46e4f2de53e002a2c341367c1f156c9e",
+      "gitBlob": "4ec2c6afd850cd60c714858ba5a76bc1b999ec99",
+      "path": "man/man.1",
+      "ranges": [
+        [
+          369,
+          407
+        ]
+      ],
+      "repository": "apple-oss-distributions/man",
+      "role": "ManualPathConsumerSemantics_NotLauncherProducerProof",
+      "url": "https://github.com/apple-oss-distributions/man/blob/248fab9b46e4f2de53e002a2c341367c1f156c9e/man/man.1"
+    },
+    {
+      "commit": "248fab9b46e4f2de53e002a2c341367c1f156c9e",
+      "gitBlob": "5133cec3d7a7bc8f5d8c955deee7dbd0edb25172",
+      "path": "man/man.sh",
+      "ranges": [
+        [
+          83,
+          139
+        ],
+        [
+          1008,
+          1024
+        ]
+      ],
+      "repository": "apple-oss-distributions/man",
+      "role": "ManualPathConsumerSemantics_NotLauncherProducerProof",
+      "url": "https://github.com/apple-oss-distributions/man/blob/248fab9b46e4f2de53e002a2c341367c1f156c9e/man/man.sh"
+    }
+  ],
+  "priorCFResearch": "Unchanged C01-R02 RESEARCH_REFERENCES.json at source 750c228d8bb1c742550b166ef49a24c42c4b08cc",
+  "schemaVersion": 1,
+  "supportedConclusions": [
+    "A fixed absolute /usr/bin tool path can participate in a developer-tool selection chain.",
+    "At least one documented Apple launcher path adds SDKROOT for its selected tool.",
+    "The four reported values have tool-consumer semantics; ignoring their names while forwarding their values would change later tool context.",
+    "Discarding complete values avoids inventing path canonicalization or empty-component semantics for this procedure."
+  ]
+}
