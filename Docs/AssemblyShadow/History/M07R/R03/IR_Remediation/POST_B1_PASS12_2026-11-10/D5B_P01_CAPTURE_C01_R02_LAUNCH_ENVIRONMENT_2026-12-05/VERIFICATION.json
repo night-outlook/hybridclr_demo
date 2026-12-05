@@ -1,0 +1,193 @@
+{
+  "CIDispatchedByPrimary": false,
+  "LocalResultPublished": false,
+  "MacEnvironmentObserved": false,
+  "MacFilesChanged": false,
+  "MacVerificationPerformed": false,
+  "P01Executed": false,
+  "actualRuntime": {
+    "machine": "x86_64",
+    "platform": "linux",
+    "pythonExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "pythonVersion": "3.12.16"
+  },
+  "automaticCIExecution": "NotClaimed",
+  "classification": "LinuxSyntheticResumeProcedureVerificationOnly",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "resume/tests",
+    "-p",
+    "test_resume.py",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/1c2fb5a01e20/p01_capture/c01r02/work/Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1",
+  "elapsedMonotonicNs": 410484025,
+  "exitCode": 0,
+  "freshDistinctTestMethods": 32,
+  "freshTestMethods": 32,
+  "limits": [
+    "Fresh tests exercise Linux temporary fixtures, test-only substitutions and bounded child processes, not the approved Mac.",
+    "No actual differing Local environment key or current Apple implementation is inferred from synthetic cases.",
+    "Only the recorded Python runtime was executed; syntax parsing is not a runtime compatibility matrix.",
+    "Method counts do not count subtest rows, child-process executions or Player cells.",
+    "A normalized parent does not establish that the unchanged selfcheck child will pass; actual read-only child prerequisites remain required.",
+    "No previous startup effects, full native environment coherence, signature provenance or continuous custody are established."
+  ],
+  "newTestedInputs": {
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/resume/p01_resume_v1.py": {
+      "bytes": 26008,
+      "gitBlob": "6adb0607e1ac05a6b164871899680e5e52dbbaa1",
+      "sha256": "2eaefd8857a111133f14f1d5582d95e6c7a04a59e3e57ffc83193b307b8f6117"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/resume/tests/test_resume.py": {
+      "bytes": 35245,
+      "gitBlob": "d7486f9adfa7e15a551e3b827b47c40ee05e7b2f",
+      "sha256": "369b253f5f10e0862012619a1d0c6bd33c41c0e405b1e9dec34d6a3df4b1356f"
+    }
+  },
+  "priorCaptureEvidence": {
+    "classification": "ReusedExactSourceEvidence_NotRerunForR02",
+    "methods": 92,
+    "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R01_SYSTEM_ENTRYPOINTS_2026-12-04/VERIFICATION.json"
+  },
+  "procedureId": "C01-R02",
+  "productionExecution": "CLOSED_NO_LOCAL_EXECUTION",
+  "python39SyntaxChecks": {
+    "files": [
+      "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/resume/p01_resume_v1.py",
+      "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/resume/tests/test_resume.py"
+    ],
+    "result": "Passed",
+    "runtimeCompatibilityProved": false
+  },
+  "result": "Passed",
+  "retainedByteIdenticalInputs": {
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/RELEASE_MANIFEST.json": {
+      "bytes": 1500,
+      "gitBlob": "0227b5228f1d33caa4040ced3d60215b7506d18d",
+      "sha256": "438bc81239034cc791dc0ea9c413ca00bd3a783ab1eeee89a9aeb0204a09ec1c"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_fs.py": {
+      "bytes": 39914,
+      "gitBlob": "4510d88d9a24c1a7f4c96d00bcbfdbe63cdeeafe",
+      "sha256": "34bd17cac8122ebdabd8ba7cf2772f741c0180143f6598f72b70e942afa7098a"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_process.py": {
+      "bytes": 15441,
+      "gitBlob": "17b4bc9d4f6f3e7f5f1c8784fa45cada32898892",
+      "sha256": "e651ddab5876033e61b2b605f011686acd467481ecaa6e0b2f2bfd6dad7a5683"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_selfcheck.py": {
+      "bytes": 25790,
+      "gitBlob": "663454fb736997ce056b5cf701635209a57cc405",
+      "sha256": "78b9417467c4213bf46003386b9f9482238e3b3524ceb237e7b33b71fbbe426d"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_v1.py": {
+      "bytes": 51565,
+      "gitBlob": "54e89654f284dea376a84537f0648587e621bf40",
+      "sha256": "b05da9035f9ea2a5d9ffecaacf008b9783cb8951ea5c808e37a752f9eb1e9f96"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/tests/test_capture_driver.py": {
+      "bytes": 31187,
+      "gitBlob": "f1d028f61be823cc2eec978c8d7bc161f870658c",
+      "sha256": "de69d7ef8036f3c877aeb8211591984beb189e85e7dd38aa4089e92a40d3bd7e"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/tests/test_capture_fs.py": {
+      "bytes": 36218,
+      "gitBlob": "9912079c101a297231f374de5eb966c447af22cd",
+      "sha256": "39bcfffcd9a526eb0c3ad66327d600bac46f736c736d6a71ef571f818150934f"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/tests/test_capture_process.py": {
+      "bytes": 19360,
+      "gitBlob": "36f0f451890edcb7d9e7df494a6594d278fea369",
+      "sha256": "f307772d070571d5925970cacc6396e26ed4839437990e250ea60c84704d3aeb"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/tests/test_capture_selfcheck.py": {
+      "bytes": 15552,
+      "gitBlob": "41d15ab25b2d44e934236297aee0afc53f284e77",
+      "sha256": "742e4ff8f94677873b567222f8bd660f013f5ce1357afdd5985f7178ca1cbf5b"
+    }
+  },
+  "retainedCaptureSource": "5d313a07b3713e9629b6bacc2f3f4de4e4eb93fb",
+  "retainedCaptureVersion": "1.0.1",
+  "retainedReleaseOriginals": {
+    "RELEASE_MANIFEST.json": {
+      "bytes": 1500,
+      "gitBlob": "0227b5228f1d33caa4040ced3d60215b7506d18d",
+      "sha256": "438bc81239034cc791dc0ea9c413ca00bd3a783ab1eeee89a9aeb0204a09ec1c"
+    },
+    "p01_capture_fs.py": {
+      "bytes": 39914,
+      "gitBlob": "4510d88d9a24c1a7f4c96d00bcbfdbe63cdeeafe",
+      "sha256": "34bd17cac8122ebdabd8ba7cf2772f741c0180143f6598f72b70e942afa7098a"
+    },
+    "p01_capture_process.py": {
+      "bytes": 15441,
+      "gitBlob": "17b4bc9d4f6f3e7f5f1c8784fa45cada32898892",
+      "sha256": "e651ddab5876033e61b2b605f011686acd467481ecaa6e0b2f2bfd6dad7a5683"
+    },
+    "p01_capture_selfcheck.py": {
+      "bytes": 25790,
+      "gitBlob": "663454fb736997ce056b5cf701635209a57cc405",
+      "sha256": "78b9417467c4213bf46003386b9f9482238e3b3524ceb237e7b33b71fbbe426d"
+    },
+    "p01_capture_v1.py": {
+      "bytes": 51565,
+      "gitBlob": "54e89654f284dea376a84537f0648587e621bf40",
+      "sha256": "b05da9035f9ea2a5d9ffecaacf008b9783cb8951ea5c808e37a752f9eb1e9f96"
+    }
+  },
+  "schemaVersion": 1,
+  "stderr": {
+    "bytes": 5481,
+    "gitBlob": "1a64f9f4cb9c6ec98ab09c363ec1f574b1061ea3",
+    "sha256": "5090bae9bd5eeb2cbcf43c520f2e55dcc0705678830510c76d276fdbb1500073"
+  },
+  "stdin": "DEVNULL",
+  "stdout": {
+    "bytes": 0,
+    "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "testMethods": [
+    "test_resume.ChildPrerequisiteTests.test_bad_digest_stderr_exit_and_metadata_shape_are_rejected_safely",
+    "test_resume.ChildPrerequisiteTests.test_invalid_duplicate_extra_or_inconsistent_json_never_leaks_stream",
+    "test_resume.ChildPrerequisiteTests.test_nonzero_probe_requires_original_successful_failure_cleanup_route",
+    "test_resume.ChildPrerequisiteTests.test_original_fixture_stays_unmodified_and_can_fail_after_probe_passes",
+    "test_resume.ChildPrerequisiteTests.test_probe_interruption_preserves_metadata_and_stops",
+    "test_resume.ChildPrerequisiteTests.test_real_probe_then_unchanged_original_fixture_pass_without_files",
+    "test_resume.ChildPrerequisiteTests.test_simulated_child_startup_extra_stops_before_original_fixture",
+    "test_resume.ChildPrerequisiteTests.test_timeout_truncation_cleanup_and_incomplete_streams_never_pass",
+    "test_resume.ChildPrerequisiteTests.test_zero_exit_rejects_failure_cleanup_even_when_errors_are_empty",
+    "test_resume.DeploymentTests.test_exact_five_originals_are_rechecked_without_mutation",
+    "test_resume.DeploymentTests.test_hardlink_file_and_wrong_file_or_directory_mode_refuse",
+    "test_resume.DeploymentTests.test_held_deployment_ancestor_replacement_is_refused",
+    "test_resume.DeploymentTests.test_read_limit_deadline_and_aggregate_budget_fail_closed",
+    "test_resume.DeploymentTests.test_run_requires_exact_seven_strict_records_and_actual_admission_pin",
+    "test_resume.DeploymentTests.test_same_bytes_named_inode_replacement_during_read_is_refused",
+    "test_resume.DeploymentTests.test_size_and_hash_changes_in_source_or_manifest_refuse",
+    "test_resume.DeploymentTests.test_symlink_file_and_ancestor_are_not_followed",
+    "test_resume.DeploymentTests.test_unexpected_file_or_verification_directory_refuses",
+    "test_resume.DriverExecutionTests.test_captured_entry_is_actual_main_with_fixed_file_argv_and_environment",
+    "test_resume.DriverExecutionTests.test_nonexiting_or_text_exit_entry_is_not_misclassified_as_success",
+    "test_resume.DriverExecutionTests.test_run_exit_codes_and_admission_argument_are_preserved_once",
+    "test_resume.EnvironmentTests.test_difference_metadata_redacts_values_and_bounds_unusual_names",
+    "test_resume.EnvironmentTests.test_exact_environment_and_recognized_cf_are_normalized_without_retention",
+    "test_resume.EnvironmentTests.test_missing_changed_unknown_and_invalid_cf_refuse_without_mutation",
+    "test_resume.EnvironmentTests.test_original_gate_rejects_extra_then_crosses_gate_after_exact_reset",
+    "test_resume.MainTests.test_existing_release_integration_uses_original_child_modules_and_no_writes",
+    "test_resume.MainTests.test_fixed_cli_refuses_arbitrary_operation_path_pin_or_admission_value",
+    "test_resume.MainTests.test_initial_rejection_prints_diagnostic_without_values_or_driver_call",
+    "test_resume.MainTests.test_interruption_and_arbitrary_exception_text_are_sanitized",
+    "test_resume.MainTests.test_late_original_gate_failure_reports_new_difference_without_retry",
+    "test_resume.MainTests.test_run_preserves_original_exit_and_does_not_run_extra_children",
+    "test_resume.MainTests.test_successful_verifier_is_not_overall_success_if_child_prerequisite_fails"
+  ],
+  "timedOut": false,
+  "timeoutSeconds": 90
+}

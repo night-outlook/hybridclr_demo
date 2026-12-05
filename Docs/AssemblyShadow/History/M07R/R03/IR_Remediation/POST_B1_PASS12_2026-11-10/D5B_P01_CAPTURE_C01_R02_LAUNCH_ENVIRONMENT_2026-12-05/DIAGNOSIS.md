@@ -1,0 +1,41 @@
+# C01-R02 — launch environment diagnosis and existing-deployment continuation
+
+**The confirmed defect is a mismatch between the launch boundary specified by the procedure and the later Python environment boundary checked by Capture 1.0.1. The particular differing entry on the approved Mac remains unobserved by Primary.** This correction publishes a bounded way to obtain that missing diagnostic and conditionally establish the required parent environment without replacing the five preserved release files.
+
+## What the returned result establishes
+
+The user returned `Blocked_NoAutomaticRetry / ExactLauncherEnvironmentRequired`, exit 2, from the prescribed `env -i` verification invocation. The pinned driver at capture source `5d313a07b3713e9629b6bacc2f3f4de4e4eb93fb`, `p01_capture_v1.py` line 326, compares the complete Python mapping against exactly PATH, LANG and LC_ALL. The comparison occurs after interpreter startup, driver imports and release/helper loading. Its failure establishes inequality at that point; it cannot distinguish an added key, missing key or changed value. It also does not identify which component caused the difference.
+
+The returned state now includes exactly five verified Capture 1.0.1 release files in the approved deployment. Admission files, selfcheck artifacts and the P01 sink were reported absent. Those facts require fresh Local reconciliation before continuation; Primary has not inspected their physical identities. The earlier absent-deployment/create-and-copy procedure is no longer applicable to this returned state. No Local report or raw Local evidence is published here.
+
+## Why a correct env -i invocation can still fail
+
+`env -i` determines the environment supplied to the next executable. Native libraries, launchers and interpreter initialization then run before the Python script inspects `os.environ`. A later mapping can therefore differ without proving that the original `env` invocation was omitted or malformed.
+
+Apple's official historical CF-1153.18 implementation provides one concrete mechanism. [CFRuntime.c](https://github.com/apple-oss-distributions/CF/blob/dc54c6bb1c1e5e0b9486c1d26dd5bef110b20bf3/CFRuntime.c) initializes the user's encoding early. [CFStringEncodings.c](https://github.com/apple-oss-distributions/CF/blob/dc54c6bb1c1e5e0b9486c1d26dd5bef110b20bf3/CFStringEncodings.c) can set the UID-prefixed encoding cache after a passwd/home lookup or a fallback. [CFStringDefaultEncoding.h](https://github.com/apple-oss-distributions/CF/blob/dc54c6bb1c1e5e0b9486c1d26dd5bef110b20bf3/CFStringDefaultEncoding.h) names that cache `__CF_USER_TEXT_ENCODING`. For an ordinary user, the historical code does not require an inherited HOME variable. These source facts demonstrate a possible startup-added key; they do not establish the current Mac's implementation or actual observed key.
+
+Two tempting explanations require qualification. The prescribed `LC_ALL=C` prevents normal CPython C-locale coercion in the inspected [3.9 source](https://github.com/python/cpython/blob/9cf6752276e6fcfd0c23fdb064ad27f448aaaf75/Python/pylifecycle.c); the [command-line documentation](https://docs.python.org/3.9/using/cmdline.html) describes the same precondition. A possible UTF-8 runtime mode does not by itself mean an LC_CTYPE entry was added. The upstream framework startup also consumes and removes `__PYVENV_LAUNCHER__` before running user code, as shown by [3.9 initconfig.c](https://github.com/python/cpython/blob/9cf6752276e6fcfd0c23fdb064ad27f448aaaf75/Python/initconfig.c). Disabling site initialization is not sufficient evidence that this transient launcher variable survived.
+
+The documented meanings of `-I`, `-S` and `-B` are isolation, suppression of automatic site initialization, and suppression of bytecode writes. They do not freeze all native environment activity. See the [Python command-line documentation](https://docs.python.org/3.9/using/cmdline.html). An unexplained key remains unexplained until the actual diagnostic and independent runtime evidence support it.
+
+## Parent correction without replacing deployed files
+
+The new, externally pinned resume source is passed as a literal `-c` argument to the same `/usr/bin/python3 -I -S -B` launch. It is not saved into the Mac deployment or another staging location. It first reports bounded missing/changed/extra key metadata, excluding all raw values. Missing or changed prescribed entries reject. The only permitted extra is `__CF_USER_TEXT_ENCODING` with the specified bounded unsigned numeric UID/script/region shape and a UID matching the current user. Other extras or malformed metadata reject; the rule does not authenticate the entry's origin.
+
+The resume code revalidates the existing release directory and exact originals through bounded no-follow, owner/mode, single-link, descriptor/named identity and external size/hash checks. It captures the unchanged driver bytes before compilation. After the narrow environment admission succeeds, it installs exactly the original three entries in the same Python process, checks equality, sets the driver's fixed filename/arguments and executes those captured bytes. The driver retains its own manifest, helper, runtime, admission and inventory checks.
+
+Re-executing Python after replacement would cross startup again and is not the procedure. No driver function, constant, interpreter identity, environment proxy or fixture is patched. The change establishes a later Python mapping boundary; it does not prove that startup was already exact or undo earlier effects. Python's [os.environ documentation](https://docs.python.org/3.14/library/os.html#os.environ) also explains that the mapping is a snapshot and does not automatically track every native change made outside it.
+
+## A separate child boundary must pass before writes
+
+The unchanged selfcheck starts `sys.executable -I -S -B -c` with its fixed four-entry environment and then makes another complete equality comparison. Normalizing the parent cannot establish the child's mapping. The upstream [Darwin build](https://github.com/python/cpython/blob/ebf955df7a89ed0c7968f79faec1de49f61ed7cb/configure.ac) links CoreFoundation, and [framework path initialization](https://github.com/python/cpython/blob/ebf955df7a89ed0c7968f79faec1de49f61ed7cb/Modules/getpath.py) can retain a launcher pathname in sys.executable. Selecting another interpreter path is therefore not a proven substitute for checking this boundary.
+
+After corrected read-only deployment verification succeeds, the procedure performs a bounded metadata-only Python child probe using that unchanged selfcheck environment. It reports the child's key differences and cwd/EOF predicates without changing its environment. A mismatch stops before admission, fixture or sink creation. Only an exact successful child probe permits one read-only execution of the unchanged original environment fixture. Neither prerequisite is the full selfcheck. Both must pass before the already-approved admission/full-selfcheck/P01 sequence can proceed.
+
+If the child still adds an entry and the unchanged fixture cannot pass, this parent correction cannot repair that fact. Preserve the five originals and return the precise child boundary failure. A further capture-source/deployment transition would need its own concrete treatment; do not conceal it through an in-memory patch, relaxed fixture, alternate executable or overwrite.
+
+## Evidence and authority
+
+[RESEARCH_REFERENCES.json](RESEARCH_REFERENCES.json) records the exact primary-source commits and Git blobs inspected. [VERIFICATION.json](VERIFICATION.json) records fresh synthetic verification of the resume procedure, separately from the unchanged Capture 1.0.1 evidence. No source-host result is promoted to an observed Mac startup, signature, installation provenance or P01 result.
+
+The user's current correction request authorizes this pinned procedural continuation within the existing approved Mac session. C01-A/C01-B and P01 remain preserved. The read-only verification phase writes no files and replaces none. Conditional later writes remain only the already-approved admission, selfcheck and P01 evidence objects after their gates pass. Local report publication remains a separate decision; production stays `CLOSED_NO_LOCAL_EXECUTION`.

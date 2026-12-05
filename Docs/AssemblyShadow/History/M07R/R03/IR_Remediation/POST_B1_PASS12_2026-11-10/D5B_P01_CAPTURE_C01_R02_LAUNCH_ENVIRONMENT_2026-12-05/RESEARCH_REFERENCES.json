@@ -1,0 +1,146 @@
+{
+  "classification": "PrimarySourceMechanismResearch_NotInstalledMacObservation",
+  "confirmedSourceFacts": [
+    "Capture 1.0.1 tests dict(os.environ) == HOST_ENV after Python startup, imports and release loading.",
+    "The reported error supplies no actual added, missing or changed environment key.",
+    "Historical Apple CF initialization can set __CF_USER_TEXT_ENCODING after the initial process environment is supplied.",
+    "The inspected upstream CPython Darwin build links CoreFoundation; using a different interpreter pathname is not a proven complete remedy.",
+    "The inspected CPython locale path skips normal C-locale coercion when LC_ALL is nonempty.",
+    "The inspected upstream framework startup consumes and unsets __PYVENV_LAUNCHER__; -S alone is not evidence of a surviving key.",
+    "Each selfcheck Python child starts independently and repeats its own initialization.",
+    "os.environ is a Python mapping snapshot with setters/deleters updating the native environment; a same-process replacement establishes the mapping at that later boundary."
+  ],
+  "notEstablished": [
+    "The actual differing key/value in the failed Local invocation",
+    "The exact installed macOS/CoreFoundation/interpreter build or source match",
+    "The origin or harmlessness of any actual extra key",
+    "Whether the unchanged child environment fixture will pass on the Mac",
+    "Reversal of earlier startup effects or complete native environment synchronization"
+  ],
+  "officialDocumentation": [
+    "https://docs.python.org/3.9/using/cmdline.html",
+    "https://docs.python.org/3.14/library/os.html#os.environ"
+  ],
+  "retention": "No Local environment values, Local raw streams or Local result report are published.",
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "commit": "dc54c6bb1c1e5e0b9486c1d26dd5bef110b20bf3",
+      "gitBlob": "ff61304c1416fd5ee87571c26930e30b72b7319a",
+      "observedMatches": [
+        {
+          "line": 935,
+          "pattern": "force the potential setenv"
+        },
+        {
+          "line": 935,
+          "pattern": "__CFStringGetUserDefaultEncoding"
+        }
+      ],
+      "path": "CFRuntime.c",
+      "qualification": "HistoricalOfficialAppleSource_NotInstalledMacEvidence",
+      "repository": "apple-oss-distributions/CF",
+      "url": "https://github.com/apple-oss-distributions/CF/blob/dc54c6bb1c1e5e0b9486c1d26dd5bef110b20bf3/CFRuntime.c"
+    },
+    {
+      "commit": "dc54c6bb1c1e5e0b9486c1d26dd5bef110b20bf3",
+      "gitBlob": "876e204ed8dfdd782a1eddcf4deffec72eb72d11",
+      "observedMatches": [
+        {
+          "line": 895,
+          "pattern": "void _CFStringGetUserDefaultEncoding"
+        },
+        {
+          "line": 940,
+          "pattern": "setenv(__kCFUserEncodingEnvVariableName"
+        }
+      ],
+      "path": "CFStringEncodings.c",
+      "qualification": "HistoricalOfficialAppleSource_NotInstalledMacEvidence",
+      "repository": "apple-oss-distributions/CF",
+      "url": "https://github.com/apple-oss-distributions/CF/blob/dc54c6bb1c1e5e0b9486c1d26dd5bef110b20bf3/CFStringEncodings.c"
+    },
+    {
+      "commit": "dc54c6bb1c1e5e0b9486c1d26dd5bef110b20bf3",
+      "gitBlob": "46f811e9b93359823daf0c94d8dcb28f0cc6b7ff",
+      "observedMatches": [
+        {
+          "line": 45,
+          "pattern": "__CF_USER_TEXT_ENCODING"
+        }
+      ],
+      "path": "CFStringDefaultEncoding.h",
+      "qualification": "HistoricalOfficialAppleSource_NotInstalledMacEvidence",
+      "repository": "apple-oss-distributions/CF",
+      "url": "https://github.com/apple-oss-distributions/CF/blob/dc54c6bb1c1e5e0b9486c1d26dd5bef110b20bf3/CFStringDefaultEncoding.h"
+    },
+    {
+      "commit": "9cf6752276e6fcfd0c23fdb064ad27f448aaaf75",
+      "gitBlob": "cfb3a7d941710f9fa9f0bf6c5371e0278b793aff",
+      "observedMatches": [
+        {
+          "line": 235,
+          "pattern": "Don't coerce C locale"
+        },
+        {
+          "line": 326,
+          "pattern": "_Py_CoerceLegacyLocale(int"
+        }
+      ],
+      "path": "Python/pylifecycle.c",
+      "qualification": "PinnedUpstreamCPythonSource_NotDownstreamMacBuildEvidence",
+      "repository": "python/cpython",
+      "url": "https://github.com/python/cpython/blob/9cf6752276e6fcfd0c23fdb064ad27f448aaaf75/Python/pylifecycle.c"
+    },
+    {
+      "commit": "9cf6752276e6fcfd0c23fdb064ad27f448aaaf75",
+      "gitBlob": "e882a1fba539679ccc28aeab0fdc407ebb56f9a6",
+      "observedMatches": [
+        {
+          "line": 1149,
+          "pattern": "getenv(\"__PYVENV_LAUNCHER__\")"
+        },
+        {
+          "line": 1170,
+          "pattern": "unsetenv(\"__PYVENV_LAUNCHER__\")"
+        }
+      ],
+      "path": "Python/initconfig.c",
+      "qualification": "PinnedUpstreamCPythonSource_NotDownstreamMacBuildEvidence",
+      "repository": "python/cpython",
+      "url": "https://github.com/python/cpython/blob/9cf6752276e6fcfd0c23fdb064ad27f448aaaf75/Python/initconfig.c"
+    },
+    {
+      "commit": "ebf955df7a89ed0c7968f79faec1de49f61ed7cb",
+      "gitBlob": "b89d7427e3febdda32e114c7a37756b9f62284dc",
+      "observedMatches": [
+        {
+          "line": 309,
+          "pattern": "In a framework build the binary"
+        },
+        {
+          "line": 323,
+          "pattern": "executable = ENV_PYTHONEXECUTABLE"
+        }
+      ],
+      "path": "Modules/getpath.py",
+      "qualification": "PinnedUpstreamCPythonSource_NotDownstreamMacBuildEvidence",
+      "repository": "python/cpython",
+      "url": "https://github.com/python/cpython/blob/ebf955df7a89ed0c7968f79faec1de49f61ed7cb/Modules/getpath.py"
+    },
+    {
+      "commit": "ebf955df7a89ed0c7968f79faec1de49f61ed7cb",
+      "gitBlob": "af7a9623d7bd79de31fd78353fb21d2e37a385b6",
+      "observedMatches": [
+        {
+          "line": 7050,
+          "pattern": "LIBS=\"$LIBS -framework CoreFoundation\""
+        }
+      ],
+      "path": "configure.ac",
+      "qualification": "PinnedUpstreamCPythonSource_NotDownstreamMacBuildEvidence",
+      "repository": "python/cpython",
+      "url": "https://github.com/python/cpython/blob/ebf955df7a89ed0c7968f79faec1de49f61ed7cb/configure.ac"
+    }
+  ]
+}
