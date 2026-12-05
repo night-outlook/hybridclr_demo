@@ -1,3 +1,88 @@
+# Current handoff — C01-R01 system entrypoint correction; Local verification pending
+
+**D5B P01 Capture 1.0.1 is published and ready for verification in the same previously approved Local Mac session.** The user requested reconciliation of the two fixed launcher/Git paths while preserving deployment/evidence single-link checks and publication of a newly pinned handoff. C01-A, C01-B and the existing P01 approval are preserved. Local result publication and production execution remain separate. **Production remains CLOSED_NO_LOCAL_EXECUTION.**
+
+The latest user-returned prerequisite state is C01 blocked before deployment and P01 NotRun. Primary confirmed the old reader's single-link refusal in source and on real temporary Linux hardlinks, then corrected the two named entrypoints. Primary has performed no Mac deployment, Mac verifier/selfcheck, P01 inventory, or Local report publication. The preceding release 1.0.0 instructions below are preserved history and are superseded by this prefix for the corrected release and admission fields.
+
+## Objective and immutable publication relationship
+
+Verify the corrected facility on the approved Mac, then perform only the previously approved bounded P01 inventory if every prerequisite passes, and return factual findings through the authorized Local channel.
+
+- Corrected source S1: **5d313a07b3713e9629b6bacc2f3f4de4e4eb93fb**, tree **9e416e4b8b703f13bfe6d8f100b1c6979059c568**, sole parent **126a184b5cac84ca639d6a43de8bc25fb3690a2c**.
+- S1 changes exactly five tool files and adds eleven correction-packet files. All sixteen originals were fetched from S1 and compared exactly; [SOURCE_PUBLICATION_RECEIPT.json](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R01_SYSTEM_ENTRYPOINTS_2026-12-04/SOURCE_PUBLICATION_RECEIPT.json) records their pins, full delta and readback.
+- Prior capture source `4fbf6149fdf61bbe1cfdae505a2fb8c07812ccd3` and prior handoff `126a184b5cac84ca639d6a43de8bc25fb3690a2c` remain historical originals. The new source is 1.0.1; do not deploy 1.0.0 or use its manifest/admission template.
+- This containing publication D1 is a documentation-only direct child of S1. Its exact four-path delta is README.md and WEB_TO_LOCAL.md preserved-history prefixes, plus SOURCE_PUBLICATION_RECEIPT.json and CANONICAL_PRESERVATION.json in this R01 packet. No tested source changes in D1.
+- Resolve D1's full current SHA from the latest remote branch and the external final handoff, then verify its sole parent and exact delta. The external final handoff supplies all four latest pushed heads, including D1 for demo. S1 is the tested capture source; no future/unpushed SHA is invented.
+
+| Repository | Existing Mac path to inspect as found | Branch | Corrected source / unchanged sibling pin |
+|---|---|---|---|
+| night-outlook/hybridclr_demo | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo | codex/assembly-shadow-r01b-h1 | 5d313a07b3713e9629b6bacc2f3f4de4e4eb93fb |
+| night-outlook/hybridclr | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr | codex/assembly-shadow-r01b-h1 | c3c232023724cbad565b85e9b2c3beea8ce2789a |
+| night-outlook/hybridclr_unity | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity | codex/assembly-shadow-r01b-h1 | 948c0e3b4f8891481301770115e8ba4945eea6de |
+| night-outlook/il2cpp_plus | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus | codex/assembly-shadow-r01b-h1 | 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3 |
+
+These paths are recorded leads, not Primary-observed physical identities. Verify current remote identity with the approved read facility. Do not add local remote commands to P01 or fetch/checkout/reset/worktree/synchronize these existing roots. Obtain only the five deployment release originals from S1 through the existing trusted bounded transport and inspect all existing Git roots as found.
+
+The inventory comparison baseline remains demo `d579a8893958b0031fc63ccd99579c1b2a8e4e08` plus the three unchanged siblings. The original P01 planning lead was demo `61ffa7f007cdf1a1085a00e34b415cb85c194eb6`; retain this distinction. A local ref/HEAD difference is a finding, not repair authority. Original-S expects `fc55d8b8ce1738fda465c06cd97dc2a8f95ce34b`. Accepted I4 implementation remains `66a2c8ee0a624a6c1dd2628fc14430b492cfd789` with source-only independent verdict at `61ffa7f007cdf1a1085a00e34b415cb85c194eb6`. No compiled package, native or build pin is produced by this correction.
+
+## Read order
+
+1. This current README/WEB_TO_LOCAL prefix and the source/publication relationship above.
+2. [CORRECTION.md](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R01_SYSTEM_ENTRYPOINTS_2026-12-04/CORRECTION.md), [AUTHORITY_AND_SCOPE.json](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R01_SYSTEM_ENTRYPOINTS_2026-12-04/AUTHORITY_AND_SCOPE.json), [SOURCE_PUBLICATION_RECEIPT.json](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R01_SYSTEM_ENTRYPOINTS_2026-12-04/SOURCE_PUBLICATION_RECEIPT.json), and [CANONICAL_PRESERVATION.json](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R01_SYSTEM_ENTRYPOINTS_2026-12-04/CANONICAL_PRESERVATION.json).
+3. The revised [LOCAL_DEPLOYMENT.md](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R01_SYSTEM_ENTRYPOINTS_2026-12-04/LOCAL_DEPLOYMENT.md), [LOCAL_ADMISSION.template.json](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R01_SYSTEM_ENTRYPOINTS_2026-12-04/LOCAL_ADMISSION.template.json), [VERIFICATION.json](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R01_SYSTEM_ENTRYPOINTS_2026-12-04/VERIFICATION.json), and [INTERNAL_REVIEW.md](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R01_SYSTEM_ENTRYPOINTS_2026-12-04/INTERNAL_REVIEW.md). Their exact source pins and command records govern this correction.
+4. The preserved [P01 protocol](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_PRELIMINARY_PHYSICAL_SCOPE_2026-12-04/PRELIMINARY_INVENTORY.md), original scope register, and unchanged C01 administrative-read/fixture definitions, applying the later explicit approvals and this two-entrypoint correction.
+5. The final appended I4-R01 source-only Pass in LOCAL_VALIDATION.md and preserved RETURN_TO_WEB.md history. Those files are unchanged; they are not published P01 results.
+
+## Correction and exact release
+
+The new filesystem API accepts exactly `python_launcher` -> `/usr/bin/python3` and `system_git` -> `/usr/bin/git`. Each must be canonical, no-follow, regular, nonempty, executable, root-owned, without group/other write bits, and have a positive observed link count stable across opened/held/named metadata checks. It records path, role, policy, uid/gid and full identity. No count of 78 is hardcoded and no Apple signature is authenticated by this code. Keep the two path/role records separate even if their inode/hash matches; independently verify the actual installation and tools reached through those names.
+
+The driver uses that API at runtime and every Git selection/before/after hash. An actual interpreter resolving to the exact launcher path reuses its observation; every other interpreter and host/Unity/clang hash stays strict. All deployment, manifest, admission, approval, ordinary administrative inputs, regular fixtures and evidence/archive files retain single-link checks. No installed executable is modified or renamed by this correction.
+
+Admission now binds `runtime.launcherIdentity` and `git.identity` in addition to the existing hashes, path/version fields and provenance records. Compare exact values and JSON types; reject missing metadata and same-hash inode/link-count drift. Each pre-launch Git identity must match admission. Genuine captures/originals remain retained if a later executable check fails.
+
+Release version: **1.0.1**. Approved deployment directory, intentionally unchanged: **/Users/ah/GitHub/hybridclr/d5b-p01-capture-1.0.0**. The directory's `1.0.0` suffix names the previously approved location; it does not select the software version.
+
+Release manifest at `Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/RELEASE_MANIFEST.json`: **1,500 bytes**, SHA-256 **`438bc81239034cc791dc0ea9c413ca00bd3a783ab1eeee89a9aeb0204a09ec1c`**, Git blob `0227b5228f1d33caa4040ced3d60215b7506d18d`. Obtain the four source originals from `Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/` and flatten only those four plus the manifest into the approved directory.
+
+| Deployment original | Bytes | SHA-256 |
+|---|---:|---|
+| `p01_capture_fs.py` | 39,914 | `34bd17cac8122ebdabd8ba7cf2772f741c0180143f6598f72b70e942afa7098a` |
+| `p01_capture_process.py` | 15,441 | `e651ddab5876033e61b2b605f011686acd467481ecaa6e0b2f2bfd6dad7a5683` |
+| `p01_capture_selfcheck.py` | 25,790 | `78b9417467c4213bf46003386b9f9482238e3b3524ceb237e7b33b71fbbe426d` |
+| `p01_capture_v1.py` | 51,565 | `b05da9035f9ea2a5d9ffecaacf008b9783cb8951ea5c808e37a752f9eb1e9f96` |
+| `RELEASE_MANIFEST.json` | 1,500 | `438bc81239034cc791dc0ea9c413ca00bd3a783ab1eeee89a9aeb0204a09ec1c` |
+
+Fresh source-host evidence: **92 passing distinct test methods** (27 driver, 37 filesystem, 16 process, 12 selfcheck), Linux x86_64 / Python 3.12.16; eight Python 3.9 syntax parses. This is synthetic source verification only. It does not establish Mac behavior, Apple provenance, actual launch dispatch, a runtime matrix or a formal acceptance gate. Process/selfcheck source/tests, fixed query arrays, environments, paths, comparison pins and budgets remain unchanged.
+
+## Local continuation — same session, source handoff first
+
+1. Verify this source handoff, current remote pins and the same approved Mac session. Preserve existing P01 and C01 decision references. Reuse genuine prior installation/provenance observations where still applicable; do not request those approvals again or invent identity/evidence.
+2. Before deployment, apply the corrected installed-entrypoint rule to exactly the two fixed names. Independently verify the launcher/interpreter/stdlib, `/usr/bin/env` and selected Git provenance, actual paths/versions/hashes and current identities. Ordinary files retain the single-link rule. No installation, fallback or extra command roster is implied.
+3. Recheck absent deployment leaf, existing canonical parent, no-follow ancestry, named/held identities and separation from protected P01 roles. Only then create the fresh 0700 directory and the five exact 0600 single-link release files. Their total is 134,210 bytes; the complete deployment-input ceiling stays 2 MiB including later admission/approval records. Do not create an unfinished admission record, stage elsewhere, overwrite, adopt or select another directory.
+4. Use the exact `verify-deployment` argv/cwd/stdin/replacement environment from [LOCAL_DEPLOYMENT.md section 3](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R01_SYSTEM_ENTRYPOINTS_2026-12-04/LOCAL_DEPLOYMENT.md#3-observe-the-deployed-release-and-runtime). Expected version is 1.0.1 and the external manifest pin above. The operation creates no fixtures or inventory evidence. Compare its actual observations with independent installation evidence.
+5. Complete the revised admission template using actual facts, including both identity objects, before exclusive creation of LOCAL_ADMISSION.json and APPROVED_SCOPE.txt. Recheck paths/leaf absence, enforce 65,536/32,768-byte limits and 0600 regular/single-link shapes, then independently pin completed admission. No actual admission digest is supplied by Primary.
+6. Use the exact `run-p01` command from [section 5](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R01_SYSTEM_ENTRYPOINTS_2026-12-04/LOCAL_DEPLOYMENT.md#5-run-the-unchanged-bounded-verificationinventory-sequence), substituting only the actual admission digest. It performs the unchanged fixed selfcheck under the deployment's `verification` subtree (525,500-byte reservation; 4 MiB cap) and proceeds to P01 only on Passed. Preserve effects after any failure/interruption; no retry or cleanup is authorized.
+7. If all facility prerequisites pass, perform only original P01 location/Git/host groups plus C01's already-approved bounded administrative reads. The evidence sink remains **/Users/ah/GitHub/hybridclr/d5b-qualification-inventory-20261204-p01**, absent/separate before exclusive creation, with **32 MiB total**, including metadata and originals. Return factual results through the authorized Local channel and stop.
+
+## Evidence, limits and failure reporting
+
+Fixed arguments, replacement environments, closed stdin and cwd `/` remain unchanged. Git deadlines: 30 seconds; host deadlines: 45 seconds; per stdout/stderr cap: 1 MiB. Cleanup retains actual exit, timeout, truncation, interruption, reaping, pipe and uncertainty outcomes, with up to five additional seconds. Hashes remain bounded to 4 GiB / 64 KiB chunks / 120-second between-read deadline. Blocked syscalls or unavailable scheduling cannot be preempted; point observations do not establish continuous custody or descendant extinction.
+
+Both ioreg raw streams stay in private bounded memory. Retain only permitted metadata and one valid selected UUID after full success. No raw or encoded ioreg stream may reach transcripts or retained files. Preserve normal acquired originals and metadata under the approved private sink only; failed launch supplies no invented original. Sink layout remains the eight P01 records plus needed flat STREAM-* originals, no child directory. Ordinary-stream aggregate cap remains 28 MiB within the total.
+
+Expected final inventory status remains PreliminaryInventoryRecorded_NoProductionQualification or PartialOrBlockedPreliminaryInventory; archive failure may be PartialEvidenceArchive. Report actual blocked/interrupted stage/code, earlier completed facts, attempted writes and cleanup/effect uncertainty. Preserve objects. If safe evidence creation is unavailable, use sanitized status facts through the existing channel without redirecting originals elsewhere. Do not label NotRun or unknown state as Passed.
+
+## Ownership and stop boundary
+
+No Local source repair or additional exception is assigned. Return any material defect to Primary. Do not synchronize checkouts, alter configuration, change tools/paths, create missing parents, retry under a suffix, remove objects, perform custody experiments, enroll a namespace, create a new runner/candidate, grant/claim/dispatch, or execute product operations.
+
+LOCAL_VALIDATION.md and RETURN_TO_WEB.md remain Local-owned and byte-unchanged. **Local result publication remains a separate user decision:** return facts through the authorized Local channel; do not edit or publish those records, inspected repositories or raw evidence in this continuation. This explicit boundary overrides any generic role-template instruction to publish a Local report.
+
+C01-B/P01 remain limited permissions for this named preliminary operation. Production stays CLOSED_NO_LOCAL_EXECUTION; D5BLocalExecution and D5LocalValidation remain NotAuthorized, approvedEnvelopeGitBlob null, independentlyReviewedExecutableAdmission Pending, R03Accepted/H2Passed/ReadyForHumanReviewGate false. Native/Unity/Player remain NotRun and all 18 real Player cells NoCoverage. Earlier source-only acceptance remains at its original scope.
+
+---
+
 # Current handoff — approved C01 facility verification, then bounded P01 inventory
 
 **C01-A and C01-B are explicitly approved; P01's existing approval is preserved.** The approved 20-file capture source has been published and read back exactly. Local may conditionally deploy and verify that source in the same previously approved Mac session, then perform only the bounded P01 inventory if all prerequisites pass. Local result publication and production execution remain separate decisions. **CLOSED_NO_LOCAL_EXECUTION remains in force for production work.** December 4, 2026 (America/Los_Angeles).
