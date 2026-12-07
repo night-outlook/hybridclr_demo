@@ -1,0 +1,2143 @@
+{
+  "addedMethodCount": 6,
+  "addedTestFiles": {
+    "test_archived_cleanup_interruptions.py": {
+      "ArchivedCleanupInterruptionTests.test_sealed_leader_wait_failed_remains_verified_partial": {
+        "astSha256": "4dcf2ec3255764934d1f5dcbb6c1a3213b51aa6ea65c52a0f93875e1961563be",
+        "endLine": 91,
+        "line": 90
+      },
+      "ArchivedCleanupInterruptionTests.test_sealed_leader_wait_interrupted_with_false_flag_is_rejected": {
+        "astSha256": "1cc443f883c8a17b181b893b4419c82d913fb7182ae63b175fcbb46d2d5cbdc6",
+        "endLine": 85,
+        "line": 83
+      },
+      "ArchivedCleanupInterruptionTests.test_sealed_pipe_close_failed_remains_verified_partial": {
+        "astSha256": "cf98ced4dc3e3a9052c979e4ad7207fb76cc709ee6c570e1925763896f95ca2a",
+        "endLine": 88,
+        "line": 87
+      },
+      "ArchivedCleanupInterruptionTests.test_sealed_pipe_close_interrupted_with_false_flag_is_rejected": {
+        "astSha256": "be6ade6474ae90a9a07878c94adc3ac3b6d2800499a2ae1d1d67a682c627b463",
+        "endLine": 81,
+        "line": 79
+      }
+    },
+    "test_cleanup_code_semantics.py": {
+      "ArchivedCleanupCodeTests.test_inv05_leader_interruption_label_cannot_hide_behind_ordinary_signal_state": {
+        "astSha256": "d0661784fd1589358869811748c73ba8ef2aaeb6a9e07ac202a0802cbdd6eea1",
+        "endLine": 28,
+        "line": 27
+      },
+      "ArchivedCleanupCodeTests.test_inv05_process_group_interruption_label_cannot_hide_behind_ordinary_signal_state": {
+        "astSha256": "ff102863529ae2f3fbcd9d8c737ba2765833ba1343afbd1a62f9fbf345ce4d2a",
+        "endLine": 25,
+        "line": 24
+      }
+    }
+  },
+  "containingHandoff": "cb8a718b94457dd03c519d835de831345bd584a5",
+  "currentMirrorPinVerification": [
+    {
+      "bytes": 2867,
+      "gitBlob": "0ecceb4fee365e956ce7205c43664415f257ff2e",
+      "matchesRetrievalPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/ANCHOR_SCHEMA.json",
+      "ref": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+      "sha256": "6df3bc267bedc18e1bc3e58d6b12521c5327e86ae9bd18b87723361e0bdcaad1"
+    },
+    {
+      "bytes": 54191,
+      "gitBlob": "c7b576d78162ac99b6f5e8d4da4fbe5984afca68",
+      "matchesRetrievalPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/LAUNCH_SPEC.json",
+      "ref": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+      "sha256": "fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076"
+    },
+    {
+      "bytes": 8450,
+      "gitBlob": "c50a1b57a8add28c6818c8a8e87a215f3658f683",
+      "matchesRetrievalPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/build_bundle.py",
+      "ref": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+      "sha256": "eb1f3d9795a0be185509ada8ddd9152e8b0457d9a0162d23043d3083a757d67b"
+    },
+    {
+      "bytes": 156028,
+      "gitBlob": "fd28e4eacd3aa8548786c9594b7b34e2bb729265",
+      "matchesRetrievalPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/p01_reconcile_v1.py",
+      "ref": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+      "sha256": "921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8"
+    },
+    {
+      "bytes": 916,
+      "gitBlob": "938528f13992547d298137d4239b18fa3f32cfed",
+      "matchesRetrievalPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/common.py",
+      "ref": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+      "sha256": "9953a4a3456c64e9bff35f72d88ad99bf5289e76d681ca1fac47fc6a773890f4"
+    },
+    {
+      "bytes": 18336,
+      "gitBlob": "2f232a8f7c51cee7d34e39008f94e425496b6432",
+      "matchesRetrievalPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/entry.py",
+      "ref": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+      "sha256": "56a402bb5afebd1329c5eb26c250d0fea6fdbf8cea7fcfc5fbf94b8e891fe680"
+    },
+    {
+      "bytes": 16732,
+      "gitBlob": "e72409c295200a4a7692d1c8cda7c0189a0fdf03",
+      "matchesRetrievalPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/filesystem.py",
+      "ref": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+      "sha256": "700c4890b5b71c769e42d8834fb3da848badddae66ce35a25c40ae241354519d"
+    },
+    {
+      "bytes": 43362,
+      "gitBlob": "6ff1b77e5213c5cf4e9db6472795ec78ccf68f4a",
+      "matchesRetrievalPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/identity.py",
+      "ref": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+      "sha256": "75e28a1e3ad5e7b4c2750819a025e6e03349a8be804f02899e7667133d17c436"
+    },
+    {
+      "bytes": 66453,
+      "gitBlob": "80f6e54803ba9e3870e64c1d3f147ad4a6dc15e2",
+      "matchesRetrievalPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/inventory.py",
+      "ref": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+      "sha256": "2451fd9011ea1452a120eea0bbae5a63e6a4a0e369ef543bd2ab43df45fd868e"
+    },
+    {
+      "bytes": 16518,
+      "gitBlob": "e4c3493a30dd111660c3481fd1b6fa5a5eed5172",
+      "matchesRetrievalPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/identity_fixtures.py",
+      "ref": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+      "sha256": "7112c783ce4cd1526bf27d181e06f4dc51bed17294b1b5a239eeb29b44213dd1"
+    },
+    {
+      "bytes": 20559,
+      "gitBlob": "5f477f50f54f4b45cad8aa659165c8dd5c063a7a",
+      "matchesRetrievalPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/inventory_fixtures.py",
+      "ref": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+      "sha256": "08dff3753d42ec397f71557996745afde16b9adc3013eba2473b60c13a846fb8"
+    },
+    {
+      "bytes": 474,
+      "gitBlob": "bbecb8be4f6e943b743f2ca58a10dea305694499",
+      "matchesRetrievalPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/support.py",
+      "ref": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+      "sha256": "c524e38bfc970dc72c11e64419e2511157255c6191c65e5b970bd9964c6839c6"
+    },
+    {
+      "bytes": 5015,
+      "gitBlob": "042ca8c70439326865949bfa6fc33e63499ce206",
+      "matchesRetrievalPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_archived_cleanup_interruptions.py",
+      "ref": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+      "sha256": "ce28668852a7e06b8220a4851f413b2e6d500ab206f5058b8c2d6aa39c4903be"
+    },
+    {
+      "bytes": 2016,
+      "gitBlob": "cd40320dbed1d8c348a6b136d03883b299d8ed91",
+      "matchesRetrievalPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_archived_interruption.py",
+      "ref": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+      "sha256": "0ac59f60a8982677a10fd0b30581fee69ebfb2307f29f8033c392fb6ff74c385"
+    },
+    {
+      "bytes": 1402,
+      "gitBlob": "c702505304c8e916d1bf9a4dbcc9dc62c35a6366",
+      "matchesRetrievalPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_cleanup_code_semantics.py",
+      "ref": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+      "sha256": "744a1f06314e7e07d9e0a0ec7b20e84d01be5d2512b1e49e0eae45d1f59fa12c"
+    },
+    {
+      "bytes": 37175,
+      "gitBlob": "0c3e18be3763e34f7d60edcd7bc26290d42a7200",
+      "matchesRetrievalPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_entry.py",
+      "ref": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+      "sha256": "2aba510cb86c81efa1f34de1033af118a628816ce7525f2d112d0465ef01ed7b"
+    },
+    {
+      "bytes": 45913,
+      "gitBlob": "27ba17f8cb499d7b9005f673d148eb71fa87f820",
+      "matchesRetrievalPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_filesystem.py",
+      "ref": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+      "sha256": "d3c12e15dc5eab24e51639a15f5aef709053d82379edd14009cc9305938c69c6"
+    },
+    {
+      "bytes": 25704,
+      "gitBlob": "15246b1a03f83ab242523717db11e7b5fecc0804",
+      "matchesRetrievalPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_identity.py",
+      "ref": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+      "sha256": "c3a10e9e8d824640caa57f03b31f5037460794a05d1b8e6121d5e3ff77a5534a"
+    },
+    {
+      "bytes": 50293,
+      "gitBlob": "26bd2eb094cc42de843e07ecfb6365b88f9eca0e",
+      "matchesRetrievalPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_inventory.py",
+      "ref": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+      "sha256": "1a5e447321cb743b09f1c16667a159d60077eadf14a60674714dab1eb83f1a78"
+    }
+  ],
+  "currentSource": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+  "currentTree": "a02649b158112e78877a3b04849df0e6757ece5a",
+  "currentVsIncomingInputs": [
+    {
+      "matchesIncomingPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/CANDIDATE_SCOPE.json",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/DESIGN_DELTA.md",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/PLAN.md",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/REGRESSION_MAP.json",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/REMOTE_STATE.json",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/SOURCE_INPUTS.json",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": false,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/ANCHOR_SCHEMA.json",
+      "unchanged": false
+    },
+    {
+      "matchesIncomingPin": false,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/LAUNCH_SPEC.json",
+      "unchanged": false
+    },
+    {
+      "matchesIncomingPin": false,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/build_bundle.py",
+      "unchanged": false
+    },
+    {
+      "matchesIncomingPin": false,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/p01_reconcile_v1.py",
+      "unchanged": false
+    },
+    {
+      "matchesIncomingPin": false,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/common.py",
+      "unchanged": false
+    },
+    {
+      "matchesIncomingPin": false,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/entry.py",
+      "unchanged": false
+    },
+    {
+      "matchesIncomingPin": false,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/inventory.py",
+      "unchanged": false
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_archived_interruption.py",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_entry.py",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_inventory.py",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/filesystem.py",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/inventory_fixtures.py",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_filesystem.py",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/CANDIDATE_SCOPE.json",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/DESIGN_DELTA.md",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/PLAN.md",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/REGRESSION_MAP.json",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/REMOTE_STATE.json",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/SOURCE_INPUTS.json",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/CANDIDATE_SCOPE.json",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/DESIGN.md",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/OUTPUT_FORMAT.md",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/PLAN.md",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/REMOTE_STATE.json",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/SOURCE_INPUTS.json",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/identity.py",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/identity_fixtures.py",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/support.py",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_identity.py",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_v1.py",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_fs.py",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_process.py",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_selfcheck.py",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/resume/p01_resume_r04.py",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/RELEASE_MANIFEST.json",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/ASSESSMENT.md",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/RECONCILE_EXISTING.md",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/EVIDENCE_REQUEST.json",
+      "unchanged": true
+    },
+    {
+      "matchesIncomingPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/FUTURE_SCOPE_DECISIONS.md",
+      "unchanged": true
+    }
+  ],
+  "decodedPayloadsAsData": [
+    {
+      "argumentBytes": 51761,
+      "matchesStandalone": true,
+      "singleCompleteCompressedStream": true,
+      "source": "incoming",
+      "sourcePin": {
+        "bytes": 155455,
+        "gitBlob": "1305b985840e7912e10a9a94a9700e1316afe800",
+        "sha256": "afd0648745539182deec3754629f85ebff9d5dbb89597605be1c333731392f38"
+      }
+    },
+    {
+      "argumentBytes": 51953,
+      "matchesStandalone": true,
+      "singleCompleteCompressedStream": true,
+      "source": "candidate",
+      "sourcePin": {
+        "bytes": 156028,
+        "gitBlob": "fd28e4eacd3aa8548786c9594b7b34e2bb729265",
+        "sha256": "921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8"
+      }
+    }
+  ],
+  "filesystemIdentity": [
+    {
+      "byteIdentical": true,
+      "bytes": 16732,
+      "gitBlob": "e72409c295200a4a7692d1c8cda7c0189a0fdf03",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/filesystem.py",
+      "sha256": "700c4890b5b71c769e42d8834fb3da848badddae66ce35a25c40ae241354519d"
+    },
+    {
+      "byteIdentical": true,
+      "bytes": 43362,
+      "gitBlob": "6ff1b77e5213c5cf4e9db6472795ec78ccf68f4a",
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/identity.py",
+      "sha256": "75e28a1e3ad5e7b4c2750819a025e6e03349a8be804f02899e7667133d17c436"
+    }
+  ],
+  "incomingHandoff": "04da2f9aec00e122dc4f59a638b6d9a05bbf929e",
+  "incomingMirrorPinVerification": [
+    {
+      "bytes": 4011,
+      "gitBlob": "28bb0f8fefa56c776c81a579b1e26f1d10366dda",
+      "matchesInputPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/CANDIDATE_SCOPE.json",
+      "sha256": "1a09ba29d4115a5f4fe8cb2167ed1e914cf723b1eec69d65898f3f4ff5132927"
+    },
+    {
+      "bytes": 8899,
+      "gitBlob": "d00a7cac40c6eff9ad93e46cb1ba7c72741ecf10",
+      "matchesInputPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/DESIGN_DELTA.md",
+      "sha256": "fed35c09e2dff40c5c962e1dc34927ac50b76c9f87dbce3e16613a4a69c1a728"
+    },
+    {
+      "bytes": 3422,
+      "gitBlob": "e3dc251e2ee72ef09db48ecb43ec14213df5c310",
+      "matchesInputPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/PLAN.md",
+      "sha256": "272911b752ce523a606e54f5694ce8060c43287f99c18706aa29a09da79f41e0"
+    },
+    {
+      "bytes": 3648,
+      "gitBlob": "fed75b05b57f176f199a76a6bb3f3fce5b9c0770",
+      "matchesInputPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/REGRESSION_MAP.json",
+      "sha256": "8c45c744a81c5e7d9ab4b4ba216a026de07d4326e58b9c4f5790a3f051089e1f"
+    },
+    {
+      "bytes": 4213,
+      "gitBlob": "f2e97c06ab52aad26f16bd5383f19799fc072873",
+      "matchesInputPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/REMOTE_STATE.json",
+      "sha256": "a9fb0bb8eba7fe831eb286f9b47ad843ceade38697ae55533e8589eff2b00233"
+    },
+    {
+      "bytes": 12187,
+      "gitBlob": "ab0213ee60aeb481fa13019d946658903fe18635",
+      "matchesInputPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/SOURCE_INPUTS.json",
+      "sha256": "3dae591b3fc8ad24877bef74bb160058b2a657758c6862cc581857f07d2d6772"
+    },
+    {
+      "bytes": 2867,
+      "gitBlob": "ee776313ef29ef906023f6345904cd90a05b0e84",
+      "matchesInputPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/ANCHOR_SCHEMA.json",
+      "sha256": "41181d8d3666491897686bb26bd7c5bcd013ce02770f4669e65c067cd36a7b29"
+    },
+    {
+      "bytes": 53999,
+      "gitBlob": "173b805cf5243021f02ab2ecfb8a59c223bef9ac",
+      "matchesInputPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/LAUNCH_SPEC.json",
+      "sha256": "d27dff6331bac0e2f157620e3a56907f67949da9f7bfc8332a90d065624562b7"
+    },
+    {
+      "bytes": 8450,
+      "gitBlob": "68474f5ad45213980031db8e1245ee9b3ca28d1a",
+      "matchesInputPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/build_bundle.py",
+      "sha256": "64da9fbffcd5e9a87d4bf3ee2ecf200e5909aee803774fe5b891dfe76ac70c23"
+    },
+    {
+      "bytes": 155455,
+      "gitBlob": "1305b985840e7912e10a9a94a9700e1316afe800",
+      "matchesInputPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/p01_reconcile_v1.py",
+      "sha256": "afd0648745539182deec3754629f85ebff9d5dbb89597605be1c333731392f38"
+    },
+    {
+      "bytes": 916,
+      "gitBlob": "0de18ffe978caa303ca9a1e94993e4b2d642b5ba",
+      "matchesInputPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/common.py",
+      "sha256": "55fb620475f3341dd6bc7214b583b4ca1bebc6a56c08fa392501f522f95197fd"
+    },
+    {
+      "bytes": 18336,
+      "gitBlob": "57e838275e7be3e9bdeab3daaa7044dfba8d2b83",
+      "matchesInputPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/entry.py",
+      "sha256": "ba9e4a6faabf0256a723d18e22541b7a36f80b6be4ea80f4f56a119901967d22"
+    },
+    {
+      "bytes": 65979,
+      "gitBlob": "32d48343f85e9c1890729004e56c65d2f13c028a",
+      "matchesInputPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/inventory.py",
+      "sha256": "78096c1ede1a0fa815dec613b47336935e6847ae955348fa4a6bfa7d654c032b"
+    },
+    {
+      "bytes": 2016,
+      "gitBlob": "cd40320dbed1d8c348a6b136d03883b299d8ed91",
+      "matchesInputPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_archived_interruption.py",
+      "sha256": "0ac59f60a8982677a10fd0b30581fee69ebfb2307f29f8033c392fb6ff74c385"
+    },
+    {
+      "bytes": 37175,
+      "gitBlob": "0c3e18be3763e34f7d60edcd7bc26290d42a7200",
+      "matchesInputPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_entry.py",
+      "sha256": "2aba510cb86c81efa1f34de1033af118a628816ce7525f2d112d0465ef01ed7b"
+    },
+    {
+      "bytes": 50293,
+      "gitBlob": "26bd2eb094cc42de843e07ecfb6365b88f9eca0e",
+      "matchesInputPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_inventory.py",
+      "sha256": "1a5e447321cb743b09f1c16667a159d60077eadf14a60674714dab1eb83f1a78"
+    },
+    {
+      "bytes": 16732,
+      "gitBlob": "e72409c295200a4a7692d1c8cda7c0189a0fdf03",
+      "matchesInputPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/filesystem.py",
+      "sha256": "700c4890b5b71c769e42d8834fb3da848badddae66ce35a25c40ae241354519d"
+    },
+    {
+      "bytes": 20559,
+      "gitBlob": "5f477f50f54f4b45cad8aa659165c8dd5c063a7a",
+      "matchesInputPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/inventory_fixtures.py",
+      "sha256": "08dff3753d42ec397f71557996745afde16b9adc3013eba2473b60c13a846fb8"
+    },
+    {
+      "bytes": 45913,
+      "gitBlob": "27ba17f8cb499d7b9005f673d148eb71fa87f820",
+      "matchesInputPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_filesystem.py",
+      "sha256": "d3c12e15dc5eab24e51639a15f5aef709053d82379edd14009cc9305938c69c6"
+    },
+    {
+      "bytes": 4490,
+      "gitBlob": "afa194d7eb8cfeb61537ad3e2051ed54efc1421f",
+      "matchesInputPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/CANDIDATE_SCOPE.json",
+      "sha256": "c42e45d7d9435d812d602fa472c958c250ebbc0449a542e921a1e4664b7c0f79"
+    },
+    {
+      "bytes": 10471,
+      "gitBlob": "26408fe9de643849a921c53b8115e28b0c6b43ad",
+      "matchesInputPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/DESIGN_DELTA.md",
+      "sha256": "dfbe5839a20e8ec52dd197119afaccf77b6e11a2ced7f965674de6059c52e21d"
+    },
+    {
+      "bytes": 2825,
+      "gitBlob": "13a1f180b6e36c04644596a2364485ce43e2142d",
+      "matchesInputPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/PLAN.md",
+      "sha256": "a81d903bd239b37bd0bb6994bc2ce627b7d2e292f392ebfa2caa563aa5230dcf"
+    },
+    {
+      "bytes": 12147,
+      "gitBlob": "99e8d90c59fa182236805bb269f6f3b611edc9d5",
+      "matchesInputPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/REGRESSION_MAP.json",
+      "sha256": "440ba41bbe9941e56db44b3d6042efaa84af9e6238bb0cd567ac5ffff0199be3"
+    },
+    {
+      "bytes": 3347,
+      "gitBlob": "7efdeda1c60cfbeef9cc5e6077b5f94321ac9c04",
+      "matchesInputPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/REMOTE_STATE.json",
+      "sha256": "d7069a8824858f78d36de06144e0701e12731b81464cdecb1e7c0c48a4940f6d"
+    },
+    {
+      "bytes": 13155,
+      "gitBlob": "ab09944238ef565722be60a8f8ef1adfa195102d",
+      "matchesInputPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/SOURCE_INPUTS.json",
+      "sha256": "6c3908209500ec2268815bf4e0c0c80ad496d8fe30f16e41ed9a467fc556e56f"
+    },
+    {
+      "bytes": 3613,
+      "gitBlob": "bb8fb9df22ff3f24994ec4e0bdffe128c47997c6",
+      "matchesInputPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/CANDIDATE_SCOPE.json",
+      "sha256": "8b69e04446933b3d8490b3f23c1e8755f002dd0dbccdc4b4ced61b16c74ecf26"
+    },
+    {
+      "bytes": 14432,
+      "gitBlob": "f817ca9899ed41e6588951d71920be561b00b5f4",
+      "matchesInputPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/DESIGN.md",
+      "sha256": "4a5b37c507c7ae8fff6edec865a7dd615d2fb964925fcf69e6caae84cb26d9cc"
+    },
+    {
+      "bytes": 3590,
+      "gitBlob": "23823b0af3318d2dcdb6771c1e9ca6a2bc90a64d",
+      "matchesInputPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/OUTPUT_FORMAT.md",
+      "sha256": "656d313e11dba20a3630a377eecde32fe270dffee8b0c506883815d5108db7d9"
+    },
+    {
+      "bytes": 2441,
+      "gitBlob": "155eebd8d473b3734534804a708b224d8f41b19b",
+      "matchesInputPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/PLAN.md",
+      "sha256": "367f3a49b721ebcba51d83a749cd520d545063c9edf3a0aba91b79a238742589"
+    },
+    {
+      "bytes": 4176,
+      "gitBlob": "0e0a0604729e5124b1ba6216bdc58c76913643e6",
+      "matchesInputPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/REMOTE_STATE.json",
+      "sha256": "320f1c3226684afd5e853f281e7e8687f89f56f4d5f7ff424ce3c3875cf2798f"
+    },
+    {
+      "bytes": 3535,
+      "gitBlob": "e14ca4e1873d47bbde51c8ee1d57f57fb59777bb",
+      "matchesInputPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/SOURCE_INPUTS.json",
+      "sha256": "fa7c6814899ea2153e76ba023a8ac8a8e0e4038c1bb66c8e285ddb18321ca462"
+    },
+    {
+      "bytes": 43362,
+      "gitBlob": "6ff1b77e5213c5cf4e9db6472795ec78ccf68f4a",
+      "matchesInputPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/identity.py",
+      "sha256": "75e28a1e3ad5e7b4c2750819a025e6e03349a8be804f02899e7667133d17c436"
+    },
+    {
+      "bytes": 16518,
+      "gitBlob": "e4c3493a30dd111660c3481fd1b6fa5a5eed5172",
+      "matchesInputPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/identity_fixtures.py",
+      "sha256": "7112c783ce4cd1526bf27d181e06f4dc51bed17294b1b5a239eeb29b44213dd1"
+    },
+    {
+      "bytes": 474,
+      "gitBlob": "bbecb8be4f6e943b743f2ca58a10dea305694499",
+      "matchesInputPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/support.py",
+      "sha256": "c524e38bfc970dc72c11e64419e2511157255c6191c65e5b970bd9964c6839c6"
+    },
+    {
+      "bytes": 25704,
+      "gitBlob": "15246b1a03f83ab242523717db11e7b5fecc0804",
+      "matchesInputPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_identity.py",
+      "sha256": "c3a10e9e8d824640caa57f03b31f5037460794a05d1b8e6121d5e3ff77a5534a"
+    },
+    {
+      "bytes": 51565,
+      "gitBlob": "54e89654f284dea376a84537f0648587e621bf40",
+      "matchesInputPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_v1.py",
+      "sha256": "b05da9035f9ea2a5d9ffecaacf008b9783cb8951ea5c808e37a752f9eb1e9f96"
+    },
+    {
+      "bytes": 39914,
+      "gitBlob": "4510d88d9a24c1a7f4c96d00bcbfdbe63cdeeafe",
+      "matchesInputPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_fs.py",
+      "sha256": "34bd17cac8122ebdabd8ba7cf2772f741c0180143f6598f72b70e942afa7098a"
+    },
+    {
+      "bytes": 15441,
+      "gitBlob": "17b4bc9d4f6f3e7f5f1c8784fa45cada32898892",
+      "matchesInputPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_process.py",
+      "sha256": "e651ddab5876033e61b2b605f011686acd467481ecaa6e0b2f2bfd6dad7a5683"
+    },
+    {
+      "bytes": 25790,
+      "gitBlob": "663454fb736997ce056b5cf701635209a57cc405",
+      "matchesInputPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_selfcheck.py",
+      "sha256": "78b9417467c4213bf46003386b9f9482238e3b3524ceb237e7b33b71fbbe426d"
+    },
+    {
+      "bytes": 54069,
+      "gitBlob": "2a57d9fc4a28a4b78181b96b542badf1b365112a",
+      "matchesInputPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/resume/p01_resume_r04.py",
+      "sha256": "de1ff0932dbc70cdad7f6f1b0ff9ffd15f41bec86aae57d072bf8b0d7baa8cda"
+    },
+    {
+      "bytes": 1500,
+      "gitBlob": "0227b5228f1d33caa4040ced3d60215b7506d18d",
+      "matchesInputPin": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/RELEASE_MANIFEST.json",
+      "sha256": "438bc81239034cc791dc0ea9c413ca00bd3a783ab1eeee89a9aeb0204a09ec1c"
+    },
+    {
+      "bytes": 10562,
+      "gitBlob": "6cb4e6592f814af54691ef98ec3aaad24c40b3f6",
+      "matchesInputPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/ASSESSMENT.md",
+      "sha256": "379cfc836d8b3e8180de6c30304d46d50237f950e2db37dc2db14ad868414af4"
+    },
+    {
+      "bytes": 9277,
+      "gitBlob": "769f24afdceaeb22125c3a814c808b4df0e3a5bd",
+      "matchesInputPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/RECONCILE_EXISTING.md",
+      "sha256": "0ae0071114ee2712eaf40dd2645016e718fbf1ad7530c7a52729a39456f2bb4c"
+    },
+    {
+      "bytes": 5450,
+      "gitBlob": "de54cdd4d685fb70ae77b1867a104d120a3ffc4d",
+      "matchesInputPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/EVIDENCE_REQUEST.json",
+      "sha256": "ecadef8e2a3ae010aff1edb21872a8a83898611e85303c37205851be54dc273f"
+    },
+    {
+      "bytes": 5268,
+      "gitBlob": "a0b48e8a51c699abd73f0bae869256a167838bd3",
+      "matchesInputPin": true,
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/FUTURE_SCOPE_DECISIONS.md",
+      "sha256": "e899d56f03c1165caba2c6efe4c91d6c5d111132807d73ed6968948eaf71c0a6"
+    }
+  ],
+  "inertLaunchRegeneration": {
+    "allLaunchContractFieldsPreservedExceptRequestPayloadPinsAndArgumentByteCount": true,
+    "completeSerializedLaunchSpecBytesMatch": true,
+    "literalMatchesBuilderConstantsAndComputedTransport": true,
+    "specification": {
+      "bytes": 54191,
+      "gitBlob": "c7b576d78162ac99b6f5e8d4da4fbe5984afca68",
+      "sha256": "fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076"
+    }
+  },
+  "inertStandaloneRegeneration": {
+    "allowlistedLiteralCount": 357,
+    "bytesMatch": true,
+    "publicAllowlistAdditions": [
+      "InventoryArchivedCleanupInterrupted",
+      "LeaderSignalInterrupted",
+      "ProcessGroupSignalInterrupted"
+    ],
+    "publicAllowlistRemovals": [],
+    "source": {
+      "bytes": 156028,
+      "gitBlob": "fd28e4eacd3aa8548786c9594b7b34e2bb729265",
+      "sha256": "921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8"
+    }
+  },
+  "inventoryDelta": {
+    "allPriorASTPreservedAfterRemovingNewNeed": true,
+    "exactlyOneSixLineInsertion": true,
+    "predicateASTSha256": "41f0bccf7177c74d0666956892054a1dde24f72a921fc70f5882d6277aaf7941",
+    "predicateEndLine": 289,
+    "predicateStartLine": 287
+  },
+  "launchCodeExecuted": false,
+  "launchLiteralPreservation": {
+    "candidateLiteralSha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc",
+    "closedTerminalBoundaryReopened": false,
+    "exactTextEqualAfterThreePayloadPinAssignmentsAndVersionRequestNormalization": true,
+    "priorLiteralSha256": "12056af4199bc5faa25d51219ec3c3f0b6f6a2a1c93833b8255da2754863705f",
+    "sourceDataAssignmentsNormalized": [
+      "_packed",
+      "_expected_bytes",
+      "_expected_sha256"
+    ]
+  },
+  "metadataOnlyFiles": [
+    {
+      "current": {
+        "bytes": 8450,
+        "gitBlob": "c50a1b57a8add28c6818c8a8e87a215f3658f683",
+        "sha256": "eb1f3d9795a0be185509ada8ddd9152e8b0457d9a0162d23043d3083a757d67b"
+      },
+      "equalAfterOnlyVersionRequestNormalization": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/build_bundle.py",
+      "prior": {
+        "bytes": 8450,
+        "gitBlob": "68474f5ad45213980031db8e1245ee9b3ca28d1a",
+        "sha256": "64da9fbffcd5e9a87d4bf3ee2ecf200e5909aee803774fe5b891dfe76ac70c23"
+      },
+      "requestOccurrences": 2,
+      "versionOccurrences": 1
+    },
+    {
+      "current": {
+        "bytes": 18336,
+        "gitBlob": "2f232a8f7c51cee7d34e39008f94e425496b6432",
+        "sha256": "56a402bb5afebd1329c5eb26c250d0fea6fdbf8cea7fcfc5fbf94b8e891fe680"
+      },
+      "equalAfterOnlyVersionRequestNormalization": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/entry.py",
+      "prior": {
+        "bytes": 18336,
+        "gitBlob": "57e838275e7be3e9bdeab3daaa7044dfba8d2b83",
+        "sha256": "ba9e4a6faabf0256a723d18e22541b7a36f80b6be4ea80f4f56a119901967d22"
+      },
+      "requestOccurrences": 1,
+      "versionOccurrences": 1
+    },
+    {
+      "current": {
+        "bytes": 916,
+        "gitBlob": "938528f13992547d298137d4239b18fa3f32cfed",
+        "sha256": "9953a4a3456c64e9bff35f72d88ad99bf5289e76d681ca1fac47fc6a773890f4"
+      },
+      "equalAfterOnlyVersionRequestNormalization": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/common.py",
+      "prior": {
+        "bytes": 916,
+        "gitBlob": "0de18ffe978caa303ca9a1e94993e4b2d642b5ba",
+        "sha256": "55fb620475f3341dd6bc7214b583b4ca1bebc6a56c08fa392501f522f95197fd"
+      },
+      "requestOccurrences": 0,
+      "versionOccurrences": 1
+    },
+    {
+      "current": {
+        "bytes": 2867,
+        "gitBlob": "0ecceb4fee365e956ce7205c43664415f257ff2e",
+        "sha256": "6df3bc267bedc18e1bc3e58d6b12521c5327e86ae9bd18b87723361e0bdcaad1"
+      },
+      "equalAfterOnlyVersionRequestNormalization": true,
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/ANCHOR_SCHEMA.json",
+      "prior": {
+        "bytes": 2867,
+        "gitBlob": "ee776313ef29ef906023f6345904cd90a05b0e84",
+        "sha256": "41181d8d3666491897686bb26bd7c5bcd013ce02770f4669e65c067cd36a7b29"
+      },
+      "requestOccurrences": 1,
+      "versionOccurrences": 0
+    }
+  ],
+  "priorMethodCount": 228,
+  "priorTestFiles": [
+    {
+      "allMethodASTsIdentical": true,
+      "byteIdentical": true,
+      "bytes": 16518,
+      "gitBlob": "e4c3493a30dd111660c3481fd1b6fa5a5eed5172",
+      "methodCount": 0,
+      "methods": {},
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/identity_fixtures.py",
+      "sha256": "7112c783ce4cd1526bf27d181e06f4dc51bed17294b1b5a239eeb29b44213dd1"
+    },
+    {
+      "allMethodASTsIdentical": true,
+      "byteIdentical": true,
+      "bytes": 20559,
+      "gitBlob": "5f477f50f54f4b45cad8aa659165c8dd5c063a7a",
+      "methodCount": 0,
+      "methods": {},
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/inventory_fixtures.py",
+      "sha256": "08dff3753d42ec397f71557996745afde16b9adc3013eba2473b60c13a846fb8"
+    },
+    {
+      "allMethodASTsIdentical": true,
+      "byteIdentical": true,
+      "bytes": 474,
+      "gitBlob": "bbecb8be4f6e943b743f2ca58a10dea305694499",
+      "methodCount": 0,
+      "methods": {},
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/support.py",
+      "sha256": "c524e38bfc970dc72c11e64419e2511157255c6191c65e5b970bd9964c6839c6"
+    },
+    {
+      "allMethodASTsIdentical": true,
+      "byteIdentical": true,
+      "bytes": 2016,
+      "gitBlob": "cd40320dbed1d8c348a6b136d03883b299d8ed91",
+      "methodCount": 2,
+      "methods": {
+        "ArchivedInterruptionCompositionTests.test_inv05_archived_interrupted_complete_streams_rejected_by_standalone": {
+          "astSha256": "b792aa73216c22e9479c217a6a3092cf56f6ddbbc6b9274d1227512df127e6c6",
+          "endLine": 39,
+          "line": 37
+        },
+        "ArchivedInterruptionCompositionTests.test_inv05_archived_interrupted_prefix_rejected_by_standalone": {
+          "astSha256": "92f0bd9ca5c50bb9debc79753ddc98b0ccb3b9aacf33f19fbde29c9cd39e1490",
+          "endLine": 35,
+          "line": 33
+        }
+      },
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_archived_interruption.py",
+      "sha256": "0ac59f60a8982677a10fd0b30581fee69ebfb2307f29f8033c392fb6ff74c385"
+    },
+    {
+      "allMethodASTsIdentical": true,
+      "byteIdentical": true,
+      "bytes": 37175,
+      "gitBlob": "0c3e18be3763e34f7d60edcd7bc26290d42a7200",
+      "methodCount": 48,
+      "methods": {
+        "ArtifactTests.test_bootstrap_import_failure_emits_fixed_result_without_json_dependency": {
+          "astSha256": "4301cc2d111168530323e4faceb4685a1f21c18309eccc1956bd0208e5ff2641",
+          "endLine": 418,
+          "line": 405
+        },
+        "ArtifactTests.test_bundle_and_literal_launch_source_match_parts": {
+          "astSha256": "d66ce799790c9c6cf98e7ff05b0f687ba700b30d6a5b4d89c9a1ed92c09ca65b",
+          "endLine": 392,
+          "line": 374
+        },
+        "ArtifactTests.test_literal_source_digest_failure_stops_before_reader": {
+          "astSha256": "6eeea4ef93bf9ece29bf8e90ade0a26330f1450fa0dfd2f3ff5cefef39d2a116",
+          "endLine": 403,
+          "line": 394
+        },
+        "ArtifactTests.test_out01_exception_after_reader_flush_never_appends_second_record": {
+          "astSha256": "ccf94e71762b8bc37371c33f081b7746013231066bcef0f7d2135b1f13d3939a",
+          "endLine": 484,
+          "line": 483
+        },
+        "ArtifactTests.test_out01_interrupt_after_reader_flush_never_appends_second_record": {
+          "astSha256": "da4cdea9351c5223b54ab313d0909f4262491ea02ad31669ee71387d217ebdf1",
+          "endLine": 481,
+          "line": 480
+        },
+        "ArtifactTests.test_out01_interrupt_after_transport_flush_never_appends_second_record": {
+          "astSha256": "d245fc27c41f0164b39307535991db131321314cd54818e1c8d3a5cc706e5ecb",
+          "endLine": 487,
+          "line": 486
+        },
+        "ArtifactTests.test_out01_late_fallback_failure_from_handler_has_controlled_exit": {
+          "astSha256": "299eafebc44c72148cddba53c4d275276929cb8ea6cc5db006dd1c483f8f5ffd",
+          "endLine": 552,
+          "line": 511
+        },
+        "ArtifactTests.test_out01_preoutput_source_failure_still_emits_one_sanitized_record": {
+          "astSha256": "fd3bda3656a4ad4c1e358ef48cc6a12d2edc5b6432c66928cf3c9bbfd7b18db0",
+          "endLine": 508,
+          "line": 489
+        },
+        "ArtifactTests.test_out01_terminal_fallback_preserves_normal_process_exit": {
+          "astSha256": "3a544fc4dba8320561092404b843c24f9b54be7c15f2a1c8dcba48af3bdff079",
+          "endLine": 658,
+          "line": 655
+        },
+        "ArtifactTests.test_out01_terminal_fallback_rethrow_exception_has_clean_process_result": {
+          "astSha256": "1edfbecddd8062551813076576b6fcd3121a1d91b9add6cd2819bc35b1a3ca85",
+          "endLine": 647,
+          "line": 646
+        },
+        "ArtifactTests.test_out01_terminal_fallback_rethrow_interrupt_has_clean_process_result": {
+          "astSha256": "08a4bbf44038076bee26d1098026da800ead09e29c384540b59a6322e1ea1648",
+          "endLine": 644,
+          "line": 643
+        },
+        "ArtifactTests.test_out01_terminal_fallback_rethrow_private_exit_has_clean_process_result": {
+          "astSha256": "1915566eadbf6248e327c901f0372207a14372fdd8f77390068e6b0991eb99e8",
+          "endLine": 650,
+          "line": 649
+        },
+        "ArtifactTests.test_out01_terminal_interrupted_fallback_rethrow_has_clean_process_result": {
+          "astSha256": "3d79896f50a641d49f32353e8a2bf7a46fbdbe69a306cb6011b723610842222b",
+          "endLine": 653,
+          "line": 652
+        },
+        "ArtifactTests.test_out01_terminal_reader_exit_rethrow_is_protected": {
+          "astSha256": "2400d2901ebd030678d83e604eb43cfe74cee5e1ab9336a9c14531cd9c29f5f0",
+          "endLine": 671,
+          "line": 665
+        },
+        "ArtifactTests.test_out01_terminal_status_admission_is_protected": {
+          "astSha256": "827e7dadee3b918c58b22ad33a39d37eb63b9c182066af0dc21537761db87e89",
+          "endLine": 663,
+          "line": 660
+        },
+        "ArtifactTests.test_output_interruption_never_appends_second_json_record": {
+          "astSha256": "1be5d5d69f83fc387b5c6d2b7c70507fef523354ab13fc0615694e5b6be2a54b",
+          "endLine": 441,
+          "line": 420
+        },
+        "CompositionTests.test_actual_isolated_linux_cli_refuses_before_reading_stdin_or_archive": {
+          "astSha256": "309be022f2f550d086f9130823c6c3ad3045acc50abd1740ace02b2faf4058dc",
+          "endLine": 370,
+          "line": 358
+        },
+        "CompositionTests.test_admission_anchor_mismatch_is_not_repaired_from_identity": {
+          "astSha256": "49b6b96b175ca7f21913f0ebf6c026ffd4a9757127e8f0efc59b4fcb15a44320",
+          "endLine": 206,
+          "line": 203
+        },
+        "CompositionTests.test_approval_anchor_mismatch_is_not_repaired_from_index": {
+          "astSha256": "ca1d2409f46fab914da38a541c5999298b99f11b30137460972ad2a2a112d1f8",
+          "endLine": 201,
+          "line": 198
+        },
+        "CompositionTests.test_archive_index_cannot_exceed_original_retained_stream_budget": {
+          "astSha256": "8181697be84792e1ddc3ca36d96fc0ce9738bfeb60d4d5ba3f94430860a4b578",
+          "endLine": 338,
+          "line": 323
+        },
+        "CompositionTests.test_boolean_count_anchor_rejected_before_open": {
+          "astSha256": "f94a297ac94542b88a41211b5837de2cd6786cfe2b910bb9ac0ed0de700e4aeb",
+          "endLine": 212,
+          "line": 208
+        },
+        "CompositionTests.test_captured_git_query_must_bind_capture_identity_admission": {
+          "astSha256": "df8e1370c9392b13600887199a13e5832fed5c9506760b10c06c8990233a4112",
+          "endLine": 145,
+          "line": 135
+        },
+        "CompositionTests.test_command_field_table_preserves_every_value_and_missing_field": {
+          "astSha256": "b62f03d1bbf6116e3ea30ea5c79b697e48088f35bc75da8df35f33579047ed0b",
+          "endLine": 283,
+          "line": 266
+        },
+        "CompositionTests.test_count_and_total_anchor_disagreements": {
+          "astSha256": "80ed0ed97ab9de04f07cf87a208048ece6700f096acd8eebc3bbcf02c98e2d82",
+          "endLine": 196,
+          "line": 190
+        },
+        "CompositionTests.test_field_table_distinguishes_absent_null_empty_and_false": {
+          "astSha256": "364d392f06a277b1f56269dde84e1e679ab8fc193da42c3e1251534d730dc13d",
+          "endLine": 290,
+          "line": 285
+        },
+        "CompositionTests.test_git_selection_must_bind_capture_identity_admission": {
+          "astSha256": "a01dd42302c13cdcc8980536c8cc4b83cf94455a7c2cfe5bbbbada162a4d3e61",
+          "endLine": 133,
+          "line": 130
+        },
+        "CompositionTests.test_index_anchor_mismatch_stops_before_selected_reads": {
+          "astSha256": "924ee0f6cf32d540e973546d62b12fbc626382b89ee1d3998476b00637eb2fb1",
+          "endLine": 173,
+          "line": 167
+        },
+        "CompositionTests.test_index_duplicate_name_rejected": {
+          "astSha256": "03a83c749fe491c412f1630895e5ddc7db2cdd9c465c5892f7fd6a8ec64bdbe7",
+          "endLine": 177,
+          "line": 175
+        },
+        "CompositionTests.test_index_dynamic_path_rejected": {
+          "astSha256": "8d496e1b3d05a2f9fee1291d6d60f178c92f618568181a9524dbebf1f90a88fd",
+          "endLine": 183,
+          "line": 179
+        },
+        "CompositionTests.test_index_missing_metadata_rejected": {
+          "astSha256": "9a4f8fb160a218eaaea4f41b6975e785b5fef27930f14698c92abebec0c66065",
+          "endLine": 188,
+          "line": 185
+        },
+        "CompositionTests.test_late_anchor_eof_is_not_accepted": {
+          "astSha256": "01cab029c1926db45d7b9bebda1e88620fcf77824ef82218229d950eb3a88a9a",
+          "endLine": 311,
+          "line": 304
+        },
+        "CompositionTests.test_late_anchor_select_is_not_followed_by_read": {
+          "astSha256": "db3037e3cefc3a5860b1e4c2c4ee914a377fe35c3574d973a79e408351908751",
+          "endLine": 321,
+          "line": 313
+        },
+        "CompositionTests.test_main_unexpected_exception_does_not_print_input_or_traceback": {
+          "astSha256": "accb3c3cbf1f85ee667a33f57fe2aff42d40c20634f407d80f9934f3ed14ccfa",
+          "endLine": 350,
+          "line": 340
+        },
+        "CompositionTests.test_missing_fixed_record_returns_specific_safe_context": {
+          "astSha256": "0764ecd15d9ac8c6d9d8a5f4c9686236ae2548555b9b7f8aedf72e1646b75c77",
+          "endLine": 248,
+          "line": 237
+        },
+        "CompositionTests.test_no_operation_overrides_in_cli": {
+          "astSha256": "11aca02d810e218b164ed74d8bb024e50ba9e8ed6e436025763be697d7621b50",
+          "endLine": 356,
+          "line": 352
+        },
+        "CompositionTests.test_nullable_anchor_length_does_not_accept_boolean_or_string": {
+          "astSha256": "1fb7ee80168fefd592588ce0e0a937443dd7fb81ac0529362707627e902e6485",
+          "endLine": 235,
+          "line": 230
+        },
+        "CompositionTests.test_only_fixed_records_are_opened_and_all_opens_are_read_only": {
+          "astSha256": "472a5072b21a8d435b2f40d9a7800ec8ce2e4bb9a3b9ad4168721a5e06d7bb0f",
+          "endLine": 114,
+          "line": 102
+        },
+        "CompositionTests.test_output_limit_refuses_without_a_truncated_success": {
+          "astSha256": "064dfb5dd3088a6ba4dd742ae4ffa1b894659eb67b668011fd9250331d37a60b",
+          "endLine": 295,
+          "line": 292
+        },
+        "CompositionTests.test_prior_digest_anchors_do_not_require_invented_separate_lengths": {
+          "astSha256": "d832c109ef050bd81a55bccca3b76b16844afadd36fd1114095b0b42ed0eadc9",
+          "endLine": 228,
+          "line": 220
+        },
+        "CompositionTests.test_projection_does_not_echo_private_values": {
+          "astSha256": "b2b1b62daa89b2d7b8f7c7d94dfe8031eb68b8380b66fe4aa86a44b23d5e6cb0",
+          "endLine": 264,
+          "line": 259
+        },
+        "CompositionTests.test_public_error_allowlist_drops_untrusted_code_and_message": {
+          "astSha256": "f2ff25a80968888222670f0bc4a08c927d084586ff93188ea7f300174f50e379",
+          "endLine": 302,
+          "line": 297
+        },
+        "CompositionTests.test_real_reader_verifies_six_records_and_keeps_historical_gap": {
+          "astSha256": "b4f3701134e07dd2aed5f1017a0cf2be4168719602d37b9e4fcffe5b9b42f618",
+          "endLine": 100,
+          "line": 90
+        },
+        "CompositionTests.test_rebound_stream_reference_is_rejected": {
+          "astSha256": "f33f95f11a18afcc6586b95abac6c6ced0005e985162fe6510cdc50cf853ef4a",
+          "endLine": 257,
+          "line": 250
+        },
+        "CompositionTests.test_selected_digest_drift_stops": {
+          "astSha256": "0bcc0ebe9e94e8bfb9d737d28322d76826693d7a4eb1ba26fac6ecb033afde88",
+          "endLine": 159,
+          "line": 154
+        },
+        "CompositionTests.test_selected_git_blob_mismatch_stops_even_with_sha_matching": {
+          "astSha256": "3bb569b7229ac90f0ea2e720e66ddd132d7d4b33efe4e1225fd8035f562df2e8",
+          "endLine": 165,
+          "line": 161
+        },
+        "CompositionTests.test_three_readable_repositories_fit_projection_and_recover_tree_ref": {
+          "astSha256": "3d3f78c98d6b1be18862b9b583c493b73cd303b3004d1b9dd2add42f4fde1982",
+          "endLine": 128,
+          "line": 116
+        },
+        "CompositionTests.test_unknown_anchor_key_rejected_before_open": {
+          "astSha256": "859207ab3cefe5d56545081309d8ce64372741b6045e8c65b140519d310cf8e0",
+          "endLine": 218,
+          "line": 214
+        },
+        "CompositionTests.test_unselected_stream_and_scope_bytes_are_not_reverified": {
+          "astSha256": "c1c9e542130e2a3aa6db2744569574c66be8dba57fd8c93dd03b7fcdb1e2ded3",
+          "endLine": 152,
+          "line": 147
+        }
+      },
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_entry.py",
+      "sha256": "2aba510cb86c81efa1f34de1033af118a628816ce7525f2d112d0465ef01ed7b"
+    },
+    {
+      "allMethodASTsIdentical": true,
+      "byteIdentical": true,
+      "bytes": 45913,
+      "gitBlob": "27ba17f8cb499d7b9005f673d148eb71fa87f820",
+      "methodCount": 65,
+      "methods": {
+        "FileSetReaderTests.test_abort_cleanup_interrupt_still_attempts_every_descriptor": {
+          "astSha256": "a44762208d66b5c5573bfbba933e105d21411cd1c325e880f3b47b2e4076afd6",
+          "endLine": 896,
+          "line": 872
+        },
+        "FileSetReaderTests.test_access_denied_read_preserves_only_fixed_cause_and_closes_all_descriptors": {
+          "astSha256": "8f8472c07e79f86002bdd7b9b3144080f2d2e69ddb406e1f7557462aa239a778",
+          "endLine": 629,
+          "line": 617
+        },
+        "FileSetReaderTests.test_aggregate_budget_includes_index_and_refuses_before_next_read": {
+          "astSha256": "259e0202f3de0763decfa028e66b289137ac8068dacf73f0b4611522e0725c43",
+          "endLine": 299,
+          "line": 290
+        },
+        "FileSetReaderTests.test_aliases_are_detected_even_when_single_link_metadata_is_reported": {
+          "astSha256": "738d3758c37f96a4a0b54facdb7fad89453eae9bb8531a5db54a323432ac887c",
+          "endLine": 261,
+          "line": 244
+        },
+        "FileSetReaderTests.test_all_six_records_are_exact_and_held_until_context_exit": {
+          "astSha256": "443b00190358cb90157de929ca0a9a233aacbcc2344edf97c39fb406ca4edd98",
+          "endLine": 103,
+          "line": 91
+        },
+        "FileSetReaderTests.test_ancestor_replacement_is_refused_even_when_held_files_remain": {
+          "astSha256": "914fd3a70d570b00d7b09fde691d5e4f7ca9ef1d6557b8fd9497aa5ba1826c5f",
+          "endLine": 442,
+          "line": 434
+        },
+        "FileSetReaderTests.test_body_failure_is_preserved_when_cleanup_exceeds_deadline": {
+          "astSha256": "20ce7d2a1127eee566957862f9003eede8d7003b41a3e15af183c8d8c3c68f01",
+          "endLine": 550,
+          "line": 535
+        },
+        "FileSetReaderTests.test_chunks_never_exceed_64_kib_or_probe_eof": {
+          "astSha256": "180e76e5d4f27951eced7e4e57b5faeead433b4452d54eec78ddfe99581cbc09",
+          "endLine": 339,
+          "line": 326
+        },
+        "FileSetReaderTests.test_close_attempts_every_descriptor_even_if_one_close_reports_failure": {
+          "astSha256": "966ce79d7d69a89a467eee28c3b8c11882219093ec5898fac94cac398d11d2bd",
+          "endLine": 701,
+          "line": 685
+        },
+        "FileSetReaderTests.test_close_defers_first_interrupt_until_after_later_close_errors": {
+          "astSha256": "e3ec6dd902f3a0529d0891a412e0960c3cbf6978b1f97a5e1ba41769e35b50df",
+          "endLine": 870,
+          "line": 842
+        },
+        "FileSetReaderTests.test_close_errors_before_release_are_reported_without_unsafe_retries": {
+          "astSha256": "0a95d014635b0c90610049f34f4ca39d51d5d6676d7d413abca895a0af3171ea",
+          "endLine": 840,
+          "line": 810
+        },
+        "FileSetReaderTests.test_close_interrupt_after_release_attempts_all_before_reraising": {
+          "astSha256": "adc67b8aee720b1119bcaf55d207c7bdbead10baa1e439786b2eb6004e2e28ac",
+          "endLine": 736,
+          "line": 703
+        },
+        "FileSetReaderTests.test_close_interrupt_before_release_records_uncertainty_and_attempts_rest": {
+          "astSha256": "029054c4faa17c12e0813f7b1166746811a8bd83d6027f8923bd2abfb109d928",
+          "endLine": 770,
+          "line": 738
+        },
+        "FileSetReaderTests.test_close_interruption_never_retries_a_reused_descriptor_number": {
+          "astSha256": "e6a6486aa22201c017c482efc69feedd341f338dafcd0b0a5a2a8922af30b189",
+          "endLine": 808,
+          "line": 772
+        },
+        "FileSetReaderTests.test_constructor_os_failure_closes_previously_opened_ancestors": {
+          "astSha256": "3d6044b34772b3d8fbd73b3d56796b4b5e04ccfc9dcea0a6b4e8122ce3af2cbc",
+          "endLine": 603,
+          "line": 592
+        },
+        "FileSetReaderTests.test_context_exit_before_deadline_releases_result_after_all_closes": {
+          "astSha256": "50aa501b463f300b0bd8e2e708540a3e73a98d0d7bd3f19a3f7c2f4dd9bac7ee",
+          "endLine": 518,
+          "line": 494
+        },
+        "FileSetReaderTests.test_context_exit_deadline_includes_descriptor_closure": {
+          "astSha256": "1bee4a90c7b4bb437625800da69c511ef19d52c6eb20341fa2a67199a9649aa3",
+          "endLine": 492,
+          "line": 466
+        },
+        "FileSetReaderTests.test_context_exit_interrupt_attempts_all_before_result_release": {
+          "astSha256": "ea293f941813ed95517e937ef6c90d1a34bad2d8329375ca5849e050c1ad2832",
+          "endLine": 926,
+          "line": 898
+        },
+        "FileSetReaderTests.test_context_exit_rejects_invalid_clock_after_closure": {
+          "astSha256": "60a3d9710c8fe7b2eecf3af5b9796a0522df67d92deae36ebfe77663dc6fca73",
+          "endLine": 533,
+          "line": 520
+        },
+        "FileSetReaderTests.test_deadline_checked_after_syscall_accounts_returned_bytes_and_closes": {
+          "astSha256": "bc94ff3c2acd56861b777e41bc7dd0d794431f19acf993afc9af7a75e151a5e3",
+          "endLine": 566,
+          "line": 552
+        },
+        "FileSetReaderTests.test_deadline_is_shared_across_files_and_final_validation": {
+          "astSha256": "6d5987bf9bd9eef2b061927931c8a661cd3d5655a7c6bb06d89d7635bc3fee2d",
+          "endLine": 464,
+          "line": 452
+        },
+        "FileSetReaderTests.test_endpoint_open_race_errors_have_fixed_cause_and_close_ancestry": {
+          "astSha256": "a259295d3e286620b4a4dc4641b371502f616d3a938522f24fc2c695c77f3fcf",
+          "endLine": 642,
+          "line": 631
+        },
+        "FileSetReaderTests.test_exact_budget_and_empty_file_never_probe_beyond_budget": {
+          "astSha256": "7155bb5f93f9b1ae9e18c97bb37bcf383cd697af31fdce5aa91ee75917d2020c",
+          "endLine": 316,
+          "line": 301
+        },
+        "FileSetReaderTests.test_fifo_endpoint_is_refused_before_open_or_read": {
+          "astSha256": "2610807d9a99e57572f22210ad5c8dc34a77ee614e6171f751a8ce127b378a09",
+          "endLine": 196,
+          "line": 188
+        },
+        "FileSetReaderTests.test_fifo_swap_at_open_uses_nonblocking_nofollow_and_never_reads": {
+          "astSha256": "cf6c6a00a0859718a36c35d60a2bcfbc019187ce2e9b058b2f4f84626ee7177d",
+          "endLine": 216,
+          "line": 198
+        },
+        "FileSetReaderTests.test_file_owner_is_checked_independently_of_root_owner": {
+          "astSha256": "d81bdff89ae2d8c08cb932f2fbf95ef64512257afd4e0fc09ec5f43851b890b1",
+          "endLine": 242,
+          "line": 232
+        },
+        "FileSetReaderTests.test_file_permissions_and_single_link_policy_are_exact": {
+          "astSha256": "57899fe6a72c98dac0b5ccc540de120da063db4166deaba6f5d1e90d21ab5b72",
+          "endLine": 230,
+          "line": 218
+        },
+        "FileSetReaderTests.test_final_stat_os_failure_is_sanitized_and_closes_every_descriptor": {
+          "astSha256": "257117c5c7de96f1d253f9403bff5f6538e61f97af5df1629c8405ca4078a3b8",
+          "endLine": 668,
+          "line": 662
+        },
+        "FileSetReaderTests.test_final_validation_missing_input_preserves_fixed_cause_and_closes": {
+          "astSha256": "568a4534fdd3b566ef9eade60e682c0ffd268aca4f3d822527647cbc13e7ad8f",
+          "endLine": 650,
+          "line": 644
+        },
+        "FileSetReaderTests.test_fixed_allowlist_rejects_every_dynamic_spelling": {
+          "astSha256": "213928fed16863703eb34bb97df3a9733b93665d0d6567507aa6ad66f0b0d8e7",
+          "endLine": 124,
+          "line": 110
+        },
+        "FileSetReaderTests.test_growth_during_read_is_refused_without_extra_probe": {
+          "astSha256": "86317376c7736c3e361a83e8ce9e30a935bc4ed3dde99f3f7b6b7893c031ebf6",
+          "endLine": 377,
+          "line": 363
+        },
+        "FileSetReaderTests.test_held_file_change_after_read_is_refused_at_context_exit": {
+          "astSha256": "e6883ce07a946c344109cda61811dca7b3f92e0e944935ecdd69c80872290d15",
+          "endLine": 432,
+          "line": 421
+        },
+        "FileSetReaderTests.test_interrupt_and_body_failure_still_close_descriptors": {
+          "astSha256": "b7ebdbd392cf3165d29003bcff77674b9665aae3c1dc8e61bc656a05b2313905",
+          "endLine": 683,
+          "line": 670
+        },
+        "FileSetReaderTests.test_invalid_and_backward_clock_values_are_refused": {
+          "astSha256": "33f33d7361bdb6e9a0fc40680be50f72d4116539ab67a2cd8e130330920a560b",
+          "endLine": 590,
+          "line": 583
+        },
+        "FileSetReaderTests.test_invalid_configuration_limits_are_refused": {
+          "astSha256": "118af845657ab702bbef21155c5e3c19d59837b68be0cedf43912641fccc4f8e",
+          "endLine": 276,
+          "line": 263
+        },
+        "FileSetReaderTests.test_invalid_roots_fail_without_opening": {
+          "astSha256": "c3bc7575e6de65b444d814925500b46268a336fd0e9b4f493c81f3bb1449beeb",
+          "endLine": 145,
+          "line": 136
+        },
+        "FileSetReaderTests.test_missing_selected_record_has_fixed_cause_and_closes_held_descriptors": {
+          "astSha256": "d0cbf3ca939bf26bf8c2e89d82a94bca5f3b52d1d36e7445bd0ec8eacf92faf6",
+          "endLine": 615,
+          "line": 605
+        },
+        "FileSetReaderTests.test_named_replacement_after_read_is_refused_at_final_validation": {
+          "astSha256": "ea3f0864d5c9f28a5ef45dc719b649408729c2ab43280d84ffbb5d65f16f57e7",
+          "endLine": 419,
+          "line": 410
+        },
+        "FileSetReaderTests.test_named_replacement_between_stat_and_open_is_refused": {
+          "astSha256": "507de5386d2455ab363dc47259002197a26567aeb1b698868eee42ae2c36fec7",
+          "endLine": 408,
+          "line": 392
+        },
+        "FileSetReaderTests.test_no_directory_listing_writes_or_record_supplied_path_opens": {
+          "astSha256": "6bb4735944d488ff6a1658acaafb7c81d8a4577b8c5031d9eff67542d61c7475",
+          "endLine": 134,
+          "line": 126
+        },
+        "FileSetReaderTests.test_non_directory_and_symlink_ancestors_are_refused": {
+          "astSha256": "f6167ceec3805f943184b3059080db542eb1f2871f3be7f6aec7e098fe50245d",
+          "endLine": 173,
+          "line": 163
+        },
+        "FileSetReaderTests.test_observed_file_length_must_fit_before_any_read": {
+          "astSha256": "224ab7a3289ed27e7c17ea87500255136325c3473aa7e9661f59314e128b4dd3",
+          "endLine": 288,
+          "line": 278
+        },
+        "FileSetReaderTests.test_ordinary_ancestor_modes_are_allowed": {
+          "astSha256": "f81aeb7ab3c39d711f7298c54cca5886f9b0f05fcfbb91c6c0b32095f98ec14e",
+          "endLine": 108,
+          "line": 105
+        },
+        "FileSetReaderTests.test_post_open_deadline_failure_closes_the_just_opened_descriptor": {
+          "astSha256": "3998c717fc2460f49cf9e6f09bba3185c7716d43e52db92f766e7273b79e6aa7",
+          "endLine": 581,
+          "line": 568
+        },
+        "FileSetReaderTests.test_premature_eof_refuses_and_closes_every_descriptor": {
+          "astSha256": "44639881177b177a3d41d1fbe8244b328ee48958ebf1ed0195c37817c7cfb968",
+          "endLine": 361,
+          "line": 348
+        },
+        "FileSetReaderTests.test_private_root_requires_exact_mode_and_expected_owner": {
+          "astSha256": "027157718f39c61df9908101854682a7a8503556fd017c3be04c38686103bfbb",
+          "endLine": 161,
+          "line": 152
+        },
+        "FileSetReaderTests.test_read_os_failure_is_sanitized_and_closes_all_files_and_ancestors": {
+          "astSha256": "4c69d37c4cf357d8de2e3688a38d395dea956f1aa044dce16e733529aea9ce68",
+          "endLine": 660,
+          "line": 652
+        },
+        "FileSetReaderTests.test_repeated_reads_and_use_after_close_are_refused": {
+          "astSha256": "32da3e109e06f821db0e44e72645782162b2a4b9b1056508d017eaad8957fba3",
+          "endLine": 450,
+          "line": 444
+        },
+        "FileSetReaderTests.test_required_capabilities_have_no_fallback": {
+          "astSha256": "2402f84b637a2808d0196f4b5916a95e7c154216a22ba97a0c1331903356e1a0",
+          "endLine": 150,
+          "line": 147
+        },
+        "FileSetReaderTests.test_same_size_mutation_during_read_is_refused": {
+          "astSha256": "b997078dd47a2a14d07585cb5379df1d879ecf1582937fcbf5716c2e57a0d15f",
+          "endLine": 390,
+          "line": 379
+        },
+        "FileSetReaderTests.test_short_reads_are_accumulated_by_actual_acquired_bytes": {
+          "astSha256": "887fdf30d3539e0b997366a11b46341fb883e75ad36d137eb532449699643130",
+          "endLine": 346,
+          "line": 341
+        },
+        "FileSetReaderTests.test_symlink_endpoint_and_directory_endpoint_are_refused_without_reading": {
+          "astSha256": "91e9fda164363b4a4befb86808affe774163a0aef78a1cabd36943b1d4fbf12d",
+          "endLine": 186,
+          "line": 175
+        },
+        "FileSetReaderTests.test_zero_total_budget_permits_only_zero_acquired_bytes": {
+          "astSha256": "d7030962dc88575f20d09b8e136793276f4e2c66ad9f8ca1d322f7d8364e33ba",
+          "endLine": 324,
+          "line": 318
+        },
+        "StrictJsonTests.test_array_and_object_collection_limits": {
+          "astSha256": "1e89e659570e3dfa167832bfc52f569f29a4d4dc6845632729c96b1623ab3ff6",
+          "endLine": 1015,
+          "line": 1011
+        },
+        "StrictJsonTests.test_decoded_string_and_key_lengths_are_bounded": {
+          "astSha256": "3d45c796db903b1e93e68ab27fb017371adfe306aa9dbf83806fbccb2d556ab4",
+          "endLine": 1009,
+          "line": 1005
+        },
+        "StrictJsonTests.test_depth_limit_is_enforced_before_decoder_recursion": {
+          "astSha256": "5ccb500fc52188ee250873787a55c59b7315887b934b9fd4989bd5df686666ea",
+          "endLine": 988,
+          "line": 982
+        },
+        "StrictJsonTests.test_duplicate_keys_including_escaped_equivalents_are_refused": {
+          "astSha256": "8020ffdbb23c7718b24c49fcd250fd09dea1eb4eb092314b19be28c95945ee5c",
+          "endLine": 962,
+          "line": 959
+        },
+        "StrictJsonTests.test_integer_digit_limit_is_applied_before_conversion": {
+          "astSha256": "b9eeef5c0b68ca80fcc65c140e3ce767617b95a3dd5902d0444c945b48090732",
+          "endLine": 972,
+          "line": 969
+        },
+        "StrictJsonTests.test_invalid_grammar_is_sanitized": {
+          "astSha256": "bb15c42d247069cd8497e13823f4eacf1feb091749332e7422902bcc4cb01a13",
+          "endLine": 980,
+          "line": 974
+        },
+        "StrictJsonTests.test_node_limit_counts_containers_values_and_object_keys": {
+          "astSha256": "c9a9b10002f594f577810af834625aeefc6240a92b0ee526d36ea1620ee1b972",
+          "endLine": 1003,
+          "line": 994
+        },
+        "StrictJsonTests.test_nonfinite_literals_and_overflowing_exponents_are_refused": {
+          "astSha256": "0811babff8ddd1226829d3506cb186372fca7c1cc6a6f7876863dc7bdebb80be",
+          "endLine": 967,
+          "line": 964
+        },
+        "StrictJsonTests.test_only_utf8_bytes_are_accepted": {
+          "astSha256": "20cab941957bc66deb270a10e2daf6bb7269cf52c2531f3d396b7526e7953a64",
+          "endLine": 957,
+          "line": 950
+        },
+        "StrictJsonTests.test_string_brackets_and_escaped_quotes_are_not_nesting": {
+          "astSha256": "f8af8d820919ed774c0dc1cb98e78b0265958f9ae09cc7fcf7359a11f1fa8b0c",
+          "endLine": 992,
+          "line": 990
+        },
+        "StrictJsonTests.test_unexpected_decoder_error_never_exposes_parser_text": {
+          "astSha256": "9dfb9ff2a5fd34a45a5cb0790133a55682ee5fdebdd1e1cc10b416014d3cef61",
+          "endLine": 1019,
+          "line": 1017
+        },
+        "StrictJsonTests.test_valid_json_values_unicode_and_finite_numbers": {
+          "astSha256": "6a84ac49348280a5027d459309831eb336889554274d2d85b38e4355bf7d8397",
+          "endLine": 948,
+          "line": 939
+        }
+      },
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_filesystem.py",
+      "sha256": "d3c12e15dc5eab24e51639a15f5aef709053d82379edd14009cc9305938c69c6"
+    },
+    {
+      "allMethodASTsIdentical": true,
+      "byteIdentical": true,
+      "bytes": 25704,
+      "gitBlob": "15246b1a03f83ab242523717db11e7b5fecc0804",
+      "methodCount": 24,
+      "methods": {
+        "CaptureIdentityTests.test_actual_argv_and_ledger_are_bound_to_original_body": {
+          "astSha256": "99af4a0f1ffdc48ee59bbb0582eb5e2fbffa2b5ea839be9edab5d36d9ab77d4c",
+          "endLine": 232,
+          "line": 215
+        },
+        "CaptureIdentityTests.test_all_recorded_r04_source_pins_bootstrap_and_policy_flags": {
+          "astSha256": "6fef657deb67865ca08772d251d8774c7ccfaef0943e2de3ecc319202ab10613",
+          "endLine": 145,
+          "line": 132
+        },
+        "CaptureIdentityTests.test_archive_completion_counters_roster_and_snapshots_are_checked": {
+          "astSha256": "121cb42f2b751bb481437d17035fa3a152bea506fd20999d30cce857ce6819c2",
+          "endLine": 365,
+          "line": 348
+        },
+        "CaptureIdentityTests.test_boolean_and_numeric_types_are_not_interchangeable": {
+          "astSha256": "848e151cd18f3a25d3be5fdd9a790306b5fc3290cfae0ad883cc1b16dafe4695",
+          "endLine": 313,
+          "line": 291
+        },
+        "CaptureIdentityTests.test_claimed_pass_is_insufficient_without_actual_metadata_and_checks": {
+          "astSha256": "116074ff51bc41aa3989eec2e665666bd65a4ce8f7c975bd70f8bc816935548e",
+          "endLine": 213,
+          "line": 198
+        },
+        "CaptureIdentityTests.test_cleanup_success_and_descendant_claims_cannot_conflict": {
+          "astSha256": "5ca25ec33fcca25c913bfc373fd3204aa70068494cb8152be100a08a491e0c57",
+          "endLine": 261,
+          "line": 252
+        },
+        "CaptureIdentityTests.test_embedded_and_on_disk_reports_have_the_documented_difference": {
+          "astSha256": "cf1d3d875d7f5873ae45ae6f37f59a2e5128a18f320cf07959be8b8996ee0ada",
+          "endLine": 387,
+          "line": 367
+        },
+        "CaptureIdentityTests.test_exact_invocation_environment_limits_and_runtime_executable": {
+          "astSha256": "d517b46c9f1e9c5ea4fc36be63e880d86c1db090e4cad627a7135585360ce6ff",
+          "endLine": 250,
+          "line": 234
+        },
+        "CaptureIdentityTests.test_exact_release_and_manifest_triple": {
+          "astSha256": "5e2803acaafefb566f3bc63eeacfb8e7e570343878aab39a65100c1d4687eb3f",
+          "endLine": 113,
+          "line": 103
+        },
+        "CaptureIdentityTests.test_generated_constants_match_actual_pinned_source_bytes": {
+          "astSha256": "5b2f0184b9bfc3f668967d23e63bba25fe1d149578c0f8c3c0b489b2260b80a5",
+          "endLine": 91,
+          "line": 70
+        },
+        "CaptureIdentityTests.test_independent_admission_and_approval_comparisons": {
+          "astSha256": "2cc39b315ac916fedb720ede78c19b9a668a50d7706eaa90707697ecbdd87412",
+          "endLine": 130,
+          "line": 115
+        },
+        "CaptureIdentityTests.test_launcher_and_actual_interpreter_may_be_the_same_system_entrypoint": {
+          "astSha256": "5500c9d37860852b997f13349f408838ced9961a647d0548bbd6c62a4e0cefeb",
+          "endLine": 346,
+          "line": 335
+        },
+        "CaptureIdentityTests.test_limit_timeout_and_uuid_metadata_are_source_consistent": {
+          "astSha256": "c006373ac2cea848b900805fe5a416c35d229c07b9ed732232f1c9cee5c5e81f",
+          "endLine": 280,
+          "line": 263
+        },
+        "CaptureIdentityTests.test_malformed_inputs_fail_with_fixed_codes_without_partial_acceptance": {
+          "astSha256": "d2dfb5b91e7b4508ddb1395563b58380872f2767d33aa99ad003d753a08fadd6",
+          "endLine": 441,
+          "line": 428
+        },
+        "CaptureIdentityTests.test_nonzero_and_limit_exit_races_remain_valid_without_extinction_claim": {
+          "astSha256": "5ead9400f2b41086e33826ff6335d77fd9bb37d6ffb02cf3a8e51aa2924874cb",
+          "endLine": 289,
+          "line": 282
+        },
+        "CaptureIdentityTests.test_private_strings_digests_uuid_argv_and_environment_do_not_escape": {
+          "astSha256": "e7fea822ff00b2348ba4ca0b88b1b35dbf5e82576e6ff14e4330ed8639798399",
+          "endLine": 416,
+          "line": 399
+        },
+        "CaptureIdentityTests.test_process_roster_order_and_filesystem_roster_are_exact": {
+          "astSha256": "8a4a0ae49931bd1189b66fb371629b9c47cd9786926c0424d16dc6b4337ebbfa",
+          "endLine": 196,
+          "line": 179
+        },
+        "CaptureIdentityTests.test_projection_has_no_capture_imports_or_io_and_does_not_mutate_inputs": {
+          "astSha256": "ebef691d3803e791ba1970c9f44f321bc556636bcf25e395603fd6ea2ddfabb0",
+          "endLine": 426,
+          "line": 418
+        },
+        "CaptureIdentityTests.test_retained_closed_claims_are_strict": {
+          "astSha256": "8752b73727c679a4a7e4516943da9fde22df2a44100cf9606b564cd611e9a8ee",
+          "endLine": 397,
+          "line": 389
+        },
+        "CaptureIdentityTests.test_runtime_shapes_and_embedded_admission_relationships": {
+          "astSha256": "ddb8236ece86fc6a0994326d332e21dcbb5aa5fc3736d8ae21ada914ccfe0264",
+          "endLine": 333,
+          "line": 315
+        },
+        "CaptureIdentityTests.test_separate_anchor_lengths_are_optional_with_mandatory_digests": {
+          "astSha256": "b50b739d0c575b6ef75c49bcf89d17cd6eefcc7581791e404f65ca112976e055",
+          "endLine": 164,
+          "line": 147
+        },
+        "CaptureIdentityTests.test_source_faithful_fixture_and_fixed_safe_projection": {
+          "astSha256": "b2e153f0a8b6c72855dcd7e289ed1883ea4e14db34648f793ba85b1f8795eee7",
+          "endLine": 68,
+          "line": 53
+        },
+        "CaptureIdentityTests.test_supplied_anchor_lengths_keep_strict_types_and_bounds": {
+          "astSha256": "e3a55c776d0924bdf5e918f2b6f7d27e9fe696248519b38eb79e59614b4481eb",
+          "endLine": 177,
+          "line": 166
+        },
+        "CaptureIdentityTests.test_whole_r04_digest_is_explicitly_unrecorded": {
+          "astSha256": "9afa74eaeb6324347f3c93d1299b7ec481a170c88e4173f69cfcda64d971234e",
+          "endLine": 101,
+          "line": 93
+        }
+      },
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_identity.py",
+      "sha256": "c3a10e9e8d824640caa57f03b31f5037460794a05d1b8e6121d5e3ff77a5534a"
+    },
+    {
+      "allMethodASTsIdentical": true,
+      "byteIdentical": true,
+      "bytes": 50293,
+      "gitBlob": "26bd2eb094cc42de843e07ecfb6365b88f9eca0e",
+      "methodCount": 89,
+      "methods": {
+        "InventoryProjectionTests.test_admission_failure_after_an_earlier_repo_inherits_last_git_stage": {
+          "astSha256": "b110119e75e814c2373ce659bb7e259afbe228871272f774d4ebc09822081931",
+          "endLine": 470,
+          "line": 466
+        },
+        "InventoryProjectionTests.test_after_hash_refusal_with_capture_is_not_prelaunch": {
+          "astSha256": "e5f79271b3cfb13ce47549f205da85c32a3f227105446951597ac8017647ea50",
+          "endLine": 124,
+          "line": 118
+        },
+        "InventoryProjectionTests.test_archived_candidate_lookup_drift_is_rejected": {
+          "astSha256": "c1133ac313ea745b161a041c856a934be107db6d36ed729b9acd6c1e50df681c",
+          "endLine": 841,
+          "line": 831
+        },
+        "InventoryProjectionTests.test_archived_location_path_drift_is_rejected": {
+          "astSha256": "07f0309d5dca4d8b27deab68733599794687deac767924502bfaaa1602875557",
+          "endLine": 751,
+          "line": 747
+        },
+        "InventoryProjectionTests.test_archived_location_samples_cannot_be_absent": {
+          "astSha256": "7cb85608daca51f709b46023f8d9dd636f75d3416c22b93ddbac748fae54bc2b",
+          "endLine": 758,
+          "line": 753
+        },
+        "InventoryProjectionTests.test_blocked_repository_origin_finding_cannot_reverse_assigned_value": {
+          "astSha256": "1befac9e61104041ad6463b3f6d5ce3ad403e09171724e7e355f02e33812800b",
+          "endLine": 460,
+          "line": 457
+        },
+        "InventoryProjectionTests.test_blocked_repository_preserves_values_assigned_before_later_attempts": {
+          "astSha256": "06d10a0eab81127d16f886aca1ff013c41edb5218da1a695f6e93452e7edbbea",
+          "endLine": 477,
+          "line": 472
+        },
+        "InventoryProjectionTests.test_capacity_threshold_is_recomputed_from_validated_values": {
+          "astSha256": "c3bdca548529071136898c7d4fb13f9b7276f8f1a9975ece380052ec3d9e0ef8",
+          "endLine": 852,
+          "line": 843
+        },
+        "InventoryProjectionTests.test_capture_without_observed_executable_before_is_rejected": {
+          "astSha256": "81c91f6429b864d44467572e2d9ea31ad8a8ee4e234645bcceae4b5558d7a972",
+          "endLine": 346,
+          "line": 344
+        },
+        "InventoryProjectionTests.test_clean_success_cannot_require_failure_group_cleanup": {
+          "astSha256": "0016159034ed900108558fe0aecd3cab5514fb5ea92fb4032358e17ab602f44f",
+          "endLine": 192,
+          "line": 189
+        },
+        "InventoryProjectionTests.test_collection_bounds_and_duplicates": {
+          "astSha256": "c4d1762dece072c5455a1545c946d6a3a9278eb7fe2b7fb0b1cf53efaeabf502",
+          "endLine": 400,
+          "line": 390
+        },
+        "InventoryProjectionTests.test_completed_repository_findings_cannot_contradict_exact_comparisons": {
+          "astSha256": "4a7de6ece4f73dc9831e9f9bb4c65954a4970c371eedb1b70174292b35c2374e",
+          "endLine": 455,
+          "line": 446
+        },
+        "InventoryProjectionTests.test_completed_repository_mismatches_require_their_findings": {
+          "astSha256": "650c741b0a4fbfa8cb6a1ba2b06cf8d36486066b612f5a8b3280bee105f28934",
+          "endLine": 444,
+          "line": 433
+        },
+        "InventoryProjectionTests.test_failed_attempt_cannot_be_misrepresented_as_returned_host_command": {
+          "astSha256": "02b5c322fba7e028c4651b367613e19ca18e744d267c8825314cac94683b37b4",
+          "endLine": 354,
+          "line": 352
+        },
+        "InventoryProjectionTests.test_false_timeout_timing_is_rejected": {
+          "astSha256": "2fadcd5f6d88235b7d9b5308f2ab98f21f936bcebea0bdbe2dfd5922b7352d1b",
+          "endLine": 187,
+          "line": 184
+        },
+        "InventoryProjectionTests.test_final_git_query_can_fail_admission_after_before_assignment": {
+          "astSha256": "6e86ca9a060e04e7ae6f6bf7b0d86d568523c8f7775623764cea512adb991ddc",
+          "endLine": 487,
+          "line": 479
+        },
+        "InventoryProjectionTests.test_final_returned_boot_query_can_fail_parsing_before_assignment": {
+          "astSha256": "18921e2a2fa43512d0744bdf4186b3f24f133a4a3cc5783bb0b218f12f5dce97",
+          "endLine": 153,
+          "line": 146
+        },
+        "InventoryProjectionTests.test_final_returned_xcode_query_can_fail_parsing_before_assignment": {
+          "astSha256": "066011f0593daeb81d14fe626126efcddb57a0e06107d3c4f7c2b0f5aed73a97",
+          "endLine": 140,
+          "line": 132
+        },
+        "InventoryProjectionTests.test_fixed_location_paths_cannot_be_rebound": {
+          "astSha256": "a89505d0ab960308061132ffaeefcf28be94b4608e415aa896935c531a595251",
+          "endLine": 780,
+          "line": 777
+        },
+        "InventoryProjectionTests.test_fixed_structural_role_rosters": {
+          "astSha256": "a3d6f733d43f13530ce7612b7a7b667614f61731938df3a0777e2224c6825d20",
+          "endLine": 408,
+          "line": 402
+        },
+        "InventoryProjectionTests.test_global_and_host_duplicate_must_match_exactly": {
+          "astSha256": "8be20a356052de863c725eb2afb87581782f81e6e8218f71a5e7bdbbf56da653",
+          "endLine": 350,
+          "line": 348
+        },
+        "InventoryProjectionTests.test_head_ref_and_branch_are_separate_historical_comparisons": {
+          "astSha256": "0d1ba61aae4533e28bb22651f612c59a10e3f893d5bedf84fa840c0063bc4a01",
+          "endLine": 431,
+          "line": 417
+        },
+        "InventoryProjectionTests.test_impossible_success_flags_are_rejected": {
+          "astSha256": "cc3e94c94694c8e55b956f8a5b3f28e05b031a4c6f45f8eb306faf62c12d2bc2",
+          "endLine": 182,
+          "line": 171
+        },
+        "InventoryProjectionTests.test_initial_git_admission_failure_cannot_name_a_future_host_stage": {
+          "astSha256": "3be192ce479b15c3fa941bb5e1c4c6415ef932f6b00ec46785cd180a2d27cbab",
+          "endLine": 464,
+          "line": 462
+        },
+        "InventoryProjectionTests.test_inv01_assigned_final_unity_cannot_claim_executable_read_failure": {
+          "astSha256": "178d908bb682dc34d7e0bcd965eee782633e9c7c38f9443e42503437d5b2180a",
+          "endLine": 570,
+          "line": 568
+        },
+        "InventoryProjectionTests.test_inv01_comparison_failure_cannot_precede_the_final_stage": {
+          "astSha256": "a7ecba70203814b0b0c6a474caf3bab7264da63ab955133f0542aeb80f9a5a2d",
+          "endLine": 566,
+          "line": 558
+        },
+        "InventoryProjectionTests.test_inv01_completed_host_cannot_retain_comparison_failure_finding": {
+          "astSha256": "edec1cf68e489d39572710aa01d61a5d0da2f443c164cf8d749fa892afa7fcde",
+          "endLine": 575,
+          "line": 572
+        },
+        "InventoryProjectionTests.test_inv01_equal_unity_cannot_claim_unity_changed": {
+          "astSha256": "4d4cb2d920406592e57d999cfc17a73940e39fb59b92f6fb2acba068281657b4",
+          "endLine": 540,
+          "line": 538
+        },
+        "InventoryProjectionTests.test_inv01_equal_uuids_cannot_claim_host_identity_changed": {
+          "astSha256": "7394bec0a535bf1b221b3ac4ceba7468104e2e9a17aba347d3105f0e3b3678c4",
+          "endLine": 544,
+          "line": 542
+        },
+        "InventoryProjectionTests.test_inv01_final_comparison_requires_assigned_unity_after": {
+          "astSha256": "ba7bdb087ac33f6650a7a4293402c4175d5a396e56a0fbb5ec678abaac59c3b7",
+          "endLine": 556,
+          "line": 552
+        },
+        "InventoryProjectionTests.test_inv01_final_executable_read_failure_can_precede_assignment": {
+          "astSha256": "af4e2007efaa5130992b8c980c37dee6fc5def5a4d03ebc3731dbcd47380c97b",
+          "endLine": 606,
+          "line": 602
+        },
+        "InventoryProjectionTests.test_inv01_host_identity_failure_accepts_either_or_both_uuid_changes": {
+          "astSha256": "9d0b7dfc3d54e0a862217f40634cd2f92f252872640f6dfb2d7571c75546ca88",
+          "endLine": 594,
+          "line": 586
+        },
+        "InventoryProjectionTests.test_inv01_host_uuid_comparison_preserves_recorded_case": {
+          "astSha256": "8d5ef8b8e1bb5cf4b1df2e0ef3643ee8448834562389b71da6cf139acafdf523",
+          "endLine": 600,
+          "line": 596
+        },
+        "InventoryProjectionTests.test_inv01_unity_comparison_precedes_host_identity_comparison": {
+          "astSha256": "5f5f58ca289359898192105079ce1e4090256db5b6867a443fb24c9f064cd9f4",
+          "endLine": 550,
+          "line": 546
+        },
+        "InventoryProjectionTests.test_inv01_unity_metadata_change_can_precede_both_uuid_changes": {
+          "astSha256": "738a92e708a4d18dd4f1b7eedd4fbc88653d87b6520921d5db324e6dc11cf7a3",
+          "endLine": 584,
+          "line": 577
+        },
+        "InventoryProjectionTests.test_inv02_all_six_b1_pairs_reject_aliased_endpoints": {
+          "astSha256": "974ee790f6a76d8c8eb0353f25c7dbc764c1c0364b4b87d232c7efd832065018",
+          "endLine": 674,
+          "line": 665
+        },
+        "InventoryProjectionTests.test_inv02_distinct_missing_b1_siblings_preserve_shared_ancestors": {
+          "astSha256": "bf0b7a026dda87fd3612ae8cac413f140a18839f43574d9343ce547b13f34142",
+          "endLine": 694,
+          "line": 687
+        },
+        "InventoryProjectionTests.test_inv02_existing_endpoint_cannot_alias_opposite_ancestor": {
+          "astSha256": "e9ccee3174b15372f738e7d1ec6c9cc909667266372496a82f215cbaaddae81e",
+          "endLine": 685,
+          "line": 676
+        },
+        "InventoryProjectionTests.test_inv02_separate_regular_file_b1_endpoint_keeps_directory_finding": {
+          "astSha256": "a4294b55cb2a4483cf173bc1e90c63157132e2e1f83cee8a709416674327e410",
+          "endLine": 702,
+          "line": 696
+        },
+        "InventoryProjectionTests.test_inv03_candidate_precheck_collision_can_precede_absent_samples": {
+          "astSha256": "156520ce12106e558f3eaa1c70b8f5296db38f6e3e099af1bc9a35f45d420188",
+          "endLine": 745,
+          "line": 739
+        },
+        "InventoryProjectionTests.test_inv03_existing_sampled_roles_cannot_claim_expected_location_missing": {
+          "astSha256": "e543c08634391de5bed14be6602093f21a7870d34a415ac8485c299b6eab7fef",
+          "endLine": 711,
+          "line": 704
+        },
+        "InventoryProjectionTests.test_inv03_missing_sampled_source_requires_its_finding": {
+          "astSha256": "a411724d9ef5106642e1898b50ad8118a4dffa4d9b35f664341f0530c8676f1b",
+          "endLine": 727,
+          "line": 720
+        },
+        "InventoryProjectionTests.test_inv03_regular_file_location_is_unavailable_and_not_missing": {
+          "astSha256": "e9cdf34106bb1a2730b53931a3a12b79cad4237deb4cffa75e3475a2bddc7ed1",
+          "endLine": 737,
+          "line": 729
+        },
+        "InventoryProjectionTests.test_inv03_unsampled_roles_cannot_emit_expected_location_missing": {
+          "astSha256": "5a4a663260c37f2482806c0d56db5faf61ff1e6d7f4513fc2492bed1ab28a4bd",
+          "endLine": 718,
+          "line": 713
+        },
+        "InventoryProjectionTests.test_inv04_archived_git_can_be_unavailable_before_repository_attempts": {
+          "astSha256": "c569ddb1ffaa0357bc5d843749f2842f015bd5520c0b0e25c261a1c70bc3d9ba",
+          "endLine": 642,
+          "line": 634
+        },
+        "InventoryProjectionTests.test_inv04_archived_git_not_run_is_rejected": {
+          "astSha256": "fbe66e6900e737a48a4c64877ed9017dd12ae24b09ade890ec3d0a9bdbd987cf",
+          "endLine": 612,
+          "line": 608
+        },
+        "InventoryProjectionTests.test_inv04_archived_host_not_run_is_rejected": {
+          "astSha256": "f44ac5882c526bbdf111d1573b14aee8db367af7a6912c426f41fc78244f8854",
+          "endLine": 618,
+          "line": 614
+        },
+        "InventoryProjectionTests.test_inv04_archived_partial_host_can_fail_before_any_command": {
+          "astSha256": "f00354db19d533c34a05c4c5003d60b0fef953608a143f0a04bab5bc4c86a10c",
+          "endLine": 652,
+          "line": 644
+        },
+        "InventoryProjectionTests.test_inv04_archived_repository_not_run_is_rejected": {
+          "astSha256": "86fe47dc0d76beaa42d67ed08b25022aeb7920e33a4993357d1ba8f61c96fe46",
+          "endLine": 625,
+          "line": 620
+        },
+        "InventoryProjectionTests.test_inv04_completed_collectors_remain_valid_with_optional_exit_one": {
+          "astSha256": "03ecaf466d80f958150b448b2a8b1f0371a882eae4d083294462ec0e876586d3",
+          "endLine": 663,
+          "line": 654
+        },
+        "InventoryProjectionTests.test_inv04_finding_free_archive_cannot_skip_both_collectors": {
+          "astSha256": "e0be0347723a655ae13a7157fbd26acff3780aa941dfc035b655c66af186b02d",
+          "endLine": 632,
+          "line": 627
+        },
+        "InventoryProjectionTests.test_inv05_archived_git_and_host_interrupted_rows_are_rejected": {
+          "astSha256": "0fb3a5bc850bb4adcd7dcf17dddf8f858919f79f15970fb920aec14de7563ba1",
+          "endLine": 306,
+          "line": 286
+        },
+        "InventoryProjectionTests.test_inv05_archived_interrupted_complete_streams_are_rejected": {
+          "astSha256": "5aa816f387469d399eea4d7e69d98992b74100b23fb7084309ae291006146605",
+          "endLine": 268,
+          "line": 256
+        },
+        "InventoryProjectionTests.test_inv05_archived_interrupted_prefix_with_required_cleanup_is_rejected": {
+          "astSha256": "a38479d9e93686aacf3ad7e82fc396a5446a42153b9ec4e6294fb9c72dae7faf",
+          "endLine": 254,
+          "line": 242
+        },
+        "InventoryProjectionTests.test_inv05_archived_unlaunched_interruption_is_rejected": {
+          "astSha256": "d2ee468362da3d558fbf1a8bf150120773e9021b24c3dc1dfb916a8f18c24e6f",
+          "endLine": 284,
+          "line": 270
+        },
+        "InventoryProjectionTests.test_inv05_cleanup_failure_cannot_explain_incomplete_stream": {
+          "astSha256": "c40c56d86364f1628872489af93e16c5e76c807e95251793bfa01f1faa3c33fd",
+          "endLine": 233,
+          "line": 227
+        },
+        "InventoryProjectionTests.test_inv05_cleanup_only_interruption_cannot_explain_incomplete_stream": {
+          "astSha256": "15fc707299f5557aaea9b62a4a1df98a197dcf4f187d5d4bb120408af4a2480f",
+          "endLine": 240,
+          "line": 235
+        },
+        "InventoryProjectionTests.test_inv05_fault_free_exit_zero_prefix_is_rejected": {
+          "astSha256": "c10c65390e7cb2620e1b1af83d05394b6c3a47ac385892e57583b934dfba47a2",
+          "endLine": 219,
+          "line": 210
+        },
+        "InventoryProjectionTests.test_inv05_faults_after_eof_preserve_complete_streams": {
+          "astSha256": "21fe336e581aec9b2e5e93450174913ed21648c942c520951709e892f9decf60",
+          "endLine": 334,
+          "line": 320
+        },
+        "InventoryProjectionTests.test_inv05_nonzero_exit_cannot_explain_incomplete_stream": {
+          "astSha256": "ae2432f9ed7cf49de636fa69d8a3261dacdc9abfd628e76713fc72fe7fec1f77",
+          "endLine": 225,
+          "line": 221
+        },
+        "InventoryProjectionTests.test_inv05_optional_git_exit_one_can_have_complete_capture": {
+          "astSha256": "24d50ee17f66d6760c27fc993c4278ed643a9472e6ecd8cac2535ddb0b8945fa",
+          "endLine": 342,
+          "line": 336
+        },
+        "InventoryProjectionTests.test_inv05_prefix_with_collection_fault_remains_partial": {
+          "astSha256": "5c3f435c8e90ffb18459276bf83d02aa86eeb85c9de7c163f68d3bb4f7552a7f",
+          "endLine": 318,
+          "line": 308
+        },
+        "InventoryProjectionTests.test_invalid_location_chain_cannot_establish_equality": {
+          "astSha256": "5be498f0763a36ed8dc58e92254cdf1db3efced339743c14f718d60994ec3474",
+          "endLine": 764,
+          "line": 760
+        },
+        "InventoryProjectionTests.test_later_host_attempt_requires_prior_observation_assignment": {
+          "astSha256": "2c2b036ef788f80ab48cb7ec2d249b40416c3932927378dbae3270c899c08d6c",
+          "endLine": 144,
+          "line": 142
+        },
+        "InventoryProjectionTests.test_malformed_source_identity_is_rejected": {
+          "astSha256": "525fa0c9da823b20e29117f3aa83a92a2db61f19ae88ab33f8da8ac4050b872a",
+          "endLine": 511,
+          "line": 508
+        },
+        "InventoryProjectionTests.test_missing_candidate_parent_proves_neither_absence_nor_space": {
+          "astSha256": "874da886376c1669d29274b454a5c5f510ce7bc8530b251a196029cc9d34eeac",
+          "endLine": 798,
+          "line": 782
+        },
+        "InventoryProjectionTests.test_missing_capture_after_executable_observation_remains_not_recorded": {
+          "astSha256": "bcfba5a57ae0a6f3e46c697418859454cebdb7966c71fd94ccb86c2041ec952b",
+          "endLine": 116,
+          "line": 110
+        },
+        "InventoryProjectionTests.test_missing_parent_and_existing_child_contradiction_is_rejected": {
+          "astSha256": "b1a35f1c46e8f0c656ee7a1164f412541a67a716272bc592507125850a03f9ee",
+          "endLine": 775,
+          "line": 771
+        },
+        "InventoryProjectionTests.test_missing_records_are_explicit": {
+          "astSha256": "203f55ab54b48ff8aae4b08be2a4a2682f34a50131e3abaf482766bf38af38ef",
+          "endLine": 862,
+          "line": 854
+        },
+        "InventoryProjectionTests.test_no_live_reads": {
+          "astSha256": "b6e52cb88c041803e7a2afd6ec7706cd0642e8a9fbce7ec551e0dacaa98e6bd1",
+          "endLine": 97,
+          "line": 94
+        },
+        "InventoryProjectionTests.test_no_value_source_ref_cannot_hide_success_exit": {
+          "astSha256": "f7c58a71a69c45771698a2523f5360e431273999173fb9843ffcd75f46d4bc70",
+          "endLine": 506,
+          "line": 503
+        },
+        "InventoryProjectionTests.test_no_value_source_ref_is_unavailable_with_explicit_exit1_state": {
+          "astSha256": "04aa7c6e8d5bf2a979efaa90f11b7b9fe8b26da8dfd8a9d58ef69965d62944dd",
+          "endLine": 501,
+          "line": 489
+        },
+        "InventoryProjectionTests.test_original_s_expected_branch_is_detached": {
+          "astSha256": "1369897c18a6509888a920820c415e66edf34b05d854feb2cd757722b449f109",
+          "endLine": 536,
+          "line": 531
+        },
+        "InventoryProjectionTests.test_original_s_is_qualified_against_its_own_historical_pin": {
+          "astSha256": "ac359119ef3463b544386e6a8858ee6ed49bc3edce030fcbe4c1881a48133997",
+          "endLine": 529,
+          "line": 521
+        },
+        "InventoryProjectionTests.test_precheck_omitted_candidate_can_later_have_directory_or_absent_parent": {
+          "astSha256": "93bf5a60f78970b2db792745f9ce72d31506cfbeff14dafd0976e6c7b60b8a39",
+          "endLine": 829,
+          "line": 812
+        },
+        "InventoryProjectionTests.test_proved_prelaunch_refusal_is_not_an_absent_capture_default": {
+          "astSha256": "aaeaf14bae369a5d0c7cb4858ab18f2319a7264071330082a43de38f0f4bbaa8",
+          "endLine": 108,
+          "line": 99
+        },
+        "InventoryProjectionTests.test_regular_file_parent_has_source_defined_omitted_candidate_role": {
+          "astSha256": "e6c27961406f2af00aac08b497b4a24f832cc1cfb7fdaa03c87fa0ca555b99e1",
+          "endLine": 810,
+          "line": 800
+        },
+        "InventoryProjectionTests.test_repository_command_duplicate_and_clean_flag": {
+          "astSha256": "9fc2086acf8e83530ec3258d6d0836c1c4752baf318d8475087e9b7ba041916c",
+          "endLine": 519,
+          "line": 513
+        },
+        "InventoryProjectionTests.test_returned_xcode_query_cannot_fail_its_already_passed_executable_read": {
+          "astSha256": "e8b446058f72736448decfa7703b6e8b245ab00a4f99a2c054e11d1f304392e4",
+          "endLine": 130,
+          "line": 126
+        },
+        "InventoryProjectionTests.test_schema_and_result_contradictions": {
+          "astSha256": "4b75cb5273f6028d3fc876a91478570eb99800ff965ed36852f606486676764a",
+          "endLine": 415,
+          "line": 410
+        },
+        "InventoryProjectionTests.test_shared_ancestor_identity_mismatch_is_rejected": {
+          "astSha256": "a20bb4010f18d669154a181deddd5630d8098956a353e289cf11fa3928685030",
+          "endLine": 769,
+          "line": 766
+        },
+        "InventoryProjectionTests.test_spawn_failure_reports_observed_launch_flag_without_no_launch_inference": {
+          "astSha256": "4d4d02ff9e85b788742a4ee1548b9a33e2d82590159cf4016628bb84f61f1937",
+          "endLine": 169,
+          "line": 155
+        },
+        "InventoryProjectionTests.test_stable_partial_fixture_and_private_projection": {
+          "astSha256": "4040a373497fcf63f4f231365f486779aaa76f099ecd65d5381d0b21e873c147",
+          "endLine": 86,
+          "line": 73
+        },
+        "InventoryProjectionTests.test_strict_gate_values_include_types": {
+          "astSha256": "6ff0eec82ea72015978e8281be8db4d4584338e8a9c5d426533c2817626333bf",
+          "endLine": 388,
+          "line": 382
+        },
+        "InventoryProjectionTests.test_synthetic_originals_are_source_consistent": {
+          "astSha256": "733500bcebb285b8a2ba2e91fd7ce3d6250ea88b1774ca1572e6e74c79e36189",
+          "endLine": 92,
+          "line": 88
+        },
+        "InventoryProjectionTests.test_truncation_requires_the_fixed_stream_limit": {
+          "astSha256": "febadc8d04813f2b1024815a0428c3acfb18a52b82e05cc67112b0690590fe28",
+          "endLine": 208,
+          "line": 194
+        },
+        "InventoryProjectionTests.test_unknown_code_and_stage_are_fixed_projection_enums": {
+          "astSha256": "a366879b894425f80627b078c2690430520d34076c423749136352b8d0dbfb14",
+          "endLine": 365,
+          "line": 356
+        },
+        "InventoryProjectionTests.test_unknown_host_stage_and_code_do_not_disclose_raw_strings": {
+          "astSha256": "4bbf9a44655145e0995bc1a08810548b049e285caa7b0fd98cae9ab8324b089d",
+          "endLine": 374,
+          "line": 367
+        },
+        "InventoryProjectionTests.test_unrecognized_failure_does_not_create_prelaunch_proof": {
+          "astSha256": "3630dfa35e4725dee38a75acbeb0344d02d35d9a9719883c921300eaa8c40687",
+          "endLine": 380,
+          "line": 376
+        }
+      },
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_inventory.py",
+      "sha256": "1a5e447321cb743b09f1c16667a159d60077eadf14a60674714dab1eb83f1a78"
+    }
+  ],
+  "projectCodeExecuted": false,
+  "projectTestsExecuted": false,
+  "python39GrammarFiles": [
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/build_bundle.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/p01_reconcile_v1.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/common.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/entry.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/filesystem.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/identity.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/inventory.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/identity_fixtures.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/inventory_fixtures.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/support.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_archived_cleanup_interruptions.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_archived_interruption.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_cleanup_code_semantics.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_entry.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_filesystem.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_identity.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_inventory.py"
+  ],
+  "realMacArchiveOrCaptureAccessed": false,
+  "result": "PreservedWithinAssignedBoundary",
+  "scope": "Inert byte/AST preservation analysis; does not reopen user-reported OUT-01 closure"
+}

@@ -1,0 +1,188 @@
+{
+  "report": "/workspace/scratch/309f681f471f/p01r05_review/r05_inventory_probe.json",
+  "allExpectationsPassed": true,
+  "booleanCases": [
+    {
+      "accepted": true,
+      "captureComplete": true,
+      "value": false,
+      "valueType": "bool"
+    },
+    {
+      "accepted": false,
+      "code": "InventoryArchivedCaptureInterrupted",
+      "value": true,
+      "valueType": "bool"
+    },
+    {
+      "accepted": false,
+      "code": "InventoryBooleanShape",
+      "value": 0,
+      "valueType": "int"
+    },
+    {
+      "accepted": false,
+      "code": "InventoryBooleanShape",
+      "value": 1,
+      "valueType": "int"
+    },
+    {
+      "accepted": false,
+      "code": "InventoryBooleanShape",
+      "value": null,
+      "valueType": "NoneType"
+    },
+    {
+      "accepted": false,
+      "code": "InventoryBooleanShape",
+      "value": "false",
+      "valueType": "str"
+    },
+    {
+      "accepted": false,
+      "code": "InventoryBooleanShape",
+      "value": "true",
+      "valueType": "str"
+    },
+    {
+      "accepted": false,
+      "code": "InventoryBooleanShape",
+      "value": [],
+      "valueType": "list"
+    },
+    {
+      "accepted": false,
+      "code": "InventoryBooleanShape",
+      "value": {},
+      "valueType": "dict"
+    }
+  ],
+  "archiveCases": [
+    {
+      "accepted": true,
+      "readerResult": "VerifiedSelectedRecords",
+      "result": "Partial",
+      "gaps": [
+        {
+          "record": "CAPTURE_IDENTITY.json",
+          "code": "WholeR04WrapperDigestNotRecorded"
+        }
+      ],
+      "case": "unmodified_partial_control",
+      "exactPriorR04SyntheticRecordAndSealedBytesRepeated": true
+    },
+    {
+      "accepted": false,
+      "code": "InventoryArchivedCaptureInterrupted",
+      "stage": "ValidateInventory",
+      "selectedByteIntegrityAdmittedBeforeRefusal": true,
+      "case": "original_interrupted_prefix",
+      "exactPriorR04SyntheticRecordAndSealedBytesRepeated": true
+    },
+    {
+      "accepted": false,
+      "code": "InventoryArchivedCaptureInterrupted",
+      "stage": "ValidateInventory",
+      "selectedByteIntegrityAdmittedBeforeRefusal": true,
+      "case": "original_interrupted_complete",
+      "exactPriorR04SyntheticRecordAndSealedBytesRepeated": true
+    },
+    {
+      "accepted": true,
+      "readerResult": "VerifiedSelectedRecords",
+      "result": "Partial",
+      "gaps": [
+        {
+          "record": "CAPTURE_IDENTITY.json",
+          "code": "WholeR04WrapperDigestNotRecorded"
+        }
+      ],
+      "case": "cleanup_PipeCloseFailed_interrupted_false",
+      "exactPriorR04SyntheticRecordAndSealedBytesRepeated": true
+    },
+    {
+      "accepted": true,
+      "readerResult": "VerifiedSelectedRecords",
+      "result": "Partial",
+      "gaps": [
+        {
+          "record": "CAPTURE_IDENTITY.json",
+          "code": "WholeR04WrapperDigestNotRecorded"
+        }
+      ],
+      "case": "cleanup_LeaderWaitFailed_interrupted_false",
+      "exactPriorR04SyntheticRecordAndSealedBytesRepeated": true
+    },
+    {
+      "accepted": false,
+      "code": "InventoryArchivedCleanupInterrupted",
+      "stage": "ValidateInventory",
+      "selectedByteIntegrityAdmittedBeforeRefusal": true,
+      "case": "cleanup_PipeCloseInterrupted_interrupted_false",
+      "exactPriorR04SyntheticRecordAndSealedBytesRepeated": true
+    },
+    {
+      "accepted": false,
+      "code": "InventoryArchivedCleanupInterrupted",
+      "stage": "ValidateInventory",
+      "selectedByteIntegrityAdmittedBeforeRefusal": true,
+      "case": "cleanup_LeaderWaitInterrupted_interrupted_false",
+      "exactPriorR04SyntheticRecordAndSealedBytesRepeated": true
+    },
+    {
+      "accepted": false,
+      "code": "InventoryArchivedCleanupInterrupted",
+      "stage": "ValidateInventory",
+      "selectedByteIntegrityAdmittedBeforeRefusal": true,
+      "case": "cleanup_ProcessGroupSignalInterrupted_interrupted_false"
+    },
+    {
+      "accepted": false,
+      "code": "InventoryArchivedCleanupInterrupted",
+      "stage": "ValidateInventory",
+      "selectedByteIntegrityAdmittedBeforeRefusal": true,
+      "case": "cleanup_LeaderSignalInterrupted_interrupted_false"
+    },
+    {
+      "accepted": true,
+      "readerResult": "VerifiedSelectedRecords",
+      "result": "Partial",
+      "gaps": [
+        {
+          "record": "READ_OUTCOMES.json",
+          "code": "UnrecognizedRecordedCode",
+          "role": "cleanup"
+        },
+        {
+          "record": "CAPTURE_IDENTITY.json",
+          "code": "WholeR04WrapperDigestNotRecorded"
+        }
+      ],
+      "case": "cleanup_SyntheticFutureCleanupInterrupted_interrupted_false"
+    },
+    {
+      "accepted": true,
+      "readerResult": "VerifiedSelectedRecords",
+      "result": "Partial",
+      "gaps": [
+        {
+          "record": "READ_OUTCOMES.json",
+          "code": "UnrecognizedRecordedCode",
+          "role": "cleanup"
+        },
+        {
+          "record": "CAPTURE_IDENTITY.json",
+          "code": "WholeR04WrapperDigestNotRecorded"
+        }
+      ],
+      "case": "unknown_then_PipeCloseFailed"
+    },
+    {
+      "accepted": false,
+      "code": "InventoryArchivedCleanupInterrupted",
+      "stage": "ValidateInventory",
+      "selectedByteIntegrityAdmittedBeforeRefusal": true,
+      "case": "unknown_then_PipeCloseInterrupted"
+    }
+  ]
+}

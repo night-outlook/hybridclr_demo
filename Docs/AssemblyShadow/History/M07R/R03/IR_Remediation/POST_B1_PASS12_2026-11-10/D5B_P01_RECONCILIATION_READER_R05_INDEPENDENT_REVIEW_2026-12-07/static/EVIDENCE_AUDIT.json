@@ -1,0 +1,214 @@
+{
+  "kind": "IndependentR05StaticEvidenceReconciliation",
+  "sourceCommit": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+  "sourceTree": "a02649b158112e78877a3b04849df0e6757ece5a",
+  "publicationParent": "04da2f9aec00e122dc4f59a638b6d9a05bbf929e",
+  "scope": "Static reading, byte hashing, AST comparison and log accounting only; project code and test suites not executed by this subreview",
+  "allChecksPassed": true,
+  "currentInputFilesMatched": 53,
+  "incomingInputFilesMatchedAgainstPriorReviewOriginals": 45,
+  "currentSplit": {
+    "sourceDelta": 15,
+    "retainedInputs": 38
+  },
+  "currentInputPinsEqualReceiptAndStaticReport": true,
+  "incomingSplit": {
+    "retainedInputs": 38,
+    "modifiedReaderFiles": 7
+  },
+  "testMethods": {
+    "incoming": 228,
+    "current": 234,
+    "unchangedAst": 228,
+    "modified": [],
+    "removed": [],
+    "added": [
+      "test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_leader_wait_failed_remains_verified_partial",
+      "test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_leader_wait_interrupted_with_false_flag_is_rejected",
+      "test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_pipe_close_failed_remains_verified_partial",
+      "test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_pipe_close_interrupted_with_false_flag_is_rejected",
+      "test_cleanup_code_semantics.ArchivedCleanupCodeTests.test_inv05_leader_interruption_label_cannot_hide_behind_ordinary_signal_state",
+      "test_cleanup_code_semantics.ArchivedCleanupCodeTests.test_inv05_process_group_interruption_label_cannot_hide_behind_ordinary_signal_state"
+    ]
+  },
+  "preservedTestAndHelperFiles": [
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/identity_fixtures.py",
+      "bytes": 16518,
+      "sha256": "7112c783ce4cd1526bf27d181e06f4dc51bed17294b1b5a239eeb29b44213dd1",
+      "gitBlob": "e4c3493a30dd111660c3481fd1b6fa5a5eed5172"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/inventory_fixtures.py",
+      "bytes": 20559,
+      "sha256": "08dff3753d42ec397f71557996745afde16b9adc3013eba2473b60c13a846fb8",
+      "gitBlob": "5f477f50f54f4b45cad8aa659165c8dd5c063a7a"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/support.py",
+      "bytes": 474,
+      "sha256": "c524e38bfc970dc72c11e64419e2511157255c6191c65e5b970bd9964c6839c6",
+      "gitBlob": "bbecb8be4f6e943b743f2ca58a10dea305694499"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_archived_interruption.py",
+      "bytes": 2016,
+      "sha256": "0ac59f60a8982677a10fd0b30581fee69ebfb2307f29f8033c392fb6ff74c385",
+      "gitBlob": "cd40320dbed1d8c348a6b136d03883b299d8ed91"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_entry.py",
+      "bytes": 37175,
+      "sha256": "2aba510cb86c81efa1f34de1033af118a628816ce7525f2d112d0465ef01ed7b",
+      "gitBlob": "0c3e18be3763e34f7d60edcd7bc26290d42a7200"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_filesystem.py",
+      "bytes": 45913,
+      "sha256": "d3c12e15dc5eab24e51639a15f5aef709053d82379edd14009cc9305938c69c6",
+      "gitBlob": "27ba17f8cb499d7b9005f673d148eb71fa87f820"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_identity.py",
+      "bytes": 25704,
+      "sha256": "c3a10e9e8d824640caa57f03b31f5037460794a05d1b8e6121d5e3ff77a5534a",
+      "gitBlob": "15246b1a03f83ab242523717db11e7b5fecc0804"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_inventory.py",
+      "bytes": 50293,
+      "sha256": "1a5e447321cb743b09f1c16667a159d60077eadf14a60674714dab1eb83f1a78",
+      "gitBlob": "26bd2eb094cc42de843e07ecfb6365b88f9eca0e"
+    }
+  ],
+  "python39GrammarCount": 17,
+  "metadataNormalizationMatches": {
+    "build_bundle.py": true,
+    "parts/entry.py": true
+  },
+  "fullPublishedEvidence": {
+    "methodCount": 234,
+    "outcomes": {
+      "ok": 234
+    },
+    "methodSetExactlyEqualsDefinitions": true,
+    "allSixAddedMethodsPresent": true,
+    "modules": {
+      "test_archived_cleanup_interruptions": 4,
+      "test_archived_interruption": 2,
+      "test_cleanup_code_semantics": 2,
+      "test_entry": 48,
+      "test_filesystem": 65,
+      "test_identity": 24,
+      "test_inventory": 89
+    },
+    "stdoutBytes": 0,
+    "stderr": {
+      "bytes": 37923,
+      "sha256": "78d9e7772a5bae7d1bb0be173bf5d588e7009839f7f6949c4e2637986e500b0f",
+      "gitBlob": "8f839a06cf7305e8f8f328ca5ec66d773e5edb9c"
+    }
+  },
+  "focusedEvidence": [
+    {
+      "phase": "incoming_red",
+      "inputCount": 19,
+      "outcomes": {
+        "ok": 2,
+        "FAIL": 4
+      },
+      "cases": [
+        {
+          "method": "test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_leader_wait_failed_remains_verified_partial",
+          "outcome": "ok"
+        },
+        {
+          "method": "test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_leader_wait_interrupted_with_false_flag_is_rejected",
+          "outcome": "FAIL"
+        },
+        {
+          "method": "test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_pipe_close_failed_remains_verified_partial",
+          "outcome": "ok"
+        },
+        {
+          "method": "test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_pipe_close_interrupted_with_false_flag_is_rejected",
+          "outcome": "FAIL"
+        },
+        {
+          "method": "test_cleanup_code_semantics.ArchivedCleanupCodeTests.test_inv05_leader_interruption_label_cannot_hide_behind_ordinary_signal_state",
+          "outcome": "FAIL"
+        },
+        {
+          "method": "test_cleanup_code_semantics.ArchivedCleanupCodeTests.test_inv05_process_group_interruption_label_cannot_hide_behind_ordinary_signal_state",
+          "outcome": "FAIL"
+        }
+      ],
+      "sourceIdentity": "17 exact incoming reader files plus 2 exact new test overlays",
+      "rawStreamPinsMatched": true,
+      "collectorPinMatched": true
+    },
+    {
+      "phase": "candidate_green",
+      "inputCount": 19,
+      "outcomes": {
+        "ok": 6
+      },
+      "cases": [
+        {
+          "method": "test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_leader_wait_failed_remains_verified_partial",
+          "outcome": "ok"
+        },
+        {
+          "method": "test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_leader_wait_interrupted_with_false_flag_is_rejected",
+          "outcome": "ok"
+        },
+        {
+          "method": "test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_pipe_close_failed_remains_verified_partial",
+          "outcome": "ok"
+        },
+        {
+          "method": "test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_pipe_close_interrupted_with_false_flag_is_rejected",
+          "outcome": "ok"
+        },
+        {
+          "method": "test_cleanup_code_semantics.ArchivedCleanupCodeTests.test_inv05_leader_interruption_label_cannot_hide_behind_ordinary_signal_state",
+          "outcome": "ok"
+        },
+        {
+          "method": "test_cleanup_code_semantics.ArchivedCleanupCodeTests.test_inv05_process_group_interruption_label_cannot_hide_behind_ordinary_signal_state",
+          "outcome": "ok"
+        }
+      ],
+      "sourceIdentity": "19 exact P reader files",
+      "rawStreamPinsMatched": true,
+      "collectorPinMatched": true
+    }
+  ],
+  "collectors": {
+    "publishedVerification": {
+      "bytes": 7406,
+      "sha256": "24ae9d809d1a209d6b842730769e62fb5e68aeb46834353bdc930f95051da274",
+      "gitBlob": "6777b3df9fc3fe6649163f4a3b6985701efc337e"
+    },
+    "focusedRegression": {
+      "bytes": 2216,
+      "sha256": "88d5414ec53e04d505596d649b464ed0e41cd8f71a96bf691998d639e62b2c9e",
+      "gitBlob": "89e59aace6104ee71ea6278b3de0bd6468b01327"
+    }
+  },
+  "collectorLimits": [
+    "Fresh-fetch operations and immutable Git object identity are outside collector code; root review independently verifies repository trees, parentage and fetched objects.",
+    "verify_published_source.py accepts a temporary _verification_manifest.json and compares BASE test bytes without separately authenticating BASE inside that collector. Independent current 53-file and incoming 45-file recomputation closes the static identity comparison within this review.",
+    "Archived focused candidate GREEN is prepublication evidence; its 19 reader pins equal immutable P. The separately archived published-source run is the full 234-method evidence.",
+    "Python 3.9 AST feature_version establishes grammar parsing only, not runtime matrix coverage.",
+    "Logs and collector hashes establish internal consistency; fresh execution is reserved to the root reviewer and is distinct evidence."
+  ],
+  "excludedScope": [
+    "Actual Mac/P01 archive",
+    "Local invocation or publication",
+    "Capture/selfcheck execution",
+    "Unity/native/Player execution",
+    "CI",
+    "Remote mutations"
+  ]
+}

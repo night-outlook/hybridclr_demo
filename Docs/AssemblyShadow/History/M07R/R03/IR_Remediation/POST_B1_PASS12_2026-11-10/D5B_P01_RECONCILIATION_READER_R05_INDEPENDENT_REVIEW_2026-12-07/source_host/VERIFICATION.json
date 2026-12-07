@@ -1,0 +1,84 @@
+{
+  "allOriginalsUnchanged": true,
+  "handoffCommit": "cb8a718b94457dd03c519d835de831345bd584a5",
+  "implementation": "CPython",
+  "kind": "IndependentR05ExactSourceSyntheticReproduction",
+  "originalsBeforeAfter": 74,
+  "platform": "Linux",
+  "python": "3.12.16",
+  "runs": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/309f681f471f/p01r05_review/repo",
+      "exitCode": 0,
+      "finishedUtc": "2026-12-07T11:02:35.330320+00:00",
+      "name": "unittest",
+      "passedMethods": 234,
+      "startedUtc": "2026-12-07T11:02:30.435407+00:00",
+      "stderr": {
+        "bytes": 37923,
+        "path": "independent_unittest.stderr.log",
+        "sha256": "744277cf16314eed3ac68f3bfa840ee71a1b03883f9bc22f25ee2f7b065a3378"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "independent_unittest.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "summary": [
+        "----------------------------------------------------------------------",
+        "Ran 234 tests in 4.762s",
+        "",
+        "OK"
+      ],
+      "uniquePassedMethods": 234
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/build_bundle.py",
+        "--check"
+      ],
+      "cwd": "/workspace/scratch/309f681f471f/p01r05_review/repo",
+      "exitCode": 0,
+      "finishedUtc": "2026-12-07T11:02:35.435291+00:00",
+      "name": "bundle",
+      "result": {
+        "files": [
+          "p01_reconcile_v1.py",
+          "LAUNCH_SPEC.json"
+        ],
+        "result": "Matched",
+        "sourceBytes": 156028,
+        "sourceSha256": "921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8"
+      },
+      "startedUtc": "2026-12-07T11:02:35.331149+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "independent_bundle.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 183,
+        "path": "independent_bundle.stdout.log",
+        "sha256": "cc32901ee858cc37e98a7d21957b38cb59f34c687080bc93b9552b8f7cbfabbd"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "Synthetic source host only; no actual capture or selfcheck run, Mac archive/runtime, CI, Unity/native/Player or Local operation",
+  "sourceCommit": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+  "sourceTree": "a02649b158112e78877a3b04849df0e6757ece5a"
+}

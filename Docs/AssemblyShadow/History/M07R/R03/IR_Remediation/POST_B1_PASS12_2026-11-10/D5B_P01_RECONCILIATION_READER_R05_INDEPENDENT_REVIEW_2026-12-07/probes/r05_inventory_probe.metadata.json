@@ -1,0 +1,51 @@
+{
+  "allExpectationsPassed": true,
+  "artifacts": {
+    "r05_inventory_probe.json": {
+      "bytes": 240925,
+      "gitBlob": "b7efc400ed337ed53a41e308158f8fd71347af80",
+      "sha256": "8d36cd2638c74997cd34490a5b9d8f703a1901fd6f3568315a6f89ca2d6cc162"
+    },
+    "r05_inventory_probe.py": {
+      "bytes": 13376,
+      "gitBlob": "16c55d438190600c3f720ea25739d8c56914b046",
+      "sha256": "3ad145787fcc11368f6987149fd415d455b294750303e2b70507fae65c508944"
+    },
+    "r05_inventory_probe.stderr.log": {
+      "bytes": 0,
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "r05_inventory_probe.stdout.log": {
+      "bytes": 5284,
+      "gitBlob": "ec14aa836d4dadbda850d9455b665a0ce12a2980",
+      "sha256": "337045df14538d13563018fcd1ff13b0e76421b727d5beefe695f3b69e8c7f5a"
+    }
+  },
+  "command": "python3 -B p01r05_review/r05_inventory_probe.py > p01r05_review/r05_inventory_probe.stdout.log 2> p01r05_review/r05_inventory_probe.stderr.log",
+  "cwd": "/workspace/scratch/309f681f471f",
+  "directBooleanCases": 9,
+  "exactPriorR04SealedByteRepeats": 7,
+  "exitCode": 0,
+  "fullSuiteRun": false,
+  "fullySealedArchiveCases": 12,
+  "handoffCommit": "cb8a718b94457dd03c519d835de831345bd584a5",
+  "kind": "IndependentR05InventoryProbeRun",
+  "retainedPinsMatchSourceInputs": {
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_process.py": true,
+    "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_v1.py": true,
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/identity_fixtures.py": true,
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/inventory_fixtures.py": true,
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/support.py": true,
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_entry.py": true
+  },
+  "runtime": {
+    "implementation": "CPython",
+    "platform": "linux",
+    "version": "3.12.16"
+  },
+  "sourceCommit": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+  "sourceInputsBeforeAfterUnchanged": true,
+  "sourceTree": "a02649b158112e78877a3b04849df0e6757ece5a",
+  "stderrBytes": 0
+}
