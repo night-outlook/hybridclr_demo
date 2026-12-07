@@ -1,0 +1,51 @@
+{
+  "added_test_ids": [
+    "test_filesystem.FileSetReaderTests.test_abort_cleanup_interrupt_still_attempts_every_descriptor",
+    "test_filesystem.FileSetReaderTests.test_body_failure_is_preserved_when_cleanup_exceeds_deadline",
+    "test_filesystem.FileSetReaderTests.test_close_defers_first_interrupt_until_after_later_close_errors",
+    "test_filesystem.FileSetReaderTests.test_close_errors_before_release_are_reported_without_unsafe_retries",
+    "test_filesystem.FileSetReaderTests.test_close_interrupt_after_release_attempts_all_before_reraising",
+    "test_filesystem.FileSetReaderTests.test_close_interrupt_before_release_records_uncertainty_and_attempts_rest",
+    "test_filesystem.FileSetReaderTests.test_close_interruption_never_retries_a_reused_descriptor_number",
+    "test_filesystem.FileSetReaderTests.test_context_exit_before_deadline_releases_result_after_all_closes",
+    "test_filesystem.FileSetReaderTests.test_context_exit_deadline_includes_descriptor_closure",
+    "test_filesystem.FileSetReaderTests.test_context_exit_interrupt_attempts_all_before_result_release",
+    "test_filesystem.FileSetReaderTests.test_context_exit_rejects_invalid_clock_after_closure"
+  ],
+  "assigned_changed_files": [
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/filesystem.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_filesystem.py"
+  ],
+  "assigned_sha256": {
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/filesystem.py": "700c4890b5b71c769e42d8834fb3da848badddae66ce35a25c40ae241354519d",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_filesystem.py": "d3c12e15dc5eab24e51639a15f5aef709053d82379edd14009cc9305938c69c6"
+  },
+  "base_commit": "65a57edc847358519007ee62f051ade016887f0a",
+  "base_repository": "night-outlook/hybridclr_demo",
+  "baseline_manifest_reverified_unchanged": true,
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests",
+    "-p",
+    "test_filesystem.py",
+    "-v"
+  ],
+  "ended_utc": "2026-12-07T06:24:08.238077+00:00",
+  "exit_code": 0,
+  "mac_archive_or_runtime_used": false,
+  "phase": "GREEN",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "production_state": "CLOSED_NO_LOCAL_EXECUTION",
+  "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "raw_log_sha256": "ee06469e60aeb68ec73178f977f3374fd7880f28bd0ef2960c88d6365a748248",
+  "root": "/workspace/scratch/415190c917db/r03_correction/hybridclr_demo",
+  "same_tests_as_red": true,
+  "started_utc": "2026-12-07T06:24:07.870401+00:00",
+  "test_count": 65
+}

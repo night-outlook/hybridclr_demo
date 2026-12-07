@@ -1,0 +1,26 @@
+{
+  "phase": "RED_CompleteOutputRegressionSet",
+  "baseSourceCommit": "6951665cde0f614f7a0dc25a5adc127340f830d7",
+  "baseHandoffCommit": "65a57edc847358519007ee62f051ade016887f0a",
+  "modifiedBaselineFiles": [
+    "tests/test_entry.py"
+  ],
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests",
+    "-p",
+    "test_entry.py",
+    "-k",
+    "out01",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/415190c917db/r03_correction/output_red_complete",
+  "exitCode": 1,
+  "standaloneSha256": "ffc96b42a28d339a707555f0351629487cac44a4a994e972611f812a488a423c",
+  "regressionFileSha256": "fe85497fee82562911c5f9543d16792adf5fa49f78c85671cb010dec6850cbee"
+}

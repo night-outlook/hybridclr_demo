@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "kind": "CanonicalPrefixAndProtectedRecordPreservation",
+  "requestId": "D5B-P01-RECONCILIATION-READER-R03",
+  "repository": "night-outlook/hybridclr_demo",
+  "incomingHandoffCommit": "65a57edc847358519007ee62f051ade016887f0a",
+  "correctedSourceCommit": "d9dec73b1898f18bd7879fa579761b781f47b081",
+  "correctedSourceTree": "070c43fd4d213d1828bc0061204f423b8d8d0c2c",
+  "canonicalDocuments": [
+    {
+      "path": "Docs/AssemblyShadow/README.md",
+      "original": {
+        "bytes": 487475,
+        "sha256": "bbdf2006be6697bdcee7853a232abf60657205dd8c0bca85a7116e2d7360dc27",
+        "gitBlob": "40e9f4dc36cb7c99be84f1f833d856b1da428233"
+      },
+      "prefix": {
+        "bytes": 3660,
+        "sha256": "712a1d1a916c49303834df2fde5d9e8c61ef74924a46091fa1ef9dea5dabcb97",
+        "gitBlob": "c637fc74427914eee661b652d9802b3f834f97f0"
+      },
+      "prepared": {
+        "bytes": 491135,
+        "sha256": "19ccc321ba9b12e99c9e45b6dc700c53cc63e1f9b6dfe99ec1e01429b8b5be6c",
+        "gitBlob": "88bd359ef199dd2fedb6d53fbb68cd2b6712b5d6"
+      },
+      "entireOriginalRetainedAsExactSuffix": true,
+      "onlyMutation": "prepend current R03 checkpoint; historical bytes untouched"
+    },
+    {
+      "path": "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md",
+      "original": {
+        "bytes": 552290,
+        "sha256": "ecd613ec9bcd2a6f5150abb6dbeddc95c284d939430947b6f313f1049354eeaf",
+        "gitBlob": "5c76b9aaa2aeef282a590207321dd9b7656cbc1e"
+      },
+      "prefix": {
+        "bytes": 11727,
+        "sha256": "150a130e085b89ab9c491eaa66cfa7efcb482cba1d6bf62958180b0d88328923",
+        "gitBlob": "dd929c413c543cecae2be35a4b5fccaef46631a4"
+      },
+      "prepared": {
+        "bytes": 564017,
+        "sha256": "8f7d6fcf55111fbc854a361efe9e07442324cf058198932293293b21d59e2c75",
+        "gitBlob": "2e7586cab496214b44f95185a067bb99ae25a7ae"
+      },
+      "entireOriginalRetainedAsExactSuffix": true,
+      "onlyMutation": "prepend current R03 checkpoint; historical bytes untouched"
+    }
+  ],
+  "localOwnedRecords": [
+    {
+      "path": "Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md",
+      "gitBlob": "152930a2e75d6db8a5cb84285ac315056caa610e",
+      "modifiedInSource": false,
+      "modifiedInPreparedHandoff": false,
+      "finalPublicationReadbackRequired": true
+    },
+    {
+      "path": "Docs/AssemblyShadow/Handoff/RETURN_TO_WEB.md",
+      "gitBlob": "c071b44c9fd6429fafa3bb4707c0a0a5837bdc4a",
+      "modifiedInSource": false,
+      "modifiedInPreparedHandoff": false,
+      "finalPublicationReadbackRequired": true
+    }
+  ],
+  "sourceCompleteDelta": {
+    "modified": 12,
+    "added": 6,
+    "deleted": 0,
+    "allHistoricalAndLocalOwnedPathsOutsideDelta": true
+  },
+  "handoffCompleteDelta": {
+    "modified": 2,
+    "added": 20,
+    "deleted": 0,
+    "paths": [
+      "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/CANONICAL_PRESERVATION.json",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/INDEPENDENT_REVIEW_REQUEST.md",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/INTERNAL_REVIEW.md",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/REGRESSION_EVIDENCE.json",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/SOURCE_HOST_STATIC.json",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/SOURCE_HOST_UNITTEST.stderr.log",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/SOURCE_HOST_UNITTEST.stdout.log",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/SOURCE_PUBLICATION_RECEIPT.json",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/VERIFICATION.json",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/regressions/filesystem/green.metadata.json",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/regressions/filesystem/green.raw.log",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/regressions/filesystem/red.metadata.json",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/regressions/filesystem/red.raw.log",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/regressions/inventory/inventory_green.json",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/regressions/inventory/inventory_green.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/regressions/inventory/inventory_red.json",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/regressions/inventory/inventory_red.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/regressions/output/RED_COMPLETE.json",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/regressions/output/RED_COMPLETE.stderr.log",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/regressions/output/RED_COMPLETE.stdout.log",
+      "Docs/AssemblyShadow/README.md"
+    ]
+  },
+  "existingEvidenceAndLocalObjects": {
+    "priorPackets": "unchanged by both complete deltas",
+    "retainedCaptureAndR04": "unchanged by both complete deltas",
+    "physicalLocalObjects": "not accessed or altered",
+    "localResultsPublished": false
+  },
+  "publicationScope": "This record certifies the prepared prefix bytes and complete allowed delta. The final external handoff reports immutable H readback, protected-record equality and four-head checks; H cannot self-embed its own commit identifier.",
+  "production": "CLOSED_NO_LOCAL_EXECUTION"
+}

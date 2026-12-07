@@ -1,3 +1,21 @@
+# Current checkpoint - eight P01 reader findings corrected for rereview
+
+**Primary has corrected INV-01 through INV-05, FS-01 through FS-02 and OUT-01.** Request: **D5B-P01-RECONCILIATION-READER-R03**; reader version **1.0.1**. The next action is [Independent Review](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/INDEPENDENT_REVIEW_REQUEST.md). Local invocation remains unassigned and production remains **CLOSED_NO_LOCAL_EXECUTION**.
+
+Corrected source **d9dec73b1898f18bd7879fa579761b781f47b081**, tree **070c43fd4d213d1828bc0061204f423b8d8d0c2c**, has sole parent **65a57edc847358519007ee62f051ade016887f0a**. Complete source delta: 12 reader/schema/launch/test modifications and six new R03 documents. The containing documentation-only child adds 20 evidence/review files and prefixes the two canonical documents; [WEB_TO_LOCAL](Handoff/WEB_TO_LOCAL.md) and [SOURCE_PUBLICATION_RECEIPT](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/SOURCE_PUBLICATION_RECEIPT.json) define its exact 22-path delta. The final external handoff supplies its latest pushed SHA.
+
+Read [DESIGN_DELTA](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/DESIGN_DELTA.md), [CANDIDATE_SCOPE](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/CANDIDATE_SCOPE.json), [REGRESSION_MAP](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/REGRESSION_MAP.json), [REGRESSION_EVIDENCE](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/REGRESSION_EVIDENCE.json), [VERIFICATION](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/VERIFICATION.json), [INTERNAL_REVIEW](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/INTERNAL_REVIEW.md) and [CANONICAL_PRESERVATION](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/CANONICAL_PRESERVATION.json).
+
+Corrections bind archived findings to source predicates, replay all six B1 separations, reject unreachable archived NotRun states, require collection faults for incomplete streams, include closure in the deadline, finish pending close attempts before propagating interruption, and prevent another output record after output begins. Exceptional close outcomes remain uncertain and are not retried.
+
+Fresh verification of the exact published source passed **215 tests**, zero failures/errors/skips, on Linux CPython 3.12.16. The 50 new methods cover the eight findings; all 165 original test method ASTs remain unchanged. Bundle regeneration matched, 14 Python files passed Python 3.9 grammar parsing, and all 18 changed files plus 20 retained inputs matched before and after verification. Original-source RED and focused GREEN records are preserved separately.
+
+The six-record read set, bounds, anchor requirements, capture identity checks and privacy contract remain. WholeR04WrapperDigestNotRecorded remains an explicit gap, so VerifiedSelectedRecords may coexist with Partial. No actual Mac archive/runtime, Unity, native or Player validation is established.
+
+Capture 1.0.1, R04, their comparison pins and capture read policy remain unchanged. Existing deployment/admission/approval/verification/archive objects, prior evidence packets and Local-owned records are preserved. The complete earlier README remains below; this prefix defines the next action.
+
+---
+
 # Current checkpoint - preserved P01 reader awaits independent review
 
 **The fixed preserved-record reader is implemented and published for independent source review.** Request: **D5B-P01-RECONCILIATION-READER-R02**. The next action is the finite [independent review](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/INDEPENDENT_REVIEW_REQUEST.md). No Local reader invocation is assigned. Production remains **CLOSED_NO_LOCAL_EXECUTION**.

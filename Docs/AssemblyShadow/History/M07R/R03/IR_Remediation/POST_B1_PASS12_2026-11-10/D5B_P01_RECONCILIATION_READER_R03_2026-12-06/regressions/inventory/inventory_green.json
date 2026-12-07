@@ -1,0 +1,29 @@
+{
+  "phase": "GREEN",
+  "baseCommit": "65a57edc847358519007ee62f051ade016887f0a",
+  "cwd": "/workspace/scratch/415190c917db/r03_correction/hybridclr_demo",
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests",
+    "-p",
+    "test_inventory.py",
+    "-v"
+  ],
+  "startedUtc": "2026-12-07T06:26:14.993951+00:00",
+  "finishedUtc": "2026-12-07T06:26:15.735858+00:00",
+  "exitCode": 0,
+  "rawOutput": "/workspace/scratch/415190c917db/r03_correction/work_evidence/inventory/inventory_green.txt",
+  "rawSha256": "c004cd86f23d7f57ffe52761aeb52d447560d8e8e27ca095effb37bafdb16dc3",
+  "inventorySourceSha256": "63017537c1218c62f9a7997efe8a8711db115be80a7e296bf09b8180922340ed",
+  "testInputSha256": {
+    "test_inventory.py": "928cefca22d3abe1d3349cf301f2f047d2b33f675abb844ee89cd76ce78b4839",
+    "inventory_fixtures.py": "08dff3753d42ec397f71557996745afde16b9adc3013eba2473b60c13a846fb8"
+  },
+  "WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION",
+  "executionScope": "Synthetic reader inventory tests on source host only; no capture command or Local archive accessed."
+}

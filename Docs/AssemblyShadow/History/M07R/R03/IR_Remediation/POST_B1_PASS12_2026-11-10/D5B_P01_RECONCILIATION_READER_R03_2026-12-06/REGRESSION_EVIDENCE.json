@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "kind": "PreservedFocusedRegressionEvidence",
+  "requestId": "D5B-P01-RECONCILIATION-READER-R03",
+  "incomingHandoffCommit": "65a57edc847358519007ee62f051ade016887f0a",
+  "originalReaderSourceCommit": "6951665cde0f614f7a0dc25a5adc127340f830d7",
+  "correctedSourceCommit": "d9dec73b1898f18bd7879fa579761b781f47b081",
+  "allPublishedRawArtifactsCopiedWithoutTransformation": true,
+  "regressionTestBytesMatchExactCorrectedSource": true,
+  "baselineMethodPreservation": "All 165 original test method ASTs unchanged; 50 new methods resolve from REGRESSION_MAP.json",
+  "redSetup": "Separate immutable-baseline copies with only the named new test files substituted; original reader implementation and generated launch retained",
+  "baselineMetadataSidecar": "_base_input_manifest.json is source-host verification metadata, not a repository source or executable input",
+  "groups": {
+    "inventory": {
+      "red": {
+        "tests": 85,
+        "failureReports": 43,
+        "failingMethods": 20,
+        "errors": 0,
+        "exitCode": 1
+      },
+      "focusedGreen": {
+        "tests": 85,
+        "failures": 0,
+        "errors": 0,
+        "exitCode": 0
+      },
+      "newMethods": 34
+    },
+    "filesystem": {
+      "red": {
+        "tests": 65,
+        "failureReports": 13,
+        "errors": 3,
+        "exitCode": 1
+      },
+      "redErrorQualification": "Two errors access the newly introduced close-uncertainty diagnostic missing on the original source; one observes an ordinary close exception escaping the original handler. Behavioral failures separately reproduce late result release and abandoned descriptor attempts.",
+      "focusedGreen": {
+        "tests": 65,
+        "failures": 0,
+        "errors": 0,
+        "exitCode": 0
+      },
+      "newMethods": 11
+    },
+    "output": {
+      "red": {
+        "tests": 5,
+        "failureReports": 5,
+        "failingMethods": 4,
+        "errors": 0,
+        "exitCode": 1
+      },
+      "newMethods": 5,
+      "green": "All five methods passed in fresh exact-source full-suite evidence; use VERIFICATION.json and SOURCE_HOST_UNITTEST.stderr.log"
+    }
+  },
+  "exactSourceGreen": {
+    "report": "VERIFICATION.json",
+    "rawStderr": "SOURCE_HOST_UNITTEST.stderr.log",
+    "tests": 215,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "artifacts": [
+    {
+      "path": "regressions/inventory/inventory_red.txt",
+      "bytes": 60018,
+      "sha256": "7314660b0bd8f75b3fbefb69bb105b0df56d1e8b985c5b862efc14f81e0a3275",
+      "gitBlob": "6a38a408d73e58a05dfbc1ca47539e3b716374f2"
+    },
+    {
+      "path": "regressions/inventory/inventory_red.json",
+      "bytes": 1278,
+      "sha256": "9023f4fb8ad33488bd38607ebcfaf6f7c4d13bf71846e151cfbed7ec1238523c",
+      "gitBlob": "54302b3a6cced9f4e68e7d6d3efed1fdaa088ffc"
+    },
+    {
+      "path": "regressions/inventory/inventory_green.txt",
+      "bytes": 14048,
+      "sha256": "c004cd86f23d7f57ffe52761aeb52d447560d8e8e27ca095effb37bafdb16dc3",
+      "gitBlob": "34e6a1af588523d15a302fb60d9ba056bdba87f3"
+    },
+    {
+      "path": "regressions/inventory/inventory_green.json",
+      "bytes": 1157,
+      "sha256": "00b8556b3f41f2fe4141709f864f5bdc1b2e7fd80d3e7150b0fdc292b13e87cb",
+      "gitBlob": "dc2141e98a1a7d7ce2dbc7ba2bace367e6cacca5"
+    },
+    {
+      "path": "regressions/filesystem/red.raw.log",
+      "bytes": 27440,
+      "sha256": "775b4b51857931da831e081cd52759457672a9bfaf73d2f82a72ddcc00bd4ce6",
+      "gitBlob": "337dda88be1f5fedce686ee7753e0d8106689e04"
+    },
+    {
+      "path": "regressions/filesystem/red.metadata.json",
+      "bytes": 7720,
+      "sha256": "1235340c1f1d1435db793cbce637a5cfc0b1ea8b2472008994e61bd3db595d87",
+      "gitBlob": "5864677be4dee2b93fa7d239a8fe436147a45347"
+    },
+    {
+      "path": "regressions/filesystem/green.raw.log",
+      "bytes": 10479,
+      "sha256": "ee06469e60aeb68ec73178f977f3374fd7880f28bd0ef2960c88d6365a748248",
+      "gitBlob": "749c041a3027b80522022b58ea2f0cda9341d4dd"
+    },
+    {
+      "path": "regressions/filesystem/green.metadata.json",
+      "bytes": 2749,
+      "sha256": "c45443b093267f8612d9be687bbc29e131eade62223f6c8712e39a1c867bd902",
+      "gitBlob": "7b2e644a49e2563a6c8346bde60c30b53ef7b1a6"
+    },
+    {
+      "path": "regressions/output/RED_COMPLETE.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "regressions/output/RED_COMPLETE.stderr.log",
+      "bytes": 7634,
+      "sha256": "5195526689f04189c051ddbe29513ffb295c42895277b90eb296447d2a37d3ce",
+      "gitBlob": "f70c840c775ec0838355d4799dcdd53ac142d76c"
+    },
+    {
+      "path": "regressions/output/RED_COMPLETE.json",
+      "bytes": 808,
+      "sha256": "afc6942c4f007ff9f7f12183e3b755617647f3f894789a6d94a9e7da19c59a51",
+      "gitBlob": "ba6000a2dcc79f61f092d82b9b696bbb7c3f7e13"
+    }
+  ],
+  "scope": "Synthetic source-host evidence only; no actual Mac archive or runtime use",
+  "production": "CLOSED_NO_LOCAL_EXECUTION"
+}

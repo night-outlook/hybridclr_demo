@@ -1,0 +1,30 @@
+{
+  "phase": "RED",
+  "baseCommit": "65a57edc847358519007ee62f051ade016887f0a",
+  "source": "Immutable baseline copied to an isolated directory; only test_inventory.py and inventory_fixtures.py replaced.",
+  "cwd": "/workspace/scratch/415190c917db/r03_correction/inventory_red",
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests",
+    "-p",
+    "test_inventory.py",
+    "-v"
+  ],
+  "startedUtc": "2026-12-07T06:25:01.818739+00:00",
+  "finishedUtc": "2026-12-07T06:25:02.612570+00:00",
+  "exitCode": 1,
+  "rawOutput": "/workspace/scratch/415190c917db/r03_correction/work_evidence/inventory/inventory_red.txt",
+  "rawSha256": "7314660b0bd8f75b3fbefb69bb105b0df56d1e8b985c5b862efc14f81e0a3275",
+  "inventorySourceSha256": "4122beddf7293e9efe0d79f7c68acd5270eb0dc8b29c1cfd4e9ce7b8a6547b21",
+  "testInputSha256": {
+    "test_inventory.py": "928cefca22d3abe1d3349cf301f2f047d2b33f675abb844ee89cd76ce78b4839",
+    "inventory_fixtures.py": "08dff3753d42ec397f71557996745afde16b9adc3013eba2473b60c13a846fb8"
+  },
+  "WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION",
+  "executionScope": "Synthetic reader inventory tests on source host only; no capture command or Local archive accessed."
+}

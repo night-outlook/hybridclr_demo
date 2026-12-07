@@ -1,0 +1,58 @@
+test_out01_exception_after_reader_flush_never_appends_second_record (test_entry.ArtifactTests.test_out01_exception_after_reader_flush_never_appends_second_record) ... FAIL
+test_out01_interrupt_after_reader_flush_never_appends_second_record (test_entry.ArtifactTests.test_out01_interrupt_after_reader_flush_never_appends_second_record) ... FAIL
+test_out01_interrupt_after_transport_flush_never_appends_second_record (test_entry.ArtifactTests.test_out01_interrupt_after_transport_flush_never_appends_second_record) ... FAIL
+test_out01_late_fallback_failure_from_handler_has_controlled_exit (test_entry.ArtifactTests.test_out01_late_fallback_failure_from_handler_has_controlled_exit) ... 
+  test_out01_late_fallback_failure_from_handler_has_controlled_exit (test_entry.ArtifactTests.test_out01_late_fallback_failure_from_handler_has_controlled_exit) (exception_type='KeyboardInterrupt') ... FAIL
+  test_out01_late_fallback_failure_from_handler_has_controlled_exit (test_entry.ArtifactTests.test_out01_late_fallback_failure_from_handler_has_controlled_exit) (exception_type='RuntimeError') ... FAIL
+test_out01_preoutput_source_failure_still_emits_one_sanitized_record (test_entry.ArtifactTests.test_out01_preoutput_source_failure_still_emits_one_sanitized_record) ... ok
+
+======================================================================
+FAIL: test_out01_exception_after_reader_flush_never_appends_second_record (test_entry.ArtifactTests.test_out01_exception_after_reader_flush_never_appends_second_record)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r03_correction/output_red_complete/Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_entry.py", line 484, in test_out01_exception_after_reader_flush_never_appends_second_record
+    self._assert_late_output_failure("main", RuntimeError, 3)
+  File "/workspace/scratch/415190c917db/r03_correction/output_red_complete/Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_entry.py", line 475, in _assert_late_output_failure
+    self.assertEqual(1, len(lines), buffer.getvalue())
+AssertionError: 1 != 2 : b'{"code":"ReaderRequiresAdmittedMacRuntime","production":{"WEB_TO_LOCAL":"CLOSED_NO_LOCAL_EXECUTION"},"readerResult":"NotEstablished","record":"NotApplicable","requestId":"D5B-P01-RECONCILIATION-READER-R02","result":"Unavailable","schemaVersion":1,"stage":"RuntimeOrAnchorInput","toolVersion":"1.0.0"}\n{"code": "ReaderSourceTransportInvalid", "production": {"WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION"}, "readerResult": "NotEstablished", "record": "StandaloneReaderSource", "requestId": "D5B-P01-RECONCILIATION-READER-R02", "result": "StoppedRecordDiscrepancy", "schemaVersion": 1, "stage": "DecodePinnedSource", "toolVersion": "1.0.0"}\n'
+
+======================================================================
+FAIL: test_out01_interrupt_after_reader_flush_never_appends_second_record (test_entry.ArtifactTests.test_out01_interrupt_after_reader_flush_never_appends_second_record)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r03_correction/output_red_complete/Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_entry.py", line 481, in test_out01_interrupt_after_reader_flush_never_appends_second_record
+    self._assert_late_output_failure("main", KeyboardInterrupt, 130)
+  File "/workspace/scratch/415190c917db/r03_correction/output_red_complete/Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_entry.py", line 475, in _assert_late_output_failure
+    self.assertEqual(1, len(lines), buffer.getvalue())
+AssertionError: 1 != 2 : b'{"code":"ReaderRequiresAdmittedMacRuntime","production":{"WEB_TO_LOCAL":"CLOSED_NO_LOCAL_EXECUTION"},"readerResult":"NotEstablished","record":"NotApplicable","requestId":"D5B-P01-RECONCILIATION-READER-R02","result":"Unavailable","schemaVersion":1,"stage":"RuntimeOrAnchorInput","toolVersion":"1.0.0"}\n{"code": "ReaderSourceTransportInterrupted", "production": {"WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION"}, "readerResult": "NotEstablished", "record": "StandaloneReaderSource", "requestId": "D5B-P01-RECONCILIATION-READER-R02", "result": "StoppedRecordDiscrepancy", "schemaVersion": 1, "stage": "DecodePinnedSource", "toolVersion": "1.0.0"}\n'
+
+======================================================================
+FAIL: test_out01_interrupt_after_transport_flush_never_appends_second_record (test_entry.ArtifactTests.test_out01_interrupt_after_transport_flush_never_appends_second_record)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r03_correction/output_red_complete/Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_entry.py", line 487, in test_out01_interrupt_after_transport_flush_never_appends_second_record
+    self._assert_late_output_failure("_source_failure", KeyboardInterrupt, 130, invalid_source=True)
+  File "/workspace/scratch/415190c917db/r03_correction/output_red_complete/Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_entry.py", line 475, in _assert_late_output_failure
+    self.assertEqual(1, len(lines), buffer.getvalue())
+AssertionError: 1 != 2 : b'{"code": "ReaderSourceTransportInvalid", "production": {"WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION"}, "readerResult": "NotEstablished", "record": "StandaloneReaderSource", "requestId": "D5B-P01-RECONCILIATION-READER-R02", "result": "StoppedRecordDiscrepancy", "schemaVersion": 1, "stage": "DecodePinnedSource", "toolVersion": "1.0.0"}\n{"code": "ReaderSourceTransportInterrupted", "production": {"WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION"}, "readerResult": "NotEstablished", "record": "StandaloneReaderSource", "requestId": "D5B-P01-RECONCILIATION-READER-R02", "result": "StoppedRecordDiscrepancy", "schemaVersion": 1, "stage": "DecodePinnedSource", "toolVersion": "1.0.0"}\n'
+
+======================================================================
+FAIL: test_out01_late_fallback_failure_from_handler_has_controlled_exit (test_entry.ArtifactTests.test_out01_late_fallback_failure_from_handler_has_controlled_exit) (exception_type='KeyboardInterrupt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r03_correction/output_red_complete/Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_entry.py", line 544, in test_out01_late_fallback_failure_from_handler_has_controlled_exit
+    self.assertIsInstance(terminal, SystemExit)
+AssertionError: KeyboardInterrupt('PRIVATE_LATE_OUTPUT_FAILURE') is not an instance of <class 'SystemExit'>
+
+======================================================================
+FAIL: test_out01_late_fallback_failure_from_handler_has_controlled_exit (test_entry.ArtifactTests.test_out01_late_fallback_failure_from_handler_has_controlled_exit) (exception_type='RuntimeError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r03_correction/output_red_complete/Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_entry.py", line 544, in test_out01_late_fallback_failure_from_handler_has_controlled_exit
+    self.assertIsInstance(terminal, SystemExit)
+AssertionError: RuntimeError('PRIVATE_LATE_OUTPUT_FAILURE') is not an instance of <class 'SystemExit'>
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.279s
+
+FAILED (failures=5)

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "ExactPublishedCorrectionSourceVerification",
+  "requestId": "D5B-P01-RECONCILIATION-READER-R03",
+  "readerToolVersion": "1.0.1",
+  "sourceCommit": "d9dec73b1898f18bd7879fa579761b781f47b081",
+  "sourceTree": "070c43fd4d213d1828bc0061204f423b8d8d0c2c",
+  "publicationParent": "65a57edc847358519007ee62f051ade016887f0a",
+  "clientDate": "2026-12-06",
+  "clientTimezone": "America/Los_Angeles",
+  "sourceObtainedBy": "GitHubConnector immutable commit reads, all changed and required retained files",
+  "all18ChangedFilesAnd20RetainedInputBytesAndGitBlobsMatched": true,
+  "sourceAndInputsUnchangedAfterVerification": true,
+  "host": {
+    "system": "Linux",
+    "pythonVersion": "3.12.16",
+    "pythonImplementation": "CPython",
+    "pythonExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+  },
+  "runs": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/415190c917db/r03_correction/verified_source",
+      "startedUtc": "2026-12-07T06:35:50.046848+00:00",
+      "finishedUtc": "2026-12-07T06:35:53.939638+00:00",
+      "exitCode": 0,
+      "stdout": {
+        "path": "SOURCE_HOST_UNITTEST.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderr": {
+        "path": "SOURCE_HOST_UNITTEST.stderr.log",
+        "bytes": 34419,
+        "sha256": "dfefa1ab7377febba248f60895c1d781ef04510a41eeec6409e0f852a304b653",
+        "gitBlob": "e8e9f921728f3773bbcc4ab1ca3d42076d4a2cd4"
+      },
+      "tests": {
+        "run": 215,
+        "passed": 215,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "secondsReported": 3.719,
+        "modules": {
+          "test_entry": 41,
+          "test_filesystem": 65,
+          "test_identity": 24,
+          "test_inventory": 85
+        },
+        "unchangedOriginalMethods": 165,
+        "addedRegressionMethods": 50
+      }
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/build_bundle.py",
+        "--check"
+      ],
+      "cwd": "/workspace/scratch/415190c917db/r03_correction/verified_source",
+      "startedUtc": "2026-12-07T06:35:53.940460+00:00",
+      "finishedUtc": "2026-12-07T06:35:54.082979+00:00",
+      "exitCode": 0,
+      "stdout": "{\"files\": [\"p01_reconcile_v1.py\", \"LAUNCH_SPEC.json\"], \"result\": \"Matched\", \"sourceBytes\": 155110, \"sourceSha256\": \"f0db3bcf442b133db50623db103a085c08fa634be0ae43d95917cf6e8614368b\"}\n",
+      "stderr": ""
+    }
+  ],
+  "staticReport": "SOURCE_HOST_STATIC.json",
+  "regressionMap": "REGRESSION_MAP.json",
+  "result": "PassedSourceHostSyntheticVerification",
+  "coverageLimits": {
+    "actualMacArchive": "NotRead",
+    "macRuntime": "NotRun",
+    "runtimeVersionMatrix": "NotRun",
+    "retainedCaptureSelfcheck": "NotRerun",
+    "unityNativePlayer": "NotRun",
+    "independentReview": "Pending",
+    "localInvocationAuthorized": false,
+    "production": "CLOSED_NO_LOCAL_EXECUTION"
+  }
+}
