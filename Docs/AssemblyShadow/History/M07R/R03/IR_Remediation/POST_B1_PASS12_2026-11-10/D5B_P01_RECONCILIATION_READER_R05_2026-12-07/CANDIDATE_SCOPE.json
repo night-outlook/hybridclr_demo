@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "PreservedRecordReaderCleanupInterruptionCorrectionScope",
+  "requestId": "D5B-P01-RECONCILIATION-READER-R05",
+  "readerToolVersion": "1.0.3",
+  "incomingHandoffCommit": "04da2f9aec00e122dc4f59a638b6d9a05bbf929e",
+  "incomingReaderSourceCommit": "00a2cb20e3f481871557309af99688fac97aaf35",
+  "sourceDelta": {
+    "modified": [
+      "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/ANCHOR_SCHEMA.json",
+      "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/LAUNCH_SPEC.json",
+      "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/build_bundle.py",
+      "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/p01_reconcile_v1.py",
+      "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/common.py",
+      "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/entry.py",
+      "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/inventory.py"
+    ],
+    "added": [
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R05_2026-12-07/CANDIDATE_SCOPE.json",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R05_2026-12-07/DESIGN_DELTA.md",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R05_2026-12-07/PLAN.md",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R05_2026-12-07/REGRESSION_MAP.json",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R05_2026-12-07/REMOTE_STATE.json",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R05_2026-12-07/SOURCE_INPUTS.json",
+      "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_archived_cleanup_interruptions.py",
+      "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_cleanup_code_semantics.py"
+    ],
+    "deleted": []
+  },
+  "findings": [
+    "INV-05"
+  ],
+  "archiveRoot": "/Users/ah/GitHub/hybridclr/d5b-qualification-inventory-20261204-p01",
+  "fixedApplicationReads": [
+    "ORIGINALS_INDEX.json",
+    "READ_OUTCOMES.json",
+    "CAPTURE_IDENTITY.json",
+    "LOCATION_OBSERVATIONS.json",
+    "GIT_METADATA.json",
+    "HOST_METADATA.json"
+  ],
+  "bounds": {
+    "indexBytes": 65536,
+    "selectedRecordBytes": 524288,
+    "aggregateBytes": 1048576,
+    "aggregateAlsoBoundedByPriorTotal": true,
+    "chunkBytes": 65536,
+    "archiveAndInputDeadlineSeconds": 120,
+    "anchorInputBytes": 4096,
+    "asciiOutputBytes": 32768,
+    "literalCodeBytes": 65536,
+    "decodedSourceBytes": 262144
+  },
+  "unchangedContracts": [
+    "independent prior digest/count/total anchors",
+    "selected indexed bytes/SHA-256/Git blob checks",
+    "named/held filesystem identity and cleanup/deadline policy",
+    "raw stream non-reading and projection privacy",
+    "capture release and continuation policy",
+    "WholeR04WrapperDigestNotRecorded distinction",
+    "closed OUT-01 terminal control flow and all existing test-file bytes"
+  ],
+  "sourceHostVerification": true,
+  "localInvocationAssigned": false,
+  "localPublicationAssigned": false,
+  "preservedObjects": [
+    "existing five-file capture release",
+    "LOCAL_ADMISSION.json",
+    "APPROVED_SCOPE.txt",
+    "verification tree and retained selfcheck report",
+    "existing P01 archive",
+    "all prior evidence packets",
+    "LOCAL_VALIDATION.md",
+    "RETURN_TO_WEB.md"
+  ],
+  "gates": {
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "D5BLocalExecution": "NotAuthorized",
+    "D5LocalValidation": "NotAuthorized",
+    "approvedEnvelopeGitBlob": null,
+    "independentlyReviewedExecutableAdmission": "Pending",
+    "R03Accepted": false,
+    "H2Passed": false,
+    "ReadyForHumanReviewGate": false,
+    "nativeUnityPlayer": "NotRun",
+    "realPlayerCellsNoCoverage": 18
+  },
+  "nextCheckpoint": "Independent source rereview of the bounded INV-05 cleanup-interruption correction",
+  "reviewReturn": {
+    "source": "User-supplied R04 verdict in this task",
+    "verdict": "ReturnRequired",
+    "INV-05": "Open_ArchivedCleanupInterruptionLabelsWithFalseFlag",
+    "OUT-01": "Closed_PreserveImplementationAndTests"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "FocusedCleanupInterruptionRegressionMap",
+  "requestId": "D5B-P01-RECONCILIATION-READER-R05",
+  "incomingCommit": "04da2f9aec00e122dc4f59a638b6d9a05bbf929e",
+  "testMethodAccounting": {
+    "incoming": 228,
+    "current": 234,
+    "unchangedAst": 228,
+    "modifiedExisting": 0,
+    "added": 6,
+    "removed": 0
+  },
+  "findings": [
+    {
+      "id": "INV-05",
+      "predicate": "Archived capture has interrupted=false and none of the four retained interruption cleanup error codes",
+      "newTests": [
+        "test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_leader_wait_failed_remains_verified_partial",
+        "test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_leader_wait_interrupted_with_false_flag_is_rejected",
+        "test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_pipe_close_failed_remains_verified_partial",
+        "test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_pipe_close_interrupted_with_false_flag_is_rejected",
+        "test_cleanup_code_semantics.ArchivedCleanupCodeTests.test_inv05_leader_interruption_label_cannot_hide_behind_ordinary_signal_state",
+        "test_cleanup_code_semantics.ArchivedCleanupCodeTests.test_inv05_process_group_interruption_label_cannot_hide_behind_ordinary_signal_state"
+      ],
+      "sealedArchiveNegativeMethods": 2,
+      "sealedArchiveOrdinaryFailureControls": 2,
+      "signalLabelAntiAliasMethods": 2,
+      "ordinaryControls": [
+        "PipeCloseFailed",
+        "LeaderWaitFailed"
+      ],
+      "rejectionCode": "InventoryArchivedCleanupInterrupted"
+    }
+  ],
+  "closedFindingPreservation": {
+    "OUT-01": "User-reported R04 closure; no terminal logic changes; test_entry.py unchanged",
+    "metadataOnly": [
+      "build_bundle.py",
+      "parts/entry.py"
+    ]
+  },
+  "redScope": "All six new methods on exact incoming reader source with only the two test-file overlays: four expected refusals fail, two ordinary controls pass",
+  "scope": "Synthetic source-host regression methods, including real reader filesystem composition over disposable sealed archives",
+  "production": "CLOSED_NO_LOCAL_EXECUTION"
+}

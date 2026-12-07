@@ -281,6 +281,12 @@ def inv_capture(value, private, accepted, timeout, gaps):
     inv_list(cleanup["errors"], 10)
     errors = [inv_enum(item, INV_CLEANUP_ERRORS, gaps, record, "cleanup") for item in cleanup["errors"]]
     need(len(set(cleanup["errors"])) == len(cleanup["errors"]), "InventoryDuplicateCleanupCode")
+    # Every retained interruption code follows _cleanup.interrupt(), which
+    # sets interrupted before run_command raises and prevents archiving.
+    # Reject the marker even if a record conceals that flag or signal state.
+    need(not any(code in ("ProcessGroupSignalInterrupted", "LeaderSignalInterrupted",
+                          "PipeCloseInterrupted", "LeaderWaitInterrupted")
+                 for code in cleanup["errors"]), "InventoryArchivedCleanupInterrupted")
     if not value["launched"]:
         need(value["exitCode"] is None and not value["timedOut"] and not value["outputLimitExceeded"],
              "InventoryUnlaunchedCaptureInconsistent")

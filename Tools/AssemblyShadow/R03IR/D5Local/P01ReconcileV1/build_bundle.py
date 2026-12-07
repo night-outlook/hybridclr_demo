@@ -46,7 +46,7 @@ def launch_code(raw):
     code += "_expected_sha256 = " + repr(hashlib.sha256(raw).hexdigest()) + "\n"
     failures = {}
     for failure_code in ("ReaderSourceTransportInvalid", "ReaderSourceTransportInterrupted"):
-        failure = {"schemaVersion": 1, "toolVersion": "1.0.2", "requestId": "D5B-P01-RECONCILIATION-READER-R04",
+        failure = {"schemaVersion": 1, "toolVersion": "1.0.3", "requestId": "D5B-P01-RECONCILIATION-READER-R05",
                    "readerResult": "NotEstablished", "result": "StoppedRecordDiscrepancy", "code": failure_code,
                    "record": "StandaloneReaderSource", "stage": "DecodePinnedSource",
                    "production": {"WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION"}}
@@ -114,7 +114,7 @@ def launch_spec(raw):
     code = launch_code(raw)
     return {
         "schemaVersion": 1, "kind": "ProposedReaderLaunchSpecification",
-        "requestId": "D5B-P01-RECONCILIATION-READER-R04",
+        "requestId": "D5B-P01-RECONCILIATION-READER-R05",
         "status": "SourceReviewOnly_LocalInvocationNotAuthorized",
         "runtimeProvenance": "IndependentlyAdmittedInstalledMacPythonRequiredBeforeAnyLaterUse",
         "argv": ["/usr/bin/python3", "-I", "-S", "-B", "-c", code, "--anchors-stdin"],

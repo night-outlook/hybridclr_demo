@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "kind": "R05ConnectorBootstrapAndWriteSmoke",
+  "recordedUtc": "2026-12-07 10:18:22 UTC",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "production": "CLOSED_NO_LOCAL_EXECUTION",
+  "smokeBranch": "codex/connector-smoke-p01-reader-r05-20261207-7c4f20e8",
+  "smokePath": "Docs/AssemblyShadow/ConnectorSmoke/D5B_P01_READER_R05_20261207_7c4f20e8.txt",
+  "smokeCleanup": "Retained; no branch/ref deletion capability exposed",
+  "repositories": [
+    {
+      "repository": "night-outlook/hybridclr_demo",
+      "id": "1348141240",
+      "owner": "night-outlook",
+      "permissions": {
+        "pull": true,
+        "push": true
+      },
+      "referenceMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "incomingHead": "04da2f9aec00e122dc4f59a638b6d9a05bbf929e",
+      "incomingTree": "f91498db155f61b6b0be4c839facca1328ccf4d2",
+      "smoke": {
+        "initialAbsenceCode": "NOT_FOUND",
+        "commit": "468efd2d484d46b1a64de34828169212a5353fae",
+        "tree": "6ef8457b3363495ec80aea2ed03afeda6917f9f2",
+        "readbackMatched": true
+      }
+    },
+    {
+      "repository": "night-outlook/hybridclr",
+      "id": "1348129832",
+      "owner": "night-outlook",
+      "permissions": {
+        "pull": true,
+        "push": true
+      },
+      "referenceMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "incomingHead": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+      "incomingTree": "49a93f813700f18e05151f0abbdb34c071c89b08",
+      "smoke": {
+        "initialAbsenceCode": "NOT_FOUND",
+        "commit": "59612a6976780ae11dac918d2cda5dbe93c4abe6",
+        "tree": "2aa45ec68ed0187b08b8918bebedffbe9bdc2e63",
+        "readbackMatched": true
+      }
+    },
+    {
+      "repository": "night-outlook/hybridclr_unity",
+      "id": "1348129913",
+      "owner": "night-outlook",
+      "permissions": {
+        "pull": true,
+        "push": true
+      },
+      "referenceMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "incomingHead": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "incomingTree": "2e1d5e6e250810294914b6e32f5f21c5b1c9e5fa",
+      "smoke": {
+        "initialAbsenceCode": "NOT_FOUND",
+        "commit": "c8d7369a6d347e008a8bb3d6857d086f1dd7a843",
+        "tree": "906ee9ed7609e89245b377a1739365198150cb58",
+        "readbackMatched": true
+      }
+    },
+    {
+      "repository": "night-outlook/il2cpp_plus",
+      "id": "1348286302",
+      "owner": "night-outlook",
+      "permissions": {
+        "pull": true,
+        "push": true
+      },
+      "referenceMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "incomingHead": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+      "incomingTree": "f9633c5087dc6754a46aef41d0f87e69c90b8b11",
+      "smoke": {
+        "initialAbsenceCode": "NOT_FOUND",
+        "commit": "20a096a76449576546b5b7447d752456553f17eb",
+        "tree": "5ae72bcdee7b8acb6df8c0280ab136e619c96fcc",
+        "readbackMatched": true
+      }
+    }
+  ],
+  "localPathsObserved": false
+}
