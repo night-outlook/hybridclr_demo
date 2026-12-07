@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "kind": "InertProposalSourceAndContractChecks",
+  "proposalId": "D5B-P01-PRESERVED-RECORD-RECONCILIATION-PROPOSAL-R01",
+  "publicationParent": "b03c3bad8f87c864298b6593f036578da3ed36e7",
+  "reviewedSourceCommit": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+  "sourceInputs": {
+    "count": 19,
+    "allByteCountsSha256AndGitBlobsMatchedBeforeAndAfter": true,
+    "manifest": "SOURCE_INPUTS.json",
+    "basis": "Immutable GitHub Connector reads materialized in source-host scratch"
+  },
+  "inertSourceAudit": {
+    "schemaVersion": 1,
+    "sourceInputsMatched": 19,
+    "reviewVerdictMatched": true,
+    "sourceAndLaunchPinsMatchedIndependentReview": true,
+    "exactLiteralDecodedWithoutExecuting": true,
+    "literalBytes": 51953,
+    "decodedSourceBytes": 156028,
+    "literalSha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc",
+    "directImports": [
+      "base64",
+      "errno",
+      "hashlib",
+      "json",
+      "math",
+      "os",
+      "re",
+      "select",
+      "stat",
+      "sys",
+      "time",
+      "zlib"
+    ],
+    "mandatoryGapFoundAsUnconditionalIdentityReturn": [
+      {
+        "record": "CAPTURE_IDENTITY.json",
+        "code": "WholeR04WrapperDigestNotRecorded"
+      }
+    ],
+    "normalSuccessExitForExactRelease": 2,
+    "readerExecuted": false,
+    "testsRerun": false,
+    "actualLocalObjectsRead": false
+  },
+  "proposalChecks": {
+    "scopeAndLaunchAndTemplateBoundsAgree": true,
+    "fixedSixRecordRosterMatchesSource": true,
+    "eightEntryExistingStateMatchesPriorRequest": true,
+    "historicalNumbersNotAutofilledAsAnchors": true,
+    "privateAnchorValuesAbsent": true,
+    "currentLocalAuthorityIsZero": true,
+    "allRetainedGatesMatchIndependentVerdict": true,
+    "noNewWholeR05ReviewGate": true,
+    "relativeDocumentLinksChecked": [
+      {
+        "document": "ANCHORS_AND_EXISTING_OBJECTS.md",
+        "target": "../D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/ASSESSMENT.md",
+        "resolvedRepositoryPath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/ASSESSMENT.md"
+      },
+      {
+        "document": "ANCHORS_AND_EXISTING_OBJECTS.md",
+        "target": "../D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/FUTURE_SCOPE_DECISIONS.md",
+        "resolvedRepositoryPath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/FUTURE_SCOPE_DECISIONS.md"
+      },
+      {
+        "document": "ANCHORS_AND_EXISTING_OBJECTS.md",
+        "target": "../../../../../../../../Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/LAUNCH_SPEC.json",
+        "resolvedRepositoryPath": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/LAUNCH_SPEC.json"
+      },
+      {
+        "document": "ANCHORS_AND_EXISTING_OBJECTS.md",
+        "target": "../D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/EVIDENCE_REQUEST.json",
+        "resolvedRepositoryPath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/EVIDENCE_REQUEST.json"
+      },
+      {
+        "document": "ANCHORS_AND_EXISTING_OBJECTS.md",
+        "target": "../../../../../../../../Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/RELEASE_MANIFEST.json",
+        "resolvedRepositoryPath": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/RELEASE_MANIFEST.json"
+      },
+      {
+        "document": "ANCHORS_AND_EXISTING_OBJECTS.md",
+        "target": "../../../../../../../../Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/ANCHOR_SCHEMA.json",
+        "resolvedRepositoryPath": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/ANCHOR_SCHEMA.json"
+      },
+      {
+        "document": "ANCHORS_AND_EXISTING_OBJECTS.md",
+        "target": "../D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/RECONCILE_EXISTING.md",
+        "resolvedRepositoryPath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/RECONCILE_EXISTING.md"
+      },
+      {
+        "document": "ANCHORS_AND_EXISTING_OBJECTS.md",
+        "target": "../../../../../../../../Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/entry.py",
+        "resolvedRepositoryPath": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/entry.py"
+      },
+      {
+        "document": "ANCHORS_AND_EXISTING_OBJECTS.md",
+        "target": "../../../../../../../../Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/p01_reconcile_v1.py",
+        "resolvedRepositoryPath": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/p01_reconcile_v1.py"
+      },
+      {
+        "document": "PROPOSAL.md",
+        "target": "../D5B_P01_RECONCILIATION_READER_R05_INDEPENDENT_REVIEW_2026-12-07/INDEPENDENT_REVIEW.md",
+        "resolvedRepositoryPath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R05_INDEPENDENT_REVIEW_2026-12-07/INDEPENDENT_REVIEW.md"
+      },
+      {
+        "document": "PROPOSAL.md",
+        "target": "EXISTING_OBJECTS.json",
+        "resolvedRepositoryPath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PRESERVED_RECORD_RECONCILIATION_PROPOSAL_R01_2026-12-07/EXISTING_OBJECTS.json"
+      },
+      {
+        "document": "PROPOSAL.md",
+        "target": "ANCHORS_AND_EXISTING_OBJECTS.md",
+        "resolvedRepositoryPath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PRESERVED_RECORD_RECONCILIATION_PROPOSAL_R01_2026-12-07/ANCHORS_AND_EXISTING_OBJECTS.md"
+      },
+      {
+        "document": "PROPOSAL.md",
+        "target": "READINESS_TEMPLATE.json",
+        "resolvedRepositoryPath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PRESERVED_RECORD_RECONCILIATION_PROPOSAL_R01_2026-12-07/READINESS_TEMPLATE.json"
+      },
+      {
+        "document": "PROPOSAL.md",
+        "target": "ADMISSION_AND_CALLER.md",
+        "resolvedRepositoryPath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PRESERVED_RECORD_RECONCILIATION_PROPOSAL_R01_2026-12-07/ADMISSION_AND_CALLER.md"
+      },
+      {
+        "document": "PROPOSAL.md",
+        "target": "NEXT_DECISION.md",
+        "resolvedRepositoryPath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PRESERVED_RECORD_RECONCILIATION_PROPOSAL_R01_2026-12-07/NEXT_DECISION.md"
+      },
+      {
+        "document": "PROPOSAL.md",
+        "target": "LAUNCH_BINDING.json",
+        "resolvedRepositoryPath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PRESERVED_RECORD_RECONCILIATION_PROPOSAL_R01_2026-12-07/LAUNCH_BINDING.json"
+      },
+      {
+        "document": "PROPOSAL.md",
+        "target": "RETURN_CONTRACT.md",
+        "resolvedRepositoryPath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PRESERVED_RECORD_RECONCILIATION_PROPOSAL_R01_2026-12-07/RETURN_CONTRACT.md"
+      },
+      {
+        "document": "PROPOSAL.md",
+        "target": "SOURCE_INPUTS.json",
+        "resolvedRepositoryPath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PRESERVED_RECORD_RECONCILIATION_PROPOSAL_R01_2026-12-07/SOURCE_INPUTS.json"
+      },
+      {
+        "document": "PROPOSAL.md",
+        "target": "SOURCE_CHECKS.json",
+        "resolvedRepositoryPath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PRESERVED_RECORD_RECONCILIATION_PROPOSAL_R01_2026-12-07/SOURCE_CHECKS.json"
+      },
+      {
+        "document": "PROPOSAL.md",
+        "target": "REMOTE_STATE.json",
+        "resolvedRepositoryPath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PRESERVED_RECORD_RECONCILIATION_PROPOSAL_R01_2026-12-07/REMOTE_STATE.json"
+      }
+    ],
+    "canonicalPrefixLinksChecked": 17,
+    "allDeclaredPublicationPathsExist": true
+  },
+  "canonicalPreservation": {
+    "completeIncomingSuffixes": 2,
+    "localOwnedRecordsUnchanged": 2,
+    "record": "CANONICAL_PRESERVATION.json"
+  },
+  "retainedEvidence": {
+    "independentR05TestsPassed": 234,
+    "runtime": "Linux CPython 3.12.16",
+    "freshRunHere": false,
+    "report": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R05_INDEPENDENT_REVIEW_2026-12-07/source_host/VERIFICATION.json"
+  },
+  "notPerformed": [
+    "ReaderExecution",
+    "FullTestSuiteRerun",
+    "ActualMacReadOrProcess",
+    "RuntimeAdmission",
+    "CallerAdmission",
+    "LocalPublication"
+  ],
+  "result": "PassedInertSourceAndProposalConsistencyChecks",
+  "production": "CLOSED_NO_LOCAL_EXECUTION"
+}

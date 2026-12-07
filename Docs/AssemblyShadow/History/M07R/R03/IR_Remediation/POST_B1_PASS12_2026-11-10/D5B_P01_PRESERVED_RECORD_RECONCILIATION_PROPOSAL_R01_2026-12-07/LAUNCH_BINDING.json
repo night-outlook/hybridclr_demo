@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "kind": "UnchangedReviewedLaunchBinding",
+  "proposalId": "D5B-P01-PRESERVED-RECORD-RECONCILIATION-PROPOSAL-R01",
+  "reviewedReaderRequestId": "D5B-P01-RECONCILIATION-READER-R05",
+  "readerVersion": "1.0.3",
+  "reviewedSourceCommit": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+  "reviewedSourceTree": "a02649b158112e78877a3b04849df0e6757ece5a",
+  "independentVerdictCommit": "b03c3bad8f87c864298b6593f036578da3ed36e7",
+  "independentVerdictPath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R05_INDEPENDENT_REVIEW_2026-12-07/INDEPENDENT_REVIEW.md",
+  "verdict": "PassPreservedRecordReaderSourceOnly",
+  "source": {
+    "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/p01_reconcile_v1.py",
+    "bytes": 156028,
+    "sha256": "921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8",
+    "gitBlob": "fd28e4eacd3aa8548786c9594b7b34e2bb729265"
+  },
+  "launchSpecification": {
+    "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/LAUNCH_SPEC.json",
+    "bytes": 54191,
+    "sha256": "fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076",
+    "gitBlob": "c7b576d78162ac99b6f5e8d4da4fbe5984afca68"
+  },
+  "anchorSchema": {
+    "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/ANCHOR_SCHEMA.json",
+    "bytes": 2867,
+    "sha256": "6df3bc267bedc18e1bc3e58d6b12521c5327e86ae9bd18b87723361e0bdcaad1",
+    "gitBlob": "0ecceb4fee365e956ce7205c43664415f257ff2e"
+  },
+  "literalCodeArgument": {
+    "argvIndex": 5,
+    "bytes": 51953,
+    "sha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc",
+    "decodedEqualsReviewedStandalone": true,
+    "singleCompressedStreamWithoutTrailingData": true
+  },
+  "argvVector": {
+    "source": "LAUNCH_SPEC.json argv array, all seven elements unchanged",
+    "elements": 7,
+    "canonicalEncoding": "UTF-8/ASCII JSON; sorted keys, compact separators, ensure_ascii=true, LF terminator",
+    "canonicalBytes": 52168,
+    "canonicalSha256": "7250ef9c11a1afe36042e5f474d757fba9a14565c8e109838571ecc49e69bde2",
+    "shellReconstructionAllowed": false,
+    "literalMayBeRebuiltOrEdited": false
+  },
+  "cwd": "/",
+  "replacementEnvironment": {
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin"
+  },
+  "stdin": {
+    "closeAfterInput": true,
+    "encoding": "UTF-8",
+    "maximumAcceptedBytes": 4096,
+    "maximumReadBytesIncludingOverflowProbe": 4097,
+    "schema": "ANCHOR_SCHEMA.json",
+    "values": "ExistingIndependentPriorSessionAnchors;NoExampleOrInventedDigests"
+  },
+  "runtimeDirectImports": [
+    "base64",
+    "errno",
+    "hashlib",
+    "json",
+    "math",
+    "os",
+    "re",
+    "select",
+    "stat",
+    "sys",
+    "time",
+    "zlib"
+  ],
+  "directImportsAreFullDependencyClosure": false,
+  "exactReleaseSuccessfulTuple": {
+    "exitCode": 2,
+    "readerResult": "VerifiedSelectedRecords",
+    "result": "Partial",
+    "requiredGap": {
+      "record": "CAPTURE_IDENTITY.json",
+      "code": "WholeR04WrapperDigestNotRecorded"
+    }
+  },
+  "completeExitZeroReachableOnUnchangedNormalPath": false,
+  "sourceArtifactStatusRemainsUnchanged": "SourceReviewOnly_LocalInvocationNotAuthorized",
+  "localInvocationAssigned": false,
+  "production": "CLOSED_NO_LOCAL_EXECUTION"
+}

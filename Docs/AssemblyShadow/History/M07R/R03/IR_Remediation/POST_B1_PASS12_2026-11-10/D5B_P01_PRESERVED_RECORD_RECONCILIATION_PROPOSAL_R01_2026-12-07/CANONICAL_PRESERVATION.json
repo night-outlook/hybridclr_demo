@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "ProposalCanonicalPreservationContract",
+  "publicationParent": "b03c3bad8f87c864298b6593f036578da3ed36e7",
+  "records": [
+    {
+      "path": "Docs/AssemblyShadow/README.md",
+      "operation": "PrefixOnly",
+      "incoming": {
+        "bytes": 498742,
+        "sha256": "b97b2ff43e77478541d9e9f329198ff8be8f0d7a4825ae1290c110523e962885",
+        "gitBlob": "b39a18acfff6f94942a52814e10bbe72ec48c849"
+      },
+      "expectedPublication": {
+        "bytes": 504045,
+        "sha256": "b499e97cd64a6adcfec4987bd240a59edbc0c8eb03ec80e81ced02a9fd65b4b6",
+        "gitBlob": "127e1a6da323f12e50146657ff03495de5aca8f6"
+      },
+      "prefixBytes": 5303,
+      "completeIncomingSuffixPreserved": true
+    },
+    {
+      "path": "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md",
+      "operation": "PrefixOnly",
+      "incoming": {
+        "bytes": 585123,
+        "sha256": "847eeb8341f6b692c14c6dc924709f04c57991db86230c348a8dad277185785c",
+        "gitBlob": "744b45813699d5e467bf7c136fdd1a5e46ee72a2"
+      },
+      "expectedPublication": {
+        "bytes": 595828,
+        "sha256": "26d9862378d705e8cf676fcd16b37e62e96fee52a56f7eaac796ca9f52022aab",
+        "gitBlob": "399091dcfe3ffda0a1d6c85433fd7b6fec7f2987"
+      },
+      "prefixBytes": 10705,
+      "completeIncomingSuffixPreserved": true
+    },
+    {
+      "path": "Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md",
+      "operation": "Unchanged",
+      "incoming": {
+        "bytes": 1328869,
+        "sha256": "2875300c109733794f08ee3c16a23ae6c91d595085f6f5b8de849f33fcb7b451",
+        "gitBlob": "152930a2e75d6db8a5cb84285ac315056caa610e"
+      },
+      "expectedPublication": {
+        "bytes": 1328869,
+        "sha256": "2875300c109733794f08ee3c16a23ae6c91d595085f6f5b8de849f33fcb7b451",
+        "gitBlob": "152930a2e75d6db8a5cb84285ac315056caa610e"
+      }
+    },
+    {
+      "path": "Docs/AssemblyShadow/Handoff/RETURN_TO_WEB.md",
+      "operation": "Unchanged",
+      "incoming": {
+        "bytes": 731751,
+        "sha256": "bab7326f94ae62800a29819281ee7e33c5e328fe0a0685912d190297810c077a",
+        "gitBlob": "c071b44c9fd6429fafa3bb4707c0a0a5837bdc4a"
+      },
+      "expectedPublication": {
+        "bytes": 731751,
+        "sha256": "bab7326f94ae62800a29819281ee7e33c5e328fe0a0685912d190297810c077a",
+        "gitBlob": "c071b44c9fd6429fafa3bb4707c0a0a5837bdc4a"
+      }
+    }
+  ],
+  "implementationTestsLaunchAndCaptureUnchanged": true,
+  "oldEvidenceAndReviewPacketsUnchanged": true,
+  "actualLocalObjectsAccessed": false,
+  "publicationRequirement": "Immutable readback must match these expected byte/SHA/Git-blob identities and exact suffixes before final return"
+}

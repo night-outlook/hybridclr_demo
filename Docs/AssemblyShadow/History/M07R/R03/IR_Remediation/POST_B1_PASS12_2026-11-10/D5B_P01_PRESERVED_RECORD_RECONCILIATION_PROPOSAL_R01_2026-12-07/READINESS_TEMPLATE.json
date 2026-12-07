@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "kind": "PrivateReadinessEvidenceTemplate_NotReaderInput_NotAuthorization",
+  "proposalId": "D5B-P01-PRESERVED-RECORD-RECONCILIATION-PROPOSAL-R01",
+  "templateOnly": true,
+  "publicCopyContainsActualPrivateValues": false,
+  "readerRequestId": "D5B-P01-RECONCILIATION-READER-R05",
+  "sourceBinding": {
+    "state": "SourceReviewed",
+    "sourceCommit": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+    "reviewCommit": "b03c3bad8f87c864298b6593f036578da3ed36e7",
+    "launchSpecificationSha256": "fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076",
+    "literalArgumentSha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc"
+  },
+  "sameSessionAndExistingObjects": {
+    "state": "NotEstablished",
+    "privateEvidenceRef": null,
+    "freshReadNeeded": null,
+    "allRequiredExistingObjectsAccountedFor": null,
+    "historicalSummaryConsistent": null
+  },
+  "runtimeStdlib": {
+    "state": "NotEstablished",
+    "privateAdmissionRecordRef": null,
+    "independentInstallationEvidenceRef": null,
+    "launcherInterpreterBindingRef": null,
+    "exactVersionAndBuildRef": null,
+    "dependencyClosureManifestRef": null,
+    "startupImportAndNativeDependenciesCovered": null,
+    "currentBindingAndChangeExclusionRef": null,
+    "readerRequiredPosixCapabilitiesCovered": null,
+    "newProbeProcessNeeded": null
+  },
+  "priorAnchors": {
+    "state": "NotEstablished",
+    "actualValuesLocation": "Private independently retained source only; never fill public template",
+    "requiredEvidence": {
+      "indexSha256": {
+        "state": "NotEstablished",
+        "privatePriorEvidenceRef": null,
+        "sameOriginalSessionBound": null,
+        "independentOfCurrentlyReadArchive": null
+      },
+      "admissionSha256": {
+        "state": "NotEstablished",
+        "privatePriorEvidenceRef": null,
+        "sameOriginalSessionBound": null,
+        "independentOfCurrentlyReadArchive": null
+      },
+      "approvalSha256": {
+        "state": "NotEstablished",
+        "privatePriorEvidenceRef": null,
+        "sameOriginalSessionBound": null,
+        "independentOfCurrentlyReadArchive": null
+      },
+      "originalCount": {
+        "state": "NotEstablished",
+        "privatePriorEvidenceRef": null,
+        "sameOriginalSessionBound": null,
+        "independentOfCurrentlyReadArchive": null
+      },
+      "archiveTotalBytes": {
+        "state": "NotEstablished",
+        "privatePriorEvidenceRef": null,
+        "sameOriginalSessionBound": null,
+        "independentOfCurrentlyReadArchive": null
+      }
+    },
+    "separateLengths": {
+      "index": "Unknown_UseNullOnlyIfNoIndependentPriorLengthWasRetained",
+      "admission": "Unknown_UseNullOnlyIfNoIndependentPriorLengthWasRetained",
+      "approval": "Unknown_UseNullOnlyIfNoIndependentPriorLengthWasRetained"
+    },
+    "strictAnchorObjectIsSeparate": true,
+    "privateExactStdinBytesDigestRef": null
+  },
+  "caller": {
+    "state": "NotEstablished",
+    "implementationOrManagedFacilityIdentityRef": null,
+    "independentReviewRef": null,
+    "launchVectorEnvironmentCwdBindingRef": null,
+    "fullCodeArgumentTransportSupported": null,
+    "boundedPrivateStdinDeliveryRef": null,
+    "separateCompleteRawStreamsAndActualWaitStatusRef": null,
+    "ownershipAndFiniteCleanupContractRef": null,
+    "limits": {
+      "proposedNotExistingReaderGuarantees": true,
+      "totalProcessDeadlineSeconds": 300,
+      "deadlineStarts": "ImmediatelyBeforeProcessCreation",
+      "includes": [
+        "spawn",
+        "startupImports",
+        "stdinAndEof",
+        "archiveRead",
+        "stdoutAndStderrDrain",
+        "directChildTerminationAndReap"
+      ],
+      "cleanupAdditionalSeconds": 10,
+      "termGraceSeconds": 5,
+      "killReapDrainSeconds": 5,
+      "kernelCallPreemptionOrDescendantExtinctionGuaranteed": false,
+      "stdoutBytesMaximum": 32768,
+      "stdoutOverflowProbeBytes": 1,
+      "stderrPrivateBytesMaximum": 4096,
+      "stderrOverflowProbeBytes": 1,
+      "anyStderrRefusesProjectionAdmission": true,
+      "privateCallerReceiptAsciiBytesMaximum": 8192,
+      "receiptIsSeparateFromReaderStdout": true,
+      "separateConcurrentRawStreamCapture": true,
+      "bothEofAndReapedDirectChildRequired": true,
+      "anyTimeoutOverflowInterruptionOrUncertainCleanupInvalidatesAttempt": true,
+      "automaticRetry": false
+    },
+    "privateEvidenceRetentionCapabilityRef": null,
+    "newWrapperOrMacSpoolNeeded": null
+  },
+  "scopeDecision": {
+    "state": "NotRecorded",
+    "privateDecisionRecordRef": null,
+    "completedEnvelopeDigestRef": null,
+    "bindsExactProposalLaunchRuntimeCallerAnchorsSessionAndOneAttempt": null,
+    "authorizesLocalResultPublication": false
+  },
+  "readinessEvaluation": {
+    "eligibleForConcreteDecision": false,
+    "invocationAuthorized": false,
+    "missingFacts": [
+      "Same-session existing-object evidence",
+      "Current independent runtime/stdlib admission",
+      "Actual independently retained prior anchors",
+      "Admitted exact caller contract",
+      "Concrete separate scope decision"
+    ]
+  },
+  "gates": {
+    "D5BLocalExecution": "NotAuthorized",
+    "D5LocalValidation": "NotAuthorized",
+    "H2Passed": false,
+    "R03Accepted": false,
+    "ReadyForHumanReviewGate": false,
+    "approvedEnvelopeGitBlob": null,
+    "independentlyReviewedExecutableAdmission": "Pending",
+    "nativeUnityPlayer": "NotRun",
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "realPlayerCellsNoCoverage": 18
+  }
+}

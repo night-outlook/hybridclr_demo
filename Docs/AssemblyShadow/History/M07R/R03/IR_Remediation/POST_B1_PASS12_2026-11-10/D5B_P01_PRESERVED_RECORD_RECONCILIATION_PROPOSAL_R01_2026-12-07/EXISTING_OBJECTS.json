@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "kind": "ExistingObjectAccounting_NotFreshLocalInventory",
+  "proposalId": "D5B-P01-PRESERVED-RECORD-RECONCILIATION-PROPOSAL-R01",
+  "basis": "PriorPrimaryExistingStateContractAndUserReportedLocalReturns; current physical state not observed",
+  "deploymentRoot": "/Users/ah/GitHub/hybridclr/d5b-p01-capture-1.0.0",
+  "captureVersion": "1.0.1",
+  "directorySuffixIsNotVersionAuthority": true,
+  "expectedTopLevelEntriesFromPriorContract": {
+    "regularFiles": [
+      "p01_capture_v1.py",
+      "p01_capture_fs.py",
+      "p01_capture_process.py",
+      "p01_capture_selfcheck.py",
+      "RELEASE_MANIFEST.json",
+      "LOCAL_ADMISSION.json",
+      "APPROVED_SCOPE.txt"
+    ],
+    "directories": [
+      "verification"
+    ],
+    "expectedCount": 8,
+    "recursiveInspection": false,
+    "rule": "ReconcileExistingSessionRecord;NoFreshDeploymentScanAssigned"
+  },
+  "objects": [
+    {
+      "role": "release",
+      "entries": [
+        "p01_capture_v1.py",
+        "p01_capture_fs.py",
+        "p01_capture_process.py",
+        "p01_capture_selfcheck.py",
+        "RELEASE_MANIFEST.json"
+      ],
+      "currentStatus": "ReportedPreserved_NotFreshlyObserved",
+      "newContentRead": false,
+      "newWrite": false
+    },
+    {
+      "role": "historicalAdmission",
+      "entry": "LOCAL_ADMISSION.json",
+      "newContentRead": false,
+      "newWrite": false,
+      "use": "Independent retained prior digest/reference; does not alone admit this new reader runtime"
+    },
+    {
+      "role": "historicalApproval",
+      "entry": "APPROVED_SCOPE.txt",
+      "newContentRead": false,
+      "newWrite": false,
+      "use": "Prior scope provenance and independent approval anchor; original P01/C01 approval is not renewed"
+    },
+    {
+      "role": "verification",
+      "entry": "verification",
+      "knownReport": "verification/results/selfcheck_report.json",
+      "newContentRead": false,
+      "recursiveInspection": false,
+      "newWrite": false,
+      "use": "Existing independent evidence and embedded capture-identity comparison only; no separate report read in R05"
+    },
+    {
+      "role": "archive",
+      "path": "/Users/ah/GitHub/hybridclr/d5b-qualification-inventory-20261204-p01",
+      "status": "ReportedExisting_NotFreshlyObserved",
+      "contentReadSet": [
+        "ORIGINALS_INDEX.json",
+        "READ_OUTCOMES.json",
+        "CAPTURE_IDENTITY.json",
+        "LOCATION_OBSERVATIONS.json",
+        "GIT_METADATA.json",
+        "HOST_METADATA.json"
+      ],
+      "newWrite": false,
+      "allOriginalsPreserved": true
+    },
+    {
+      "role": "receiptParent",
+      "path": "/Users/ah/GitHub/hybridclr/d5b-dry-receipts",
+      "status": "PreviouslyReportedUnavailable",
+      "newObservation": false,
+      "create": false
+    },
+    {
+      "role": "candidate",
+      "path": "/Users/ah/GitHub/hybridclr/d5b-dry-receipts/R03-B2-D5-20261204-PQ01",
+      "status": "PriorAbsenceNotEstablished",
+      "newObservation": false,
+      "create": false
+    }
+  ],
+  "reportedHistoricalArchiveSummary": {
+    "origin": "User-supplied prior Local handoffs in this task context; not a new Local publication or fresh observation",
+    "indexedOriginalsExcludingIndex": 87,
+    "reportedTotalFilesIncludingIndex": 88,
+    "reportedArchiveTotalBytesIncludingIndex": 466164,
+    "useAsAutomaticAnchorInput": false,
+    "actualIndependentAnchorEvidenceRequired": true,
+    "conflictWithIndependentEvidence": "StopForSpecificDiscrepancy_NoReplacementOrForcedMatch"
+  },
+  "freshDeploymentScan": false,
+  "fiveOrSevenEntryRosterReused": false,
+  "absentEvidenceSinkPreconditionReused": false,
+  "callerCapture": {
+    "rawStreams": "Separate bounded private caller buffers or pre-admitted session capture facility",
+    "newMacSpoolOrOutputDirectory": false,
+    "publication": false
+  },
+  "existingObjectsOrModesMayBeRepaired": false,
+  "production": "CLOSED_NO_LOCAL_EXECUTION"
+}

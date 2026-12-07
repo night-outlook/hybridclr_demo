@@ -1,3 +1,65 @@
+# Current direction - R05 source accepted; preserved-record proposal only
+
+**Current task: prepare the concrete preserved-record reconciliation decision from completed private readiness evidence. No Local operation or handoff is assigned.** Proposal **D5B-P01-PRESERVED-RECORD-RECONCILIATION-PROPOSAL-R01**. Production remains **CLOSED_NO_LOCAL_EXECUTION**.
+
+The [committed independent R05 review](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R05_INDEPENDENT_REVIEW_2026-12-07/INDEPENDENT_REVIEW.md) at **b03c3bad8f87c864298b6593f036578da3ed36e7** returns **PassPreservedRecordReaderSourceOnly**. **INV-05 is closed; OUT-01 is preserved.** Accepted reader **1.0.3**, source **a9e0901e4675157a6bb5e19668aff215a9b8f31b**, tree **a02649b158112e78877a3b04849df0e6757ece5a**; Primary evidence handoff **cb8a718b94457dd03c519d835de831345bd584a5**. The reader, tests, launch specification and capture/continuation are unchanged in this proposal.
+
+## Repository and publication identities
+
+All four working branches are **codex/assembly-shadow-r01b-h1**.
+
+| Repository | Reference Mac path | Exact reference |
+| --- | --- | --- |
+| night-outlook/hybridclr_demo | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo | incoming reviewed checkpoint b03c3bad8f87c864298b6593f036578da3ed36e7; latest proposal publication is its containing documentation-only child |
+| night-outlook/hybridclr | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr | c3c232023724cbad565b85e9b2c3beea8ce2789a |
+| night-outlook/hybridclr_unity | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity | 948c0e3b4f8891481301770115e8ba4945eea6de |
+| night-outlook/il2cpp_plus | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus | 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3 |
+
+Canonical HTTPS remotes are the corresponding https://github.com/night-outlook/ repository URLs with .git suffix. Reference Mac paths are not fresh checkout observations and assign no synchronization. The containing proposal commit has sole parent **b03c3bad8f87c864298b6593f036578da3ed36e7**, tree **893e350e753c665b9f931897f7da90662c04cc28** at that parent, and only the complete documentation delta declared in PUBLICATION_CONTRACT.json. The final external return supplies the actual latest pushed proposal SHA after four-head verification; the document cannot embed its own containing commit ID.
+
+## Read order and exact proposal
+
+1. Current README and this prefix; the R05 independent report's remaining-assumptions section.
+2. [D5B_P01_PRESERVED_RECORD_RECONCILIATION_PROPOSAL_R01_2026-12-07](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PRESERVED_RECORD_RECONCILIATION_PROPOSAL_R01_2026-12-07): PROPOSAL.md, BOUNDED_SCOPE.json and NEXT_DECISION.md.
+3. LAUNCH_BINDING.json, ADMISSION_AND_CALLER.md, ANCHORS_AND_EXISTING_OBJECTS.md, EXISTING_OBJECTS.json and the unfilled READINESS_TEMPLATE.json.
+4. RETURN_CONTRACT.md, SOURCE_CHECKS.json, SOURCE_INPUTS.json, INTERNAL_REVIEW.md, CANONICAL_PRESERVATION.json, PUBLICATION_CONTRACT.json and REMOTE_STATE.json.
+
+Proposed later operation: one direct invocation of the unchanged seven-element R05 argv, beginning `/usr/bin/python3 -I -S -B -c` and ending `--anchors-stdin`, with its entire reviewed 51,953-byte code argument passed as one unchanged string. Cwd is `/`; replacement environment is exactly LANG=C, LC_ALL=C and PATH=/usr/bin:/bin:/usr/sbin:/sbin. No shell reconstruction, new wrapper, alternate runtime, added option or root override is included. The literal is bound by SHA-256 **bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc**. The standalone remains **156028 bytes**, SHA-256 **921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8**; launch spec remains **54191 bytes**, SHA-256 **fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076**.
+
+Private stdin is the unchanged six-key anchor schema, at most 4,096 bytes then EOF. Prior index/admission/approval SHA-256 values, indexed-original count and complete archive total require independent earlier evidence from the same approved Local session. Only absent separate prior lengths use null. Keep evidence references and approval/runtime/caller annotations outside reader stdin. Actual values are not supplied or published by this proposal.
+
+The proposed archive is the already existing **/Users/ah/GitHub/hybridclr/d5b-qualification-inventory-20261204-p01**. R05 always reads ORIGINALS_INDEX.json plus READ_OUTCOMES.json, CAPTURE_IDENTITY.json, LOCATION_OBSERVATIONS.json, GIT_METADATA.json and HOST_METADATA.json, with fixed ancestry/endpoint metadata checks. Runtime/import/caller inputs are accounted separately. Index/record/aggregate/chunk limits remain 64 KiB / 512 KiB / min(1 MiB, prior total) / 64 KiB; anchor/archive budgets remain separate 120 seconds. Raw streams, SUMMARY.md, config, host executables, admission/approval payloads and a separate selfcheck report are outside the reader content-read set.
+
+## Existing state and required readiness
+
+The deployment **/Users/ah/GitHub/hybridclr/d5b-p01-capture-1.0.0** contains the preserved Capture **1.0.1** five-file release, LOCAL_ADMISSION.json, APPROVED_SCOPE.txt and verification directory under the prior existing-state contract. These eight entries, the verification/results/selfcheck_report.json and archive already exist; no current listing/stat sweep or physical inventory is asserted. The historical user-reported **87 indexed originals / 88 files / 466,164 bytes** require their independent prior basis before use as count/total anchors. A conflict is returned, not normalized.
+
+Preserve all release/admission/approval/verification/archive objects, prior evidence and Local-owned records. Do not apply historical five/seven-entry rosters, renew original P01/C01 approval, recreate an absent sink, rerun verify/selfcheck/P01, repair modes, create the receipt parent/candidate, read raw configuration, invoke xcodebuild, or synchronize a checkout under this proposal. Retained capture commit **5d313a07b3713e9629b6bacc2f3f4de4e4eb93fb** and R04 continuation **91e580cdc0d2d7fa561c4f194f2e926980542026** are unchanged. Their existing release/source pins remain authoritative; no new package/native/build pin is produced. Historical P01 comparison pins remain distinct from the current documentation heads.
+
+Before a later decision, require current independent launcher/interpreter/stdlib/startup/import/native dependency admission, exact same-session and object bindings, actual prior-anchor evidence and a concrete existing reviewed caller. The direct import list, platform/version/flag self-checks, matching source hash and archived provenance declarations do not provide those independent facts. An unadmitted runtime may not be probed to admit itself. Missing evidence or a missing caller produces a specific readiness gap; a new admission method or caller requires a separate bounded proposal/review.
+
+The actual readiness facts are **NotEstablished** in this packet. READINESS_TEMPLATE.json is neither an anchor object nor an approval. The next checkpoint is completed private readiness evidence and a concrete decision binding the exact proposal/source/launch/runtime/caller/input/session/one-attempt envelope. The unchanged whole-R05 source review is not automatically repeated. Required Local validation now: **none assigned**; bounded Local fixes: **none assigned**.
+
+## Complete capture and exact return
+
+The proposed existing caller must transport the exact argv/environment/cwd and private stdin/EOF; capture stdout and stderr separately from launch through both EOFs; retain exact raw bytes and actual numeric exit versus signal; and prove owned direct-child reap/pipe completion. It must enforce a proposed **300-second total monotonic deadline**, including launch/imports/input/reads/drain/reap, and at most **10 additional seconds cleanup** (TERM up to 5, then KILL/reap/drain up to 5). These limits bound caller behavior, not kernel preemption or unobserved descendant extinction.
+
+Stdout is capped at **32,768 bytes plus one overflow probe**; private stderr at **4,096 plus one probe**. Any stderr, timeout, overflow, interruption, capture fault, uncertain ownership/cleanup or exit/result mismatch invalidates the attempt. The separate private caller receipt is at most **8,192 ASCII bytes** and is not appended to stdout. There is no Mac spool or new output directory. No automatic retry, including after failed launch or missing output.
+
+For exact R05, successful selected-record reconciliation is **VerifiedSelectedRecords / Partial / exit 2**, with **WholeR04WrapperDigestNotRecorded** retained. Complete/0 is unreachable on the unchanged normal path and is not accepted. Controlled refusals and interruption variants, output-failure exit 74, signal/unknown termination and precise blocker categories are in RETURN_CONTRACT.md. A complete-looking earlier JSON object does not survive a contradictory actual exit or incomplete caller capture as an accepted result.
+
+An admitted return must retain complete historical source HEAD/tree/ref comparisons, location comparisons, host attempted/returned/capture facts, capture-identity/ledger/anchor outcomes, all validated findings and explicit gaps. It does not freshly verify every original or promote archived observations to current checkout/host qualification. Any missing fact is returned without additional reads or repair. Later raw private capture and provenance evidence remain outside automatic Local publication; no output path or report directory is created here.
+
+## Verification, gates and stop
+
+Primary authenticated 19 immutable input files and checked the reviewed literal/source pins by inert decode, the source-derived Partial/2 relationship, proposal JSON/limit/reference consistency and canonical preservation. The committed independent R05 234-test pass is retained evidence, not a fresh run for this documentation-only task. No reader, actual Mac runtime/archive, native/Unity/Player or retained selfcheck was executed. Source/launch and all earlier evidence are unchanged.
+
+**CLOSED_NO_LOCAL_EXECUTION**; D5BLocalExecution=NotAuthorized; D5LocalValidation=NotAuthorized; approvedEnvelopeGitBlob=null; independentlyReviewedExecutableAdmission=Pending; R03Accepted=false; H2Passed=false; ReadyForHumanReviewGate=false. Native/Unity/Player=NotRun; all 18 real Player cells remain NoCoverage. The proposed read-only leaf does not itself open wider gates.
+
+Stop after the proposal and its source publication. The complete previous WEB_TO_LOCAL follows unchanged as history; its earlier creation/run instructions are not the current next action.
+
+---
+
 # Current handoff - reader R05 INV-05 rereview, Local execution closed
 
 **Next action: Independently Review the bounded INV-05 cleanup-interruption correction.** Request **D5B-P01-RECONCILIATION-READER-R05**; reader **1.0.3**. The user reports R04 **ReturnRequired**, **OUT-01 closed**, **INV-05 open** for archived PipeCloseInterrupted / LeaderWaitInterrupted with interrupted=false. R05 fixes that semantic gap and preserves the closed output correction. Return PassPreservedRecordReaderSourceOnly or ReturnRequired. Production remains **CLOSED_NO_LOCAL_EXECUTION**.
