@@ -1,0 +1,725 @@
+test_actual_isolated_linux_cli_refuses_before_reading_stdin_or_archive (test_entry.CompositionTests.test_actual_isolated_linux_cli_refuses_before_reading_stdin_or_archive) ... ERROR
+test_admission_anchor_mismatch_is_not_repaired_from_identity (test_entry.CompositionTests.test_admission_anchor_mismatch_is_not_repaired_from_identity) ... ERROR
+test_approval_anchor_mismatch_is_not_repaired_from_index (test_entry.CompositionTests.test_approval_anchor_mismatch_is_not_repaired_from_index) ... ERROR
+test_archive_index_cannot_exceed_original_retained_stream_budget (test_entry.CompositionTests.test_archive_index_cannot_exceed_original_retained_stream_budget) ... ERROR
+test_boolean_count_anchor_rejected_before_open (test_entry.CompositionTests.test_boolean_count_anchor_rejected_before_open) ... ERROR
+test_captured_git_query_must_bind_capture_identity_admission (test_entry.CompositionTests.test_captured_git_query_must_bind_capture_identity_admission) ... ERROR
+test_command_field_table_preserves_every_value_and_missing_field (test_entry.CompositionTests.test_command_field_table_preserves_every_value_and_missing_field) ... ERROR
+test_count_and_total_anchor_disagreements (test_entry.CompositionTests.test_count_and_total_anchor_disagreements) ... ERROR
+test_field_table_distinguishes_absent_null_empty_and_false (test_entry.CompositionTests.test_field_table_distinguishes_absent_null_empty_and_false) ... ERROR
+test_git_selection_must_bind_capture_identity_admission (test_entry.CompositionTests.test_git_selection_must_bind_capture_identity_admission) ... ERROR
+test_index_anchor_mismatch_stops_before_selected_reads (test_entry.CompositionTests.test_index_anchor_mismatch_stops_before_selected_reads) ... ERROR
+test_index_duplicate_name_rejected (test_entry.CompositionTests.test_index_duplicate_name_rejected) ... ERROR
+test_index_dynamic_path_rejected (test_entry.CompositionTests.test_index_dynamic_path_rejected) ... ERROR
+test_index_missing_metadata_rejected (test_entry.CompositionTests.test_index_missing_metadata_rejected) ... ERROR
+test_late_anchor_eof_is_not_accepted (test_entry.CompositionTests.test_late_anchor_eof_is_not_accepted) ... ERROR
+test_late_anchor_select_is_not_followed_by_read (test_entry.CompositionTests.test_late_anchor_select_is_not_followed_by_read) ... ERROR
+test_main_unexpected_exception_does_not_print_input_or_traceback (test_entry.CompositionTests.test_main_unexpected_exception_does_not_print_input_or_traceback) ... ERROR
+test_missing_fixed_record_returns_specific_safe_context (test_entry.CompositionTests.test_missing_fixed_record_returns_specific_safe_context) ... ERROR
+test_no_operation_overrides_in_cli (test_entry.CompositionTests.test_no_operation_overrides_in_cli) ... ERROR
+test_nullable_anchor_length_does_not_accept_boolean_or_string (test_entry.CompositionTests.test_nullable_anchor_length_does_not_accept_boolean_or_string) ... ERROR
+test_only_fixed_records_are_opened_and_all_opens_are_read_only (test_entry.CompositionTests.test_only_fixed_records_are_opened_and_all_opens_are_read_only) ... ERROR
+test_output_limit_refuses_without_a_truncated_success (test_entry.CompositionTests.test_output_limit_refuses_without_a_truncated_success) ... ERROR
+test_prior_digest_anchors_do_not_require_invented_separate_lengths (test_entry.CompositionTests.test_prior_digest_anchors_do_not_require_invented_separate_lengths) ... ERROR
+test_projection_does_not_echo_private_values (test_entry.CompositionTests.test_projection_does_not_echo_private_values) ... ERROR
+test_public_error_allowlist_drops_untrusted_code_and_message (test_entry.CompositionTests.test_public_error_allowlist_drops_untrusted_code_and_message) ... ERROR
+test_real_reader_verifies_six_records_and_keeps_historical_gap (test_entry.CompositionTests.test_real_reader_verifies_six_records_and_keeps_historical_gap) ... ERROR
+test_rebound_stream_reference_is_rejected (test_entry.CompositionTests.test_rebound_stream_reference_is_rejected) ... ERROR
+test_selected_digest_drift_stops (test_entry.CompositionTests.test_selected_digest_drift_stops) ... ERROR
+test_selected_git_blob_mismatch_stops_even_with_sha_matching (test_entry.CompositionTests.test_selected_git_blob_mismatch_stops_even_with_sha_matching) ... ERROR
+test_three_readable_repositories_fit_projection_and_recover_tree_ref (test_entry.CompositionTests.test_three_readable_repositories_fit_projection_and_recover_tree_ref) ... ERROR
+test_unknown_anchor_key_rejected_before_open (test_entry.CompositionTests.test_unknown_anchor_key_rejected_before_open) ... ERROR
+test_unselected_stream_and_scope_bytes_are_not_reverified (test_entry.CompositionTests.test_unselected_stream_and_scope_bytes_are_not_reverified) ... ERROR
+test_bootstrap_import_failure_emits_fixed_result_without_json_dependency (test_entry.ArtifactTests.test_bootstrap_import_failure_emits_fixed_result_without_json_dependency) ... ok
+test_bundle_and_literal_launch_source_match_parts (test_entry.ArtifactTests.test_bundle_and_literal_launch_source_match_parts) ... ok
+test_literal_source_digest_failure_stops_before_reader (test_entry.ArtifactTests.test_literal_source_digest_failure_stops_before_reader) ... ok
+test_out01_exception_after_reader_flush_never_appends_second_record (test_entry.ArtifactTests.test_out01_exception_after_reader_flush_never_appends_second_record) ... ok
+test_out01_interrupt_after_reader_flush_never_appends_second_record (test_entry.ArtifactTests.test_out01_interrupt_after_reader_flush_never_appends_second_record) ... ok
+test_out01_interrupt_after_transport_flush_never_appends_second_record (test_entry.ArtifactTests.test_out01_interrupt_after_transport_flush_never_appends_second_record) ... ok
+test_out01_late_fallback_failure_from_handler_has_controlled_exit (test_entry.ArtifactTests.test_out01_late_fallback_failure_from_handler_has_controlled_exit) ... ok
+test_out01_preoutput_source_failure_still_emits_one_sanitized_record (test_entry.ArtifactTests.test_out01_preoutput_source_failure_still_emits_one_sanitized_record) ... ok
+test_out01_terminal_fallback_preserves_normal_process_exit (test_entry.ArtifactTests.test_out01_terminal_fallback_preserves_normal_process_exit) ... ok
+test_out01_terminal_fallback_rethrow_exception_has_clean_process_result (test_entry.ArtifactTests.test_out01_terminal_fallback_rethrow_exception_has_clean_process_result) ... ok
+test_out01_terminal_fallback_rethrow_interrupt_has_clean_process_result (test_entry.ArtifactTests.test_out01_terminal_fallback_rethrow_interrupt_has_clean_process_result) ... ok
+test_out01_terminal_fallback_rethrow_private_exit_has_clean_process_result (test_entry.ArtifactTests.test_out01_terminal_fallback_rethrow_private_exit_has_clean_process_result) ... ok
+test_out01_terminal_interrupted_fallback_rethrow_has_clean_process_result (test_entry.ArtifactTests.test_out01_terminal_interrupted_fallback_rethrow_has_clean_process_result) ... ok
+test_out01_terminal_reader_exit_rethrow_is_protected (test_entry.ArtifactTests.test_out01_terminal_reader_exit_rethrow_is_protected) ... ok
+test_out01_terminal_status_admission_is_protected (test_entry.ArtifactTests.test_out01_terminal_status_admission_is_protected) ... ok
+test_output_interruption_never_appends_second_json_record (test_entry.ArtifactTests.test_output_interruption_never_appends_second_json_record) ... ok
+
+======================================================================
+ERROR: test_actual_isolated_linux_cli_refuses_before_reading_stdin_or_archive (test_entry.CompositionTests.test_actual_isolated_linux_cli_refuses_before_reading_stdin_or_archive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_admission_anchor_mismatch_is_not_repaired_from_identity (test_entry.CompositionTests.test_admission_anchor_mismatch_is_not_repaired_from_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_approval_anchor_mismatch_is_not_repaired_from_index (test_entry.CompositionTests.test_approval_anchor_mismatch_is_not_repaired_from_index)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_archive_index_cannot_exceed_original_retained_stream_budget (test_entry.CompositionTests.test_archive_index_cannot_exceed_original_retained_stream_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_boolean_count_anchor_rejected_before_open (test_entry.CompositionTests.test_boolean_count_anchor_rejected_before_open)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_captured_git_query_must_bind_capture_identity_admission (test_entry.CompositionTests.test_captured_git_query_must_bind_capture_identity_admission)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_command_field_table_preserves_every_value_and_missing_field (test_entry.CompositionTests.test_command_field_table_preserves_every_value_and_missing_field)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_count_and_total_anchor_disagreements (test_entry.CompositionTests.test_count_and_total_anchor_disagreements)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_field_table_distinguishes_absent_null_empty_and_false (test_entry.CompositionTests.test_field_table_distinguishes_absent_null_empty_and_false)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_git_selection_must_bind_capture_identity_admission (test_entry.CompositionTests.test_git_selection_must_bind_capture_identity_admission)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_index_anchor_mismatch_stops_before_selected_reads (test_entry.CompositionTests.test_index_anchor_mismatch_stops_before_selected_reads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_index_duplicate_name_rejected (test_entry.CompositionTests.test_index_duplicate_name_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_index_dynamic_path_rejected (test_entry.CompositionTests.test_index_dynamic_path_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_index_missing_metadata_rejected (test_entry.CompositionTests.test_index_missing_metadata_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_late_anchor_eof_is_not_accepted (test_entry.CompositionTests.test_late_anchor_eof_is_not_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_late_anchor_select_is_not_followed_by_read (test_entry.CompositionTests.test_late_anchor_select_is_not_followed_by_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_main_unexpected_exception_does_not_print_input_or_traceback (test_entry.CompositionTests.test_main_unexpected_exception_does_not_print_input_or_traceback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_missing_fixed_record_returns_specific_safe_context (test_entry.CompositionTests.test_missing_fixed_record_returns_specific_safe_context)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_no_operation_overrides_in_cli (test_entry.CompositionTests.test_no_operation_overrides_in_cli)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_nullable_anchor_length_does_not_accept_boolean_or_string (test_entry.CompositionTests.test_nullable_anchor_length_does_not_accept_boolean_or_string)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_only_fixed_records_are_opened_and_all_opens_are_read_only (test_entry.CompositionTests.test_only_fixed_records_are_opened_and_all_opens_are_read_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_output_limit_refuses_without_a_truncated_success (test_entry.CompositionTests.test_output_limit_refuses_without_a_truncated_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_prior_digest_anchors_do_not_require_invented_separate_lengths (test_entry.CompositionTests.test_prior_digest_anchors_do_not_require_invented_separate_lengths)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_projection_does_not_echo_private_values (test_entry.CompositionTests.test_projection_does_not_echo_private_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_public_error_allowlist_drops_untrusted_code_and_message (test_entry.CompositionTests.test_public_error_allowlist_drops_untrusted_code_and_message)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_real_reader_verifies_six_records_and_keeps_historical_gap (test_entry.CompositionTests.test_real_reader_verifies_six_records_and_keeps_historical_gap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_rebound_stream_reference_is_rejected (test_entry.CompositionTests.test_rebound_stream_reference_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_selected_digest_drift_stops (test_entry.CompositionTests.test_selected_digest_drift_stops)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_selected_git_blob_mismatch_stops_even_with_sha_matching (test_entry.CompositionTests.test_selected_git_blob_mismatch_stops_even_with_sha_matching)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_three_readable_repositories_fit_projection_and_recover_tree_ref (test_entry.CompositionTests.test_three_readable_repositories_fit_projection_and_recover_tree_ref)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_unknown_anchor_key_rejected_before_open (test_entry.CompositionTests.test_unknown_anchor_key_rejected_before_open)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+======================================================================
+ERROR: test_unselected_stream_and_scope_bytes_are_not_reverified (test_entry.CompositionTests.test_unselected_stream_and_scope_bytes_are_not_reverified)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/test_entry.py", line 43, in setUp
+    self.records["CAPTURE_IDENTITY.json"] = make_identity_record(self.anchors)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 70, in make_identity_record
+    sc, r04, fs, selfcheck_tree = source_contract()
+                                  ^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/green_source/tests/identity_fixtures.py", line 26, in source_contract
+    selfcheck_tree = ast.parse(selfcheck_path.read_text())
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/415190c917db/r04_correction/work_evidence/output/P01CaptureV1/source/p01_capture_selfcheck.py'
+
+----------------------------------------------------------------------
+Ran 48 tests in 1.544s
+
+FAILED (errors=32)

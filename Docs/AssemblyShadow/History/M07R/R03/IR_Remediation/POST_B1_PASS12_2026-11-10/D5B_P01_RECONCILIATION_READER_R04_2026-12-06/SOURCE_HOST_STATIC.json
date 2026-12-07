@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "kind": "ExactSourceStaticAndMethodAccounting",
+  "sourceCommit": "00a2cb20e3f481871557309af99688fac97aaf35",
+  "sourceTree": "82d7001d09174863d99848c614457ab4ed7186ae",
+  "python39GrammarFiles": [
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/build_bundle.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/p01_reconcile_v1.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/common.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/entry.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/filesystem.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/identity.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/inventory.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/identity_fixtures.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/inventory_fixtures.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/support.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_archived_interruption.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_entry.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_filesystem.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_identity.py",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_inventory.py"
+  ],
+  "python39GrammarFileCount": 15,
+  "authenticatedFilesBeforeAndAfter": [
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/CANDIDATE_SCOPE.json",
+      "status": "added",
+      "bytes": 4011,
+      "sha256": "1a09ba29d4115a5f4fe8cb2167ed1e914cf723b1eec69d65898f3f4ff5132927",
+      "gitBlob": "28bb0f8fefa56c776c81a579b1e26f1d10366dda"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/DESIGN_DELTA.md",
+      "status": "added",
+      "bytes": 8899,
+      "sha256": "fed35c09e2dff40c5c962e1dc34927ac50b76c9f87dbce3e16613a4a69c1a728",
+      "gitBlob": "d00a7cac40c6eff9ad93e46cb1ba7c72741ecf10"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/PLAN.md",
+      "status": "added",
+      "bytes": 3422,
+      "sha256": "272911b752ce523a606e54f5694ce8060c43287f99c18706aa29a09da79f41e0",
+      "gitBlob": "e3dc251e2ee72ef09db48ecb43ec14213df5c310"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/REGRESSION_MAP.json",
+      "status": "added",
+      "bytes": 3648,
+      "sha256": "8c45c744a81c5e7d9ab4b4ba216a026de07d4326e58b9c4f5790a3f051089e1f",
+      "gitBlob": "fed75b05b57f176f199a76a6bb3f3fce5b9c0770"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/REMOTE_STATE.json",
+      "status": "added",
+      "bytes": 4213,
+      "sha256": "a9fb0bb8eba7fe831eb286f9b47ad843ceade38697ae55533e8589eff2b00233",
+      "gitBlob": "f2e97c06ab52aad26f16bd5383f19799fc072873"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/SOURCE_INPUTS.json",
+      "status": "added",
+      "bytes": 12187,
+      "sha256": "3dae591b3fc8ad24877bef74bb160058b2a657758c6862cc581857f07d2d6772",
+      "gitBlob": "ab0213ee60aeb481fa13019d946658903fe18635"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/ANCHOR_SCHEMA.json",
+      "status": "modified",
+      "bytes": 2867,
+      "sha256": "41181d8d3666491897686bb26bd7c5bcd013ce02770f4669e65c067cd36a7b29",
+      "gitBlob": "ee776313ef29ef906023f6345904cd90a05b0e84"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/LAUNCH_SPEC.json",
+      "status": "modified",
+      "bytes": 53999,
+      "sha256": "d27dff6331bac0e2f157620e3a56907f67949da9f7bfc8332a90d065624562b7",
+      "gitBlob": "173b805cf5243021f02ab2ecfb8a59c223bef9ac"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/build_bundle.py",
+      "status": "modified",
+      "bytes": 8450,
+      "sha256": "64da9fbffcd5e9a87d4bf3ee2ecf200e5909aee803774fe5b891dfe76ac70c23",
+      "gitBlob": "68474f5ad45213980031db8e1245ee9b3ca28d1a"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/p01_reconcile_v1.py",
+      "status": "modified",
+      "bytes": 155455,
+      "sha256": "afd0648745539182deec3754629f85ebff9d5dbb89597605be1c333731392f38",
+      "gitBlob": "1305b985840e7912e10a9a94a9700e1316afe800"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/common.py",
+      "status": "modified",
+      "bytes": 916,
+      "sha256": "55fb620475f3341dd6bc7214b583b4ca1bebc6a56c08fa392501f522f95197fd",
+      "gitBlob": "0de18ffe978caa303ca9a1e94993e4b2d642b5ba"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/entry.py",
+      "status": "modified",
+      "bytes": 18336,
+      "sha256": "ba9e4a6faabf0256a723d18e22541b7a36f80b6be4ea80f4f56a119901967d22",
+      "gitBlob": "57e838275e7be3e9bdeab3daaa7044dfba8d2b83"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/inventory.py",
+      "status": "modified",
+      "bytes": 65979,
+      "sha256": "78096c1ede1a0fa815dec613b47336935e6847ae955348fa4a6bfa7d654c032b",
+      "gitBlob": "32d48343f85e9c1890729004e56c65d2f13c028a"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_archived_interruption.py",
+      "status": "added",
+      "bytes": 2016,
+      "sha256": "0ac59f60a8982677a10fd0b30581fee69ebfb2307f29f8033c392fb6ff74c385",
+      "gitBlob": "cd40320dbed1d8c348a6b136d03883b299d8ed91"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_entry.py",
+      "status": "modified",
+      "bytes": 37175,
+      "sha256": "2aba510cb86c81efa1f34de1033af118a628816ce7525f2d112d0465ef01ed7b",
+      "gitBlob": "0c3e18be3763e34f7d60edcd7bc26290d42a7200"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_inventory.py",
+      "status": "modified",
+      "bytes": 50293,
+      "sha256": "1a5e447321cb743b09f1c16667a159d60077eadf14a60674714dab1eb83f1a78",
+      "gitBlob": "26bd2eb094cc42de843e07ecfb6365b88f9eca0e"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/filesystem.py",
+      "bytes": 16732,
+      "sha256": "700c4890b5b71c769e42d8834fb3da848badddae66ce35a25c40ae241354519d",
+      "gitBlob": "e72409c295200a4a7692d1c8cda7c0189a0fdf03"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/inventory_fixtures.py",
+      "bytes": 20559,
+      "sha256": "08dff3753d42ec397f71557996745afde16b9adc3013eba2473b60c13a846fb8",
+      "gitBlob": "5f477f50f54f4b45cad8aa659165c8dd5c063a7a"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_filesystem.py",
+      "bytes": 45913,
+      "sha256": "d3c12e15dc5eab24e51639a15f5aef709053d82379edd14009cc9305938c69c6",
+      "gitBlob": "27ba17f8cb499d7b9005f673d148eb71fa87f820"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/CANDIDATE_SCOPE.json",
+      "bytes": 4490,
+      "sha256": "c42e45d7d9435d812d602fa472c958c250ebbc0449a542e921a1e4664b7c0f79",
+      "gitBlob": "afa194d7eb8cfeb61537ad3e2051ed54efc1421f"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/DESIGN_DELTA.md",
+      "bytes": 10471,
+      "sha256": "dfbe5839a20e8ec52dd197119afaccf77b6e11a2ced7f965674de6059c52e21d",
+      "gitBlob": "26408fe9de643849a921c53b8115e28b0c6b43ad"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/PLAN.md",
+      "bytes": 2825,
+      "sha256": "a81d903bd239b37bd0bb6994bc2ce627b7d2e292f392ebfa2caa563aa5230dcf",
+      "gitBlob": "13a1f180b6e36c04644596a2364485ce43e2142d"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/REGRESSION_MAP.json",
+      "bytes": 12147,
+      "sha256": "440ba41bbe9941e56db44b3d6042efaa84af9e6238bb0cd567ac5ffff0199be3",
+      "gitBlob": "99e8d90c59fa182236805bb269f6f3b611edc9d5"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/REMOTE_STATE.json",
+      "bytes": 3347,
+      "sha256": "d7069a8824858f78d36de06144e0701e12731b81464cdecb1e7c0c48a4940f6d",
+      "gitBlob": "7efdeda1c60cfbeef9cc5e6077b5f94321ac9c04"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/SOURCE_INPUTS.json",
+      "bytes": 13155,
+      "sha256": "6c3908209500ec2268815bf4e0c0c80ad496d8fe30f16e41ed9a467fc556e56f",
+      "gitBlob": "ab09944238ef565722be60a8f8ef1adfa195102d"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/CANDIDATE_SCOPE.json",
+      "bytes": 3613,
+      "sha256": "8b69e04446933b3d8490b3f23c1e8755f002dd0dbccdc4b4ced61b16c74ecf26",
+      "gitBlob": "bb8fb9df22ff3f24994ec4e0bdffe128c47997c6"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/DESIGN.md",
+      "bytes": 14432,
+      "sha256": "4a5b37c507c7ae8fff6edec865a7dd615d2fb964925fcf69e6caae84cb26d9cc",
+      "gitBlob": "f817ca9899ed41e6588951d71920be561b00b5f4"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/OUTPUT_FORMAT.md",
+      "bytes": 3590,
+      "sha256": "656d313e11dba20a3630a377eecde32fe270dffee8b0c506883815d5108db7d9",
+      "gitBlob": "23823b0af3318d2dcdb6771c1e9ca6a2bc90a64d"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/PLAN.md",
+      "bytes": 2441,
+      "sha256": "367f3a49b721ebcba51d83a749cd520d545063c9edf3a0aba91b79a238742589",
+      "gitBlob": "155eebd8d473b3734534804a708b224d8f41b19b"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/REMOTE_STATE.json",
+      "bytes": 4176,
+      "sha256": "320f1c3226684afd5e853f281e7e8687f89f56f4d5f7ff424ce3c3875cf2798f",
+      "gitBlob": "0e0a0604729e5124b1ba6216bdc58c76913643e6"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/SOURCE_INPUTS.json",
+      "bytes": 3535,
+      "sha256": "fa7c6814899ea2153e76ba023a8ac8a8e0e4038c1bb66c8e285ddb18321ca462",
+      "gitBlob": "e14ca4e1873d47bbde51c8ee1d57f57fb59777bb"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/identity.py",
+      "bytes": 43362,
+      "sha256": "75e28a1e3ad5e7b4c2750819a025e6e03349a8be804f02899e7667133d17c436",
+      "gitBlob": "6ff1b77e5213c5cf4e9db6472795ec78ccf68f4a"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/identity_fixtures.py",
+      "bytes": 16518,
+      "sha256": "7112c783ce4cd1526bf27d181e06f4dc51bed17294b1b5a239eeb29b44213dd1",
+      "gitBlob": "e4c3493a30dd111660c3481fd1b6fa5a5eed5172"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/support.py",
+      "bytes": 474,
+      "sha256": "c524e38bfc970dc72c11e64419e2511157255c6191c65e5b970bd9964c6839c6",
+      "gitBlob": "bbecb8be4f6e943b743f2ca58a10dea305694499"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_identity.py",
+      "bytes": 25704,
+      "sha256": "c3a10e9e8d824640caa57f03b31f5037460794a05d1b8e6121d5e3ff77a5534a",
+      "gitBlob": "15246b1a03f83ab242523717db11e7b5fecc0804"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_v1.py",
+      "bytes": 51565,
+      "sha256": "b05da9035f9ea2a5d9ffecaacf008b9783cb8951ea5c808e37a752f9eb1e9f96",
+      "gitBlob": "54e89654f284dea376a84537f0648587e621bf40"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_fs.py",
+      "bytes": 39914,
+      "sha256": "34bd17cac8122ebdabd8ba7cf2772f741c0180143f6598f72b70e942afa7098a",
+      "gitBlob": "4510d88d9a24c1a7f4c96d00bcbfdbe63cdeeafe"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_process.py",
+      "bytes": 15441,
+      "sha256": "e651ddab5876033e61b2b605f011686acd467481ecaa6e0b2f2bfd6dad7a5683",
+      "gitBlob": "17b4bc9d4f6f3e7f5f1c8784fa45cada32898892"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_selfcheck.py",
+      "bytes": 25790,
+      "sha256": "78b9417467c4213bf46003386b9f9482238e3b3524ceb237e7b33b71fbbe426d",
+      "gitBlob": "663454fb736997ce056b5cf701635209a57cc405"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/resume/p01_resume_r04.py",
+      "bytes": 54069,
+      "sha256": "de1ff0932dbc70cdad7f6f1b0ff9ffd15f41bec86aae57d072bf8b0d7baa8cda",
+      "gitBlob": "2a57d9fc4a28a4b78181b96b542badf1b365112a"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/RELEASE_MANIFEST.json",
+      "bytes": 1500,
+      "sha256": "438bc81239034cc791dc0ea9c413ca00bd3a783ab1eeee89a9aeb0204a09ec1c",
+      "gitBlob": "0227b5228f1d33caa4040ced3d60215b7506d18d"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/ASSESSMENT.md",
+      "bytes": 10562,
+      "sha256": "379cfc836d8b3e8180de6c30304d46d50237f950e2db37dc2db14ad868414af4",
+      "gitBlob": "6cb4e6592f814af54691ef98ec3aaad24c40b3f6"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/RECONCILE_EXISTING.md",
+      "bytes": 9277,
+      "sha256": "0ae0071114ee2712eaf40dd2645016e718fbf1ad7530c7a52729a39456f2bb4c",
+      "gitBlob": "769f24afdceaeb22125c3a814c808b4df0e3a5bd"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/EVIDENCE_REQUEST.json",
+      "bytes": 5450,
+      "sha256": "ecadef8e2a3ae010aff1edb21872a8a83898611e85303c37205851be54dc273f",
+      "gitBlob": "de54cdd4d685fb70ae77b1867a104d120a3ffc4d"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/FUTURE_SCOPE_DECISIONS.md",
+      "bytes": 5268,
+      "sha256": "e899d56f03c1165caba2c6efe4c91d6c5d111132807d73ed6968948eaf71c0a6",
+      "gitBlob": "a0b48e8a51c699abd73f0bae869256a167838bd3"
+    }
+  ],
+  "testMethods": {
+    "incoming": 215,
+    "current": 228,
+    "unchangedAst": 212,
+    "modified": [
+      "test_entry.ArtifactTests.test_out01_late_fallback_failure_from_handler_has_controlled_exit",
+      "test_inventory.InventoryProjectionTests.test_inv05_faults_after_eof_preserve_complete_streams",
+      "test_inventory.InventoryProjectionTests.test_inv05_prefix_with_collection_fault_remains_partial"
+    ],
+    "added": [
+      "test_archived_interruption.ArchivedInterruptionCompositionTests.test_inv05_archived_interrupted_complete_streams_rejected_by_standalone",
+      "test_archived_interruption.ArchivedInterruptionCompositionTests.test_inv05_archived_interrupted_prefix_rejected_by_standalone",
+      "test_entry.ArtifactTests.test_out01_terminal_fallback_preserves_normal_process_exit",
+      "test_entry.ArtifactTests.test_out01_terminal_fallback_rethrow_exception_has_clean_process_result",
+      "test_entry.ArtifactTests.test_out01_terminal_fallback_rethrow_interrupt_has_clean_process_result",
+      "test_entry.ArtifactTests.test_out01_terminal_fallback_rethrow_private_exit_has_clean_process_result",
+      "test_entry.ArtifactTests.test_out01_terminal_interrupted_fallback_rethrow_has_clean_process_result",
+      "test_entry.ArtifactTests.test_out01_terminal_reader_exit_rethrow_is_protected",
+      "test_entry.ArtifactTests.test_out01_terminal_status_admission_is_protected",
+      "test_inventory.InventoryProjectionTests.test_inv05_archived_git_and_host_interrupted_rows_are_rejected",
+      "test_inventory.InventoryProjectionTests.test_inv05_archived_interrupted_complete_streams_are_rejected",
+      "test_inventory.InventoryProjectionTests.test_inv05_archived_interrupted_prefix_with_required_cleanup_is_rejected",
+      "test_inventory.InventoryProjectionTests.test_inv05_archived_unlaunched_interruption_is_rejected"
+    ],
+    "removed": []
+  },
+  "allRegressionIdsResolveToActualTests": true,
+  "runtimeMatrix": "NotRun"
+}

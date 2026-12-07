@@ -1,0 +1,673 @@
+{
+  "schemaVersion": 1,
+  "kind": "ResidualCorrectionRegressionEvidence",
+  "requestId": "D5B-P01-RECONCILIATION-READER-R04",
+  "incomingHandoffCommit": "4626cc51b5208340486f2ad06e8c60e3da09238e",
+  "correctedSourceCommit": "00a2cb20e3f481871557309af99688fac97aaf35",
+  "correctedSourceTree": "82d7001d09174863d99848c614457ab4ed7186ae",
+  "testOverlayBytesMatchExactCorrectedSource": true,
+  "testMethodAccounting": {
+    "incoming": 215,
+    "current": 228,
+    "unchangedAst": 212,
+    "modified": [
+      "test_entry.ArtifactTests.test_out01_late_fallback_failure_from_handler_has_controlled_exit",
+      "test_inventory.InventoryProjectionTests.test_inv05_faults_after_eof_preserve_complete_streams",
+      "test_inventory.InventoryProjectionTests.test_inv05_prefix_with_collection_fault_remains_partial"
+    ],
+    "added": [
+      "test_archived_interruption.ArchivedInterruptionCompositionTests.test_inv05_archived_interrupted_complete_streams_rejected_by_standalone",
+      "test_archived_interruption.ArchivedInterruptionCompositionTests.test_inv05_archived_interrupted_prefix_rejected_by_standalone",
+      "test_entry.ArtifactTests.test_out01_terminal_fallback_preserves_normal_process_exit",
+      "test_entry.ArtifactTests.test_out01_terminal_fallback_rethrow_exception_has_clean_process_result",
+      "test_entry.ArtifactTests.test_out01_terminal_fallback_rethrow_interrupt_has_clean_process_result",
+      "test_entry.ArtifactTests.test_out01_terminal_fallback_rethrow_private_exit_has_clean_process_result",
+      "test_entry.ArtifactTests.test_out01_terminal_interrupted_fallback_rethrow_has_clean_process_result",
+      "test_entry.ArtifactTests.test_out01_terminal_reader_exit_rethrow_is_protected",
+      "test_entry.ArtifactTests.test_out01_terminal_status_admission_is_protected",
+      "test_inventory.InventoryProjectionTests.test_inv05_archived_git_and_host_interrupted_rows_are_rejected",
+      "test_inventory.InventoryProjectionTests.test_inv05_archived_interrupted_complete_streams_are_rejected",
+      "test_inventory.InventoryProjectionTests.test_inv05_archived_interrupted_prefix_with_required_cleanup_is_rejected",
+      "test_inventory.InventoryProjectionTests.test_inv05_archived_unlaunched_interruption_is_rejected"
+    ],
+    "removed": []
+  },
+  "groups": {
+    "inventory": {
+      "red": {
+        "tests": 89,
+        "failureReports": 16,
+        "errors": 0,
+        "exitCode": 1
+      },
+      "focusedGreen": {
+        "tests": 89,
+        "failures": 0,
+        "errors": 0,
+        "exitCode": 0
+      },
+      "newMethods": 4,
+      "interruptedVariants": 16
+    },
+    "composition": {
+      "red": {
+        "tests": 2,
+        "failureReports": 2,
+        "errors": 0,
+        "exitCode": 1
+      },
+      "newMethods": 2,
+      "green": "Both passed in the exact-source 228-method suite"
+    },
+    "output": {
+      "red": {
+        "tests": 6,
+        "failureReports": 6,
+        "errors": 0,
+        "subprocessCases": 8,
+        "exitCode": 1
+      },
+      "redSelectionQualification": "The new status-normalization helper has no predecessor site; its locator test is excluded from RED and covered in corrected-source GREEN.",
+      "exactReviewCounterexample": {
+        "target": "_source_failure bare SystemExit rethrow, literal line 20",
+        "activeContext": "PermissionError",
+        "exitCode": -2,
+        "stdoutBytes": 335,
+        "stderrBytes": 750,
+        "originalPrivateSentinelExposed": true,
+        "tracebackLengthQualification": "This harness records 750 stderr bytes; the review reported 804. Harness traceback length differs; the same original-context disclosure is reproduced."
+      },
+      "focusedGreen": {
+        "tests": 48,
+        "exitCode": 0,
+        "versionMetadata": "R03 1.0.1",
+        "record": "regressions/output/focused_green/SUMMARY.json"
+      },
+      "exactSourceGreen": {
+        "tests": 7,
+        "subprocessCases": 11,
+        "emptyStderrCases": 11,
+        "failures": 0,
+        "errors": 0,
+        "exitCode": 0,
+        "record": "regressions/output/exact_source_green/run.metadata.json"
+      },
+      "newMethods": 7
+    }
+  },
+  "preliminarySetupErrors": {
+    "count": 2,
+    "cause": "An isolated output test copy initially omitted sibling capture-source fixtures and then RELEASE_MANIFEST.json; authenticated dependencies were supplied before focused GREEN.",
+    "rawErrorLogs": [
+      "regressions/output/setup/green_missing_fixture_source.stderr.txt",
+      "regressions/output/setup/green_missing_fixture_manifest.stderr.txt"
+    ],
+    "notAcceptanceEvidence": true
+  },
+  "artifacts": [
+    {
+      "path": "regressions/composition/RED.json",
+      "bytes": 1443,
+      "sha256": "da52172508426cd6dc88d56e66d345228f99c6a5ee598dbbe8b0945c8f2a8946",
+      "gitBlob": "77aa27f5c139992c2cd68e60e8eccdac32602fa0",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/composition/RED.stderr.log",
+      "bytes": 2545,
+      "sha256": "fc8ca80f0513668454ae7b5bb93bc6d4281011c7b97a5994a42b18291afe83b8",
+      "gitBlob": "cebd134fab15c7db3eb8779a3f7369e849df6867",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/composition/RED.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/inventory/changed_methods.json",
+      "bytes": 1243,
+      "sha256": "04c8caed08cf54ed0ae7958d87284b669cad00d6d0fb1985962a19888fcae648",
+      "gitBlob": "787572420f7a4c33b12e89aedc690a8c09781b3f",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/inventory/green.metadata.json",
+      "bytes": 1535,
+      "sha256": "bfbe46399bbf086b1ec69f7e15d597756a61b5cf57769058baf97c1ecc48dda3",
+      "gitBlob": "8aa1287c8a95319194111d6cb0722832ef1e6a6a",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/inventory/green.stderr.txt",
+      "bytes": 14752,
+      "sha256": "45a4fa4bfccd6f123730a8ebd5fe084704eb4eaa2ccbd57d967c186c29dc594e",
+      "gitBlob": "f7669ba15b4a4f9ebdbc2f4e11f41b121b843dc8",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/inventory/green.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/inventory/red.metadata.json",
+      "bytes": 1782,
+      "sha256": "9d1307961b515b6fe6ad52ecdbac67c62bc917162f2c7563ba4cbb454395e21d",
+      "gitBlob": "dddbe951db7210f8e4a7b5f371ccce95bf3d1b9b",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/inventory/red.stderr.txt",
+      "bytes": 32492,
+      "sha256": "198de1ea4d7edd0f2353ab36c1c5eb8e7bfceacba7c9cb02490d3bcbfc5157ad",
+      "gitBlob": "d922aed1b3225644d60cfce900b96674069749bf",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/inventory/red.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/capture_terminal_tests.py",
+      "bytes": 3582,
+      "sha256": "917e486b6f1bf73dfc9e9785d33b4882a8f5970af4ca68ff4b7cc7f02c5c74d0",
+      "gitBlob": "7de16d111e0d6091c8e8fbfef66783df02c25433",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/01-fallback-PermissionError-normal.metadata.json",
+      "bytes": 1022,
+      "sha256": "78af1a13d02b5518db63cdc3ed87a4c7a12992232e193c792c5ee44928d7fd08",
+      "gitBlob": "03d66fb9d908e1cc248b4588cf764ddbca1e851a",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/01-fallback-PermissionError-normal.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/01-fallback-PermissionError-normal.stdout.bin",
+      "bytes": 335,
+      "sha256": "f18b8fe63a403cc19410dbc0fed1c69cd55b0e6f39fca5ccb94dc0281aa4d671",
+      "gitBlob": "0a6199683e9dc3af510bbff28f63a6460b3a9ead",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/02-fallback-KeyboardInterrupt-normal.metadata.json",
+      "bytes": 1032,
+      "sha256": "352e4c1b75e1aa87ddd65cb034507aaed4ab128d251eb6b626fa5ab98bdcb163",
+      "gitBlob": "9f61b2ecfdf4e7ec377be74f07b6a7d91746b50c",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/02-fallback-KeyboardInterrupt-normal.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/02-fallback-KeyboardInterrupt-normal.stdout.bin",
+      "bytes": 339,
+      "sha256": "ab039a7e38ece250e17edb906e68a201972a72e8b16e9e62e41ecfd7332a2fee",
+      "gitBlob": "063de66bd9882bdeecc782949e7fb53e8e6cbcfc",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/03-fallback-PermissionError-RuntimeError.metadata.json",
+      "bytes": 1058,
+      "sha256": "e144cd549aed39bcca0c95333ee737a92587246041e298cd78d7ffca512d6101",
+      "gitBlob": "bbe17e0a6aab6d6b71a81be23f1608160ffa936a",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/03-fallback-PermissionError-RuntimeError.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/03-fallback-PermissionError-RuntimeError.stdout.bin",
+      "bytes": 335,
+      "sha256": "f18b8fe63a403cc19410dbc0fed1c69cd55b0e6f39fca5ccb94dc0281aa4d671",
+      "gitBlob": "0a6199683e9dc3af510bbff28f63a6460b3a9ead",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/04-fallback-PermissionError-KeyboardInterrupt.metadata.json",
+      "bytes": 1074,
+      "sha256": "f42b56816f5dba9389a543306f5f3a03284d7e9d0a7e629d98988a2b36139e49",
+      "gitBlob": "b8a4b6143a10a089971803a2f78cf06e0448cd8e",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/04-fallback-PermissionError-KeyboardInterrupt.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/04-fallback-PermissionError-KeyboardInterrupt.stdout.bin",
+      "bytes": 335,
+      "sha256": "f18b8fe63a403cc19410dbc0fed1c69cd55b0e6f39fca5ccb94dc0281aa4d671",
+      "gitBlob": "0a6199683e9dc3af510bbff28f63a6460b3a9ead",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/05-fallback-PermissionError-SystemExit.metadata.json",
+      "bytes": 1055,
+      "sha256": "7dd6536c5c9827ef1026b889b158795b6f617188d5aefc2311e1bcb5ffd86292",
+      "gitBlob": "de2e33842eed2852c2a6417d37353d3b2c371b97",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/05-fallback-PermissionError-SystemExit.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/05-fallback-PermissionError-SystemExit.stdout.bin",
+      "bytes": 335,
+      "sha256": "f18b8fe63a403cc19410dbc0fed1c69cd55b0e6f39fca5ccb94dc0281aa4d671",
+      "gitBlob": "0a6199683e9dc3af510bbff28f63a6460b3a9ead",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/06-fallback-KeyboardInterrupt-KeyboardInterrupt.metadata.json",
+      "bytes": 1084,
+      "sha256": "ff2056d2bfe76140b81a6fb5cadade378fba2528afd8a4ae849a37ce08f17ae9",
+      "gitBlob": "d968ea6090c4a85420346a120ea1bcbbdfb90052",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/06-fallback-KeyboardInterrupt-KeyboardInterrupt.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/06-fallback-KeyboardInterrupt-KeyboardInterrupt.stdout.bin",
+      "bytes": 339,
+      "sha256": "ab039a7e38ece250e17edb906e68a201972a72e8b16e9e62e41ecfd7332a2fee",
+      "gitBlob": "063de66bd9882bdeecc782949e7fb53e8e6cbcfc",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/07-bootstrap-reader-KeyboardInterrupt.metadata.json",
+      "bytes": 1018,
+      "sha256": "e6f2205326fbfd079a1d213dd56ee54853f81cfb775356706f1a1e8e98705755",
+      "gitBlob": "6e22436b4a190e3970236cb35c82758f18814668",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/07-bootstrap-reader-KeyboardInterrupt.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/07-bootstrap-reader-KeyboardInterrupt.stdout.bin",
+      "bytes": 301,
+      "sha256": "52c83a05b9be26a285cc1f587613cca7ac9e48d21b1c90b9d74a3f76b4fe38bd",
+      "gitBlob": "96942a7194ff0aac73fdfc1ba8464f60b998eb99",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/08-bootstrap-reader-RuntimeError.metadata.json",
+      "bytes": 1002,
+      "sha256": "f15650eca5dfbe6617e1e3012cb1f1e0206430c8aa55217e6ebc166a3b11ffc5",
+      "gitBlob": "eccd7b79a370b87abc74da66a70f8331f3f90358",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/08-bootstrap-reader-RuntimeError.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/08-bootstrap-reader-RuntimeError.stdout.bin",
+      "bytes": 301,
+      "sha256": "52c83a05b9be26a285cc1f587613cca7ac9e48d21b1c90b9d74a3f76b4fe38bd",
+      "gitBlob": "96942a7194ff0aac73fdfc1ba8464f60b998eb99",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/09-status-PermissionError-KeyboardInterrupt.metadata.json",
+      "bytes": 1141,
+      "sha256": "2ce0044aaa0055f7a796afdd951c05551a5c79455244b25076a6186146be8679",
+      "gitBlob": "2eff8ff813c9282df60bf3e6cc8fa27bf8b31b52",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/09-status-PermissionError-KeyboardInterrupt.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/09-status-PermissionError-KeyboardInterrupt.stdout.bin",
+      "bytes": 335,
+      "sha256": "f18b8fe63a403cc19410dbc0fed1c69cd55b0e6f39fca5ccb94dc0281aa4d671",
+      "gitBlob": "0a6199683e9dc3af510bbff28f63a6460b3a9ead",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/10-status-PermissionError-RuntimeError.metadata.json",
+      "bytes": 1125,
+      "sha256": "797f3c53a9d1592cc2a8e4670dae60100363a7aef82a6d813ed04451bd4502ab",
+      "gitBlob": "0a10b3f4983b4f596f1c5f9fb28524a087dfc0a1",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/10-status-PermissionError-RuntimeError.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/10-status-PermissionError-RuntimeError.stdout.bin",
+      "bytes": 335,
+      "sha256": "f18b8fe63a403cc19410dbc0fed1c69cd55b0e6f39fca5ccb94dc0281aa4d671",
+      "gitBlob": "0a6199683e9dc3af510bbff28f63a6460b3a9ead",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/11-status-PermissionError-SystemExit.metadata.json",
+      "bytes": 1119,
+      "sha256": "6ebb0ee970e1d7c85c685d805b9286f1f95349932cea6058a8ee3944d8134922",
+      "gitBlob": "2faeba40b0f08906bd4d54b146edf67331e4a3b9",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/11-status-PermissionError-SystemExit.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/11-status-PermissionError-SystemExit.stdout.bin",
+      "bytes": 335,
+      "sha256": "f18b8fe63a403cc19410dbc0fed1c69cd55b0e6f39fca5ccb94dc0281aa4d671",
+      "gitBlob": "0a6199683e9dc3af510bbff28f63a6460b3a9ead",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/run.metadata.json",
+      "bytes": 15105,
+      "sha256": "eb2f7aaaa03e90730451f477d93bd40f74bdaf71632cd3886e3d58f337d7922b",
+      "gitBlob": "e5ad725b20792b04911d76ece3d1c1123b773fb8",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/unittest.stderr.txt",
+      "bytes": 1246,
+      "sha256": "80e785c9e1505a6e1ed95ce7f228cc60af375b4e8604d1388f10001e051ecd1b",
+      "gitBlob": "82a7aab7b393b6367a54529038730b276c94a5c0",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/exact_source_green/unittest.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/fixture_sources.metadata.json",
+      "bytes": 1530,
+      "sha256": "9adc5d21aa2a86603b9c91634d15a45256c910788de22f43e8b82db60659fb3e",
+      "gitBlob": "a973864d0301c7a320afc9a6bebcf31a6cfd7cdb",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/focused_green/SUMMARY.json",
+      "bytes": 1501,
+      "sha256": "0db1795a80dfc07ae0c2b0b9b9a835e25962af3ab93587c2ca1b6d38d9cd0f49",
+      "gitBlob": "d04dba4377869452573a0d1c71dc39406e77d94b",
+      "preservedRawBytes": false
+    },
+    {
+      "path": "regressions/output/focused_green/unittest.stderr.txt",
+      "bytes": 7309,
+      "sha256": "b89d4aa36403db793efd2fd49f6840cdbbbd801020936b54205e025247e8483a",
+      "gitBlob": "aa563f7a947c438f1370aea78cfa722bf444be88",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/focused_green/unittest.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/01-fallback-PermissionError-KeyboardInterrupt.metadata.json",
+      "bytes": 1075,
+      "sha256": "9c7eb71efb30b2f945308944e2663637cc42cef05414ebb3c43ea93be7601c0a",
+      "gitBlob": "fc4cbd836b551989454037ef54557203418cbbfe",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/01-fallback-PermissionError-KeyboardInterrupt.stderr.bin",
+      "bytes": 750,
+      "sha256": "e6095207d02631f8be5e4cefaa8b0a96fada2dac2706f9d43f73756e934bc876",
+      "gitBlob": "b899a38762c00048d58d5f94883ce360a142d782",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/01-fallback-PermissionError-KeyboardInterrupt.stdout.bin",
+      "bytes": 335,
+      "sha256": "0ed3119e25c9f49df8403a9c1c7b7130797bc4c0727aae01a0cebae5152522b6",
+      "gitBlob": "94524cc3cace974848a97c654b03edd7c51dfbe9",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/02-fallback-PermissionError-RuntimeError.metadata.json",
+      "bytes": 1059,
+      "sha256": "4cba8f4fc71e63ec5d392d876cd9802e1de25ec15a9418c5192ee5e1e77c632c",
+      "gitBlob": "b7c2edbfffd1f6d5f5f697e8c08df245deacf5c1",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/02-fallback-PermissionError-RuntimeError.stderr.bin",
+      "bytes": 745,
+      "sha256": "778a28c69df2417b0ad5e72e8ed4ac342722b2e0e499adbbd09d340eed314b76",
+      "gitBlob": "780cebf26b8f826b95c4ee43d64c7bf5c726ab98",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/02-fallback-PermissionError-RuntimeError.stdout.bin",
+      "bytes": 335,
+      "sha256": "0ed3119e25c9f49df8403a9c1c7b7130797bc4c0727aae01a0cebae5152522b6",
+      "gitBlob": "94524cc3cace974848a97c654b03edd7c51dfbe9",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/03-fallback-PermissionError-SystemExit.metadata.json",
+      "bytes": 1055,
+      "sha256": "85ea6856a75ba7fde51e2c118e601545bc815bffe023ae42754e0e7446d03948",
+      "gitBlob": "2c0fe85bef9c8c3e05f7897a4c108bbdd8714f0f",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/03-fallback-PermissionError-SystemExit.stderr.bin",
+      "bytes": 34,
+      "sha256": "594a0be4d69790e5444261577099c44ca0cff031a77466dc19d305b61d3d605a",
+      "gitBlob": "38911a2f1ab71294953f258007d8a1ef8fac8927",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/03-fallback-PermissionError-SystemExit.stdout.bin",
+      "bytes": 335,
+      "sha256": "0ed3119e25c9f49df8403a9c1c7b7130797bc4c0727aae01a0cebae5152522b6",
+      "gitBlob": "94524cc3cace974848a97c654b03edd7c51dfbe9",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/04-fallback-KeyboardInterrupt-KeyboardInterrupt.metadata.json",
+      "bytes": 1085,
+      "sha256": "f28cd1be22daf7f6776fad508633d3b024829ec6b9b9ccd44c68656a45d429bb",
+      "gitBlob": "54f5bb04325a00f8b0c164c44275a4b722a40095",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/04-fallback-KeyboardInterrupt-KeyboardInterrupt.stderr.bin",
+      "bytes": 754,
+      "sha256": "7d6269b2d3749b42c292151b197ad80d8f0bc077d3da0e0083d6ff9026a9726e",
+      "gitBlob": "ce24c1028bc4c52d46e87e856580592c0a6ef891",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/04-fallback-KeyboardInterrupt-KeyboardInterrupt.stdout.bin",
+      "bytes": 339,
+      "sha256": "afda36b1da5a897e7b234773b70139d1257299eccac613f10b6638b7ce1c4ec1",
+      "gitBlob": "2b00211d5375d03788d53587ff54a874b2d4ea51",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/05-fallback-PermissionError-normal.metadata.json",
+      "bytes": 1022,
+      "sha256": "74ad23f2519dc9d4e45a46b76ad1b97d2dc6b411adbabc89f486900da2808a6b",
+      "gitBlob": "abadb2a2fcd5b9cf1e488c3c7ad4f0d35e92ac27",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/05-fallback-PermissionError-normal.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/05-fallback-PermissionError-normal.stdout.bin",
+      "bytes": 335,
+      "sha256": "0ed3119e25c9f49df8403a9c1c7b7130797bc4c0727aae01a0cebae5152522b6",
+      "gitBlob": "94524cc3cace974848a97c654b03edd7c51dfbe9",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/06-fallback-KeyboardInterrupt-normal.metadata.json",
+      "bytes": 1032,
+      "sha256": "5930d1917527fa761dacdf3b9e67c0249ce9effc0e9f86a8c248cb5bddef3ffa",
+      "gitBlob": "e46ca2d36e03144d360340a93fb044916ea8e3fe",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/06-fallback-KeyboardInterrupt-normal.stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/06-fallback-KeyboardInterrupt-normal.stdout.bin",
+      "bytes": 339,
+      "sha256": "afda36b1da5a897e7b234773b70139d1257299eccac613f10b6638b7ce1c4ec1",
+      "gitBlob": "2b00211d5375d03788d53587ff54a874b2d4ea51",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/07-bootstrap-reader-KeyboardInterrupt.metadata.json",
+      "bytes": 1015,
+      "sha256": "23883269289f4e4e38df6ef1e123d359cd60fe62874ed9db64c98d424ce46fba",
+      "gitBlob": "9f586e741326657813cde1429a9e3f4b954c4282",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/07-bootstrap-reader-KeyboardInterrupt.stderr.bin",
+      "bytes": 481,
+      "sha256": "6aa3d246dd5af46cee1070644ae3f407c3259abcb91e411ec698d55370cc24dd",
+      "gitBlob": "c1417a90ae18960641d7f2e25b3972f2ca20830f",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/07-bootstrap-reader-KeyboardInterrupt.stdout.bin",
+      "bytes": 301,
+      "sha256": "4dedec7b47d694aa66406a99a52f9270f51b4f8f06a37470ee7cab518e035c10",
+      "gitBlob": "3a9f75475b1d18e81ce378c3c74e5a426a3e3427",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/08-bootstrap-reader-RuntimeError.metadata.json",
+      "bytes": 999,
+      "sha256": "b6093fc4c865fcc25fb9acc235a5dcff2d006bdb126b0f52d82b4da2bcd22948",
+      "gitBlob": "4e87923031c2b49caafd502022bdad7fd533f9e4",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/08-bootstrap-reader-RuntimeError.stderr.bin",
+      "bytes": 476,
+      "sha256": "e27a2230647e5ce3cc53b2e3c40a740499e28e96096e950a7d4af2ae6b535b0d",
+      "gitBlob": "f75de977884a8ea49a1ea48f7ce9d626357e699a",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/08-bootstrap-reader-RuntimeError.stdout.bin",
+      "bytes": 301,
+      "sha256": "4dedec7b47d694aa66406a99a52f9270f51b4f8f06a37470ee7cab518e035c10",
+      "gitBlob": "3a9f75475b1d18e81ce378c3c74e5a426a3e3427",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/run.metadata.json",
+      "bytes": 11150,
+      "sha256": "72d00927ee59fe41a11c1e262d583cae656b874bf12713a670a3efdd7a19f72b",
+      "gitBlob": "554c018cc4cdabb4598f4042bb12689c35744bed",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/unittest.stderr.txt",
+      "bytes": 10084,
+      "sha256": "20f748e38cc36ac7f27b2fc25a43515b48312bdf8f73ca14bcad9f2ecacee573",
+      "gitBlob": "ce6badd1f6b5fdb0f2c540eb638618ea5465bdab",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/red/unittest.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/setup/green_missing_fixture_manifest.stderr.txt",
+      "bytes": 55541,
+      "sha256": "3bea205f88f19dac55caa5b5da1a1282cbfb6e592a6362207f552eccb9211383",
+      "gitBlob": "c936882e0b0bc5bca5b00432ae31e5ed225d60b7",
+      "preservedRawBytes": true
+    },
+    {
+      "path": "regressions/output/setup/green_missing_fixture_source.stderr.txt",
+      "bytes": 65237,
+      "sha256": "899ed20fa4508d13e5be0bc2e344d8791c93b95a8e0ded8031787956bdd1d32e",
+      "gitBlob": "7be719fd1737306801d6fd18793c57f70d682243",
+      "preservedRawBytes": true
+    }
+  ],
+  "exactSourceFullGreen": "VERIFICATION.json; 228 distinct methods, zero failures/errors/skips",
+  "terminalSubsetNotAdditionalDistinctMethods": true,
+  "scope": "Source-host synthetic records only; no actual Mac archive/runtime validation",
+  "production": "CLOSED_NO_LOCAL_EXECUTION"
+}

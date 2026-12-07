@@ -1,0 +1,37 @@
+{
+  "childFlags": [
+    "-I",
+    "-S",
+    "-B",
+    "-c"
+  ],
+  "exit": 130,
+  "harness": {
+    "bytes": 53508,
+    "sha256": "df0979da293ff151897982cb44982223be4266fdeb3314947169b8471c949648"
+  },
+  "observed": {
+    "activeException": "SystemExit",
+    "contextException": "PermissionError",
+    "function": "_source_failure",
+    "line": 20,
+    "originalImportDenied": true,
+    "statement": "raise"
+  },
+  "originalException": "PermissionError",
+  "stderr": {
+    "bytes": 0,
+    "file": "04-fallback-PermissionError-KeyboardInterrupt.stderr.bin",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdin": "PRIVATE_ANCHOR_NOT_ECHOED",
+  "stdout": {
+    "bytes": 335,
+    "file": "04-fallback-PermissionError-KeyboardInterrupt.stdout.bin",
+    "sha256": "f18b8fe63a403cc19410dbc0fed1c69cd55b0e6f39fca5ccb94dc0281aa4d671"
+  },
+  "target": "fallback",
+  "terminalException": "KeyboardInterrupt",
+  "test": "test_entry.ArtifactTests.test_out01_terminal_fallback_rethrow_interrupt_has_clean_process_result",
+  "timeoutSeconds": 10
+}

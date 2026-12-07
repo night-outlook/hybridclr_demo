@@ -1,3 +1,84 @@
+# Current handoff - reader R04 residual rereview, Local execution closed
+
+**Next action: Independent Review of the remaining R03 INV-05 and OUT-01 corrections.** Request **D5B-P01-RECONCILIATION-READER-R04**; reader **1.0.2**. Return PassPreservedRecordReaderSourceOnly or ReturnRequired. Production remains **CLOSED_NO_LOCAL_EXECUTION**.
+
+This prefix defines the next action. The user's continuation authorizes source correction, exact regressions, regeneration, publication of source-host evidence and independent resubmission. Required Local validation now: **none assigned**.
+
+## Exact source, containing handoff and repositories
+
+- Corrected source **P 00a2cb20e3f481871557309af99688fac97aaf35**, tree **82d7001d09174863d99848c614457ab4ed7186ae**, sole parent incoming handoff **4626cc51b5208340486f2ad06e8c60e3da09238e**.
+- P's complete delta: **16 paths, nine modifications and seven additions**. The additions are one standalone-composition test file and six R04 packet documents. No capture/continuation source, prior evidence packet or Local-owned record changes.
+- Containing handoff **H**: documentation-only child with sole parent P. SOURCE_PUBLICATION_RECEIPT.json defines its complete path/status delta. The final external prompt supplies H's actual latest pushed SHA; verify that parent/delta relationship.
+- Incoming R03 implementation: **d9dec73b1898f18bd7879fa579761b781f47b081**. Its evidence remains historical.
+- Reader artifact: **155455 bytes**, SHA-256 **afd0648745539182deec3754629f85ebff9d5dbb89597605be1c333731392f38**, Git blob **1305b985840e7912e10a9a94a9700e1316afe800**.
+- LAUNCH_SPEC.json: **53999 bytes**, Git blob **173b805cf5243021f02ab2ecfb8a59c223bef9ac**. It is a source-review artifact, not an assigned Mac command.
+
+All four branches remain **codex/assembly-shadow-r01b-h1**.
+
+| Repository | Recorded Mac root | Source identity |
+| --- | --- | --- |
+| night-outlook/hybridclr_demo | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo | P 00a2cb20e3f481871557309af99688fac97aaf35; latest H is its containing documentation-only child |
+| night-outlook/hybridclr | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr | c3c232023724cbad565b85e9b2c3beea8ce2789a |
+| night-outlook/hybridclr_unity | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity | 948c0e3b4f8891481301770115e8ba4945eea6de |
+| night-outlook/il2cpp_plus | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus | 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3 |
+
+Canonical remotes are the corresponding night-outlook repositories on GitHub. These are remote source identities and reference Mac paths; no physical checkout inspection or synchronization is implied.
+
+Retained Capture 1.0.1: **5d313a07b3713e9629b6bacc2f3f4de4e4eb93fb**. Its separate R04 continuation remains **91e580cdc0d2d7fa561c4f194f2e926980542026**. Manifest SHA-256 438bc81239034cc791dc0ea9c413ca00bd3a783ab1eeee89a9aeb0204a09ec1c; R04 continuation source SHA-256 de1ff0932dbc70cdad7f6f1b0ff9ffd15f41bec86aae57d072bf8b0d7baa8cda. Reader R04 does not revise those artifacts or policy.
+
+P01 comparisons remain demo d579a8893958b0031fc63ccd99579c1b2a8e4e08 and the sibling pins above. Original-S remains fc55d8b8ce1738fda465c06cd97dc2a8f95ce34b at /Users/ah/GitHub/hybridclr/r03-local-validation/OriginalS-20261026-fc55-oneuse. Accepted I4 source 66a2c8ee0a624a6c1dd2628fc14430b492cfd789 and verdict 61ffa7f007cdf1a1085a00e34b415cb85c194eb6 retain their scope. No new package/native/build pin is produced.
+
+## Read order and implementation
+
+1. Current README and this prefix.
+2. [INDEPENDENT_REVIEW_REQUEST](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/INDEPENDENT_REVIEW_REQUEST.md), [DESIGN_DELTA](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/DESIGN_DELTA.md), [CANDIDATE_SCOPE](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/CANDIDATE_SCOPE.json) and [REGRESSION_MAP](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/REGRESSION_MAP.json).
+3. Actual source at P: parts/inventory.py, build_bundle.py, generated reader/launch, request/version metadata and the three affected test files.
+4. [VERIFICATION](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/VERIFICATION.json), [SOURCE_HOST_STATIC](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/SOURCE_HOST_STATIC.json), complete unittest streams, [REGRESSION_EVIDENCE](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/REGRESSION_EVIDENCE.json) and referenced raw records.
+5. [INTERNAL_REVIEW](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/INTERNAL_REVIEW.md), [SOURCE_INPUTS](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/SOURCE_INPUTS.json), [SOURCE_PUBLICATION_RECEIPT](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/SOURCE_PUBLICATION_RECEIPT.json), [CANONICAL_PRESERVATION](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/CANONICAL_PRESERVATION.json) and [REMOTE_STATE](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/REMOTE_STATE.json).
+6. Pinned retained capture process/driver and historical documents only for a concrete source question.
+
+INV-05 adds InventoryArchivedCaptureInterrupted after strict Boolean validation. Every archived captured command must have interrupted=false, because the producer's CaptureInterrupted path exits before archive creation. Terminal interruption reports and partial archive-write effects retain their separate scope.
+
+OUT-01 puts the bootstrap and fallback in _source_main, normalizes SystemExit in _source_status, and protects that helper with an outer KeyboardInterrupt/BaseException guard. Final numeric dispatch occurs after handlers finish. Existing output-start latches prevent another record.
+
+Modified paths are ANCHOR_SCHEMA.json, parts/common.py and parts/entry.py metadata, parts/inventory.py, build_bundle.py, generated p01_reconcile_v1.py/LAUNCH_SPEC.json, tests/test_inventory.py and tests/test_entry.py. tests/test_archived_interruption.py is new. All are under Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1. Filesystem and identity implementation/tests remain unchanged. Anchor/output schemas remain version 1.
+
+## Exact-source verification and known limits
+
+The fetched immutable-source suite passed **228/228**, zero failures/errors/skips, on Linux CPython 3.12.16: entry/bundle/composition 48, filesystem/JSON 65, identity 24, inventory 89, and standalone interruption composition 2. Thirteen test methods were added. Of 215 incoming methods, 212 ASTs are unchanged; two invalid interruption-positive variants were corrected and one output method gained context/cause assertions. None were removed.
+
+Fifteen Python files passed Python 3.9 grammar parsing. Deterministic regeneration matched. All 16 changed files plus 29 retained inputs matched before and after verification. A seven-method subset already included in the total produced eleven fresh raw terminal subprocess cases, each with empty stderr and its expected record/exit.
+
+Original-source RED records and focused results retain their exact scopes. The new status-helper locator is excluded from RED because the predecessor lacks that helper. Two preliminary isolated-copy fixture setup errors are preserved separately and are not acceptance evidence.
+
+Finite Python guards cannot ensure a controlled exit for repeated faults within their own final handlers, a new fault at final dispatch, or fatal termination. Existing filesystem checks cannot preempt blocked syscalls, and exceptional close outcomes remain uncertain. These source-host tests do not establish a Mac runtime matrix or actual archive facts.
+
+## Preserved reader contract and existing Local state
+
+The fixed application reads remain ORIGINALS_INDEX.json, READ_OUTCOMES.json, CAPTURE_IDENTITY.json, LOCATION_OBSERVATIONS.json, GIT_METADATA.json and HOST_METADATA.json under **/Users/ah/GitHub/hybridclr/d5b-qualification-inventory-20261204-p01**.
+
+Independent prior index/admission/approval digest anchors and original count/total remain required. Unretained separate lengths stay null. Five selected indexed records require exact bytes/SHA/Git blobs; the index requires its prior digest anchor. Raw streams, current config/admin data, executables, admission/approval file contents and the separate selfcheck report are not application reads.
+
+Bounds remain 64 KiB index, 512 KiB per selected indexed record, aggregate at most 1 MiB and prior total, 64 KiB chunks, 120-second archive/input deadlines, 4 KiB anchor input and 32 KiB complete ASCII output. Literal/decoded-source caps remain 64 KiB/256 KiB.
+
+The proposed launch still uses one independently admitted installed Python process, zero children, fixed cwd/environment and no application writes. Runtime/stdlib provenance, actual prior-anchor basis and complete caller stdout/stderr/exit capture remain external. Partial output, a missing record or an exit/result mismatch is not accepted.
+
+Preserve the existing five-file release at **/Users/ah/GitHub/hybridclr/d5b-p01-capture-1.0.0**, LOCAL_ADMISSION.json, APPROVED_SCOPE.txt, verification tree and verification/results/selfcheck_report.json, and the existing archive. Existing-object rosters are not reset. The receipt parent /Users/ah/GitHub/hybridclr/d5b-dry-receipts and candidate R03-B2-D5-20261204-PQ01 are not created.
+
+WholeR04WrapperDigestNotRecorded remains mandatory under the retained schema. Otherwise consistent VerifiedSelectedRecords may coexist with Partial. Missing historical values, installation provenance, config details or paired host equality are not inferred.
+
+## Required next action and stopping point
+
+Independent source rereview must return separate INV-05/OUT-01 dispositions, exact P/tree/containing-H identities, consulted evidence, concrete counterexamples if any, and remaining assumptions. The source-host reproduction commands are in INDEPENDENT_REVIEW_REQUEST.
+
+Required Local validation now: **none assigned**. Permitted bounded Local fixes: **none**. No capture retry, deployment, source synchronization, fresh host/Git inspection, policy revision, cleanup, Unity/native/Player run or Local result publication is assigned.
+
+Stop after rereview. Any later concrete invocation proposal must account for the preserved objects and external runtime/anchor/launch/capture prerequisites. Passing source tests or internal review does not confer independent acceptance.
+
+The complete previous canonical contents remain exact suffixes. LOCAL_VALIDATION.md and RETURN_TO_WEB.md remain unchanged. Production CLOSED_NO_LOCAL_EXECUTION; D5BLocalExecution/D5LocalValidation NotAuthorized; approvedEnvelopeGitBlob null; independentlyReviewedExecutableAdmission Pending; R03Accepted/H2Passed/ReadyForHumanReviewGate false; native/Unity/Player NotRun; all 18 real Player cells NoCoverage.
+
+---
+
 # Current handoff - R03 correction rereview, Local execution closed
 
 **Next action: Independent Review of all eight R02 corrections.** Request **D5B-P01-RECONCILIATION-READER-R03**; reader version **1.0.1**. Return PassPreservedRecordReaderSourceOnly or ReturnRequired. Production remains **CLOSED_NO_LOCAL_EXECUTION**.

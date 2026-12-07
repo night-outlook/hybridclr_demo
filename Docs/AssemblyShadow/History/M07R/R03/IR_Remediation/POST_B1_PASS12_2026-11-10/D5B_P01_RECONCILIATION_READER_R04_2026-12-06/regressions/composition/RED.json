@@ -1,0 +1,42 @@
+{
+  "kind": "IncomingSourceWithExactAddedRegression",
+  "sourceCommit": "4626cc51b5208340486f2ad06e8c60e3da09238e",
+  "cwd": "/workspace/scratch/415190c917db/r04_correction/composition_red",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests",
+    "-p",
+    "test_archived_interruption.py",
+    "-v"
+  ],
+  "startedUtc": "2026-12-07T07:21:22.249532+00:00",
+  "finishedUtc": "2026-12-07T07:21:22.530172+00:00",
+  "exitCode": 1,
+  "pythonVersion": "3.12.16",
+  "testOverlay": {
+    "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_archived_interruption.py",
+    "bytes": 2016,
+    "sha256": "0ac59f60a8982677a10fd0b30581fee69ebfb2307f29f8033c392fb6ff74c385",
+    "gitBlob": "cd40320dbed1d8c348a6b136d03883b299d8ed91"
+  },
+  "streams": {
+    "stdout": {
+      "path": "RED.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "stderr": {
+      "path": "RED.stderr.log",
+      "bytes": 2545,
+      "sha256": "fc8ca80f0513668454ae7b5bb93bc6d4281011c7b97a5994a42b18291afe83b8",
+      "gitBlob": "cebd134fab15c7db3eb8779a3f7369e849df6867"
+    }
+  },
+  "scope": "Synthetic archive composition only; no actual Local archive reads"
+}

@@ -1,0 +1,37 @@
+{
+  "childFlags": [
+    "-I",
+    "-S",
+    "-B",
+    "-c"
+  ],
+  "exit": -2,
+  "harness": {
+    "bytes": 52534,
+    "sha256": "28a858e01a4b71c458d560fff09d183264795ebbba24fad3b418fc85441301a4"
+  },
+  "observed": {
+    "activeException": "SystemExit",
+    "contextException": "KeyboardInterrupt",
+    "function": "_source_failure",
+    "line": 20,
+    "originalImportDenied": true,
+    "statement": "raise"
+  },
+  "originalException": "KeyboardInterrupt",
+  "stderr": {
+    "bytes": 754,
+    "file": "04-fallback-KeyboardInterrupt-KeyboardInterrupt.stderr.bin",
+    "sha256": "7d6269b2d3749b42c292151b197ad80d8f0bc077d3da0e0083d6ff9026a9726e"
+  },
+  "stdin": "PRIVATE_ANCHOR_NOT_ECHOED",
+  "stdout": {
+    "bytes": 339,
+    "file": "04-fallback-KeyboardInterrupt-KeyboardInterrupt.stdout.bin",
+    "sha256": "afda36b1da5a897e7b234773b70139d1257299eccac613f10b6638b7ce1c4ec1"
+  },
+  "target": "fallback",
+  "terminalException": "KeyboardInterrupt",
+  "test": "test_entry.ArtifactTests.test_out01_terminal_interrupted_fallback_rethrow_has_clean_process_result",
+  "timeoutSeconds": 10
+}

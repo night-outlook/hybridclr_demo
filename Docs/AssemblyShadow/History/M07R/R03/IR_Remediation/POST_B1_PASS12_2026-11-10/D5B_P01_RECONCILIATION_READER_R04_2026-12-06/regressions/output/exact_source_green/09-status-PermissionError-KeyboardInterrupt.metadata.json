@@ -1,0 +1,37 @@
+{
+  "childFlags": [
+    "-I",
+    "-S",
+    "-B",
+    "-c"
+  ],
+  "exit": 130,
+  "harness": {
+    "bytes": 53507,
+    "sha256": "2bd2dfc7eeccc898b5d7b828c954d063815f7afad5a4c2b9161ef7069ef38089"
+  },
+  "observed": {
+    "activeException": "SystemExit",
+    "contextException": "PermissionError",
+    "function": "_source_status",
+    "line": 46,
+    "originalImportDenied": true,
+    "statement": "return terminal.code if type(terminal.code) is int and terminal.code in (0, 2, 3, 4, 74, 130) else 74"
+  },
+  "originalException": "PermissionError",
+  "stderr": {
+    "bytes": 0,
+    "file": "09-status-PermissionError-KeyboardInterrupt.stderr.bin",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdin": "PRIVATE_ANCHOR_NOT_ECHOED",
+  "stdout": {
+    "bytes": 335,
+    "file": "09-status-PermissionError-KeyboardInterrupt.stdout.bin",
+    "sha256": "f18b8fe63a403cc19410dbc0fed1c69cd55b0e6f39fca5ccb94dc0281aa4d671"
+  },
+  "target": "status",
+  "terminalException": "KeyboardInterrupt",
+  "test": "test_entry.ArtifactTests.test_out01_terminal_status_admission_is_protected",
+  "timeoutSeconds": 10
+}

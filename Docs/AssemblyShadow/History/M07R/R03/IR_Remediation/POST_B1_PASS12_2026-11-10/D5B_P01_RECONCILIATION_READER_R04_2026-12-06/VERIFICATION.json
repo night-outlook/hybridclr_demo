@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "kind": "ExactPublishedResidualCorrectionSourceVerification",
+  "requestId": "D5B-P01-RECONCILIATION-READER-R04",
+  "readerToolVersion": "1.0.2",
+  "sourceCommit": "00a2cb20e3f481871557309af99688fac97aaf35",
+  "sourceTree": "82d7001d09174863d99848c614457ab4ed7186ae",
+  "publicationParent": "4626cc51b5208340486f2ad06e8c60e3da09238e",
+  "clientDate": "2026-12-06",
+  "clientTimezone": "America/Los_Angeles",
+  "sourceObtainedBy": "Fresh immutable GitHubConnector file reads",
+  "all16ChangedFilesAnd29RetainedInputBytesAndGitBlobsMatched": true,
+  "sourceAndInputsUnchangedAfterVerification": true,
+  "host": {
+    "system": "Linux",
+    "pythonVersion": "3.12.16",
+    "pythonImplementation": "CPython",
+    "pythonExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3"
+  },
+  "runs": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/415190c917db/r04_correction/verified_source",
+      "startedUtc": "2026-12-07T07:29:19.975542+00:00",
+      "finishedUtc": "2026-12-07T07:29:24.621348+00:00",
+      "exitCode": 0,
+      "stdout": {
+        "path": "SOURCE_HOST_UNITTEST.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderr": {
+        "path": "SOURCE_HOST_UNITTEST.stderr.log",
+        "bytes": 36685,
+        "sha256": "ba1826aaec3bb1cf5ed7ea923c6ee1e1a132d3c2b2d11645ee8f494d4b4a87a6",
+        "gitBlob": "79fed3bbde9ac3cb63edd27ef7ef0001d1717393"
+      },
+      "tests": {
+        "run": 228,
+        "passed": 228,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "secondsReported": 4.463,
+        "modules": {
+          "test_archived_interruption": 2,
+          "test_entry": 48,
+          "test_filesystem": 65,
+          "test_identity": 24,
+          "test_inventory": 89
+        }
+      }
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/build_bundle.py",
+        "--check"
+      ],
+      "cwd": "/workspace/scratch/415190c917db/r04_correction/verified_source",
+      "startedUtc": "2026-12-07T07:29:24.622610+00:00",
+      "finishedUtc": "2026-12-07T07:29:24.734227+00:00",
+      "exitCode": 0,
+      "stdout": "{\"files\": [\"p01_reconcile_v1.py\", \"LAUNCH_SPEC.json\"], \"result\": \"Matched\", \"sourceBytes\": 155455, \"sourceSha256\": \"afd0648745539182deec3754629f85ebff9d5dbb89597605be1c333731392f38\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/capture_terminal_tests.py",
+        "exact_source_green",
+        "/workspace/scratch/415190c917db/r04_correction/verified_source/Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1",
+        "ArtifactTests.test_out01_terminal_fallback_preserves_normal_process_exit",
+        "ArtifactTests.test_out01_terminal_fallback_rethrow_exception_has_clean_process_result",
+        "ArtifactTests.test_out01_terminal_fallback_rethrow_interrupt_has_clean_process_result",
+        "ArtifactTests.test_out01_terminal_fallback_rethrow_private_exit_has_clean_process_result",
+        "ArtifactTests.test_out01_terminal_interrupted_fallback_rethrow_has_clean_process_result",
+        "ArtifactTests.test_out01_terminal_reader_exit_rethrow_is_protected",
+        "ArtifactTests.test_out01_terminal_status_admission_is_protected"
+      ],
+      "cwd": "/workspace/scratch/415190c917db/r04_correction/verified_source",
+      "startedUtc": "2026-12-07T07:29:24.734389+00:00",
+      "finishedUtc": "2026-12-07T07:29:25.242926+00:00",
+      "exitCode": 0,
+      "evidenceCollector": {
+        "bytes": 3582,
+        "sha256": "917e486b6f1bf73dfc9e9785d33b4882a8f5970af4ca68ff4b7cc7f02c5c74d0",
+        "gitBlob": "7de16d111e0d6091c8e8fbfef66783df02c25433"
+      },
+      "stdout": "",
+      "stderr": "test_out01_terminal_fallback_preserves_normal_process_exit (test_entry.ArtifactTests.test_out01_terminal_fallback_preserves_normal_process_exit) ... ok\ntest_out01_terminal_fallback_rethrow_exception_has_clean_process_result (test_entry.ArtifactTests.test_out01_terminal_fallback_rethrow_exception_has_clean_process_result) ... ok\ntest_out01_terminal_fallback_rethrow_interrupt_has_clean_process_result (test_entry.ArtifactTests.test_out01_terminal_fallback_rethrow_interrupt_has_clean_process_result) ... ok\ntest_out01_terminal_fallback_rethrow_private_exit_has_clean_process_result (test_entry.ArtifactTests.test_out01_terminal_fallback_rethrow_private_exit_has_clean_process_result) ... ok\ntest_out01_terminal_interrupted_fallback_rethrow_has_clean_process_result (test_entry.ArtifactTests.test_out01_terminal_interrupted_fallback_rethrow_has_clean_process_result) ... ok\ntest_out01_terminal_reader_exit_rethrow_is_protected (test_entry.ArtifactTests.test_out01_terminal_reader_exit_rethrow_is_protected) ... ok\ntest_out01_terminal_status_admission_is_protected (test_entry.ArtifactTests.test_out01_terminal_status_admission_is_protected) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.406s\n\nOK\n",
+      "tests": {
+        "run": 7,
+        "passed": 7,
+        "subprocessCases": 11,
+        "emptyStderrCases": 11
+      },
+      "record": "regressions/output/exact_source_green/run.metadata.json"
+    }
+  ],
+  "staticReport": "SOURCE_HOST_STATIC.json",
+  "regressionMap": "REGRESSION_MAP.json",
+  "result": "PassedSourceHostSyntheticVerification",
+  "coverageLimits": {
+    "actualMacArchive": "NotRead",
+    "macRuntime": "NotRun",
+    "runtimeVersionMatrix": "NotRun",
+    "retainedCaptureSelfcheck": "NotRerun",
+    "unityNativePlayer": "NotRun",
+    "independentReview": "Pending",
+    "localInvocationAuthorized": false,
+    "production": "CLOSED_NO_LOCAL_EXECUTION"
+  }
+}

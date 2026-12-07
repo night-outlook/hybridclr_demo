@@ -1,0 +1,37 @@
+{
+  "childFlags": [
+    "-I",
+    "-S",
+    "-B",
+    "-c"
+  ],
+  "exit": -2,
+  "harness": {
+    "bytes": 52512,
+    "sha256": "04083f895eab9c477a3f064ab121018ea50b387d310ba2c33d5a7d956277658f"
+  },
+  "observed": {
+    "activeException": "SystemExit",
+    "contextException": "NoneType",
+    "function": "<module>",
+    "line": 35,
+    "originalImportDenied": false,
+    "statement": "raise"
+  },
+  "originalException": null,
+  "stderr": {
+    "bytes": 481,
+    "file": "07-bootstrap-reader-KeyboardInterrupt.stderr.bin",
+    "sha256": "6aa3d246dd5af46cee1070644ae3f407c3259abcb91e411ec698d55370cc24dd"
+  },
+  "stdin": "PRIVATE_ANCHOR_NOT_ECHOED",
+  "stdout": {
+    "bytes": 301,
+    "file": "07-bootstrap-reader-KeyboardInterrupt.stdout.bin",
+    "sha256": "4dedec7b47d694aa66406a99a52f9270f51b4f8f06a37470ee7cab518e035c10"
+  },
+  "target": "bootstrap",
+  "terminalException": "KeyboardInterrupt",
+  "test": "test_entry.ArtifactTests.test_out01_terminal_reader_exit_rethrow_is_protected",
+  "timeoutSeconds": 10
+}

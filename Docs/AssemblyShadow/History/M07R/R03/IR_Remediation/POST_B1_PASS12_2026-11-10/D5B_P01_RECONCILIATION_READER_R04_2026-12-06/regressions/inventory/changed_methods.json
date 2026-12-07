@@ -1,0 +1,26 @@
+{
+  "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/inventory.py": {
+    "modified": [
+      "inv_capture"
+    ],
+    "added": [],
+    "removed": [],
+    "incoming_sha256": "63017537c1218c62f9a7997efe8a8711db115be80a7e296bf09b8180922340ed",
+    "working_sha256": "78096c1ede1a0fa815dec613b47336935e6847ae955348fa4a6bfa7d654c032b"
+  },
+  "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_inventory.py": {
+    "modified": [
+      "InventoryProjectionTests.test_inv05_faults_after_eof_preserve_complete_streams",
+      "InventoryProjectionTests.test_inv05_prefix_with_collection_fault_remains_partial"
+    ],
+    "added": [
+      "InventoryProjectionTests.test_inv05_archived_git_and_host_interrupted_rows_are_rejected",
+      "InventoryProjectionTests.test_inv05_archived_interrupted_complete_streams_are_rejected",
+      "InventoryProjectionTests.test_inv05_archived_interrupted_prefix_with_required_cleanup_is_rejected",
+      "InventoryProjectionTests.test_inv05_archived_unlaunched_interruption_is_rejected"
+    ],
+    "removed": [],
+    "incoming_sha256": "928cefca22d3abe1d3349cf301f2f047d2b33f675abb844ee89cd76ce78b4839",
+    "working_sha256": "1a5e447321cb743b09f1c16667a159d60077eadf14a60674714dab1eb83f1a78"
+  }
+}

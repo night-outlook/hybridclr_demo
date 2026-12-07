@@ -1,0 +1,337 @@
+{
+  "errors": 0,
+  "exit": 1,
+  "failures": 6,
+  "incomingCommit": "4626cc51b5208340486f2ad06e8c60e3da09238e",
+  "limits": "Synthetic source-host tests; no Local archive/runtime invocation; no network/Git operations.",
+  "phase": "red",
+  "platform": "linux",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "selection": [
+    "ArtifactTests.test_out01_terminal_fallback_rethrow_interrupt_has_clean_process_result",
+    "ArtifactTests.test_out01_terminal_fallback_rethrow_exception_has_clean_process_result",
+    "ArtifactTests.test_out01_terminal_fallback_rethrow_private_exit_has_clean_process_result",
+    "ArtifactTests.test_out01_terminal_interrupted_fallback_rethrow_has_clean_process_result",
+    "ArtifactTests.test_out01_terminal_fallback_preserves_normal_process_exit",
+    "ArtifactTests.test_out01_terminal_reader_exit_rethrow_is_protected"
+  ],
+  "skipped": 0,
+  "source": "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/red_source",
+  "sourceFiles": {
+    "LAUNCH_SPEC.json": {
+      "bytes": 53023,
+      "sha256": "bed92db1adea4c4522a95d2369f4a5721572d892bbdbd5f237e3c5701d028490"
+    },
+    "build_bundle.py": {
+      "bytes": 7645,
+      "sha256": "6c6ffbd998bd4159ac226cb05c2c9c161c9ab16d675f988145b8d4a5cc2a6498"
+    },
+    "p01_reconcile_v1.py": {
+      "bytes": 155110,
+      "sha256": "f0db3bcf442b133db50623db103a085c08fa634be0ae43d95917cf6e8614368b"
+    },
+    "tests/test_entry.py": {
+      "bytes": 37175,
+      "sha256": "2aba510cb86c81efa1f34de1033af118a628816ce7525f2d112d0465ef01ed7b"
+    }
+  },
+  "subprocessCases": [
+    {
+      "childFlags": [
+        "-I",
+        "-S",
+        "-B",
+        "-c"
+      ],
+      "exit": -2,
+      "harness": {
+        "bytes": 52532,
+        "sha256": "53e41e1d992b57a23797dbaeb69bc9a58953a730275eee8f2ff2a222c6e60443"
+      },
+      "observed": {
+        "activeException": "SystemExit",
+        "contextException": "PermissionError",
+        "function": "_source_failure",
+        "line": 20,
+        "originalImportDenied": true,
+        "statement": "raise"
+      },
+      "originalException": "PermissionError",
+      "stderr": {
+        "bytes": 750,
+        "file": "01-fallback-PermissionError-KeyboardInterrupt.stderr.bin",
+        "sha256": "e6095207d02631f8be5e4cefaa8b0a96fada2dac2706f9d43f73756e934bc876"
+      },
+      "stdin": "PRIVATE_ANCHOR_NOT_ECHOED",
+      "stdout": {
+        "bytes": 335,
+        "file": "01-fallback-PermissionError-KeyboardInterrupt.stdout.bin",
+        "sha256": "0ed3119e25c9f49df8403a9c1c7b7130797bc4c0727aae01a0cebae5152522b6"
+      },
+      "target": "fallback",
+      "terminalException": "KeyboardInterrupt",
+      "test": "test_entry.ArtifactTests.test_out01_terminal_fallback_rethrow_interrupt_has_clean_process_result",
+      "timeoutSeconds": 10
+    },
+    {
+      "childFlags": [
+        "-I",
+        "-S",
+        "-B",
+        "-c"
+      ],
+      "exit": 1,
+      "harness": {
+        "bytes": 52527,
+        "sha256": "0b555aa0a0466d6d3e8fb9af11eca2c5820cf55f9bc3c1bab8a5bc1fe8db017e"
+      },
+      "observed": {
+        "activeException": "SystemExit",
+        "contextException": "PermissionError",
+        "function": "_source_failure",
+        "line": 20,
+        "originalImportDenied": true,
+        "statement": "raise"
+      },
+      "originalException": "PermissionError",
+      "stderr": {
+        "bytes": 745,
+        "file": "02-fallback-PermissionError-RuntimeError.stderr.bin",
+        "sha256": "778a28c69df2417b0ad5e72e8ed4ac342722b2e0e499adbbd09d340eed314b76"
+      },
+      "stdin": "PRIVATE_ANCHOR_NOT_ECHOED",
+      "stdout": {
+        "bytes": 335,
+        "file": "02-fallback-PermissionError-RuntimeError.stdout.bin",
+        "sha256": "0ed3119e25c9f49df8403a9c1c7b7130797bc4c0727aae01a0cebae5152522b6"
+      },
+      "target": "fallback",
+      "terminalException": "RuntimeError",
+      "test": "test_entry.ArtifactTests.test_out01_terminal_fallback_rethrow_exception_has_clean_process_result",
+      "timeoutSeconds": 10
+    },
+    {
+      "childFlags": [
+        "-I",
+        "-S",
+        "-B",
+        "-c"
+      ],
+      "exit": 1,
+      "harness": {
+        "bytes": 52525,
+        "sha256": "4f233fe53e0c8c8114a93f01a7c3e749d5f802deb3f386ce4bd44ec95ec516bf"
+      },
+      "observed": {
+        "activeException": "SystemExit",
+        "contextException": "PermissionError",
+        "function": "_source_failure",
+        "line": 20,
+        "originalImportDenied": true,
+        "statement": "raise"
+      },
+      "originalException": "PermissionError",
+      "stderr": {
+        "bytes": 34,
+        "file": "03-fallback-PermissionError-SystemExit.stderr.bin",
+        "sha256": "594a0be4d69790e5444261577099c44ca0cff031a77466dc19d305b61d3d605a"
+      },
+      "stdin": "PRIVATE_ANCHOR_NOT_ECHOED",
+      "stdout": {
+        "bytes": 335,
+        "file": "03-fallback-PermissionError-SystemExit.stdout.bin",
+        "sha256": "0ed3119e25c9f49df8403a9c1c7b7130797bc4c0727aae01a0cebae5152522b6"
+      },
+      "target": "fallback",
+      "terminalException": "SystemExit",
+      "test": "test_entry.ArtifactTests.test_out01_terminal_fallback_rethrow_private_exit_has_clean_process_result",
+      "timeoutSeconds": 10
+    },
+    {
+      "childFlags": [
+        "-I",
+        "-S",
+        "-B",
+        "-c"
+      ],
+      "exit": -2,
+      "harness": {
+        "bytes": 52534,
+        "sha256": "28a858e01a4b71c458d560fff09d183264795ebbba24fad3b418fc85441301a4"
+      },
+      "observed": {
+        "activeException": "SystemExit",
+        "contextException": "KeyboardInterrupt",
+        "function": "_source_failure",
+        "line": 20,
+        "originalImportDenied": true,
+        "statement": "raise"
+      },
+      "originalException": "KeyboardInterrupt",
+      "stderr": {
+        "bytes": 754,
+        "file": "04-fallback-KeyboardInterrupt-KeyboardInterrupt.stderr.bin",
+        "sha256": "7d6269b2d3749b42c292151b197ad80d8f0bc077d3da0e0083d6ff9026a9726e"
+      },
+      "stdin": "PRIVATE_ANCHOR_NOT_ECHOED",
+      "stdout": {
+        "bytes": 339,
+        "file": "04-fallback-KeyboardInterrupt-KeyboardInterrupt.stdout.bin",
+        "sha256": "afda36b1da5a897e7b234773b70139d1257299eccac613f10b6638b7ce1c4ec1"
+      },
+      "target": "fallback",
+      "terminalException": "KeyboardInterrupt",
+      "test": "test_entry.ArtifactTests.test_out01_terminal_interrupted_fallback_rethrow_has_clean_process_result",
+      "timeoutSeconds": 10
+    },
+    {
+      "childFlags": [
+        "-I",
+        "-S",
+        "-B",
+        "-c"
+      ],
+      "exit": 3,
+      "harness": {
+        "bytes": 52517,
+        "sha256": "f4aa9348907b5b75ca50e1caa18586d44a51c5c305126bedcc7e0e0e11037013"
+      },
+      "observed": {
+        "activeException": "SystemExit",
+        "contextException": "PermissionError",
+        "function": "_source_failure",
+        "line": 20,
+        "originalImportDenied": true,
+        "statement": "raise"
+      },
+      "originalException": "PermissionError",
+      "stderr": {
+        "bytes": 0,
+        "file": "05-fallback-PermissionError-normal.stderr.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": "PRIVATE_ANCHOR_NOT_ECHOED",
+      "stdout": {
+        "bytes": 335,
+        "file": "05-fallback-PermissionError-normal.stdout.bin",
+        "sha256": "0ed3119e25c9f49df8403a9c1c7b7130797bc4c0727aae01a0cebae5152522b6"
+      },
+      "target": "fallback",
+      "terminalException": null,
+      "test": "test_entry.ArtifactTests.test_out01_terminal_fallback_preserves_normal_process_exit",
+      "timeoutSeconds": 10
+    },
+    {
+      "childFlags": [
+        "-I",
+        "-S",
+        "-B",
+        "-c"
+      ],
+      "exit": 130,
+      "harness": {
+        "bytes": 52519,
+        "sha256": "439cfa5fd9a420f590145b3df8e95cf61c33501012cfc0a56bce9dcd71300108"
+      },
+      "observed": {
+        "activeException": "SystemExit",
+        "contextException": "KeyboardInterrupt",
+        "function": "_source_failure",
+        "line": 20,
+        "originalImportDenied": true,
+        "statement": "raise"
+      },
+      "originalException": "KeyboardInterrupt",
+      "stderr": {
+        "bytes": 0,
+        "file": "06-fallback-KeyboardInterrupt-normal.stderr.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": "PRIVATE_ANCHOR_NOT_ECHOED",
+      "stdout": {
+        "bytes": 339,
+        "file": "06-fallback-KeyboardInterrupt-normal.stdout.bin",
+        "sha256": "afda36b1da5a897e7b234773b70139d1257299eccac613f10b6638b7ce1c4ec1"
+      },
+      "target": "fallback",
+      "terminalException": null,
+      "test": "test_entry.ArtifactTests.test_out01_terminal_fallback_preserves_normal_process_exit",
+      "timeoutSeconds": 10
+    },
+    {
+      "childFlags": [
+        "-I",
+        "-S",
+        "-B",
+        "-c"
+      ],
+      "exit": -2,
+      "harness": {
+        "bytes": 52512,
+        "sha256": "04083f895eab9c477a3f064ab121018ea50b387d310ba2c33d5a7d956277658f"
+      },
+      "observed": {
+        "activeException": "SystemExit",
+        "contextException": "NoneType",
+        "function": "<module>",
+        "line": 35,
+        "originalImportDenied": false,
+        "statement": "raise"
+      },
+      "originalException": null,
+      "stderr": {
+        "bytes": 481,
+        "file": "07-bootstrap-reader-KeyboardInterrupt.stderr.bin",
+        "sha256": "6aa3d246dd5af46cee1070644ae3f407c3259abcb91e411ec698d55370cc24dd"
+      },
+      "stdin": "PRIVATE_ANCHOR_NOT_ECHOED",
+      "stdout": {
+        "bytes": 301,
+        "file": "07-bootstrap-reader-KeyboardInterrupt.stdout.bin",
+        "sha256": "4dedec7b47d694aa66406a99a52f9270f51b4f8f06a37470ee7cab518e035c10"
+      },
+      "target": "bootstrap",
+      "terminalException": "KeyboardInterrupt",
+      "test": "test_entry.ArtifactTests.test_out01_terminal_reader_exit_rethrow_is_protected",
+      "timeoutSeconds": 10
+    },
+    {
+      "childFlags": [
+        "-I",
+        "-S",
+        "-B",
+        "-c"
+      ],
+      "exit": 1,
+      "harness": {
+        "bytes": 52507,
+        "sha256": "53e2c675d14d5b8b6b94644cd01b1e26d1a34b574d59898dea5ccd50a53640d5"
+      },
+      "observed": {
+        "activeException": "SystemExit",
+        "contextException": "NoneType",
+        "function": "<module>",
+        "line": 35,
+        "originalImportDenied": false,
+        "statement": "raise"
+      },
+      "originalException": null,
+      "stderr": {
+        "bytes": 476,
+        "file": "08-bootstrap-reader-RuntimeError.stderr.bin",
+        "sha256": "e27a2230647e5ce3cc53b2e3c40a740499e28e96096e950a7d4af2ae6b535b0d"
+      },
+      "stdin": "PRIVATE_ANCHOR_NOT_ECHOED",
+      "stdout": {
+        "bytes": 301,
+        "file": "08-bootstrap-reader-RuntimeError.stdout.bin",
+        "sha256": "4dedec7b47d694aa66406a99a52f9270f51b4f8f06a37470ee7cab518e035c10"
+      },
+      "target": "bootstrap",
+      "terminalException": "RuntimeError",
+      "test": "test_entry.ArtifactTests.test_out01_terminal_reader_exit_rethrow_is_protected",
+      "timeoutSeconds": 10
+    }
+  ],
+  "testsRun": 6
+}

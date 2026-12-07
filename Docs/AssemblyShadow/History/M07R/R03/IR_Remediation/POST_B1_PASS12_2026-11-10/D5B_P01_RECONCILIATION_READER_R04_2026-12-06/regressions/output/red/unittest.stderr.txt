@@ -1,0 +1,73 @@
+test_out01_terminal_fallback_rethrow_interrupt_has_clean_process_result (test_entry.ArtifactTests.test_out01_terminal_fallback_rethrow_interrupt_has_clean_process_result) ... FAIL
+test_out01_terminal_fallback_rethrow_exception_has_clean_process_result (test_entry.ArtifactTests.test_out01_terminal_fallback_rethrow_exception_has_clean_process_result) ... FAIL
+test_out01_terminal_fallback_rethrow_private_exit_has_clean_process_result (test_entry.ArtifactTests.test_out01_terminal_fallback_rethrow_private_exit_has_clean_process_result) ... FAIL
+test_out01_terminal_interrupted_fallback_rethrow_has_clean_process_result (test_entry.ArtifactTests.test_out01_terminal_interrupted_fallback_rethrow_has_clean_process_result) ... FAIL
+test_out01_terminal_fallback_preserves_normal_process_exit (test_entry.ArtifactTests.test_out01_terminal_fallback_preserves_normal_process_exit) ... ok
+test_out01_terminal_reader_exit_rethrow_is_protected (test_entry.ArtifactTests.test_out01_terminal_reader_exit_rethrow_is_protected) ... 
+  test_out01_terminal_reader_exit_rethrow_is_protected (test_entry.ArtifactTests.test_out01_terminal_reader_exit_rethrow_is_protected) (exception_name='KeyboardInterrupt') ... FAIL
+  test_out01_terminal_reader_exit_rethrow_is_protected (test_entry.ArtifactTests.test_out01_terminal_reader_exit_rethrow_is_protected) (exception_name='RuntimeError') ... FAIL
+
+======================================================================
+FAIL: test_out01_terminal_fallback_rethrow_interrupt_has_clean_process_result (test_entry.ArtifactTests.test_out01_terminal_fallback_rethrow_interrupt_has_clean_process_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/red_source/tests/test_entry.py", line 644, in test_out01_terminal_fallback_rethrow_interrupt_has_clean_process_result
+    self._assert_terminal_fault_process("KeyboardInterrupt", 130)
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/red_source/tests/test_entry.py", line 639, in _assert_terminal_fault_process
+    self.assertEqual(expected_exit, result.returncode, result.stderr)
+AssertionError: 130 != -2 : b'Traceback (most recent call last):\n  File "<synthetic-terminal-bootstrap>", line 26, in <module>\n  File "<string>", line 14, in _denied\nPermissionError: PRIVATE_ORIGINAL_IMPORT_SENTINEL\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File "<synthetic-terminal-bootstrap>", line 18, in _source_failure\nSystemExit: 3\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File "<string>", line 34, in <module>\n  File "<synthetic-terminal-bootstrap>", line 39, in <module>\n  File "<synthetic-terminal-bootstrap>", line 20, in _source_failure\n  File "<string>", line 30, in _terminal_fault\nKeyboardInterrupt: PRIVATE_TERMINAL_RETHROW_SENTINEL\n'
+
+======================================================================
+FAIL: test_out01_terminal_fallback_rethrow_exception_has_clean_process_result (test_entry.ArtifactTests.test_out01_terminal_fallback_rethrow_exception_has_clean_process_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/red_source/tests/test_entry.py", line 647, in test_out01_terminal_fallback_rethrow_exception_has_clean_process_result
+    self._assert_terminal_fault_process("RuntimeError", 74)
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/red_source/tests/test_entry.py", line 639, in _assert_terminal_fault_process
+    self.assertEqual(expected_exit, result.returncode, result.stderr)
+AssertionError: 74 != 1 : b'Traceback (most recent call last):\n  File "<synthetic-terminal-bootstrap>", line 26, in <module>\n  File "<string>", line 14, in _denied\nPermissionError: PRIVATE_ORIGINAL_IMPORT_SENTINEL\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File "<synthetic-terminal-bootstrap>", line 18, in _source_failure\nSystemExit: 3\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File "<string>", line 34, in <module>\n  File "<synthetic-terminal-bootstrap>", line 39, in <module>\n  File "<synthetic-terminal-bootstrap>", line 20, in _source_failure\n  File "<string>", line 30, in _terminal_fault\nRuntimeError: PRIVATE_TERMINAL_RETHROW_SENTINEL\n'
+
+======================================================================
+FAIL: test_out01_terminal_fallback_rethrow_private_exit_has_clean_process_result (test_entry.ArtifactTests.test_out01_terminal_fallback_rethrow_private_exit_has_clean_process_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/red_source/tests/test_entry.py", line 650, in test_out01_terminal_fallback_rethrow_private_exit_has_clean_process_result
+    self._assert_terminal_fault_process("SystemExit", 74)
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/red_source/tests/test_entry.py", line 639, in _assert_terminal_fault_process
+    self.assertEqual(expected_exit, result.returncode, result.stderr)
+AssertionError: 74 != 1 : b'PRIVATE_TERMINAL_RETHROW_SENTINEL\n'
+
+======================================================================
+FAIL: test_out01_terminal_interrupted_fallback_rethrow_has_clean_process_result (test_entry.ArtifactTests.test_out01_terminal_interrupted_fallback_rethrow_has_clean_process_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/red_source/tests/test_entry.py", line 653, in test_out01_terminal_interrupted_fallback_rethrow_has_clean_process_result
+    self._assert_terminal_fault_process("KeyboardInterrupt", 130, original_exception="KeyboardInterrupt")
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/red_source/tests/test_entry.py", line 639, in _assert_terminal_fault_process
+    self.assertEqual(expected_exit, result.returncode, result.stderr)
+AssertionError: 130 != -2 : b'Traceback (most recent call last):\n  File "<synthetic-terminal-bootstrap>", line 26, in <module>\n  File "<string>", line 14, in _denied\nKeyboardInterrupt: PRIVATE_ORIGINAL_IMPORT_SENTINEL\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File "<synthetic-terminal-bootstrap>", line 18, in _source_failure\nSystemExit: 130\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File "<string>", line 34, in <module>\n  File "<synthetic-terminal-bootstrap>", line 37, in <module>\n  File "<synthetic-terminal-bootstrap>", line 20, in _source_failure\n  File "<string>", line 30, in _terminal_fault\nKeyboardInterrupt: PRIVATE_TERMINAL_RETHROW_SENTINEL\n'
+
+======================================================================
+FAIL: test_out01_terminal_reader_exit_rethrow_is_protected (test_entry.ArtifactTests.test_out01_terminal_reader_exit_rethrow_is_protected) (exception_name='KeyboardInterrupt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/red_source/tests/test_entry.py", line 670, in test_out01_terminal_reader_exit_rethrow_is_protected
+    self._assert_terminal_fault_process(exception_name, expected_exit, original_exception=None,
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/red_source/tests/test_entry.py", line 639, in _assert_terminal_fault_process
+    self.assertEqual(expected_exit, result.returncode, result.stderr)
+AssertionError: 130 != -2 : b'Traceback (most recent call last):\n  File "<synthetic-terminal-bootstrap>", line 33, in <module>\n  File "<p01-preserved-record-reader>", line 2642, in <module>\nSystemExit: 4\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File "<string>", line 34, in <module>\n  File "<synthetic-terminal-bootstrap>", line 35, in <module>\n  File "<string>", line 30, in _terminal_fault\nKeyboardInterrupt: PRIVATE_TERMINAL_RETHROW_SENTINEL\n'
+
+======================================================================
+FAIL: test_out01_terminal_reader_exit_rethrow_is_protected (test_entry.ArtifactTests.test_out01_terminal_reader_exit_rethrow_is_protected) (exception_name='RuntimeError')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/red_source/tests/test_entry.py", line 670, in test_out01_terminal_reader_exit_rethrow_is_protected
+    self._assert_terminal_fault_process(exception_name, expected_exit, original_exception=None,
+  File "/workspace/scratch/415190c917db/r04_correction/work_evidence/output/red_source/tests/test_entry.py", line 639, in _assert_terminal_fault_process
+    self.assertEqual(expected_exit, result.returncode, result.stderr)
+AssertionError: 74 != 1 : b'Traceback (most recent call last):\n  File "<synthetic-terminal-bootstrap>", line 33, in <module>\n  File "<p01-preserved-record-reader>", line 2642, in <module>\nSystemExit: 4\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File "<string>", line 34, in <module>\n  File "<synthetic-terminal-bootstrap>", line 35, in <module>\n  File "<string>", line 30, in _terminal_fault\nRuntimeError: PRIVATE_TERMINAL_RETHROW_SENTINEL\n'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.378s
+
+FAILED (failures=6)

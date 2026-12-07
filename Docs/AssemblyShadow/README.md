@@ -1,3 +1,21 @@
+# Current checkpoint - reader R04 residual corrections ready for rereview
+
+**Primary has corrected the remaining R03 INV-05 archived-interruption defect and OUT-01 terminal exception-context leak.** Request **D5B-P01-RECONCILIATION-READER-R04**; reader **1.0.2**. Next action: [Independent Review](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/INDEPENDENT_REVIEW_REQUEST.md). Production remains **CLOSED_NO_LOCAL_EXECUTION**.
+
+Corrected source **00a2cb20e3f481871557309af99688fac97aaf35**, tree **82d7001d09174863d99848c614457ab4ed7186ae**, has sole parent **4626cc51b5208340486f2ad06e8c60e3da09238e**. Its complete delta is 16 paths: nine modifications, one new standalone-composition test file, and six R04 source documents. The containing documentation-only child adds the fresh evidence/review packet and prefixes the two canonical documents. Its complete path list is in [SOURCE_PUBLICATION_RECEIPT](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/SOURCE_PUBLICATION_RECEIPT.json); the final external handoff supplies its actual latest pushed SHA.
+
+INV-05 now rejects every interrupted archived command capture because the retained producer rethrows before archive construction. OUT-01 protects fallback rethrow and status admission, then leaves exception handlers before final numeric dispatch. The output latches remain. See [DESIGN_DELTA](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/DESIGN_DELTA.md), [CANDIDATE_SCOPE](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/CANDIDATE_SCOPE.json) and [REGRESSION_MAP](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/REGRESSION_MAP.json).
+
+Fresh verification of the exact published source passed **228 tests**, zero failures/errors/skips, on Linux CPython 3.12.16. Thirteen methods were added; 212 incoming method ASTs are unchanged and three changes are disclosed: two corrected inventory controls and one stronger terminal-context assertion. Fifteen Python files passed Python 3.9 grammar parsing. Regeneration matched, and all 16 changed files plus 29 retained inputs matched before and after verification. Eleven exact-source terminal subprocess cases had the expected numeric exits, one public record each and empty stderr.
+
+Read [VERIFICATION](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/VERIFICATION.json), [REGRESSION_EVIDENCE](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/REGRESSION_EVIDENCE.json), [INTERNAL_REVIEW](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/INTERNAL_REVIEW.md), [CANONICAL_PRESERVATION](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/CANONICAL_PRESERVATION.json) and the current [WEB_TO_LOCAL](Handoff/WEB_TO_LOCAL.md).
+
+The fixed six-record reader contract and capture policy remain unchanged. WholeR04WrapperDigestNotRecorded remains an explicit historical gap; valid selected records may still yield Partial. Source-host evidence does not establish actual Mac archive/runtime, a runtime-version matrix, retained selfcheck, or Unity/native/Player results. Finite terminal guards do not promise recovery from repeated faults at their final boundary.
+
+Existing evidence and Local-owned records are preserved. No Local invocation or publication is assigned. Independent acceptance remains Pending. The entire earlier README remains below.
+
+---
+
 # Current checkpoint - eight P01 reader findings corrected for rereview
 
 **Primary has corrected INV-01 through INV-05, FS-01 through FS-02 and OUT-01.** Request: **D5B-P01-RECONCILIATION-READER-R03**; reader version **1.0.1**. The next action is [Independent Review](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R03_2026-12-06/INDEPENDENT_REVIEW_REQUEST.md). Local invocation remains unassigned and production remains **CLOSED_NO_LOCAL_EXECUTION**.

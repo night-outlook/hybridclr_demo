@@ -1,0 +1,37 @@
+{
+  "childFlags": [
+    "-I",
+    "-S",
+    "-B",
+    "-c"
+  ],
+  "exit": 1,
+  "harness": {
+    "bytes": 52507,
+    "sha256": "53e2c675d14d5b8b6b94644cd01b1e26d1a34b574d59898dea5ccd50a53640d5"
+  },
+  "observed": {
+    "activeException": "SystemExit",
+    "contextException": "NoneType",
+    "function": "<module>",
+    "line": 35,
+    "originalImportDenied": false,
+    "statement": "raise"
+  },
+  "originalException": null,
+  "stderr": {
+    "bytes": 476,
+    "file": "08-bootstrap-reader-RuntimeError.stderr.bin",
+    "sha256": "e27a2230647e5ce3cc53b2e3c40a740499e28e96096e950a7d4af2ae6b535b0d"
+  },
+  "stdin": "PRIVATE_ANCHOR_NOT_ECHOED",
+  "stdout": {
+    "bytes": 301,
+    "file": "08-bootstrap-reader-RuntimeError.stdout.bin",
+    "sha256": "4dedec7b47d694aa66406a99a52f9270f51b4f8f06a37470ee7cab518e035c10"
+  },
+  "target": "bootstrap",
+  "terminalException": "RuntimeError",
+  "test": "test_entry.ArtifactTests.test_out01_terminal_reader_exit_rethrow_is_protected",
+  "timeoutSeconds": 10
+}

@@ -1,0 +1,37 @@
+{
+  "childFlags": [
+    "-I",
+    "-S",
+    "-B",
+    "-c"
+  ],
+  "exit": 74,
+  "harness": {
+    "bytes": 53503,
+    "sha256": "9546173edba7846c103a914ccbfbd00edd4d95c16c4bda9e38e3e479a50409b8"
+  },
+  "observed": {
+    "activeException": "SystemExit",
+    "contextException": "PermissionError",
+    "function": "_source_failure",
+    "line": 20,
+    "originalImportDenied": true,
+    "statement": "raise"
+  },
+  "originalException": "PermissionError",
+  "stderr": {
+    "bytes": 0,
+    "file": "03-fallback-PermissionError-RuntimeError.stderr.bin",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdin": "PRIVATE_ANCHOR_NOT_ECHOED",
+  "stdout": {
+    "bytes": 335,
+    "file": "03-fallback-PermissionError-RuntimeError.stdout.bin",
+    "sha256": "f18b8fe63a403cc19410dbc0fed1c69cd55b0e6f39fca5ccb94dc0281aa4d671"
+  },
+  "target": "fallback",
+  "terminalException": "RuntimeError",
+  "test": "test_entry.ArtifactTests.test_out01_terminal_fallback_rethrow_exception_has_clean_process_result",
+  "timeoutSeconds": 10
+}
