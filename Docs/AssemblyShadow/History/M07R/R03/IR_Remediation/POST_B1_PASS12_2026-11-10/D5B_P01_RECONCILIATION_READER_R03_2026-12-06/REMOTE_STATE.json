@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "kind": "PrimaryCorrectionBootstrapAndConnectorSmoke",
+  "date": "2026-12-06",
+  "timezone": "America/Los_Angeles",
+  "featureBranch": "codex/assembly-shadow-r01b-h1",
+  "repositoryIdentitiesAndPullPushPermissionsVerified": true,
+  "featureHeadsBeforeImplementation": [
+    {
+      "repository": "night-outlook/hybridclr_demo",
+      "head": "65a57edc847358519007ee62f051ade016887f0a",
+      "macReferenceRoot": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo"
+    },
+    {
+      "repository": "night-outlook/hybridclr",
+      "head": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+      "macReferenceRoot": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr"
+    },
+    {
+      "repository": "night-outlook/hybridclr_unity",
+      "head": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "macReferenceRoot": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity"
+    },
+    {
+      "repository": "night-outlook/il2cpp_plus",
+      "head": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+      "macReferenceRoot": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus"
+    }
+  ],
+  "smokes": [
+    {
+      "repository": "night-outlook/hybridclr_demo",
+      "baseBranch": "codex/assembly-shadow-r01b-h1",
+      "baseHead": "65a57edc847358519007ee62f051ade016887f0a",
+      "smokeBranch": "codex/connector-smoke-p01-reader-r03-20261206-731d9ac4",
+      "smokeCommit": "9b82c99a8f21cd198b177ea13a20d16398aafe56",
+      "cleanup": "Retained; Connector branch/ref deletion unavailable",
+      "readbackHead": "9b82c99a8f21cd198b177ea13a20d16398aafe56",
+      "passed": true
+    },
+    {
+      "repository": "night-outlook/hybridclr",
+      "baseBranch": "codex/assembly-shadow-r01b-h1",
+      "baseHead": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+      "smokeBranch": "codex/connector-smoke-p01-reader-r03-20261206-731d9ac4",
+      "smokeCommit": "52be7115d645eeab655fb4456e6bd40ccf908665",
+      "cleanup": "Retained; Connector branch/ref deletion unavailable",
+      "readbackHead": "52be7115d645eeab655fb4456e6bd40ccf908665",
+      "passed": true
+    },
+    {
+      "repository": "night-outlook/hybridclr_unity",
+      "baseBranch": "codex/assembly-shadow-r01b-h1",
+      "baseHead": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "smokeBranch": "codex/connector-smoke-p01-reader-r03-20261206-731d9ac4",
+      "smokeCommit": "4ee780b606bb12ba8cdf3c12f35b38e3f3bc891e",
+      "cleanup": "Retained; Connector branch/ref deletion unavailable",
+      "readbackHead": "4ee780b606bb12ba8cdf3c12f35b38e3f3bc891e",
+      "passed": true
+    },
+    {
+      "repository": "night-outlook/il2cpp_plus",
+      "baseBranch": "codex/assembly-shadow-r01b-h1",
+      "baseHead": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+      "smokeBranch": "codex/connector-smoke-p01-reader-r03-20261206-731d9ac4",
+      "smokeCommit": "4ef8feb2373123cc9ecab39fe3cb868b449e8e01",
+      "cleanup": "Retained; Connector branch/ref deletion unavailable",
+      "readbackHead": "4ef8feb2373123cc9ecab39fe3cb868b449e8e01",
+      "passed": true
+    }
+  ],
+  "physicalMacCheckoutState": "NotObservedOrChanged",
+  "smokeEvidenceScope": "Operational prerequisite only; no product acceptance",
+  "publication": "Only hybridclr_demo feature source/docs are expected to change; exact final heads are supplied in the handoff."
+}

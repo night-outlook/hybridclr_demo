@@ -48,6 +48,11 @@ HOST_ARGS = {
     "machineBefore": ["/usr/sbin/ioreg", "-rd1", "-c", "IOPlatformExpertDevice"],
     "bootBefore": ["/usr/sbin/sysctl", "-n", "kern.bootsessionuuid"],
     "xcodeVersion": ["/usr/bin/xcodebuild", "-version"],
+    "xcodeLicense": ["/usr/bin/xcodebuild", "-license", "check"],
+    "sdk": ["/usr/bin/xcrun", "--sdk", "macosx", "--show-sdk-path"],
+    "clang": ["/usr/bin/xcrun", "--sdk", "macosx", "--find", "clang"],
+    "machineAfter": ["/usr/sbin/ioreg", "-rd1", "-c", "IOPlatformExpertDevice"],
+    "bootAfter": ["/usr/sbin/sysctl", "-n", "kern.bootsessionuuid"],
 }
 GIT_ARGS = {
     "format": ["rev-parse", "--show-object-format"], "bare": ["rev-parse", "--is-bare-repository"],
@@ -146,7 +151,16 @@ def _fixture_stdout(records, command):
     if command["capture"]["exitCode"] == 1:
         return b""
     if command["group"] == "host":
-        return (BOOT_UUID + "\n").encode() if stage.startswith("boot") else (b'  "IOPlatformUUID" = "' + MACHINE_UUID.encode() + b'"\n')
+        observed = records["HOST_METADATA.json"]["observations"]
+        if stage.startswith("machine"):
+            return b'  "IOPlatformUUID" = "' + observed[stage].encode() + b'"\n'
+        if stage.startswith("boot"):
+            return (observed[stage] + "\n").encode()
+        if stage == "xcodeVersion":
+            return observed[stage].encode()
+        if stage == "xcodeLicense":
+            return b""
+        return (observed[stage]["selected"] + "\n").encode()
     role, name = stage.split(":")
     row = next(item for item in records["GIT_METADATA.json"]["repositories"] if item["role"] == role)
     defaults = {"format": "sha1", "bare": "false", "root": row["root"], "gitDir": row["root"] + "/.git",
@@ -273,4 +287,37 @@ def add_complete_repository(records, role="hybridclr_demo", head=None, source_re
     records["READ_OUTCOMES.json"]["findings"] = findings
     if all(repository["result"].startswith("MetadataRecorded") for repository in rows):
         records["GIT_METADATA.json"]["result"] = "MetadataRecorded"
+    return json.loads(json.dumps(records))
+
+
+def add_complete_host(records):
+    """Return a new fixture with every host value assigned and comparison passed."""
+    records = copy.deepcopy(records)
+    sdk = "/synthetic-sdk"
+    clang = "/synthetic-clang"
+    observations = {
+        "unityBefore": fixture_executable(UNITY), "machineBefore": MACHINE_UUID, "bootBefore": BOOT_UUID,
+        "xcodeVersion": "Xcode 16.0\nBuild version 16A1\n",
+        "xcodeLicense": {"exitCode": 0, "licenseAcceptanceAttempted": False},
+        "sdk": {"selected": sdk, "resolved": sdk,
+                "identity": {"schemaVersion": 1, "paths": {"resolvedSdk": fixture_observation("resolvedSdk", sdk)},
+                             "limits": [OBSERVATION_LIMIT]}},
+        "clang": {"selected": clang, "executable": fixture_executable(clang)},
+        "machineAfter": MACHINE_UUID, "bootAfter": BOOT_UUID, "unityAfter": fixture_executable(UNITY),
+    }
+    host = {"commands": [], "observations": observations,
+            "result": "PreliminaryMetadataRecorded_NoProductionQualification",
+            "platform": {"platform": "darwin", "architecture": "arm64"}}
+    records["HOST_METADATA.json"] = host
+    outcomes = records["READ_OUTCOMES.json"]
+    outcomes["commands"] = [command for command in outcomes["commands"] if command["group"] != "host"]
+    for stage in HOST_ARGS:
+        stub = {"group": "host", "stage": stage, "capture": {"exitCode": 0}}
+        command = fixture_command("host", stage, len(outcomes["commands"]) + 1, _fixture_stdout(records, stub))
+        host["commands"].append(command)
+        outcomes["commands"].append(command)
+    outcomes["findings"] = [finding for finding in outcomes["findings"]
+                            if finding["stage"] not in (*HOST_ARGS, "unityBefore", "unityAfter")]
+    outcomes["result"] = ("PartialOrBlockedPreliminaryInventory" if outcomes["findings"] else
+                          "PreliminaryInventoryRecorded_NoProductionQualification")
     return json.loads(json.dumps(records))

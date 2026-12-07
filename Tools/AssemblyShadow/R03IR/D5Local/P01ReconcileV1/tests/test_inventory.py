@@ -5,9 +5,9 @@ import unittest
 from unittest import mock
 
 from support import load_parts
-from inventory_fixtures import (BASE, BOOT_UUID, MACHINE_UUID, PATHS, PINS, BRANCH, ORIGINAL_S,
-                                add_complete_repository, fixture_capture, fixture_command,
-                                fixture_executable, fixture_observation, fixture_stream,
+from inventory_fixtures import (BASE, BOOT_UUID, MACHINE_UUID, PATHS, PINS, BRANCH, ORIGINAL_S, ROLES,
+                                add_complete_host, add_complete_repository, fixture_capture, fixture_command,
+                                fixture_executable, fixture_identity, fixture_observation, fixture_pin, fixture_stream,
                                 make_inventory_records, make_inventory_streams)
 
 
@@ -48,6 +48,27 @@ class InventoryProjectionTests(unittest.TestCase):
             del row[key]
         self.add_finding("hybridclr_demo", "GitConfigUnsupportedSection")
         return row
+
+    def final_host_failure(self, code, unity_assigned=True):
+        self.records = add_complete_host(make_inventory_records())
+        host = self.records["HOST_METADATA.json"]
+        host.update({"result": "Partial", "failedStage": "unityAfter", "failureCode": code})
+        if not unity_assigned:
+            del host["observations"]["unityAfter"]
+        self.add_finding("unityAfter", code)
+        return host
+
+    def set_host_uuid(self, stage, value):
+        self.records["HOST_METADATA.json"]["observations"][stage] = value
+        private = stage.startswith("machine")
+        raw = b'  "IOPlatformUUID" = "' + value.encode() + b'"\n' if private else (value + "\n").encode()
+        for record in ("READ_OUTCOMES.json", "HOST_METADATA.json"):
+            command = next(row for row in self.records[record]["commands"] if row["stage"] == stage)
+            command["capture"]["stdout"] = fixture_stream(raw)
+            if private:
+                command["capture"]["selectedUUID"] = value
+            else:
+                command["originals"]["stdout"].update(fixture_pin(raw))
 
     def test_stable_partial_fixture_and_private_projection(self):
         before = copy.deepcopy(self.records)
@@ -185,6 +206,75 @@ class InventoryProjectionTests(unittest.TestCase):
                 else:
                     with self.assertRaises(self.subject.ReconcileError):
                         self.subject.inv_capture(capture, False, (0,), 30, [])
+
+    def test_inv05_fault_free_exit_zero_prefix_is_rejected(self):
+        for stream in ("stdout", "stderr"):
+            with self.subTest(stream=stream):
+                self.records = make_inventory_records()
+                attempted = fixture_command("host", "xcodeVersion", 3, b"Xcode 16.0\nBuild version 16A1\n")
+                attempted["capture"][stream].update({"complete": False, "digestScope": "CapturedPrefix"})
+                attempted["capture"]["commandSucceeded"] = False
+                self.records["READ_OUTCOMES.json"]["commands"][-1] = attempted
+                self.change_host_failure("MetadataCommandFailed")
+                self.refused()
+
+    def test_inv05_nonzero_exit_cannot_explain_incomplete_stream(self):
+        capture = fixture_capture(b"", exit_code=1)
+        capture["stdout"].update({"complete": False, "digestScope": "CapturedPrefix"})
+        with self.assertRaises(self.subject.ReconcileError):
+            self.subject.inv_capture(capture, False, (0, 1), 30, [])
+
+    def test_inv05_cleanup_failure_cannot_explain_incomplete_stream(self):
+        capture = fixture_capture(b"synthetic-prefix")
+        capture.update({"commandSucceeded": False, "cleanupCompleted": False})
+        capture["stdout"].update({"complete": False, "digestScope": "CapturedPrefix"})
+        capture["cleanup"].update({"pipesClosed": False, "errors": ["PipeCloseFailed"]})
+        with self.assertRaises(self.subject.ReconcileError):
+            self.subject.inv_capture(capture, False, (0,), 30, [])
+
+    def test_inv05_cleanup_only_interruption_cannot_explain_incomplete_stream(self):
+        capture = fixture_capture(b"synthetic-prefix")
+        capture.update({"commandSucceeded": False, "interrupted": True})
+        capture["stdout"].update({"complete": False, "digestScope": "CapturedPrefix"})
+        with self.assertRaises(self.subject.ReconcileError):
+            self.subject.inv_capture(capture, False, (0,), 30, [])
+
+    def test_inv05_prefix_with_collection_fault_remains_partial(self):
+        for fault in ("timedOut", "captureError", "interrupted"):
+            with self.subTest(fault=fault):
+                capture = fixture_capture(b"synthetic-prefix")
+                capture.update({"commandSucceeded": False, "elapsedMonotonicNs": 30000000000})
+                capture[fault] = "CaptureFailed" if fault == "captureError" else True
+                capture["stdout"].update({"complete": False, "digestScope": "CapturedPrefix"})
+                capture["cleanup"].update({"required": True, "processGroupSignal": "Sent"})
+                projected = self.subject.inv_capture(capture, False, (0,), 30, [])
+                self.assertFalse(projected["captureComplete"])
+                self.assertFalse(projected["stdout"]["complete"])
+
+    def test_inv05_faults_after_eof_preserve_complete_streams(self):
+        for fault in ("timedOut", "captureError", "interrupted", "cleanup"):
+            with self.subTest(fault=fault):
+                capture = fixture_capture(b"synthetic-complete-stream")
+                capture.update({"commandSucceeded": False, "elapsedMonotonicNs": 30000000000})
+                if fault == "cleanup":
+                    capture["cleanupCompleted"] = False
+                    capture["cleanup"].update({"pipesClosed": False, "errors": ["PipeCloseFailed"]})
+                else:
+                    capture[fault] = "CaptureFailed" if fault == "captureError" else True
+                    if fault != "interrupted":
+                        capture["cleanup"].update({"required": True, "processGroupSignal": "Sent"})
+                projected = self.subject.inv_capture(capture, False, (0,), 30, [])
+                self.assertFalse(projected["captureComplete"])
+                self.assertTrue(projected["stdout"]["complete"])
+                self.assertTrue(projected["stderr"]["complete"])
+
+    def test_inv05_optional_git_exit_one_can_have_complete_capture(self):
+        self.records = add_complete_repository(self.records, source_ref="NoValue_Exit1")
+        capture = next(row for row in self.project()["inventory"]["commands"]
+                       if row["stage"] == "hybridclr_demo:sourceRef")["capture"]
+        self.assertTrue(capture["captureComplete"])
+        self.assertFalse(capture["commandSucceeded"])
+        self.assertEqual(capture["exitCode"], 1)
 
     def test_capture_without_observed_executable_before_is_rejected(self):
         self.records["READ_OUTCOMES.json"]["commands"][0]["executableBefore"] = None
@@ -379,6 +469,215 @@ class InventoryProjectionTests(unittest.TestCase):
         self.assertEqual(row["branch"], "Different")
         self.assertFalse(row["branchMatchesExpected"])
         self.assertTrue(row["expectedOriginalSCommitMatched"])
+
+    def test_inv01_equal_unity_cannot_claim_unity_changed(self):
+        self.final_host_failure("UnityChanged")
+        self.refused()
+
+    def test_inv01_equal_uuids_cannot_claim_host_identity_changed(self):
+        self.final_host_failure("HostIdentityChanged")
+        self.refused()
+
+    def test_inv01_unity_comparison_precedes_host_identity_comparison(self):
+        host = self.final_host_failure("HostIdentityChanged")
+        host["observations"]["unityAfter"]["identity"]["mtimeNs"] += 1
+        self.set_host_uuid("machineAfter", "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa")
+        self.refused()
+
+    def test_inv01_final_comparison_requires_assigned_unity_after(self):
+        for code in ("UnityChanged", "HostIdentityChanged"):
+            with self.subTest(code=code):
+                self.final_host_failure(code, unity_assigned=False)
+                self.refused()
+
+    def test_inv01_comparison_failure_cannot_precede_the_final_stage(self):
+        for code in ("UnityChanged", "HostIdentityChanged"):
+            with self.subTest(code=code):
+                self.records = make_inventory_records()
+                self.records["READ_OUTCOMES.json"]["commands"] = []
+                host = self.records["HOST_METADATA.json"]
+                host.update({"commands": [], "observations": {}})
+                self.change_host_failure(code, "unityBefore")
+                self.refused()
+
+    def test_inv01_assigned_final_unity_cannot_claim_executable_read_failure(self):
+        self.final_host_failure("read_failed")
+        self.refused()
+
+    def test_inv01_completed_host_cannot_retain_comparison_failure_finding(self):
+        self.records = add_complete_host(self.records)
+        self.add_finding("unityAfter", "HostIdentityChanged")
+        self.refused()
+
+    def test_inv01_unity_metadata_change_can_precede_both_uuid_changes(self):
+        host = self.final_host_failure("UnityChanged")
+        host["observations"]["unityAfter"]["identity"]["mtimeNs"] += 1
+        self.set_host_uuid("machineAfter", "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa")
+        self.set_host_uuid("bootAfter", "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb")
+        result = self.project()
+        self.assertEqual(result["gaps"], [])
+        self.assertEqual(result["host"]["beforeAfterEqual"], {"machine": False, "boot": False, "unity": False})
+
+    def test_inv01_host_identity_failure_accepts_either_or_both_uuid_changes(self):
+        for changed in (("machineAfter",), ("bootAfter",), ("machineAfter", "bootAfter")):
+            with self.subTest(changed=changed):
+                self.final_host_failure("HostIdentityChanged")
+                for stage in changed:
+                    self.set_host_uuid(stage, "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa")
+                result = self.project()
+                self.assertEqual(result["gaps"], [])
+                self.assertTrue(result["host"]["beforeAfterEqual"]["unity"])
+
+    def test_inv01_host_uuid_comparison_preserves_recorded_case(self):
+        self.final_host_failure("HostIdentityChanged")
+        self.set_host_uuid("machineBefore", "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa")
+        self.set_host_uuid("machineAfter", "AAAAAAAA-AAAA-AAAA-AAAA-AAAAAAAAAAAA")
+        self.assertFalse(self.project()["host"]["beforeAfterEqual"]["machine"])
+
+    def test_inv01_final_executable_read_failure_can_precede_assignment(self):
+        self.final_host_failure("read_failed", unity_assigned=False)
+        result = self.project()
+        self.assertEqual(result["gaps"], [])
+        self.assertEqual(result["host"]["beforeAfterEqual"], {"machine": True, "boot": True, "unity": "NotEstablished"})
+
+    def test_inv04_archived_git_not_run_is_rejected(self):
+        self.records["GIT_METADATA.json"] = {"repositories": [], "result": "NotRun"}
+        self.records["READ_OUTCOMES.json"]["findings"] = [finding for finding in self.records["READ_OUTCOMES.json"]["findings"]
+                                                        if finding["stage"] not in ROLES]
+        self.refused()
+
+    def test_inv04_archived_host_not_run_is_rejected(self):
+        self.records["HOST_METADATA.json"] = {"commands": [], "observations": {}, "result": "NotRun"}
+        self.records["READ_OUTCOMES.json"]["commands"] = []
+        self.records["READ_OUTCOMES.json"]["findings"].pop()
+        self.refused()
+
+    def test_inv04_archived_repository_not_run_is_rejected(self):
+        row = self.records["GIT_METADATA.json"]["repositories"][0]
+        row["result"] = "NotRun"
+        del row["failure"]
+        self.records["READ_OUTCOMES.json"]["findings"].pop(0)
+        self.refused()
+
+    def test_inv04_finding_free_archive_cannot_skip_both_collectors(self):
+        self.records["GIT_METADATA.json"] = {"repositories": [], "result": "NotRun"}
+        self.records["HOST_METADATA.json"] = {"commands": [], "observations": {}, "result": "NotRun"}
+        self.records["READ_OUTCOMES.json"].update({"commands": [], "findings": [],
+                                                "result": "PreliminaryInventoryRecorded_NoProductionQualification"})
+        self.refused()
+
+    def test_inv04_archived_git_can_be_unavailable_before_repository_attempts(self):
+        self.records["GIT_METADATA.json"] = {"repositories": [], "result": "Unavailable",
+                                             "failureCode": "SystemGitUnavailableOrAlias"}
+        self.records["READ_OUTCOMES.json"]["findings"] = [finding for finding in self.records["READ_OUTCOMES.json"]["findings"]
+                                                        if finding["stage"] not in ROLES]
+        self.add_finding("git", "SystemGitUnavailableOrAlias")
+        result = self.project()
+        self.assertEqual(result["gaps"], [])
+        self.assertEqual(result["repositories"]["result"], "Unavailable")
+
+    def test_inv04_archived_partial_host_can_fail_before_any_command(self):
+        self.records["READ_OUTCOMES.json"]["commands"] = []
+        host = self.records["HOST_METADATA.json"]
+        host.update({"commands": [], "observations": {}})
+        self.change_host_failure("unsafe_read_target", "unityBefore")
+        result = self.project()
+        self.assertEqual(result["gaps"], [])
+        self.assertEqual(result["host"]["result"], "Partial")
+        self.assertEqual(result["host"]["attemptedCommandCount"], 0)
+
+    def test_inv04_completed_collectors_remain_valid_with_optional_exit_one(self):
+        for role in ROLES:
+            self.records = add_complete_repository(self.records, role=role)
+        self.records = add_complete_host(self.records)
+        result = self.project()
+        self.assertEqual(result["gaps"], [])
+        self.assertEqual(result["inventory"]["result"], "PreliminaryInventoryRecorded_NoProductionQualification")
+        self.assertEqual(len(result["inventory"]["commands"]), 72)
+        self.assertTrue(all(result["host"]["beforeAfterEqual"].values()))
+        self.assertTrue(make_inventory_streams(self.records))
+
+    def test_inv02_all_six_b1_pairs_reject_aliased_endpoints(self):
+        for left, right in self.records["LOCATION_OBSERVATIONS.json"]["before"]["b1PairChecks"]:
+            with self.subTest(left=left, right=right):
+                self.records = make_inventory_records()
+                for phase in ("before", "after"):
+                    paths = self.records["LOCATION_OBSERVATIONS.json"][phase]["paths"]["paths"]
+                    identity = copy.deepcopy(paths[left]["endpointIdentity"])
+                    paths[right]["endpointIdentity"] = identity
+                    paths[right]["heldExistingComponents"][-1].update(identity)
+                self.refused()
+
+    def test_inv02_existing_endpoint_cannot_alias_opposite_ancestor(self):
+        for endpoint in ("b1Oneuse12", "b1NativeHostRaw"):
+            with self.subTest(endpoint=endpoint):
+                self.records = make_inventory_records()
+                for phase in ("before", "after"):
+                    paths = self.records["LOCATION_OBSERVATIONS.json"][phase]["paths"]["paths"]
+                    identity = copy.deepcopy(paths["b1EvidenceBase"]["endpointIdentity"])
+                    paths[endpoint]["endpointIdentity"] = identity
+                    paths[endpoint]["heldExistingComponents"][-1].update(identity)
+                self.refused()
+
+    def test_inv02_distinct_missing_b1_siblings_preserve_shared_ancestors(self):
+        children = ("b1Oneuse12", "b1NativeHostRaw", "b1B2HostRaw", "b1Preflight")
+        for role in children:
+            for phase in ("before", "after"):
+                self.records["LOCATION_OBSERVATIONS.json"][phase]["paths"]["paths"][role] = fixture_observation(
+                    role, PATHS[role], missing=1)
+            self.add_finding(role, "ExpectedLocationMissing")
+        self.assertEqual(self.project()["gaps"], [])
+
+    def test_inv02_separate_regular_file_b1_endpoint_keeps_directory_finding(self):
+        role = "b1Preflight"
+        for phase in ("before", "after"):
+            self.records["LOCATION_OBSERVATIONS.json"][phase]["paths"]["paths"][role] = fixture_observation(
+                role, PATHS[role], kind="regular_file")
+        self.add_finding(role, "ExpectedDirectoryUnavailable")
+        self.assertEqual(self.project()["gaps"], [])
+
+    def test_inv03_existing_sampled_roles_cannot_claim_expected_location_missing(self):
+        roles = ("originalS", "b1EvidenceBase", "b1Oneuse12", "b1NativeHostRaw", "b1B2HostRaw", "b1Preflight",
+                 "workspace", *("source:" + role for role in PINS))
+        for role in roles:
+            with self.subTest(role=role):
+                self.records = make_inventory_records()
+                self.add_finding(role, "ExpectedLocationMissing")
+                self.refused()
+
+    def test_inv03_unsampled_roles_cannot_emit_expected_location_missing(self):
+        for role in ("runner", "captureDeployment", "evidenceParent", "candidate", "evidenceSink"):
+            with self.subTest(role=role):
+                self.records = make_inventory_records()
+                self.add_finding(role, "ExpectedLocationMissing")
+                self.refused()
+
+    def test_inv03_missing_sampled_source_requires_its_finding(self):
+        role = "source:hybridclr_demo"
+        for phase in ("before", "after"):
+            self.records["LOCATION_OBSERVATIONS.json"][phase]["paths"]["paths"][role] = fixture_observation(
+                role, PATHS[role], missing=1)
+        self.refused()
+        self.add_finding(role, "ExpectedLocationMissing")
+        self.assertEqual(self.project()["gaps"], [])
+
+    def test_inv03_regular_file_location_is_unavailable_and_not_missing(self):
+        role = "source:hybridclr_demo"
+        for phase in ("before", "after"):
+            self.records["LOCATION_OBSERVATIONS.json"][phase]["paths"]["paths"][role] = fixture_observation(
+                role, PATHS[role], kind="regular_file")
+        self.add_finding(role, "ExpectedDirectoryUnavailable")
+        self.assertEqual(self.project()["gaps"], [])
+        self.add_finding(role, "ExpectedLocationMissing")
+        self.refused()
+
+    def test_inv03_candidate_precheck_collision_can_precede_absent_samples(self):
+        precheck = self.records["LOCATION_OBSERVATIONS.json"]["candidatePrecheck"]
+        precheck.update({"state": "collision", "endpointIdentity": fixture_identity(PATHS["candidate"])})
+        self.add_finding("candidate", "CandidateCollision")
+        result = self.project()
+        self.assertEqual(result["gaps"], [])
+        self.assertTrue(result["locations"]["before"]["candidateAbsenceEstablished"])
 
     def test_archived_location_path_drift_is_rejected(self):
         runner = self.records["LOCATION_OBSERVATIONS.json"]["after"]["paths"]["paths"]["runner"]

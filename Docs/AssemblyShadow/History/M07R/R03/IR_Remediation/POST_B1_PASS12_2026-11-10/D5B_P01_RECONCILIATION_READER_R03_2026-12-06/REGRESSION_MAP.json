@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "kind": "PrimaryFindingCorrectionMap",
+  "requestId": "D5B-P01-RECONCILIATION-READER-R03",
+  "incomingCommit": "65a57edc847358519007ee62f051ade016887f0a",
+  "reportedFindingIdsSource": "User continuation request naming the eight R02 findings; Primary independently reproduced and corrected the source defects. This is not an independent verdict.",
+  "findings": [
+    {
+      "id": "INV-01",
+      "sourcePredicate": "unityAfter is assigned after hash_executable returns; Unity full-record equality is checked first, then exact machine UUID string equality, then exact boot UUID string equality. A comparison failure requires the assigned final Unity observation and the corresponding false predicate; HostIdentityChanged requires prior Unity equality.",
+      "correction": "Reject final comparison codes before assignment or at another stage, impossible equality/order claims, executable-read errors after final assignment, and unmatched comparison findings; preserve read failure before assignment and bounded unknown-code gaps.",
+      "regressionIds": [
+        "test_inventory.InventoryProjectionTests.test_inv01_equal_unity_cannot_claim_unity_changed",
+        "test_inventory.InventoryProjectionTests.test_inv01_equal_uuids_cannot_claim_host_identity_changed",
+        "test_inventory.InventoryProjectionTests.test_inv01_unity_comparison_precedes_host_identity_comparison",
+        "test_inventory.InventoryProjectionTests.test_inv01_final_comparison_requires_assigned_unity_after",
+        "test_inventory.InventoryProjectionTests.test_inv01_comparison_failure_cannot_precede_the_final_stage",
+        "test_inventory.InventoryProjectionTests.test_inv01_assigned_final_unity_cannot_claim_executable_read_failure",
+        "test_inventory.InventoryProjectionTests.test_inv01_completed_host_cannot_retain_comparison_failure_finding",
+        "test_inventory.InventoryProjectionTests.test_inv01_unity_metadata_change_can_precede_both_uuid_changes",
+        "test_inventory.InventoryProjectionTests.test_inv01_host_identity_failure_accepts_either_or_both_uuid_changes",
+        "test_inventory.InventoryProjectionTests.test_inv01_host_uuid_comparison_preserves_recorded_case",
+        "test_inventory.InventoryProjectionTests.test_inv01_final_executable_read_failure_can_precede_assignment"
+      ],
+      "redFailureReports": 9,
+      "implementationStatus": "CorrectedAndSourceHostVerified_IndependentReviewPending"
+    },
+    {
+      "id": "INV-02",
+      "sourcePredicate": "Each of the six B1 pairs passes lexical non-ancestry, both endpoint-versus-opposite-held-ancestor checks, and relative suffix non-overlap beneath equal (device,inode,kind) ancestor identities.",
+      "correction": "Replay all three separation predicates from the validated archived chains for every claimed B1 pair; preserve distinct absent siblings and separate regular-file endpoints.",
+      "regressionIds": [
+        "test_inventory.InventoryProjectionTests.test_inv02_all_six_b1_pairs_reject_aliased_endpoints",
+        "test_inventory.InventoryProjectionTests.test_inv02_existing_endpoint_cannot_alias_opposite_ancestor",
+        "test_inventory.InventoryProjectionTests.test_inv02_distinct_missing_b1_siblings_preserve_shared_ancestors",
+        "test_inventory.InventoryProjectionTests.test_inv02_separate_regular_file_b1_endpoint_keeps_directory_finding"
+      ],
+      "redFailureReports": 8,
+      "implementationStatus": "CorrectedAndSourceHostVerified_IndependentReviewPending"
+    },
+    {
+      "id": "INV-03",
+      "sourcePredicate": "Only the eleven expected sampled roles emit ExpectedLocationMissing when absent, or ExpectedDirectoryUnavailable when existing but not directories. Archived before/after path reports must be equal; precheck CandidateCollision and ReceiptParentUnavailable belong to different observation times.",
+      "correction": "Require exact agreement for the two sampled-only code sets, including role attribution, while retaining separate precheck findings.",
+      "regressionIds": [
+        "test_inventory.InventoryProjectionTests.test_inv03_existing_sampled_roles_cannot_claim_expected_location_missing",
+        "test_inventory.InventoryProjectionTests.test_inv03_unsampled_roles_cannot_emit_expected_location_missing",
+        "test_inventory.InventoryProjectionTests.test_inv03_missing_sampled_source_requires_its_finding",
+        "test_inventory.InventoryProjectionTests.test_inv03_regular_file_location_is_unavailable_and_not_missing",
+        "test_inventory.InventoryProjectionTests.test_inv03_candidate_precheck_collision_can_precede_absent_samples"
+      ],
+      "redFailureReports": 17,
+      "implementationStatus": "CorrectedAndSourceHostVerified_IndependentReviewPending"
+    },
+    {
+      "id": "INV-04",
+      "sourcePredicate": "archive_files is reached only after collect_git and collect_host return. Their top NotRun initialization and each repository row NotRun initialization have been replaced by terminal success, Partial/Blocked, or Unavailable states.",
+      "correction": "Reject archived top-level Git NotRun, host NotRun, and repository NotRun; preserve Git Unavailable, zero-command host Partial, and zero-command repository Blocked.",
+      "regressionIds": [
+        "test_inventory.InventoryProjectionTests.test_inv04_archived_git_not_run_is_rejected",
+        "test_inventory.InventoryProjectionTests.test_inv04_archived_host_not_run_is_rejected",
+        "test_inventory.InventoryProjectionTests.test_inv04_archived_repository_not_run_is_rejected",
+        "test_inventory.InventoryProjectionTests.test_inv04_finding_free_archive_cannot_skip_both_collectors",
+        "test_inventory.InventoryProjectionTests.test_inv04_archived_git_can_be_unavailable_before_repository_attempts",
+        "test_inventory.InventoryProjectionTests.test_inv04_archived_partial_host_can_fail_before_any_command",
+        "test_inventory.InventoryProjectionTests.test_inv04_completed_collectors_remain_valid_with_optional_exit_one"
+      ],
+      "redFailureReports": 4,
+      "implementationStatus": "CorrectedAndSourceHostVerified_IndependentReviewPending"
+    },
+    {
+      "id": "INV-05",
+      "sourcePredicate": "Collection observes both EOFs before normal exit handling. Incomplete streams require timeout, output-limit exit, capture exception, or a pre-cleanup interruption; cleanup cannot remove observed EOFs. A launched interruption with cleanup.required false occurred only after collection.",
+      "correction": "Reject unexplained CapturedPrefix metadata, including nonzero-exit-only, cleanup-failure-only, and cleanup-only-interruption explanations; preserve supported faults with incomplete or already-complete streams and optional Git exit 1 completeness.",
+      "regressionIds": [
+        "test_inventory.InventoryProjectionTests.test_inv05_fault_free_exit_zero_prefix_is_rejected",
+        "test_inventory.InventoryProjectionTests.test_inv05_nonzero_exit_cannot_explain_incomplete_stream",
+        "test_inventory.InventoryProjectionTests.test_inv05_cleanup_failure_cannot_explain_incomplete_stream",
+        "test_inventory.InventoryProjectionTests.test_inv05_cleanup_only_interruption_cannot_explain_incomplete_stream",
+        "test_inventory.InventoryProjectionTests.test_inv05_prefix_with_collection_fault_remains_partial",
+        "test_inventory.InventoryProjectionTests.test_inv05_faults_after_eof_preserve_complete_streams",
+        "test_inventory.InventoryProjectionTests.test_inv05_optional_git_exit_one_can_have_complete_capture"
+      ],
+      "redFailureReports": 5,
+      "implementationStatus": "CorrectedAndSourceHostVerified_IndependentReviewPending"
+    },
+    {
+      "id": "FS-01",
+      "sourcePredicate": "No successful context result may leave after the original archive deadline, including time spent closing descriptors.",
+      "correction": "Validate identities, attempt closure, then check the original shared deadline before successful result release. Preserve an existing body failure.",
+      "regressionIds": [
+        "test_filesystem.FileSetReaderTests.test_body_failure_is_preserved_when_cleanup_exceeds_deadline",
+        "test_filesystem.FileSetReaderTests.test_context_exit_before_deadline_releases_result_after_all_closes",
+        "test_filesystem.FileSetReaderTests.test_context_exit_deadline_includes_descriptor_closure",
+        "test_filesystem.FileSetReaderTests.test_context_exit_rejects_invalid_clock_after_closure"
+      ],
+      "implementationStatus": "CorrectedAndSourceHostVerified_IndependentReviewPending"
+    },
+    {
+      "id": "FS-02",
+      "sourcePredicate": "An interruption in one close attempt must not abandon other pending descriptor close attempts; exceptional close outcomes are not proof of release.",
+      "correction": "Retain unattempted descriptors, attempt each once, record uncertain outcomes without retry, then propagate first interruption or a fixed close failure.",
+      "regressionIds": [
+        "test_filesystem.FileSetReaderTests.test_abort_cleanup_interrupt_still_attempts_every_descriptor",
+        "test_filesystem.FileSetReaderTests.test_close_defers_first_interrupt_until_after_later_close_errors",
+        "test_filesystem.FileSetReaderTests.test_close_errors_before_release_are_reported_without_unsafe_retries",
+        "test_filesystem.FileSetReaderTests.test_close_interrupt_after_release_attempts_all_before_reraising",
+        "test_filesystem.FileSetReaderTests.test_close_interrupt_before_release_records_uncertainty_and_attempts_rest",
+        "test_filesystem.FileSetReaderTests.test_close_interruption_never_retries_a_reused_descriptor_number",
+        "test_filesystem.FileSetReaderTests.test_context_exit_interrupt_attempts_all_before_result_release"
+      ],
+      "implementationStatus": "CorrectedAndSourceHostVerified_IndependentReviewPending"
+    },
+    {
+      "id": "OUT-01",
+      "sourcePredicate": "After reader or fallback output may have begun, a late failure must not append another result or expose the fallback's pending exception context.",
+      "correction": "Set monotonic output-start latches before the first write; retain reader execution namespace in transport; protect fallback write/flush/exit transition and suppress late exception context.",
+      "regressionIds": [
+        "test_entry.ArtifactTests.test_out01_exception_after_reader_flush_never_appends_second_record",
+        "test_entry.ArtifactTests.test_out01_interrupt_after_reader_flush_never_appends_second_record",
+        "test_entry.ArtifactTests.test_out01_interrupt_after_transport_flush_never_appends_second_record",
+        "test_entry.ArtifactTests.test_out01_late_fallback_failure_from_handler_has_controlled_exit",
+        "test_entry.ArtifactTests.test_out01_preoutput_source_failure_still_emits_one_sanitized_record"
+      ],
+      "implementationStatus": "CorrectedAndSourceHostVerified_IndependentReviewPending"
+    }
+  ],
+  "prepublicationIntegration": {
+    "phase": "PrepublicationIntegration",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests",
+      "-p",
+      "test_*.py",
+      "-v"
+    ],
+    "cwd": "/workspace/scratch/415190c917db/r03_correction/hybridclr_demo",
+    "startedUtc": "2026-12-07T06:28:41.662549+00:00",
+    "finishedUtc": "2026-12-07T06:28:45.484579+00:00",
+    "exitCode": 0,
+    "testsRun": 215,
+    "passedLines": 215,
+    "modules": {
+      "test_entry": 41,
+      "test_filesystem": 65,
+      "test_identity": 24,
+      "test_inventory": 85
+    },
+    "python": "3.12.16",
+    "platform": "Linux",
+    "standaloneSha256": "f0db3bcf442b133db50623db103a085c08fa634be0ae43d95917cf6e8614368b",
+    "rawStderrSha256": "5335eb6f465e5058274de7b3382504495925f119995eca80d63494710ac57e36"
+  },
+  "exactSourceEvidence": "VERIFICATION.json and raw logs in the documentation-only handoff child",
+  "preservedGaps": [
+    "WholeR04WrapperDigestNotRecorded"
+  ],
+  "localInvocationAuthorized": false,
+  "production": "CLOSED_NO_LOCAL_EXECUTION"
+}

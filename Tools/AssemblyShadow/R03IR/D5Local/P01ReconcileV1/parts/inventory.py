@@ -331,6 +331,12 @@ def inv_capture(value, private, accepted, timeout, gaps):
                                                             "LeaderWaitInterrupted")), "InventoryCleanupErrorsInconsistent")
         if "LeaderReapDeadlineExceeded" in cleanup["errors"]:
             inv_exact(cleanup["deadlineExceeded"], True)
+        if not all(value[role]["complete"] for role in streams):
+            # _collect drains both EOFs before observing an ordinary exit.
+            # A later nonzero exit or cleanup failure cannot undo those EOFs.
+            # required=False also places any interruption after collection.
+            need(value["timedOut"] or value["outputLimitExceeded"] or value["captureError"] is not None or
+                 (value["interrupted"] and cleanup["required"]), "InventoryStreamCompletionWithoutFault")
     clean_capture = (value["launched"] and type(value["exitCode"]) is int and not value["timedOut"] and
                      not value["outputLimitExceeded"] and not value["interrupted"] and value["captureError"] is None and
                      value["cleanupCompleted"] and all(value[role]["complete"] for role in streams))
@@ -556,6 +562,28 @@ def inv_lookup(value):
         inv_identity(value["endpointIdentity"], ("directory", "regular_file", "symlink", "unsupported"))
 
 
+def inv_require_separate(left, right):
+    """Replay fs._separation against validated archived identity chains only."""
+    def related(first, second):
+        return first == second[:len(first)] or second == first[:len(second)]
+
+    def identity(component):
+        return tuple(component[key] for key in ("device", "inode", "kind"))
+
+    left_parts = left["path"].split("/")[1:] if left["path"] != "/" else []
+    right_parts = right["path"].split("/")[1:] if right["path"] != "/" else []
+    need(not related(left_parts, right_parts), "InventoryB1SeparationMismatch")
+    for endpoint, opposite in ((left, right), (right, left)):
+        if endpoint["state"] == "existing":
+            need(all(identity(endpoint["endpointIdentity"]) != identity(component)
+                     for component in opposite["heldExistingComponents"]), "InventoryB1SeparationMismatch")
+    for left_index, left_node in enumerate(left["heldExistingComponents"]):
+        for right_index, right_node in enumerate(right["heldExistingComponents"]):
+            if identity(left_node) == identity(right_node):
+                need(not related(left_parts[left_index:], right_parts[right_index:]),
+                     "InventoryB1SeparationMismatch")
+
+
 def inv_location_sample(value, finding_pairs=None):
     inv_shape(value, ("paths", "b1PairChecks", "candidate", "candidateLookup", "freeSpace",
                       "continuousCustodyVerified", "volumeFilenameEquivalenceQualified"))
@@ -576,8 +604,15 @@ def inv_location_sample(value, finding_pairs=None):
             expected_findings.add((role, "ExpectedLocationMissing"))
         elif observed["endpointIdentity"]["kind"] != "directory":
             expected_findings.add((role, "ExpectedDirectoryUnavailable"))
+    if finding_pairs is not None:
+        # These two codes arise only from the sampled role loop. Candidate
+        # and evidence-parent precheck findings have separate observation times.
+        recorded = {pair for pair in finding_pairs if pair[1] in ("ExpectedLocationMissing", "ExpectedDirectoryUnavailable")}
+        need(recorded == expected_findings, "InventoryLocationFindingMismatch")
     children = ("b1Oneuse12", "b1NativeHostRaw", "b1B2HostRaw", "b1Preflight")
     inv_exact(value["b1PairChecks"], [[left, right] for index, left in enumerate(children) for right in children[index + 1:]])
+    for left, right in value["b1PairChecks"]:
+        inv_require_separate(paths[left], paths[right])
     inv_exact(value["continuousCustodyVerified"], False)
     inv_exact(value["volumeFilenameEquivalenceQualified"], False)
     parent_ready = parent["state"] == "existing" and parent["endpointIdentity"]["kind"] == "directory"
@@ -704,6 +739,7 @@ def inv_repository(value, globals_by_stage, finding_pairs, gaps):
     inv_exact(value["qualifiedCleanWorktree"], False)
     result = inv_enum(value["result"], ("NotRun", "Blocked", "MetadataRecorded_NotCleanWorktreeQualification"),
                       gaps, "GIT_METADATA.json", role)
+    need(result != "NotRun", "InventoryArchivedRepositoryNotRun")
     stages = tuple(stage for stage in INV_GIT_STAGES if stage.startswith(role + ":"))
     copies = inv_command_copies(value["commands"], "git", stages, globals_by_stage)
     attempted = [stage for stage in stages if ("git", stage) in globals_by_stage]
@@ -731,8 +767,6 @@ def inv_repository(value, globals_by_stage, finding_pairs, gaps):
             need(value["failure"]["stage"] == previous_stage, "InventoryRepositoryFailureOrder")
         need("handoffSourcePin" not in value and "expectedOriginalSCommitMatched" not in value,
              "InventoryRepositoryPostLoopState")
-    elif result == "NotRun":
-        need(not copies and not attempted and not admitted and failure is None, "InventoryRepositoryNotRunMismatch")
     elif result == "MetadataRecorded_NotCleanWorktreeQualification":
         need(failure is None and len(copies) == len(stages) == len(attempted), "InventoryRepositoryCompletionMismatch")
         required_values = {"head", "tree", "branch", "originRepositoryEquivalent", "sparseCheckout", "sparseCone",
@@ -845,6 +879,9 @@ def inv_repositories(value, globals_by_stage, finding_pairs, gaps):
     inv_shape(value, ("repositories", "result"), ("selectedExecutable", "selection", "failureCode"))
     result = inv_enum(value["result"], ("NotRun", "Unavailable", "Partial", "MetadataRecorded"), gaps,
                       "GIT_METADATA.json", "result")
+    # run() reaches archive_files only after both collectors return. Git
+    # selection may fail before any repository is attempted, yielding Unavailable.
+    need(result != "NotRun", "InventoryArchivedGitNotRun")
     rows = inv_list(value["repositories"], 5)
     roles = [row.get("role") if type(row) is dict else None for row in rows]
     need(roles == list(INV_REPO_ROLES[:len(rows)]), "InventoryRepositoryRoleRoster")
@@ -859,9 +896,9 @@ def inv_repositories(value, globals_by_stage, finding_pairs, gaps):
     if "failureCode" in value:
         failure = inv_enum(value["failureCode"], INV_CODES, gaps, "GIT_METADATA.json", "failure")
         need(("git", value["failureCode"]) in finding_pairs, "InventoryGitFindingMismatch")
-    if result in ("NotRun", "Unavailable"):
+    if result == "Unavailable":
         need(not rows and not any(group == "git" for group, _stage in globals_by_stage), "InventoryGitResultMismatch")
-        need((failure is not None) == (result == "Unavailable"), "InventoryGitResultMismatch")
+        need(failure is not None, "InventoryGitResultMismatch")
     elif result in ("Partial", "MetadataRecorded"):
         need(len(rows) == 5 and "selection" in value and failure is None, "InventoryGitResultMismatch")
     projected = [inv_repository(row, globals_by_stage, finding_pairs, gaps) for row in rows]
@@ -912,6 +949,7 @@ def inv_host(value, globals_by_stage, finding_pairs, gaps):
     inv_shape(value, ("commands", "observations", "result"), ("platform", "failedStage", "failureCode"))
     result = inv_enum(value["result"], ("NotRun", "Partial", "PreliminaryMetadataRecorded_NoProductionQualification"),
                       gaps, "HOST_METADATA.json", "result")
+    need(result != "NotRun", "InventoryArchivedHostNotRun")
     stages = tuple(INV_HOST_ARGS)
     copies = inv_command_copies(value["commands"], "host", stages, globals_by_stage)
     attempted = [stage for stage in stages if ("host", stage) in globals_by_stage]
@@ -919,8 +957,7 @@ def inv_host(value, globals_by_stage, finding_pairs, gaps):
          "InventoryHostAttemptMismatch")
     if "platform" in value:
         inv_exact(value["platform"], {"platform": "darwin", "architecture": "arm64"})
-    if result != "NotRun":
-        need("platform" in value, "InventoryHostPlatformMissing")
+    need("platform" in value, "InventoryHostPlatformMissing")
     need(("failedStage" in value) == ("failureCode" in value), "InventoryHostFailureShape")
     failure = None
     if "failedStage" in value:
@@ -931,10 +968,7 @@ def inv_host(value, globals_by_stage, finding_pairs, gaps):
     presence = inv_host_observations(value["observations"], copies, attempted)
     if attempted:
         need(presence["unityBefore"], "InventoryHostObservationOrder")
-    if result == "NotRun":
-        need(not copies and not attempted and not value["observations"] and failure is None,
-             "InventoryHostNotRunMismatch")
-    elif result == "Partial":
+    if result == "Partial":
         need(failure is not None, "InventoryHostFailureMissing")
         if len(attempted) > len(copies):
             inv_exact(value["failedStage"], attempted[-1])
@@ -970,6 +1004,22 @@ def inv_host(value, globals_by_stage, finding_pairs, gaps):
         equality[role] = inv_same(value["observations"][first], value["observations"][last]) if presence[first] and presence[last] else "NotEstablished"
         if result == "PreliminaryMetadataRecorded_NoProductionQualification":
             inv_exact(equality[role], True)
+    comparison_codes = ("UnityChanged", "HostIdentityChanged")
+    if failure is not None and failure["code"] in comparison_codes:
+        need(failure["stage"] == "unityAfter" and presence["unityAfter"], "InventoryHostComparisonBeforeAssignment")
+        if failure["code"] == "UnityChanged":
+            need(equality["unity"] is False, "InventoryHostComparisonMismatch")
+        else:
+            need(equality["unity"] is True and (equality["machine"] is False or equality["boot"] is False),
+                 "InventoryHostComparisonMismatch")
+    if result == "Partial" and failure["stage"] == "unityAfter" and presence["unityAfter"]:
+        # hash_executable must return before assignment; the only later
+        # refusals compare Unity first, then machine, then boot observations.
+        need(failure["code"] in (*comparison_codes, "UnrecognizedRecordedCode"), "InventoryHostPostAssignmentFailure")
+    recorded_comparisons = {pair for pair in finding_pairs if pair[1] in comparison_codes}
+    expected_comparisons = ({("unityAfter", failure["code"])}
+                            if failure is not None and failure["code"] in comparison_codes else set())
+    need(recorded_comparisons == expected_comparisons, "InventoryHostFindingMismatch")
     # This is the exact boundary in query(): its attempted record is appended,
     # then hash_executable raises before run_command can be called. Neither a
     # bare missing capture nor launched=False supplies that source boundary.

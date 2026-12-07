@@ -463,6 +463,92 @@ class FileSetReaderTests(unittest.TestCase):
             read.assert_not_called()
         self.assert_closed(descriptors)
 
+    def test_context_exit_deadline_includes_descriptor_closure(self):
+        for elapsed in (120, 121):
+            with self.subTest(elapsed=elapsed):
+                clock = Clock()
+                clock.now = 40
+                reader = self.reader(clock=clock)
+                reader.read("ORIGINALS_INDEX.json", 65536)
+                reader.read("READ_OUTCOMES.json", 1024)
+                descriptors = list(reader._fds)
+                clock.now = 159
+                attempted = []
+
+                def late_close(fd):
+                    if not attempted:
+                        self.assertEqual(clock.now, 159)  # Final validation was timely.
+                    attempted.append(fd)
+                    REAL_CLOSE(fd)
+                    clock.now = 40 + elapsed
+
+                def release_result():
+                    with reader:
+                        return "result must remain withheld"
+
+                with mock.patch.object(SUBJECT.os, "close", side_effect=late_close):
+                    self.assert_error("ReaderDeadlineExceeded", release_result)
+                self.assertEqual(attempted, list(reversed(descriptors)))
+                self.assert_closed(descriptors)
+
+    def test_context_exit_before_deadline_releases_result_after_all_closes(self):
+        for elapsed in (0, 119.999):
+            with self.subTest(elapsed=elapsed):
+                clock = Clock()
+                clock.now = 40
+                reader = self.reader(clock=clock)
+                reader.read("ORIGINALS_INDEX.json", 65536)
+                reader.read("READ_OUTCOMES.json", 1024)
+                descriptors = list(reader._fds)
+                clock.now = 40 + min(elapsed, 119)
+                attempted = []
+
+                def timely_close(fd):
+                    attempted.append(fd)
+                    REAL_CLOSE(fd)
+                    clock.now = 40 + elapsed
+
+                def release_result():
+                    with reader:
+                        return "verified result"
+
+                with mock.patch.object(SUBJECT.os, "close", side_effect=timely_close):
+                    self.assertEqual(release_result(), "verified result")
+                self.assertEqual(attempted, list(reversed(descriptors)))
+                self.assert_closed(descriptors)
+
+    def test_context_exit_rejects_invalid_clock_after_closure(self):
+        for value in (float("nan"), float("inf"), True, "clock", -1):
+            with self.subTest(value=value):
+                clock = Clock()
+                reader = self.reader(clock=clock)
+                descriptors = list(reader._fds)
+
+                def invalid_after_close(fd):
+                    REAL_CLOSE(fd)
+                    clock.now = value
+
+                with mock.patch.object(SUBJECT.os, "close", side_effect=invalid_after_close):
+                    self.assert_error("ReaderClockInvalid", lambda: reader.__exit__(None, None, None))
+                self.assert_closed(descriptors)
+
+    def test_body_failure_is_preserved_when_cleanup_exceeds_deadline(self):
+        clock = Clock()
+        reader = self.reader(clock=clock)
+        descriptors = list(reader._fds)
+        original = RuntimeError("test body")
+
+        def late_close(fd):
+            REAL_CLOSE(fd)
+            clock.now = 121
+
+        with mock.patch.object(SUBJECT.os, "close", side_effect=late_close):
+            with self.assertRaises(RuntimeError) as caught:
+                with reader:
+                    raise original
+        self.assertIs(caught.exception, original)
+        self.assert_closed(descriptors)
+
     def test_deadline_checked_after_syscall_accounts_returned_bytes_and_closes(self):
         self.write("READ_OUTCOMES.json", b"x" * (65536 + 1))
         clock = Clock()
@@ -613,6 +699,231 @@ class FileSetReaderTests(unittest.TestCase):
         self.assertEqual(closed, list(reversed(descriptors)))
         self.assert_closed(descriptors)
         reader.close()
+
+    def test_close_interrupt_after_release_attempts_all_before_reraising(self):
+        reader = self.reader()
+        reader.read("ORIGINALS_INDEX.json", 65536)
+        reader.read("READ_OUTCOMES.json", 1024)
+        descriptors = list(reader._fds)
+        attempted = []
+        original = KeyboardInterrupt("test close interruption")
+
+        def interrupted_close(fd):
+            attempted.append(fd)
+            REAL_CLOSE(fd)
+            if len(attempted) == 1:
+                raise original
+
+        try:
+            with mock.patch.object(SUBJECT.os, "close", side_effect=interrupted_close):
+                with self.assertRaises(KeyboardInterrupt) as caught:
+                    reader.close()
+            self.assertIs(caught.exception, original)
+            self.assertEqual(attempted, list(reversed(descriptors)))
+            self.assert_closed(descriptors)
+            self.assertEqual(reader._fds, [])
+            self.assertEqual(reader._close_uncertain, [descriptors[-1]])
+            with mock.patch.object(SUBJECT.os, "close") as close:
+                reader.close()
+                self.assert_error("ReaderClosed", reader.validate)
+                close.assert_not_called()
+        finally:
+            # The immutable baseline abandons the remaining descriptors here.
+            for fd in descriptors:
+                try:
+                    REAL_CLOSE(fd)
+                except OSError:
+                    pass
+
+    def test_close_interrupt_before_release_records_uncertainty_and_attempts_rest(self):
+        reader = self.reader()
+        reader.read("ORIGINALS_INDEX.json", 65536)
+        reader.read("READ_OUTCOMES.json", 1024)
+        descriptors = list(reader._fds)
+        attempted = []
+        original = KeyboardInterrupt("test interruption before close")
+
+        def interrupted_close(fd):
+            attempted.append(fd)
+            if len(attempted) == 1:
+                raise original
+            REAL_CLOSE(fd)
+
+        try:
+            with mock.patch.object(SUBJECT.os, "close", side_effect=interrupted_close):
+                with self.assertRaises(KeyboardInterrupt) as caught:
+                    reader.close()
+            self.assertIs(caught.exception, original)
+            self.assertEqual(attempted, list(reversed(descriptors)))
+            self.assert_closed(descriptors[:-1])
+            REAL_FSTAT(descriptors[-1])  # Unknown to the reader, still open in this fixture.
+            self.assertEqual(reader._fds, [])
+            self.assertEqual(reader._close_uncertain, [descriptors[-1]])
+            with mock.patch.object(SUBJECT.os, "close") as close:
+                reader.close()
+                close.assert_not_called()
+        finally:
+            for fd in descriptors:
+                try:
+                    REAL_CLOSE(fd)
+                except OSError:
+                    pass
+
+    def test_close_interruption_never_retries_a_reused_descriptor_number(self):
+        reader = self.reader()
+        reader.read("ORIGINALS_INDEX.json", 65536)
+        reader.read("READ_OUTCOMES.json", 1024)
+        descriptors = list(reader._fds)
+        attempted = []
+        replacement = None
+
+        def interrupted_close(fd):
+            nonlocal replacement
+            attempted.append(fd)
+            REAL_CLOSE(fd)
+            if len(attempted) == 1:
+                opened = REAL_OPEN(os.devnull, os.O_RDONLY)
+                if opened != fd:
+                    os.dup2(opened, fd)
+                    REAL_CLOSE(opened)
+                replacement = fd
+                raise KeyboardInterrupt
+
+        try:
+            with mock.patch.object(SUBJECT.os, "close", side_effect=interrupted_close):
+                with self.assertRaises(KeyboardInterrupt):
+                    reader.close()
+            self.assertEqual(attempted, list(reversed(descriptors)))
+            self.assert_closed(descriptors[:-1])
+            self.assertEqual(reader._close_uncertain, [replacement])
+            with mock.patch.object(SUBJECT.os, "close") as close:
+                reader.close()
+                close.assert_not_called()
+            REAL_FSTAT(replacement)
+        finally:
+            for fd in descriptors:
+                try:
+                    REAL_CLOSE(fd)
+                except OSError:
+                    pass
+
+    def test_close_errors_before_release_are_reported_without_unsafe_retries(self):
+        errors = (OSError(errno.EINTR, "test EINTR"), OSError(errno.EIO, "test EIO"), ValueError("test close error"))
+        for error in errors:
+            with self.subTest(error=type(error).__name__, errno=getattr(error, "errno", None)):
+                reader = self.reader()
+                descriptors = list(reader._fds)
+                attempted = []
+
+                def failing_close(fd):
+                    attempted.append(fd)
+                    if len(attempted) == 1:
+                        raise error
+                    REAL_CLOSE(fd)
+
+                try:
+                    with mock.patch.object(SUBJECT.os, "close", side_effect=failing_close):
+                        self.assert_error("ReaderCloseFailed", reader.close)
+                    self.assertEqual(attempted, list(reversed(descriptors)))
+                    self.assert_closed(descriptors[:-1])
+                    REAL_FSTAT(descriptors[-1])
+                    self.assertEqual(reader._fds, [])
+                    self.assertEqual(reader._close_uncertain, [descriptors[-1]])
+                    with mock.patch.object(SUBJECT.os, "close") as close:
+                        reader.close()
+                        close.assert_not_called()
+                finally:
+                    for fd in descriptors:
+                        try:
+                            REAL_CLOSE(fd)
+                        except OSError:
+                            pass
+
+    def test_close_defers_first_interrupt_until_after_later_close_errors(self):
+        reader = self.reader()
+        reader.read("ORIGINALS_INDEX.json", 65536)
+        reader.read("READ_OUTCOMES.json", 1024)
+        descriptors = list(reader._fds)
+        attempted = []
+        first_interrupt = KeyboardInterrupt("first interruption")
+        errors = (OSError(errno.EIO, "test close error"), first_interrupt, SystemExit(7))
+
+        def failing_close(fd):
+            attempted.append(fd)
+            REAL_CLOSE(fd)
+            if len(attempted) <= len(errors):
+                raise errors[len(attempted) - 1]
+
+        try:
+            with mock.patch.object(SUBJECT.os, "close", side_effect=failing_close):
+                with self.assertRaises(KeyboardInterrupt) as caught:
+                    reader.close()
+            self.assertIs(caught.exception, first_interrupt)
+            self.assertEqual(attempted, list(reversed(descriptors)))
+            self.assert_closed(descriptors)
+            self.assertEqual(reader._close_uncertain, list(reversed(descriptors))[:3])
+        finally:
+            for fd in descriptors:
+                try:
+                    REAL_CLOSE(fd)
+                except OSError:
+                    pass
+
+    def test_abort_cleanup_interrupt_still_attempts_every_descriptor(self):
+        reader = self.reader()
+        reader.read("ORIGINALS_INDEX.json", 65536)
+        reader.read("READ_OUTCOMES.json", 1024)
+        descriptors = list(reader._fds)
+        attempted = []
+
+        def interrupted_close(fd):
+            attempted.append(fd)
+            REAL_CLOSE(fd)
+            if len(attempted) == 1:
+                raise KeyboardInterrupt
+
+        try:
+            with mock.patch.object(SUBJECT.os, "close", side_effect=interrupted_close):
+                with self.assertRaises(KeyboardInterrupt):
+                    reader.read("invalid name", 1024)
+            self.assertEqual(attempted, list(reversed(descriptors)))
+            self.assert_closed(descriptors)
+        finally:
+            for fd in descriptors:
+                try:
+                    REAL_CLOSE(fd)
+                except OSError:
+                    pass
+
+    def test_context_exit_interrupt_attempts_all_before_result_release(self):
+        reader = self.reader()
+        reader.read("ORIGINALS_INDEX.json", 65536)
+        reader.read("READ_OUTCOMES.json", 1024)
+        descriptors = list(reader._fds)
+        attempted = []
+
+        def interrupted_close(fd):
+            attempted.append(fd)
+            REAL_CLOSE(fd)
+            if len(attempted) == 1:
+                raise KeyboardInterrupt
+
+        def release_result():
+            with reader:
+                return "result must remain withheld"
+
+        try:
+            with mock.patch.object(SUBJECT.os, "close", side_effect=interrupted_close):
+                with self.assertRaises(KeyboardInterrupt):
+                    release_result()
+            self.assertEqual(attempted, list(reversed(descriptors)))
+            self.assert_closed(descriptors)
+        finally:
+            for fd in descriptors:
+                try:
+                    REAL_CLOSE(fd)
+                except OSError:
+                    pass
 
 
 class StrictJsonTests(unittest.TestCase):

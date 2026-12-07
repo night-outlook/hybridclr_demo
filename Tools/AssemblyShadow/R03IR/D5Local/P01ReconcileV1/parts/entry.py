@@ -1,5 +1,8 @@
-RC_VERSION = "1.0.0"
-RC_REQUEST = "D5B-P01-RECONCILIATION-READER-R02"
+RC_VERSION = "1.0.1"
+RC_REQUEST = "D5B-P01-RECONCILIATION-READER-R03"
+# Monotonic latch observed by the literal source transport. Once output may
+# have begun, even a failure after main's flush/return must not add a record.
+RC_OUTPUT_STARTED = False
 RC_ARCHIVE_ROOT = "/Users/ah/GitHub/hybridclr/d5b-qualification-inventory-20261204-p01"
 RC_INDEX_NAME = "ORIGINALS_INDEX.json"
 RC_SELECTED_NAMES = (
@@ -299,6 +302,7 @@ def rc_public_failure(code, disposition="StoppedRecordDiscrepancy", *, record=No
 
 
 def main(argv=None):
+    global RC_OUTPUT_STARTED
     try:
         rc_runtime_preflight(list(sys.argv[1:] if argv is None else argv))
         result = reconcile_records(rc_read_anchor_stdin())
@@ -317,6 +321,7 @@ def main(argv=None):
     try:
         output = canonical_json(result)
         need(len(output) <= RC_MAX_OUTPUT_BYTES, "ProjectionLimitExceeded")
+        RC_OUTPUT_STARTED = True
         sys.stdout.buffer.write(output)
         sys.stdout.buffer.flush()
     except BaseException as error:

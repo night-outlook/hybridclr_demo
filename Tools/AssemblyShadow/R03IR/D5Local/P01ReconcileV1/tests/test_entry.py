@@ -441,5 +441,114 @@ class ArtifactTests(unittest.TestCase):
         self.assertEqual("ReaderRequiresAdmittedMacRuntime", json.loads(lines[0])["code"])
 
 
+    def _assert_late_output_failure(self, target, exception_type, expected_exit, *, invalid_source=False):
+        if sys.platform == "darwin":
+            self.skipTest("Uses the non-Mac refusal without archive access")
+        launch = json.loads((ROOT / "LAUNCH_SPEC.json").read_text())
+        code = launch["argv"][5]
+        if invalid_source:
+            code = code.replace(launch["source"]["sha256"], "0" * 64, 1)
+        class FlushedBuffer(io.BytesIO):
+            flushed = False
+            def flush(self):
+                self.flushed = True
+                return super().flush()
+        buffer = FlushedBuffer()
+        stdout = types.SimpleNamespace(buffer=buffer, write=lambda text: buffer.write(text.encode()), flush=buffer.flush)
+        injected = []
+        def interrupt_after_flush(frame, event, arg):
+            if event == "line" and frame.f_code.co_name == target and buffer.flushed and not injected:
+                injected.append(True)
+                raise exception_type("PRIVATE_LATE_OUTPUT_FAILURE")
+            return interrupt_after_flush
+        previous_trace = sys.gettrace()
+        try:
+            with mock.patch.object(sys, "stdout", stdout), mock.patch.object(sys, "argv", ["-c", "--anchors-stdin"]):
+                sys.settrace(interrupt_after_flush)
+                with self.assertRaises(SystemExit) as raised:
+                    exec(compile(code, "<synthetic-bootstrap>", "exec"), {})
+        finally:
+            sys.settrace(previous_trace)
+        self.assertEqual([True], injected, "The failure must occur after a completed flush")
+        self.assertEqual(expected_exit, raised.exception.code)
+        lines = buffer.getvalue().splitlines()
+        self.assertEqual(1, len(lines), buffer.getvalue())
+        expected_code = "ReaderSourceTransportInvalid" if invalid_source else "ReaderRequiresAdmittedMacRuntime"
+        self.assertEqual(expected_code, json.loads(lines[0])["code"])
+        self.assertNotIn(b"PRIVATE_LATE_OUTPUT_FAILURE", buffer.getvalue())
+
+    def test_out01_interrupt_after_reader_flush_never_appends_second_record(self):
+        self._assert_late_output_failure("main", KeyboardInterrupt, 130)
+
+    def test_out01_exception_after_reader_flush_never_appends_second_record(self):
+        self._assert_late_output_failure("main", RuntimeError, 3)
+
+    def test_out01_interrupt_after_transport_flush_never_appends_second_record(self):
+        self._assert_late_output_failure("_source_failure", KeyboardInterrupt, 130, invalid_source=True)
+
+    def test_out01_preoutput_source_failure_still_emits_one_sanitized_record(self):
+        launch = json.loads((ROOT / "LAUNCH_SPEC.json").read_text())
+        actual_import = builtins.__import__
+        for exception_type, expected_exit, expected_code in (
+                (PermissionError, 3, "ReaderSourceTransportInvalid"),
+                (KeyboardInterrupt, 130, "ReaderSourceTransportInterrupted")):
+            with self.subTest(exception_type=exception_type.__name__):
+                def denied(name, *args, **kwargs):
+                    if name == "math":
+                        raise exception_type("PRIVATE_SOURCE_IMPORT_FAILURE")
+                    return actual_import(name, *args, **kwargs)
+                output = io.StringIO()
+                with mock.patch.object(sys, "stdout", output), mock.patch.object(builtins, "__import__", side_effect=denied):
+                    with self.assertRaises(SystemExit) as raised:
+                        exec(compile(launch["argv"][5], "<synthetic-bootstrap>", "exec"), {})
+                self.assertEqual(expected_exit, raised.exception.code)
+                lines = output.getvalue().splitlines()
+                self.assertEqual(1, len(lines))
+                self.assertEqual(expected_code, json.loads(lines[0])["code"])
+                self.assertNotIn("PRIVATE_SOURCE_IMPORT_FAILURE", output.getvalue())
+
+
+    def test_out01_late_fallback_failure_from_handler_has_controlled_exit(self):
+        launch = json.loads((ROOT / "LAUNCH_SPEC.json").read_text())
+        actual_import = builtins.__import__
+        def denied(name, *args, **kwargs):
+            if name == "math":
+                raise PermissionError("PRIVATE_SOURCE_IMPORT_FAILURE")
+            return actual_import(name, *args, **kwargs)
+        class FlushedText(io.StringIO):
+            flushed = False
+            def flush(self):
+                self.flushed = True
+                return super().flush()
+        for exception_type, expected_exit in ((KeyboardInterrupt, 130), (RuntimeError, 74)):
+            with self.subTest(exception_type=exception_type.__name__):
+                output = FlushedText()
+                injected = []
+                def late_failure(frame, event, arg):
+                    if event == "line" and frame.f_code.co_name == "_source_failure" and output.flushed and not injected:
+                        injected.append(True)
+                        raise exception_type("PRIVATE_LATE_OUTPUT_FAILURE")
+                    return late_failure
+                previous_trace = sys.gettrace()
+                terminal = None
+                try:
+                    with mock.patch.object(sys, "stdout", output), mock.patch.object(builtins, "__import__", side_effect=denied):
+                        sys.settrace(late_failure)
+                        try:
+                            exec(compile(launch["argv"][5], "<synthetic-bootstrap>", "exec"), {})
+                        except BaseException as error:
+                            terminal = error
+                finally:
+                    sys.settrace(previous_trace)
+                self.assertEqual([True], injected)
+                self.assertIsInstance(terminal, SystemExit)
+                self.assertEqual(expected_exit, terminal.code)
+                self.assertTrue(terminal.__suppress_context__)
+                lines = output.getvalue().splitlines()
+                self.assertEqual(1, len(lines))
+                self.assertEqual("ReaderSourceTransportInvalid", json.loads(lines[0])["code"])
+                self.assertNotIn("PRIVATE_", output.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()

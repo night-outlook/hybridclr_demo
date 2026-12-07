@@ -67,12 +67,13 @@ class FileSetReader:
 
     Each file may be read once. The aggregate counts acquired bytes, including
     the index, rather than declared lengths. No extra byte is read to probe EOF.
-    A successful context exit performs a final validation before closing all
-    descriptors. Any failed operation closes the entire reader immediately.
+    A successful context exit validates, closes, then checks the shared deadline.
+    Any failed operation immediately attempts cleanup of every owned descriptor.
     """
 
     def __init__(self, root, expected_uid, total_limit, clock=time.monotonic):
         self._fds = []
+        self._close_uncertain = []
         self._directories = []
         self._files = {}
         self._identities = set()
@@ -296,14 +297,31 @@ class FileSetReader:
             pass
 
     def close(self):
-        descriptors, self._fds = self._fds, []
+        """Attempt every pending close once, deferring interruption until done.
+
+        _closed disables reader use; it does not assert syscall success. An
+        exceptional close may already have released its descriptor number, so
+        its outcome stays in _close_uncertain and must never be retried. Later
+        close calls are no-ops for those numbers, not confirmation of release.
+        """
         self._closed = True
         failed = False
-        for fd in reversed(descriptors):
+        interrupted = None
+        while self._fds:
+            fd = self._fds[-1]
             try:
                 os.close(fd)
-            except OSError:
+            except BaseException as error:
+                self._close_uncertain.append(fd)
                 failed = True
+                if not isinstance(error, Exception) and interrupted is None:
+                    interrupted = error
+            finally:
+                # Other owned descriptors remain pending until their attempts.
+                # Never retain this number as retryable after entering close.
+                self._fds.pop()
+        if interrupted is not None:
+            raise interrupted
         need(not failed, "ReaderCloseFailed")
 
     def __enter__(self):
@@ -318,6 +336,9 @@ class FileSetReader:
             self.validate()
         finally:
             self.close()
+        # Closing can consume the remaining budget. No successful context exit
+        # (and therefore no caller result) may precede this final observation.
+        self._check_deadline()
         return False
 
 

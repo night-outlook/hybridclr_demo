@@ -46,19 +46,30 @@ def launch_code(raw):
     code += "_expected_sha256 = " + repr(hashlib.sha256(raw).hexdigest()) + "\n"
     failures = {}
     for failure_code in ("ReaderSourceTransportInvalid", "ReaderSourceTransportInterrupted"):
-        failure = {"schemaVersion": 1, "toolVersion": "1.0.0", "requestId": "D5B-P01-RECONCILIATION-READER-R02",
+        failure = {"schemaVersion": 1, "toolVersion": "1.0.1", "requestId": "D5B-P01-RECONCILIATION-READER-R03",
                    "readerResult": "NotEstablished", "result": "StoppedRecordDiscrepancy", "code": failure_code,
                    "record": "StandaloneReaderSource", "stage": "DecodePinnedSource",
                    "production": {"WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION"}}
         failures[failure_code] = json.dumps(failure, sort_keys=True, ensure_ascii=True) + "\n"
     code += "_source_failures = " + repr(failures) + "\n"
+    code += '_reader_namespace = {"__name__": "__main__"}\n_source_output_started = False\n'
     code += '''def _source_failure(code, exit_code):
+    global _source_output_started
+    # A late exception can arrive after a complete flush but before SystemExit.
+    # Both the reader and this fallback latch before their first write attempt.
     try:
+        if _source_output_started or _reader_namespace.get("RC_OUTPUT_STARTED") is True:
+            raise SystemExit(exit_code)
+        _source_output_started = True
         sys.stdout.write(_source_failures.get(code, _source_failures["ReaderSourceTransportInvalid"]))
         sys.stdout.flush()
+        raise SystemExit(exit_code)
+    except SystemExit:
+        raise
+    except KeyboardInterrupt:
+        raise SystemExit(130) from None
     except BaseException:
-        raise SystemExit(74)
-    raise SystemExit(exit_code)
+        raise SystemExit(74) from None
 try:
     import base64, hashlib, json, zlib
     if len(_packed) > 65536 or not 0 < _expected_bytes <= 262144:
@@ -67,7 +78,7 @@ try:
     _decoded = _decoder.decompress(base64.b85decode(_packed.encode("ascii")), _expected_bytes + 1)
     if (len(_decoded) != _expected_bytes or not _decoder.eof or _decoder.unconsumed_tail or _decoder.unused_data or hashlib.sha256(_decoded).hexdigest() != _expected_sha256):
         _source_failure("ReaderSourceTransportInvalid", 3)
-    exec(compile(_decoded, "<p01-preserved-record-reader>", "exec"), {"__name__": "__main__"})
+    exec(compile(_decoded, "<p01-preserved-record-reader>", "exec"), _reader_namespace)
 except SystemExit:
     raise
 except KeyboardInterrupt:
@@ -85,7 +96,7 @@ def launch_spec(raw):
     code = launch_code(raw)
     return {
         "schemaVersion": 1, "kind": "ProposedReaderLaunchSpecification",
-        "requestId": "D5B-P01-RECONCILIATION-READER-R02",
+        "requestId": "D5B-P01-RECONCILIATION-READER-R03",
         "status": "SourceReviewOnly_LocalInvocationNotAuthorized",
         "runtimeProvenance": "IndependentlyAdmittedInstalledMacPythonRequiredBeforeAnyLaterUse",
         "argv": ["/usr/bin/python3", "-I", "-S", "-B", "-c", code, "--anchors-stdin"],
@@ -99,7 +110,8 @@ def launch_spec(raw):
                   "values": "ExistingIndependentPriorSessionAnchors;NoExampleOrInventedDigests"},
         "source": {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
                    "gitBlob": hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()},
-        "output": {"stdoutAsciiMaximumBytes": 32768, "stderr": "NoIntentionalOutput", "partialOutputIsResult": False},
+        "output": {"stdoutAsciiMaximumBytes": 32768, "stderr": "NoIntentionalOutput", "partialOutputIsResult": False,
+                   "recordCountMaximum": 1, "lateFailureMayAppendRecord": False},
         "limits": {"anchorWaitSeconds": 120, "archiveReadSeconds": 120, "deadlineChecks": "BetweenOperationsAndReads;NoKernelReadPreemption"},
         "effects": {"newPythonProcess": 1, "childProcesses": 0, "applicationWrites": 0, "deploymentChanges": False,
                     "network": False, "repositorySync": False, "captureReplay": False, "optionalSelfcheckRead": False},
