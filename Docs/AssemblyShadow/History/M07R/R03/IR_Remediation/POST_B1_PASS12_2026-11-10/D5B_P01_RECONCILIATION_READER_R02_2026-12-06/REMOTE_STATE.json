@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "kind": "PrimaryConnectorBootstrapAndWriteSmoke",
+  "date": "2026-12-06",
+  "timezone": "America/Los_Angeles",
+  "transport": "GitHubConnector",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "repositories": [
+    {
+      "repository": "night-outlook/hybridclr_demo",
+      "repositoryId": "1348141240",
+      "canonicalHttps": "https://github.com/night-outlook/hybridclr_demo.git",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "head": "3a6ca1c6eb133d19350a215b72dda637e04acaca",
+      "tree": "19fdacd9eaf06522f741c99899b5bc3ba5224aec",
+      "recordedMacRoot": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo",
+      "connectorRead": true,
+      "connectorWrite": true,
+      "sameTransportSmoke": {
+        "branch": "codex/connector-smoke-p01-reader-r02-20261206-a4e7c31b",
+        "base": "3a6ca1c6eb133d19350a215b72dda637e04acaca",
+        "createdCommit": "b1a4aebb7633136f942ecaf2dca7d0480978f0f5",
+        "readBackHead": "b1a4aebb7633136f942ecaf2dca7d0480978f0f5",
+        "exactMatch": true,
+        "path": "create_branch/create_tree/create_commit/update_ref/fetch",
+        "cleanup": "Retained_DeleteBranchCapabilityUnavailable"
+      }
+    },
+    {
+      "repository": "night-outlook/hybridclr",
+      "repositoryId": "1348129832",
+      "canonicalHttps": "https://github.com/night-outlook/hybridclr.git",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "head": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+      "tree": "49a93f813700f18e05151f0abbdb34c071c89b08",
+      "recordedMacRoot": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr",
+      "connectorRead": true,
+      "connectorWrite": true,
+      "sameTransportSmoke": {
+        "branch": "codex/connector-smoke-p01-reader-r02-20261206-a4e7c31b",
+        "base": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+        "createdCommit": "f11eb166e566bd48c2706765662555254dec5225",
+        "readBackHead": "f11eb166e566bd48c2706765662555254dec5225",
+        "exactMatch": true,
+        "path": "create_branch/create_tree/create_commit/update_ref/fetch",
+        "cleanup": "Retained_DeleteBranchCapabilityUnavailable"
+      }
+    },
+    {
+      "repository": "night-outlook/hybridclr_unity",
+      "repositoryId": "1348129913",
+      "canonicalHttps": "https://github.com/night-outlook/hybridclr_unity.git",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "head": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "tree": "2e1d5e6e250810294914b6e32f5f21c5b1c9e5fa",
+      "recordedMacRoot": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity",
+      "connectorRead": true,
+      "connectorWrite": true,
+      "sameTransportSmoke": {
+        "branch": "codex/connector-smoke-p01-reader-r02-20261206-a4e7c31b",
+        "base": "948c0e3b4f8891481301770115e8ba4945eea6de",
+        "createdCommit": "fb2c3f106420b9294b45b40a193c2ba31ae27863",
+        "readBackHead": "fb2c3f106420b9294b45b40a193c2ba31ae27863",
+        "exactMatch": true,
+        "path": "create_branch/create_tree/create_commit/update_ref/fetch",
+        "cleanup": "Retained_DeleteBranchCapabilityUnavailable"
+      }
+    },
+    {
+      "repository": "night-outlook/il2cpp_plus",
+      "repositoryId": "1348286302",
+      "canonicalHttps": "https://github.com/night-outlook/il2cpp_plus.git",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "head": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+      "tree": "f9633c5087dc6754a46aef41d0f87e69c90b8b11",
+      "recordedMacRoot": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus",
+      "connectorRead": true,
+      "connectorWrite": true,
+      "sameTransportSmoke": {
+        "branch": "codex/connector-smoke-p01-reader-r02-20261206-a4e7c31b",
+        "base": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+        "createdCommit": "e28da61b714df7746c4f8331816b9b3f72ae8992",
+        "readBackHead": "e28da61b714df7746c4f8331816b9b3f72ae8992",
+        "exactMatch": true,
+        "path": "create_branch/create_tree/create_commit/update_ref/fetch",
+        "cleanup": "Retained_DeleteBranchCapabilityUnavailable"
+      }
+    }
+  ],
+  "scope": "RemoteSourceOnly_NoMacPhysicalCheckoutObservation"
+}

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "kind": "ProposedPreservedRecordReaderScope",
+  "requestId": "D5B-P01-RECONCILIATION-READER-R02",
+  "date": "2026-12-06",
+  "timezone": "America/Los_Angeles",
+  "phase": "SourceImplementationAndIndependentReview",
+  "localInvocationAuthorized": false,
+  "localResultsPublicationAuthorized": false,
+  "incomingDemoCommit": "3a6ca1c6eb133d19350a215b72dda637e04acaca",
+  "retainedCaptureCommit": "5d313a07b3713e9629b6bacc2f3f4de4e4eb93fb",
+  "retainedR04Commit": "91e580cdc0d2d7fa561c4f194f2e926980542026",
+  "existingObjects": {
+    "deployment": "/Users/ah/GitHub/hybridclr/d5b-p01-capture-1.0.0",
+    "admission": "Existing LOCAL_ADMISSION.json",
+    "approval": "Existing APPROVED_SCOPE.txt",
+    "verification": "Existing verification directory and results",
+    "archive": "/Users/ah/GitHub/hybridclr/d5b-qualification-inventory-20261204-p01",
+    "action": "Preserve;NoRosterResetOrAbsentSinkRecreation"
+  },
+  "proposedApplicationReadSet": [
+    "ORIGINALS_INDEX.json",
+    "READ_OUTCOMES.json",
+    "CAPTURE_IDENTITY.json",
+    "LOCATION_OBSERVATIONS.json",
+    "GIT_METADATA.json",
+    "HOST_METADATA.json"
+  ],
+  "readRoot": "/Users/ah/GitHub/hybridclr/d5b-qualification-inventory-20261204-p01",
+  "runtimeReads": "Ordinary independently admitted installed Python/stdlib startup; not archive-directed imports",
+  "excludedReads": [
+    "STREAM payloads",
+    "SUMMARY.md",
+    "admission/approval bytes",
+    "separate selfcheck report",
+    "current Git config/admin",
+    "executables",
+    "other evidence roots"
+  ],
+  "limits": {
+    "indexBytes": 65536,
+    "eachSelectedIndexedJsonBytes": 524288,
+    "indexedLengthAlsoRequired": true,
+    "aggregateArchiveReadBytes": 1048576,
+    "alsoBoundByPriorTotal": true,
+    "chunkBytes": 65536,
+    "archiveDeadlineSeconds": 120,
+    "deadlineBetweenSyscallsOnly": true,
+    "inputAcceptedBytes": 4096,
+    "inputAcquiredBytesIncludingOverflowProbe": 4097,
+    "inputDeadlineSeconds": 120,
+    "outputAsciiBytes": 32768,
+    "commandArgumentBytes": 65536,
+    "decodedReaderSourceBytes": 262144
+  },
+  "anchorContract": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/ANCHOR_SCHEMA.json",
+  "anchorOriginAuthenticatedByTool": false,
+  "nullableSeparatePriorLengths": true,
+  "priorDigestsCountTotalRequired": true,
+  "sourceTransport": "PinnedLiteralZlibBase85;BoundedDecodeAndExactSHA256BeforeCompile",
+  "launchSpecification": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/LAUNCH_SPEC.json",
+  "proposedEffects": {
+    "newPythonProcess": 1,
+    "childProcesses": 0,
+    "applicationWrites": 0,
+    "localHelpersCreated": 0,
+    "deploymentChanges": false,
+    "network": false,
+    "gitCommands": false,
+    "hostMetadataCommands": false,
+    "checkoutSync": false,
+    "captureReplay": false,
+    "cleanup": false,
+    "policyChanges": false,
+    "publication": false
+  },
+  "reportedFactScope": "ArchivedPointObservationsOnly",
+  "wholeR04WrapperDigest": "NotRecordedByRetainedSchema_ExplicitGap",
+  "nextGate": {
+    "kind": "IndependentSourceReview",
+    "acceptedVerdicts": [
+      "PassPreservedRecordReaderSourceOnly",
+      "ReturnRequired"
+    ],
+    "sourceReviewDoesNotAuthorizeLocal": true
+  },
+  "production": {
+    "WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION",
+    "D5BLocalExecution": "NotAuthorized",
+    "D5LocalValidation": "NotAuthorized",
+    "approvedEnvelopeGitBlob": null,
+    "independentlyReviewedExecutableAdmission": "Pending",
+    "R03Accepted": false,
+    "H2Passed": false,
+    "ReadyForHumanReviewGate": false,
+    "nativeUnityPlayer": "NotRun",
+    "realPlayerCellsNoCoverage": 18
+  }
+}

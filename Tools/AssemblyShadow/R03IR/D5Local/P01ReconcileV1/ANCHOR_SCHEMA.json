@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "kind": "PrivatePriorSessionAnchorInputContract",
+  "requestId": "D5B-P01-RECONCILIATION-READER-R02",
+  "transport": "One UTF-8 JSON object on stdin followed by EOF",
+  "maximumAcceptedBytes": 4096,
+  "unknownKeys": "Rejected at every anchor object",
+  "requiredExactKeys": [
+    "schemaVersion",
+    "index",
+    "originalCount",
+    "archiveTotalBytes",
+    "admission",
+    "approval"
+  ],
+  "fields": {
+    "schemaVersion": {
+      "type": "integer",
+      "value": 1,
+      "booleanAccepted": false
+    },
+    "index": {
+      "type": "object",
+      "exactKeys": [
+        "bytes",
+        "sha256"
+      ],
+      "bytes": {
+        "type": "integer or null",
+        "minimum": 1,
+        "maximum": 65536,
+        "nullMeaning": "No separately retained prior byte count; mandatory prior SHA256 still compared, held-file/indexed bounds unchanged"
+      },
+      "sha256": "64 lowercase hexadecimal characters"
+    },
+    "originalCount": {
+      "type": "integer",
+      "minimum": 7,
+      "maximum": 151,
+      "meaning": "Previously independently counted indexed originals, excluding the index"
+    },
+    "archiveTotalBytes": {
+      "type": "integer",
+      "minimum": "index.bytes when supplied, otherwise 1",
+      "maximum": 33554432,
+      "meaning": "Previously independently recorded complete archive bytes, including index"
+    },
+    "admission": {
+      "type": "object",
+      "exactKeys": [
+        "bytes",
+        "sha256"
+      ],
+      "bytes": {
+        "type": "integer or null",
+        "minimum": 1,
+        "maximum": 65536,
+        "nullMeaning": "No separately retained prior byte count; mandatory prior SHA256 still compared, held-file/indexed bounds unchanged"
+      },
+      "sha256": "64 lowercase hexadecimal characters"
+    },
+    "approval": {
+      "type": "object",
+      "exactKeys": [
+        "bytes",
+        "sha256"
+      ],
+      "bytes": {
+        "type": "integer or null",
+        "minimum": 1,
+        "maximum": 32768,
+        "nullMeaning": "No separately retained prior byte count; mandatory prior SHA256 still compared, held-file/indexed bounds unchanged"
+      },
+      "sha256": "64 lowercase hexadecimal characters"
+    }
+  },
+  "provenance": {
+    "source": "Existing independent records retained by the same approved Local session",
+    "missingAnchor": "Missing independent prior SHA256, count or total: stop. Missing separate length: use null without inventing a prior observation.",
+    "mustNotUse": [
+      "Example digests",
+      "Fixture anchors",
+      "Values copied from the archive being checked without a prior independent basis"
+    ],
+    "readerAttestation": "Compares supplied values; does not authenticate their origin"
+  },
+  "privacy": {
+    "echoInput": false,
+    "publishActualValues": false
+  },
+  "status": "SourceReviewOnly_NoLocalInvocationAssigned"
+}
