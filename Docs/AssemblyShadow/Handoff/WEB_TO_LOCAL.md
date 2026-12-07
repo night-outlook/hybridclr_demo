@@ -1,3 +1,68 @@
+# Current handoff - reader R05 INV-05 rereview, Local execution closed
+
+**Next action: Independently Review the bounded INV-05 cleanup-interruption correction.** Request **D5B-P01-RECONCILIATION-READER-R05**; reader **1.0.3**. The user reports R04 **ReturnRequired**, **OUT-01 closed**, **INV-05 open** for archived PipeCloseInterrupted / LeaderWaitInterrupted with interrupted=false. R05 fixes that semantic gap and preserves the closed output correction. Return PassPreservedRecordReaderSourceOnly or ReturnRequired. Production remains **CLOSED_NO_LOCAL_EXECUTION**.
+
+This prefix defines the current next action. Required Local validation now: **none assigned**. The user's continuation authorizes source correction, regressions, regeneration, source/evidence publication and independent resubmission.
+
+## Exact source and repositories
+
+- Corrected source **P a9e0901e4675157a6bb5e19668aff215a9b8f31b**, tree **a02649b158112e78877a3b04849df0e6757ece5a**, sole parent incoming handoff **04da2f9aec00e122dc4f59a638b6d9a05bbf929e**. Prior tested R04 source **00a2cb20e3f481871557309af99688fac97aaf35** remains historical.
+- P's complete delta: **15 paths**, seven modifications and eight additions. Added: two focused test files and six R05 source documents. No existing test, capture/continuation, filesystem/identity implementation, old evidence packet or Local-owned record changes.
+- Containing handoff **H** is a documentation/evidence-only child of P. SOURCE_PUBLICATION_RECEIPT.json specifies its complete path/status delta. Its actual latest pushed SHA is supplied in the final external prompt; verify sole parent P and the exact delta.
+- Standalone: **156028 bytes**, SHA-256 **921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8**, Git blob **fd28e4eacd3aa8548786c9594b7b34e2bb729265**.
+- LAUNCH_SPEC.json: **54191 bytes**, SHA-256 **fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076**, Git blob **c7b576d78162ac99b6f5e8d4da4fbe5984afca68**. It is a source-review artifact; it is not an assigned Local command.
+
+All four branches: **codex/assembly-shadow-r01b-h1**.
+
+| Repository | Reference Mac path | Exact source identity |
+| --- | --- | --- |
+| night-outlook/hybridclr_demo | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo | P a9e0901e4675157a6bb5e19668aff215a9b8f31b; latest H is the containing documentation-only child |
+| night-outlook/hybridclr | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr | c3c232023724cbad565b85e9b2c3beea8ce2789a |
+| night-outlook/hybridclr_unity | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity | 948c0e3b4f8891481301770115e8ba4945eea6de |
+| night-outlook/il2cpp_plus | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus | 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3 |
+
+Canonical remotes are https://github.com/night-outlook/ followed by the repository name and .git. These are remote source identities and reference Mac paths; no physical checkout inspection or synchronization is implied.
+
+Retained Capture 1.0.1 remains **5d313a07b3713e9629b6bacc2f3f4de4e4eb93fb**; separate R04 continuation **91e580cdc0d2d7fa561c4f194f2e926980542026**. Manifest SHA-256 **438bc81239034cc791dc0ea9c413ca00bd3a783ab1eeee89a9aeb0204a09ec1c**; continuation source SHA-256 **de1ff0932dbc70cdad7f6f1b0ff9ffd15f41bec86aae57d072bf8b0d7baa8cda**. P01 comparison pins remain demo **d579a8893958b0031fc63ccd99579c1b2a8e4e08** and the sibling pins above. Original-S remains **fc55d8b8ce1738fda465c06cd97dc2a8f95ce34b** at **/Users/ah/GitHub/hybridclr/r03-local-validation/OriginalS-20261026-fc55-oneuse**. Accepted I4 source **66a2c8ee0a624a6c1dd2628fc14430b492cfd789** and verdict **61ffa7f007cdf1a1085a00e34b415cb85c194eb6** retain their scope. No new package/native/build pin is produced.
+
+## Read order and implementation
+
+1. Current README and this prefix.
+2. [D5B_P01_RECONCILIATION_READER_R05_2026-12-07](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R05_2026-12-07): INDEPENDENT_REVIEW_REQUEST.md, DESIGN_DELTA.md, CANDIDATE_SCOPE.json, REGRESSION_MAP.json and PLAN.md.
+3. Exact P's parts/inventory.py, two new test files, version/request metadata, generated standalone and launch specification; pinned retained producer only for the bounded reachability proof.
+4. VERIFICATION.json, SOURCE_HOST_STATIC.json, complete unittest streams, REGRESSION_EVIDENCE.json and its raw phase records.
+5. INTERNAL_REVIEW.md, SOURCE_INPUTS.json, SOURCE_PUBLICATION_RECEIPT.json, CANONICAL_PRESERVATION.json and REMOTE_STATE.json.
+
+The new InventoryArchivedCleanupInterrupted predicate rejects four fixed retained interruption error codes independently of the top-level flag and signal states. The earlier InventoryArchivedCaptureInterrupted guard remains. Known ordinary cleanup failures and unknown-code behavior are preserved. The producer sets interrupted before retaining any such interruption error and raises before archive construction.
+
+Only parts/inventory.py changes executable behavior. Version/request metadata changes in parts/common.py, parts/entry.py, build_bundle.py and ANCHOR_SCHEMA.json; p01_reconcile_v1.py and LAUNCH_SPEC.json are regenerated. New tests are tests/test_archived_cleanup_interruptions.py and tests/test_cleanup_code_semantics.py, all under **Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1**. OUT-01's terminal control flow and every existing test/helper byte are unchanged. Anchor/output schemas remain version 1.
+
+## Verification and review criteria
+
+Fresh exact-source verification passed **234/234**, zero failures/errors/skips, Linux CPython **3.12.16**. The six new methods include two fully sealed negative archives, two ordinary cleanup-failure controls and two signal-label negatives. All 228 prior ASTs are unchanged. Module totals: sealed cleanup interruption 4; archived interruption 2; cleanup-code semantics 2; entry/bundle/composition 48; filesystem/JSON 65; identity 24; inventory 89. All **53 authenticated files** matched before and after testing, **17 Python files** passed Python 3.9 grammar parsing, and deterministic regeneration matched.
+
+Both specified false-flag interruption records must refuse with InventoryArchivedCleanupInterrupted; PipeCloseFailed and LeaderWaitFailed must remain VerifiedSelectedRecords/Partial with exact projected errors and successful integrity checks. The incoming RED run demonstrates four accepted contradictions and two passing controls. The corrected focused run and exact P full suite pass all six methods. Source-host reproduction commands and their complete results are recorded in VERIFICATION.json and regressions/incoming_red/run.metadata.json; they are not assigned Mac commands.
+
+If returning a defect, record exact commit/path, minimal sealed-record mutation, producer implication, expected/actual result and complete source-host stdout/stderr/exit. Append new review evidence under Docs/AssemblyShadow; do not overwrite this packet or Local-owned records. No bounded Local fixes are assigned. The single candidate is the fixed-code archival predicate; a review return requires a scoped Primary follow-up and fresh source/evidence.
+
+## Preserved reader contract and Local state
+
+Fixed application reads remain ORIGINALS_INDEX.json, READ_OUTCOMES.json, CAPTURE_IDENTITY.json, LOCATION_OBSERVATIONS.json, GIT_METADATA.json and HOST_METADATA.json under **/Users/ah/GitHub/hybridclr/d5b-qualification-inventory-20261204-p01**. Prior independent index/admission/approval digest and original count/total anchors remain required. Unrecorded separate lengths remain null. Selected indexed JSON requires exact bytes/SHA/Git blobs; raw streams, executables, live Git/config/admin data, admission/approval file contents and the separate selfcheck report are not application reads.
+
+Bounds: 64 KiB index; 512 KiB per selected record; aggregate at most 1 MiB and prior total; 64 KiB chunks; 120-second archive/input deadlines; 4 KiB anchor input; 32 KiB complete ASCII output; 64 KiB literal and 256 KiB decoded source. Named/held identity, strict JSON, cleanup/deadline policy, privacy and output rules are unchanged. The proposed installed Python launch still requires independent runtime/stdlib provenance, real prior anchors and complete caller stdout/stderr/exit capture. Partial output or exit/result mismatch is not an accepted result.
+
+Preserve **/Users/ah/GitHub/hybridclr/d5b-p01-capture-1.0.0**, its existing five release files, LOCAL_ADMISSION.json, APPROVED_SCOPE.txt, verification tree and retained selfcheck, plus the existing P01 archive and all evidence directories. Do not create the absent receipt parent **/Users/ah/GitHub/hybridclr/d5b-dry-receipts** or candidate **R03-B2-D5-20261204-PQ01**. No archive replay, read-policy relaxation, cleanup, checkout synchronization or Local publication is assigned.
+
+WholeR04WrapperDigestNotRecorded remains explicit; VerifiedSelectedRecords may coexist with Partial. Source-host fixtures do not establish actual Mac archive facts, installed runtime/matrix behavior, retained selfcheck or native/Unity/Player outcomes. Existing syscall/continuous-custody and finite terminal-handler limits remain.
+
+## Gates and next checkpoint
+
+**CLOSED_NO_LOCAL_EXECUTION**; D5BLocalExecution=NotAuthorized; D5LocalValidation=NotAuthorized; approvedEnvelopeGitBlob=null; independentlyReviewedExecutableAdmission=Pending; R03Accepted=false; H2Passed=false; ReadyForHumanReviewGate=false. Native/Unity/Player=NotRun and all **18 real Player cells remain NoCoverage**. A source-only independent pass does not authorize a later Local invocation; that requires a separate concrete scope decision.
+
+The entire preceding WEB_TO_LOCAL remains below as historical evidence.
+
+---
+
 # Current handoff - reader R04 residual rereview, Local execution closed
 
 **Next action: Independent Review of the remaining R03 INV-05 and OUT-01 corrections.** Request **D5B-P01-RECONCILIATION-READER-R04**; reader **1.0.2**. Return PassPreservedRecordReaderSourceOnly or ReturnRequired. Production remains **CLOSED_NO_LOCAL_EXECUTION**.

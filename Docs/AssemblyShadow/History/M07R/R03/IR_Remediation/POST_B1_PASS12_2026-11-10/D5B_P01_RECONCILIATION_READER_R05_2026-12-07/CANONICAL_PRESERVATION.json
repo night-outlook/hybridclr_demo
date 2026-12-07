@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "kind": "R05CanonicalPreservationContractAndStagedByteProof",
+  "incomingCommit": "04da2f9aec00e122dc4f59a638b6d9a05bbf929e",
+  "sourceCommit": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+  "sourceTree": "a02649b158112e78877a3b04849df0e6757ece5a",
+  "records": [
+    {
+      "path": "Docs/AssemblyShadow/README.md",
+      "operation": "PrefixOnly",
+      "incoming": {
+        "bytes": 494870,
+        "sha256": "ee594c37b61b4d996433b352b20f4bc7f78425419814ddd84daa455138fcad8e",
+        "gitBlob": "6fb39ca59e9bbd794a0acf18cf0c0ef62203cea4"
+      },
+      "expectedHandoff": {
+        "bytes": 498742,
+        "sha256": "b97b2ff43e77478541d9e9f329198ff8be8f0d7a4825ae1290c110523e962885",
+        "gitBlob": "b39a18acfff6f94942a52814e10bbe72ec48c849"
+      },
+      "prefixBytes": 3872,
+      "entireIncomingBytesRetainedAsExactSuffix": true
+    },
+    {
+      "path": "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md",
+      "operation": "PrefixOnly",
+      "incoming": {
+        "bytes": 575387,
+        "sha256": "37801159e88ea1779cd7265891a2381a4515d2772118bd46c8e36f7058a42755",
+        "gitBlob": "d4d5bf8e434b0038b95a10463b56a4c3071547b7"
+      },
+      "expectedHandoff": {
+        "bytes": 585123,
+        "sha256": "847eeb8341f6b692c14c6dc924709f04c57991db86230c348a8dad277185785c",
+        "gitBlob": "744b45813699d5e467bf7c136fdd1a5e46ee72a2"
+      },
+      "prefixBytes": 9736,
+      "entireIncomingBytesRetainedAsExactSuffix": true
+    },
+    {
+      "path": "Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md",
+      "operation": "Unchanged",
+      "incoming": {
+        "bytes": 1328869,
+        "sha256": "2875300c109733794f08ee3c16a23ae6c91d595085f6f5b8de849f33fcb7b451",
+        "gitBlob": "152930a2e75d6db8a5cb84285ac315056caa610e"
+      },
+      "expectedHandoff": {
+        "bytes": 1328869,
+        "sha256": "2875300c109733794f08ee3c16a23ae6c91d595085f6f5b8de849f33fcb7b451",
+        "gitBlob": "152930a2e75d6db8a5cb84285ac315056caa610e"
+      }
+    },
+    {
+      "path": "Docs/AssemblyShadow/Handoff/RETURN_TO_WEB.md",
+      "operation": "Unchanged",
+      "incoming": {
+        "bytes": 731751,
+        "sha256": "bab7326f94ae62800a29819281ee7e33c5e328fe0a0685912d190297810c077a",
+        "gitBlob": "c071b44c9fd6429fafa3bb4707c0a0a5837bdc4a"
+      },
+      "expectedHandoff": {
+        "bytes": 731751,
+        "sha256": "bab7326f94ae62800a29819281ee7e33c5e328fe0a0685912d190297810c077a",
+        "gitBlob": "c071b44c9fd6429fafa3bb4707c0a0a5837bdc4a"
+      }
+    }
+  ],
+  "sourceDeltaDoesNotTouchCanonicalOrLocalOwnedRecords": true,
+  "allPriorEvidenceOutsideNewR05PacketPreservedByCompleteSourceAndHandoffDeltas": true,
+  "handoffPublicationRequirement": "Fresh immutable H readback must match expectedHandoff byte/SHA/Git-blob pins; final external handoff follows that check",
+  "noActualLocalObjectsReadOrMutated": true,
+  "production": "CLOSED_NO_LOCAL_EXECUTION"
+}

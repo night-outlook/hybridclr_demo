@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "kind": "R05CleanupInterruptionRedGreenEvidence",
+  "requestId": "D5B-P01-RECONCILIATION-READER-R05",
+  "incomingCommit": "04da2f9aec00e122dc4f59a638b6d9a05bbf929e",
+  "exactSourceCommit": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+  "exactSourceTree": "a02649b158112e78877a3b04849df0e6757ece5a",
+  "phases": [
+    {
+      "phase": "incoming_red",
+      "record": "regressions/incoming_red/run.metadata.json",
+      "testedSource": "04da2f9aec00e122dc4f59a638b6d9a05bbf929e",
+      "tests": 6,
+      "passed": 2,
+      "expectedFailures": 4,
+      "exitCode": 1,
+      "cases": [
+        {
+          "method": "test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_leader_wait_failed_remains_verified_partial",
+          "outcome": "ok"
+        },
+        {
+          "method": "test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_leader_wait_interrupted_with_false_flag_is_rejected",
+          "outcome": "FAIL"
+        },
+        {
+          "method": "test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_pipe_close_failed_remains_verified_partial",
+          "outcome": "ok"
+        },
+        {
+          "method": "test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_pipe_close_interrupted_with_false_flag_is_rejected",
+          "outcome": "FAIL"
+        },
+        {
+          "method": "test_cleanup_code_semantics.ArchivedCleanupCodeTests.test_inv05_leader_interruption_label_cannot_hide_behind_ordinary_signal_state",
+          "outcome": "FAIL"
+        },
+        {
+          "method": "test_cleanup_code_semantics.ArchivedCleanupCodeTests.test_inv05_process_group_interruption_label_cannot_hide_behind_ordinary_signal_state",
+          "outcome": "FAIL"
+        }
+      ]
+    },
+    {
+      "phase": "candidate_green",
+      "record": "regressions/candidate_green/run.metadata.json",
+      "testedSource": "Prepublication candidate; all 19 reader input pins match immutable source P",
+      "tests": 6,
+      "passed": 6,
+      "expectedFailures": 0,
+      "exitCode": 0,
+      "cases": [
+        {
+          "method": "test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_leader_wait_failed_remains_verified_partial",
+          "outcome": "ok"
+        },
+        {
+          "method": "test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_leader_wait_interrupted_with_false_flag_is_rejected",
+          "outcome": "ok"
+        },
+        {
+          "method": "test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_pipe_close_failed_remains_verified_partial",
+          "outcome": "ok"
+        },
+        {
+          "method": "test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_pipe_close_interrupted_with_false_flag_is_rejected",
+          "outcome": "ok"
+        },
+        {
+          "method": "test_cleanup_code_semantics.ArchivedCleanupCodeTests.test_inv05_leader_interruption_label_cannot_hide_behind_ordinary_signal_state",
+          "outcome": "ok"
+        },
+        {
+          "method": "test_cleanup_code_semantics.ArchivedCleanupCodeTests.test_inv05_process_group_interruption_label_cannot_hide_behind_ordinary_signal_state",
+          "outcome": "ok"
+        }
+      ]
+    }
+  ],
+  "exactSourceGreen": {
+    "record": "VERIFICATION.json",
+    "rawUnittestStderr": "SOURCE_HOST_UNITTEST.stderr.log",
+    "allSixNewMethodsIncludedInFull234MethodRun": true,
+    "passed": 234,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sealContract": "Synthetic originals/index and all selected records are resealed with exact lengths, SHA-256, Git blobs and prior anchors before invoking the standalone reconcile_records",
+  "controls": "Both ordinary cleanup failures remain VerifiedSelectedRecords/Partial with integrity checks and exact projected errors",
+  "existingTests": "All 228 prior methods and all eight pre-existing test/helper file bytes unchanged",
+  "limitations": [
+    "Actual Local archive not read",
+    "No Mac runtime matrix",
+    "No retained capture or selfcheck rerun"
+  ],
+  "production": "CLOSED_NO_LOCAL_EXECUTION"
+}

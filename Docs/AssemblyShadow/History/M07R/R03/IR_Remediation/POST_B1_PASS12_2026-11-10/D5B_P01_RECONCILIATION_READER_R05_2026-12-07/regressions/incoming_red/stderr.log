@@ -1,0 +1,55 @@
+test_sealed_leader_wait_failed_remains_verified_partial (test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_leader_wait_failed_remains_verified_partial) ... ok
+test_sealed_leader_wait_interrupted_with_false_flag_is_rejected (test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_leader_wait_interrupted_with_false_flag_is_rejected) ... FAIL
+test_sealed_pipe_close_failed_remains_verified_partial (test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_pipe_close_failed_remains_verified_partial) ... ok
+test_sealed_pipe_close_interrupted_with_false_flag_is_rejected (test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_pipe_close_interrupted_with_false_flag_is_rejected) ... FAIL
+test_inv05_leader_interruption_label_cannot_hide_behind_ordinary_signal_state (test_cleanup_code_semantics.ArchivedCleanupCodeTests.test_inv05_leader_interruption_label_cannot_hide_behind_ordinary_signal_state) ... FAIL
+test_inv05_process_group_interruption_label_cannot_hide_behind_ordinary_signal_state (test_cleanup_code_semantics.ArchivedCleanupCodeTests.test_inv05_process_group_interruption_label_cannot_hide_behind_ordinary_signal_state) ... FAIL
+
+======================================================================
+FAIL: test_sealed_leader_wait_interrupted_with_false_flag_is_rejected (test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_leader_wait_interrupted_with_false_flag_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r05_correction/red_source/Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_archived_cleanup_interruptions.py", line 85, in test_sealed_leader_wait_interrupted_with_false_flag_is_rejected
+    self.refusal("InventoryArchivedCleanupInterrupted")
+  File "/workspace/scratch/415190c917db/r05_correction/red_source/Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_entry.py", line 86, in refusal
+    with self.assertRaises(self.subject.ReconcileError) as raised:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ReconcileError not raised
+
+======================================================================
+FAIL: test_sealed_pipe_close_interrupted_with_false_flag_is_rejected (test_archived_cleanup_interruptions.ArchivedCleanupInterruptionTests.test_sealed_pipe_close_interrupted_with_false_flag_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r05_correction/red_source/Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_archived_cleanup_interruptions.py", line 81, in test_sealed_pipe_close_interrupted_with_false_flag_is_rejected
+    self.refusal("InventoryArchivedCleanupInterrupted")
+  File "/workspace/scratch/415190c917db/r05_correction/red_source/Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_entry.py", line 86, in refusal
+    with self.assertRaises(self.subject.ReconcileError) as raised:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ReconcileError not raised
+
+======================================================================
+FAIL: test_inv05_leader_interruption_label_cannot_hide_behind_ordinary_signal_state (test_cleanup_code_semantics.ArchivedCleanupCodeTests.test_inv05_leader_interruption_label_cannot_hide_behind_ordinary_signal_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r05_correction/red_source/Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_cleanup_code_semantics.py", line 28, in test_inv05_leader_interruption_label_cannot_hide_behind_ordinary_signal_state
+    self.refusal_for_signal_label("LeaderSignalInterrupted")
+  File "/workspace/scratch/415190c917db/r05_correction/red_source/Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_cleanup_code_semantics.py", line 20, in refusal_for_signal_label
+    with self.assertRaises(self.subject.ReconcileError) as raised:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ReconcileError not raised
+
+======================================================================
+FAIL: test_inv05_process_group_interruption_label_cannot_hide_behind_ordinary_signal_state (test_cleanup_code_semantics.ArchivedCleanupCodeTests.test_inv05_process_group_interruption_label_cannot_hide_behind_ordinary_signal_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/415190c917db/r05_correction/red_source/Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_cleanup_code_semantics.py", line 25, in test_inv05_process_group_interruption_label_cannot_hide_behind_ordinary_signal_state
+    self.refusal_for_signal_label("ProcessGroupSignalInterrupted")
+  File "/workspace/scratch/415190c917db/r05_correction/red_source/Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_cleanup_code_semantics.py", line 20, in refusal_for_signal_label
+    with self.assertRaises(self.subject.ReconcileError) as raised:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ReconcileError not raised
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.284s
+
+FAILED (failures=4)
