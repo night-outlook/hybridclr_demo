@@ -46,7 +46,7 @@ def launch_code(raw):
     code += "_expected_sha256 = " + repr(hashlib.sha256(raw).hexdigest()) + "\n"
     failures = {}
     for failure_code in ("ReaderSourceTransportInvalid", "ReaderSourceTransportInterrupted"):
-        failure = {"schemaVersion": 1, "toolVersion": "1.0.1", "requestId": "D5B-P01-RECONCILIATION-READER-R03",
+        failure = {"schemaVersion": 1, "toolVersion": "1.0.2", "requestId": "D5B-P01-RECONCILIATION-READER-R04",
                    "readerResult": "NotEstablished", "result": "StoppedRecordDiscrepancy", "code": failure_code,
                    "record": "StandaloneReaderSource", "stage": "DecodePinnedSource",
                    "production": {"WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION"}}
@@ -70,21 +70,39 @@ def launch_code(raw):
         raise SystemExit(130) from None
     except BaseException:
         raise SystemExit(74) from None
+def _source_main():
+    try:
+        import base64, hashlib, json, zlib
+        if len(_packed) > 65536 or not 0 < _expected_bytes <= 262144:
+            _source_failure("ReaderSourceTransportInvalid", 3)
+        _decoder = zlib.decompressobj()
+        _decoded = _decoder.decompress(base64.b85decode(_packed.encode("ascii")), _expected_bytes + 1)
+        if (len(_decoded) != _expected_bytes or not _decoder.eof or _decoder.unconsumed_tail or _decoder.unused_data or hashlib.sha256(_decoded).hexdigest() != _expected_sha256):
+            _source_failure("ReaderSourceTransportInvalid", 3)
+        exec(compile(_decoded, "<p01-preserved-record-reader>", "exec"), _reader_namespace)
+    except SystemExit:
+        raise
+    except KeyboardInterrupt:
+        _source_failure("ReaderSourceTransportInterrupted", 130)
+    except Exception:
+        _source_failure("ReaderSourceTransportInvalid", 3)
+def _source_status():
+    try:
+        _source_main()
+    except SystemExit as terminal:
+        # Never let a nonnumeric SystemExit payload reach interpreter stderr.
+        return terminal.code if type(terminal.code) is int and terminal.code in (0, 2, 3, 4, 74, 130) else 74
+    return 74
 try:
-    import base64, hashlib, json, zlib
-    if len(_packed) > 65536 or not 0 < _expected_bytes <= 262144:
-        _source_failure("ReaderSourceTransportInvalid", 3)
-    _decoder = zlib.decompressobj()
-    _decoded = _decoder.decompress(base64.b85decode(_packed.encode("ascii")), _expected_bytes + 1)
-    if (len(_decoded) != _expected_bytes or not _decoder.eof or _decoder.unconsumed_tail or _decoder.unused_data or hashlib.sha256(_decoded).hexdigest() != _expected_sha256):
-        _source_failure("ReaderSourceTransportInvalid", 3)
-    exec(compile(_decoded, "<p01-preserved-record-reader>", "exec"), _reader_namespace)
-except SystemExit:
-    raise
+    # This boundary also covers fallback exception suites and status admission.
+    # A terminal failure cannot retry output or retain the private import chain.
+    _source_exit_code = _source_status()
 except KeyboardInterrupt:
-    _source_failure("ReaderSourceTransportInterrupted", 130)
-except Exception:
-    _source_failure("ReaderSourceTransportInvalid", 3)
+    _source_exit_code = 130
+except BaseException:
+    _source_exit_code = 74
+# Leave every active handler before constructing the final numeric exception.
+raise SystemExit(_source_exit_code) from None
 '''
     if len(code.encode("ascii")) > 65536:
         raise ValueError("Literal launch code exceeds fixed argument cap")
@@ -96,7 +114,7 @@ def launch_spec(raw):
     code = launch_code(raw)
     return {
         "schemaVersion": 1, "kind": "ProposedReaderLaunchSpecification",
-        "requestId": "D5B-P01-RECONCILIATION-READER-R03",
+        "requestId": "D5B-P01-RECONCILIATION-READER-R04",
         "status": "SourceReviewOnly_LocalInvocationNotAuthorized",
         "runtimeProvenance": "IndependentlyAdmittedInstalledMacPythonRequiredBeforeAnyLaterUse",
         "argv": ["/usr/bin/python3", "-I", "-S", "-B", "-c", code, "--anchors-stdin"],

@@ -255,6 +255,10 @@ def inv_capture(value, private, accepted, timeout, gaps):
                       "stdout", "stderr", "elapsedMonotonicNs"), ("uuidStatus", "selectedUUID"))
     for key in ("launched", "timedOut", "outputLimitExceeded", "interrupted", "cleanupCompleted", "commandSucceeded"):
         inv_bool(value[key])
+    # run_command raises CaptureInterrupted for every interrupted result, and
+    # Inventory.query rethrows it before Inventory.run can write an archive.
+    # This holds even after both EOFs or before a launch handle is acquired.
+    need(not value["interrupted"], "InventoryArchivedCaptureInterrupted")
     if value["exitCode"] is not None:
         inv_int(value["exitCode"], -(2 ** 31), 2 ** 31 - 1)
     inv_int(value["elapsedMonotonicNs"])

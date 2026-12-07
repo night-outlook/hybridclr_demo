@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "kind": "ConnectorBootstrapAndWriteSmoke",
+  "requestId": "D5B-P01-RECONCILIATION-READER-R04",
+  "clientDate": "2026-12-06",
+  "clientTimezone": "America/Los_Angeles",
+  "transport": "GitHubConnector",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "repositories": [
+    {
+      "repository": "night-outlook/hybridclr_demo",
+      "identityVerified": true,
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "pull": true,
+        "push": true,
+        "triage": true
+      },
+      "baseCommit": "4626cc51b5208340486f2ad06e8c60e3da09238e",
+      "baseTree": "e61f450b6cebfc181b8797c7e540e644246a1744",
+      "referenceMacRoot": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo",
+      "physicalCheckoutObserved": false
+    },
+    {
+      "repository": "night-outlook/hybridclr",
+      "identityVerified": true,
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "pull": true,
+        "push": true,
+        "triage": true
+      },
+      "baseCommit": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+      "baseTree": "49a93f813700f18e05151f0abbdb34c071c89b08",
+      "referenceMacRoot": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr",
+      "physicalCheckoutObserved": false
+    },
+    {
+      "repository": "night-outlook/hybridclr_unity",
+      "identityVerified": true,
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "pull": true,
+        "push": true,
+        "triage": true
+      },
+      "baseCommit": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "baseTree": "2e1d5e6e250810294914b6e32f5f21c5b1c9e5fa",
+      "referenceMacRoot": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity",
+      "physicalCheckoutObserved": false
+    },
+    {
+      "repository": "night-outlook/il2cpp_plus",
+      "identityVerified": true,
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "pull": true,
+        "push": true,
+        "triage": true
+      },
+      "baseCommit": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+      "baseTree": "f9633c5087dc6754a46aef41d0f87e69c90b8b11",
+      "referenceMacRoot": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus",
+      "physicalCheckoutObserved": false
+    }
+  ],
+  "writeSmoke": [
+    {
+      "repository": "night-outlook/hybridclr_demo",
+      "baseBranch": "codex/assembly-shadow-r01b-h1",
+      "baseCommit": "4626cc51b5208340486f2ad06e8c60e3da09238e",
+      "smokeBranch": "codex/connector-smoke-p01-reader-r04-20261206-a1b7d92e",
+      "commit": "0ac6c523526edb54b69a07431d0f4cb09bbbf674",
+      "result": "PassedExactCommitReadback",
+      "cleanup": "Retained; Connector exposes no branch/ref deletion capability"
+    },
+    {
+      "repository": "night-outlook/hybridclr",
+      "baseBranch": "codex/assembly-shadow-r01b-h1",
+      "baseCommit": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+      "smokeBranch": "codex/connector-smoke-p01-reader-r04-20261206-a1b7d92e",
+      "commit": "cc6998a899ebc2d63051f66a6e3e2a3a2212be26",
+      "result": "PassedExactCommitReadback",
+      "cleanup": "Retained; Connector exposes no branch/ref deletion capability"
+    },
+    {
+      "repository": "night-outlook/hybridclr_unity",
+      "baseBranch": "codex/assembly-shadow-r01b-h1",
+      "baseCommit": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "smokeBranch": "codex/connector-smoke-p01-reader-r04-20261206-a1b7d92e",
+      "commit": "f15866c6da2dd50b6400fc2ba49b2722c8ceb3a9",
+      "result": "PassedExactCommitReadback",
+      "cleanup": "Retained; Connector exposes no branch/ref deletion capability"
+    },
+    {
+      "repository": "night-outlook/il2cpp_plus",
+      "baseBranch": "codex/assembly-shadow-r01b-h1",
+      "baseCommit": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+      "smokeBranch": "codex/connector-smoke-p01-reader-r04-20261206-a1b7d92e",
+      "commit": "ddbeca8eb14215d2ec2513ab6d62c6921f1e071b",
+      "result": "PassedExactCommitReadback",
+      "cleanup": "Retained; Connector exposes no branch/ref deletion capability"
+    }
+  ],
+  "scope": "Operational transport evidence only; no product acceptance",
+  "production": "CLOSED_NO_LOCAL_EXECUTION"
+}

@@ -1,5 +1,5 @@
-RC_VERSION = "1.0.1"
-RC_REQUEST = "D5B-P01-RECONCILIATION-READER-R03"
+RC_VERSION = "1.0.2"
+RC_REQUEST = "D5B-P01-RECONCILIATION-READER-R04"
 # Monotonic latch observed by the literal source transport. Once output may
 # have begun, even a failure after main's flush/return must not add a record.
 RC_OUTPUT_STARTED = False

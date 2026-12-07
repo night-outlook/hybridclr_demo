@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "kind": "PreservedRecordReaderResidualCorrectionScope",
+  "requestId": "D5B-P01-RECONCILIATION-READER-R04",
+  "readerToolVersion": "1.0.2",
+  "incomingHandoffCommit": "4626cc51b5208340486f2ad06e8c60e3da09238e",
+  "incomingReaderSourceCommit": "d9dec73b1898f18bd7879fa579761b781f47b081",
+  "sourceDelta": {
+    "modified": [
+      "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/ANCHOR_SCHEMA.json",
+      "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/LAUNCH_SPEC.json",
+      "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/build_bundle.py",
+      "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/p01_reconcile_v1.py",
+      "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/common.py",
+      "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/entry.py",
+      "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/parts/inventory.py",
+      "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_entry.py",
+      "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_inventory.py"
+    ],
+    "added": [
+      "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/tests/test_archived_interruption.py",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/CANDIDATE_SCOPE.json",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/DESIGN_DELTA.md",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/PLAN.md",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/REGRESSION_MAP.json",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/REMOTE_STATE.json",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R04_2026-12-06/SOURCE_INPUTS.json"
+    ],
+    "deleted": []
+  },
+  "findings": [
+    "INV-05",
+    "OUT-01"
+  ],
+  "archiveRoot": "/Users/ah/GitHub/hybridclr/d5b-qualification-inventory-20261204-p01",
+  "fixedApplicationReads": [
+    "ORIGINALS_INDEX.json",
+    "READ_OUTCOMES.json",
+    "CAPTURE_IDENTITY.json",
+    "LOCATION_OBSERVATIONS.json",
+    "GIT_METADATA.json",
+    "HOST_METADATA.json"
+  ],
+  "bounds": {
+    "indexBytes": 65536,
+    "selectedRecordBytes": 524288,
+    "aggregateBytes": 1048576,
+    "aggregateAlsoBoundedByPriorTotal": true,
+    "chunkBytes": 65536,
+    "archiveAndInputDeadlineSeconds": 120,
+    "anchorInputBytes": 4096,
+    "asciiOutputBytes": 32768,
+    "literalCodeBytes": 65536,
+    "decodedSourceBytes": 262144
+  },
+  "unchangedContracts": [
+    "independent prior digest/count/total anchors",
+    "selected indexed bytes/SHA-256/Git blob checks",
+    "named/held filesystem identity and cleanup/deadline policy",
+    "raw stream non-reading and projection privacy",
+    "capture release and continuation policy",
+    "WholeR04WrapperDigestNotRecorded distinction"
+  ],
+  "sourceHostVerification": true,
+  "localInvocationAssigned": false,
+  "localPublicationAssigned": false,
+  "preservedObjects": [
+    "existing five-file capture release",
+    "LOCAL_ADMISSION.json",
+    "APPROVED_SCOPE.txt",
+    "verification tree and retained selfcheck report",
+    "existing P01 archive",
+    "all prior evidence packets",
+    "LOCAL_VALIDATION.md",
+    "RETURN_TO_WEB.md"
+  ],
+  "gates": {
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "D5BLocalExecution": "NotAuthorized",
+    "D5LocalValidation": "NotAuthorized",
+    "approvedEnvelopeGitBlob": null,
+    "independentlyReviewedExecutableAdmission": "Pending",
+    "R03Accepted": false,
+    "H2Passed": false,
+    "ReadyForHumanReviewGate": false,
+    "nativeUnityPlayer": "NotRun",
+    "realPlayerCellsNoCoverage": 18
+  },
+  "nextCheckpoint": "Independent source rereview of both remaining R03 findings"
+}

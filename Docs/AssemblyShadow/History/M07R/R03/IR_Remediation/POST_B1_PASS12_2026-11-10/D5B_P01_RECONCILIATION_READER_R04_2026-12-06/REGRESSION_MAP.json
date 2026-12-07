@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "FocusedResidualCorrectionRegressionMap",
+  "requestId": "D5B-P01-RECONCILIATION-READER-R04",
+  "incomingCommit": "4626cc51b5208340486f2ad06e8c60e3da09238e",
+  "testMethodAccounting": {
+    "incoming": 215,
+    "current": 228,
+    "unchangedAst": 212,
+    "modifiedExisting": 3,
+    "added": 13,
+    "removed": 0
+  },
+  "findings": [
+    {
+      "id": "INV-05",
+      "predicate": "Every archived captured command has interrupted exactly false; producer rethrows CaptureInterrupted before archive construction",
+      "newTests": [
+        "test_archived_interruption.ArchivedInterruptionCompositionTests.test_inv05_archived_interrupted_complete_streams_rejected_by_standalone",
+        "test_archived_interruption.ArchivedInterruptionCompositionTests.test_inv05_archived_interrupted_prefix_rejected_by_standalone",
+        "test_inventory.InventoryProjectionTests.test_inv05_archived_git_and_host_interrupted_rows_are_rejected",
+        "test_inventory.InventoryProjectionTests.test_inv05_archived_interrupted_complete_streams_are_rejected",
+        "test_inventory.InventoryProjectionTests.test_inv05_archived_interrupted_prefix_with_required_cleanup_is_rejected",
+        "test_inventory.InventoryProjectionTests.test_inv05_archived_unlaunched_interruption_is_rejected"
+      ],
+      "directSubtestVariants": 16,
+      "standaloneCompositionMethods": 2,
+      "positiveControls": [
+        "timeout",
+        "capture error",
+        "output limit",
+        "cleanup failure after EOF",
+        "complete optional Git exit 1"
+      ]
+    },
+    {
+      "id": "OUT-01",
+      "predicate": "Fallback rethrow, bootstrap relay and status normalization execute within common terminal protection; final numeric dispatch has no original handler active",
+      "newTests": [
+        "test_entry.ArtifactTests.test_out01_terminal_fallback_preserves_normal_process_exit",
+        "test_entry.ArtifactTests.test_out01_terminal_fallback_rethrow_exception_has_clean_process_result",
+        "test_entry.ArtifactTests.test_out01_terminal_fallback_rethrow_interrupt_has_clean_process_result",
+        "test_entry.ArtifactTests.test_out01_terminal_fallback_rethrow_private_exit_has_clean_process_result",
+        "test_entry.ArtifactTests.test_out01_terminal_interrupted_fallback_rethrow_has_clean_process_result",
+        "test_entry.ArtifactTests.test_out01_terminal_reader_exit_rethrow_is_protected",
+        "test_entry.ArtifactTests.test_out01_terminal_status_admission_is_protected"
+      ],
+      "subprocessCases": {
+        "injectedFailures": 9,
+        "normalControls": 2
+      },
+      "redScope": "Six applicable methods and eight cases; normalization-helper test is corrected-source-only because the predecessor lacks that helper"
+    }
+  ],
+  "modifiedExistingMethods": [
+    {
+      "name": "test_entry.ArtifactTests.test_out01_late_fallback_failure_from_handler_has_controlled_exit",
+      "reason": "Strengthen terminal check with __context__ is None and __cause__ is None"
+    },
+    {
+      "name": "test_inventory.InventoryProjectionTests.test_inv05_faults_after_eof_preserve_complete_streams",
+      "reason": "Remove invalid interrupted acceptance variant; valid non-interruption fault controls preserved"
+    },
+    {
+      "name": "test_inventory.InventoryProjectionTests.test_inv05_prefix_with_collection_fault_remains_partial",
+      "reason": "Remove invalid interrupted acceptance variant; valid non-interruption fault controls preserved"
+    }
+  ],
+  "scope": "Synthetic source-host regression methods; not real Local inventory/runtime validation",
+  "production": "CLOSED_NO_LOCAL_EXECUTION"
+}

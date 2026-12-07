@@ -1,4 +1,4 @@
-"""P01 preserved-record reader 1.0.1; source-only candidate pending review.
+"""P01 preserved-record reader 1.0.2; source-only candidate pending review.
 
 Parts are concatenated without transformations into the standalone artifact.
 This program reads fixed archived JSON records. It never imports capture code.

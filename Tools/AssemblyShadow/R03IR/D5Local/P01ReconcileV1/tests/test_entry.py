@@ -544,10 +544,131 @@ class ArtifactTests(unittest.TestCase):
                 self.assertIsInstance(terminal, SystemExit)
                 self.assertEqual(expected_exit, terminal.code)
                 self.assertTrue(terminal.__suppress_context__)
+                self.assertIsNone(terminal.__context__)
+                self.assertIsNone(terminal.__cause__)
                 lines = output.getvalue().splitlines()
                 self.assertEqual(1, len(lines))
                 self.assertEqual("ReaderSourceTransportInvalid", json.loads(lines[0])["code"])
                 self.assertNotIn("PRIVATE_", output.getvalue())
+
+    def _terminal_fault_process(self, exception_name, *, original_exception="PermissionError", target="fallback"):
+        """Observe the real interpreter boundary, without catching its terminal error."""
+        launch = json.loads((ROOT / "LAUNCH_SPEC.json").read_text())
+        code = launch["argv"][5]
+        parsed = ast.parse(code)
+        functions = {node.name: node for node in parsed.body if isinstance(node, ast.FunctionDef)}
+        if target == "fallback":
+            owner = functions["_source_failure"]
+        elif target == "status":
+            owner = functions["_source_status"]
+        else:
+            owner = functions.get("_source_main")
+            if owner is None:
+                owner = next(node for node in parsed.body if isinstance(node, ast.Try))
+        handlers = [handler for node in ast.walk(owner) if isinstance(node, ast.Try)
+                    for handler in node.handlers
+                    if isinstance(handler.type, ast.Name) and handler.type.id == "SystemExit"]
+        self.assertEqual(1, len(handlers), "Locate the specific terminal SystemExit handler")
+        target_node = handlers[0].body[0]
+        if target != "status":
+            self.assertIsInstance(target_node, ast.Raise)
+            self.assertIsNone(target_node.exc, "Inject at the bare terminal rethrow, not after flush")
+        target_name = owner.name if isinstance(owner, ast.FunctionDef) else "<module>"
+        with tempfile.TemporaryDirectory() as directory:
+            checkpoint = Path(directory) / "terminal-checkpoint.json"
+            harness = "import builtins, json, sys\n"
+            harness += "_launch = " + repr(code) + "\n"
+            harness += "_target = " + repr((target_name, target_node.lineno)) + "\n"
+            harness += "_checkpoint = " + repr(str(checkpoint)) + "\n"
+            harness += "_original_exception = " + repr(original_exception) + "\n"
+            harness += "_terminal_exception = " + repr(exception_name) + "\n"
+            harness += '''_actual_import = builtins.__import__
+_import_denied = False
+_target_seen = False
+def _denied(name, *args, **kwargs):
+    global _import_denied
+    if name == "json" and _original_exception is not None:
+        _import_denied = True
+        raise getattr(builtins, _original_exception)("PRIVATE_ORIGINAL_IMPORT_SENTINEL")
+    return _actual_import(name, *args, **kwargs)
+def _terminal_fault(frame, event, arg):
+    global _target_seen
+    if (event == "line" and frame.f_code.co_filename == "<synthetic-terminal-bootstrap>"
+            and (frame.f_code.co_name, frame.f_lineno) == _target and not _target_seen):
+        _target_seen = True
+        active = sys.exc_info()[1]
+        observed = {"function": frame.f_code.co_name, "line": frame.f_lineno,
+                    "statement": _launch.splitlines()[frame.f_lineno - 1].strip(),
+                    "activeException": type(active).__name__,
+                    "contextException": type(active.__context__).__name__,
+                    "originalImportDenied": _import_denied}
+        with open(_checkpoint, "w", encoding="ascii") as stream:
+            stream.write(json.dumps(observed, sort_keys=True) + "\\n")
+        if _terminal_exception is not None:
+            raise getattr(builtins, _terminal_exception)("PRIVATE_TERMINAL_RETHROW_SENTINEL")
+    return _terminal_fault
+builtins.__import__ = _denied
+sys.settrace(_terminal_fault)
+exec(compile(_launch, "<synthetic-terminal-bootstrap>", "exec"), {})
+'''
+            result = subprocess.run([sys.executable, "-I", "-S", "-B", "-c", harness, "--anchors-stdin"],
+                                    input=b"PRIVATE_ANCHOR_NOT_ECHOED", stdout=subprocess.PIPE,
+                                    stderr=subprocess.PIPE, timeout=10, check=False)
+            observed = json.loads(checkpoint.read_text()) if checkpoint.exists() else None
+        return result, observed
+
+    def _assert_terminal_fault_process(self, exception_name, expected_exit, *,
+                                       original_exception="PermissionError", target="fallback"):
+        result, observed = self._terminal_fault_process(exception_name, original_exception=original_exception,
+                                                        target=target)
+        self.assertIsNotNone(observed, "The terminal fault site must actually be reached")
+        self.assertEqual("SystemExit", observed["activeException"])
+        self.assertEqual(original_exception is not None, observed["originalImportDenied"])
+        if original_exception is not None:
+            self.assertEqual(original_exception, observed["contextException"])
+            expected_code = ("ReaderSourceTransportInterrupted" if original_exception == "KeyboardInterrupt"
+                             else "ReaderSourceTransportInvalid")
+            launch = json.loads((ROOT / "LAUNCH_SPEC.json").read_text())
+            failures = next(ast.literal_eval(node.value) for node in ast.parse(launch["argv"][5]).body
+                            if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name)
+                            and node.targets[0].id == "_source_failures")
+            self.assertEqual(failures[expected_code].encode("ascii"), result.stdout)
+        else:
+            self.assertEqual("ReaderRequiresAdmittedMacRuntime", json.loads(result.stdout)["code"])
+        self.assertEqual(1, len(result.stdout.splitlines()), result.stdout)
+        self.assertEqual(expected_exit, result.returncode, result.stderr)
+        self.assertEqual(b"", result.stderr)
+        self.assertNotIn(b"PRIVATE_", result.stdout + result.stderr)
+
+    def test_out01_terminal_fallback_rethrow_interrupt_has_clean_process_result(self):
+        self._assert_terminal_fault_process("KeyboardInterrupt", 130)
+
+    def test_out01_terminal_fallback_rethrow_exception_has_clean_process_result(self):
+        self._assert_terminal_fault_process("RuntimeError", 74)
+
+    def test_out01_terminal_fallback_rethrow_private_exit_has_clean_process_result(self):
+        self._assert_terminal_fault_process("SystemExit", 74)
+
+    def test_out01_terminal_interrupted_fallback_rethrow_has_clean_process_result(self):
+        self._assert_terminal_fault_process("KeyboardInterrupt", 130, original_exception="KeyboardInterrupt")
+
+    def test_out01_terminal_fallback_preserves_normal_process_exit(self):
+        for original_exception, expected_exit in (("PermissionError", 3), ("KeyboardInterrupt", 130)):
+            with self.subTest(original_exception=original_exception):
+                self._assert_terminal_fault_process(None, expected_exit, original_exception=original_exception)
+
+    def test_out01_terminal_status_admission_is_protected(self):
+        for exception_name, expected_exit in (("KeyboardInterrupt", 130), ("RuntimeError", 74), ("SystemExit", 74)):
+            with self.subTest(exception_name=exception_name):
+                self._assert_terminal_fault_process(exception_name, expected_exit, target="status")
+
+    def test_out01_terminal_reader_exit_rethrow_is_protected(self):
+        if sys.platform == "darwin":
+            self.skipTest("Uses the non-Mac refusal without archive access")
+        for exception_name, expected_exit in (("KeyboardInterrupt", 130), ("RuntimeError", 74)):
+            with self.subTest(exception_name=exception_name):
+                self._assert_terminal_fault_process(exception_name, expected_exit, original_exception=None,
+                                                    target="bootstrap")
 
 
 if __name__ == "__main__":

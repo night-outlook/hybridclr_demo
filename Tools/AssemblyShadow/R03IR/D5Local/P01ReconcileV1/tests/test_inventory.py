@@ -239,8 +239,74 @@ class InventoryProjectionTests(unittest.TestCase):
         with self.assertRaises(self.subject.ReconcileError):
             self.subject.inv_capture(capture, False, (0,), 30, [])
 
+    def test_inv05_archived_interrupted_prefix_with_required_cleanup_is_rejected(self):
+        for private in (False, True):
+            for stream in ("stdout", "stderr"):
+                with self.subTest(private=private, stream=stream):
+                    capture = fixture_capture(b"synthetic-prefix", private=private)
+                    capture.update({"commandSucceeded": False, "interrupted": True})
+                    capture[stream].update({"complete": False, "digestScope": "CapturedPrefix"})
+                    capture["cleanup"].update({"required": True, "processGroupSignal": "Sent"})
+                    if private:
+                        capture["uuidStatus"] = "Unavailable"
+                        del capture["selectedUUID"]
+                    with self.assertRaisesRegex(self.subject.ReconcileError, "^InventoryArchivedCaptureInterrupted$"):
+                        self.subject.inv_capture(capture, private, (0,), 30, [])
+
+    def test_inv05_archived_interrupted_complete_streams_are_rejected(self):
+        for private in (False, True):
+            for required in (False, True):
+                with self.subTest(private=private, cleanup_required=required):
+                    capture = fixture_capture(b"synthetic-complete-stream", private=private)
+                    capture.update({"commandSucceeded": False, "interrupted": True})
+                    capture["cleanup"].update({"required": required,
+                                               "processGroupSignal": "Sent" if required else "NotRequired"})
+                    if private:
+                        capture["uuidStatus"] = "Unavailable"
+                        del capture["selectedUUID"]
+                    with self.assertRaisesRegex(self.subject.ReconcileError, "^InventoryArchivedCaptureInterrupted$"):
+                        self.subject.inv_capture(capture, private, (0,), 30, [])
+
+    def test_inv05_archived_unlaunched_interruption_is_rejected(self):
+        for private in (False, True):
+            with self.subTest(private=private):
+                capture = fixture_capture(b"", private=private)
+                capture.update({"launched": False, "exitCode": None, "interrupted": True,
+                                "commandSucceeded": False, "cleanupCompleted": False,
+                                "stdout": fixture_stream(b"", False), "stderr": fixture_stream(b"", False)})
+                capture["cleanup"].update({"required": True, "processGroupSignal": "OwnershipUnavailable",
+                                           "leaderSignal": "OwnershipUnavailable", "leaderReaped": None,
+                                           "pipesClosed": None, "errors": ["LaunchOwnershipUnavailable"]})
+                if private:
+                    capture["uuidStatus"] = "Unavailable"
+                    del capture["selectedUUID"]
+                with self.assertRaisesRegex(self.subject.ReconcileError, "^InventoryArchivedCaptureInterrupted$"):
+                    self.subject.inv_capture(capture, private, (0,), 30, [])
+
+    def test_inv05_archived_git_and_host_interrupted_rows_are_rejected(self):
+        for group, stage in (("git", "hybridclr_demo:format"), ("host", "xcodeVersion"),
+                             ("host", "machineBefore")):
+            for complete in (False, True):
+                with self.subTest(group=group, stage=stage, complete=complete):
+                    command = fixture_command(group, stage, 1, b"synthetic-stream")
+                    capture = command["capture"]
+                    capture.update({"commandSucceeded": False, "interrupted": True})
+                    capture["stdout"] = fixture_stream(b"synthetic-stream", complete)
+                    capture["cleanup"].update({"required": True, "processGroupSignal": "Sent"})
+                    if stage == "machineBefore":
+                        capture["uuidStatus"] = "Unavailable"
+                        del capture["selectedUUID"]
+                    # query records this exception evidence, then rethrows;
+                    # neither Git nor host collection can archive the row.
+                    command.update({"executableAfter": None, "originals": {},
+                                    "originalRetention": "OmittedAfterInterruption"})
+                    outcomes = make_inventory_records()["READ_OUTCOMES.json"]
+                    outcomes["commands"] = [command]
+                    with self.assertRaisesRegex(self.subject.ReconcileError, "^InventoryArchivedCaptureInterrupted$"):
+                        self.subject.inv_outcomes(outcomes, [])
+
     def test_inv05_prefix_with_collection_fault_remains_partial(self):
-        for fault in ("timedOut", "captureError", "interrupted"):
+        for fault in ("timedOut", "captureError"):
             with self.subTest(fault=fault):
                 capture = fixture_capture(b"synthetic-prefix")
                 capture.update({"commandSucceeded": False, "elapsedMonotonicNs": 30000000000})
@@ -252,7 +318,7 @@ class InventoryProjectionTests(unittest.TestCase):
                 self.assertFalse(projected["stdout"]["complete"])
 
     def test_inv05_faults_after_eof_preserve_complete_streams(self):
-        for fault in ("timedOut", "captureError", "interrupted", "cleanup"):
+        for fault in ("timedOut", "captureError", "cleanup"):
             with self.subTest(fault=fault):
                 capture = fixture_capture(b"synthetic-complete-stream")
                 capture.update({"commandSucceeded": False, "elapsedMonotonicNs": 30000000000})
@@ -261,8 +327,7 @@ class InventoryProjectionTests(unittest.TestCase):
                     capture["cleanup"].update({"pipesClosed": False, "errors": ["PipeCloseFailed"]})
                 else:
                     capture[fault] = "CaptureFailed" if fault == "captureError" else True
-                    if fault != "interrupted":
-                        capture["cleanup"].update({"required": True, "processGroupSignal": "Sent"})
+                    capture["cleanup"].update({"required": True, "processGroupSignal": "Sent"})
                 projected = self.subject.inv_capture(capture, False, (0,), 30, [])
                 self.assertFalse(projected["captureComplete"])
                 self.assertTrue(projected["stdout"]["complete"])
