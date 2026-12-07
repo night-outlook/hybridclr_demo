@@ -1,3 +1,66 @@
+# Current handoff — P01 preserved-record reconciliation
+
+**Reconcile preserved P01 inputs before changing the capture read policy.** This request applies to the same approved Local Mac session with the release, admission, approval, verification and evidence objects already present. Preserve them. The next action is the bounded existing-record review below. Production remains **CLOSED_NO_LOCAL_EXECUTION**.
+
+This prefix supersedes earlier absent-state verification/run instructions as the next action for this preserved state. It records Primary's source decision and request, without publishing a Local result report. C01-A, C01-B and P01 retain their original scope. No retry, new deployment or Local result publication follows from this handoff.
+
+## Authoritative source and publication identities
+
+- **Decision/request source P:** `75259753e8326aa7d8b6bbd02c4da429655e71b5`; tree `ed3ebb412f189e1a4be43923ecb171de6014d869`; sole parent `6fd50a677df0eccc6dc705d69458c4d42756e62e`. Complete delta: six documentation additions under the reconciliation packet, zero existing-file changes. All six originals were fetched back and matched. See [SOURCE_PUBLICATION_RECEIPT](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/SOURCE_PUBLICATION_RECEIPT.json).
+- **Containing handoff H:** documentation-only sole child of P, changing exactly README and WEB_TO_LOCAL and adding this packet's SOURCE_PUBLICATION_RECEIPT and CANONICAL_PRESERVATION. The external final prompt supplies H's actual latest pushed SHA. Verify this relationship and the complete delta through the Connector before use.
+- **Retained Capture 1.0.1:** `5d313a07b3713e9629b6bacc2f3f4de4e4eb93fb`. **Retained R04:** `91e580cdc0d2d7fa561c4f194f2e926980542026`. Five release files, manifest, all capture and continuation code/commands/fixtures remain unchanged. Manifest SHA-256: `438bc81239034cc791dc0ea9c413ca00bd3a783ab1eeee89a9aeb0204a09ec1c`.
+- R04 inline source SHA-256: `de1ff0932dbc70cdad7f6f1b0ff9ffd15f41bec86aae57d072bf8b0d7baa8cda`; command-record SHA-256: `276da301408da7250e69179b584a17f0641a2af643b0380a4557cae2f67f241e`; child-bootstrap SHA-256: `4ce20381bbbf1b63c7c3e1d4e4946933208705176372b2fefd8b3efd742c37eb`. These are attribution inputs for existing records, not a request to execute R04 again.
+
+All four branches: **`codex/assembly-shadow-r01b-h1`**. Canonical remotes: `https://github.com/night-outlook/<repository basename>.git`.
+
+| Repository | Recorded Mac root | Reviewed source identity; latest demo documentation is H above |
+|---|---|---|
+| night-outlook/hybridclr_demo | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo | Decision/request `75259753e8326aa7d8b6bbd02c4da429655e71b5`; capture and R04 as above |
+| night-outlook/hybridclr | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr | c3c232023724cbad565b85e9b2c3beea8ce2789a |
+| night-outlook/hybridclr_unity | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity | 948c0e3b4f8891481301770115e8ba4945eea6de |
+| night-outlook/il2cpp_plus | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus | 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3 |
+
+These are authoritative remote source identities, not asserted physical checkout heads. Inspect existing records as found; no checkout synchronization, fetch into a checkout, reset or configuration change is assigned. The P01 comparison baseline remains demo `d579a8893958b0031fc63ccd99579c1b2a8e4e08` plus the sibling pins above; Original-S expects `fc55d8b8ce1738fda465c06cd97dc2a8f95ce34b`. Its recorded root is `/Users/ah/GitHub/hybridclr/r03-local-validation/OriginalS-20261026-fc55-oneuse`. No compiled package, native, Unity or build identity is produced here. Accepted I4 source `66a2c8ee0a624a6c1dd2628fc14430b492cfd789` and verdict `61ffa7f007cdf1a1085a00e34b415cb85c194eb6` retain their original scope.
+
+## Read order
+
+1. Current README and this prefix; unchanged Local-owned LOCAL_VALIDATION and RETURN_TO_WEB for their historical scope. Do not infer a newly published P01 Local result from them.
+2. [ASSESSMENT](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/ASSESSMENT.md), [SOURCE_REVIEW](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/SOURCE_REVIEW.json), [REMOTE_STATE](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/REMOTE_STATE.json), publication and preservation receipts.
+3. [RECONCILE_EXISTING](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/RECONCILE_EXISTING.md) and [EVIDENCE_REQUEST](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/EVIDENCE_REQUEST.json), request **D5B-P01-RECONCILIATION-R01**.
+4. [FUTURE_SCOPE_DECISIONS](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/FUTURE_SCOPE_DECISIONS.md) for later design requirements. Its alternatives are not current Local operation instructions.
+
+## Exact existing state and next action
+
+Deployment: `/Users/ah/GitHub/hybridclr/d5b-p01-capture-1.0.0`. Reconcile the existing session record for eight top-level entries: the five release files, `LOCAL_ADMISSION.json`, `APPROVED_SCOPE.txt` and the `verification` directory. Verification report: `/Users/ah/GitHub/hybridclr/d5b-p01-capture-1.0.0/verification/results/selfcheck_report.json`.
+
+P01 evidence root: `/Users/ah/GitHub/hybridclr/d5b-qualification-inventory-20261204-p01`. The proposed receipt parent `/Users/ah/GitHub/hybridclr/d5b-dry-receipts` and candidate `R03-B2-D5-20261204-PQ01` are separate subjects; this request creates neither.
+
+Use already available verified records first. Otherwise use only an already trusted private reader that can perform the published request without adding a helper or launching a new command. State the actual existing capability and its verification basis in the private return. The installed release has no reconciliation operation. If a necessary capability or provenance anchor is unavailable, return that exact gap and stop.
+
+Start with the existing index, READ_OUTCOMES and CAPTURE_IDENTITY. Inspect the fixed LOCATION_OBSERVATIONS, GIT_METADATA and HOST_METADATA only for relevant findings. The optional existing selfcheck report is for an actual consistency discrepancy. An already available independent xcodebuild observation may be reviewed; no fresh stat, executable read or metadata command is assigned.
+
+The request caps index bytes at 64 KiB, each selected archive JSON at its indexed length and 512 KiB, and aggregate selected archive bytes including index at 1 MiB and the independently recorded archive total, whichever is smaller. The optional selfcheck report has a separate 512 KiB limit. Require private no-follow regular-single-link reads with named/held identity checks, original owner/modes, strict JSON and selected-record index matches. Reads use at most 64 KiB chunks and a 120-second deadline checked between reads. Return at most 32 KiB of complete ASCII projection, with an explicit limit failure if needed. These are request constraints; do not claim the original CLI implements them.
+
+Return exact validated finding pairs, relevant recorded command outcomes, actual validated source head/tree/ref IDs and comparisons, fixed role state/equality outcomes, selfcheck/pin consistency, selected-record integrity, independent provenance and remaining gaps. Exclude whole records, argv/environment values, raw administrative config, arbitrary paths/origins, machine/boot UUIDs, identifying host digests and all raw/encoded ioreg bytes. Read no STREAM payload. An index match establishes internal integrity, not origin; keep independent session attribution separate.
+
+Expected result: one Complete, Partial, Unavailable or StoppedRecordDiscrepancy reconciliation return. Completeness of this projection does not change the recorded inventory or production disposition. Preserve all originals and stop after the return. Allowed bounded Local fixes: none for this step. No writes, cleanup, new process, new archive, source change or Local publication is assigned. Report through the authorized Local channel; do not update LOCAL_VALIDATION or RETURN_TO_WEB without the separate publication decision.
+
+## Why policy remains unchanged
+
+The generic Git section refusal does not identify the section/key or failing bytes. When source/ref comparison findings occur, the corresponding validated revision values are retained in the existing metadata rows and can be reconciled without new Git. A host executable-before refusal must be related to its exact recorded command boundary, and the independent stat observation retains its own provenance. The Python/Git entrypoint exception does not cover xcodebuild or other hosts. Existing evidence supports a bounded next review, not a blanket parser or hard-link exception.
+
+R04 verify/run rosters exclude an existing verification directory, the full selfcheck creates fresh verification objects, and P01 requires an absent evidence sink. Therefore those creation-oriented operations cannot reconcile this state. A future diagnostic, policy revision, deployment or inventory requires its own concrete pinned scope accounting for the preserved objects; none follows automatically.
+
+## Primary verification and gates
+
+Fresh Primary static checks: all sixteen authoritative inputs reproduced their Git blob IDs; six new packet files passed structured JSON, links, whitespace, source-derived bounds and closed-effects/gate checks; all existing inputs remained identical. Independent Git/input, host-policy and archive/request reviews passed. The six-file source commit was read back byte-for-byte with its exact additions-only delta. No runtime test, Mac verification, selfcheck or inventory was run by Primary. Historical test evidence is retained at its original scope.
+
+Complete historical README and WEB_TO_LOCAL bytes remain suffixes after this prefix. LOCAL_VALIDATION and RETURN_TO_WEB remain byte-identical. See [CANONICAL_PRESERVATION](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_POST_INVENTORY_RECONCILIATION_2026-12-06/CANONICAL_PRESERVATION.json).
+
+Production stays CLOSED_NO_LOCAL_EXECUTION; D5BLocalExecution/D5LocalValidation NotAuthorized, approvedEnvelopeGitBlob null, independentlyReviewedExecutableAdmission Pending, R03Accepted/H2Passed/ReadyForHumanReviewGate false. Native/Unity/Player NotRun; 18 real Player cells NoCoverage. This source publication supplies no new production admission or Local publication authority.
+
+---
+
 # Current handoff — C01-R04 exact child boundary with preserved deployment
 
 **Verify the pinned R04 continuation in the same approved Local Mac session, preserving all five deployed Capture 1.0.1 files.** C01-A, C01-B and bounded P01 approval remain in force. Continue only when all verification, independent provenance, admission and full-selfcheck prerequisites pass. Local result publication is a separate decision. Production is **CLOSED_NO_LOCAL_EXECUTION**.
