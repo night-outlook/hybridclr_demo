@@ -1,3 +1,19 @@
+# Current checkpoint - preserved P01 reader awaits independent review
+
+**The fixed preserved-record reader is implemented and published for independent source review.** Request: **D5B-P01-RECONCILIATION-READER-R02**. The next action is the finite [independent review](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/INDEPENDENT_REVIEW_REQUEST.md). No Local reader invocation is assigned. Production remains **CLOSED_NO_LOCAL_EXECUTION**.
+
+Source commit **6951665cde0f614f7a0dc25a5adc127340f830d7**, tree **120c7c8c8a5035348af1f5e8d8e3e170e06290d7**, sole parent **3a6ca1c6eb133d19350a215b72dda637e04acaca**, adds 22 files and changes no existing file. The containing handoff is its documentation-only sole child; [WEB_TO_LOCAL](Handoff/WEB_TO_LOCAL.md) and the [publication receipt](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/SOURCE_PUBLICATION_RECEIPT.json) define its complete ten-path delta. The external handoff supplies that child's latest pushed SHA.
+
+Read [DESIGN](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/DESIGN.md), [CANDIDATE_SCOPE](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/CANDIDATE_SCOPE.json), [OUTPUT_FORMAT](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/OUTPUT_FORMAT.md), [VERIFICATION](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/VERIFICATION.json), [INTERNAL_REVIEW](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/INTERNAL_REVIEW.md) and [CANONICAL_PRESERVATION](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/CANONICAL_PRESERVATION.json). The standalone source, readable parts, private anchor schema, literal proposed launch, deterministic generator and tests live under `Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1`.
+
+The reader selects the fixed archive index and five fixed indexed JSON records. It enforces held/named no-follow identity, bounded strict reads, independent prior anchors, selected-file bytes/SHA/Git blobs, capture identity/ledger checks and source-consistent inventory projection. It reads no raw stream payload. The retained schema has no whole R04 wrapper digest, so a verified selected-record projection keeps that explicit gap and remains Partial.
+
+Fresh verification ran from the exact remote source: **165 synthetic tests passed**, zero failures/errors/skips; bundle reproduction matched; 14 Python files passed Python 3.9 grammar parsing; ten retained inputs matched. The runtime was Linux CPython 3.12.16. This evidence establishes no Mac runtime, actual archive, Unity, native or Player result.
+
+Capture 1.0.1, R04, comparison pins and the capture read policy remain unchanged. Existing release/admission/approval/verification/evidence objects are preserved. This prefix supersedes historical Local execution instructions as the next action. The complete earlier README remains below, and Local-owned records remain unchanged.
+
+---
+
 # Current direction — reconcile preserved P01 records
 
 **Primary decision: reconcile the existing evidence before changing the capture read policy.** Use the finite existing-record request in [WEB_TO_LOCAL](Handoff/WEB_TO_LOCAL.md). Capture 1.0.1, R04 and their historical comparison pins remain unchanged. Production is **CLOSED_NO_LOCAL_EXECUTION**.

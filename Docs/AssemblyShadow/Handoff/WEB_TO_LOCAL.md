@@ -1,3 +1,69 @@
+# Current handoff - independent review of preserved P01 reader
+
+**Next action: Independent Review, source only.** Request **D5B-P01-RECONCILIATION-READER-R02**. Review the concrete candidate described below and return PassPreservedRecordReaderSourceOnly or ReturnRequired. No Local invocation is assigned. Production remains **CLOSED_NO_LOCAL_EXECUTION**.
+
+This prefix supersedes all earlier Local verification, selfcheck, inventory and existing-reader instructions as the next action. The capability gap is addressed by a new source candidate; it does not expand the earlier R01 operation. Capture 1.0.1, R04, historical comparison pins and the capture read policy are unchanged. This packet publishes Primary implementation and source-host verification, with no new Local empirical report or private anchor values.
+
+## Source and containing handoff identity
+
+- **Reader source P:** `6951665cde0f614f7a0dc25a5adc127340f830d7`; tree `120c7c8c8a5035348af1f5e8d8e3e170e06290d7`; sole parent `3a6ca1c6eb133d19350a215b72dda637e04acaca`. Complete delta: 22 additions, zero existing changes/deletions. Sixteen files are under `Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1`; six are in this design packet. Exact source readback and all ten prior input pins matched.
+- **Containing handoff H:** documentation-only sole child of P. Its exact ten changed paths are README, WEB_TO_LOCAL, and eight packet additions: VERIFICATION.json, SOURCE_HOST_STATIC.json, SOURCE_HOST_UNITTEST.stdout.log, SOURCE_HOST_UNITTEST.stderr.log, INTERNAL_REVIEW.md, INDEPENDENT_REVIEW_REQUEST.md, SOURCE_PUBLICATION_RECEIPT.json and CANONICAL_PRESERVATION.json. The external handoff supplies H's actual latest pushed SHA. Verify its parent and complete delta before use.
+- **Retained source:** Capture 1.0.1 `5d313a07b3713e9629b6bacc2f3f4de4e4eb93fb`; R04 `91e580cdc0d2d7fa561c4f194f2e926980542026`. Manifest SHA-256 `438bc81239034cc791dc0ea9c413ca00bd3a783ab1eeee89a9aeb0204a09ec1c`. R04 source SHA-256 `de1ff0932dbc70cdad7f6f1b0ff9ffd15f41bec86aae57d072bf8b0d7baa8cda`. No retained source, command, release or selfcheck fixture is modified.
+- **Reader artifact:** 150,077 bytes; SHA-256 `ffc96b42a28d339a707555f0351629487cac44a4a994e972611f812a488a423c`; Git blob `7a72de2c705ad40b82ec8f49f263b99bf104fe5a`. LAUNCH_SPEC.json has Git blob `32373c4fa5ba54c44601e459ffece88f2ea8435d`. The launch is a source review artifact and is not an execution assignment.
+
+All four branches are **`codex/assembly-shadow-r01b-h1`**.
+
+| Repository | Recorded Mac root | Authoritative source identity |
+| --- | --- | --- |
+| night-outlook/hybridclr_demo | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo | Reader P `6951665cde0f614f7a0dc25a5adc127340f830d7`; latest handoff H defined above |
+| night-outlook/hybridclr | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr | `c3c232023724cbad565b85e9b2c3beea8ce2789a` |
+| night-outlook/hybridclr_unity | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity | `948c0e3b4f8891481301770115e8ba4945eea6de` |
+| night-outlook/il2cpp_plus | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus | `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3` |
+
+Canonical remotes are https://github.com/night-outlook/hybridclr_demo.git, https://github.com/night-outlook/hybridclr.git, https://github.com/night-outlook/hybridclr_unity.git and https://github.com/night-outlook/il2cpp_plus.git. These are remote source identities, not assertions about physical checkout heads. No checkout synchronization or fresh checkout inspection is assigned.
+
+The P01 comparison baseline remains demo `d579a8893958b0031fc63ccd99579c1b2a8e4e08` and the three sibling pins above. Original-S expects `fc55d8b8ce1738fda465c06cd97dc2a8f95ce34b` at `/Users/ah/GitHub/hybridclr/r03-local-validation/OriginalS-20261026-fc55-oneuse`. Accepted I4 source `66a2c8ee0a624a6c1dd2628fc14430b492cfd789` and verdict `61ffa7f007cdf1a1085a00e34b415cb85c194eb6` retain their original scope. No package/native/build identity is created here.
+
+## Read order
+
+1. Current README and this prefix.
+2. [INDEPENDENT_REVIEW_REQUEST](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/INDEPENDENT_REVIEW_REQUEST.md), [DESIGN](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/DESIGN.md), [CANDIDATE_SCOPE](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/CANDIDATE_SCOPE.json), [OUTPUT_FORMAT](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/OUTPUT_FORMAT.md) and [SOURCE_INPUTS](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/SOURCE_INPUTS.json).
+3. Reader source, generated standalone/launch, anchor schema and direct tests at P.
+4. [VERIFICATION](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/VERIFICATION.json), raw logs, [SOURCE_HOST_STATIC](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/SOURCE_HOST_STATIC.json), [INTERNAL_REVIEW](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/INTERNAL_REVIEW.md), [publication receipt](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/SOURCE_PUBLICATION_RECEIPT.json), [preservation record](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/CANONICAL_PRESERVATION.json) and [REMOTE_STATE](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/REMOTE_STATE.json).
+5. Unchanged LOCAL_VALIDATION.md and RETURN_TO_WEB.md only at their recorded historical scope; use the pinned prior inputs for concrete source questions. Do not infer new Local publication from this packet.
+
+## Candidate and required review
+
+The one candidate reads exactly ORIGINALS_INDEX.json, READ_OUTCOMES.json, CAPTURE_IDENTITY.json, LOCATION_OBSERVATIONS.json, GIT_METADATA.json and HOST_METADATA.json beneath the fixed P01 archive. It compares independent prior index/admission/approval SHA anchors and prior count/total, accepts null only for separately unretained prior lengths, and verifies each selected indexed file's bytes/SHA/Git blob. It cross-checks source-defined identity, fixture and invocation ledger relationships and emits a bounded safe projection.
+
+Review held/named filesystem identity and cleanup, strict JSON, source schemas and assignment ordering, stream/index bindings without stream reads, privacy, lossless command table encoding and literal launch derivation. Whole R04 wrapper identity was never recorded by the retained schema: VerifiedSelectedRecords can coexist with Partial and WholeR04WrapperDigestNotRecorded. The original inventory disposition and host/source observations remain separate.
+
+The read limits are 64 KiB index, at most indexed length and 512 KiB per selected file, aggregate at most 1 MiB and prior complete archive total, 64 KiB chunks and a shared 120-second archive deadline checked around syscalls. Anchor input accepts 4 KiB with one bounded overflow probe and a separate 120-second deadline. Output is one complete ASCII JSON record of at most 32 KiB. These checks cannot preempt blocked kernel syscalls.
+
+The literal proposed launch uses an independently admitted installed Python runtime, one process and zero children, fixed cwd/environment, bounded exact source decode and no application write. Installed runtime/stdlib provenance, actual independent anchor origin and complete caller output/exit handling remain external requirements. No Mac launch command is assigned in this prefix.
+
+## Existing objects and later Local requirements
+
+Preserve the five-file deployment at `/Users/ah/GitHub/hybridclr/d5b-p01-capture-1.0.0`, existing LOCAL_ADMISSION.json and APPROVED_SCOPE.txt, its verification tree and `verification/results/selfcheck_report.json`, and the archive at `/Users/ah/GitHub/hybridclr/d5b-qualification-inventory-20261204-p01`.
+
+The separate proposed receipt parent `/Users/ah/GitHub/hybridclr/d5b-dry-receipts` and candidate `R03-B2-D5-20261204-PQ01` are not created. Existing-object rosters are not reset. The candidate excludes raw STREAM payloads, SUMMARY, current configuration/admin data, executable reads, admission/approval file bytes, separate selfcheck bytes and other evidence roots.
+
+Required Local validation now: **none assigned**. After a passing independent source review, Primary must publish a concrete invocation scope accounting for the objects above, independently admitted runtime/stdlib, actual prior anchors, exact reviewed source/literal launch and capture limits. Missing independent anchors remain missing; do not derive allegedly prior values from the current subject. A future single reader return would stop before input reconciliation, policy revision, capture retry or publication.
+
+Permitted bounded Local fixes: none. No retry, deployment, checkout synchronization, receipt creation, cleanup, new host/Git inspection, policy relaxation, R04 replay or Local publication is assigned. Non-trivial implementation findings return to Primary. The independent review request contains the permitted source-host reproduction commands and expected review return.
+
+## Verification, evidence and current state
+
+The exact remote source passed **165 tests** on Linux CPython 3.12.16, with zero failures/errors/skips: entry/bundle/composition 36, filesystem/JSON 54, identity 24, inventory 51. Bundle reproduction matched. Fourteen Python files passed Python 3.9 grammar parsing; five JSON files parsed. All 22 new files and ten prior inputs matched before and after verification. Runtime-version matrix, actual Mac archive/runtime and native/Unity/Player are NotRun/NotRead as applicable; the retained selfcheck was not rerun by Primary.
+
+Independent review is Pending. Return PassPreservedRecordReaderSourceOnly or ReturnRequired with exact source/tree/containing-handoff identities, scope, evidence and unresolved assumptions. Do not alter Local-owned handoff records as a source review result. Stop at this checkpoint.
+
+Complete earlier README and WEB_TO_LOCAL bytes remain unchanged suffixes; LOCAL_VALIDATION and RETURN_TO_WEB remain unchanged. Four-repository Connector smoke branches and results are recorded in REMOTE_STATE.json; these operational checks are not product acceptance.
+
+Production remains CLOSED_NO_LOCAL_EXECUTION; D5BLocalExecution/D5LocalValidation NotAuthorized; approvedEnvelopeGitBlob null; independentlyReviewedExecutableAdmission Pending; R03Accepted/H2Passed/ReadyForHumanReviewGate false. Native/Unity/Player NotRun; 18 real Player cells NoCoverage.
+
+---
+
 # Current handoff — P01 preserved-record reconciliation
 
 **Reconcile preserved P01 inputs before changing the capture read policy.** This request applies to the same approved Local Mac session with the release, admission, approval, verification and evidence objects already present. Preserve them. The next action is the bounded existing-record review below. Production remains **CLOSED_NO_LOCAL_EXECUTION**.

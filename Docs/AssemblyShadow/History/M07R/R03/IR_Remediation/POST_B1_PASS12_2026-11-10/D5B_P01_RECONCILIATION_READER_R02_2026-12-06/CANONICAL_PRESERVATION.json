@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "kind": "CanonicalHistoryPreservation",
+  "incomingCommit": "3a6ca1c6eb133d19350a215b72dda637e04acaca",
+  "sourceCommit": "6951665cde0f614f7a0dc25a5adc127340f830d7",
+  "sourceDeltaChangedExistingFiles": false,
+  "canonical": [
+    {
+      "path": "Docs/AssemblyShadow/README.md",
+      "original": {
+        "bytes": 484221,
+        "sha256": "d3fc1a4a959a59e4dac5778315e8a08f7a5832d996270b25528decd90e607577",
+        "gitBlob": "b635a305112a78ff91a9fc694a4736d955eacd09"
+      },
+      "prependedPrefix": {
+        "bytes": 3254,
+        "sha256": "5f4769330ccaa3f13c249091a11fe37e03a9ce80ce4795dfdae2f5a0b890ec1d",
+        "gitBlob": "6d87487280563a443d828057258fd1305c7579cd"
+      },
+      "complete": {
+        "bytes": 487475,
+        "sha256": "bbdf2006be6697bdcee7853a232abf60657205dd8c0bca85a7116e2d7360dc27",
+        "gitBlob": "40e9f4dc36cb7c99be84f1f833d856b1da428233"
+      },
+      "completeOriginalIsExactSuffix": true,
+      "operation": "PrependOnly"
+    },
+    {
+      "path": "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md",
+      "original": {
+        "bytes": 541400,
+        "sha256": "c3f39b48824a3a1fcc319cfa1e7f67efc8f95651bae9ef2ec0a05dfcd2dff2e4",
+        "gitBlob": "bf1d33e4caee5997b3bfb3537bf40772e5e9dd4a"
+      },
+      "prependedPrefix": {
+        "bytes": 10890,
+        "sha256": "7ff04e5fb4363ca71df1bf0dbf0a05aa61f65a9fb96f5f168fcd87584eebd1c9",
+        "gitBlob": "aa214b88920b9f8ecc49223f306fc0c4a371feb7"
+      },
+      "complete": {
+        "bytes": 552290,
+        "sha256": "ecd613ec9bcd2a6f5150abb6dbeddc95c284d939430947b6f313f1049354eeaf",
+        "gitBlob": "5c76b9aaa2aeef282a590207321dd9b7656cbc1e"
+      },
+      "completeOriginalIsExactSuffix": true,
+      "operation": "PrependOnly"
+    }
+  ],
+  "localOwned": [
+    {
+      "path": "Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md",
+      "gitBlob": "152930a2e75d6db8a5cb84285ac315056caa610e",
+      "incomingReadBy": "GitHubConnector",
+      "preservedAtSourceCommitBy": "Complete additions-only commit delta",
+      "preparedHandoffContainsPath": false
+    },
+    {
+      "path": "Docs/AssemblyShadow/Handoff/RETURN_TO_WEB.md",
+      "gitBlob": "c071b44c9fd6429fafa3bb4707c0a0a5837bdc4a",
+      "incomingReadBy": "GitHubConnector",
+      "preservedAtSourceCommitBy": "Complete additions-only commit delta",
+      "preparedHandoffContainsPath": false
+    }
+  ],
+  "preparedHandoffExactPaths": [
+    "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/CANONICAL_PRESERVATION.json",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/INDEPENDENT_REVIEW_REQUEST.md",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/INTERNAL_REVIEW.md",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/SOURCE_HOST_STATIC.json",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/SOURCE_HOST_UNITTEST.stderr.log",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/SOURCE_HOST_UNITTEST.stdout.log",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/SOURCE_PUBLICATION_RECEIPT.json",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R02_2026-12-06/VERIFICATION.json",
+    "Docs/AssemblyShadow/README.md"
+  ],
+  "preparedHandoffAdds": 8,
+  "preparedHandoffModifies": 2,
+  "preparedHandoffDeletes": 0,
+  "wholeCanonicalOriginalsPreserved": true,
+  "localOwnedRecordsNotAuthoredByPrimary": true,
+  "localEmpiricalResultPublished": false,
+  "finalRemoteVerification": "Required after publication; final external handoff supplies actual containing commit and verified heads"
+}
