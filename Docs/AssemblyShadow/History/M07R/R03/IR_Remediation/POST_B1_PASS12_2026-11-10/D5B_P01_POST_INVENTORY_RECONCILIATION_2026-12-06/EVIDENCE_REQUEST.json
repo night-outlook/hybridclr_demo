@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "kind": "P01PreservedRecordReconciliationRequest",
+  "requestId": "D5B-P01-RECONCILIATION-R01",
+  "date": "2026-12-06",
+  "timezone": "America/Los_Angeles",
+  "decision": "KeepCapturePolicyUnchanged_ReconcilePreservedInputsFirst",
+  "classification": "PrimarySourceReview_ExistingRecordRequest",
+  "executableProcedure": false,
+  "executionAuthority": "AlreadyAvailableVerifiedRecordsOrExistingTrustedReadCapabilityOnly",
+  "publicationAuthority": "NoLocalResultPublication",
+  "preconditions": {
+    "session": "SamePreviouslyApprovedLocalMacSession",
+    "deploymentState": "ExistingReleaseAdmissionApprovalAndVerification",
+    "evidenceState": "ExistingP01Archive",
+    "independentSessionReferences": "RequiredForAttribution",
+    "primaryPhysicalObservation": false,
+    "missingOrUncertain": "ReturnSpecificGapAndStop"
+  },
+  "fixedRoots": {
+    "deployment": "/Users/ah/GitHub/hybridclr/d5b-p01-capture-1.0.0",
+    "evidence": "/Users/ah/GitHub/hybridclr/d5b-qualification-inventory-20261204-p01"
+  },
+  "expectedDeploymentTopLevelEntries": {
+    "regularFiles": [
+      "p01_capture_v1.py",
+      "p01_capture_fs.py",
+      "p01_capture_process.py",
+      "p01_capture_selfcheck.py",
+      "RELEASE_MANIFEST.json",
+      "LOCAL_ADMISSION.json",
+      "APPROVED_SCOPE.txt"
+    ],
+    "directories": [
+      "verification"
+    ],
+    "expectedCount": 8,
+    "recursiveInspection": false,
+    "rule": "ReconcileExistingSessionRecord;NoFreshDeploymentScanAssigned"
+  },
+  "requiredEvidenceRecords": [
+    "ORIGINALS_INDEX.json",
+    "READ_OUTCOMES.json",
+    "CAPTURE_IDENTITY.json"
+  ],
+  "conditionalEvidenceRecords": {
+    "locationFindings": "LOCATION_OBSERVATIONS.json",
+    "gitFindings": "GIT_METADATA.json",
+    "hostFindings": "HOST_METADATA.json"
+  },
+  "optionalDiscrepancyInput": {
+    "path": "/Users/ah/GitHub/hybridclr/d5b-p01-capture-1.0.0/verification/results/selfcheck_report.json",
+    "when": "ResolveExistingSelfcheckRecordDiscrepancyOnly"
+  },
+  "existingIndependentStatRecord": {
+    "subject": "/usr/bin/xcodebuild",
+    "alreadyAvailableRecordOnly": true,
+    "freshStatOrExecutableReadAssigned": false
+  },
+  "inputPolicy": {
+    "preferAlreadyAvailableVerifiedRecords": true,
+    "fixedNamedFilesOnly": true,
+    "noDynamicPathFromJson": true,
+    "noFollowDescriptorReads": true,
+    "regularSingleLinkInputs": true,
+    "validateNamedAndHeldIdentities": true,
+    "retainedFileMode": "0600",
+    "retainedPrivateDirectoryMode": "0700",
+    "owner": "PreviouslyApprovedLocalSessionUid",
+    "noModeRepair": true,
+    "strictJson": true,
+    "validateSelectedRecordsAgainstIndex": true,
+    "indexSelfExcludedValue": "ORIGINALS_INDEX.json",
+    "ioregRetentionValue": "SelectedUUIDAndCapturedStreamMetadataOnly",
+    "indexIsNotItsOwnProvenanceAnchor": true,
+    "comparePriorIndependentlyRecordedRosterCountAndTotal": true,
+    "rawStreamPayloadReads": false,
+    "recursiveTraversal": false,
+    "readAdmissionOrApprovalBytes": false
+  },
+  "bounds": {
+    "classification": "ConservativeRequestConstraints_NotInstalledReaderGuarantees",
+    "sourceArchiveCeilingBytes": 33554432,
+    "indexBytesUpperBound": 65536,
+    "eachSelectedArchiveRecordBytesUpperBound": 524288,
+    "eachSelectedArchiveRecordAlsoBoundByIndexedLength": true,
+    "selectedArchiveBytesIncludingIndexUpperBound": 1048576,
+    "alsoBoundByIndependentPriorCompleteArchiveBytes": true,
+    "optionalSelfcheckBytesUpperBound": 524288,
+    "readChunkBytesUpperBound": 65536,
+    "elapsedReadDeadlineSeconds": 120,
+    "deadlineCheckedBetweenReadsOnly": true,
+    "indexedOriginalsUpperBound": 151,
+    "inventoryCommandsUpperBound": 72,
+    "repositoryRowsUpperBound": 5,
+    "findingRowsUpperBound": 128,
+    "returnAsciiBytesUpperBound": 32768,
+    "onLimit": "ReturnSpecificGapAndStop_NoAutomaticIncrease"
+  },
+  "returnPolicy": {
+    "channel": "AuthorizedLocalReturnChannel",
+    "projectionSpecification": "RECONCILE_EXISTING.md#exact-return-projection",
+    "sourceValidatedEnumValuesOnly": true,
+    "unknownCodeProjection": "UnrecognizedRecordedCode",
+    "requiredSections": [
+      "InputAvailabilityAndBasis",
+      "ReaderCapability",
+      "SelectedRecordIntegrity",
+      "IndependentProvenanceStatus",
+      "RecordedFindingPairs",
+      "RelevantRecordedCommandOutcomes",
+      "SourceIdentityComparisons",
+      "MissingEvidenceOrCapability"
+    ],
+    "validatedSourceCommitAndTreeIdsPermitted": true,
+    "rawIdentifiersOrRecords": false,
+    "rawCommandArgumentsOrEnvironment": false,
+    "machineOrBootUuidOrIdentifyingDigest": false,
+    "rawOrEncodedIoreg": false,
+    "noInferenceOfFreshObservationFromArchivedRecord": true
+  },
+  "effects": {
+    "writes": false,
+    "processLaunches": false,
+    "deploymentChanges": false,
+    "newHelper": false,
+    "newArchive": false,
+    "retry": false,
+    "cleanup": false,
+    "repositorySynchronization": false,
+    "configurationChanges": false,
+    "publication": false
+  },
+  "production": {
+    "WEB_TO_LOCAL": "CLOSED_NO_LOCAL_EXECUTION",
+    "D5BLocalExecution": "NotAuthorized",
+    "D5LocalValidation": "NotAuthorized",
+    "approvedEnvelopeGitBlob": null,
+    "independentlyReviewedExecutableAdmission": "Pending",
+    "R03Accepted": false,
+    "H2Passed": false,
+    "ReadyForHumanReviewGate": false,
+    "nativeUnityPlayer": "NotRun",
+    "realPlayerCellsNoCoverage": 18
+  },
+  "stopAfter": "OneBoundedReconciliationReturnOrSpecificGap"
+}

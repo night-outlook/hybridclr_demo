@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "kind": "P01PrimarySourceReview",
+  "requestId": "D5B-P01-RECONCILIATION-R01",
+  "date": "2026-12-06",
+  "timezone": "America/Los_Angeles",
+  "sourceHost": "PrimarySourceWorkspace_NotApprovedMac",
+  "reviewedDemoCommit": "6fd50a677df0eccc6dc705d69458c4d42756e62e",
+  "retainedCaptureCommit": "5d313a07b3713e9629b6bacc2f3f4de4e4eb93fb",
+  "retainedR04Commit": "91e580cdc0d2d7fa561c4f194f2e926980542026",
+  "decision": "KeepCapturePolicyUnchanged_ReconcilePreservedInputsFirst",
+  "independentReviewAreas": [
+    "GitAdmissionAndSourceAlignment",
+    "HostExecutableBoundary",
+    "ArchiveRetentionAndExistingState"
+  ],
+  "checks": {
+    "fourConnectorRepositoryIdentitiesAndBranchHeadsRead": true,
+    "connectorPullAndPushPermissionsReported": true,
+    "priorSameTransportSmokeHeadsReadBack": true,
+    "authoritativeInputGitBlobsRecomputed": true,
+    "sourceReadOnly": true,
+    "newExecutableSource": false,
+    "macAccess": false,
+    "macArchiveIndependentlyReadByPrimary": false,
+    "macVerificationOrInventoryRun": false,
+    "runtimeTests": "NotRun_DocumentationDecisionOnly",
+    "priorTestEvidence": "HistoricalOnly_NotRerunOrPromoted",
+    "localResultsPublished": false
+  },
+  "sourceAnchors": [
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_v1.py",
+      "symbols": [
+        "SOURCE_PINS",
+        "HOST_QUERIES",
+        "GIT_QUERIES",
+        "_simple_git_config",
+        "admit_repository",
+        "Inventory.query",
+        "Inventory.location_sample",
+        "Inventory.collect_git",
+        "Inventory.collect_host",
+        "Inventory.archive_files",
+        "Inventory.run",
+        "main"
+      ]
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_fs.py",
+      "symbols": [
+        "read_file",
+        "hash_executable",
+        "hash_system_entrypoint",
+        "write_archive"
+      ]
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_selfcheck.py",
+      "focus": "Fixed verification effects and on-disk-versus-returned report semantics"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/resume/p01_resume_r04.py",
+      "focus": "Existing-entry rosters, driver result and returned selfcheck continuation"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "Docs/AssemblyShadow/README.md",
+      "readAtCommit": "6fd50a677df0eccc6dc705d69458c4d42756e62e",
+      "bytes": 481306,
+      "sha256": "d29c75f1388f7b60b6adbcdeebabcba32c055681797b70151a0a7c0a9102acbb",
+      "gitBlob": "0fe2a5beb0d94169622485f76761242dff88b7c0"
+    },
+    {
+      "path": "Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md",
+      "readAtCommit": "6fd50a677df0eccc6dc705d69458c4d42756e62e",
+      "bytes": 1328869,
+      "sha256": "2875300c109733794f08ee3c16a23ae6c91d595085f6f5b8de849f33fcb7b451",
+      "gitBlob": "152930a2e75d6db8a5cb84285ac315056caa610e"
+    },
+    {
+      "path": "Docs/AssemblyShadow/Handoff/RETURN_TO_WEB.md",
+      "readAtCommit": "6fd50a677df0eccc6dc705d69458c4d42756e62e",
+      "bytes": 731751,
+      "sha256": "bab7326f94ae62800a29819281ee7e33c5e328fe0a0685912d190297810c077a",
+      "gitBlob": "c071b44c9fd6429fafa3bb4707c0a0a5837bdc4a"
+    },
+    {
+      "path": "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md",
+      "readAtCommit": "6fd50a677df0eccc6dc705d69458c4d42756e62e",
+      "bytes": 530639,
+      "sha256": "92e7cd4e807da218304bc3a4a7d4d49dede9c5e530b03bf7a33d141d726012fd",
+      "gitBlob": "e49a5f9ab9284a40a95ff1c653f29c78347d96d8"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_v1.py",
+      "readAtCommit": "6fd50a677df0eccc6dc705d69458c4d42756e62e",
+      "bytes": 51565,
+      "sha256": "b05da9035f9ea2a5d9ffecaacf008b9783cb8951ea5c808e37a752f9eb1e9f96",
+      "gitBlob": "54e89654f284dea376a84537f0648587e621bf40"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_fs.py",
+      "readAtCommit": "6fd50a677df0eccc6dc705d69458c4d42756e62e",
+      "bytes": 39914,
+      "sha256": "34bd17cac8122ebdabd8ba7cf2772f741c0180143f6598f72b70e942afa7098a",
+      "gitBlob": "4510d88d9a24c1a7f4c96d00bcbfdbe63cdeeafe"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_process.py",
+      "readAtCommit": "6fd50a677df0eccc6dc705d69458c4d42756e62e",
+      "bytes": 15441,
+      "sha256": "e651ddab5876033e61b2b605f011686acd467481ecaa6e0b2f2bfd6dad7a5683",
+      "gitBlob": "17b4bc9d4f6f3e7f5f1c8784fa45cada32898892"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/source/p01_capture_selfcheck.py",
+      "readAtCommit": "6fd50a677df0eccc6dc705d69458c4d42756e62e",
+      "bytes": 25790,
+      "sha256": "78b9417467c4213bf46003386b9f9482238e3b3524ceb237e7b33b71fbbe426d",
+      "gitBlob": "663454fb736997ce056b5cf701635209a57cc405"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/RELEASE_MANIFEST.json",
+      "readAtCommit": "6fd50a677df0eccc6dc705d69458c4d42756e62e",
+      "bytes": 1500,
+      "sha256": "438bc81239034cc791dc0ea9c413ca00bd3a783ab1eeee89a9aeb0204a09ec1c",
+      "gitBlob": "0227b5228f1d33caa4040ced3d60215b7506d18d"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/resume/p01_resume_r04.py",
+      "readAtCommit": "6fd50a677df0eccc6dc705d69458c4d42756e62e",
+      "bytes": 54069,
+      "sha256": "de1ff0932dbc70cdad7f6f1b0ff9ffd15f41bec86aae57d072bf8b0d7baa8cda",
+      "gitBlob": "2a57d9fc4a28a4b78181b96b542badf1b365112a"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01CaptureV1/resume/COMMANDS_R04.json",
+      "readAtCommit": "6fd50a677df0eccc6dc705d69458c4d42756e62e",
+      "bytes": 182221,
+      "sha256": "276da301408da7250e69179b584a17f0641a2af643b0380a4557cae2f67f241e",
+      "gitBlob": "c435de2516bf3f843e5768458644fbdc0ad25fbd"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R04_CHILD_ENVIRONMENT_2026-12-05/RESUME_EXISTING.md",
+      "readAtCommit": "6fd50a677df0eccc6dc705d69458c4d42756e62e",
+      "bytes": 16865,
+      "sha256": "6c8c41f8ff9eb6983c3acbabae66a411282a258dd4f85f152a85ed60971b2ccf",
+      "gitBlob": "01102f303d0b1a6c30f7ea22672262bb3861f40a"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R04_CHILD_ENVIRONMENT_2026-12-05/SCOPE_DELTA.json",
+      "readAtCommit": "6fd50a677df0eccc6dc705d69458c4d42756e62e",
+      "bytes": 7888,
+      "sha256": "1a20b52ec2dd1ffbf389eb72dfc24613a100ae473ec369881977695e62eacce9",
+      "gitBlob": "2c5a43c5a8f4a299e700098add59bcd1f847a70d"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_PRELIMINARY_PHYSICAL_SCOPE_2026-12-04/SCOPE_PROPOSAL.json",
+      "readAtCommit": "6fd50a677df0eccc6dc705d69458c4d42756e62e",
+      "bytes": 8884,
+      "sha256": "ade5ab5dfaaec90088422ab9e041c8c1ad15bb1e4f46047705e08c38b54e68da",
+      "gitBlob": "b526fc2b83137735fb27d9598d5cce6de787285c"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_PRELIMINARY_PHYSICAL_SCOPE_2026-12-04/PRELIMINARY_INVENTORY.md",
+      "readAtCommit": "6fd50a677df0eccc6dc705d69458c4d42756e62e",
+      "bytes": 14732,
+      "sha256": "9781963d8308356be204e1e963a9fd8dea2655c6c6d13ce7213d3d48482e08ac",
+      "gitBlob": "3ff84511cf587f16ddbd8510eedb98c24384cd0e"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_SCOPE_AMENDMENT_2026-12-04/SCOPE_AMENDMENT.json",
+      "readAtCommit": "6fd50a677df0eccc6dc705d69458c4d42756e62e",
+      "bytes": 5503,
+      "sha256": "bbec953e1d105e2125c6b69c389ee0d85fc9a6e1db23c919c8d9540cd5ecbbde",
+      "gitBlob": "75d72b742c0d8b74866a8494c010063d4a2bd484"
+    }
+  ],
+  "externalPrimaryReferences": [
+    {
+      "url": "https://git-scm.com/docs/git-config",
+      "supports": "Separate local and worktree configuration scopes"
+    },
+    {
+      "url": "https://git-scm.com/docs/git-worktree#_configuration_file",
+      "supports": "Common config and enabled per-worktree config behavior"
+    },
+    {
+      "url": "https://developer.apple.com/library/archive/technotes/tn2339/_index.html",
+      "supports": "General /usr/bin wrapper mechanism; no installed identity or link-count attestation"
+    }
+  ]
+}
