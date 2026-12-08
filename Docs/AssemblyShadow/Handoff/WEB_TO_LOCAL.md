@@ -1,3 +1,67 @@
+# Current direction - BindingBlocked; Primary owns the specific evidence dependency
+
+**Current request: D5B-P01-CANDIDATE-BINDING-DISPOSITION-R01. Next project owner: Primary Implementation.** Local returned **PartialExistingEvidence** for the Stage 1 request and Primary has assessed it as **BindingBlocked**. The earlier request to Local is completed; it is not reissued. No new Local validation, evidence discovery or generic independent method review is assigned. **CLOSED_NO_LOCAL_EXECUTION remains in force.**
+
+## Read order and objective
+
+Read current README and this prefix, then the new [binding packet](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CANDIDATE_BINDING_DISPOSITION_R01_2026-12-08):
+
+1. BINDING_DISPOSITION.md and REQUIREMENT_DISPOSITION.json.
+2. PROVIDER_EVIDENCE_PROPOSAL.md and SCOPE_STATE.json.
+3. SOURCE_INPUTS.json, SOURCE_CHECKS.json, CANONICAL_PRESERVATION.json, REMOTE_STATE.json and PUBLICATION_CONTRACT.json.
+4. The accepted [candidate binding procedure](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_STAGE1_EVIDENCE_R01_2026-12-08/CANDIDATE_PLAN_BINDING.md), [runtime/caller staged plan](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_2026-12-07/STAGED_PLAN.md) and [independent method verdict](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_INDEPENDENT_REVIEW_2026-12-07/INDEPENDENT_REVIEW.md), within their preserved scopes.
+
+The completed objective is an attributed binding disposition and the smallest separate proposal for missing actual contracts/profile/caller evidence. The raw user-supplied return is not copied into the repository. Its input checksum is recorded separately from Git source pins. Private receipt locators, raw streams, private installation details and anchor values remain private. Primary has not independently inspected those underlying private records.
+
+## Repository identities and unchanged source
+
+All four working branches are **codex/assembly-shadow-r01b-h1**. Mac paths are reference identities, not observations or synchronization instructions.
+
+| Repository | Reference Mac path | Exact reference |
+| --- | --- | --- |
+| night-outlook/hybridclr_demo | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo | incoming 836b172902ac703d3f85cd8d8a758ce2f2dfcaba; current binding publication is its containing documentation-only child, identified by the external immutable handoff |
+| night-outlook/hybridclr | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr | c3c232023724cbad565b85e9b2c3beea8ce2789a |
+| night-outlook/hybridclr_unity | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity | 948c0e3b4f8891481301770115e8ba4945eea6de |
+| night-outlook/il2cpp_plus | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus | 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3 |
+
+Canonical remotes remain https://github.com/night-outlook/<repository>.git. R05 reader **1.0.3**, source **a9e0901e4675157a6bb5e19668aff215a9b8f31b**, tree **a02649b158112e78877a3b04849df0e6757ece5a**. Reader SHA-256 **921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8**; launch SHA-256 **fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076**. Package/native/build pins, generated launch, code, tests, prior evidence and Local-owned canonical records are unchanged.
+
+The method design pass at **b27158cc414092432cca149c06ea98c8178da33c** stands; no material method correction is identified. R05 source pass at **b03c3bad8f87c864298b6593f036578da3ed36e7** stands: INV-05 closed, OUT-01 preserved. This publication does not reopen either accepted review.
+
+## Received facts and precise binding result
+
+Local identified historical Codex exec_command/shell/Apple inspection tools as the observation path, and Codex Node REPL node:child_process.execFile as the outer R04 caller. The recorded recipe used shell:false, cwd /, separate Buffer outputs, empty stdin.end(), /usr/bin/env -i before Python and a 1 MiB capture setting. These are Local-attributed historical facts, not a current immutable provider/build/API binding. Shared Codex dispatch/host/session attribution is not two independent trust roots.
+
+The full requirement disposition is **9 runtime Unknown, 11 caller Unknown, and 5 caller Unsupported only by the unchanged historical recipe**. The five are CQ-03, CQ-05, CQ-06, CQ-09 and CQ-10. No complete candidate requirement is closed. Other existing API capabilities remain Unknown; this is not a finding that the whole underlying facility is incapable. Retained historical evidence remains available within its original scope even though provider retention/current-applicability guarantees are missing.
+
+The same-session deployment/admission/approval/verification/archive accounting and all five private prior anchors remain established by the prior Local return. Only the separate prior index byte length may be null; admission/approval lengths remain established. No object or anchor recollection is requested. The reported zero-operation boundary concerns this Local return, not how historical evidence was originally acquired.
+
+## Separate proposal and actual next dependency
+
+PROVIDER_EVIDENCE_PROPOSAL.md prepares **D5B-P01-PROVIDER-EVIDENCE-RESOLUTION-PROPOSAL-R01**. It identifies three missing artifact groups and their supplier roles:
+
+- PE-01: authenticated actual observer/caller identities, build/API/review contracts, admitted dependencies, retention and applicability.
+- PE-02: independently authenticated finite installation/selection/startup/import/native profile with complete representations, precedence/absences, expected roster/sizes/seals and capability basis.
+- PE-03: applicable exact-caller implementation and conformance evidence for the full reviewed supervision, capture and private-retention contract.
+
+The proposed return is one private index, at most **16,384 ASCII bytes and six existing-record references**. It can report supplied, partially supplied or unavailable from the known channel. Full existing artifacts must be accessible and authenticated; a locator alone is insufficient. No claim is made that an authoritative supplier or the artifacts are available. The provider and installation authority supply facts; they do not become new project implementation roles.
+
+Preparation authorizes no automatic provider contact. A ready-to-relay request is included for user review, without sending it or selecting a recipient/channel. The original Local evidence questionnaire is not repeated. No public API description, historical successful command, target-Python self-report or new provider-neutral wrapper can substitute for the missing actual evidence.
+
+Once supplied facts support named candidates, Primary derives exact runtime objects/operations/numeric budgets and candidate-specific synthetic source/input/effect plans using the accepted binding procedure. CandidateBound requires those plans to be concrete; future authorization and observed-result fields must remain unfilled until their events occur. A need for new observer/caller/adapter/evaluator/spool or a proven unsupported guarantee requires its own separate specific implementation/replacement proposal.
+
+## Fixed future R05 contract and stopping point
+
+The unchanged reader retains its seven direct arguments and 51,953-byte literal, cwd / and exact three-entry replacement environment. Stdin at most 4,096 bytes once plus EOF; separate 32,768+1 stdout and 4,096+1 private stderr, any stderr invalid; actual exit versus signal and direct-child reap; 300 seconds from before creation; permanent first-fault invalidation and at most 5+5 seconds cleanup from that event; a separate 8,192-byte ASCII receipt; one consumed attempt and no retry. Normal selected-record result remains VerifiedSelectedRecords / Partial / 2 with WholeR04WrapperDigestNotRecorded. Complete/0 and invalidated or uncertain outcomes are not accepted.
+
+Current state: BindingBlocked; CandidateBound false; actual runtime/caller qualification NotEstablished; reader decision NotReady. Required Local validations, commands, UI operations, fixes and output paths: **none assigned**. Do not run a probe, fixture, reader or selfcheck; read new Mac files; signal a process; write a report; install/synchronize/clean up; or publish Local results. Do not edit LOCAL_VALIDATION.md or RETURN_TO_WEB.md. Existing private objects and evidence remain preserved.
+
+Gates remain CLOSED_NO_LOCAL_EXECUTION; D5BLocalExecution/D5LocalValidation NotAuthorized; independentlyReviewedExecutableAdmission Pending; approvedEnvelopeGitBlob null; R03Accepted/H2Passed/ReadyForHumanReviewGate false; native/Unity/Player NotRun; all 18 real Player cells NoCoverage. Source-only publication is complete when its immutable remote readback matches; that does not remove the external evidence blocker.
+
+The complete previous WEB_TO_LOCAL follows unchanged as history. This prefix supersedes its pending Local Stage 1 assignment.
+
+---
+
 # Current direction - Stage 1 existing observer/caller evidence return
 
 **Next role: Local Validation, as evidence coordinator in the original session.** Request **D5B-P01-RUNTIME-CALLER-STAGE1-EVIDENCE-R01**. Independent design verdict **PassRuntimeCallerQualificationDesignOnly** at **b27158cc414092432cca149c06ea98c8178da33c** stands; no material method correction or repeated generic method review is required. R05 remains **PassPreservedRecordReaderSourceOnly** at **b03c3bad8f87c864298b6593f036578da3ed36e7**, with INV-05 closed and OUT-01 preserved. **CLOSED_NO_LOCAL_EXECUTION remains in force.**

@@ -1,3 +1,23 @@
+# Current checkpoint - Stage 1 assessed; candidate binding blocked on specific evidence
+
+**Primary received PartialExistingEvidence and records BindingBlocked. Next project owner: Primary Implementation, awaiting specific provider-contract and installation-profile evidence.** Local has completed the requested retained-evidence return. No new Local assignment or generic method rereview is issued. **Production remains CLOSED_NO_LOCAL_EXECUTION.**
+
+Read [BINDING_DISPOSITION](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CANDIDATE_BINDING_DISPOSITION_R01_2026-12-08/BINDING_DISPOSITION.md), [REQUIREMENT_DISPOSITION](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CANDIDATE_BINDING_DISPOSITION_R01_2026-12-08/REQUIREMENT_DISPOSITION.json), [PROVIDER_EVIDENCE_PROPOSAL](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CANDIDATE_BINDING_DISPOSITION_R01_2026-12-08/PROVIDER_EVIDENCE_PROPOSAL.md) and [SCOPE_STATE](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CANDIDATE_BINDING_DISPOSITION_R01_2026-12-08/SCOPE_STATE.json). This is **D5B-P01-CANDIDATE-BINDING-DISPOSITION-R01**, following the Stage 1 request at **836b172902ac703d3f85cd8d8a758ce2f2dfcaba**.
+
+Local identified the historical observer as Codex exec_command through shell/Apple inspection tools, and the historical outer caller as Codex Node REPL using node:child_process.execFile. Those are historical interfaces; immutable service/build/API, independent trust/dependency coverage, provider retention and current applicability remain unbound. Both paths share Codex dispatch, host and receipt attribution. Historical receipt agreement supplies no second independent trust root.
+
+All 25 complete candidate requirements remain open: **20 Unknown and five Unsupported only by the unchanged R04 recipe (CQ-03, CQ-05, CQ-06, CQ-09, CQ-10)**. Other underlying facility APIs remain Unknown. Useful historical evidence is retained and attributed; no private underlying receipts or raw streams were inspected or published by Primary.
+
+The separate proposal requests three concrete artifact groups: **PE-01** authenticated observer/caller contracts; **PE-02** authenticated finite installation/selection/dependency profile; **PE-03** exact-caller supervision/capture/retention evidence. It includes a ready-to-relay request and precise completion/stop rules. Preparation does not authorize provider contact, a new helper/caller, or a Mac operation. Exact artifact availability and supplier access remain external input dependencies. Public API documentation alone cannot bind the deployed service build.
+
+The design pass at **b27158cc414092432cca149c06ea98c8178da33c** and R05 source pass at **b03c3bad8f87c864298b6593f036578da3ed36e7** stand; INV-05 closed, OUT-01 preserved. Source/launch, all prior evidence and Local-owned records remain unchanged. The established private objects and five prior anchors carry forward; only the separate prior index byte length may be null.
+
+Actual runtime admission/caller qualification remain **NotEstablished / NotEstablished**; CandidateBound false; reader decision NotReady. Primary can resume concrete binding when actual authenticated artifacts are supplied. Unsupported APIs or a need for new implementation require their own specific proposal. No observation, diagnostic, fixture, reader invocation, synchronization, cleanup or Local publication follows from this publication.
+
+This publication is a documentation-only child of **836b172902ac703d3f85cd8d8a758ce2f2dfcaba**, tree **d4357ba3c9955aa96d3131bb77c2ccd93351ef8e**. PUBLICATION_CONTRACT.json declares the complete delta; the final handoff supplies its actual pushed SHA after readback. The complete previous README follows unchanged as history; this prefix supersedes its pending-Stage-1 assignment.
+
+---
+
 # Current checkpoint - qualification design passed; Stage 1 existing evidence requested
 
 **Next role: Local Validation, coordinating an existing-evidence return in the original session.** Request **D5B-P01-RUNTIME-CALLER-STAGE1-EVIDENCE-R01** prepares the actual observer/caller binding required by STAGED_PLAN stage 1. **No Mac observation, diagnostic, fixture, reader invocation or Local publication is assigned. Production remains CLOSED_NO_LOCAL_EXECUTION.**

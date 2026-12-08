@@ -1,0 +1,528 @@
+{
+  "schemaVersion": 1,
+  "kind": "PrimaryAssessmentOfUserSuppliedLocalStage1Return",
+  "requestId": "D5B-P01-CANDIDATE-BINDING-DISPOSITION-R01",
+  "localRequestId": "D5B-P01-RUNTIME-CALLER-STAGE1-EVIDENCE-R01",
+  "localReturnDisposition": "PartialExistingEvidence",
+  "primaryBindingDisposition": "BindingBlocked",
+  "inputProvenance": {
+    "kind": "UserSuppliedLocalHandoff_NotGitSource_NotIndependentPrivateEvidenceInspection",
+    "bytes": 10612,
+    "sha256": "ce0ffd52e585eaa88c2196b758b4cdca076ffe029087939d6461039565617cd9",
+    "localReturnDisposition": "PartialExistingEvidence",
+    "rawContentsPublished": false,
+    "privateAnchorValuesPresent": false
+  },
+  "counts": {
+    "total": 25,
+    "SupportedByExistingEvidence": 0,
+    "Unknown": 20,
+    "UnsupportedByUnchangedHistoricalRecipe": 5,
+    "runtimeUnknown": 9,
+    "callerUnknown": 11,
+    "candidateRequirementsClosed": 0
+  },
+  "unsupportedRecipeRequirementIds": [
+    "CQ-03",
+    "CQ-05",
+    "CQ-06",
+    "CQ-09",
+    "CQ-10"
+  ],
+  "evidenceReferenceProjections": [
+    {
+      "id": "E1",
+      "level": "S",
+      "publicProjection": "Pinned source/method/launch/result contracts. Primary separately rechecked the listed repository bytes.",
+      "limit": "Source evidence does not authenticate deployed facilities or installed runtime objects.",
+      "privateReceiptReferencePublished": false
+    },
+    {
+      "id": "E2",
+      "level": "M_Historical_LocalReported",
+      "publicProjection": "Retained signature, package, metadata and digest observations for named installation objects.",
+      "limit": "Historical point coverage; complete provider manifest, current selection and change exclusion remain unestablished.",
+      "privateReceiptReferencePublished": false
+    },
+    {
+      "id": "E3",
+      "level": "A_M_Historical_LocalReported",
+      "publicProjection": "Retained R04 verification and runtime/module-origin/child observations.",
+      "limit": "Some observations are self-reported; R04 evidence does not admit the R05 startup/import/native closure or its independent observer.",
+      "privateReceiptReferencePublished": false
+    },
+    {
+      "id": "E4",
+      "level": "A_M_Historical_LocalReported",
+      "publicProjection": "Retained Node REPL execFile recipe, submitted arguments, separate stream records and termination fields.",
+      "limit": "Historical recipe evidence; immutable provider/build/API review, complete R05 supervision/retention and current applicability remain unestablished.",
+      "privateReceiptReferencePublished": false
+    },
+    {
+      "id": "E5",
+      "level": "A_M_Historical_LocalReported",
+      "publicProjection": "Retained exclusive-write readback and archive audit supporting carried object/anchor accounting.",
+      "limit": "No new archive inspection or continuous-custody proof. Actual private records and values remain private.",
+      "privateReceiptReferencePublished": false
+    }
+  ],
+  "requirements": [
+    {
+      "id": "RA-01",
+      "subject": "Independent observer",
+      "receivedLocalLabel": "Unknown",
+      "normalizedLocalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "localReportedBasisAndGap": "E2 identifies the historical tools. Exact observer build/API, admitted dependencies, bounded identity/close semantics, private retention contract and current independent binding are missing.",
+      "evidenceReferences": [
+        "E2"
+      ],
+      "underlyingFacilityOtherApiCapability": "Unknown_NotRuledOut_NotEstablished",
+      "candidateRequirementClosed": false,
+      "missingArtifactGroups": [
+        "PE-01"
+      ],
+      "privateUnderlyingReceiptsIndependentlyInspectedByPrimary": false
+    },
+    {
+      "id": "RA-02",
+      "subject": "Installation provenance",
+      "receivedLocalLabel": "Unknown",
+      "normalizedLocalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "localReportedBasisAndGap": "E2/E3 support historical signed installation and version/build observations. No authenticated finite provider manifest binds the exact current OS/CPython build and all covered objects.",
+      "evidenceReferences": [
+        "E2",
+        "E3"
+      ],
+      "underlyingFacilityOtherApiCapability": "Unknown_NotRuledOut_NotEstablished",
+      "candidateRequirementClosed": false,
+      "missingArtifactGroups": [
+        "PE-01",
+        "PE-02"
+      ],
+      "privateUnderlyingReceiptsIndependentlyInspectedByPrimary": false
+    },
+    {
+      "id": "RA-03",
+      "subject": "Selection chain",
+      "receivedLocalLabel": "Unknown",
+      "normalizedLocalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "localReportedBasisAndGap": "E2/E3 bind historical endpoints and the selected interpreter. Complete dispatch inputs, precedence, ancestry and required absence checks are missing.",
+      "evidenceReferences": [
+        "E2",
+        "E3"
+      ],
+      "underlyingFacilityOtherApiCapability": "Unknown_NotRuledOut_NotEstablished",
+      "candidateRequirementClosed": false,
+      "missingArtifactGroups": [
+        "PE-01",
+        "PE-02"
+      ],
+      "privateUnderlyingReceiptsIndependentlyInspectedByPrimary": false
+    },
+    {
+      "id": "RA-04",
+      "subject": "Startup/import closure",
+      "receivedLocalLabel": "Unknown",
+      "normalizedLocalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "localReportedBasisAndGap": "E3 records loaded module origins for R04. The finite R05 startup/transitive import roster, including conditional, fallback, refusal and finalization paths, is missing.",
+      "evidenceReferences": [
+        "E3"
+      ],
+      "underlyingFacilityOtherApiCapability": "Unknown_NotRuledOut_NotEstablished",
+      "candidateRequirementClosed": false,
+      "missingArtifactGroups": [
+        "PE-01",
+        "PE-02"
+      ],
+      "privateUnderlyingReceiptsIndependentlyInspectedByPrimary": false
+    },
+    {
+      "id": "RA-05",
+      "subject": "Module forms",
+      "receivedLocalLabel": "Unknown",
+      "normalizedLocalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "localReportedBasisAndGap": "No authenticated roster establishes source, selectable bytecode, archive, built-in/frozen and native forms, containing objects, precedence or exclusion of earlier candidates.",
+      "evidenceReferences": [],
+      "underlyingFacilityOtherApiCapability": "Unknown_NotRuledOut_NotEstablished",
+      "candidateRequirementClosed": false,
+      "missingArtifactGroups": [
+        "PE-01",
+        "PE-02"
+      ],
+      "privateUnderlyingReceiptsIndependentlyInspectedByPrimary": false
+    },
+    {
+      "id": "RA-06",
+      "subject": "Native closure",
+      "receivedLocalLabel": "Unknown",
+      "normalizedLocalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "localReportedBasisAndGap": "E2 covers named signed objects. The complete native extension/dependency closure and loader-selection evidence are missing.",
+      "evidenceReferences": [
+        "E2"
+      ],
+      "underlyingFacilityOtherApiCapability": "Unknown_NotRuledOut_NotEstablished",
+      "candidateRequirementClosed": false,
+      "missingArtifactGroups": [
+        "PE-01",
+        "PE-02"
+      ],
+      "privateUnderlyingReceiptsIndependentlyInspectedByPrimary": false
+    },
+    {
+      "id": "RA-07",
+      "subject": "Current binding",
+      "receivedLocalLabel": "Unknown",
+      "normalizedLocalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "localReportedBasisAndGap": "E2/E3 are point observations. Current selection, identity and change-exclusion evidence is missing.",
+      "evidenceReferences": [
+        "E2",
+        "E3"
+      ],
+      "underlyingFacilityOtherApiCapability": "Unknown_NotRuledOut_NotEstablished",
+      "candidateRequirementClosed": false,
+      "missingArtifactGroups": [
+        "PE-01",
+        "PE-02"
+      ],
+      "privateUnderlyingReceiptsIndependentlyInspectedByPrimary": false
+    },
+    {
+      "id": "RA-08",
+      "subject": "Capabilities",
+      "receivedLocalLabel": "Unknown",
+      "normalizedLocalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "localReportedBasisAndGap": "E3 demonstrates some R04 filesystem/process behavior. Exact-build coverage of R05 POSIX, descriptor-relative/no-follow, timing, stdin, encoding and digest semantics is incomplete.",
+      "evidenceReferences": [
+        "E3"
+      ],
+      "underlyingFacilityOtherApiCapability": "Unknown_NotRuledOut_NotEstablished",
+      "candidateRequirementClosed": false,
+      "missingArtifactGroups": [
+        "PE-01",
+        "PE-02"
+      ],
+      "privateUnderlyingReceiptsIndependentlyInspectedByPrimary": false
+    },
+    {
+      "id": "RA-09",
+      "subject": "Finite observations",
+      "receivedLocalLabel": "Unknown",
+      "normalizedLocalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "localReportedBasisAndGap": "E2 records individual objects. No authenticated finite roster, per-object/aggregate sizes, operation ceilings or observer timing/cleanup guarantees support a bounded plan.",
+      "evidenceReferences": [
+        "E2"
+      ],
+      "underlyingFacilityOtherApiCapability": "Unknown_NotRuledOut_NotEstablished",
+      "candidateRequirementClosed": false,
+      "missingArtifactGroups": [
+        "PE-01",
+        "PE-02"
+      ],
+      "privateUnderlyingReceiptsIndependentlyInspectedByPrimary": false
+    },
+    {
+      "id": "CQ-01",
+      "subject": "Caller identity",
+      "receivedLocalLabel": "Unknown",
+      "normalizedLocalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "localReportedBasisAndGap": "E3/E4 identify the historical API. Immutable caller build, API revision, dispatch layers, independent review and current binding are missing.",
+      "evidenceReferences": [
+        "E3",
+        "E4"
+      ],
+      "underlyingFacilityOtherApiCapability": "Unknown_NotRuledOut_NotEstablished",
+      "candidateRequirementClosed": false,
+      "missingArtifactGroups": [
+        "PE-01",
+        "PE-03"
+      ],
+      "privateUnderlyingReceiptsIndependentlyInspectedByPrimary": false
+    },
+    {
+      "id": "CQ-02",
+      "subject": "Exact launch",
+      "receivedLocalLabel": "Unknown",
+      "normalizedLocalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "localReportedBasisAndGap": "E1 pins the exact R05 vector. E4 shows direct R04 transport of a larger literal through env -i. Exact seven-element R05 transport with the direct three-entry replacement environment is unproved for the candidate.",
+      "evidenceReferences": [
+        "E1",
+        "E4"
+      ],
+      "underlyingFacilityOtherApiCapability": "Unknown_NotRuledOut_NotEstablished",
+      "candidateRequirementClosed": false,
+      "missingArtifactGroups": [
+        "PE-01",
+        "PE-03"
+      ],
+      "privateUnderlyingReceiptsIndependentlyInspectedByPrimary": false
+    },
+    {
+      "id": "CQ-03",
+      "subject": "Private input",
+      "receivedLocalLabel": "Unsupported by unchanged R04 recipe",
+      "normalizedLocalStatus": "Unsupported",
+      "statusScope": "UnchangedHistoricalR04RecipeOnly",
+      "localReportedBasisAndGap": "E4 closes empty stdin. Nonempty private input, exact once-only delivery and short-write/EOF evidence are missing.",
+      "evidenceReferences": [
+        "E4"
+      ],
+      "underlyingFacilityOtherApiCapability": "Unknown_NotRuledOut_NotEstablished",
+      "candidateRequirementClosed": false,
+      "missingArtifactGroups": [
+        "PE-01",
+        "PE-03"
+      ],
+      "privateUnderlyingReceiptsIndependentlyInspectedByPrimary": false
+    },
+    {
+      "id": "CQ-04",
+      "subject": "Separate streams",
+      "receivedLocalLabel": "Unknown",
+      "normalizedLocalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "localReportedBasisAndGap": "E4 shows distinct output buffers and separate digests. Complete concurrent binary drain and explicit dual EOF under interleaving or faults are unproved.",
+      "evidenceReferences": [
+        "E4"
+      ],
+      "underlyingFacilityOtherApiCapability": "Unknown_NotRuledOut_NotEstablished",
+      "candidateRequirementClosed": false,
+      "missingArtifactGroups": [
+        "PE-01",
+        "PE-03"
+      ],
+      "privateUnderlyingReceiptsIndependentlyInspectedByPrimary": false
+    },
+    {
+      "id": "CQ-05",
+      "subject": "Stdout boundary",
+      "receivedLocalLabel": "Unsupported by unchanged R04 recipe",
+      "normalizedLocalStatus": "Unsupported",
+      "statusScope": "UnchangedHistoricalR04RecipeOnly",
+      "localReportedBasisAndGap": "E4 sets 1 MiB per stream. The 32,768-byte stdout limit and single overflow probe are absent.",
+      "evidenceReferences": [
+        "E4"
+      ],
+      "underlyingFacilityOtherApiCapability": "Unknown_NotRuledOut_NotEstablished",
+      "candidateRequirementClosed": false,
+      "missingArtifactGroups": [
+        "PE-01",
+        "PE-03"
+      ],
+      "privateUnderlyingReceiptsIndependentlyInspectedByPrimary": false
+    },
+    {
+      "id": "CQ-06",
+      "subject": "Stderr boundary",
+      "receivedLocalLabel": "Unsupported by unchanged R04 recipe",
+      "normalizedLocalStatus": "Unsupported",
+      "statusScope": "UnchangedHistoricalR04RecipeOnly",
+      "localReportedBasisAndGap": "E4 does not enforce 4,096-byte private stderr retention plus one probe or an any-stderr invalidity rule.",
+      "evidenceReferences": [
+        "E4"
+      ],
+      "underlyingFacilityOtherApiCapability": "Unknown_NotRuledOut_NotEstablished",
+      "candidateRequirementClosed": false,
+      "missingArtifactGroups": [
+        "PE-01",
+        "PE-03"
+      ],
+      "privateUnderlyingReceiptsIndependentlyInspectedByPrimary": false
+    },
+    {
+      "id": "CQ-07",
+      "subject": "Actual termination",
+      "receivedLocalLabel": "Unknown",
+      "normalizedLocalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "localReportedBasisAndGap": "E4 records numeric exit/signal fields on normal termination. Signal-case wait evidence and explicit direct-child reap are missing.",
+      "evidenceReferences": [
+        "E4"
+      ],
+      "underlyingFacilityOtherApiCapability": "Unknown_NotRuledOut_NotEstablished",
+      "candidateRequirementClosed": false,
+      "missingArtifactGroups": [
+        "PE-01",
+        "PE-03"
+      ],
+      "privateUnderlyingReceiptsIndependentlyInspectedByPrimary": false
+    },
+    {
+      "id": "CQ-08",
+      "subject": "R05 result tuple",
+      "receivedLocalLabel": "Unknown",
+      "normalizedLocalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "localReportedBasisAndGap": "E1 establishes the source tuple: VerifiedSelectedRecords / Partial / exit 2 with WholeR04WrapperDigestNotRecorded. Candidate enforcement of that tuple, actual wait binding and refusal of contradictory results are unproved.",
+      "evidenceReferences": [
+        "E1"
+      ],
+      "underlyingFacilityOtherApiCapability": "Unknown_NotRuledOut_NotEstablished",
+      "candidateRequirementClosed": false,
+      "missingArtifactGroups": [
+        "PE-01",
+        "PE-03"
+      ],
+      "privateUnderlyingReceiptsIndependentlyInspectedByPrimary": false
+    },
+    {
+      "id": "CQ-09",
+      "subject": "Creation deadline",
+      "receivedLocalLabel": "Unsupported by unchanged R04 recipe",
+      "normalizedLocalStatus": "Unsupported",
+      "statusScope": "UnchangedHistoricalR04RecipeOnly",
+      "localReportedBasisAndGap": "E4 has no pre-creation monotonic deadline or late/uncertain spawn disposition.",
+      "evidenceReferences": [
+        "E4"
+      ],
+      "underlyingFacilityOtherApiCapability": "Unknown_NotRuledOut_NotEstablished",
+      "candidateRequirementClosed": false,
+      "missingArtifactGroups": [
+        "PE-01",
+        "PE-03"
+      ],
+      "privateUnderlyingReceiptsIndependentlyInspectedByPrimary": false
+    },
+    {
+      "id": "CQ-10",
+      "subject": "Final completion deadline",
+      "receivedLocalLabel": "Unsupported by unchanged R04 recipe",
+      "normalizedLocalStatus": "Unsupported",
+      "statusScope": "UnchangedHistoricalR04RecipeOnly",
+      "localReportedBasisAndGap": "E4 does not enforce a single 300-second budget through input, both EOFs and actual reap.",
+      "evidenceReferences": [
+        "E4"
+      ],
+      "underlyingFacilityOtherApiCapability": "Unknown_NotRuledOut_NotEstablished",
+      "candidateRequirementClosed": false,
+      "missingArtifactGroups": [
+        "PE-01",
+        "PE-03"
+      ],
+      "privateUnderlyingReceiptsIndependentlyInspectedByPrimary": false
+    },
+    {
+      "id": "CQ-11",
+      "subject": "Permanent invalidity",
+      "receivedLocalLabel": "Unknown",
+      "normalizedLocalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "localReportedBasisAndGap": "No candidate evidence establishes permanent invalidation on the first timeout, overflow, interruption, capture or cleanup fault.",
+      "evidenceReferences": [],
+      "underlyingFacilityOtherApiCapability": "Unknown_NotRuledOut_NotEstablished",
+      "candidateRequirementClosed": false,
+      "missingArtifactGroups": [
+        "PE-01",
+        "PE-03"
+      ],
+      "privateUnderlyingReceiptsIndependentlyInspectedByPrimary": false
+    },
+    {
+      "id": "CQ-12",
+      "subject": "Owned cleanup",
+      "receivedLocalLabel": "Unknown",
+      "normalizedLocalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "localReportedBasisAndGap": "No independently reviewed owned handle/group and TERM/KILL semantics. R04's inner fixture cleanup does not cover the outer caller.",
+      "evidenceReferences": [],
+      "underlyingFacilityOtherApiCapability": "Unknown_NotRuledOut_NotEstablished",
+      "candidateRequirementClosed": false,
+      "missingArtifactGroups": [
+        "PE-01",
+        "PE-03"
+      ],
+      "privateUnderlyingReceiptsIndependentlyInspectedByPrimary": false
+    },
+    {
+      "id": "CQ-13",
+      "subject": "Cleanup budget",
+      "receivedLocalLabel": "Unknown",
+      "normalizedLocalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "localReportedBasisAndGap": "No evidence enforces at most five seconds TERM plus five seconds KILL/reap/drain from the first invalidation.",
+      "evidenceReferences": [],
+      "underlyingFacilityOtherApiCapability": "Unknown_NotRuledOut_NotEstablished",
+      "candidateRequirementClosed": false,
+      "missingArtifactGroups": [
+        "PE-01",
+        "PE-03"
+      ],
+      "privateUnderlyingReceiptsIndependentlyInspectedByPrimary": false
+    },
+    {
+      "id": "CQ-14",
+      "subject": "Private receipt",
+      "receivedLocalLabel": "Unknown",
+      "normalizedLocalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "localReportedBasisAndGap": "E4 retains status and digests. A separate complete 8,192-byte ASCII receipt with private raw-stream references and retention guarantees is unestablished.",
+      "evidenceReferences": [
+        "E4"
+      ],
+      "underlyingFacilityOtherApiCapability": "Unknown_NotRuledOut_NotEstablished",
+      "candidateRequirementClosed": false,
+      "missingArtifactGroups": [
+        "PE-01",
+        "PE-03"
+      ],
+      "privateUnderlyingReceiptsIndependentlyInspectedByPrimary": false
+    },
+    {
+      "id": "CQ-15",
+      "subject": "Attempt accounting",
+      "receivedLocalLabel": "Unknown",
+      "normalizedLocalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "localReportedBasisAndGap": "E4 records one invocation. Pre-creation consumption across failed/uncertain spawn or lost output and provider-wide no-retry behavior are unproved.",
+      "evidenceReferences": [
+        "E4"
+      ],
+      "underlyingFacilityOtherApiCapability": "Unknown_NotRuledOut_NotEstablished",
+      "candidateRequirementClosed": false,
+      "missingArtifactGroups": [
+        "PE-01",
+        "PE-03"
+      ],
+      "privateUnderlyingReceiptsIndependentlyInspectedByPrimary": false
+    },
+    {
+      "id": "CQ-16",
+      "subject": "Evidence level",
+      "receivedLocalLabel": "Unknown for candidate qualification",
+      "normalizedLocalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "localReportedBasisAndGap": "This return separates E1 source evidence from E2-E5 historical API/Mac evidence. Exact-candidate provider/build review, synthetic conformance and current Mac binding are missing.",
+      "evidenceReferences": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "underlyingFacilityOtherApiCapability": "Unknown_NotRuledOut_NotEstablished",
+      "candidateRequirementClosed": false,
+      "missingArtifactGroups": [
+        "PE-01",
+        "PE-02",
+        "PE-03"
+      ],
+      "privateUnderlyingReceiptsIndependentlyInspectedByPrimary": false
+    }
+  ],
+  "allHistoricalEvidenceAbsent": false,
+  "otherExistingFacilityApisProvedUnsupported": false,
+  "noExpiryRecordProvesEvidenceExpired": false,
+  "noExpiryRecordProvesCurrentApplicability": false,
+  "partialHistoricalEvidencePromotedToQualification": false,
+  "newMacObservationOrQualificationCasePerformed": false
+}

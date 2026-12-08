@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "kind": "PrimaryInertBindingAssessmentSourceAndPreservationChecks",
+  "requestId": "D5B-P01-CANDIDATE-BINDING-DISPOSITION-R01",
+  "sourceBaseCommit": "836b172902ac703d3f85cd8d8a758ce2f2dfcaba",
+  "result": "Passed",
+  "checks": [
+    {
+      "check": "All18FreshConnectorBlobBindingsMatchBytes",
+      "result": "Passed"
+    },
+    {
+      "check": "UserSuppliedHandoffChecksumAndCommunicationBound",
+      "result": "Passed",
+      "detail": "Message provenance only; no independent provider/private-receipt authentication."
+    },
+    {
+      "check": "ReceivedDispositionAndReportedNoOperationBoundary",
+      "result": "Passed"
+    },
+    {
+      "check": "FiveRetainedReferenceClassesPresentWithoutRecollection",
+      "result": "Passed"
+    },
+    {
+      "check": "All25LocalRowsMatchAcceptedRequirementIdsOnce",
+      "result": "Passed"
+    },
+    {
+      "check": "ExactFiveUnsupportedHistoricalRecipeRows",
+      "result": "Passed"
+    },
+    {
+      "check": "TwentyUnknownAndNoCandidateRequirementClosed",
+      "result": "Passed"
+    },
+    {
+      "check": "ExactLocalLabelsAndAttributedBodyProjection",
+      "result": "Passed"
+    },
+    {
+      "check": "EvidenceRangeExpandedWithoutChangingDisposition",
+      "result": "Passed"
+    },
+    {
+      "check": "AlternativeFacilityCapabilityRemainsUnknown",
+      "result": "Passed"
+    },
+    {
+      "check": "ThreeSpecificMissingArtifactGroupsCoverEveryRequirement",
+      "result": "Passed"
+    },
+    {
+      "check": "PrimaryOwnsExternalDependencyNoRepeatedLocalOrGenericReview",
+      "result": "Passed"
+    },
+    {
+      "check": "BindingBlockedAndAllQualificationStatesClosed",
+      "result": "Passed"
+    },
+    {
+      "check": "NoOutreachImplementationOrLocalEffectAuthorized",
+      "result": "Passed"
+    },
+    {
+      "check": "AcceptedMethodAndR05VerdictsRetained",
+      "result": "Passed"
+    },
+    {
+      "check": "CarriedPrivateObjectsAnchorsAndLengthExceptionUnchanged",
+      "result": "Passed"
+    },
+    {
+      "check": "FutureCallerContractAndGatesUnchanged",
+      "result": "Passed"
+    },
+    {
+      "check": "ReaderLaunchLiteralAndCanonicalArgvPinsMatch",
+      "result": "Passed"
+    },
+    {
+      "check": "ExactFutureArgvEnvironmentCwdAndPartialTuple",
+      "result": "Passed"
+    },
+    {
+      "check": "IncomingStage1CompleteDocumentationDeltaMatchesContract",
+      "result": "Passed"
+    },
+    {
+      "check": "BothCanonicalOldFilesRemainExactSuffixes",
+      "result": "Passed"
+    },
+    {
+      "check": "BothLocalOwnedRecordsMatchPriorPinsAndRemainUnstaged",
+      "result": "Passed"
+    },
+    {
+      "check": "AllFourConnectorIdentitiesPermissionsAndSmokeReadbacksMatch",
+      "result": "Passed"
+    },
+    {
+      "check": "NewMarkdownWhitespaceAndRelativeLinksValid",
+      "result": "Passed"
+    },
+    {
+      "check": "PrivateReceiptLocatorsTimestampsAndRawMessageNotPublished",
+      "result": "Passed",
+      "detail": "Targeted privacy check plus internal read-only review; no claim to have inspected private anchor values."
+    }
+  ],
+  "freshGitInputCount": 18,
+  "userSuppliedHandoffInputs": 1,
+  "qualificationFixtureExecutions": 0,
+  "readerExecutions": 0,
+  "fetchedProjectCodeExecuted": false,
+  "macReadsOrProcesses": false,
+  "localPublication": false,
+  "providerContactPerformed": false,
+  "internalReviews": [
+    {
+      "scope": "PublicIntakeAttributionPrivacyAnd25RequirementStates",
+      "result": "NoMaterialFinding",
+      "traceabilityCorrection": "CQ-16 evidence range expanded to E1-E5; assertion passed."
+    },
+    {
+      "scope": "SeparateProposalArtifactGroupsRoutingBoundariesAndStopRules",
+      "result": "NoMaterialFinding",
+      "wordingClarification": "PE-02 explicitly includes fallback closure."
+    }
+  ],
+  "limits": "Inert source-host JSON/hash/attribution/privacy/preservation checks. Underlying private Mac/provider records were not acquired or independently inspected; no runtime/caller qualification or current Mac fact is established."
+}
