@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-RUNTIME-PLAN-VALIDATOR-R01",
+  "kind": "PrimarySourceHostSyntheticUnitTestEvidence",
+  "sourceCommit": "b9296a3866ab42afdde55047d1f64278866dc161",
+  "sourceTree": "2dabc16de58a756d0fb56c56d220a8813b31af3d",
+  "soleParent": "7e34273f69775ccf162a055b99e0c73e8fdc4ad3",
+  "sourceVerifiedBy": "ImmutableGitHubConnectorFileReadbackBeforeExecution",
+  "host": {
+    "kind": "SourceHost_NotMacAdmission",
+    "pythonVersion": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "platform": "Linux",
+    "machine": "x86_64",
+    "python39GrammarChecked": true,
+    "python39RuntimeTested": false,
+    "runtimeVersionMatrixEstablished": false
+  },
+  "command": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-I",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/workspace/scratch/415190c917db/rp01_runtime_plan/exact_source/hybridclr_demo/Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1",
+      "-p",
+      "test_runtime_plan_v1.py",
+      "-v"
+    ],
+    "cwd": "/workspace/scratch/415190c917db/rp01_runtime_plan/exact_source/hybridclr_demo",
+    "stdin": "DEVNULL",
+    "environment": "InheritedSourceHostEnvironment_NotReviewedR05Environment",
+    "timeoutSeconds": 60,
+    "transport": "SourceHostPythonSubprocessRun_SeparateBytePipes",
+    "actualR05CallerQualification": false
+  },
+  "process": {
+    "returnCode": 0,
+    "normalExit": 0,
+    "signal": null,
+    "timedOut": false,
+    "directChildReaped": true,
+    "completeCapture": true,
+    "truncated": false,
+    "elapsedSeconds": 1.0016995710002448
+  },
+  "streams": {
+    "stdout": {
+      "path": "unittest.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "stderr": {
+      "path": "unittest.stderr.txt",
+      "bytes": 16638,
+      "sha256": "095792f1c475292588a8a8de72a94536b6b62f228e2fab0d646c1b74fb3338e5",
+      "gitBlob": "48ccad3c7bc8584cb6887abbcc86a72d28990beb"
+    },
+    "interpretation": "unittest progress is expected on stderr; this is not reader output or its stderr-admission rule"
+  },
+  "tests": {
+    "expectedMethods": 101,
+    "reportedTests": 101,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "result": "Passed",
+    "classes": [
+      {
+        "class": "PublicContractTests",
+        "methodCount": 9
+      },
+      {
+        "class": "ParsingTests",
+        "methodCount": 15
+      },
+      {
+        "class": "BindingAndSchemaTests",
+        "methodCount": 12
+      },
+      {
+        "class": "GraphAndRepresentationTests",
+        "methodCount": 27
+      },
+      {
+        "class": "PathDeclarationTests",
+        "methodCount": 10
+      },
+      {
+        "class": "OperationTests",
+        "methodCount": 7
+      },
+      {
+        "class": "BudgetAndNumericTests",
+        "methodCount": 15
+      },
+      {
+        "class": "SchemaCeilingTests",
+        "methodCount": 6
+      }
+    ],
+    "scope": "NewPureValidator_SyntheticInMemoryDeclarationsOnly",
+    "actualRuntimeCallerQualificationRowsClosed": 0
+  },
+  "sourceBefore": [
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1/runtime_plan_v1.py",
+      "bytes": 23528,
+      "sha256": "7debe43437098df97fb9b4bee5f8d7cad136090bae34931e1e2ade02dd0ce0b5",
+      "gitBlob": "bad94c52144ca0f1cbbc04966141ae56488d0c08"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1/test_runtime_plan_v1.py",
+      "bytes": 72962,
+      "sha256": "c3e6d5c207f17eee320cdf92983f3c82f154231f1ee67491a286664cc6618775",
+      "gitBlob": "6f7aaaeed4eea587f07e70137a3b4412bb58909c"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08/DESIGN.md",
+      "bytes": 17379,
+      "sha256": "0fa6564602cb9f9125a0feb2f7b3f79a788048e2330e52b4ae965d327e70f3a6",
+      "gitBlob": "a616f1b3694492a42037e48715c20b4c6e407b75"
+    }
+  ],
+  "sourceAfter": [
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1/runtime_plan_v1.py",
+      "bytes": 23528,
+      "sha256": "7debe43437098df97fb9b4bee5f8d7cad136090bae34931e1e2ade02dd0ce0b5",
+      "gitBlob": "bad94c52144ca0f1cbbc04966141ae56488d0c08"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1/test_runtime_plan_v1.py",
+      "bytes": 72962,
+      "sha256": "c3e6d5c207f17eee320cdf92983f3c82f154231f1ee67491a286664cc6618775",
+      "gitBlob": "6f7aaaeed4eea587f07e70137a3b4412bb58909c"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08/DESIGN.md",
+      "bytes": 17379,
+      "sha256": "0fa6564602cb9f9125a0feb2f7b3f79a788048e2330e52b4ae965d327e70f3a6",
+      "gitBlob": "a616f1b3694492a42037e48715c20b4c6e407b75"
+    }
+  ],
+  "sourceUnchanged": true,
+  "production": "CLOSED_NO_LOCAL_EXECUTION",
+  "readerInvocationAuthorized": false
+}

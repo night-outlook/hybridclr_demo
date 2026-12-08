@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-RUNTIME-PLAN-VALIDATOR-R01",
+  "sourceBase": "7e34273f69775ccf162a055b99e0c73e8fdc4ad3",
+  "sourceTree": "a36fd35fe36a0d71058114db5da2192b7f2b7b58",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "repositories": [
+    {
+      "repository": "night-outlook/hybridclr_demo",
+      "observedFullName": "night-outlook/hybridclr_demo",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "head": "7e34273f69775ccf162a055b99e0c73e8fdc4ad3",
+      "tree": "a36fd35fe36a0d71058114db5da2192b7f2b7b58",
+      "smoke": {
+        "repository": "night-outlook/hybridclr_demo",
+        "baseBranch": "codex/assembly-shadow-r01b-h1",
+        "baseCommit": "7e34273f69775ccf162a055b99e0c73e8fdc4ad3",
+        "smokeBranch": "codex/connector-smoke-runtime-plan-20261208-mxer3vbm",
+        "smokeCommit": "4e5068253d678ae34492b79b17893e1eda281123",
+        "readbackHead": "4e5068253d678ae34492b79b17893e1eda281123",
+        "result": "Passed",
+        "cleanup": "BranchRetained_DeleteRefNotExposed",
+        "acceptanceEvidence": false
+      },
+      "sourcePublicationHead": "b9296a3866ab42afdde55047d1f64278866dc161",
+      "finalEvidenceHead": "ContainingCommit_ExternalVerifiedHandoffSuppliesActualSHA"
+    },
+    {
+      "repository": "night-outlook/hybridclr",
+      "observedFullName": "night-outlook/hybridclr",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "head": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+      "tree": "49a93f813700f18e05151f0abbdb34c071c89b08",
+      "smoke": {
+        "repository": "night-outlook/hybridclr",
+        "baseBranch": "codex/assembly-shadow-r01b-h1",
+        "baseCommit": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+        "smokeBranch": "codex/connector-smoke-runtime-plan-20261208-mxer3vbm",
+        "smokeCommit": "55e5aca47fb395b86b0a23ca198ea08a6a874512",
+        "readbackHead": "55e5aca47fb395b86b0a23ca198ea08a6a874512",
+        "result": "Passed",
+        "cleanup": "BranchRetained_DeleteRefNotExposed",
+        "acceptanceEvidence": false
+      }
+    },
+    {
+      "repository": "night-outlook/hybridclr_unity",
+      "observedFullName": "night-outlook/hybridclr_unity",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "head": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "tree": "2e1d5e6e250810294914b6e32f5f21c5b1c9e5fa",
+      "smoke": {
+        "repository": "night-outlook/hybridclr_unity",
+        "baseBranch": "codex/assembly-shadow-r01b-h1",
+        "baseCommit": "948c0e3b4f8891481301770115e8ba4945eea6de",
+        "smokeBranch": "codex/connector-smoke-runtime-plan-20261208-mxer3vbm",
+        "smokeCommit": "96cfa676b92d7566046ad89cdd9f75e8896c3d8b",
+        "readbackHead": "96cfa676b92d7566046ad89cdd9f75e8896c3d8b",
+        "result": "Passed",
+        "cleanup": "BranchRetained_DeleteRefNotExposed",
+        "acceptanceEvidence": false
+      }
+    },
+    {
+      "repository": "night-outlook/il2cpp_plus",
+      "observedFullName": "night-outlook/il2cpp_plus",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "head": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+      "tree": "f9633c5087dc6754a46aef41d0f87e69c90b8b11",
+      "smoke": {
+        "repository": "night-outlook/il2cpp_plus",
+        "baseBranch": "codex/assembly-shadow-r01b-h1",
+        "baseCommit": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+        "smokeBranch": "codex/connector-smoke-runtime-plan-20261208-mxer3vbm",
+        "smokeCommit": "c6eb9db4f56ae392c9749da31eb9eb03d18e3ecf",
+        "readbackHead": "c6eb9db4f56ae392c9749da31eb9eb03d18e3ecf",
+        "result": "Passed",
+        "cleanup": "BranchRetained_DeleteRefNotExposed",
+        "acceptanceEvidence": false
+      }
+    }
+  ],
+  "kind": "ConnectorBootstrapAndSourcePublicationState",
+  "sourcePublication": "b9296a3866ab42afdde55047d1f64278866dc161",
+  "sourcePublicationTree": "2dabc16de58a756d0fb56c56d220a8813b31af3d",
+  "finalEvidenceCommit": "ContainingCommit_ExternalVerifiedHandoffSuppliesActualSHA",
+  "finalReadbackRequiredBeforeHandoff": true
+}

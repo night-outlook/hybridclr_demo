@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-RUNTIME-PLAN-VALIDATOR-R01",
+  "sourceCommit": "b9296a3866ab42afdde55047d1f64278866dc161",
+  "overall": "Passed",
+  "checks": [
+    {
+      "id": "INPUTS",
+      "result": "Passed",
+      "count": 20,
+      "scope": "FreshConnectorBlobsAndExactSourceHostCopies"
+    },
+    {
+      "id": "SOURCE_FREEZE",
+      "result": "Passed",
+      "count": 3,
+      "scope": "PublishedSourceBytesUnchangedInEvidenceStaging"
+    },
+    {
+      "id": "R05_BINDING",
+      "result": "Passed",
+      "sourceLaunchLiteralAndCanonicalArgvMatched": true,
+      "literalCompiledOrExecuted": false,
+      "readerExecuted": false
+    },
+    {
+      "id": "PRESERVED_STATE",
+      "result": "Passed",
+      "actualQualificationRowsClosed": 0,
+      "candidateBinding": "BindingBlocked",
+      "production": "CLOSED_NO_LOCAL_EXECUTION"
+    },
+    {
+      "id": "EXACT_SOURCE_REGRESSIONS",
+      "result": "Passed",
+      "methods": 101,
+      "report": "REGRESSION_EVIDENCE.json"
+    },
+    {
+      "id": "CANONICAL_PREFIXES",
+      "result": "Passed",
+      "prefixOnlyPaths": 2,
+      "localOwnedPathsInDelta": 0
+    },
+    {
+      "id": "SOURCE_ONLY_BOUNDARY",
+      "result": "PassedBySourceReview",
+      "actualProviderAdapter": "Unavailable",
+      "newEntrypoint": false,
+      "macOperations": 0,
+      "privateAnchorRead": false,
+      "localPublication": false
+    }
+  ],
+  "independentVerdict": "Pending",
+  "finalRemoteReadback": "RequiredAfterPublication_NotClaimedByThisPrepublicationRecord"
+}

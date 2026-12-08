@@ -1,3 +1,70 @@
+# Current direction - independent review of the pure runtime plan validator
+
+**Current request: D5B-P01-RUNTIME-PLAN-VALIDATOR-R01. Next role: Independently Review.** Primary has completed the pure implementation permitted by RUNTIME_ADMISSION_METHOD.md section 6 and prepared fresh exact-source evidence. Independent verdict is Pending. **No Local validation is assigned; CLOSED_NO_LOCAL_EXECUTION remains in force.**
+
+## Read order and objective
+
+Read current README and this prefix, then the new [review packet](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08):
+
+1. INDEPENDENT_REVIEW_REQUEST.md and DESIGN.md.
+2. IMPLEMENTATION_AND_EVIDENCE.md, SOURCE_IDENTITY.json and SCOPE_STATE.json.
+3. REGRESSION_CASES.json, REGRESSION_EVIDENCE.json, separate unittest.stdout.txt/unittest.stderr.txt and SOURCE_HOST_STATIC.json.
+4. SOURCE_INPUTS.json, SOURCE_CHECKS.json, INTERNAL_REVIEW.md, CANONICAL_PRESERVATION.json, REMOTE_STATE.json and PUBLICATION_CONTRACT.json.
+5. Preserved runtime/caller method and candidate-binding disposition references, within their existing scopes.
+
+The objective is **PassRuntimePlanValidatorSourceOnly** or **ReturnRequired** for the new library and exact-source evidence. This does not reopen R05 or the already passed generic qualification method. A pass returns to Primary; it supplies no Local observation or reader-launch authorization.
+
+## Repository identities and exact source
+
+All four working branches are **codex/assembly-shadow-r01b-h1**. Canonical remotes are https://github.com/night-outlook/<repository>.git. Mac paths below remain reference identities, not observations or checkout-synchronization instructions.
+
+| Repository | Reference Mac path | Exact source/reference |
+| --- | --- | --- |
+| night-outlook/hybridclr_demo | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo | source b9296a3866ab42afdde55047d1f64278866dc161; evidence is its containing documentation-only child identified by the final verified external handoff |
+| night-outlook/hybridclr | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr | c3c232023724cbad565b85e9b2c3beea8ce2789a |
+| night-outlook/hybridclr_unity | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity | 948c0e3b4f8891481301770115e8ba4945eea6de |
+| night-outlook/il2cpp_plus | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus | 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3 |
+
+Implementation source commit **b9296a3866ab42afdde55047d1f64278866dc161**, tree **2dabc16de58a756d0fb56c56d220a8813b31af3d**, sole parent **7e34273f69775ccf162a055b99e0c73e8fdc4ad3**, adds exactly `runtime_plan_v1.py`, `test_runtime_plan_v1.py` under `Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1` and this packet's DESIGN.md. The evidence child changes only the exact documentation/evidence paths in PUBLICATION_CONTRACT.json and prepends these two canonical documents. Source, package/native/build pins and all old executable artifacts remain preserved.
+
+R05 reader **1.0.3**, source a9e0901e4675157a6bb5e19668aff215a9b8f31b, tree a02649b158112e78877a3b04849df0e6757ece5a, remains unchanged. Reader SHA-256 921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8; launch SHA-256 fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076. Its source pass b03c3bad8f87c864298b6593f036578da3ed36e7 stands (INV-05 closed, OUT-01 preserved). Method design pass b27158cc414092432cca149c06ea98c8178da33c stands.
+
+## Implementation and evidence
+
+The library checks strict bounded JSON, exact profile bytes and external pin type, fixed R05 reader/launch digests, exact declared provider/installation bindings, declared closure and supported representations, lexical paths/ancestors/absences, exact canonical operations and arithmetic budgets. PythonModule names have a separate bounded dotted grammar supporting underscored imports. File acquisitions include one overflow probe each; equal-digest distinct objects remain separate. The only adapter disposition is Unavailable.
+
+Every return is fixed-key, bounded and free of input snippets/exception text. Success means only SuppliedDeclarationsOnly consistency. It leaves candidateBound, runtimeAdmitted, callerQualified and readerInvocationAuthorized false. No observer, resolver, actual caller, provider implementation, CLI or deployed integration is supplied. Actual Container verification I/O, authenticity/completeness, current state and time enforcement remain outside this library.
+
+Fresh exact-source Linux CPython 3.12.16 execution passed **101/101** methods, zero failures/errors/skips and normal exit 0, with separate complete byte streams and all three source files unchanged. Python 3.9 grammar parsing passed for the two Python files; no 3.9 runtime or 3.9–3.14 matrix is claimed. Synthetic declarations use literal independently authored expected operations/counts. These tests are not the 25 runtime/caller qualification cases and close none of those rows.
+
+The bounded independent source-host replay command is:
+
+```text
+python -I -B -m unittest discover -s Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1 -p test_runtime_plan_v1.py -v
+```
+
+Use only files fetched from the immutable implementation commit and verify SOURCE_IDENTITY first. Expected: 101 methods, OK, exit 0, fixed false gates. Capture complete separate stdout/stderr, actual exit and immutable source identity for any disagreement. No old reader/selfcheck suite needs to be executed for this isolated library review. No permissive alternative implementation or Local fix is offered. Material findings return to Primary with exact counterexamples; preserve submitted source/evidence.
+
+## Actual candidate state and protected records
+
+Candidate binding remains **BindingBlocked**, CandidateBound false; runtime admission and caller qualification NotEstablished; reader decision NotReady. PE-01 authenticated provider contracts, PE-02 authenticated finite installation/selection/dependency profile, and PE-03 exact-caller supervision/capture/retention evidence remain missing. The 25 rows remain nine runtime Unknown, eleven caller Unknown, and five Unsupported only by the unchanged R04 recipe (CQ-03/05/06/09/10). No actual capability is inferred from fabricated fixtures.
+
+The same-session deployment/admission/approval/verification/archive accounting and all five private prior anchors remain established by Local's carried report. Only the separate prior index byte length may be null. No recollection, inspection or public disclosure of those values is requested. LOCAL_VALIDATION.md and RETURN_TO_WEB.md remain byte-identical; complete prior README/WEB_TO_LOCAL bytes remain suffixes.
+
+The future R05 caller contract remains the accepted one: exact seven arguments and literal, cwd / and exact replacement environment; private stdin <=4096 plus EOF; separate complete stdout32768+1/stderr4096+1, any stderr invalid; actual exit/signal and direct-child reap; 300 seconds from precreation plus at most 5+5 seconds cleanup from first invalidation; separate private receipt8192; one attempt consumed precreation and no retry. Normal selected-record result remains VerifiedSelectedRecords / Partial / exit2 with WholeR04WrapperDigestNotRecorded. No launch specification is regenerated for this new library because it supplies no entrypoint and changes no reviewed reader bytes.
+
+## Next role, output and stopping point
+
+Independent Review inspects this new source and may replay the pure suite on a source host. Record the bounded verdict and exact evidence in a fresh independent-review history directory named in INDEPENDENT_REVIEW_REQUEST.md. Preserve the old source, records and gates. This is source-review publication, not Local validation publication.
+
+Required Mac commands, UI operations, validations, fixes and evidence outputs: **none**. No Mac read, diagnostic, fixture, process, reader invocation, signal, deployment, synchronization, cleanup, provider outreach or Local publication follows. No changes to Local-owned records are permitted. No human or later milestone gate is opened.
+
+Gates remain CLOSED_NO_LOCAL_EXECUTION; D5BLocalExecution/D5LocalValidation NotAuthorized; independentlyReviewedExecutableAdmission Pending; approvedEnvelopeGitBlob null; R03Accepted/H2Passed/ReadyForHumanReviewGate false; native/Unity/Player NotRun; all 18 real Player cells NoCoverage. The next independent source verdict ends this checkpoint; actual provider evidence remains Primary's separate dependency afterward.
+
+The entire previous WEB_TO_LOCAL follows unchanged as history. This prefix supersedes its next-owner label only for the newly completed source-review checkpoint.
+
+---
+
 # Current direction - BindingBlocked; Primary owns the specific evidence dependency
 
 **Current request: D5B-P01-CANDIDATE-BINDING-DISPOSITION-R01. Next project owner: Primary Implementation.** Local returned **PartialExistingEvidence** for the Stage 1 request and Primary has assessed it as **BindingBlocked**. The earlier request to Local is completed; it is not reissued. No new Local validation, evidence discovery or generic independent method review is assigned. **CLOSED_NO_LOCAL_EXECUTION remains in force.**
