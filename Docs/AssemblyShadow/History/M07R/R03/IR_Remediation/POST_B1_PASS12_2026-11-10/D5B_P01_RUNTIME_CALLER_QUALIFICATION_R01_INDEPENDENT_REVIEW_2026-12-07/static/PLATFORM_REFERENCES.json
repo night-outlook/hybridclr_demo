@@ -1,0 +1,63 @@
+{
+  "actualRuntimeOrMacFactsEstablished": false,
+  "purpose": "Check the published method rationale against primary documentation; not installation or current Mac evidence.",
+  "references": [
+    {
+      "checkedClaim": "Developer-tool shims and active developer selection are distinct from a pathname alone.",
+      "id": "E1",
+      "limit": "Archived mechanism documentation; no claim about this Mac or whether its python3 is a shim.",
+      "result": "Retrieved",
+      "url": "https://developer.apple.com/library/archive/technotes/tn2339/_index.html"
+    },
+    {
+      "checkedClaim": "Sealed-component validation, explicit requirements and architecture selection do not remain valid after unresolved modification.",
+      "id": "E2",
+      "limit": "Possible provider mechanism only; no API called and no installed signature authenticated.",
+      "result": "RetrievedOfficialMarkdown",
+      "url": "https://developer.apple.com/documentation/security/secstaticcodecheckvalidity(_:_:_:).md"
+    },
+    {
+      "checkedClaim": "-B prevents bytecode writes; -I/-S do not authenticate startup/dependency bytes.",
+      "id": "E3",
+      "limit": "Version-specific reference, not a tested 3.9-3.14 runtime matrix.",
+      "result": "Retrieved",
+      "url": "https://docs.python.org/3.14/using/cmdline.html"
+    },
+    {
+      "checkedClaim": "Built-in, frozen and path-based imports, plus source/bytecode/extension and archive forms, require selection-specific coverage.",
+      "id": "E4a",
+      "limit": "Exact installed build rules remain a candidate input.",
+      "result": "Retrieved",
+      "url": "https://docs.python.org/3.14/reference/import.html"
+    },
+    {
+      "checkedClaim": "Expected zip locations may be in the search path when absent; Python 3.14 changes pyvenv prefix handling relative to site.",
+      "id": "E4b",
+      "limit": "No claim that the Mac uses these exact version-specific paths.",
+      "result": "Retrieved",
+      "url": "https://docs.python.org/3.14/library/sys_path_init.html"
+    },
+    {
+      "checkedClaim": "Dynamic libraries may have their own dependent images.",
+      "id": "E5",
+      "limit": "Archived mechanism reference; exact current OS/build loader rules must come from the admitted profile.",
+      "result": "Retrieved",
+      "url": "https://developer.apple.com/library/archive/documentation/DeveloperTools/Conceptual/DynamicLibraries/100-Articles/DynamicLibraryUsageGuidelines.html"
+    },
+    {
+      "checkedClaim": "Run-path-dependent library selection follows ordered paths.",
+      "id": "E6",
+      "limit": "Archived mechanism reference, not evidence of the current installation.",
+      "result": "Retrieved",
+      "url": "https://developer.apple.com/library/archive/documentation/DeveloperTools/Conceptual/DynamicLibraries/100-Articles/RunpathDependentLibraries.html"
+    },
+    {
+      "checkedClaim": null,
+      "id": "E7",
+      "limit": "Independent review does not claim to have freshly authenticated this page body. No actual signed-system-volume state or coverage is assumed; containing-image admission still requires the separate authenticated provider/profile evidence.",
+      "result": "BodyNotRetrievedByIndependentWebRead",
+      "url": "https://support.apple.com/guide/security/signed-system-volume-security-secd698747c9/web"
+    }
+  ],
+  "schemaVersion": 1
+}

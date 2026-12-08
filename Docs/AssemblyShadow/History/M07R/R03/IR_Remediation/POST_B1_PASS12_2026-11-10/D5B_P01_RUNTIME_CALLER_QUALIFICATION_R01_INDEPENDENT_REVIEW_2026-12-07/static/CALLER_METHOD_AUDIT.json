@@ -1,0 +1,84 @@
+{
+  "reviewedH": "9ec18ac9503249047291d1e5248dc9d94769aaa7",
+  "basis": "Inert JSON/AST/byte inspection of GitHub Connector originals; no fetched source/literal evaluated or executed",
+  "readerPin": {
+    "bytes": 156028,
+    "sha256": "921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8",
+    "gitBlob": "fd28e4eacd3aa8548786c9594b7b34e2bb729265"
+  },
+  "literalPin": {
+    "bytes": 51953,
+    "sha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc",
+    "gitBlob": "514be1301e5dcd8bee5401401ff78fcdf795e466"
+  },
+  "canonicalArgvPin": {
+    "bytes": 52168,
+    "sha256": "7250ef9c11a1afe36042e5f474d757fba9a14565c8e109838571ecc49e69bde2",
+    "gitBlob": "f57572723bdf0dfbb53f1432cd3f2e1c01ee3790"
+  },
+  "launchArgvMatches": true,
+  "launchEnvironmentCwdMatches": true,
+  "R04InlineSourceMatchesBothCommandVectors": true,
+  "R04InlineSourcePin": {
+    "bytes": 54069,
+    "sha256": "de1ff0932dbc70cdad7f6f1b0ff9ffd15f41bec86aae57d072bf8b0d7baa8cda",
+    "gitBlob": "2a57d9fc4a28a4b78181b96b542badf1b365112a"
+  },
+  "R04OuterStreamBytesEach": 1048576,
+  "R04OuterStdin": "closed/EOF",
+  "R04InnerFixtureStdin": [
+    "DEVNULL (EOF)"
+  ],
+  "R04InnerFixtureStreamBytes": [
+    256
+  ],
+  "R04InnerFixtureCleanupSeconds": [
+    5
+  ],
+  "R04InnerFixtureCommandSeconds": [
+    0.25,
+    5.0
+  ],
+  "R04ChildProbeStreamBytesEach": 16384,
+  "R04ChildProbeCommandSeconds": 5,
+  "readerSourceSymbols": {
+    "rc_read_anchor_stdin": {
+      "line": 2567,
+      "endLine": 2588
+    },
+    "rc_runtime_preflight": {
+      "line": 2591,
+      "endLine": 2598
+    },
+    "rc_reconcile_records": {
+      "line": 2487,
+      "endLine": 2554
+    },
+    "main": {
+      "line": 2617,
+      "endLine": 2646
+    },
+    "id_project_identity": {
+      "line": 2254,
+      "endLine": 2295
+    }
+  },
+  "literalTransportFunctionLines": {
+    "_source_failure": {
+      "line": 8,
+      "endLine": 24
+    },
+    "_source_main": {
+      "line": 25,
+      "endLine": 40
+    },
+    "_source_status": {
+      "line": 41,
+      "endLine": 47
+    }
+  },
+  "actualCallerAuthenticated": false,
+  "actualMacObservationPerformed": false,
+  "projectExecutionPerformed": false,
+  "materialFindings": []
+}
