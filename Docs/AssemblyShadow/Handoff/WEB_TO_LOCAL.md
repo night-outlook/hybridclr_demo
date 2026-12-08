@@ -1,3 +1,55 @@
+# Current direction - Stage 1 existing observer/caller evidence return
+
+**Next role: Local Validation, as evidence coordinator in the original session.** Request **D5B-P01-RUNTIME-CALLER-STAGE1-EVIDENCE-R01**. Independent design verdict **PassRuntimeCallerQualificationDesignOnly** at **b27158cc414092432cca149c06ea98c8178da33c** stands; no material method correction or repeated generic method review is required. R05 remains **PassPreservedRecordReaderSourceOnly** at **b03c3bad8f87c864298b6593f036578da3ed36e7**, with INV-05 closed and OUT-01 preserved. **CLOSED_NO_LOCAL_EXECUTION remains in force.**
+
+## Objective and read order
+
+Provide the existing actual observer/caller identities, immutable builds, API contracts, independent provider/review evidence and installation-profile references needed for Primary to bind concrete plans. This is an evidence-only return, not a validation command assignment.
+
+Read current README and this prefix, then:
+
+1. [STAGE1_REQUEST](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_STAGE1_EVIDENCE_R01_2026-12-08/STAGE1_REQUEST.md) and [SCOPE](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_STAGE1_EVIDENCE_R01_2026-12-08/SCOPE.json).
+2. [STAGE1_RETURN.template](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_STAGE1_EVIDENCE_R01_2026-12-08/STAGE1_RETURN.template.json) and [CANDIDATE_PLAN_BINDING](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_STAGE1_EVIDENCE_R01_2026-12-08/CANDIDATE_PLAN_BINDING.md).
+3. Accepted [independent report](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_INDEPENDENT_REVIEW_2026-12-07/INDEPENDENT_REVIEW.md) and [independent evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_INDEPENDENT_REVIEW_2026-12-07/INDEPENDENT_EVIDENCE.json).
+4. The accepted [STAGED_PLAN](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_2026-12-07/STAGED_PLAN.md), RUNTIME_ADMISSION_METHOD.md, CALLER_QUALIFICATION_METHOD.md, FACILITY_BINDING.template.json and REVIEW_CASES.json in that qualification directory. Their historical next-review labels are superseded by this prefix and the passed verdict; their methods and boundaries remain unchanged.
+
+## Repository identities and preserved pins
+
+All four working branches are **codex/assembly-shadow-r01b-h1**. Mac paths below are reference identities, not physical checkout observations or instructions to read/synchronize them.
+
+| Repository | Reference Mac path | Exact reference |
+| --- | --- | --- |
+| night-outlook/hybridclr_demo | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo | incoming b27158cc414092432cca149c06ea98c8178da33c; current request is its containing documentation-only child, identified by the final immutable handoff |
+| night-outlook/hybridclr | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr | c3c232023724cbad565b85e9b2c3beea8ce2789a |
+| night-outlook/hybridclr_unity | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity | 948c0e3b4f8891481301770115e8ba4945eea6de |
+| night-outlook/il2cpp_plus | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus | 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3 |
+
+Canonical remotes remain https://github.com/night-outlook/<repository>.git. Source reader **1.0.3**, commit **a9e0901e4675157a6bb5e19668aff215a9b8f31b**, tree **a02649b158112e78877a3b04849df0e6757ece5a**. Reader SHA-256 **921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8**; launch SHA-256 **fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076**. Package/native/build pins, code, generated launch, tests and all prior evidence remain unchanged. SOURCE_INPUTS.json and CANONICAL_PRESERVATION.json bind this publication's source copies and preservation checks.
+
+## Required existing evidence and allowed activity
+
+Local coordinates one already-existing evidence return through the original admitted channel. Identify runtimeObserver and outerCaller separately, including exact facility/provider/build/API, authenticated source/review or managed-provider contract, admitted evaluator dependencies, original-session applicability and retention. If both roles share infrastructure, state their common trust dependency. Supply existing authenticated installation/launcher/startup/import/native-selection evidence and map all nine RA and sixteen CQ rows to supported evidence, unsupported capability or an explicit unknown.
+
+Return at most **32,768 ASCII bytes** and **16 references to existing evidence**. The private template is a response form, not a Mac file to create or an input to the R05 reader. Source/provider, synthetic-host, actual-API and current-Mac evidence remain distinct. A complete form does not qualify the facilities. If information is not already available through the admitted channel, report the precise gap; do not acquire it with a new Mac read or probe. Provider outreach is not assigned.
+
+The later caller contract remains fixed: exact direct seven-element argv and 51,953-byte literal; cwd /; replacement environment LANG=C, LC_ALL=C, PATH=/usr/bin:/bin:/usr/sbin:/sbin; stdin at most 4,096 bytes plus EOF; separate complete 32,768+1 stdout and 4,096+1 private stderr, any stderr invalid; actual exit versus signal and direct-child reap; 300 seconds from before creation and at most 5+5 cleanup from the first invalidation; separate 8,192-byte ASCII receipt; one attempt and no retry. Normal R05 result remains VerifiedSelectedRecords / Partial / 2 with WholeR04WrapperDigestNotRecorded. These are evidence requirements for a future decision, not a launch assignment.
+
+## Existing objects, expected return and stop
+
+Carry forward the established same-session deployment/admission/approval/verification/archive and all five private prior anchors. Only the separate prior index byte length may be null; admission/approval lengths remain established. Do not reread or publish those values. Primary's provenance is the carried Local report, not a fresh private-value inspection. Existing deployment, admission, approval, verification and archive paths remain untouched.
+
+Return **EvidenceReadyForPrimaryBinding**, **PartialExistingEvidence**, or **BlockedExistingEvidence**, with attribution and exact gaps. EvidenceReadyForPrimaryBinding means only that the actual inputs are available for Primary's assessment. Current candidate plans remain NotBound_AwaitingStage1Evidence until Primary binds the actual evidence and complete finite plans. Current runtime/caller qualification remains NotEstablished; reader decision NotReady.
+
+Required Mac validations/commands/UI operations: **none**. Permitted Local fixes: **none**. No Mac observation, process, diagnostic, fixture, reader invocation, signal, file write, report directory, cleanup, synchronization or Local publication is authorized. Do not update LOCAL_VALIDATION.md or RETURN_TO_WEB.md. Return privately in the original session for relay to Primary; this task-specific boundary overrides generic instructions to publish Local validation results.
+
+Primary next binds the actual runtime observation and caller integration plans with named objects/APIs, exact evidence, numeric budgets and future synthetic effects. Missing capabilities remain gaps or require a separate implementation scope; no new adapter/wrapper is supplied here. Even CandidateBound supplies no observation authority. Runtime admission precedes target-Python diagnostics; actual caller qualification and a separate concrete R05 decision remain later stages.
+
+Gates remain: CLOSED_NO_LOCAL_EXECUTION; D5BLocalExecution/D5LocalValidation NotAuthorized; independentlyReviewedExecutableAdmission Pending; approvedEnvelopeGitBlob null; R03Accepted/H2Passed/ReadyForHumanReviewGate false; native/Unity/Player NotRun; 18 real Player cells NoCoverage.
+
+The complete previous WEB_TO_LOCAL follows unchanged as history. This prefix defines the current assignment.
+
+---
+
 # Current direction - separate runtime/caller method review; Local execution closed
 
 **Next role: Independent Source Review.** Request **D5B-P01-RUNTIME-CALLER-QUALIFICATION-R01** reviews the new runtime-admission and outer-caller qualification method/profile. It assigns no Local read, process, fixture, signal, write or publication. Production remains **CLOSED_NO_LOCAL_EXECUTION**.

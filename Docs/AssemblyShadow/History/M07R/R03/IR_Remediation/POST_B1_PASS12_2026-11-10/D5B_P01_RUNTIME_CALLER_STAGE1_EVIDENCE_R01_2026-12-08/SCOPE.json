@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "kind": "Stage1ExistingEvidenceRequest_NotObservationAuthority",
+  "requestId": "D5B-P01-RUNTIME-CALLER-STAGE1-EVIDENCE-R01",
+  "date": "2026-12-08",
+  "timezone": "America/Los_Angeles",
+  "sourceBaseCommit": "b27158cc414092432cca149c06ea98c8178da33c",
+  "sourceBaseTree": "e1b3e8a2ec68e849c63d0097977713925bf2a2b3",
+  "acceptedDesign": {
+    "publication": "9ec18ac9503249047291d1e5248dc9d94769aaa7",
+    "independentVerdictCommit": "b27158cc414092432cca149c06ea98c8178da33c",
+    "verdict": "PassRuntimeCallerQualificationDesignOnly",
+    "materialMethodCorrectionsRequired": false
+  },
+  "assignment": {
+    "stage": 1,
+    "nextRole": "LocalValidation_ExistingEvidenceCoordinatorInOriginalSession",
+    "returnRole": "PrimaryImplementation",
+    "actualCandidatePlans": "NotBound_AwaitingStage1Evidence",
+    "genericMethodRereviewAssigned": false,
+    "wholeR05ReviewReopened": false
+  },
+  "acceptedReader": {
+    "version": "1.0.3",
+    "requestId": "D5B-P01-RECONCILIATION-READER-R05",
+    "sourceCommit": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+    "sourceTree": "a02649b158112e78877a3b04849df0e6757ece5a",
+    "independentVerdictCommit": "b03c3bad8f87c864298b6593f036578da3ed36e7",
+    "verdict": "PassPreservedRecordReaderSourceOnly",
+    "INV05": "Closed_SourceOnly",
+    "OUT01": "Closed_PreservedWithinExistingFiniteBoundary",
+    "sourcePath": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/p01_reconcile_v1.py",
+    "sourcePin": {
+      "bytes": 156028,
+      "sha256": "921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8",
+      "gitBlob": "fd28e4eacd3aa8548786c9594b7b34e2bb729265"
+    },
+    "launchPath": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/LAUNCH_SPEC.json",
+    "launchPin": {
+      "bytes": 54191,
+      "sha256": "fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076",
+      "gitBlob": "c7b576d78162ac99b6f5e8d4da4fbe5984afca68"
+    },
+    "literalArgumentPin": {
+      "bytes": 51953,
+      "sha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc",
+      "gitBlob": "514be1301e5dcd8bee5401401ff78fcdf795e466"
+    },
+    "canonicalArgvPin": {
+      "bytes": 52168,
+      "sha256": "7250ef9c11a1afe36042e5f474d757fba9a14565c8e109838571ecc49e69bde2",
+      "gitBlob": "f57572723bdf0dfbb53f1432cd3f2e1c01ee3790"
+    },
+    "canonicalArgvEncoding": "JSON ensure_ascii=true sort_keys=true separators=(comma,colon) followed by LF; UTF-8/ASCII",
+    "argumentCount": 7,
+    "prefixArguments": [
+      "/usr/bin/python3",
+      "-I",
+      "-S",
+      "-B",
+      "-c"
+    ],
+    "finalArgument": "--anchors-stdin",
+    "literalArgumentSource": "Unchanged launchPath argv[5]; never reconstruct as a shell command",
+    "environment": {
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/usr/bin:/bin:/usr/sbin:/sbin"
+    },
+    "cwd": "/",
+    "sourceEffects": {
+      "applicationWrites": 0,
+      "captureReplay": false,
+      "childProcesses": 0,
+      "deploymentChanges": false,
+      "network": false,
+      "newPythonProcess": 1,
+      "optionalSelfcheckRead": false,
+      "repositorySync": false
+    }
+  },
+  "futureCallerContractOnly": {
+    "document": "CALLER_QUALIFICATION_METHOD.md",
+    "actualOuterCallerIdentityApiReviewAndCurrentBindingRequired": true,
+    "r04InlineProcedureIsOuterCaller": false,
+    "newCallerImplementationProvided": false,
+    "newWrapperOrHelperProvided": false,
+    "qualifierRequiresRealProviderSemantics": true,
+    "syntheticTestsAuthenticateProvider": false,
+    "stdinMaximumBytes": 4096,
+    "stdinEofRequired": true,
+    "limits": {
+      "proposedNotExistingReaderGuarantees": true,
+      "totalProcessDeadlineSeconds": 300,
+      "deadlineStarts": "ImmediatelyBeforeProcessCreation",
+      "includes": [
+        "spawn",
+        "startupImports",
+        "stdinAndEof",
+        "archiveRead",
+        "stdoutAndStderrDrain",
+        "directChildTerminationAndReap"
+      ],
+      "cleanupAdditionalSeconds": 10,
+      "termGraceSeconds": 5,
+      "killReapDrainSeconds": 5,
+      "kernelCallPreemptionOrDescendantExtinctionGuaranteed": false,
+      "stdoutBytesMaximum": 32768,
+      "stdoutOverflowProbeBytes": 1,
+      "stderrPrivateBytesMaximum": 4096,
+      "stderrOverflowProbeBytes": 1,
+      "anyStderrRefusesProjectionAdmission": true,
+      "privateCallerReceiptAsciiBytesMaximum": 8192,
+      "receiptIsSeparateFromReaderStdout": true,
+      "separateConcurrentRawStreamCapture": true,
+      "bothEofAndReapedDirectChildRequired": true,
+      "anyTimeoutOverflowInterruptionOrUncertainCleanupInvalidatesAttempt": true,
+      "automaticRetry": false
+    },
+    "expectedNormalReaderResult": {
+      "readerResult": "VerifiedSelectedRecords",
+      "result": "Partial",
+      "exitCode": 2,
+      "mandatoryGap": "WholeR04WrapperDigestNotRecorded",
+      "completeExitZeroAccepted": false
+    },
+    "readerMayBeFirstCallerQualificationTrial": false,
+    "candidateSpecificFixturePlanRequired": true,
+    "diagnosticTargetPythonBeforeRuntimeAdmission": false
+  },
+  "carriedEstablishedEvidence": {
+    "sourceAndLaunch": "Matched_LocalReportAndPrimaryImmutableSourceCheck",
+    "sameSessionExistingObjects": "EstablishedByLocalPrivateEvidenceReport",
+    "mandatoryPriorAnchors": {
+      "indexSha256": "EstablishedByLocalPrivateEvidenceReport",
+      "admissionSha256": "EstablishedByLocalPrivateEvidenceReport",
+      "approvalSha256": "EstablishedByLocalPrivateEvidenceReport",
+      "originalCount": "EstablishedByLocalPrivateEvidenceReport",
+      "archiveTotalBytes": "EstablishedByLocalPrivateEvidenceReport"
+    },
+    "privateAnchorValuesIncluded": false,
+    "separatePriorByteLengths": {
+      "index": "Unavailable_NullPermitted",
+      "admission": "EstablishedByLocalPrivateEvidenceReport",
+      "approval": "EstablishedByLocalPrivateEvidenceReport"
+    },
+    "privateValuesIndependentlyInspectedByPrimary": false,
+    "freshMacObservationClaimed": false
+  },
+  "allowedChannel": "ExistingAdmittedEvidenceChannel_AlreadyAvailableProviderSourceReviewAndRetainedRecords",
+  "limits": {
+    "returnSummaryAsciiBytesMaximum": 32768,
+    "subjectRolesMaximum": 2,
+    "existingEvidenceReferencesMaximum": 16,
+    "newMacFileReads": 0,
+    "newMacProcesses": 0,
+    "signals": 0,
+    "newMacWrites": 0,
+    "diagnostics": 0,
+    "fixtureExecutions": 0,
+    "readerAttempts": 0,
+    "localPublication": false,
+    "automaticProviderOutreach": false,
+    "newProviderProbe": false,
+    "sourceScraping": false,
+    "checkoutSynchronization": false,
+    "cleanupOrReplacement": false
+  },
+  "returnDispositions": [
+    "EvidenceReadyForPrimaryBinding",
+    "PartialExistingEvidence",
+    "BlockedExistingEvidence"
+  ],
+  "requirementDispositions": [
+    "SupportedByExistingEvidence",
+    "Unsupported",
+    "Unknown"
+  ],
+  "plannedRequirementIds": [
+    "RA-01",
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-05",
+    "RA-06",
+    "RA-07",
+    "RA-08",
+    "RA-09",
+    "CQ-01",
+    "CQ-02",
+    "CQ-03",
+    "CQ-04",
+    "CQ-05",
+    "CQ-06",
+    "CQ-07",
+    "CQ-08",
+    "CQ-09",
+    "CQ-10",
+    "CQ-11",
+    "CQ-12",
+    "CQ-13",
+    "CQ-14",
+    "CQ-15",
+    "CQ-16"
+  ],
+  "qualificationCasesExecutedByThisRequest": 0,
+  "actualRuntimeAdmission": "NotEstablished",
+  "actualCallerQualification": "NotEstablished",
+  "readerScopeDecision": "NotReady",
+  "candidateBoundImpliesObservationAuthority": false,
+  "publicTemplateIsReaderInput": false,
+  "localOwnedRecordsMayBeChanged": false,
+  "privateAnchorsMayBeRecollectedOrPublished": false,
+  "gates": {
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "D5BLocalExecution": "NotAuthorized",
+    "D5LocalValidation": "NotAuthorized",
+    "independentlyReviewedExecutableAdmission": "Pending",
+    "approvedEnvelopeGitBlob": null,
+    "R03Accepted": false,
+    "H2Passed": false,
+    "ReadyForHumanReviewGate": false,
+    "nativeUnityPlayer": "NotRun",
+    "realPlayerCellsNoCoverage": 18
+  }
+}

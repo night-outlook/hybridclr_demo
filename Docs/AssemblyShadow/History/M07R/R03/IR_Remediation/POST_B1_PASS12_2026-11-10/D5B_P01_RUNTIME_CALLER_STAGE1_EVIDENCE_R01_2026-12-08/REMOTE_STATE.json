@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "kind": "SourceTaskConnectorBootstrap_NotMacObservation",
+  "requestId": "D5B-P01-RUNTIME-CALLER-STAGE1-EVIDENCE-R01",
+  "sourceBaseCommit": "b27158cc414092432cca149c06ea98c8178da33c",
+  "sourceBaseTree": "e1b3e8a2ec68e849c63d0097977713925bf2a2b3",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "repositories": [
+    {
+      "repository": "night-outlook/hybridclr_demo",
+      "observedFullName": "night-outlook/hybridclr_demo",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "head": "b27158cc414092432cca149c06ea98c8178da33c",
+      "tree": "e1b3e8a2ec68e849c63d0097977713925bf2a2b3",
+      "smoke": {
+        "repository": "night-outlook/hybridclr_demo",
+        "baseBranch": "codex/assembly-shadow-r01b-h1",
+        "baseCommit": "b27158cc414092432cca149c06ea98c8178da33c",
+        "smokeBranch": "codex/connector-smoke-stage1-20261208-mxegf6bm",
+        "smokeCommit": "5d246431bc87b6d626d0db6b1ad8722bbc8037f8",
+        "readbackHead": "5d246431bc87b6d626d0db6b1ad8722bbc8037f8",
+        "result": "Passed",
+        "cleanup": "BranchRetained_DeleteRefNotExposedByConnector",
+        "acceptanceEvidence": false
+      }
+    },
+    {
+      "repository": "night-outlook/hybridclr",
+      "observedFullName": "night-outlook/hybridclr",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "head": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+      "tree": "49a93f813700f18e05151f0abbdb34c071c89b08",
+      "smoke": {
+        "repository": "night-outlook/hybridclr",
+        "baseBranch": "codex/assembly-shadow-r01b-h1",
+        "baseCommit": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+        "smokeBranch": "codex/connector-smoke-stage1-20261208-mxegf6bm",
+        "smokeCommit": "8b97463791b34dadc306c0d05a22b7fbcc7fb246",
+        "readbackHead": "8b97463791b34dadc306c0d05a22b7fbcc7fb246",
+        "result": "Passed",
+        "cleanup": "BranchRetained_DeleteRefNotExposedByConnector",
+        "acceptanceEvidence": false
+      }
+    },
+    {
+      "repository": "night-outlook/hybridclr_unity",
+      "observedFullName": "night-outlook/hybridclr_unity",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "head": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "tree": "2e1d5e6e250810294914b6e32f5f21c5b1c9e5fa",
+      "smoke": {
+        "repository": "night-outlook/hybridclr_unity",
+        "baseBranch": "codex/assembly-shadow-r01b-h1",
+        "baseCommit": "948c0e3b4f8891481301770115e8ba4945eea6de",
+        "smokeBranch": "codex/connector-smoke-stage1-20261208-mxegf6bm",
+        "smokeCommit": "28a86d0de67da295d9c59d34d24c03b0c73b1a0e",
+        "readbackHead": "28a86d0de67da295d9c59d34d24c03b0c73b1a0e",
+        "result": "Passed",
+        "cleanup": "BranchRetained_DeleteRefNotExposedByConnector",
+        "acceptanceEvidence": false
+      }
+    },
+    {
+      "repository": "night-outlook/il2cpp_plus",
+      "observedFullName": "night-outlook/il2cpp_plus",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "head": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+      "tree": "f9633c5087dc6754a46aef41d0f87e69c90b8b11",
+      "smoke": {
+        "repository": "night-outlook/il2cpp_plus",
+        "baseBranch": "codex/assembly-shadow-r01b-h1",
+        "baseCommit": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+        "smokeBranch": "codex/connector-smoke-stage1-20261208-mxegf6bm",
+        "smokeCommit": "baca40989cc9c6c3d6ad08549ceb2089bfaa4408",
+        "readbackHead": "baca40989cc9c6c3d6ad08549ceb2089bfaa4408",
+        "result": "Passed",
+        "cleanup": "BranchRetained_DeleteRefNotExposedByConnector",
+        "acceptanceEvidence": false
+      }
+    }
+  ],
+  "smokeBranchesRetainedBecauseDeleteRefNotExposed": true,
+  "smokeIsProductOrRuntimeAcceptanceEvidence": false,
+  "macCheckoutStateObserved": false,
+  "finalPublicationCommitAndHeads": "SuppliedByImmutableRemoteReadbackInExternalHandoff",
+  "formalPublicationDeltaOnlyInHybridclrDemo": true
+}

@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "kind": "PrimaryInertStage1SourceAndPreservationChecks",
+  "requestId": "D5B-P01-RUNTIME-CALLER-STAGE1-EVIDENCE-R01",
+  "sourceBaseCommit": "b27158cc414092432cca149c06ea98c8178da33c",
+  "result": "Passed",
+  "checks": [
+    {
+      "check": "All16FreshConnectorBlobBindingsMatchSourceHostBytes",
+      "result": "Passed"
+    },
+    {
+      "check": "AcceptedIndependentVerdictHasNoMaterialCorrection",
+      "result": "Passed"
+    },
+    {
+      "check": "IndependentVerdictBindsAcceptedMethodPublication",
+      "result": "Passed"
+    },
+    {
+      "check": "IncomingReviewPublicationAddsOnlyIts16ReviewFiles",
+      "result": "Passed"
+    },
+    {
+      "check": "InheritedReviewedReaderContractIsExactProfileCopy",
+      "result": "Passed",
+      "detail": "OUT01 label is inherited verbatim from accepted QUALIFICATION_PROFILE.json; no new closure is asserted."
+    },
+    {
+      "check": "ReaderAndLaunchByteSha256BlobPinsPreserved",
+      "result": "Passed"
+    },
+    {
+      "check": "UnchangedLiteralAndCanonicalArgvPins",
+      "result": "Passed"
+    },
+    {
+      "check": "ExactSevenArgumentsEnvironmentAndCwd",
+      "result": "Passed"
+    },
+    {
+      "check": "FutureCallerContractCopiedWithoutModification",
+      "result": "Passed"
+    },
+    {
+      "check": "CarriedPrivateEvidenceAndLengthExceptionPreserved",
+      "result": "Passed"
+    },
+    {
+      "check": "All25ReviewedRequirementIdsMappedOnce",
+      "result": "Passed"
+    },
+    {
+      "check": "NoCaseExecutionOrQualificationClaim",
+      "result": "Passed"
+    },
+    {
+      "check": "ActualSubjectsRemainUnbound",
+      "result": "Passed"
+    },
+    {
+      "check": "ExplicitZeroLocalOperationAndPublicationScope",
+      "result": "Passed"
+    },
+    {
+      "check": "PublicReturnTemplateBoundedAndContainsNoActualEvidence",
+      "result": "Passed"
+    },
+    {
+      "check": "AllGatesPreserved",
+      "result": "Passed"
+    },
+    {
+      "check": "FullCanonicalOriginalsRemainExactSuffixes",
+      "result": "Passed"
+    },
+    {
+      "check": "BothLocalOwnedRecordsMatchAcceptedPinsAndAreUnstaged",
+      "result": "Passed"
+    },
+    {
+      "check": "AllFourConnectorSmokeCommitsReadBackExactly",
+      "result": "Passed"
+    },
+    {
+      "check": "NewMarkdownLinksResolveAndNewBytesHaveCleanWhitespace",
+      "result": "Passed"
+    }
+  ],
+  "freshInputCount": 16,
+  "qualificationFixtureExecutions": 0,
+  "readerExecutions": 0,
+  "fetchedProjectCodeExecuted": false,
+  "macReadsOrProcesses": false,
+  "localPublication": false,
+  "priorIndependentCheckReport": {
+    "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_INDEPENDENT_REVIEW_2026-12-07/static/RECONCILIATION.json",
+    "checkCount": 203,
+    "failedChecks": 0,
+    "attribution": "ReadAsPublishedIndependentEvidence_NotRerunHere"
+  },
+  "internalConsistencyReview": {
+    "scope": "FourNewArtifactsAndCurrentPrefixes_ExistingEvidenceStage1Only",
+    "result": "NoMaterialInconsistencyRemains",
+    "methodReviewReopened": false,
+    "observationResolved": "OUT01 is an exact inherited accepted-profile label; prose continues to say OUT-01 preserved."
+  },
+  "limits": "Inert JSON/hash/contract/preservation analysis on source-host copies; no runtime/caller qualification or current Mac facts established."
+}

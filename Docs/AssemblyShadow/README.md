@@ -1,3 +1,21 @@
+# Current checkpoint - qualification design passed; Stage 1 existing evidence requested
+
+**Next role: Local Validation, coordinating an existing-evidence return in the original session.** Request **D5B-P01-RUNTIME-CALLER-STAGE1-EVIDENCE-R01** prepares the actual observer/caller binding required by STAGED_PLAN stage 1. **No Mac observation, diagnostic, fixture, reader invocation or Local publication is assigned. Production remains CLOSED_NO_LOCAL_EXECUTION.**
+
+Independent review **b27158cc414092432cca149c06ea98c8178da33c** returned **PassRuntimeCallerQualificationDesignOnly**, with no material method correction, for publication **9ec18ac9503249047291d1e5248dc9d94769aaa7**. The accepted methods stand. R05 remains **PassPreservedRecordReaderSourceOnly** at **b03c3bad8f87c864298b6593f036578da3ed36e7**: INV-05 closed; OUT-01 preserved. This request does not commission another generic method or whole-reader review.
+
+Read the [Stage 1 request](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_STAGE1_EVIDENCE_R01_2026-12-08/STAGE1_REQUEST.md), [private return template](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_STAGE1_EVIDENCE_R01_2026-12-08/STAGE1_RETURN.template.json), [scope and fixed pins](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_STAGE1_EVIDENCE_R01_2026-12-08/SCOPE.json), and [Primary binding procedure](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_STAGE1_EVIDENCE_R01_2026-12-08/CANDIDATE_PLAN_BINDING.md). The [independent report](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_INDEPENDENT_REVIEW_2026-12-07/INDEPENDENT_REVIEW.md) and prior [staged plan](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_2026-12-07/STAGED_PLAN.md) supply the accepted basis.
+
+Local should identify the two existing subject roles, exact builds/APIs, independently authenticated provider/review evidence, retained-session applicability, and existing installation/closure evidence through the already admitted channel. Return one private summary of at most 32,768 ASCII bytes with at most 16 existing evidence references and explicit supported/unsupported/unknown coverage. If a fact requires a new Mac read or operation, return the gap. Existing Mac files are not implicitly readable under this scope. No automatic provider outreach, new helper, checkout synchronization or evidence recollection follows.
+
+Primary then binds actual candidate-specific finite plans. The current plans are **NotBound_AwaitingStage1Evidence**; actual runtime admission/caller qualification remain **NotEstablished / NotEstablished**, and the reader decision remains **NotReady**. Concrete candidate identities, rosters, APIs and numeric budgets cannot be invented before that return.
+
+The already-established same-session objects and all five private prior anchors carry forward. Only the separate prior index byte length may be null; admission/approval lengths remain established. Reader 1.0.3, exact launch, package/native/build pins, prior evidence and Local-owned records are preserved. Return privately; do not edit LOCAL_VALIDATION.md or RETURN_TO_WEB.md in this evidence-only scope.
+
+The current publication is a documentation-only child of **b27158cc414092432cca149c06ea98c8178da33c**, tree **e1b3e8a2ec68e849c63d0097977713925bf2a2b3**. PUBLICATION_CONTRACT.json declares its complete delta; the external handoff supplies the final pushed SHA after readback. The complete previous README follows unchanged as history.
+
+---
+
 # Current checkpoint - runtime/caller qualification methods ready for independent review
 
 **Local returned BlockedReadiness. The two remaining gaps are current independent runtime admission and qualification of the existing outer caller.** Primary has prepared **D5B-P01-RUNTIME-CALLER-QUALIFICATION-R01**. **Next role: Independent Source Review of this new method/profile only.** No Local operation or reader invocation is assigned. Production remains **CLOSED_NO_LOCAL_EXECUTION**.

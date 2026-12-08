@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "kind": "PrivateStage1EvidenceReturnTemplate_NotAdmission_NotReaderInput",
+  "requestId": "D5B-P01-RUNTIME-CALLER-STAGE1-EVIDENCE-R01",
+  "templateOnly": true,
+  "containsActualPrivateEvidence": false,
+  "returnDisposition": "NotSubmitted",
+  "acceptedDesignVerdictCommit": "b27158cc414092432cca149c06ea98c8178da33c",
+  "acceptedR05VerdictCommit": "b03c3bad8f87c864298b6593f036578da3ed36e7",
+  "existingEvidenceChannel": {
+    "originalSessionReference": null,
+    "alreadyAdmittedAccessBasisReference": null
+  },
+  "carriedEstablishedEvidence": {
+    "sameSessionObjects": "EstablishedByLocalPrivateEvidenceReport",
+    "fiveMandatoryPriorAnchors": "EstablishedByLocalPrivateEvidenceReport",
+    "anchorValuesRequested": false,
+    "separatePriorIndexByteLengthMayBeNull": true,
+    "admissionAndApprovalLengthsRemainEstablished": true
+  },
+  "subjects": {
+    "runtimeObserver": {
+      "state": "Unknown",
+      "facilityName": null,
+      "providerOrOwnerIdentity": null,
+      "immutableBuildOrImplementationIdentity": null,
+      "apiRevision": null,
+      "interveningLayersReference": null,
+      "independentTrustAndReviewReferences": [],
+      "admittedEvaluatorServiceNativeDependencyReferences": [],
+      "currentSessionApplicabilityReference": null,
+      "privateEvidenceRetentionReference": null,
+      "limitations": null
+    },
+    "outerCaller": {
+      "state": "Unknown",
+      "facilityName": null,
+      "providerOrOwnerIdentity": null,
+      "immutableBuildOrImplementationIdentity": null,
+      "apiRevision": null,
+      "interveningLayersReference": null,
+      "independentTrustAndReviewReferences": [],
+      "admittedEvaluatorServiceNativeDependencyReferences": [],
+      "currentSessionApplicabilityReference": null,
+      "privateEvidenceRetentionReference": null,
+      "limitations": null
+    }
+  },
+  "sharedTrustDependency": {
+    "sameFacilitySuppliesBothRoles": null,
+    "relationshipAndCommonTrustReference": null
+  },
+  "existingInstallationEvidence": {
+    "providerInstallationManifestReference": null,
+    "exactBuildVersionArchitectureOsReference": null,
+    "manifestAuthenticationAndCompletenessReference": null,
+    "launcherDispatchAndInterpreterSelectionReference": null,
+    "startupImportNativeClosureReference": null,
+    "representationsPrecedenceAndAbsenceReference": null,
+    "capabilityReference": null,
+    "existingCurrentBindingAndLimitsReference": null,
+    "objectSizesAndProviderBudgetReference": null
+  },
+  "existingEvidenceReferences": [],
+  "requirementCoverage": [
+    {
+      "id": "RA-01",
+      "subject": "Independent observer",
+      "support": "Unknown",
+      "evidenceReferenceIds": [],
+      "coverageAndLimits": null,
+      "preciseGap": null
+    },
+    {
+      "id": "RA-02",
+      "subject": "Installation provenance",
+      "support": "Unknown",
+      "evidenceReferenceIds": [],
+      "coverageAndLimits": null,
+      "preciseGap": null
+    },
+    {
+      "id": "RA-03",
+      "subject": "Selection chain",
+      "support": "Unknown",
+      "evidenceReferenceIds": [],
+      "coverageAndLimits": null,
+      "preciseGap": null
+    },
+    {
+      "id": "RA-04",
+      "subject": "Startup/import closure",
+      "support": "Unknown",
+      "evidenceReferenceIds": [],
+      "coverageAndLimits": null,
+      "preciseGap": null
+    },
+    {
+      "id": "RA-05",
+      "subject": "Module forms",
+      "support": "Unknown",
+      "evidenceReferenceIds": [],
+      "coverageAndLimits": null,
+      "preciseGap": null
+    },
+    {
+      "id": "RA-06",
+      "subject": "Native closure",
+      "support": "Unknown",
+      "evidenceReferenceIds": [],
+      "coverageAndLimits": null,
+      "preciseGap": null
+    },
+    {
+      "id": "RA-07",
+      "subject": "Current binding",
+      "support": "Unknown",
+      "evidenceReferenceIds": [],
+      "coverageAndLimits": null,
+      "preciseGap": null
+    },
+    {
+      "id": "RA-08",
+      "subject": "Capabilities",
+      "support": "Unknown",
+      "evidenceReferenceIds": [],
+      "coverageAndLimits": null,
+      "preciseGap": null
+    },
+    {
+      "id": "RA-09",
+      "subject": "Finite observations",
+      "support": "Unknown",
+      "evidenceReferenceIds": [],
+      "coverageAndLimits": null,
+      "preciseGap": null
+    },
+    {
+      "id": "CQ-01",
+      "subject": "Caller identity",
+      "support": "Unknown",
+      "evidenceReferenceIds": [],
+      "coverageAndLimits": null,
+      "preciseGap": null
+    },
+    {
+      "id": "CQ-02",
+      "subject": "Exact launch",
+      "support": "Unknown",
+      "evidenceReferenceIds": [],
+      "coverageAndLimits": null,
+      "preciseGap": null
+    },
+    {
+      "id": "CQ-03",
+      "subject": "Private input",
+      "support": "Unknown",
+      "evidenceReferenceIds": [],
+      "coverageAndLimits": null,
+      "preciseGap": null
+    },
+    {
+      "id": "CQ-04",
+      "subject": "Separate streams",
+      "support": "Unknown",
+      "evidenceReferenceIds": [],
+      "coverageAndLimits": null,
+      "preciseGap": null
+    },
+    {
+      "id": "CQ-05",
+      "subject": "Stdout boundary",
+      "support": "Unknown",
+      "evidenceReferenceIds": [],
+      "coverageAndLimits": null,
+      "preciseGap": null
+    },
+    {
+      "id": "CQ-06",
+      "subject": "Stderr boundary",
+      "support": "Unknown",
+      "evidenceReferenceIds": [],
+      "coverageAndLimits": null,
+      "preciseGap": null
+    },
+    {
+      "id": "CQ-07",
+      "subject": "Actual termination",
+      "support": "Unknown",
+      "evidenceReferenceIds": [],
+      "coverageAndLimits": null,
+      "preciseGap": null
+    },
+    {
+      "id": "CQ-08",
+      "subject": "R05 result tuple",
+      "support": "Unknown",
+      "evidenceReferenceIds": [],
+      "coverageAndLimits": null,
+      "preciseGap": null
+    },
+    {
+      "id": "CQ-09",
+      "subject": "Creation deadline",
+      "support": "Unknown",
+      "evidenceReferenceIds": [],
+      "coverageAndLimits": null,
+      "preciseGap": null
+    },
+    {
+      "id": "CQ-10",
+      "subject": "Final completion deadline",
+      "support": "Unknown",
+      "evidenceReferenceIds": [],
+      "coverageAndLimits": null,
+      "preciseGap": null
+    },
+    {
+      "id": "CQ-11",
+      "subject": "Permanent invalidity",
+      "support": "Unknown",
+      "evidenceReferenceIds": [],
+      "coverageAndLimits": null,
+      "preciseGap": null
+    },
+    {
+      "id": "CQ-12",
+      "subject": "Owned cleanup",
+      "support": "Unknown",
+      "evidenceReferenceIds": [],
+      "coverageAndLimits": null,
+      "preciseGap": null
+    },
+    {
+      "id": "CQ-13",
+      "subject": "Cleanup budget",
+      "support": "Unknown",
+      "evidenceReferenceIds": [],
+      "coverageAndLimits": null,
+      "preciseGap": null
+    },
+    {
+      "id": "CQ-14",
+      "subject": "Private receipt",
+      "support": "Unknown",
+      "evidenceReferenceIds": [],
+      "coverageAndLimits": null,
+      "preciseGap": null
+    },
+    {
+      "id": "CQ-15",
+      "subject": "Attempt accounting",
+      "support": "Unknown",
+      "evidenceReferenceIds": [],
+      "coverageAndLimits": null,
+      "preciseGap": null
+    },
+    {
+      "id": "CQ-16",
+      "subject": "Evidence level",
+      "support": "Unknown",
+      "evidenceReferenceIds": [],
+      "coverageAndLimits": null,
+      "preciseGap": null
+    }
+  ],
+  "existingCandidateConformanceEvidenceReferences": [],
+  "newWrapperHelperSpoolOrProviderChangeNeeded": {
+    "state": "Unknown",
+    "affectedRequirementIds": [],
+    "reason": null
+  },
+  "remainingGaps": [],
+  "summaryLimits": {
+    "returnSummaryAsciiBytesMaximum": 32768,
+    "subjectRolesMaximum": 2,
+    "existingEvidenceReferencesMaximum": 16,
+    "newMacFileReads": 0,
+    "newMacProcesses": 0,
+    "signals": 0,
+    "newMacWrites": 0,
+    "diagnostics": 0,
+    "fixtureExecutions": 0,
+    "readerAttempts": 0,
+    "localPublication": false,
+    "automaticProviderOutreach": false,
+    "newProviderProbe": false,
+    "sourceScraping": false,
+    "checkoutSynchronization": false,
+    "cleanupOrReplacement": false
+  },
+  "operationsPerformedForThisReturn": {
+    "newMacFileReads": 0,
+    "newMacProcesses": 0,
+    "signals": 0,
+    "newMacWrites": 0,
+    "diagnostics": 0,
+    "fixtureExecutions": 0,
+    "readerAttempts": 0,
+    "localPublication": false,
+    "automaticProviderOutreach": false
+  },
+  "assessment": {
+    "candidateBoundByThisForm": false,
+    "actualRuntimeAdmitted": false,
+    "actualCallerQualified": false,
+    "readerInvocationAuthorized": false,
+    "eligibleForConcreteReaderDecision": false
+  },
+  "gates": {
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "D5BLocalExecution": "NotAuthorized",
+    "D5LocalValidation": "NotAuthorized",
+    "independentlyReviewedExecutableAdmission": "Pending",
+    "approvedEnvelopeGitBlob": null,
+    "R03Accepted": false,
+    "H2Passed": false,
+    "ReadyForHumanReviewGate": false,
+    "nativeUnityPlayer": "NotRun",
+    "realPlayerCellsNoCoverage": 18
+  }
+}
