@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "kind": "SourceOnlyRuntimeCallerQualificationProfile",
+  "requestId": "D5B-P01-RUNTIME-CALLER-QUALIFICATION-R01",
+  "publicationParent": "af262395408c161f154af91c81b34f55e87bcbc3",
+  "date": "2026-12-07",
+  "timezone": "America/Los_Angeles",
+  "status": "QualificationDesignPrepared",
+  "nextRole": "IndependentSourceReview",
+  "reviewTarget": "NewRuntimeAdmissionAndCallerQualificationMethodsOnly",
+  "readerWholeSourceReviewReopened": false,
+  "carryForward": {
+    "sourceAndLaunch": "Matched_LocalReportAndPrimaryImmutableSourceCheck",
+    "sameSessionExistingObjects": "EstablishedByLocalPrivateEvidenceReport",
+    "mandatoryPriorAnchors": {
+      "indexSha256": "EstablishedByLocalPrivateEvidenceReport",
+      "admissionSha256": "EstablishedByLocalPrivateEvidenceReport",
+      "approvalSha256": "EstablishedByLocalPrivateEvidenceReport",
+      "originalCount": "EstablishedByLocalPrivateEvidenceReport",
+      "archiveTotalBytes": "EstablishedByLocalPrivateEvidenceReport"
+    },
+    "privateAnchorValuesIncluded": false,
+    "separatePriorByteLengths": {
+      "index": "Unavailable_NullPermitted",
+      "admission": "EstablishedByLocalPrivateEvidenceReport",
+      "approval": "EstablishedByLocalPrivateEvidenceReport"
+    },
+    "privateValuesIndependentlyInspectedByPrimary": false,
+    "freshMacObservationClaimed": false
+  },
+  "unresolved": {
+    "runtimeAdmission": "NotEstablished",
+    "runtimeObserverIdentity": "Unbound",
+    "callerQualification": "NotEstablished",
+    "callerIdentityAndApi": "Unbound",
+    "readerScopeDecision": "NotReady"
+  },
+  "reviewedReader": {
+    "version": "1.0.3",
+    "requestId": "D5B-P01-RECONCILIATION-READER-R05",
+    "sourceCommit": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+    "sourceTree": "a02649b158112e78877a3b04849df0e6757ece5a",
+    "independentVerdictCommit": "b03c3bad8f87c864298b6593f036578da3ed36e7",
+    "verdict": "PassPreservedRecordReaderSourceOnly",
+    "INV05": "Closed_SourceOnly",
+    "OUT01": "Closed_PreservedWithinExistingFiniteBoundary",
+    "sourcePath": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/p01_reconcile_v1.py",
+    "sourcePin": {
+      "bytes": 156028,
+      "sha256": "921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8",
+      "gitBlob": "fd28e4eacd3aa8548786c9594b7b34e2bb729265"
+    },
+    "launchPath": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/LAUNCH_SPEC.json",
+    "launchPin": {
+      "bytes": 54191,
+      "sha256": "fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076",
+      "gitBlob": "c7b576d78162ac99b6f5e8d4da4fbe5984afca68"
+    },
+    "literalArgumentPin": {
+      "bytes": 51953,
+      "sha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc",
+      "gitBlob": "514be1301e5dcd8bee5401401ff78fcdf795e466"
+    },
+    "canonicalArgvPin": {
+      "bytes": 52168,
+      "sha256": "7250ef9c11a1afe36042e5f474d757fba9a14565c8e109838571ecc49e69bde2",
+      "gitBlob": "f57572723bdf0dfbb53f1432cd3f2e1c01ee3790"
+    },
+    "canonicalArgvEncoding": "JSON ensure_ascii=true sort_keys=true separators=(comma,colon) followed by LF; UTF-8/ASCII",
+    "argumentCount": 7,
+    "prefixArguments": [
+      "/usr/bin/python3",
+      "-I",
+      "-S",
+      "-B",
+      "-c"
+    ],
+    "finalArgument": "--anchors-stdin",
+    "literalArgumentSource": "Unchanged launchPath argv[5]; never reconstruct as a shell command",
+    "environment": {
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/usr/bin:/bin:/usr/sbin:/sbin"
+    },
+    "cwd": "/",
+    "sourceEffects": {
+      "applicationWrites": 0,
+      "captureReplay": false,
+      "childProcesses": 0,
+      "deploymentChanges": false,
+      "network": false,
+      "newPythonProcess": 1,
+      "optionalSelfcheckRead": false,
+      "repositorySync": false
+    }
+  },
+  "runtimeMethod": {
+    "document": "RUNTIME_ADMISSION_METHOD.md",
+    "trustRoot": "ActualExistingIndependentlyAdmittedObserverRequired",
+    "targetPythonMayAdmitItself": false,
+    "providerManifestRequired": true,
+    "finiteCandidateSpecificObservationPlanRequired": true,
+    "currentSelectionAndBindingRequired": true,
+    "directSourceImports": [
+      "base64",
+      "errno",
+      "hashlib",
+      "json",
+      "math",
+      "os",
+      "re",
+      "select",
+      "stat",
+      "sys",
+      "time",
+      "zlib"
+    ],
+    "directImportListIsCompleteClosure": false,
+    "requiredSourceCapabilityAttributes": [
+      "os.O_DIRECTORY",
+      "os.O_NOFOLLOW",
+      "os.O_NONBLOCK",
+      "os.open",
+      "os.stat",
+      "os.supports_dir_fd",
+      "os.supports_follow_symlinks",
+      "os.fstat",
+      "os.read",
+      "os.close",
+      "os.getuid",
+      "os.geteuid",
+      "os.getcwd",
+      "time.monotonic",
+      "hashlib.sha256",
+      "hashlib.sha1"
+    ],
+    "additionalCapabilities": [
+      "POSIX and exact filesystem flag semantics",
+      "select on stdin fd 0 and bounded reads with EOF",
+      "positive matching real/effective UID and cwd /",
+      "CPython 3.9 through 3.14 with isolated/no_site/dont_write_bytecode flags",
+      "finite monotonic clock and precise file stat identity fields",
+      "strict UTF-8/JSON, ASCII serialization, base85 and bounded zlib"
+    ],
+    "optionalCapability": "O_CLOEXEC via getattr(..., 0); not a mandatory source predicate",
+    "moduleRepresentations": [
+      "Source",
+      "Bytecode",
+      "ArchiveMember",
+      "BuiltIn",
+      "Frozen",
+      "NativeExtension",
+      "ProviderAuthenticatedNativeImageOrContainer"
+    ],
+    "nativeAndStartupDependencyClosureRequired": true,
+    "archiveReaderPolicyChanged": false,
+    "newObservationAuthorizedNow": false
+  },
+  "callerMethod": {
+    "document": "CALLER_QUALIFICATION_METHOD.md",
+    "actualOuterCallerIdentityApiReviewAndCurrentBindingRequired": true,
+    "r04InlineProcedureIsOuterCaller": false,
+    "newCallerImplementationProvided": false,
+    "newWrapperOrHelperProvided": false,
+    "qualifierRequiresRealProviderSemantics": true,
+    "syntheticTestsAuthenticateProvider": false,
+    "stdinMaximumBytes": 4096,
+    "stdinEofRequired": true,
+    "limits": {
+      "proposedNotExistingReaderGuarantees": true,
+      "totalProcessDeadlineSeconds": 300,
+      "deadlineStarts": "ImmediatelyBeforeProcessCreation",
+      "includes": [
+        "spawn",
+        "startupImports",
+        "stdinAndEof",
+        "archiveRead",
+        "stdoutAndStderrDrain",
+        "directChildTerminationAndReap"
+      ],
+      "cleanupAdditionalSeconds": 10,
+      "termGraceSeconds": 5,
+      "killReapDrainSeconds": 5,
+      "kernelCallPreemptionOrDescendantExtinctionGuaranteed": false,
+      "stdoutBytesMaximum": 32768,
+      "stdoutOverflowProbeBytes": 1,
+      "stderrPrivateBytesMaximum": 4096,
+      "stderrOverflowProbeBytes": 1,
+      "anyStderrRefusesProjectionAdmission": true,
+      "privateCallerReceiptAsciiBytesMaximum": 8192,
+      "receiptIsSeparateFromReaderStdout": true,
+      "separateConcurrentRawStreamCapture": true,
+      "bothEofAndReapedDirectChildRequired": true,
+      "anyTimeoutOverflowInterruptionOrUncertainCleanupInvalidatesAttempt": true,
+      "automaticRetry": false
+    },
+    "expectedNormalReaderResult": {
+      "readerResult": "VerifiedSelectedRecords",
+      "result": "Partial",
+      "exitCode": 2,
+      "mandatoryGap": "WholeR04WrapperDigestNotRecorded",
+      "completeExitZeroAccepted": false
+    },
+    "readerMayBeFirstCallerQualificationTrial": false,
+    "candidateSpecificFixturePlanRequired": true,
+    "diagnosticTargetPythonBeforeRuntimeAdmission": false
+  },
+  "qualificationEvidenceLevels": {
+    "S": "SourceOrIndependentlyAuthenticatedProviderContract",
+    "H": "SyntheticSourceHostEvidence",
+    "A": "ActualCandidateApiIntegrationEvidence",
+    "M": "CurrentMacBindingOrObservationUnderSeparateScope"
+  },
+  "currentLocalEffects": {
+    "processes": 0,
+    "fileReads": 0,
+    "fileWrites": 0,
+    "signals": 0,
+    "readerAttempts": 0,
+    "fixtureExecutions": 0,
+    "publication": false
+  },
+  "scopeDecisionRequiredBeforeAnyNewLocalObservation": true,
+  "qualificationDesignPassAdmitsActualRuntimeOrCaller": false,
+  "gates": {
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "D5BLocalExecution": "NotAuthorized",
+    "D5LocalValidation": "NotAuthorized",
+    "independentlyReviewedExecutableAdmission": "Pending",
+    "approvedEnvelopeGitBlob": null,
+    "R03Accepted": false,
+    "H2Passed": false,
+    "ReadyForHumanReviewGate": false,
+    "nativeUnityPlayer": "NotRun",
+    "realPlayerCellsNoCoverage": 18
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "kind": "InertSourceAndQualificationProposalChecks",
+  "requestId": "D5B-P01-RUNTIME-CALLER-QUALIFICATION-R01",
+  "publicationParent": "af262395408c161f154af91c81b34f55e87bcbc3",
+  "inertSourceChecks": {
+    "authenticatedInputCount": 21,
+    "readerSourcePin": {
+      "bytes": 156028,
+      "sha256": "921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8",
+      "gitBlob": "fd28e4eacd3aa8548786c9594b7b34e2bb729265"
+    },
+    "launchSpecPin": {
+      "bytes": 54191,
+      "sha256": "fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076",
+      "gitBlob": "c7b576d78162ac99b6f5e8d4da4fbe5984afca68"
+    },
+    "literalArgumentPin": {
+      "bytes": 51953,
+      "sha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc",
+      "gitBlob": "514be1301e5dcd8bee5401401ff78fcdf795e466"
+    },
+    "canonicalArgvPin": {
+      "bytes": 52168,
+      "sha256": "7250ef9c11a1afe36042e5f474d757fba9a14565c8e109838571ecc49e69bde2",
+      "gitBlob": "f57572723bdf0dfbb53f1432cd3f2e1c01ee3790"
+    },
+    "literalDecodedInertlyToExactSource": true,
+    "singleCompressedStreamCompleteWithoutTrailingData": true,
+    "directImports": [
+      "base64",
+      "errno",
+      "hashlib",
+      "json",
+      "math",
+      "os",
+      "re",
+      "select",
+      "stat",
+      "sys",
+      "time",
+      "zlib"
+    ],
+    "requiredSourceAttributesFound": [
+      "os.O_DIRECTORY",
+      "os.O_NOFOLLOW",
+      "os.O_NONBLOCK",
+      "os.open",
+      "os.stat",
+      "os.supports_dir_fd",
+      "os.supports_follow_symlinks",
+      "os.fstat",
+      "os.read",
+      "os.close",
+      "os.getuid",
+      "os.geteuid",
+      "os.getcwd",
+      "time.monotonic",
+      "hashlib.sha256",
+      "hashlib.sha1"
+    ],
+    "O_CLOEXECOptionalConfirmed": true,
+    "reviewCasesPlanned": 25,
+    "reviewCasesExecuted": 0,
+    "readerExecuted": false,
+    "targetRuntimeExecuted": false,
+    "callerTestsExecuted": false
+  },
+  "profileChecks": {
+    "carriedLocalEstablishedFactsPreserved": true,
+    "onlyMissingIndexPriorLengthAllowsNull": true,
+    "actualProviderIdentitiesRemainUnbound": true,
+    "noActualRuntimeCallerQualificationClaimed": true,
+    "readerResultFieldMatchesActualSource": true,
+    "exactLaunchAndPriorCallerLimitsPreserved": true,
+    "plannedReviewCasesCount": 25,
+    "plannedReviewCasesExecuted": 0,
+    "noNewLocalOperationAssigned": true,
+    "allRetainedGatesMatch": true,
+    "nextRoleIsIndependentReviewOfNewMethodsOnly": true
+  },
+  "canonicalPreservation": {
+    "completeIncomingSuffixes": 2,
+    "localOwnedRecordsUntouched": 2
+  },
+  "notPerformed": [
+    "ReaderExecution",
+    "RuntimeAdmission",
+    "CallerQualification",
+    "CandidateFixtureExecution",
+    "R05TestSuiteRerun",
+    "MacObservation",
+    "LocalPublication"
+  ],
+  "result": "PassedInertSourceAndProposalConsistencyChecks",
+  "production": "CLOSED_NO_LOCAL_EXECUTION",
+  "documentChecks": {
+    "relativeLinks": [
+      {
+        "document": "PROPOSAL.md",
+        "target": "LOCAL_RETURN_INTAKE.md",
+        "resolvedPath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_2026-12-07/LOCAL_RETURN_INTAKE.md"
+      },
+      {
+        "document": "PROPOSAL.md",
+        "target": "RUNTIME_ADMISSION_METHOD.md",
+        "resolvedPath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_2026-12-07/RUNTIME_ADMISSION_METHOD.md"
+      },
+      {
+        "document": "PROPOSAL.md",
+        "target": "CALLER_QUALIFICATION_METHOD.md",
+        "resolvedPath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_2026-12-07/CALLER_QUALIFICATION_METHOD.md"
+      },
+      {
+        "document": "PROPOSAL.md",
+        "target": "QUALIFICATION_PROFILE.json",
+        "resolvedPath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_2026-12-07/QUALIFICATION_PROFILE.json"
+      },
+      {
+        "document": "PROPOSAL.md",
+        "target": "FACILITY_BINDING.template.json",
+        "resolvedPath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_2026-12-07/FACILITY_BINDING.template.json"
+      },
+      {
+        "document": "PROPOSAL.md",
+        "target": "STAGED_PLAN.md",
+        "resolvedPath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_2026-12-07/STAGED_PLAN.md"
+      },
+      {
+        "document": "PROPOSAL.md",
+        "target": "REVIEW_CASES.json",
+        "resolvedPath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_2026-12-07/REVIEW_CASES.json"
+      },
+      {
+        "document": "PROPOSAL.md",
+        "target": "INDEPENDENT_REVIEW_REQUEST.md",
+        "resolvedPath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_2026-12-07/INDEPENDENT_REVIEW_REQUEST.md"
+      }
+    ],
+    "canonicalPrefixLinksChecked": 9,
+    "allDeclaredPathsExist": true,
+    "allJsonParsedWithoutDuplicateKeys": true,
+    "newTextFinalLfAndNoTrailingWhitespace": true
+  },
+  "sourceInputPinsMatchedAfter": true
+}

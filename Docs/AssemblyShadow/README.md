@@ -1,3 +1,23 @@
+# Current checkpoint - runtime/caller qualification methods ready for independent review
+
+**Local returned BlockedReadiness. The two remaining gaps are current independent runtime admission and qualification of the existing outer caller.** Primary has prepared **D5B-P01-RUNTIME-CALLER-QUALIFICATION-R01**. **Next role: Independent Source Review of this new method/profile only.** No Local operation or reader invocation is assigned. Production remains **CLOSED_NO_LOCAL_EXECUTION**.
+
+Local's later return establishes the same-session deployment/admission/approval/verification/archive records and all five mandatory prior anchors privately. Only the separate prior index byte length is unavailable and may be null. The four remote heads and R05 source/launch matched. Read [LOCAL_RETURN_INTAKE](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_2026-12-07/LOCAL_RETURN_INTAKE.md) for attribution. Primary has not inspected or published private anchor values. Earlier unfilled templates remain historical and do not reset these established facts.
+
+R05 remains **PassPreservedRecordReaderSourceOnly** at **b03c3bad8f87c864298b6593f036578da3ed36e7**: INV-05 closed, OUT-01 preserved. Accepted reader **1.0.3**, source **a9e0901e4675157a6bb5e19668aff215a9b8f31b**, tree **a02649b158112e78877a3b04849df0e6757ece5a**. Reader, launch, capture/continuation, tests, old evidence and Local-owned records remain unchanged.
+
+Read [PROPOSAL](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_2026-12-07/PROPOSAL.md), [QUALIFICATION_PROFILE](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_2026-12-07/QUALIFICATION_PROFILE.json), [RUNTIME_ADMISSION_METHOD](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_2026-12-07/RUNTIME_ADMISSION_METHOD.md), [CALLER_QUALIFICATION_METHOD](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_2026-12-07/CALLER_QUALIFICATION_METHOD.md), [STAGED_PLAN](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_2026-12-07/STAGED_PLAN.md) and [INDEPENDENT_REVIEW_REQUEST](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_2026-12-07/INDEPENDENT_REVIEW_REQUEST.md).
+
+The new scope defines independent installation/selection/closure verification and actual provider/API caller qualification. It requires concrete identities and a finite candidate-specific plan before any later Local observation. Actual observer and caller identities remain unbound. No target-Python self-admission, new wrapper, diagnostic reader launch or generic command-tool qualification is supplied.
+
+The packet carries **25 planned review cases**, with no fixture execution claimed. Fresh checks authenticate 21 immutable source/context inputs and the unchanged 51,953-byte literal, 156,028-byte reader and 52,168-byte canonical argv by inert inspection. Normal reconciliation remains **VerifiedSelectedRecords / Partial / exit 2**, retaining WholeR04WrapperDigestNotRecorded. The existing one-attempt 300+10 supervision and 32 KiB stdout / 4 KiB private stderr / 8 KiB private receipt contract remain fixed.
+
+Actual runtime/caller admission remains NotEstablished and the concrete reader decision remains NotReady. A possible **PassRuntimeCallerQualificationDesignOnly** verdict approves only the proposed method; it cannot qualify unknown subjects or open execution. The containing publication is a documentation-only child of **af262395408c161f154af91c81b34f55e87bcbc3**, with full delta in PUBLICATION_CONTRACT.json. The final external handoff supplies its actual pushed SHA after readback.
+
+The complete previous README follows unchanged.
+
+---
+
 # Current checkpoint - R05 accepted; bounded reconciliation proposal prepared
 
 **R05 passed independent source review: INV-05 is closed and OUT-01 is preserved.** The committed verdict is **PassPreservedRecordReaderSourceOnly** at **b03c3bad8f87c864298b6593f036578da3ed36e7**; accepted reader **1.0.3**, source **a9e0901e4675157a6bb5e19668aff215a9b8f31b**, tree **a02649b158112e78877a3b04849df0e6757ece5a**. Read the [independent report](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R05_INDEPENDENT_REVIEW_2026-12-07/INDEPENDENT_REVIEW.md) and [independent evidence](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RECONCILIATION_READER_R05_INDEPENDENT_REVIEW_2026-12-07/INDEPENDENT_EVIDENCE.json).

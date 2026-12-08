@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-RUNTIME-CALLER-QUALIFICATION-R01",
+  "kind": "FiniteQualificationReviewCases_NotExecutedFixtures",
+  "runtimeCaseCount": 9,
+  "callerCaseCount": 16,
+  "caseCount": 25,
+  "cases": [
+    {
+      "id": "RA-01",
+      "subject": "Independent observer",
+      "status": "PlannedReviewCase_NotExecuted",
+      "conformingCondition": "Named independently admitted observer, exact build/API and current binding",
+      "counterexample": "Target Python or an unspecified helper supplies its own admission",
+      "expectedCounterexampleDisposition": "RequirementNotEstablished_Stop",
+      "proposedReason": "MissingIndependentObserver",
+      "conformingConditionAloneAuthenticatesRealEvidence": false,
+      "requiredEvidenceLevels": [
+        "S",
+        "M"
+      ],
+      "syntheticMacExecutionRequiredByThisRecord": false
+    },
+    {
+      "id": "RA-02",
+      "subject": "Installation provenance",
+      "status": "PlannedReviewCase_NotExecuted",
+      "conformingCondition": "Authenticated provider manifest binds this exact installed build and expected objects",
+      "counterexample": "Root ownership, a package/version string or one signed launcher substitutes for installation evidence",
+      "expectedCounterexampleDisposition": "RequirementNotEstablished_Stop",
+      "proposedReason": "InstallationProvenanceIncomplete",
+      "conformingConditionAloneAuthenticatesRealEvidence": false,
+      "requiredEvidenceLevels": [
+        "S",
+        "M"
+      ],
+      "syntheticMacExecutionRequiredByThisRecord": false
+    },
+    {
+      "id": "RA-03",
+      "subject": "Selection chain",
+      "status": "PlannedReviewCase_NotExecuted",
+      "conformingCondition": "Every launcher dispatch and actual interpreter selection step is independently bound",
+      "counterexample": "Equal digest/inode, a stale developer-directory record or an unresolved dispatch path substitutes for the chain",
+      "expectedCounterexampleDisposition": "RequirementNotEstablished_Stop",
+      "proposedReason": "RuntimeSelectionUnresolved",
+      "conformingConditionAloneAuthenticatesRealEvidence": false,
+      "requiredEvidenceLevels": [
+        "S",
+        "M"
+      ],
+      "syntheticMacExecutionRequiredByThisRecord": false
+    },
+    {
+      "id": "RA-04",
+      "subject": "Startup/import closure",
+      "status": "PlannedReviewCase_NotExecuted",
+      "conformingCondition": "Finite provider/build-specific closure includes startup and applicable transitive import branches",
+      "counterexample": "Only the twelve direct imports or one observed sys.modules snapshot is supplied",
+      "expectedCounterexampleDisposition": "RequirementNotEstablished_Stop",
+      "proposedReason": "ImportClosureIncomplete",
+      "conformingConditionAloneAuthenticatesRealEvidence": false,
+      "requiredEvidenceLevels": [
+        "S",
+        "M"
+      ],
+      "syntheticMacExecutionRequiredByThisRecord": false
+    },
+    {
+      "id": "RA-05",
+      "subject": "Module forms",
+      "status": "PlannedReviewCase_NotExecuted",
+      "conformingCondition": "Actual source/bytecode/archive/frozen/built-in forms and selection rules are authenticated",
+      "counterexample": "A py file hash is used while an unaccounted pyc or archive can be selected",
+      "expectedCounterexampleDisposition": "RequirementNotEstablished_Stop",
+      "proposedReason": "ModuleSelectionUnbound",
+      "conformingConditionAloneAuthenticatesRealEvidence": false,
+      "requiredEvidenceLevels": [
+        "S",
+        "M"
+      ],
+      "syntheticMacExecutionRequiredByThisRecord": false
+    },
+    {
+      "id": "RA-06",
+      "subject": "Native closure",
+      "status": "PlannedReviewCase_NotExecuted",
+      "conformingCondition": "Every relevant native image and loader selection is covered by file or authenticated-container evidence",
+      "counterexample": "One extension hash or a declared shared-cache label substitutes for dependent-image membership and selection",
+      "expectedCounterexampleDisposition": "RequirementNotEstablished_Stop",
+      "proposedReason": "NativeClosureIncomplete",
+      "conformingConditionAloneAuthenticatesRealEvidence": false,
+      "requiredEvidenceLevels": [
+        "S",
+        "M"
+      ],
+      "syntheticMacExecutionRequiredByThisRecord": false
+    },
+    {
+      "id": "RA-07",
+      "subject": "Current binding",
+      "status": "PlannedReviewCase_NotExecuted",
+      "conformingCondition": "Named/held/current identities or equivalent admitted container bindings match the independent baseline within explicit observation limits",
+      "counterexample": "Historical R04 identities or a new hash with no trusted baseline are used as current admission",
+      "expectedCounterexampleDisposition": "RequirementNotEstablished_Stop",
+      "proposedReason": "CurrentBindingNotEstablished",
+      "conformingConditionAloneAuthenticatesRealEvidence": false,
+      "requiredEvidenceLevels": [
+        "S",
+        "M"
+      ],
+      "syntheticMacExecutionRequiredByThisRecord": false
+    },
+    {
+      "id": "RA-08",
+      "subject": "Capabilities",
+      "status": "PlannedReviewCase_NotExecuted",
+      "conformingCondition": "Exact build/OS evidence covers required source APIs and semantics; O_CLOEXEC remains optional",
+      "counterexample": "Version range or self-reported fs_CAPABLE alone establishes the entire required capability set",
+      "expectedCounterexampleDisposition": "RequirementNotEstablished_Stop",
+      "proposedReason": "RuntimeCapabilityEvidenceIncomplete",
+      "conformingConditionAloneAuthenticatesRealEvidence": false,
+      "requiredEvidenceLevels": [
+        "S",
+        "M"
+      ],
+      "syntheticMacExecutionRequiredByThisRecord": false
+    },
+    {
+      "id": "RA-09",
+      "subject": "Finite observations",
+      "status": "PlannedReviewCase_NotExecuted",
+      "conformingCondition": "Actual named plan and numeric operation/byte/time/result limits exist before a later observation decision",
+      "counterexample": "Missing members trigger a recursive scan, another path, target probe, policy weakening or automatic budget expansion",
+      "expectedCounterexampleDisposition": "RequirementNotEstablished_Stop",
+      "proposedReason": "ObservationPlanIncomplete",
+      "conformingConditionAloneAuthenticatesRealEvidence": false,
+      "requiredEvidenceLevels": [
+        "S",
+        "M"
+      ],
+      "syntheticMacExecutionRequiredByThisRecord": false
+    },
+    {
+      "id": "CQ-01",
+      "subject": "Caller identity",
+      "status": "PlannedReviewCase_NotExecuted",
+      "conformingCondition": "Actual outer facility/build/API is independently reviewed and currently bound",
+      "counterexample": "R04 inline program, internal helper or a success receipt is used as the outer facility identity",
+      "expectedCounterexampleDisposition": "RequirementNotEstablished_Stop",
+      "proposedReason": "CallerSubjectUnbound",
+      "conformingConditionAloneAuthenticatesRealEvidence": false,
+      "requiredEvidenceLevels": [
+        "S",
+        "H",
+        "A",
+        "M"
+      ],
+      "syntheticMacExecutionRequiredByThisRecord": false
+    },
+    {
+      "id": "CQ-02",
+      "subject": "Exact launch",
+      "status": "PlannedReviewCase_NotExecuted",
+      "conformingCondition": "All seven arguments, literal bytes, three environment entries and cwd match R05",
+      "counterexample": "Literal mutation/escaping/truncation, extra flag, env prefix, shell/PTY or alternate executable is introduced",
+      "expectedCounterexampleDisposition": "RequirementNotEstablished_Stop",
+      "proposedReason": "InvocationBindingMismatch",
+      "conformingConditionAloneAuthenticatesRealEvidence": false,
+      "requiredEvidenceLevels": [
+        "S",
+        "H",
+        "A",
+        "M"
+      ],
+      "syntheticMacExecutionRequiredByThisRecord": false
+    },
+    {
+      "id": "CQ-03",
+      "subject": "Private input",
+      "status": "PlannedReviewCase_NotExecuted",
+      "conformingCondition": "Exact synthetic bytes within 4096 are completely delivered once, including short writes, then EOF",
+      "counterexample": "Partial, duplicate, appended, over-limit or unclosed input is accepted because output later looks complete",
+      "expectedCounterexampleDisposition": "RequirementNotEstablished_Stop",
+      "proposedReason": "InputDeliveryIncomplete",
+      "conformingConditionAloneAuthenticatesRealEvidence": false,
+      "requiredEvidenceLevels": [
+        "S",
+        "H",
+        "A",
+        "M"
+      ],
+      "syntheticMacExecutionRequiredByThisRecord": false
+    },
+    {
+      "id": "CQ-04",
+      "subject": "Separate streams",
+      "status": "PlannedReviewCase_NotExecuted",
+      "conformingCondition": "Interleaved binary events reconstruct complete distinct stdout/stderr with channel identities and EOFs",
+      "counterexample": "Merged PTY output, text conversion, missing channel identity or missing EOF is accepted",
+      "expectedCounterexampleDisposition": "RequirementNotEstablished_Stop",
+      "proposedReason": "CaptureIncomplete",
+      "conformingConditionAloneAuthenticatesRealEvidence": false,
+      "requiredEvidenceLevels": [
+        "S",
+        "H",
+        "A",
+        "M"
+      ],
+      "syntheticMacExecutionRequiredByThisRecord": false
+    },
+    {
+      "id": "CQ-05",
+      "subject": "Stdout boundary",
+      "status": "PlannedReviewCase_NotExecuted",
+      "conformingCondition": "32768 bytes are within retention bound; the next byte detects overflow",
+      "counterexample": "32769 bytes or a retained prefix is admitted as complete",
+      "expectedCounterexampleDisposition": "RequirementNotEstablished_Stop",
+      "proposedReason": "StdoutOverflow",
+      "conformingConditionAloneAuthenticatesRealEvidence": false,
+      "requiredEvidenceLevels": [
+        "S",
+        "H",
+        "A",
+        "M"
+      ],
+      "syntheticMacExecutionRequiredByThisRecord": false
+    },
+    {
+      "id": "CQ-06",
+      "subject": "Stderr boundary",
+      "status": "PlannedReviewCase_NotExecuted",
+      "conformingCondition": "Zero stderr bytes is necessary for projection acceptance; 4096/4097 retention/probe behavior is explicit",
+      "counterexample": "One stderr byte is accepted, or stderr overflow is hidden by stdout success",
+      "expectedCounterexampleDisposition": "RequirementNotEstablished_Stop",
+      "proposedReason": "StderrInvalidatesProjection",
+      "conformingConditionAloneAuthenticatesRealEvidence": false,
+      "requiredEvidenceLevels": [
+        "S",
+        "H",
+        "A",
+        "M"
+      ],
+      "syntheticMacExecutionRequiredByThisRecord": false
+    },
+    {
+      "id": "CQ-07",
+      "subject": "Actual termination",
+      "status": "PlannedReviewCase_NotExecuted",
+      "conformingCondition": "Wait evidence distinguishes numeric exit from signal and records direct-child reap",
+      "counterexample": "128-plus-signal, a tool session ID, null exit, or an expected exit replaces actual wait evidence",
+      "expectedCounterexampleDisposition": "RequirementNotEstablished_Stop",
+      "proposedReason": "TerminationNotEstablished",
+      "conformingConditionAloneAuthenticatesRealEvidence": false,
+      "requiredEvidenceLevels": [
+        "S",
+        "H",
+        "A",
+        "M"
+      ],
+      "syntheticMacExecutionRequiredByThisRecord": false
+    },
+    {
+      "id": "CQ-08",
+      "subject": "R05 result tuple",
+      "status": "PlannedReviewCase_NotExecuted",
+      "conformingCondition": "Complete source-consistent Partial/2 preserves WholeR04WrapperDigestNotRecorded",
+      "counterexample": "Complete/0, exit mismatch, exit 74 after complete JSON, duplicate object or missing LF is accepted",
+      "expectedCounterexampleDisposition": "RequirementNotEstablished_Stop",
+      "proposedReason": "ResultMismatch",
+      "conformingConditionAloneAuthenticatesRealEvidence": false,
+      "requiredEvidenceLevels": [
+        "S",
+        "H",
+        "A",
+        "M"
+      ],
+      "syntheticMacExecutionRequiredByThisRecord": false
+    },
+    {
+      "id": "CQ-09",
+      "subject": "Creation deadline",
+      "status": "PlannedReviewCase_NotExecuted",
+      "conformingCondition": "Monotonic budget starts immediately before creation; late/unknown handle has explicit invalid outcome",
+      "counterexample": "API yield timeout is treated as process deadline or a late child/unknown ownership is treated as cleaned up",
+      "expectedCounterexampleDisposition": "RequirementNotEstablished_Stop",
+      "proposedReason": "CreationOrOwnershipUnresolved",
+      "conformingConditionAloneAuthenticatesRealEvidence": false,
+      "requiredEvidenceLevels": [
+        "S",
+        "H",
+        "A",
+        "M"
+      ],
+      "syntheticMacExecutionRequiredByThisRecord": false
+    },
+    {
+      "id": "CQ-10",
+      "subject": "Final completion deadline",
+      "status": "PlannedReviewCase_NotExecuted",
+      "conformingCondition": "Input, both EOFs and actual reap all complete within the single 300-second total",
+      "counterexample": "Successful packet or leader exit stops the timer before final EOF/reap",
+      "expectedCounterexampleDisposition": "RequirementNotEstablished_Stop",
+      "proposedReason": "AttemptDeadlineExceeded",
+      "conformingConditionAloneAuthenticatesRealEvidence": false,
+      "requiredEvidenceLevels": [
+        "S",
+        "H",
+        "A",
+        "M"
+      ],
+      "syntheticMacExecutionRequiredByThisRecord": false
+    },
+    {
+      "id": "CQ-11",
+      "subject": "Permanent invalidity",
+      "status": "PlannedReviewCase_NotExecuted",
+      "conformingCondition": "Any interruption, timeout, overflow or capture/cleanup fault latches invalidity",
+      "counterexample": "A later exit 2 or complete packet clears an earlier invalidating event",
+      "expectedCounterexampleDisposition": "RequirementNotEstablished_Stop",
+      "proposedReason": "InvalidAttemptCannotRecover",
+      "conformingConditionAloneAuthenticatesRealEvidence": false,
+      "requiredEvidenceLevels": [
+        "S",
+        "H",
+        "A",
+        "M"
+      ],
+      "syntheticMacExecutionRequiredByThisRecord": false
+    },
+    {
+      "id": "CQ-12",
+      "subject": "Owned cleanup",
+      "status": "PlannedReviewCase_NotExecuted",
+      "conformingCondition": "Only established owned handles/group receive bounded TERM/KILL attempts; uncertain ownership stays unresolved",
+      "counterexample": "PID search, reused group inference, unowned target signalling or claimed descendant extinction is accepted",
+      "expectedCounterexampleDisposition": "RequirementNotEstablished_Stop",
+      "proposedReason": "CleanupOwnershipUnresolved",
+      "conformingConditionAloneAuthenticatesRealEvidence": false,
+      "requiredEvidenceLevels": [
+        "S",
+        "H",
+        "A",
+        "M"
+      ],
+      "syntheticMacExecutionRequiredByThisRecord": false
+    },
+    {
+      "id": "CQ-13",
+      "subject": "Cleanup budget",
+      "status": "PlannedReviewCase_NotExecuted",
+      "conformingCondition": "At most five seconds TERM then five KILL/reap/drain from the first invalidating event",
+      "counterexample": "Another fault or repeated interruption renews grace time or cleanup silently exceeds ten seconds",
+      "expectedCounterexampleDisposition": "RequirementNotEstablished_Stop",
+      "proposedReason": "CleanupDeadlineExceeded",
+      "conformingConditionAloneAuthenticatesRealEvidence": false,
+      "requiredEvidenceLevels": [
+        "S",
+        "H",
+        "A",
+        "M"
+      ],
+      "syntheticMacExecutionRequiredByThisRecord": false
+    },
+    {
+      "id": "CQ-14",
+      "subject": "Private receipt",
+      "status": "PlannedReviewCase_NotExecuted",
+      "conformingCondition": "Separate complete ASCII metadata receipt fits 8192 bytes and references distinct retained raw streams",
+      "counterexample": "Oversized/incomplete receipt, stdout append, raw stderr/anchors/source/exception text or absent raw evidence is accepted",
+      "expectedCounterexampleDisposition": "RequirementNotEstablished_Stop",
+      "proposedReason": "CallerReceiptInvalid",
+      "conformingConditionAloneAuthenticatesRealEvidence": false,
+      "requiredEvidenceLevels": [
+        "S",
+        "H",
+        "A",
+        "M"
+      ],
+      "syntheticMacExecutionRequiredByThisRecord": false
+    },
+    {
+      "id": "CQ-15",
+      "subject": "Attempt accounting",
+      "status": "PlannedReviewCase_NotExecuted",
+      "conformingCondition": "Every attempted creation consumes the fixed attempt even if failed, refused or output is lost",
+      "counterexample": "Second launch, automatic retry or a diagnostic use of R05 is permitted by a qualification failure",
+      "expectedCounterexampleDisposition": "RequirementNotEstablished_Stop",
+      "proposedReason": "AttemptAlreadyConsumed",
+      "conformingConditionAloneAuthenticatesRealEvidence": false,
+      "requiredEvidenceLevels": [
+        "S",
+        "H",
+        "A",
+        "M"
+      ],
+      "syntheticMacExecutionRequiredByThisRecord": false
+    },
+    {
+      "id": "CQ-16",
+      "subject": "Evidence level",
+      "status": "PlannedReviewCase_NotExecuted",
+      "conformingCondition": "Source, synthetic host, actual candidate API and current Mac evidence are explicitly distinguished",
+      "counterexample": "A model trace, renamed executable or fake provider signature is promoted to actual caller qualification",
+      "expectedCounterexampleDisposition": "RequirementNotEstablished_Stop",
+      "proposedReason": "EvidenceLevelMismatch",
+      "conformingConditionAloneAuthenticatesRealEvidence": false,
+      "requiredEvidenceLevels": [
+        "S",
+        "H",
+        "A",
+        "M"
+      ],
+      "syntheticMacExecutionRequiredByThisRecord": false
+    }
+  ],
+  "fixtureSourceOrCandidateApiProvided": false,
+  "syntheticTraceAloneCanQualifyProvider": false,
+  "actualRuntimeOrCallerPassClaimed": false,
+  "localExecutionAssigned": false,
+  "gates": {
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "D5BLocalExecution": "NotAuthorized",
+    "D5LocalValidation": "NotAuthorized",
+    "independentlyReviewedExecutableAdmission": "Pending",
+    "approvedEnvelopeGitBlob": null,
+    "R03Accepted": false,
+    "H2Passed": false,
+    "ReadyForHumanReviewGate": false,
+    "nativeUnityPlayer": "NotRun",
+    "realPlayerCellsNoCoverage": 18
+  }
+}

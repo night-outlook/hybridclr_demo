@@ -1,3 +1,69 @@
+# Current direction - separate runtime/caller method review; Local execution closed
+
+**Next role: Independent Source Review.** Request **D5B-P01-RUNTIME-CALLER-QUALIFICATION-R01** reviews the new runtime-admission and outer-caller qualification method/profile. It assigns no Local read, process, fixture, signal, write or publication. Production remains **CLOSED_NO_LOCAL_EXECUTION**.
+
+## Local return and carried facts
+
+Local returned **BlockedReadiness** for D5B-P01-PRESERVED-RECORD-RECONCILIATION-PROPOSAL-R01. Current runtime admission and outer caller qualification remain unresolved. Local reports that all four remote heads and R05 source/launch pins matched, same-session deployment/admission/approval/verification/archive records are accounted for, and all five mandatory prior anchors are established privately. **Only the separate prior index byte length is unavailable and may be null.** Admission/approval lengths were not reported missing.
+
+Primary records this user-supplied handoff with its provenance in [LOCAL_RETURN_INTAKE](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_2026-12-07/LOCAL_RETURN_INTAKE.md). No new private-anchor read or independent Primary inspection of those private values is claimed. The old public template remains historical; it does not reset Local's later established facts. Existing Mac objects and both Local-owned canonical records remain preserved.
+
+## Source and repository identities
+
+R05 remains PassPreservedRecordReaderSourceOnly at **b03c3bad8f87c864298b6593f036578da3ed36e7**. INV-05 is closed and OUT-01 preserved. Reader **1.0.3**, exact source **a9e0901e4675157a6bb5e19668aff215a9b8f31b**, source tree **a02649b158112e78877a3b04849df0e6757ece5a**. Previous proposal **af262395408c161f154af91c81b34f55e87bcbc3**. Reader, launch, tests, capture/continuation, package/native/build pins and prior evidence are unchanged.
+
+All four working branches are **codex/assembly-shadow-r01b-h1**.
+
+| Repository | Reference Mac path | Exact reference |
+| --- | --- | --- |
+| night-outlook/hybridclr_demo | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo | incoming af262395408c161f154af91c81b34f55e87bcbc3; latest qualification proposal is its containing documentation-only child |
+| night-outlook/hybridclr | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr | c3c232023724cbad565b85e9b2c3beea8ce2789a |
+| night-outlook/hybridclr_unity | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity | 948c0e3b4f8891481301770115e8ba4945eea6de |
+| night-outlook/il2cpp_plus | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus | 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3 |
+
+Canonical remotes are the corresponding https://github.com/night-outlook/ repository URLs with .git suffix. These Mac paths are reference identities, not fresh checkout observations or synchronization instructions. The final external handoff supplies the actual latest pushed proposal SHA after four-head verification. Its sole parent is **af262395408c161f154af91c81b34f55e87bcbc3**, whose tree is **72beefa4e72204b4cb4b188883de488187f948da**; PUBLICATION_CONTRACT.json declares the complete documentation-only delta.
+
+## Read order and review subject
+
+Read current README and this prefix, then the new [qualification packet](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_2026-12-07):
+
+1. LOCAL_RETURN_INTAKE.md, PROPOSAL.md and QUALIFICATION_PROFILE.json.
+2. RUNTIME_ADMISSION_METHOD.md, CALLER_QUALIFICATION_METHOD.md and FACILITY_BINDING.template.json.
+3. REVIEW_CASES.json, STAGED_PLAN.md and INDEPENDENT_REVIEW_REQUEST.md.
+4. SOURCE_INPUTS.json, SOURCE_CHECKS.json, INTERNAL_REVIEW.md, CANONICAL_PRESERVATION.json, PUBLICATION_CONTRACT.json, REMOTE_STATE.json and REFERENCES.json.
+
+The runtime method binds an independently trusted existing observer, authenticated installation evidence, actual launcher/dispatch selection, startup and transitive import/native dependencies, supported representations and exact source-required POSIX capabilities. Its actual provider, manifest and finite current-observation plan are not supplied by a public template. The target interpreter cannot admit itself. Any new observation requires its completed concrete plan and separate bounded decision.
+
+The caller method binds the actual outer facility/build/API and its reviewed dispatch, input, capture, wait, ownership, deadlines and cleanup behavior. R04's inline procedure and internal fixture helper do not identify that outer facility. Actual observer/caller identities remain unbound. No new caller, nested wrapper, generic command-tool assumption or synthetic host pass is promoted to actual capability.
+
+The **25 finite review cases** contain conforming conditions and counterexamples. They are planned qualification/review cases, not executed fixtures. Candidate-specific source/API integration follows only after the real interface is identified. Diagnostic target-Python execution requires prior runtime admission and a separately decided finite fixture scope. It uses synthetic inputs and reviewed fixture source, without reading the P01 archive or consuming real anchors.
+
+## Exact future R05 boundary retained
+
+The unchanged seven-element argv directly names /usr/bin/python3, uses -I -S -B -c, includes the exact 51,953-byte literal, and ends with --anchors-stdin. Cwd /; replacement environment exactly LANG=C, LC_ALL=C and PATH=/usr/bin:/bin:/usr/sbin:/sbin. Standalone SHA-256 **921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8**; launch-spec SHA-256 **fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076**; literal SHA-256 **bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc**.
+
+Future reader stdin is at most 4,096 private UTF-8 bytes plus EOF. The one attempt is consumed immediately before creation, including failed or uncertain creation. Caller requirements remain 300 seconds total from before creation through both stream EOFs and direct-child reap, then at most 10 seconds invalid-attempt cleanup: TERM at most 5, KILL/reap/drain at most 5. No kernel preemption or descendant-extinction guarantee is inferred.
+
+Stdout is bounded at 32,768 bytes plus one overflow probe; private stderr at 4,096 plus one probe; any stderr prevents projection acceptance. A separate private caller receipt is at most 8,192 ASCII bytes. Raw streams, actual exit versus signal, ownership, invalidity and cleanup must be complete and attributable. An API yield timeout, console excerpt, merged PTY, receipt assertion or late complete packet cannot substitute for those facts. No automatic retry exists.
+
+Expected normal R05 result remains **VerifiedSelectedRecords / Partial / exit 2**, with WholeR04WrapperDigestNotRecorded. Complete/0 is unexplained for the unchanged normal path. Exit 74, signal, stderr, timeout, incomplete capture or uncertain cleanup defeats acceptance even if earlier stdout looks complete. The fixed archive and six-record content-read set, original observation limits and existing object policies remain unchanged.
+
+## Required review, evidence and stopping point
+
+Independent review concerns the new methods/profile and explicit unknowns. Assign **PassRuntimeCallerQualificationDesignOnly** or **ReturnRequired**, as specified in INDEPENDENT_REVIEW_REQUEST.md. A design pass cannot fill private fields, establish actual runtime/caller admission, authorize Local operations or reopen the whole R05 source review.
+
+Fresh Primary evidence is limited to 21 authenticated input pins, inert source/literal/vector checks, source-derived capability/import audit, document/profile consistency and canonical preservation. No reader, test suite, capture/selfcheck, actual runtime/caller, Unity/native/Player or Local operation was executed. Earlier test evidence remains retained and correctly attributed.
+
+Required Local validations now: **none assigned**. Permitted Local fixes: **none assigned**. No actual Mac output path, provider command, file read, process, probe, signal, installation, cleanup, synchronization, report write or publication is authorized. Preserve existing deployment, admission, approval, verification, archive, prior source/evidence and Local-owned records.
+
+After method review, the actual provider/API/manifest inputs must make a finite plan concrete before any observation decision. Primary then assesses real qualification evidence for the later one-attempt reader decision. Stop at the independent method verdict now; no Local task follows automatically.
+
+**Gates:** CLOSED_NO_LOCAL_EXECUTION; D5BLocalExecution/D5LocalValidation NotAuthorized; independentlyReviewedExecutableAdmission Pending; approvedEnvelopeGitBlob null; R03Accepted/H2Passed/ReadyForHumanReviewGate false; native/Unity/Player NotRun; all 18 real Player cells NoCoverage.
+
+The complete previous WEB_TO_LOCAL follows unchanged as history; this prefix defines the current assignment.
+
+---
+
 # Current direction - R05 source accepted; preserved-record proposal only
 
 **Current task: prepare the concrete preserved-record reconciliation decision from completed private readiness evidence. No Local operation or handoff is assigned.** Proposal **D5B-P01-PRESERVED-RECORD-RECONCILIATION-PROPOSAL-R01**. Production remains **CLOSED_NO_LOCAL_EXECUTION**.
