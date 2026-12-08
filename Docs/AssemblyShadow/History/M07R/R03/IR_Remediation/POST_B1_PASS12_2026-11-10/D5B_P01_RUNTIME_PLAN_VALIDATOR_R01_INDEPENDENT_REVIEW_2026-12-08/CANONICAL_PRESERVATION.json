@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "B": "7e34273f69775ccf162a055b99e0c73e8fdc4ad3",
+  "P": "b9296a3866ab42afdde55047d1f64278866dc161",
+  "H": "041c8d38be2714fbe9273f8e37a02827730dedc7",
+  "records": [
+    {
+      "path": "Docs/AssemblyShadow/README.md",
+      "mode": "NewPrefix_ExactPriorBytesAsSuffix",
+      "prior": {
+        "bytes": 515425,
+        "sha256": "8cd6299882ad112d65d7b402c7568529dbf5510ae771b95fb33975aad9fd337f",
+        "gitBlob": "d3b8e859be7c4113d20d6cf8451edaaac211b5b7"
+      },
+      "prefix": {
+        "bytes": 4111,
+        "sha256": "79a6646b6d6550b3fa6efa0618e7927629f2a0894bb972f2ac56be22726853b6",
+        "gitBlob": "b4da6e8558d2988149c07b027309e5d29171c528"
+      },
+      "new": {
+        "bytes": 519536,
+        "sha256": "5f12e02bc063b3f83f2889c8e39ef5fcacbc8eb0c00fcc1e3e800a64c9a13587",
+        "gitBlob": "6321b5966da1d222b325ab4512697e1707025134"
+      },
+      "priorSuffixEqual": true
+    },
+    {
+      "path": "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md",
+      "mode": "NewPrefix_ExactPriorBytesAsSuffix",
+      "prior": {
+        "bytes": 621987,
+        "sha256": "d5dcf707913fb20fcfa4a555035567dd081cbed43d2c78f6c1e310178deaaa24",
+        "gitBlob": "fda164af407aef11bcab733e8602a2d6260d321b"
+      },
+      "prefix": {
+        "bytes": 8695,
+        "sha256": "0468907f978d48ab60118abc153aed34c7d71220a39d013c16e609fc3d8737c3",
+        "gitBlob": "c0a66e50a931a313c9c52c6cdeef814d437a25d0"
+      },
+      "new": {
+        "bytes": 630682,
+        "sha256": "4a1c529606a78abe6a3b66ade235257fd0eaab675e926f78bca00c4c3a42f359",
+        "gitBlob": "74108e1ec6b1ffee889016b39ee0d4f648983ee4"
+      },
+      "priorSuffixEqual": true
+    },
+    {
+      "path": "Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md",
+      "mode": "ExactBytesAndBlobUnchangedAtB_P_H",
+      "pin": {
+        "bytes": 1328869,
+        "sha256": "2875300c109733794f08ee3c16a23ae6c91d595085f6f5b8de849f33fcb7b451",
+        "gitBlob": "152930a2e75d6db8a5cb84285ac315056caa610e"
+      }
+    },
+    {
+      "path": "Docs/AssemblyShadow/Handoff/RETURN_TO_WEB.md",
+      "mode": "ExactBytesAndBlobUnchangedAtB_P_H",
+      "pin": {
+        "bytes": 731751,
+        "sha256": "bab7326f94ae62800a29819281ee7e33c5e328fe0a0685912d190297810c077a",
+        "gitBlob": "c071b44c9fd6429fafa3bb4707c0a0a5837bdc4a"
+      }
+    }
+  ],
+  "proof": "Complete tree-derived B-to-P and P-to-H deltas and original byte comparisons",
+  "unchangedHistoryAndImplementationBeyondNewSource": true,
+  "privateMacObjectsReadOrChanged": false
+}

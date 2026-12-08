@@ -1,0 +1,1275 @@
+{
+  "schemaVersion": 1,
+  "kind": "IndependentInertSourceAndEvidenceReconciliation",
+  "requestId": "D5B-P01-RUNTIME-PLAN-VALIDATOR-R01",
+  "result": "Passed",
+  "reviewedIdentities": {
+    "B": {
+      "commit": "7e34273f69775ccf162a055b99e0c73e8fdc4ad3",
+      "tree": "a36fd35fe36a0d71058114db5da2192b7f2b7b58",
+      "soleParent": "836b172902ac703d3f85cd8d8a758ce2f2dfcaba"
+    },
+    "P": {
+      "commit": "b9296a3866ab42afdde55047d1f64278866dc161",
+      "tree": "2dabc16de58a756d0fb56c56d220a8813b31af3d",
+      "soleParent": "7e34273f69775ccf162a055b99e0c73e8fdc4ad3"
+    },
+    "H": {
+      "commit": "041c8d38be2714fbe9273f8e37a02827730dedc7",
+      "tree": "7e72f29f574bedf484f1d5eb63bd60a69a04fe3d",
+      "soleParent": "b9296a3866ab42afdde55047d1f64278866dc161"
+    }
+  },
+  "completeSourceDelta": [
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08/DESIGN.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "DESIGN.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a616f1b3694492a42037e48715c20b4c6e407b75",
+        "size": 17379,
+        "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/a616f1b3694492a42037e48715c20b4c6e407b75"
+      }
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1/runtime_plan_v1.py",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "runtime_plan_v1.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bad94c52144ca0f1cbbc04966141ae56488d0c08",
+        "size": 23528,
+        "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/bad94c52144ca0f1cbbc04966141ae56488d0c08"
+      }
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1/test_runtime_plan_v1.py",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "test_runtime_plan_v1.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6f7aaaeed4eea587f07e70137a3b4412bb58909c",
+        "size": 72962,
+        "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/6f7aaaeed4eea587f07e70137a3b4412bb58909c"
+      }
+    }
+  ],
+  "completeEvidenceDelta": [
+    {
+      "path": "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md",
+      "status": "modified",
+      "before": {
+        "path": "WEB_TO_LOCAL.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fda164af407aef11bcab733e8602a2d6260d321b",
+        "size": 621987,
+        "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/fda164af407aef11bcab733e8602a2d6260d321b"
+      },
+      "after": {
+        "path": "WEB_TO_LOCAL.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "74108e1ec6b1ffee889016b39ee0d4f648983ee4",
+        "size": 630682,
+        "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/74108e1ec6b1ffee889016b39ee0d4f648983ee4"
+      }
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08/CANONICAL_PRESERVATION.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "CANONICAL_PRESERVATION.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "14eef977a4fb55e5f68bfc49848fcb2966ff5b31",
+        "size": 2473,
+        "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/14eef977a4fb55e5f68bfc49848fcb2966ff5b31"
+      }
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08/IMPLEMENTATION_AND_EVIDENCE.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "IMPLEMENTATION_AND_EVIDENCE.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7ebaa1a17ba681dfc00c77ae73f0ec6ba67573e7",
+        "size": 8240,
+        "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/7ebaa1a17ba681dfc00c77ae73f0ec6ba67573e7"
+      }
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08/INDEPENDENT_REVIEW_REQUEST.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "INDEPENDENT_REVIEW_REQUEST.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "509bcce945d08486768521c7557301f3c42b60e6",
+        "size": 6443,
+        "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/509bcce945d08486768521c7557301f3c42b60e6"
+      }
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08/INTERNAL_REVIEW.md",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "INTERNAL_REVIEW.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "acd50b9b359ed61585cf17ffec1898416b84d765",
+        "size": 2111,
+        "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/acd50b9b359ed61585cf17ffec1898416b84d765"
+      }
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08/PUBLICATION_CONTRACT.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "PUBLICATION_CONTRACT.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "76af34891a4e2fe6c16d7da4b38b822661e3f3f0",
+        "size": 4163,
+        "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/76af34891a4e2fe6c16d7da4b38b822661e3f3f0"
+      }
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08/REGRESSION_CASES.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "REGRESSION_CASES.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "774a0b5ea9987a6d53cd4e45b6e22f3d626a1973",
+        "size": 7988,
+        "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/774a0b5ea9987a6d53cd4e45b6e22f3d626a1973"
+      }
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08/REGRESSION_EVIDENCE.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "REGRESSION_EVIDENCE.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9910d8699a529a562dc2b1f7779b04929f64912a",
+        "size": 5189,
+        "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/9910d8699a529a562dc2b1f7779b04929f64912a"
+      }
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08/REMOTE_STATE.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "REMOTE_STATE.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d1d92cd201767d30c161e7a8d07dca84bbe45657",
+        "size": 4620,
+        "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/d1d92cd201767d30c161e7a8d07dca84bbe45657"
+      }
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08/SCOPE_STATE.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "SCOPE_STATE.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6b795e8fe7ae808b9cc9ca20b659f32425479625",
+        "size": 8558,
+        "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/6b795e8fe7ae808b9cc9ca20b659f32425479625"
+      }
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08/SOURCE_CHECKS.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "SOURCE_CHECKS.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "70b8f59e2c39417e1b74b86c111456fa160366b5",
+        "size": 1533,
+        "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/70b8f59e2c39417e1b74b86c111456fa160366b5"
+      }
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08/SOURCE_HOST_STATIC.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "SOURCE_HOST_STATIC.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "aa4ed111b8ca01822ca2ae6baf9ad6f44aacffb6",
+        "size": 542,
+        "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/aa4ed111b8ca01822ca2ae6baf9ad6f44aacffb6"
+      }
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08/SOURCE_IDENTITY.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "SOURCE_IDENTITY.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "59ccc0716b08dd27b7c1eed04af767487f5c7952",
+        "size": 2087,
+        "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/59ccc0716b08dd27b7c1eed04af767487f5c7952"
+      }
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08/SOURCE_INPUTS.json",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "SOURCE_INPUTS.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b5e6805292c05757859bd36d167c4d4f3dcd7fef",
+        "size": 8092,
+        "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/b5e6805292c05757859bd36d167c4d4f3dcd7fef"
+      }
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08/unittest.stderr.txt",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "unittest.stderr.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "48ccad3c7bc8584cb6887abbcc86a72d28990beb",
+        "size": 16638,
+        "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/48ccad3c7bc8584cb6887abbcc86a72d28990beb"
+      }
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08/unittest.stdout.txt",
+      "status": "added",
+      "before": null,
+      "after": {
+        "path": "unittest.stdout.txt",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "size": 0,
+        "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "path": "Docs/AssemblyShadow/README.md",
+      "status": "modified",
+      "before": {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d3b8e859be7c4113d20d6cf8451edaaac211b5b7",
+        "size": 515425,
+        "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/d3b8e859be7c4113d20d6cf8451edaaac211b5b7"
+      },
+      "after": {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6321b5966da1d222b325ab4512697e1707025134",
+        "size": 519536,
+        "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/6321b5966da1d222b325ab4512697e1707025134"
+      }
+    }
+  ],
+  "gitTrees": {
+    "count": 42,
+    "allCompleteNonrecursive": true,
+    "allRecomputedGitTreesMatched": true,
+    "pathResolutionCount": 81,
+    "proof": "GIT_TREE_EVIDENCE.json"
+  },
+  "sourcePins": [
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1/runtime_plan_v1.py",
+      "bytes": 23528,
+      "sha256": "7debe43437098df97fb9b4bee5f8d7cad136090bae34931e1e2ade02dd0ce0b5",
+      "gitBlob": "bad94c52144ca0f1cbbc04966141ae56488d0c08"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1/test_runtime_plan_v1.py",
+      "bytes": 72962,
+      "sha256": "c3e6d5c207f17eee320cdf92983f3c82f154231f1ee67491a286664cc6618775",
+      "gitBlob": "6f7aaaeed4eea587f07e70137a3b4412bb58909c"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08/DESIGN.md",
+      "bytes": 17379,
+      "sha256": "0fa6564602cb9f9125a0feb2f7b3f79a788048e2330e52b4ae965d327e70f3a6",
+      "gitBlob": "a616f1b3694492a42037e48715c20b4c6e407b75"
+    }
+  ],
+  "fetchedPublicationFilesMatched": 20,
+  "retainedInputsMatched": 20,
+  "uniqueOriginalRepositoryPaths": 38,
+  "allFetchedCopiesStillMatchImmutablePinsAfterReview": true,
+  "canonicalPreservation": [
+    {
+      "path": "Docs/AssemblyShadow/README.md",
+      "mode": "NewPrefix_ExactPriorBytesAsSuffix",
+      "prior": {
+        "bytes": 515425,
+        "sha256": "8cd6299882ad112d65d7b402c7568529dbf5510ae771b95fb33975aad9fd337f",
+        "gitBlob": "d3b8e859be7c4113d20d6cf8451edaaac211b5b7"
+      },
+      "prefix": {
+        "bytes": 4111,
+        "sha256": "79a6646b6d6550b3fa6efa0618e7927629f2a0894bb972f2ac56be22726853b6",
+        "gitBlob": "b4da6e8558d2988149c07b027309e5d29171c528"
+      },
+      "new": {
+        "bytes": 519536,
+        "sha256": "5f12e02bc063b3f83f2889c8e39ef5fcacbc8eb0c00fcc1e3e800a64c9a13587",
+        "gitBlob": "6321b5966da1d222b325ab4512697e1707025134"
+      },
+      "priorSuffixEqual": true
+    },
+    {
+      "path": "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md",
+      "mode": "NewPrefix_ExactPriorBytesAsSuffix",
+      "prior": {
+        "bytes": 621987,
+        "sha256": "d5dcf707913fb20fcfa4a555035567dd081cbed43d2c78f6c1e310178deaaa24",
+        "gitBlob": "fda164af407aef11bcab733e8602a2d6260d321b"
+      },
+      "prefix": {
+        "bytes": 8695,
+        "sha256": "0468907f978d48ab60118abc153aed34c7d71220a39d013c16e609fc3d8737c3",
+        "gitBlob": "c0a66e50a931a313c9c52c6cdeef814d437a25d0"
+      },
+      "new": {
+        "bytes": 630682,
+        "sha256": "4a1c529606a78abe6a3b66ade235257fd0eaab675e926f78bca00c4c3a42f359",
+        "gitBlob": "74108e1ec6b1ffee889016b39ee0d4f648983ee4"
+      },
+      "priorSuffixEqual": true
+    },
+    {
+      "path": "Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md",
+      "mode": "ExactBytesAndBlobUnchangedAtB_P_H",
+      "pin": {
+        "bytes": 1328869,
+        "sha256": "2875300c109733794f08ee3c16a23ae6c91d595085f6f5b8de849f33fcb7b451",
+        "gitBlob": "152930a2e75d6db8a5cb84285ac315056caa610e"
+      }
+    },
+    {
+      "path": "Docs/AssemblyShadow/Handoff/RETURN_TO_WEB.md",
+      "mode": "ExactBytesAndBlobUnchangedAtB_P_H",
+      "pin": {
+        "bytes": 731751,
+        "sha256": "bab7326f94ae62800a29819281ee7e33c5e328fe0a0685912d190297810c077a",
+        "gitBlob": "c071b44c9fd6429fafa3bb4707c0a0a5837bdc4a"
+      }
+    }
+  ],
+  "allExistingPathsUnchangedInSourceDelta": true,
+  "allExistingPathsExceptExactCanonicalPrefixesUnchangedInEvidenceDelta": true,
+  "r05Binding": {
+    "literalAstConstants": {
+      "sourceSha256": "921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8",
+      "launchSha256": "fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076",
+      "literalSha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc",
+      "canonicalArgvSha256": "7250ef9c11a1afe36042e5f474d757fba9a14565c8e109838571ecc49e69bde2"
+    },
+    "independentlyCalculatedDigests": {
+      "sourceSha256": "921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8",
+      "launchSha256": "fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076",
+      "literalSha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc",
+      "canonicalArgvSha256": "7250ef9c11a1afe36042e5f474d757fba9a14565c8e109838571ecc49e69bde2"
+    },
+    "pins": {
+      "source": {
+        "bytes": 156028,
+        "sha256": "921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8",
+        "gitBlob": "fd28e4eacd3aa8548786c9594b7b34e2bb729265"
+      },
+      "launch": {
+        "bytes": 54191,
+        "sha256": "fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076",
+        "gitBlob": "c7b576d78162ac99b6f5e8d4da4fbe5984afca68"
+      },
+      "literalArgument": {
+        "bytes": 51953,
+        "sha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc",
+        "gitBlob": "514be1301e5dcd8bee5401401ff78fcdf795e466"
+      },
+      "canonicalArgv": {
+        "bytes": 52168,
+        "sha256": "7250ef9c11a1afe36042e5f474d757fba9a14565c8e109838571ecc49e69bde2",
+        "gitBlob": "f57572723bdf0dfbb53f1432cd3f2e1c01ee3790"
+      }
+    },
+    "oldLaunchOrReaderExecuted": false,
+    "literalDecodedCompiledOrExecuted": false
+  },
+  "python39Grammar": {
+    "result": "Passed",
+    "paths": [
+      "Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1/runtime_plan_v1.py",
+      "Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1/test_runtime_plan_v1.py"
+    ],
+    "runtimeExecution": false
+  },
+  "validatorDirectImports": [
+    "hashlib",
+    "json",
+    "re"
+  ],
+  "validatorPublicFunctions": [
+    "provider_adapter_status",
+    "validate_candidate_plan"
+  ],
+  "topLevelIfCount": 0,
+  "methods": {
+    "classCounts": {
+      "PublicContractTests": 9,
+      "ParsingTests": 15,
+      "BindingAndSchemaTests": 12,
+      "GraphAndRepresentationTests": 27,
+      "PathDeclarationTests": 10,
+      "OperationTests": 7,
+      "BudgetAndNumericTests": 15,
+      "SchemaCeilingTests": 6
+    },
+    "distinctQualifiedMethods": 101,
+    "distinctNormalizedMethodBodies": 100,
+    "sameBodyGroups": [
+      [
+        "test_runtime_plan_v1.PublicContractTests.test_literal_mixed_representation_plan_has_independent_exact_counts",
+        "test_runtime_plan_v1.BudgetAndNumericTests.test_exact_required_budget_values_are_accepted"
+      ]
+    ],
+    "sourceManifestPrimaryAndIndependentLogsMatch": true,
+    "inventory": [
+      {
+        "qualified": "test_runtime_plan_v1.PublicContractTests.test_literal_mixed_representation_plan_has_independent_exact_counts",
+        "class": "PublicContractTests",
+        "method": "test_literal_mixed_representation_plan_has_independent_exact_counts",
+        "startLine": 242,
+        "endLine": 243
+      },
+      {
+        "qualified": "test_runtime_plan_v1.PublicContractTests.test_provider_adapter_is_always_unavailable_with_exact_fixed_envelope",
+        "class": "PublicContractTests",
+        "method": "test_provider_adapter_is_always_unavailable_with_exact_fixed_envelope",
+        "startLine": 245,
+        "endLine": 255
+      },
+      {
+        "qualified": "test_runtime_plan_v1.PublicContractTests.test_adapter_accepts_no_provider_or_mock_parameters",
+        "class": "PublicContractTests",
+        "method": "test_adapter_accepts_no_provider_or_mock_parameters",
+        "startLine": 257,
+        "endLine": 262
+      },
+      {
+        "qualified": "test_runtime_plan_v1.PublicContractTests.test_returned_results_do_not_share_mutable_state",
+        "class": "PublicContractTests",
+        "method": "test_returned_results_do_not_share_mutable_state",
+        "startLine": 264,
+        "endLine": 271
+      },
+      {
+        "qualified": "test_runtime_plan_v1.PublicContractTests.test_success_does_not_authenticate_fabricated_declarations",
+        "class": "PublicContractTests",
+        "method": "test_success_does_not_authenticate_fabricated_declarations",
+        "startLine": 273,
+        "endLine": 281
+      },
+      {
+        "qualified": "test_runtime_plan_v1.PublicContractTests.test_library_calls_write_no_stdout_or_stderr",
+        "class": "PublicContractTests",
+        "method": "test_library_calls_write_no_stdout_or_stderr",
+        "startLine": 283,
+        "endLine": 293
+      },
+      {
+        "qualified": "test_runtime_plan_v1.PublicContractTests.test_refusals_never_echo_input_paths_or_exception_text",
+        "class": "PublicContractTests",
+        "method": "test_refusals_never_echo_input_paths_or_exception_text",
+        "startLine": 295,
+        "endLine": 306
+      },
+      {
+        "qualified": "test_runtime_plan_v1.PublicContractTests.test_payload_types_must_be_exact_bytes",
+        "class": "PublicContractTests",
+        "method": "test_payload_types_must_be_exact_bytes",
+        "startLine": 308,
+        "endLine": 325
+      },
+      {
+        "qualified": "test_runtime_plan_v1.PublicContractTests.test_expected_pin_requires_exact_str_and_lowercase_hex",
+        "class": "PublicContractTests",
+        "method": "test_expected_pin_requires_exact_str_and_lowercase_hex",
+        "startLine": 327,
+        "endLine": 344
+      },
+      {
+        "qualified": "test_runtime_plan_v1.ParsingTests.test_each_payload_accepts_exact_131072_byte_boundary",
+        "class": "ParsingTests",
+        "method": "test_each_payload_accepts_exact_131072_byte_boundary",
+        "startLine": 348,
+        "endLine": 354
+      },
+      {
+        "qualified": "test_runtime_plan_v1.ParsingTests.test_each_payload_rejects_131073_bytes",
+        "class": "ParsingTests",
+        "method": "test_each_payload_rejects_131073_bytes",
+        "startLine": 356,
+        "endLine": 359
+      },
+      {
+        "qualified": "test_runtime_plan_v1.ParsingTests.test_profile_size_and_depth_are_bounded_before_json_loads",
+        "class": "ParsingTests",
+        "method": "test_profile_size_and_depth_are_bounded_before_json_loads",
+        "startLine": 361,
+        "endLine": 370
+      },
+      {
+        "qualified": "test_runtime_plan_v1.ParsingTests.test_invalid_utf8_bom_and_lone_surrogates_are_refused",
+        "class": "ParsingTests",
+        "method": "test_invalid_utf8_bom_and_lone_surrogates_are_refused",
+        "startLine": 372,
+        "endLine": 378
+      },
+      {
+        "qualified": "test_runtime_plan_v1.ParsingTests.test_valid_surrogate_pair_is_a_string_then_schema_refusal",
+        "class": "ParsingTests",
+        "method": "test_valid_surrogate_pair_is_a_string_then_schema_refusal",
+        "startLine": 380,
+        "endLine": 383
+      },
+      {
+        "qualified": "test_runtime_plan_v1.ParsingTests.test_decoded_duplicate_keys_are_refused_at_every_depth",
+        "class": "ParsingTests",
+        "method": "test_decoded_duplicate_keys_are_refused_at_every_depth",
+        "startLine": 385,
+        "endLine": 392
+      },
+      {
+        "qualified": "test_runtime_plan_v1.ParsingTests.test_nonfinite_numbers_are_not_json",
+        "class": "ParsingTests",
+        "method": "test_nonfinite_numbers_are_not_json",
+        "startLine": 394,
+        "endLine": 398
+      },
+      {
+        "qualified": "test_runtime_plan_v1.ParsingTests.test_malformed_json_is_redacted",
+        "class": "ParsingTests",
+        "method": "test_malformed_json_is_redacted",
+        "startLine": 400,
+        "endLine": 405
+      },
+      {
+        "qualified": "test_runtime_plan_v1.ParsingTests.test_root_containers_have_depth_one_and_boundary_is_24",
+        "class": "ParsingTests",
+        "method": "test_root_containers_have_depth_one_and_boundary_is_24",
+        "startLine": 407,
+        "endLine": 412
+      },
+      {
+        "qualified": "test_runtime_plan_v1.ParsingTests.test_quoted_brackets_and_escaped_quotes_do_not_count_as_nesting",
+        "class": "ParsingTests",
+        "method": "test_quoted_brackets_and_escaped_quotes_do_not_count_as_nesting",
+        "startLine": 414,
+        "endLine": 418
+      },
+      {
+        "qualified": "test_runtime_plan_v1.ParsingTests.test_node_boundary_counts_containers_and_scalars",
+        "class": "ParsingTests",
+        "method": "test_node_boundary_counts_containers_and_scalars",
+        "startLine": 420,
+        "endLine": 425
+      },
+      {
+        "qualified": "test_runtime_plan_v1.ParsingTests.test_node_boundary_also_counts_decoded_object_keys",
+        "class": "ParsingTests",
+        "method": "test_node_boundary_also_counts_decoded_object_keys",
+        "startLine": 427,
+        "endLine": 433
+      },
+      {
+        "qualified": "test_runtime_plan_v1.ParsingTests.test_string_limit_uses_decoded_utf8_bytes_for_keys_and_values",
+        "class": "ParsingTests",
+        "method": "test_string_limit_uses_decoded_utf8_bytes_for_keys_and_values",
+        "startLine": 435,
+        "endLine": 442
+      },
+      {
+        "qualified": "test_runtime_plan_v1.ParsingTests.test_scalar_or_array_roots_are_schema_invalid",
+        "class": "ParsingTests",
+        "method": "test_scalar_or_array_roots_are_schema_invalid",
+        "startLine": 444,
+        "endLine": 448
+      },
+      {
+        "qualified": "test_runtime_plan_v1.ParsingTests.test_huge_numeric_token_fails_without_exception_echo",
+        "class": "ParsingTests",
+        "method": "test_huge_numeric_token_fails_without_exception_echo",
+        "startLine": 450,
+        "endLine": 455
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BindingAndSchemaTests.test_profile_pin_hashes_exact_input_bytes",
+        "class": "BindingAndSchemaTests",
+        "method": "test_profile_pin_hashes_exact_input_bytes",
+        "startLine": 459,
+        "endLine": 466
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BindingAndSchemaTests.test_plan_embedded_pin_cannot_override_separate_expected_pin",
+        "class": "BindingAndSchemaTests",
+        "method": "test_plan_embedded_pin_cannot_override_separate_expected_pin",
+        "startLine": 468,
+        "endLine": 474
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BindingAndSchemaTests.test_stale_or_malformed_plan_profile_pin_is_refused",
+        "class": "BindingAndSchemaTests",
+        "method": "test_stale_or_malformed_plan_profile_pin_is_refused",
+        "startLine": 476,
+        "endLine": 482
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BindingAndSchemaTests.test_reader_binding_is_fixed_in_profile_and_plan",
+        "class": "BindingAndSchemaTests",
+        "method": "test_reader_binding_is_fixed_in_profile_and_plan",
+        "startLine": 484,
+        "endLine": 495
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BindingAndSchemaTests.test_provider_binding_must_match_each_supplied_field",
+        "class": "BindingAndSchemaTests",
+        "method": "test_provider_binding_must_match_each_supplied_field",
+        "startLine": 497,
+        "endLine": 503
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BindingAndSchemaTests.test_installation_binding_must_match_each_supplied_field",
+        "class": "BindingAndSchemaTests",
+        "method": "test_installation_binding_must_match_each_supplied_field",
+        "startLine": 505,
+        "endLine": 511
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BindingAndSchemaTests.test_profile_exact_keys_at_every_mapping_level",
+        "class": "BindingAndSchemaTests",
+        "method": "test_profile_exact_keys_at_every_mapping_level",
+        "startLine": 513,
+        "endLine": 531
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BindingAndSchemaTests.test_plan_exact_keys_at_every_mapping_level",
+        "class": "BindingAndSchemaTests",
+        "method": "test_plan_exact_keys_at_every_mapping_level",
+        "startLine": 533,
+        "endLine": 549
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BindingAndSchemaTests.test_version_kind_and_structural_types_are_exact",
+        "class": "BindingAndSchemaTests",
+        "method": "test_version_kind_and_structural_types_are_exact",
+        "startLine": 551,
+        "endLine": 570
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BindingAndSchemaTests.test_identifier_grammar_and_64_character_limit",
+        "class": "BindingAndSchemaTests",
+        "method": "test_identifier_grammar_and_64_character_limit",
+        "startLine": 572,
+        "endLine": 582
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BindingAndSchemaTests.test_declaration_digest_grammar_and_no_authentication_fields",
+        "class": "BindingAndSchemaTests",
+        "method": "test_declaration_digest_grammar_and_no_authentication_fields",
+        "startLine": 584,
+        "endLine": 599
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BindingAndSchemaTests.test_identifier_grammar_applies_to_installation_components_and_record_ids",
+        "class": "BindingAndSchemaTests",
+        "method": "test_identifier_grammar_applies_to_installation_components_and_record_ids",
+        "startLine": 601,
+        "endLine": 618
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_input_record_order_does_not_replace_canonical_operation_order",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_input_record_order_does_not_replace_canonical_operation_order",
+        "startLine": 622,
+        "endLine": 626
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_declared_dependency_cycles_terminate_and_are_accepted",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_declared_dependency_cycles_terminate_and_are_accepted",
+        "startLine": 628,
+        "endLine": 632
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_multiple_independent_closure_roots_are_allowed",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_multiple_independent_closure_roots_are_allowed",
+        "startLine": 634,
+        "endLine": 639
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_component_and_record_identifiers_are_separate_namespaces",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_component_and_record_identifiers_are_separate_namespaces",
+        "startLine": 641,
+        "endLine": 646
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_roots_must_be_nonempty_unique_existing_identifiers",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_roots_must_be_nonempty_unique_existing_identifiers",
+        "startLine": 648,
+        "endLine": 653
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_each_component_must_be_reachable",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_each_component_must_be_reachable",
+        "startLine": 655,
+        "endLine": 658
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_dependency_targets_exist_and_edges_are_unique_ids",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_dependency_targets_exist_and_edges_are_unique_ids",
+        "startLine": 660,
+        "endLine": 665
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_all_twelve_import_seed_names_are_required",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_all_twelve_import_seed_names_are_required",
+        "startLine": 667,
+        "endLine": 672
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_seed_name_on_non_module_role_does_not_cover_seed",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_seed_name_on_non_module_role_does_not_cover_seed",
+        "startLine": 674,
+        "endLine": 677
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_coverage_tags_are_exact_unique_and_complete",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_coverage_tags_are_exact_unique_and_complete",
+        "startLine": 679,
+        "endLine": 686
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_component_ids_and_python_module_names_are_unique",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_component_ids_and_python_module_names_are_unique",
+        "startLine": 688,
+        "endLine": 696
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_python_module_names_accept_leading_underscores_and_dotted_segments",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_python_module_names_accept_leading_underscores_and_dotted_segments",
+        "startLine": 698,
+        "endLine": 705
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_python_module_names_refuse_malformed_or_overlength_import_segments",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_python_module_names_refuse_malformed_or_overlength_import_segments",
+        "startLine": 707,
+        "endLine": 718
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_roles_require_exactly_one_launcher_and_interpreter_and_a_startup",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_roles_require_exactly_one_launcher_and_interpreter_and_a_startup",
+        "startLine": 720,
+        "endLine": 728
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_launcher_interpreter_and_native_roles_require_native_image",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_launcher_interpreter_and_native_roles_require_native_image",
+        "startLine": 730,
+        "endLine": 735
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_launcher_locator_is_exact_and_requires_file",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_launcher_locator_is_exact_and_requires_file",
+        "startLine": 737,
+        "endLine": 744
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_interpreter_and_native_roles_can_share_declared_image_container",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_interpreter_and_native_roles_can_share_declared_image_container",
+        "startLine": 746,
+        "endLine": 750
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_every_object_reference_exists_and_every_object_is_referenced",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_every_object_reference_exists_and_every_object_is_referenced",
+        "startLine": 752,
+        "endLine": 759
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_object_ids_are_unique",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_object_ids_are_unique",
+        "startLine": 761,
+        "endLine": 764
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_source_and_bytecode_require_file_with_null_container_fields",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_source_and_bytecode_require_file_with_null_container_fields",
+        "startLine": 766,
+        "endLine": 772
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_archive_builtin_frozen_and_native_image_container_relationships",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_archive_builtin_frozen_and_native_image_container_relationships",
+        "startLine": 774,
+        "endLine": 791
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_members_are_canonical_relative_names_with_all_control_ranges_rejected",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_members_are_canonical_relative_names_with_all_control_ranges_rejected",
+        "startLine": 793,
+        "endLine": 805
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_container_locators_are_opaque_ascii_identifiers",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_container_locators_are_opaque_ascii_identifiers",
+        "startLine": 807,
+        "endLine": 816
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_duplicate_container_locators_refused_for_conflicting_or_equal_seals",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_duplicate_container_locators_refused_for_conflicting_or_equal_seals",
+        "startLine": 818,
+        "endLine": 830
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_file_and_container_digest_fields_require_lowercase_sha256",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_file_and_container_digest_fields_require_lowercase_sha256",
+        "startLine": 832,
+        "endLine": 838
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_container_seals_do_not_accept_invented_file_fields",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_container_seals_do_not_accept_invented_file_fields",
+        "startLine": 840,
+        "endLine": 845
+      },
+      {
+        "qualified": "test_runtime_plan_v1.GraphAndRepresentationTests.test_unknown_roles_forms_object_kinds_and_container_types_are_refused",
+        "class": "GraphAndRepresentationTests",
+        "method": "test_unknown_roles_forms_object_kinds_and_container_types_are_refused",
+        "startLine": 847,
+        "endLine": 853
+      },
+      {
+        "qualified": "test_runtime_plan_v1.PathDeclarationTests.test_all_file_and_absence_parent_prefixes_are_required",
+        "class": "PathDeclarationTests",
+        "method": "test_all_file_and_absence_parent_prefixes_are_required",
+        "startLine": 857,
+        "endLine": 862
+      },
+      {
+        "qualified": "test_runtime_plan_v1.PathDeclarationTests.test_extra_ancestors_are_refused",
+        "class": "PathDeclarationTests",
+        "method": "test_extra_ancestors_are_refused",
+        "startLine": 864,
+        "endLine": 867
+      },
+      {
+        "qualified": "test_runtime_plan_v1.PathDeclarationTests.test_canonical_absolute_paths_reject_relative_dot_empty_and_control_components",
+        "class": "PathDeclarationTests",
+        "method": "test_canonical_absolute_paths_reject_relative_dot_empty_and_control_components",
+        "startLine": 869,
+        "endLine": 879
+      },
+      {
+        "qualified": "test_runtime_plan_v1.PathDeclarationTests.test_root_is_allowed_only_as_ancestor",
+        "class": "PathDeclarationTests",
+        "method": "test_root_is_allowed_only_as_ancestor",
+        "startLine": 881,
+        "endLine": 886
+      },
+      {
+        "qualified": "test_runtime_plan_v1.PathDeclarationTests.test_path_utf8_byte_boundary_1024",
+        "class": "PathDeclarationTests",
+        "method": "test_path_utf8_byte_boundary_1024",
+        "startLine": 888,
+        "endLine": 901
+      },
+      {
+        "qualified": "test_runtime_plan_v1.PathDeclarationTests.test_absence_present_object_and_required_ancestor_conflicts",
+        "class": "PathDeclarationTests",
+        "method": "test_absence_present_object_and_required_ancestor_conflicts",
+        "startLine": 903,
+        "endLine": 908
+      },
+      {
+        "qualified": "test_runtime_plan_v1.PathDeclarationTests.test_file_cannot_be_another_file_or_absence_required_parent",
+        "class": "PathDeclarationTests",
+        "method": "test_file_cannot_be_another_file_or_absence_required_parent",
+        "startLine": 910,
+        "endLine": 915
+      },
+      {
+        "qualified": "test_runtime_plan_v1.PathDeclarationTests.test_paths_are_unique_within_and_across_record_categories",
+        "class": "PathDeclarationTests",
+        "method": "test_paths_are_unique_within_and_across_record_categories",
+        "startLine": 917,
+        "endLine": 926
+      },
+      {
+        "qualified": "test_runtime_plan_v1.PathDeclarationTests.test_record_ids_are_globally_unique_across_objects_ancestors_and_absences",
+        "class": "PathDeclarationTests",
+        "method": "test_record_ids_are_globally_unique_across_objects_ancestors_and_absences",
+        "startLine": 928,
+        "endLine": 937
+      },
+      {
+        "qualified": "test_runtime_plan_v1.PathDeclarationTests.test_lexical_checks_do_not_normalize_case_or_unicode",
+        "class": "PathDeclarationTests",
+        "method": "test_lexical_checks_do_not_normalize_case_or_unicode",
+        "startLine": 939,
+        "endLine": 948
+      },
+      {
+        "qualified": "test_runtime_plan_v1.OperationTests.test_missing_extra_repeated_and_reordered_operations_are_refused",
+        "class": "OperationTests",
+        "method": "test_missing_extra_repeated_and_reordered_operations_are_refused",
+        "startLine": 952,
+        "endLine": 968
+      },
+      {
+        "qualified": "test_runtime_plan_v1.OperationTests.test_ancestor_sort_is_depth_then_path_and_absence_sort_is_path",
+        "class": "OperationTests",
+        "method": "test_ancestor_sort_is_depth_then_path_and_absence_sort_is_path",
+        "startLine": 970,
+        "endLine": 976
+      },
+      {
+        "qualified": "test_runtime_plan_v1.OperationTests.test_discovery_recursion_retry_fallback_and_unknown_intents_are_refused",
+        "class": "OperationTests",
+        "method": "test_discovery_recursion_retry_fallback_and_unknown_intents_are_refused",
+        "startLine": 978,
+        "endLine": 984
+      },
+      {
+        "qualified": "test_runtime_plan_v1.OperationTests.test_every_operation_target_and_limit_is_exact",
+        "class": "OperationTests",
+        "method": "test_every_operation_target_and_limit_is_exact",
+        "startLine": 986,
+        "endLine": 994
+      },
+      {
+        "qualified": "test_runtime_plan_v1.OperationTests.test_operation_counts_reject_bool_float_negative_and_non_numbers",
+        "class": "OperationTests",
+        "method": "test_operation_counts_reject_bool_float_negative_and_non_numbers",
+        "startLine": 996,
+        "endLine": 1005
+      },
+      {
+        "qualified": "test_runtime_plan_v1.OperationTests.test_each_file_operation_includes_exactly_one_overflow_probe",
+        "class": "OperationTests",
+        "method": "test_each_file_operation_includes_exactly_one_overflow_probe",
+        "startLine": 1007,
+        "endLine": 1014
+      },
+      {
+        "qualified": "test_runtime_plan_v1.OperationTests.test_container_operations_have_zero_explicit_file_bytes",
+        "class": "OperationTests",
+        "method": "test_container_operations_have_zero_explicit_file_bytes",
+        "startLine": 1016,
+        "endLine": 1023
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BudgetAndNumericTests.test_exact_required_budget_values_are_accepted",
+        "class": "BudgetAndNumericTests",
+        "method": "test_exact_required_budget_values_are_accepted",
+        "startLine": 1027,
+        "endLine": 1028
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BudgetAndNumericTests.test_each_resource_budget_one_below_required_is_insufficient",
+        "class": "BudgetAndNumericTests",
+        "method": "test_each_resource_budget_one_below_required_is_insufficient",
+        "startLine": 1030,
+        "endLine": 1038
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BudgetAndNumericTests.test_each_budget_accepts_its_implementation_upper_boundary",
+        "class": "BudgetAndNumericTests",
+        "method": "test_each_budget_accepts_its_implementation_upper_boundary",
+        "startLine": 1040,
+        "endLine": 1054
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BudgetAndNumericTests.test_each_budget_one_above_implementation_maximum_is_invalid",
+        "class": "BudgetAndNumericTests",
+        "method": "test_each_budget_one_above_implementation_maximum_is_invalid",
+        "startLine": 1056,
+        "endLine": 1070
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BudgetAndNumericTests.test_positive_and_private_result_budget_lower_boundaries",
+        "class": "BudgetAndNumericTests",
+        "method": "test_positive_and_private_result_budget_lower_boundaries",
+        "startLine": 1072,
+        "endLine": 1085
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BudgetAndNumericTests.test_all_budget_fields_reject_bool_float_string_null_and_negative",
+        "class": "BudgetAndNumericTests",
+        "method": "test_all_budget_fields_reject_bool_float_string_null_and_negative",
+        "startLine": 1087,
+        "endLine": 1095
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BudgetAndNumericTests.test_chunk_cannot_exceed_per_object_limit",
+        "class": "BudgetAndNumericTests",
+        "method": "test_chunk_cannot_exceed_per_object_limit",
+        "startLine": 1097,
+        "endLine": 1103
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BudgetAndNumericTests.test_cleanup_allowance_cannot_exceed_total_seconds",
+        "class": "BudgetAndNumericTests",
+        "method": "test_cleanup_allowance_cannot_exceed_total_seconds",
+        "startLine": 1105,
+        "endLine": 1111
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BudgetAndNumericTests.test_aggregate_includes_probes_and_equal_digest_distinct_objects",
+        "class": "BudgetAndNumericTests",
+        "method": "test_aggregate_includes_probes_and_equal_digest_distinct_objects",
+        "startLine": 1113,
+        "endLine": 1121
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BudgetAndNumericTests.test_empty_source_and_bytecode_each_still_acquire_one_probe",
+        "class": "BudgetAndNumericTests",
+        "method": "test_empty_source_and_bytecode_each_still_acquire_one_probe",
+        "startLine": 1123,
+        "endLine": 1133
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BudgetAndNumericTests.test_empty_native_image_file_is_refused_even_with_consistent_plan",
+        "class": "BudgetAndNumericTests",
+        "method": "test_empty_native_image_file_is_refused_even_with_consistent_plan",
+        "startLine": 1135,
+        "endLine": 1143
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BudgetAndNumericTests.test_file_size_and_acquisition_maximum_including_probe",
+        "class": "BudgetAndNumericTests",
+        "method": "test_file_size_and_acquisition_maximum_including_probe",
+        "startLine": 1145,
+        "endLine": 1155
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BudgetAndNumericTests.test_aggregate_acquisition_exact_four_gibibyte_boundary",
+        "class": "BudgetAndNumericTests",
+        "method": "test_aggregate_acquisition_exact_four_gibibyte_boundary",
+        "startLine": 1157,
+        "endLine": 1168
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BudgetAndNumericTests.test_file_expected_bytes_rejects_bool_float_negative_and_non_integer",
+        "class": "BudgetAndNumericTests",
+        "method": "test_file_expected_bytes_rejects_bool_float_negative_and_non_integer",
+        "startLine": 1170,
+        "endLine": 1182
+      },
+      {
+        "qualified": "test_runtime_plan_v1.BudgetAndNumericTests.test_metadata_field_positive_integer_ceiling_and_exact_types",
+        "class": "BudgetAndNumericTests",
+        "method": "test_metadata_field_positive_integer_ceiling_and_exact_types",
+        "startLine": 1184,
+        "endLine": 1202
+      },
+      {
+        "qualified": "test_runtime_plan_v1.SchemaCeilingTests.test_component_count_accepts_256_and_refuses_257",
+        "class": "SchemaCeilingTests",
+        "method": "test_component_count_accepts_256_and_refuses_257",
+        "startLine": 1206,
+        "endLine": 1218
+      },
+      {
+        "qualified": "test_runtime_plan_v1.SchemaCeilingTests.test_object_count_accepts_256_with_independent_expected_sequence",
+        "class": "SchemaCeilingTests",
+        "method": "test_object_count_accepts_256_with_independent_expected_sequence",
+        "startLine": 1220,
+        "endLine": 1255
+      },
+      {
+        "qualified": "test_runtime_plan_v1.SchemaCeilingTests.test_ancestor_and_absence_combined_count_boundary",
+        "class": "SchemaCeilingTests",
+        "method": "test_ancestor_and_absence_combined_count_boundary",
+        "startLine": 1257,
+        "endLine": 1272
+      },
+      {
+        "qualified": "test_runtime_plan_v1.SchemaCeilingTests.test_dependency_edge_count_accepts_4096_and_refuses_4097",
+        "class": "SchemaCeilingTests",
+        "method": "test_dependency_edge_count_accepts_4096_and_refuses_4097",
+        "startLine": 1274,
+        "endLine": 1286
+      },
+      {
+        "qualified": "test_runtime_plan_v1.SchemaCeilingTests.test_total_metadata_exact_65536_and_above",
+        "class": "SchemaCeilingTests",
+        "method": "test_total_metadata_exact_65536_and_above",
+        "startLine": 1288,
+        "endLine": 1307
+      },
+      {
+        "qualified": "test_runtime_plan_v1.SchemaCeilingTests.test_operation_schema_ceiling_is_refused_without_unbounded_output",
+        "class": "SchemaCeilingTests",
+        "method": "test_operation_schema_ceiling_is_refused_without_unbounded_output",
+        "startLine": 1309,
+        "endLine": 1315
+      }
+    ]
+  },
+  "streams": {
+    "primaryRetained": {
+      "stdout": {
+        "path": "unittest.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderr": {
+        "path": "unittest.stderr.txt",
+        "bytes": 16638,
+        "sha256": "095792f1c475292588a8a8de72a94536b6b62f228e2fab0d646c1b74fb3338e5",
+        "gitBlob": "48ccad3c7bc8584cb6887abbcc86a72d28990beb"
+      }
+    },
+    "independentFresh": {
+      "stdout": {
+        "path": "independent_unittest.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderr": {
+        "path": "independent_unittest.stderr.txt",
+        "bytes": 16638,
+        "sha256": "e175279592d86b77b8926b6ebd17659c8543ca72bbfaae0376b9c97edd4f62a7",
+        "gitBlob": "41f3cdc4fb1dc05fbcdce23198bb417d6e20e5fc"
+      }
+    }
+  },
+  "primaryAndFreshStderrEqualExceptUnittestElapsedLine": true,
+  "primaryHistoricalProcessFacts": "RecordedByPrimary_NotNewlyObservedByIndependentReview",
+  "freshReplay": "SOURCE_HOST_EXECUTION.json",
+  "sourceBeforeAfterAtBothRunsMatched": true,
+  "actualQualification": {
+    "candidateBinding": "BindingBlocked",
+    "requirementCount": 25,
+    "statusCounts": {
+      "Unknown": 20,
+      "Unsupported": 5
+    },
+    "unsupportedScope": "UnchangedHistoricalR04RecipeOnly",
+    "rowsClosedByThisReview": 0,
+    "externalDependencies": {
+      "PE-01": "MissingAuthenticatedFacilityContracts",
+      "PE-02": "MissingAuthenticatedFiniteInstallationSelectionDependencyProfile",
+      "PE-03": "MissingExactCallerSupervisionCaptureRetentionEvidence"
+    },
+    "providerAdapter": "Unavailable"
+  },
+  "gates": {
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "D5BLocalExecution": "NotAuthorized",
+    "D5LocalValidation": "NotAuthorized",
+    "independentlyReviewedExecutableAdmission": "Pending",
+    "approvedEnvelopeGitBlob": null,
+    "R03Accepted": false,
+    "H2Passed": false,
+    "ReadyForHumanReviewGate": false,
+    "nativeUnityPlayer": "NotRun",
+    "realPlayerCellsNoCoverage": 18
+  },
+  "newReviewDirectoryAbsentAtH": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_INDEPENDENT_REVIEW_2026-12-08",
+  "initialFourRemoteHeads": [
+    {
+      "repository": "night-outlook/hybridclr_demo",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "sha": "041c8d38be2714fbe9273f8e37a02827730dedc7",
+      "observedBy": "GitHubConnector_ReadOnlyBootstrap",
+      "macCheckoutObserved": false
+    },
+    {
+      "repository": "night-outlook/hybridclr",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "sha": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+      "observedBy": "GitHubConnector_ReadOnlyBootstrap",
+      "macCheckoutObserved": false
+    },
+    {
+      "repository": "night-outlook/hybridclr_unity",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "sha": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "observedBy": "GitHubConnector_ReadOnlyBootstrap",
+      "macCheckoutObserved": false
+    },
+    {
+      "repository": "night-outlook/il2cpp_plus",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "sha": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+      "observedBy": "GitHubConnector_ReadOnlyBootstrap",
+      "macCheckoutObserved": false
+    }
+  ],
+  "newProjectExecutionPerformedByThisScript": false,
+  "macProviderPrivateAnchorOrReaderOperationPerformed": false
+}

@@ -1,0 +1,163 @@
+{
+  "kind": "IndependentInertParserApiAudit",
+  "reviewedSourceCommit": "b9296a3866ab42afdde55047d1f64278866dc161",
+  "reviewedSourceTree": "2dabc16de58a756d0fb56c56d220a8813b31af3d",
+  "reviewedEvidenceCommit": "041c8d38be2714fbe9273f8e37a02827730dedc7",
+  "matchedSourcePins": [
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1/runtime_plan_v1.py",
+      "bytes": 23528,
+      "sha256": "7debe43437098df97fb9b4bee5f8d7cad136090bae34931e1e2ade02dd0ce0b5",
+      "gitBlob": "bad94c52144ca0f1cbbc04966141ae56488d0c08"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1/test_runtime_plan_v1.py",
+      "bytes": 72962,
+      "sha256": "c3e6d5c207f17eee320cdf92983f3c82f154231f1ee67491a286664cc6618775",
+      "gitBlob": "6f7aaaeed4eea587f07e70137a3b4412bb58909c"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08/DESIGN.md",
+      "bytes": 17379,
+      "sha256": "0fa6564602cb9f9125a0feb2f7b3f79a788048e2330e52b4ae965d327e70f3a6",
+      "gitBlob": "a616f1b3694492a42037e48715c20b4c6e407b75"
+    }
+  ],
+  "imports": [
+    "hashlib",
+    "json",
+    "re"
+  ],
+  "publicApi": [
+    "validate_candidate_plan",
+    "provider_adapter_status"
+  ],
+  "formatLimits": {
+    "_INPUT_BYTES_MAXIMUM": 131072,
+    "_JSON_DEPTH_MAXIMUM": 24,
+    "_JSON_NODES_MAXIMUM": 16384,
+    "_STRING_BYTES_MAXIMUM": 2048,
+    "_RESULT_BYTES_MAXIMUM": 2048
+  },
+  "fixedResultKeys": [
+    "schemaVersion",
+    "result",
+    "reasonCode",
+    "claim",
+    "providerAdapter",
+    "candidateBound",
+    "runtimeAdmitted",
+    "callerQualified",
+    "readerInvocationAuthorized",
+    "production",
+    "counts"
+  ],
+  "fixedResultValues": {
+    "schemaVersion": 1,
+    "claim": "SuppliedDeclarationsOnly",
+    "providerAdapter": "Unavailable",
+    "candidateBound": false,
+    "runtimeAdmitted": false,
+    "callerQualified": false,
+    "readerInvocationAuthorized": false,
+    "production": "CLOSED_NO_LOCAL_EXECUTION"
+  },
+  "adapterArguments": [],
+  "adapterReturn": "Unconditional _result(Unavailable)",
+  "symbols": {
+    "_result": {
+      "startLine": 86,
+      "endLine": 109,
+      "astSha256": "52be0cc9afda4a69cfc80c6ad09fdc514b67b47a1f1e65ee26487db32560b3d0"
+    },
+    "_check_nesting": {
+      "startLine": 141,
+      "endLine": 163,
+      "astSha256": "e89af7afe456ec2d71f17885bfada482e33b50af2f518605c39dd850b531e52f"
+    },
+    "_decoded_pairs": {
+      "startLine": 166,
+      "endLine": 172,
+      "astSha256": "c041d11efc02364279e6b97afccae1569c6db5a9c976584f5c0d4934ed4b270d"
+    },
+    "_parse_integer": {
+      "startLine": 175,
+      "endLine": 180,
+      "astSha256": "321db1627c0c8c914dbf35dd44003f8ce8ea9c59baa60d1355fb488e51d9e4dc"
+    },
+    "_parse_float": {
+      "startLine": 183,
+      "endLine": 187,
+      "astSha256": "9b8d56a7609dd4e7b406f9feaa4e3a8e40a643bc004a3fd812f3b7c07a4a01c7"
+    },
+    "_check_parsed_tree": {
+      "startLine": 194,
+      "endLine": 215,
+      "astSha256": "aa3f1273c9f4ce75821518ad086114f6ec76c8673577ca26c4ddfa6fe4764122"
+    },
+    "_parse_json": {
+      "startLine": 218,
+      "endLine": 234,
+      "astSha256": "083356e88317cec32f53cdd13ec348b80202fbe897ead6ee2c428787f33c72e9"
+    },
+    "_reader_binding": {
+      "startLine": 237,
+      "endLine": 239,
+      "astSha256": "dda57f8948f076faaccd8f44266c7a7890334ff70e41249b4306300d089465f1"
+    },
+    "_validate_plan": {
+      "startLine": 556,
+      "endLine": 579,
+      "astSha256": "744c90b7c574f7375d55f537b5735ccf3909c12eb91b6d9b3dd383a7b79520f0"
+    },
+    "validate_candidate_plan": {
+      "startLine": 582,
+      "endLine": 607,
+      "astSha256": "86f9f96d9246349c1f1aee210ecf0497a82a7cdf3b864babf0249df3d6f64adf"
+    },
+    "provider_adapter_status": {
+      "startLine": 610,
+      "endLine": 612,
+      "astSha256": "61df28c875196701a74c58d38a684838c5698c533df5db8c1b6277cbff6db301"
+    }
+  },
+  "publicContractTestMethods": [
+    "test_literal_mixed_representation_plan_has_independent_exact_counts",
+    "test_provider_adapter_is_always_unavailable_with_exact_fixed_envelope",
+    "test_adapter_accepts_no_provider_or_mock_parameters",
+    "test_returned_results_do_not_share_mutable_state",
+    "test_success_does_not_authenticate_fabricated_declarations",
+    "test_library_calls_write_no_stdout_or_stderr",
+    "test_refusals_never_echo_input_paths_or_exception_text",
+    "test_payload_types_must_be_exact_bytes",
+    "test_expected_pin_requires_exact_str_and_lowercase_hex"
+  ],
+  "parserTestMethods": [
+    "test_each_payload_accepts_exact_131072_byte_boundary",
+    "test_each_payload_rejects_131073_bytes",
+    "test_profile_size_and_depth_are_bounded_before_json_loads",
+    "test_invalid_utf8_bom_and_lone_surrogates_are_refused",
+    "test_valid_surrogate_pair_is_a_string_then_schema_refusal",
+    "test_decoded_duplicate_keys_are_refused_at_every_depth",
+    "test_nonfinite_numbers_are_not_json",
+    "test_malformed_json_is_redacted",
+    "test_root_containers_have_depth_one_and_boundary_is_24",
+    "test_quoted_brackets_and_escaped_quotes_do_not_count_as_nesting",
+    "test_node_boundary_counts_containers_and_scalars",
+    "test_node_boundary_also_counts_decoded_object_keys",
+    "test_string_limit_uses_decoded_utf8_bytes_for_keys_and_values",
+    "test_scalar_or_array_roots_are_schema_invalid",
+    "test_huge_numeric_token_fails_without_exception_echo"
+  ],
+  "newProjectSuiteExecutedByThisAudit": false,
+  "fetchedSourceImportedOrExecuted": false,
+  "newCounterexamplesExecuted": false,
+  "macOrProviderOperations": false,
+  "materialParserApiFindings": [],
+  "recommendationWithinAssignedScope": "PassRuntimePlanValidatorSourceOnly",
+  "candidateBound": false,
+  "runtimeAdmitted": false,
+  "callerQualified": false,
+  "readerInvocationAuthorized": false,
+  "production": "CLOSED_NO_LOCAL_EXECUTION"
+}
