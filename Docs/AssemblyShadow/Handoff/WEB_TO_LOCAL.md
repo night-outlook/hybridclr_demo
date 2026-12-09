@@ -1,3 +1,71 @@
+# Current direction — independent review of invocation-data validation
+
+**D5B-P01-INVOCATION-DATA-VALIDATOR-R01. Next role: Independently Review.** The new pure component permitted by caller method section 6 is ready. Independent verdict Pending. No Local validation is assigned. **CLOSED_NO_LOCAL_EXECUTION** remains.
+
+## Read order and objective
+
+Read README and this prefix, then **Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_INVOCATION_DATA_VALIDATOR_R01_2026-12-08/**:
+
+1. INDEPENDENT_REVIEW_REQUEST.md and DESIGN.md.
+2. IMPLEMENTATION_AND_EVIDENCE.md, SOURCE_IDENTITY.json, SCOPE_STATE.json.
+3. REGRESSION_CASES.json, REGRESSION_EVIDENCE.json, separate unittest.stdout.txt/unittest.stderr.txt, SOURCE_HOST_STATIC.json.
+4. SOURCE_CHECKS.json, INTERNAL_REVIEW.md, SOURCE_INPUTS.json, PRESERVATION.json, REMOTE_STATE.json and PUBLICATION_CONTRACT.json.
+
+Return PassInvocationDataValidatorSourceOnly or ReturnRequired for the new component/evidence. Prior R05, method and runtime-plan passes stand. Return to Primary afterward; actual PE evidence remains a separate dependency.
+
+## Repositories and exact source
+
+All branches: **codex/assembly-shadow-r01b-h1**. Remotes: https://github.com/night-outlook/<repository>.git. Mac paths are reference identities; no observation/synchronization is implied.
+
+| Repository | Reference Mac path | Exact source/reference |
+| --- | --- | --- |
+| night-outlook/hybridclr_demo | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo | source 8894cb8c464bc8629671d227c789f9fd0d227460; containing evidence child H externally verified |
+| night-outlook/hybridclr | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr | c3c232023724cbad565b85e9b2c3beea8ce2789a |
+| night-outlook/hybridclr_unity | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity | 948c0e3b4f8891481301770115e8ba4945eea6de |
+| night-outlook/il2cpp_plus | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus | 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3 |
+
+Source P **8894cb8c464bc8629671d227c789f9fd0d227460**, tree **dec82eb2e8ed5c48edf8fc76fa3ce8c40a0a1bc4**, sole parent **4db97cb28bbb124946ee5d5c4f11d6a53affd100**, adds exactly invocation_data_v1.py/test_invocation_data_v1.py under Tools/AssemblyShadow/R03IR/D5Local/P01InvocationDataV1 and this packet's DESIGN.md. H is the containing documentation-only direct child, constrained by PUBLICATION_CONTRACT.json and identified by the external handoff.
+
+R05 1.0.3 remains source a9e0901e4675157a6bb5e19668aff215a9b8f31b/tree a02649b158112e78877a3b04849df0e6757ece5a. Reader SHA-256 921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8; launch SHA-256 fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076. Passes b03c3bad8f87c864298b6593f036578da3ed36e7 (R05), b27158cc414092432cca149c06ea98c8178da33c (method) and 49f277a318521cc6d6d403f7fce2ade3c959b961 (runtime-plan) stand. Package/native/build pins and prior executable artifacts remain unchanged.
+
+## Implementation and evidence
+
+The new module checks strict bounded JSON; fixed reader/launch pins; exact argv/literal/canonical argv; cwd/replacement environment; separate synthetic UTF-8 input against an expected-digest argument; and fixed caller-policy declarations. Every result is fixed, bounded, non-echoing, counts null and all four authority flags false. Adapter remains Unavailable.
+
+It provides no actual caller/provider, dispatch builder, CLI, acquisition, anchor-semantic parser or actual output/receipt adjudication. This new declaration format is a source contract under review, not an existing provider API. Empty/arbitrary synthetic UTF-8 may be consistent. Declarations establish no actual delivery, EOF, privacy, capture, timeout, ownership or reap.
+
+Fresh immutable-P source-host execution passed **62/62** methods, no failures/errors/skips, normal exit 0 and complete separate streams. Runtime and Python 3.9 grammar checks are recorded; no unexecuted version matrix or Mac admission is claimed. R05 launch bytes were hashed and parsed as inert public data, never executed.
+
+After SOURCE_IDENTITY verification, the bounded source-host replay is:
+
+~~~text
+python -I -B -m unittest discover -s Tools/AssemblyShadow/R03IR/D5Local/P01InvocationDataV1 -p test_invocation_data_v1.py -v
+~~~
+
+Capture separate complete stdout/stderr, actual exit/signal and exact source identity for disagreements. Unit-test stderr is not R05 output. These tests close no caller H/A integration or RA/CQ requirement. No permissive alternative, provider substitute or Local fix is offered. Material findings return to Primary.
+
+## Dependencies, protected objects and gates
+
+PE-01 actual authenticated facility contracts, PE-02 finite installation/selection/startup/import/native profile and PE-03 exact caller supervision/input/capture/wait/cleanup/retention evidence remain missing. The existing-evidence index stays bounded to 16384 ASCII bytes and six record references total. Provider outreach is not authorized. Do not repeat Stage 1 discovery or recollect private anchors, raw streams, archives or Mac inventory.
+
+All 25 requirements remain open: 20 Unknown; five Unsupported only by the unchanged R04 recipe (CQ-03/05/06/09/10). Other actual APIs remain Unknown. CandidateBound false, runtime/caller qualification NotEstablished, reader decision NotReady, BindingBlocked and adapter Unavailable.
+
+Same-session deployment/admission/approval/verification/archive accounting and five private prior anchors remain established by Local's report. Only the separate prior index byte length may be null. Private values were not read or disclosed; existing objects are preserved.
+
+The future R05 caller contract is unchanged: exact launch, private stdin/EOF, separate complete capture, actual wait/exit/signal/reap, creation-inclusive 300-second deadline, first-invalidation cleanup within 5+5 seconds, private separate bounded receipt and no retry. Normal result remains VerifiedSelectedRecords / Partial / exit 2 with WholeR04WrapperDigestNotRecorded.
+
+Local execution/validation NotAuthorized; executable admission Pending; approvedEnvelopeGitBlob null; R03Accepted/H2Passed/ReadyForHumanReviewGate false; native/Unity/Player NotRun; 18 real Player cells NoCoverage.
+
+## Next role and stopping point
+
+Independent Review inspects this component and may replay only the pure source-host suite. Publish the bounded verdict/evidence under the fresh directory in INDEPENDENT_REVIEW_REQUEST.md. Preserve submitted source/evidence. Required Mac validations/commands/UI/fixes/output paths: **none**.
+
+No Mac read/process/diagnostic/fixture/signal/reader/selfcheck, deployment, synchronization, cleanup, provider outreach or Local publication is authorized. LOCAL_VALIDATION.md and RETURN_TO_WEB.md remain untouched. Stop after the independent source verdict; Primary retains the PE dependency.
+
+The complete incoming WEB_TO_LOCAL follows unchanged. This prefix replaces only the next-role label for the new source-review checkpoint.
+
+---
+
 # Current direction - Primary owns the existing PE-01/02/03 evidence dependency
 
 **Current owner: Primary Implementation. Source review accepted; no material correction required.** Request **D5B-P01-PROVIDER-EVIDENCE-CONTINUATION-R01** records the completed validator review and prepares a blank index for the existing bounded provider-evidence proposal. **No Local validation or independent rereview is assigned. BindingBlocked / Unavailable / CLOSED_NO_LOCAL_EXECUTION remain unchanged.**

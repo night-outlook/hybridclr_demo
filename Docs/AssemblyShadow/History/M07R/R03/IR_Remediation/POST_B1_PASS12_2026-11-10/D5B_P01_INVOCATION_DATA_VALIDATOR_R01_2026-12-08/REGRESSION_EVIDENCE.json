@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-INVOCATION-DATA-VALIDATOR-R01",
+  "kind": "PrimarySourceHostPureComparatorUnitTestEvidence",
+  "sourceCommit": "8894cb8c464bc8629671d227c789f9fd0d227460",
+  "sourceTree": "dec82eb2e8ed5c48edf8fc76fa3ce8c40a0a1bc4",
+  "soleParent": "4db97cb28bbb124946ee5d5c4f11d6a53affd100",
+  "sourceVerifiedBy": "ImmutableGitHubConnectorFileReadbackBeforeExecution",
+  "host": {
+    "kind": "SourceHost_NotMacAdmission",
+    "pythonVersion": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "platform": "Linux",
+    "machine": "x86_64",
+    "python39GrammarChecked": true,
+    "python39RuntimeTested": false,
+    "runtimeVersionMatrixEstablished": false
+  },
+  "command": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-I",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/workspace/scratch/415190c917db/cp01_caller_plan/exact_source/hybridclr_demo/Tools/AssemblyShadow/R03IR/D5Local/P01InvocationDataV1",
+      "-p",
+      "test_invocation_data_v1.py",
+      "-v"
+    ],
+    "cwd": "/workspace/scratch/415190c917db/cp01_caller_plan/exact_source/hybridclr_demo",
+    "stdin": "DEVNULL",
+    "environment": "InheritedSourceHostEnvironment_NotReviewedR05Environment",
+    "timeoutSeconds": 60,
+    "transport": "SourceHostPythonSubprocessRun_SeparateBytePipes",
+    "actualR05CallerQualification": false
+  },
+  "process": {
+    "returnCode": 0,
+    "normalExit": 0,
+    "signal": null,
+    "timedOut": false,
+    "directChildReaped": true,
+    "completeCapture": true,
+    "truncated": false,
+    "elapsedSeconds": 1.3958932470000036
+  },
+  "streams": {
+    "stdout": {
+      "path": "unittest.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "stderr": {
+      "path": "unittest.stderr.txt",
+      "bytes": 10463,
+      "sha256": "a1f503ede554a7e5ada40314cc0c48d7247995c49d22eb9ae41a7737a311b0cd",
+      "gitBlob": "314f13749c3dd1bae6bc7d922a592d4cefca942b"
+    },
+    "interpretation": "Unit-test progress uses stderr; these are not R05 output or qualified caller receipts."
+  },
+  "tests": {
+    "expectedMethods": 62,
+    "reportedTests": 62,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "result": "Passed",
+    "classes": [
+      {
+        "class": "InvocationDataContractTests",
+        "methodCount": 62
+      }
+    ],
+    "scope": "PureSuppliedInvocationDataAndPolicyDeclarations",
+    "actualRuntimeCallerQualificationRowsClosed": 0,
+    "callerHAIntegrationEvidence": false
+  },
+  "sourceBefore": [
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01InvocationDataV1/invocation_data_v1.py",
+      "bytes": 13153,
+      "sha256": "3b7801e6409e86969f5b31048889ff75d76fd6b738cdcb892cea9432a460d8e9",
+      "gitBlob": "28d27843da31b7e1ab64768ca6de30a678583cd6"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01InvocationDataV1/test_invocation_data_v1.py",
+      "bytes": 46960,
+      "sha256": "c7ac8cc32de41dd37b75a9f43d3d33be379356b1e9e64747d82103b0c53eb145",
+      "gitBlob": "ecdbce6d6ab28ce470a798ebeacd00a2fbc1e36e"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_INVOCATION_DATA_VALIDATOR_R01_2026-12-08/DESIGN.md",
+      "bytes": 15761,
+      "sha256": "ce05b0157b4ac99664083ae9263e040cb8ebef6436777ed6381c170eb419f5fe",
+      "gitBlob": "9f2c363b6623db145fa333a498adefc912e374f3"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/LAUNCH_SPEC.json",
+      "bytes": 54191,
+      "sha256": "fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076",
+      "gitBlob": "c7b576d78162ac99b6f5e8d4da4fbe5984afca68"
+    }
+  ],
+  "sourceAfter": [
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01InvocationDataV1/invocation_data_v1.py",
+      "bytes": 13153,
+      "sha256": "3b7801e6409e86969f5b31048889ff75d76fd6b738cdcb892cea9432a460d8e9",
+      "gitBlob": "28d27843da31b7e1ab64768ca6de30a678583cd6"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01InvocationDataV1/test_invocation_data_v1.py",
+      "bytes": 46960,
+      "sha256": "c7ac8cc32de41dd37b75a9f43d3d33be379356b1e9e64747d82103b0c53eb145",
+      "gitBlob": "ecdbce6d6ab28ce470a798ebeacd00a2fbc1e36e"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_INVOCATION_DATA_VALIDATOR_R01_2026-12-08/DESIGN.md",
+      "bytes": 15761,
+      "sha256": "ce05b0157b4ac99664083ae9263e040cb8ebef6436777ed6381c170eb419f5fe",
+      "gitBlob": "9f2c363b6623db145fa333a498adefc912e374f3"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/LAUNCH_SPEC.json",
+      "bytes": 54191,
+      "sha256": "fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076",
+      "gitBlob": "c7b576d78162ac99b6f5e8d4da4fbe5984afca68"
+    }
+  ],
+  "sourceUnchanged": true,
+  "unchangedLaunchFixtureIsInert": true,
+  "readerExecuted": false,
+  "binding": "BindingBlocked",
+  "providerAdapter": "Unavailable",
+  "production": "CLOSED_NO_LOCAL_EXECUTION",
+  "readerInvocationAuthorized": false
+}

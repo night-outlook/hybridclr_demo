@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-INVOCATION-DATA-VALIDATOR-R01",
+  "transport": "GitHubConnector",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "repositories": [
+    {
+      "repository": "night-outlook/hybridclr_demo",
+      "identity": "night-outlook/hybridclr_demo",
+      "head": "4db97cb28bbb124946ee5d5c4f11d6a53affd100",
+      "tree": "fa4a30887e35fae1f56863db03a4a857515a67f1",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "smoke": {
+        "repository": "night-outlook/hybridclr_demo",
+        "baseBranch": "codex/assembly-shadow-r01b-h1",
+        "baseCommit": "4db97cb28bbb124946ee5d5c4f11d6a53affd100",
+        "smokeBranch": "codex/connector-smoke-invocation-data-r01-20261208-1802",
+        "tree": "c215c8b79c9e4dad3d0788143007fcdc118e572c",
+        "commit": "77445daba9ba3e8f86896bf0b7546ea33c9ce6e8",
+        "readback": "77445daba9ba3e8f86896bf0b7546ea33c9ce6e8",
+        "result": "Passed",
+        "cleanup": "DeleteRefCapabilityUnavailable_BranchRetained"
+      },
+      "referenceMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo",
+      "pathUse": "ReferenceIdentityOnly_NotObservedOrSynchronized",
+      "currentSourceHead": "8894cb8c464bc8629671d227c789f9fd0d227460",
+      "evidenceHead": "ContainingDocumentationOnlyDirectChildH_ExternallyVerifiedHandoff"
+    },
+    {
+      "repository": "night-outlook/hybridclr",
+      "identity": "night-outlook/hybridclr",
+      "head": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+      "tree": "49a93f813700f18e05151f0abbdb34c071c89b08",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "smoke": {
+        "repository": "night-outlook/hybridclr",
+        "baseBranch": "codex/assembly-shadow-r01b-h1",
+        "baseCommit": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+        "smokeBranch": "codex/connector-smoke-invocation-data-r01-20261208-1802",
+        "tree": "56c8e7880bdaacbbc02f2c04e1617b435febf690",
+        "commit": "fa4781a22267a247d21ae7adfb86828444b96fda",
+        "readback": "fa4781a22267a247d21ae7adfb86828444b96fda",
+        "result": "Passed",
+        "cleanup": "DeleteRefCapabilityUnavailable_BranchRetained"
+      },
+      "referenceMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr",
+      "pathUse": "ReferenceIdentityOnly_NotObservedOrSynchronized",
+      "currentUnchangedHead": "c3c232023724cbad565b85e9b2c3beea8ce2789a"
+    },
+    {
+      "repository": "night-outlook/hybridclr_unity",
+      "identity": "night-outlook/hybridclr_unity",
+      "head": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "tree": "2e1d5e6e250810294914b6e32f5f21c5b1c9e5fa",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "smoke": {
+        "repository": "night-outlook/hybridclr_unity",
+        "baseBranch": "codex/assembly-shadow-r01b-h1",
+        "baseCommit": "948c0e3b4f8891481301770115e8ba4945eea6de",
+        "smokeBranch": "codex/connector-smoke-invocation-data-r01-20261208-1802",
+        "tree": "f953f32a01d3a4e953d9bfaef66a05f76f2ab1b8",
+        "commit": "2054464cc845baf8d048a9425e63c7e7c60bb05f",
+        "readback": "2054464cc845baf8d048a9425e63c7e7c60bb05f",
+        "result": "Passed",
+        "cleanup": "DeleteRefCapabilityUnavailable_BranchRetained"
+      },
+      "referenceMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity",
+      "pathUse": "ReferenceIdentityOnly_NotObservedOrSynchronized",
+      "currentUnchangedHead": "948c0e3b4f8891481301770115e8ba4945eea6de"
+    },
+    {
+      "repository": "night-outlook/il2cpp_plus",
+      "identity": "night-outlook/il2cpp_plus",
+      "head": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+      "tree": "f9633c5087dc6754a46aef41d0f87e69c90b8b11",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "smoke": {
+        "repository": "night-outlook/il2cpp_plus",
+        "baseBranch": "codex/assembly-shadow-r01b-h1",
+        "baseCommit": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+        "smokeBranch": "codex/connector-smoke-invocation-data-r01-20261208-1802",
+        "tree": "65cd3255c7139ba794ed8952a8cd643941c339ec",
+        "commit": "9cd262c13585c2a7d0ea1de56c251014aa6d0ac5",
+        "readback": "9cd262c13585c2a7d0ea1de56c251014aa6d0ac5",
+        "result": "Passed",
+        "cleanup": "DeleteRefCapabilityUnavailable_BranchRetained"
+      },
+      "referenceMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus",
+      "pathUse": "ReferenceIdentityOnly_NotObservedOrSynchronized",
+      "currentUnchangedHead": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3"
+    }
+  ],
+  "allFourSmokesPassed": true,
+  "smokeIsProductAcceptanceEvidence": false,
+  "retainedSmokeBranches": true,
+  "cleanupReason": "DeleteRefCapabilityUnavailable",
+  "containingHeadCannotEmbedItsOwnCommitHash": true,
+  "finalExternalHandoffMustRecordAllFourLatestVerifiedHeads": true
+}

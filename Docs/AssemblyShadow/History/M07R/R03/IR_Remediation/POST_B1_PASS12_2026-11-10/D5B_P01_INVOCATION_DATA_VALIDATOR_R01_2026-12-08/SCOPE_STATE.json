@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "kind": "PureInvocationDataComparatorSourceReview",
+  "requestId": "D5B-P01-INVOCATION-DATA-VALIDATOR-R01",
+  "date": "2026-12-08",
+  "timezone": "America/Los_Angeles",
+  "incomingCommit": "4db97cb28bbb124946ee5d5c4f11d6a53affd100",
+  "sourceCommit": "8894cb8c464bc8629671d227c789f9fd0d227460",
+  "sourceTree": "dec82eb2e8ed5c48edf8fc76fa3ce8c40a0a1bc4",
+  "implementation": {
+    "module": "Tools/AssemblyShadow/R03IR/D5Local/P01InvocationDataV1/invocation_data_v1.py",
+    "tests": "Tools/AssemblyShadow/R03IR/D5Local/P01InvocationDataV1/test_invocation_data_v1.py",
+    "design": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_INVOCATION_DATA_VALIDATOR_R01_2026-12-08/DESIGN.md",
+    "methodAuthority": [
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_2026-12-07/CALLER_QUALIFICATION_METHOD.md section 6",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_2026-12-07/RUNTIME_ADMISSION_METHOD.md section 6"
+    ],
+    "scope": "PureComparisonOfSuppliedInvocationDataAndPolicyDeclarations",
+    "positiveResult": "ConsistentInvocationData",
+    "claim": "SuppliedDataOnly",
+    "syntheticTestMethods": 62,
+    "sourceHostEvidenceIsCallerHAIntegration": false,
+    "actualQualificationRowsClosed": 0,
+    "providerInterfaceSelected": false,
+    "dispatchRequestReturned": false,
+    "readerLaunchChanged": false
+  },
+  "ownership": {
+    "nextRole": "IndependentlyReview",
+    "reviewTarget": "NewInvocationDataComparatorSourceOnly",
+    "independentVerdict": "Pending",
+    "requestedVerdict": "PassInvocationDataValidatorSourceOnly_or_ReturnRequired",
+    "localAssignment": "None",
+    "primaryRetainsExistingPEEvidenceDependency": true,
+    "completedStage1DiscoveryRepeated": false,
+    "providerOutreachAuthorized": false
+  },
+  "binding": {
+    "previousState": "NotBound_AwaitingStage1Evidence",
+    "currentState": "BindingBlocked",
+    "candidateBound": false,
+    "actualRuntimeAdmission": "NotEstablished",
+    "actualCallerQualification": "NotEstablished",
+    "readerScopeDecision": "NotReady",
+    "readerInvocationAuthorized": false
+  },
+  "providerAdapter": "Unavailable",
+  "acceptedReader": {
+    "version": "1.0.3",
+    "requestId": "D5B-P01-RECONCILIATION-READER-R05",
+    "sourceCommit": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+    "sourceTree": "a02649b158112e78877a3b04849df0e6757ece5a",
+    "independentVerdictCommit": "b03c3bad8f87c864298b6593f036578da3ed36e7",
+    "verdict": "PassPreservedRecordReaderSourceOnly",
+    "INV05": "Closed_SourceOnly",
+    "OUT01": "Closed_PreservedWithinExistingFiniteBoundary",
+    "sourcePath": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/p01_reconcile_v1.py",
+    "sourcePin": {
+      "bytes": 156028,
+      "sha256": "921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8",
+      "gitBlob": "fd28e4eacd3aa8548786c9594b7b34e2bb729265"
+    },
+    "launchPath": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/LAUNCH_SPEC.json",
+    "launchPin": {
+      "bytes": 54191,
+      "sha256": "fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076",
+      "gitBlob": "c7b576d78162ac99b6f5e8d4da4fbe5984afca68"
+    },
+    "literalArgumentPin": {
+      "bytes": 51953,
+      "sha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc",
+      "gitBlob": "514be1301e5dcd8bee5401401ff78fcdf795e466"
+    },
+    "canonicalArgvPin": {
+      "bytes": 52168,
+      "sha256": "7250ef9c11a1afe36042e5f474d757fba9a14565c8e109838571ecc49e69bde2",
+      "gitBlob": "f57572723bdf0dfbb53f1432cd3f2e1c01ee3790"
+    },
+    "canonicalArgvEncoding": "JSON ensure_ascii=true sort_keys=true separators=(comma,colon) followed by LF; UTF-8/ASCII",
+    "argumentCount": 7,
+    "prefixArguments": [
+      "/usr/bin/python3",
+      "-I",
+      "-S",
+      "-B",
+      "-c"
+    ],
+    "finalArgument": "--anchors-stdin",
+    "literalArgumentSource": "Unchanged launchPath argv[5]; never reconstruct as a shell command",
+    "environment": {
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/usr/bin:/bin:/usr/sbin:/sbin"
+    },
+    "cwd": "/",
+    "sourceEffects": {
+      "applicationWrites": 0,
+      "captureReplay": false,
+      "childProcesses": 0,
+      "deploymentChanges": false,
+      "network": false,
+      "newPythonProcess": 1,
+      "optionalSelfcheckRead": false,
+      "repositorySync": false
+    }
+  },
+  "acceptedDesign": {
+    "publication": "9ec18ac9503249047291d1e5248dc9d94769aaa7",
+    "independentVerdictCommit": "b27158cc414092432cca149c06ea98c8178da33c",
+    "verdict": "PassRuntimeCallerQualificationDesignOnly",
+    "materialMethodCorrectionsRequired": false
+  },
+  "acceptedRuntimePlanValidator": {
+    "requestId": "D5B-P01-RUNTIME-PLAN-VALIDATOR-R01",
+    "verdict": "PassRuntimePlanValidatorSourceOnly",
+    "independentPublication": "49f277a318521cc6d6d403f7fce2ade3c959b961",
+    "reviewedSource": "b9296a3866ab42afdde55047d1f64278866dc161",
+    "reviewedSourceTree": "2dabc16de58a756d0fb56c56d220a8813b31af3d",
+    "materialFindings": [],
+    "sourceCorrectionRequired": false,
+    "sourcePins": [
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1/runtime_plan_v1.py",
+        "bytes": 23528,
+        "sha256": "7debe43437098df97fb9b4bee5f8d7cad136090bae34931e1e2ade02dd0ce0b5",
+        "gitBlob": "bad94c52144ca0f1cbbc04966141ae56488d0c08"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1/test_runtime_plan_v1.py",
+        "bytes": 72962,
+        "sha256": "c3e6d5c207f17eee320cdf92983f3c82f154231f1ee67491a286664cc6618775",
+        "gitBlob": "6f7aaaeed4eea587f07e70137a3b4412bb58909c"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08/DESIGN.md",
+        "bytes": 17379,
+        "sha256": "0fa6564602cb9f9125a0feb2f7b3f79a788048e2330e52b4ae965d327e70f3a6",
+        "gitBlob": "a616f1b3694492a42037e48715c20b4c6e407b75"
+      }
+    ],
+    "reportedIndependentTestMethods": 101,
+    "distinctNormalizedMethodBodies": 100,
+    "reportedIndependentResult": "Passed_NormalExit0_NoFailuresErrorsSkips",
+    "evidenceUse": "RetainedIndependentSourceHostEvidence_NotRerunByThisContinuation",
+    "actualQualificationRowsClosed": 0
+  },
+  "carriedEstablishedEvidence": {
+    "sourceAndLaunch": "Matched_LocalReportAndPrimaryImmutableSourceCheck",
+    "sameSessionExistingObjects": "EstablishedByLocalPrivateEvidenceReport",
+    "mandatoryPriorAnchors": {
+      "indexSha256": "EstablishedByLocalPrivateEvidenceReport",
+      "admissionSha256": "EstablishedByLocalPrivateEvidenceReport",
+      "approvalSha256": "EstablishedByLocalPrivateEvidenceReport",
+      "originalCount": "EstablishedByLocalPrivateEvidenceReport",
+      "archiveTotalBytes": "EstablishedByLocalPrivateEvidenceReport"
+    },
+    "privateAnchorValuesIncluded": false,
+    "separatePriorByteLengths": {
+      "index": "Unavailable_NullPermitted",
+      "admission": "EstablishedByLocalPrivateEvidenceReport",
+      "approval": "EstablishedByLocalPrivateEvidenceReport"
+    },
+    "privateValuesIndependentlyInspectedByPrimary": false,
+    "freshMacObservationClaimed": false
+  },
+  "requirementCounts": {
+    "total": 25,
+    "supportedFullCandidateRequirements": 0,
+    "unknown": 20,
+    "unsupportedUnchangedR04RecipeOnly": 5
+  },
+  "unsupportedUnchangedR04RecipeIds": [
+    "CQ-03",
+    "CQ-05",
+    "CQ-06",
+    "CQ-09",
+    "CQ-10"
+  ],
+  "otherFacilityApis": "Unknown_NotProvedUnsupported",
+  "existingEvidenceDependency": {
+    "proposalId": "D5B-P01-PROVIDER-EVIDENCE-RESOLUTION-PROPOSAL-R01",
+    "proposal": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CANDIDATE_BINDING_DISPOSITION_R01_2026-12-08/PROVIDER_EVIDENCE_PROPOSAL.md",
+    "groups": {
+      "PE-01": "AuthenticatedActualFacilityContracts",
+      "PE-02": "AuthenticatedFiniteInstallationSelectionDependencyProfile",
+      "PE-03": "ExactCallerSupervisionCaptureAndRetentionEvidence"
+    },
+    "currentIntake": "NoNewPEArtifactSuppliedForThisSourceIncrement",
+    "actualSupplierRecipientChannelAndAvailability": "NotEstablished",
+    "unfilledTemplate": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROVIDER_EVIDENCE_CONTINUATION_R01_2026-12-08/PE_INDEX.template.json",
+    "templateIsEvidence": false,
+    "templateIsExecutableInput": false,
+    "completedPrivateIndexAsciiBytesMaximum": 16384,
+    "existingRecordReferencesMaximumAcrossAllGroups": 6,
+    "sharedReferenceAllowed": true,
+    "automaticFollowupOrExpansion": false,
+    "newProtocolOrAssuranceModel": false
+  },
+  "currentEffects": {
+    "sourceHostPureSuiteExecuted": true,
+    "newMacReads": 0,
+    "newMacProcesses": 0,
+    "newMacDiagnostics": 0,
+    "newMacFixtureExecutions": 0,
+    "readerAttempts": 0,
+    "providerOutreach": false,
+    "privateAnchorReads": 0,
+    "checkoutSynchronization": false,
+    "existingObjectCleanup": false,
+    "localPublication": false,
+    "localOwnedRecordChanges": false
+  },
+  "gates": {
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "D5BLocalExecution": "NotAuthorized",
+    "D5LocalValidation": "NotAuthorized",
+    "independentlyReviewedExecutableAdmission": "Pending",
+    "approvedEnvelopeGitBlob": null,
+    "R03Accepted": false,
+    "H2Passed": false,
+    "ReadyForHumanReviewGate": false,
+    "nativeUnityPlayer": "NotRun",
+    "realPlayerCellsNoCoverage": 18
+  }
+}

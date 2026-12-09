@@ -1,3 +1,17 @@
+# Current direction — independent review of invocation-data comparison
+
+**D5B-P01-INVOCATION-DATA-VALIDATOR-R01. Next role: Independently Review.** Primary completed the new pure R05 invocation-data comparator and fresh exact-source tests. Independent verdict Pending. **BindingBlocked; provider adapter Unavailable; CLOSED_NO_LOCAL_EXECUTION.**
+
+Start with [WEB_TO_LOCAL](Handoff/WEB_TO_LOCAL.md), then [INDEPENDENT_REVIEW_REQUEST](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_INVOCATION_DATA_VALIDATOR_R01_2026-12-08/INDEPENDENT_REVIEW_REQUEST.md), [DESIGN](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_INVOCATION_DATA_VALIDATOR_R01_2026-12-08/DESIGN.md), [IMPLEMENTATION_AND_EVIDENCE](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_INVOCATION_DATA_VALIDATOR_R01_2026-12-08/IMPLEMENTATION_AND_EVIDENCE.md), SOURCE_IDENTITY.json, SCOPE_STATE.json and exact-source evidence in that packet.
+
+Source P **8894cb8c464bc8629671d227c789f9fd0d227460**, tree **dec82eb2e8ed5c48edf8fc76fa3ce8c40a0a1bc4**, adds only module/test and contract. The containing evidence child H adds documentation/evidence and these status prefixes; its exact pushed SHA is in the verified external handoff. **62 source-host unit methods passed**, complete separate stdout/stderr, normal exit 0. The unchanged R05 launch was inert test data only.
+
+Success means supplied-data consistency. No actual caller/provider interface, executable envelope, anchor admission, receipt adjudication or Local authorization is supplied. Accepted R05/method/runtime-plan passes, bounded PE-01/02/03 dependency, all 25 open qualification requirements, private-anchor facts, objects and prior evidence are preserved. Completed Stage 1 discovery is not repeated.
+
+Next checkpoint: **PassInvocationDataValidatorSourceOnly** or **ReturnRequired**, then return to Primary. This is a new component review. No Mac/provider operation follows. This prefix supersedes only the next-role label for this source increment; the entire incoming README follows unchanged.
+
+---
+
 # Current checkpoint - validator review passed; Primary awaits specific PE artifacts
 
 **Next project owner: Primary Implementation.** Independent review **49f277a318521cc6d6d403f7fce2ade3c959b961** returned **PassRuntimePlanValidatorSourceOnly** for source **b9296a3866ab42afdde55047d1f64278866dc161**, with no material correction. The completed review is accepted. Continue the existing bounded PE-01/02/03 evidence dependency. **BindingBlocked, provider adapter Unavailable and CLOSED_NO_LOCAL_EXECUTION remain in force.**
