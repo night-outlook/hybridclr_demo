@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-PROVIDER-EVIDENCE-CONTINUATION-R02",
+  "independentReviewPublication": "92f05cfa29160a15ccd1d4288824e48cfa7a7238",
+  "reviewedSource": "8894cb8c464bc8629671d227c789f9fd0d227460",
+  "reviewPublicationSoleParent": "1f2054123e913664b77f091fbd3cbe71dd3559a5",
+  "reviewPublicationExactAddedPaths": 12,
+  "reviewContractDeltaMatched": true,
+  "reviewArtifactPinsVerified": 11,
+  "freshRepositoryInputPinsVerified": 31,
+  "reviewedSourceAndFixturePinsVerified": 4,
+  "retainedReplay": {
+    "methods": 62,
+    "normalExit": 0,
+    "completeSeparateStreams": true,
+    "methodInventoryMatched": true,
+    "streamPinsMatched": true,
+    "sourcePinsMatched": true
+  },
+  "retainedProbes": {
+    "cases": 38,
+    "passed": 38,
+    "failures": 0,
+    "captureScope": "RetainedResultJSONAndReviewerReportedToolExit_SeparateProbeStreamsNotArchived",
+    "N01Cases": [
+      {
+        "id": "empty_length_false_refuses",
+        "expectedReason": "StdinBindingMismatch",
+        "observedReason": "StdinBindingMismatch",
+        "result": "Refused",
+        "passed": true
+      },
+      {
+        "id": "one_byte_length_true_refuses",
+        "expectedReason": "StdinBindingMismatch",
+        "observedReason": "StdinBindingMismatch",
+        "result": "Refused",
+        "passed": true
+      }
+    ]
+  },
+  "reviewedSourceOrSuiteOrReviewerUtilityExecuted": false,
+  "acceptedReaderRuntimePlanAndLaunchPinsPreserved": true,
+  "completeExistingPEProposalAndTemplatePreserved": true,
+  "allCurrentGatesEqualPreservedState": true,
+  "actualQualificationRowsClosed": 0,
+  "limits": "Hash, AST inventory and retained-record consistency checks only; no fresh execution or independent provider authentication claimed."
+}

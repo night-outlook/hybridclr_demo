@@ -1,3 +1,19 @@
+# Current checkpoint — invocation-data review accepted; Primary retains PE dependency
+
+**Current owner: Primary Implementation.** Independent publication **92f05cfa29160a15ccd1d4288824e48cfa7a7238** returned **PassInvocationDataValidatorSourceOnly** for **8894cb8c464bc8629671d227c789f9fd0d227460**. The pass is accepted with no material correction. **No Local assignment or new independent-review round is issued. BindingBlocked / Unavailable / CLOSED_NO_LOCAL_EXECUTION remain.**
+
+Read [PRIMARY_ACCEPTANCE](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROVIDER_EVIDENCE_CONTINUATION_R02_2026-12-08/PRIMARY_ACCEPTANCE.md), [PE_DEPENDENCY_STATUS](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROVIDER_EVIDENCE_CONTINUATION_R02_2026-12-08/PE_DEPENDENCY_STATUS.md) and [STATE](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROVIDER_EVIDENCE_CONTINUATION_R02_2026-12-08/STATE.json). This is **D5B-P01-PROVIDER-EVIDENCE-CONTINUATION-R02**, a documentation-only continuation of the existing PE-01/02/03 dependency. The [governing proposal](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CANDIDATE_BINDING_DISPOSITION_R01_2026-12-08/PROVIDER_EVIDENCE_PROPOSAL.md), prior PE_INTAKE and blank index remain unchanged.
+
+The independent record reports 62/62 suite methods and 38/38 additional pure-data probes passed. Primary checked the retained records, stream/source pins and review delta as data; no suite or probe was rerun. N-01 is optional future test maintenance; both precise boolean-length counterexamples already refuse correctly and are retained in independent evidence.
+
+No authenticated PE dossier or new supplier/channel availability response accompanied the return. Primary still needs PE-01 actual facility contracts, PE-02 the authenticated finite installation/selection/dependency profile and PE-03 exact caller supervision/capture/retention evidence. The existing private index remains limited to 16384 ASCII bytes and six existing-record references total. Completed Stage 1 discovery is not repeated.
+
+R05 and all accepted passes, private-anchor facts, existing objects, prior evidence and Local-owned records remain preserved. All 25 actual qualification rows stay open. No provider outreach or Mac operation follows. The containing publication is a documentation-only child of 92f05cfa29160a15ccd1d4288824e48cfa7a7238; its exact remote head is given by the final external readback.
+
+This prefix replaces the historical pending-review assignment. The entire incoming README follows unchanged.
+
+---
+
 # Current direction — independent review of invocation-data comparison
 
 **D5B-P01-INVOCATION-DATA-VALIDATOR-R01. Next role: Independently Review.** Primary completed the new pure R05 invocation-data comparator and fresh exact-source tests. Independent verdict Pending. **BindingBlocked; provider adapter Unavailable; CLOSED_NO_LOCAL_EXECUTION.**

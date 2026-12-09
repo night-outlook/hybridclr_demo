@@ -1,3 +1,54 @@
+# Current direction — Primary accepts the source pass and retains the PE dependency
+
+**D5B-P01-PROVIDER-EVIDENCE-CONTINUATION-R02. Current owner: Primary Implementation.** Accept **PassInvocationDataValidatorSourceOnly** from **92f05cfa29160a15ccd1d4288824e48cfa7a7238**, with no source correction. No new Local validation or independent rereview is assigned. **BindingBlocked; provider adapter Unavailable; CLOSED_NO_LOCAL_EXECUTION.**
+
+## Read order
+
+Read README, then **Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROVIDER_EVIDENCE_CONTINUATION_R02_2026-12-08/PRIMARY_ACCEPTANCE.md**, PE_DEPENDENCY_STATUS.md, STATE.json, SOURCE_INPUTS.json, SOURCE_CHECKS.json, PRESERVATION.json, REMOTE_STATE.json and PUBLICATION_CONTRACT.json. The governing provider-evidence proposal, existing PE_INTAKE and blank PE index remain in their preserved directories. Do not repeat completed Stage 1 discovery.
+
+## Exact identities
+
+All four branches are **codex/assembly-shadow-r01b-h1** and canonical remotes remain https://github.com/night-outlook/<repository>.git. Mac paths below are reference identities only.
+
+| Repository | Reference Mac path | Exact reference |
+| --- | --- | --- |
+| night-outlook/hybridclr_demo | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo | accepted review 92f05cfa29160a15ccd1d4288824e48cfa7a7238; current documentation-only child identified by final external readback |
+| night-outlook/hybridclr | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr | c3c232023724cbad565b85e9b2c3beea8ce2789a |
+| night-outlook/hybridclr_unity | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity | 948c0e3b4f8891481301770115e8ba4945eea6de |
+| night-outlook/il2cpp_plus | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus | 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3 |
+
+Reviewed invocation-data source **8894cb8c464bc8629671d227c789f9fd0d227460**, tree **dec82eb2e8ed5c48edf8fc76fa3ce8c40a0a1bc4**; submitted evidence **1f2054123e913664b77f091fbd3cbe71dd3559a5**; independent review **92f05cfa29160a15ccd1d4288824e48cfa7a7238**, tree **e1ddeb705da22c261d9e19127e821521c5b45b28**, adds exactly twelve review files. Current source/test/design/fixture pins match. Independent replay: 62/62 methods, exit 0, complete separate streams. Additional independent probes: 38/38 passed, with retained result JSON and reviewer-reported exit; separate probe streams were not archived. Primary inspected these as retained data, with no new execution.
+
+N-01 remains an optional future regression refinement. Empty input with byteLength=false and one-byte NUL input with byteLength=true already refuse correctly. No corrective scope or new review condition is created.
+
+R05 1.0.3 stays at source a9e0901e4675157a6bb5e19668aff215a9b8f31b/tree a02649b158112e78877a3b04849df0e6757ece5a. Reader SHA-256 921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8; launch SHA-256 fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076. R05 pass b03c3bad8f87c864298b6593f036578da3ed36e7, method pass b27158cc414092432cca149c06ea98c8178da33c and runtime-plan pass 49f277a318521cc6d6d403f7fce2ade3c959b961 stand. Package/native/build pins and prior executable artifacts are unchanged.
+
+## Remaining input and Primary responsibility
+
+No new authenticated PE-01/02/03 artifact or supplier/recipient/access/availability response was supplied by this review return. Continue the existing bounded dependency:
+
+- PE-01: actual named observer/caller facility/build/API contracts, independent authority/review and dependencies, operations/close/retention and session binding.
+- PE-02: independently authenticated finite exact-build installation/selection/startup/import/native profile, completeness/representations/precedence/absences, expected roster/sizes/digests/seals and capabilities/applicability.
+- PE-03: reviewed exact-caller creation/input/capture/wait/reap/ownership/cleanup/retention evidence and actual API support for CQ-01–CQ-16.
+
+Use the unchanged original proposal and PE_INTAKE; the private index remains at most 16384 ASCII bytes and six existing-record references total, shared across groups. Empty placeholders establish no availability result. Do not infer global absence or authenticate a deployed build from a public API description. Actual providers/authorities are input suppliers; Primary remains assessor.
+
+When actual records arrive through an admitted channel, assess their authority, immutable identity, coverage and applicability and bind concrete finite candidate plans only where supported. Missing evidence retains BindingBlocked. Proven unsupported API guarantees or a need for new implementation follow the existing separate-scope branch. No provider contact or replacement implementation is selected here.
+
+## Preservation, gates and stopping point
+
+All 25 requirements remain open: 20 Unknown; five Unsupported only by the unchanged R04 recipe, CQ-03/05/06/09/10. Other facility APIs remain Unknown. CandidateBound false, actual runtime/caller qualification NotEstablished, reader decision NotReady, adapter Unavailable.
+
+The established same-session objects and five private anchors carry forward unchanged. Only separate prior index byte length may be null; admission/approval lengths remain established. No underlying private data is read, recollected or published. The future R05 launch/caller contract remains unchanged, with normal selected-record outcome VerifiedSelectedRecords / Partial / exit 2 and WholeR04WrapperDigestNotRecorded.
+
+D5BLocalExecution and D5LocalValidation NotAuthorized; independentlyReviewedExecutableAdmission Pending; approvedEnvelopeGitBlob null; R03Accepted/H2Passed/ReadyForHumanReviewGate false; native/Unity/Player NotRun; all 18 real Player cells NoCoverage.
+
+Required Local commands, UI operations, validations, fixes and output paths: **none**. No Mac read/process/diagnostic/fixture/signal/reader/selfcheck, provider outreach, deployment, synchronization, cleanup or Local publication is authorized. LOCAL_VALIDATION.md and RETURN_TO_WEB.md remain byte-identical. No new source-review request is assigned without concrete new candidate material.
+
+Stop at this precise existing-artifact dependency. Primary resumes bounded assessment when actual records are supplied. This prefix supersedes the completed pending-review assignment; the entire incoming WEB_TO_LOCAL follows unchanged.
+
+---
+
 # Current direction — independent review of invocation-data validation
 
 **D5B-P01-INVOCATION-DATA-VALIDATOR-R01. Next role: Independently Review.** The new pure component permitted by caller method section 6 is ready. Independent verdict Pending. No Local validation is assigned. **CLOSED_NO_LOCAL_EXECUTION** remains.
