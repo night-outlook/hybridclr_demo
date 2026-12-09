@@ -1,0 +1,83 @@
+{
+  "sourceStatePath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROJECT_OWNED_QUALIFICATION_PROPOSAL_R01_PRIMARY_ACCEPTANCE_2026-12-09/STATE.json",
+  "unchangedFields": {
+    "binding": true,
+    "providerAdapter": true,
+    "acceptedReader": true,
+    "acceptedDesign": true,
+    "acceptedRuntimePlanValidator": true,
+    "acceptedInvocationDataValidator": true,
+    "carriedEstablishedEvidence": true,
+    "requirementCounts": true,
+    "unsupportedUnchangedR04RecipeIds": true,
+    "otherFacilityApis": true,
+    "existingProviderEvidenceRoute": true,
+    "gates": true
+  },
+  "schemaVersion": 1,
+  "kind": "NativeSupervisorG1Preservation",
+  "incomingCommit": "98a239853fd32aadc8ef7eba27880bd51f817660",
+  "sourceCommit": "8fcfa02154d0d5337345923181415c7f328a8ce2",
+  "sourceTree": "7db4aac82353a5b2327c0f6c14043f75c758748b",
+  "sourceDeltaExactly53AddedPaths": true,
+  "sourceDirectoryAbsentAtBase": true,
+  "packetDirectoryAbsentAtBase": true,
+  "entryPoints": [
+    {
+      "path": "Docs/AssemblyShadow/README.md",
+      "incoming": {
+        "bytes": 532623,
+        "sha256": "b6ba776068127dde9feb565ee07b58284d21ed07f4676b6d81f88842281f62c8",
+        "gitBlob": "6c4daa6cfc60def8a2d33c7fbeaff580097bec14"
+      },
+      "prefix": {
+        "bytes": 1906,
+        "sha256": "72df1c9d20aef8ff3836c877134ba47f247b1d33e6a831209a72248e9883dc48",
+        "gitBlob": "ad723b1c5aa7da6243caaa1c35ddb589af8749d7"
+      },
+      "complete": {
+        "bytes": 534529,
+        "sha256": "e0fac2428ec564742fdba8ec9454a72677d60d0d125c4966f97151b8b8907958",
+        "gitBlob": "4a100e018ba525b48300d0b95182b6214732efad"
+      },
+      "completeIncomingSuffixPreserved": true
+    },
+    {
+      "path": "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md",
+      "incoming": {
+        "bytes": 664477,
+        "sha256": "76188e26caf0557ffb47c4141a077beeb0eadef7ec6c090a4746832d01c62405",
+        "gitBlob": "88787f551b1a9570f10096d439c10eb8ec7bb844"
+      },
+      "prefix": {
+        "bytes": 6701,
+        "sha256": "3c79a840f22c867c211dcbd650e81cbeec9cd9a69b47dc41eeb361acc68046ae",
+        "gitBlob": "9bdbb7c8ed46ee323c5f47a6133a5a929ca14ead"
+      },
+      "complete": {
+        "bytes": 671178,
+        "sha256": "b9628f0f329831e721a2f3f117d95d07b44785134ec6089100bd312282258bc1",
+        "gitBlob": "6e9ba4ac4aba7d17459f7b02db479311a9bfbd75"
+      },
+      "completeIncomingSuffixPreserved": true
+    }
+  ],
+  "localOwnedRecordPins": [
+    {
+      "path": "Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md",
+      "gitBlob": "152930a2e75d6db8a5cb84285ac315056caa610e",
+      "bytes": 1328869
+    },
+    {
+      "path": "Docs/AssemblyShadow/Handoff/RETURN_TO_WEB.md",
+      "gitBlob": "c071b44c9fd6429fafa3bb4707c0a0a5837bdc4a",
+      "bytes": 731751
+    }
+  ],
+  "existingSourceHistoryOutsideNewPathsUnchanged": true,
+  "acceptedR05AndValidatorBlobsUnchanged": true,
+  "privateEvidenceValuesRead": false,
+  "localAssignment": "None",
+  "actualRAorCQRowsClosed": 0,
+  "sourceAndEvidenceDistinction": "Source commit adds only new paths; handoff child adds evidence and two prefix-only modifications. Final external readback verifies that exact delta."
+}

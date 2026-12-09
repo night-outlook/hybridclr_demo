@@ -1,3 +1,48 @@
+# Current Primary handoff — Independently Review: G1 native supervisor R01
+
+Date: 2026-12-09, America/Los_Angeles. Request: `D5B-P01-NATIVE-SUPERVISOR-G1-R01`.
+
+**Assignment: independent exact-source review only. No Local assignment.** Primary implemented the separate G1 increment authorized by the user's continuation after design-only acceptance. The new source is `8fcfa02154d0d5337345923181415c7f328a8ce2`, tree `7db4aac82353a5b2327c0f6c14043f75c758748b`, parent `98a239853fd32aadc8ef7eba27880bd51f817660`. This containing handoff publication adds the pinned evidence and entry-point prefixes; use its actual Git identity for the delivery pin. The source commit and handoff/evidence commit have different roles.
+
+## Repository identities and reference Mac paths
+
+These paths are the retained isolated Mac worktree references. They were not inspected, synchronized or executed in this source task. Connector repository identities, branch read/push permissions and remote heads were verified. The table gives the exact reviewed source/base commit for each repository; the demo's later containing evidence publication is the latest handoff HEAD, reported by the final remote readback and copyable handoff prompt.
+
+| Repository | Exact reference path | Branch | Reviewed source/base commit |
+| --- | --- | --- | --- |
+| night-outlook/hybridclr_demo | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `codex/assembly-shadow-r01b-h1` | `8fcfa02154d0d5337345923181415c7f328a8ce2` |
+| night-outlook/hybridclr | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | `codex/assembly-shadow-r01b-h1` | `c3c232023724cbad565b85e9b2c3beea8ce2789a` |
+| night-outlook/hybridclr_unity | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | `codex/assembly-shadow-r01b-h1` | `948c0e3b4f8891481301770115e8ba4945eea6de` |
+| night-outlook/il2cpp_plus | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | `codex/assembly-shadow-r01b-h1` | `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3` |
+
+## Read order and immutable inputs
+
+Read `Docs/AssemblyShadow/README.md`, then this prefix. Packet: `Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R01_2026-12-09`. Read `SOURCE_IDENTITY.json`, `INDEPENDENT_REVIEW_REQUEST.md`, `SOURCE_RELEASE.md`, `STATE.json`, `BACKEND.md`, `RETENTION.md`, `OBSERVER.md`, `PROTOCOL.md`, `BUILD_AND_DEPENDENCIES.md`, `COVERAGE_AND_LIMITS.md`, `SOURCE_HOST_EVIDENCE.md`, raw `source_host/SUMMARY.json` and logs, preservation/publication/remote records. Review the exact source package `Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1` at `8fcfa02154d0d5337345923181415c7f328a8ce2`.
+
+The accepted design-only independent publication remains `189af31a9da0d72fa0e212cca0ce40198101cb3a` (tree `273017d0fa0fefd3efca875590437d5fe674a1c3`), reviewing proposal `e69f1970450ed1da80337c87d74cad063815587c` (tree `cd2a3e21712427b2196332ecbb52cb4e1d897a74`). Primary acceptance was `98a239853fd32aadc8ef7eba27880bd51f817660`. R05 source/launch/literal/argv and accepted validators are unchanged; exact retained pins are in STATE.json. No deployed/native binary or SDK/toolchain identity is admitted by G1.
+
+## Implementation and verification
+
+One C executable has separate Observe/Qualify/Call modes and one selected Darwin arm64 backend: direct-parent fork, bounded safe child setup, registered NOTE_EXEC/NOTE_EXIT before GO, exact exec, owned unreaped-child/group cleanup and exact-child wait. The main timer path does not perform filesystem/process/persistence calls or joins. Worker handovers, permanent first fault, absolute 300-second and first-fault/early-KILL limits, exact launch/input, separate capture, timestamp validation, finite observer and bounded private storage are implemented.
+
+The caller consumes a stable scope durably before creation and permits no reuse/retry. Retained files are Unadjudicated/EvidenceOnly; late bytes cannot satisfy the conditional live decision. Whole-request pins bind caller records; P01OBE1 binds observation release/session/scope/interval. The source review must assess these authority and custody boundaries explicitly.
+
+All 48 commands in the exact-source replay matched expected outcomes, including core12/125, driver12/817, observer30, request21, refusal49, store22, private-I/O17, pure backend5 and nine short native subjects; ASan/UBSan passed on four suites. These are S/H results. No Darwin SDK build, actual backend/API qualification or Mac applicability result is supplied. Tests, finite scaffolding and raw outputs are committed; binaries and temporary synthetic files are not handoff artifacts.
+
+## Review outcome and preserved boundaries
+
+Requested independent verdict: `PassNativeSupervisorSourceOnly` or `ReturnRequired`. Publish exact source/tree and handoff pins, findings, retained commands/raw evidence and scope limits, then return to Primary and stop. Internal delegated checks are not this verdict. G2 remains a later concrete build/bootstrap/effects/root decision; G3 requires actual binding plus independent PE-02; G4 requires actual candidate/API synthetic qualification; G5 is a separate at-most-once reader decision.
+
+Keep BindingBlocked, adapter Unavailable and CLOSED_NO_LOCAL_EXECUTION; all25 actual rows open (20 Unknown, five Unsupported by unchanged R04 recipe only); T-01–T-05 proposed; runtime/caller NotEstablished; reader decision NotReady. No actual R05 attempt or private-anchor read occurred. Current-profile fit to the observer's explicit 1MiB/file/direct-image subset is not established. Store namespace continuity is an external custody requirement, not proved by its held-parent acknowledgement.
+
+## Local validations, commands, fixes and evidence paths
+
+**Required Local validations: none. Required Mac/Darwin commands or UI actions: none. Permitted Local fixes: none. Local output/publication paths: none.** Do not synchronize checkouts, compile on Darwin, execute native/API fixtures, observe an installed runtime, access private anchors/archive, contact a provider, clean/reuse any object, or run the reader under this handoff. Source-host independent replay may use the published bounded runner in its source environment and must retain exact failures without weakening bounds. Report material source issues to Primary. Preserve LOCAL_VALIDATION.md and RETURN_TO_WEB.md byte-for-byte.
+
+Only new source/docs/evidence and these two entry-point prefixes are part of this increment. All incoming content below is preserved verbatim. Connector publication uses a leased fast-forward; the verified same-session disposable smoke proof and its retained branch are recorded in REMOTE_STATE.json.
+
+---
+
 # Current checkpoint - Primary acceptance recorded; G1 awaits separate continuation
 
 **D5B-P01-PROJECT-OWNED-QUALIFICATION-PROPOSAL-R01. Accepted verdict: PassProjectOwnedQualificationProposalDesignOnly. Current owner: Primary Implementation.** Independent publication **189af31a9da0d72fa0e212cca0ce40198101cb3a**, tree **273017d0fa0fefd3efca875590437d5fe674a1c3**, reviewed proposal **e69f1970450ed1da80337c87d74cad063815587c**, tree **cd2a3e21712427b2196332ecbb52cb4e1d897a74**. No material findings or required corrections. **No Local assignment. BindingBlocked / provider adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION.**

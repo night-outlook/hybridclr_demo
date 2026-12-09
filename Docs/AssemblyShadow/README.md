@@ -1,3 +1,19 @@
+# Current handoff — G1 native source ready for independent review (2026-12-09)
+
+**Next role: Independently Review. No Local assignment.** Primary continued the accepted design into one concrete native supervisor source release and exact-source source-host evidence. Independent verdict is Pending; requested outcome is `PassNativeSupervisorSourceOnly` or `ReturnRequired`.
+
+- Source: `8fcfa02154d0d5337345923181415c7f328a8ce2`, tree `7db4aac82353a5b2327c0f6c14043f75c758748b`; sole parent `98a239853fd32aadc8ef7eba27880bd51f817660`.
+- Source package: `Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1`.
+- Review packet: [History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R01_2026-12-09/](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R01_2026-12-09/SOURCE_RELEASE.md).
+- Read `INDEPENDENT_REVIEW_REQUEST.md`, `SOURCE_IDENTITY.json`, `SOURCE_RELEASE.md`, `STATE.json`, backend/retention/observer/protocol/build notes, `SOURCE_HOST_EVIDENCE.md`, and the raw `source_host/` evidence in that packet.
+- All 48 recorded exact-source commands passed their expected statuses. This is S/H evidence only; declaration-only checks are not a Darwin SDK build, and no production driver or R05 reader ran.
+
+BindingBlocked; adapter Unavailable; CLOSED_NO_LOCAL_EXECUTION. No trust root adopted, no actual RA/CQ row closed, PE-02 independently required, runtime/caller NotEstablished, reader decision NotReady. A source pass returns to Primary; G2–G5 remain separate. No Mac synchronization, build, fixture, observation, cleanup, private-anchor read or reader attempt is assigned.
+
+The containing handoff commit adds evidence and these entry-point prefixes above the exact source commit; its identity is the external Git commit/tree, never a self-referential embedded pin. Every incoming byte of this README follows unchanged.
+
+---
+
 # Current checkpoint - Primary accepts the project-owned proposal design pass
 
 **Current owner: Primary Implementation.** Accepted **PassProjectOwnedQualificationProposalDesignOnly** from **189af31a9da0d72fa0e212cca0ce40198101cb3a**, reviewing proposal **e69f1970450ed1da80337c87d74cad063815587c**. Material findings and required corrections: none. **BindingBlocked / provider adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION remain.**
