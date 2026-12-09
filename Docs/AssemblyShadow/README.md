@@ -1,3 +1,19 @@
+# Current direction — independent design review of a project-owned qualification alternative
+
+**D5B-P01-PROJECT-OWNED-QUALIFICATION-PROPOSAL-R01. Next role: Independently Review.** The user reports no access to authenticated PE-01/PE-03 records and no known authoritative supplier, and explicitly requested this separate source-only alternative proposal. **BindingBlocked; provider adapter Unavailable; CLOSED_NO_LOCAL_EXECUTION remain.**
+
+Read [PROPOSAL](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROJECT_OWNED_QUALIFICATION_PROPOSAL_R01_2026-12-09/PROPOSAL.md), [CANDIDATE_DESIGN](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROJECT_OWNED_QUALIFICATION_PROPOSAL_R01_2026-12-09/CANDIDATE_DESIGN.md), [EVIDENCE_AND_GATES](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROJECT_OWNED_QUALIFICATION_PROPOSAL_R01_2026-12-09/EVIDENCE_AND_GATES.md), [INDEPENDENT_REVIEW_REQUEST](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROJECT_OWNED_QUALIFICATION_PROPOSAL_R01_2026-12-09/INDEPENDENT_REVIEW_REQUEST.md) and [STATE](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROJECT_OWNED_QUALIFICATION_PROPOSAL_R01_2026-12-09/STATE.json).
+
+The recommendation is one project-owned native observer/caller with separate modes, exact source/build review and an explicitly proposed local platform/toolchain/bootstrap trust root. The root is not adopted or authenticated by this proposal. New supervisor startup and bounded private retention are explicit future effects changes. The historical service remains unqualified; no PE dossier is declared supplied. **PE-02 independent runtime provenance, complete closure/selection and current applicability remain required.**
+
+The proposed caller preserves exact R05 source/launch, private stdin/EOF, separate complete stdout/stderr/actual wait, pre-creation 300-second supervision, first-fault 5+5 cleanup, safe ownership lifetime and no retry. A future six-file private attempt store is capped at 73,730 payload bytes; actual paths, bootstrap, formats and finite setup/observation plans remain unbound. There is no executable or Local assignment here.
+
+Requested verdict: **PassProjectOwnedQualificationProposalDesignOnly** or **ReturnRequired**, then return to Primary. No design verdict adopts the root or authorizes Mac operations. Existing R05/method/runtime-plan/invocation-data passes, all 25 open actual requirements, private-anchor facts, existing objects, prior evidence and Local-owned records are preserved. Completed Stage 1 discovery is not repeated. No provider outreach occurred.
+
+The containing publication is a documentation-only child of 0219de91f685f4bbea43a31fb1c7536f6b21c128, tree 474fbddce6a51cd67ef42652a52f66084de99a3f; its exact pushed SHA is supplied by the final external readback. The complete incoming README follows unchanged. This prefix replaces the prior hold-only next-action label for the newly authorized proposal scope; it does not change operational gates.
+
+---
+
 # Current checkpoint — invocation-data review accepted; Primary retains PE dependency
 
 **Current owner: Primary Implementation.** Independent publication **92f05cfa29160a15ccd1d4288824e48cfa7a7238** returned **PassInvocationDataValidatorSourceOnly** for **8894cb8c464bc8629671d227c789f9fd0d227460**. The pass is accepted with no material correction. **No Local assignment or new independent-review round is issued. BindingBlocked / Unavailable / CLOSED_NO_LOCAL_EXECUTION remain.**

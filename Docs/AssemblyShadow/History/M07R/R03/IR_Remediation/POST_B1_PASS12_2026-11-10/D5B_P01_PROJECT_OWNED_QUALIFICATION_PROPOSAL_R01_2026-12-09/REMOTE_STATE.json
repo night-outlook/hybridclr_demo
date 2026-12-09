@@ -1,0 +1,88 @@
+{
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "heads": {
+    "hybridclr_demo": "0219de91f685f4bbea43a31fb1c7536f6b21c128",
+    "hybridclr": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+    "hybridclr_unity": "948c0e3b4f8891481301770115e8ba4945eea6de",
+    "il2cpp_plus": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3"
+  },
+  "repos": [
+    {
+      "repository": "night-outlook/hybridclr_demo",
+      "identity": "night-outlook/hybridclr_demo",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "head": "0219de91f685f4bbea43a31fb1c7536f6b21c128",
+      "tree": "474fbddce6a51cd67ef42652a52f66084de99a3f",
+      "retainedSmokeRef": "codex/connector-smoke-invocation-data-r01-20261208-1802",
+      "retainedSmokeHead": "77445daba9ba3e8f86896bf0b7546ea33c9ce6e8",
+      "smokeEvidence": "Reused previously proved same-session Connector write path; fresh ref readback, no new smoke mutation"
+    },
+    {
+      "repository": "night-outlook/hybridclr",
+      "identity": "night-outlook/hybridclr",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "head": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+      "tree": "49a93f813700f18e05151f0abbdb34c071c89b08",
+      "retainedSmokeRef": "codex/connector-smoke-invocation-data-r01-20261208-1802",
+      "retainedSmokeHead": "fa4781a22267a247d21ae7adfb86828444b96fda",
+      "smokeEvidence": "Reused previously proved same-session Connector write path; fresh ref readback, no new smoke mutation"
+    },
+    {
+      "repository": "night-outlook/hybridclr_unity",
+      "identity": "night-outlook/hybridclr_unity",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "head": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "tree": "2e1d5e6e250810294914b6e32f5f21c5b1c9e5fa",
+      "retainedSmokeRef": "codex/connector-smoke-invocation-data-r01-20261208-1802",
+      "retainedSmokeHead": "2054464cc845baf8d048a9425e63c7e7c60bb05f",
+      "smokeEvidence": "Reused previously proved same-session Connector write path; fresh ref readback, no new smoke mutation"
+    },
+    {
+      "repository": "night-outlook/il2cpp_plus",
+      "identity": "night-outlook/il2cpp_plus",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "head": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+      "tree": "f9633c5087dc6754a46aef41d0f87e69c90b8b11",
+      "retainedSmokeRef": "codex/connector-smoke-invocation-data-r01-20261208-1802",
+      "retainedSmokeHead": "9cd262c13585c2a7d0ea1de56c251014aa6d0ac5",
+      "smokeEvidence": "Reused previously proved same-session Connector write path; fresh ref readback, no new smoke mutation"
+    }
+  ],
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-PROJECT-OWNED-QUALIFICATION-PROPOSAL-R01",
+  "date": "2026-12-09",
+  "timezone": "America/Los_Angeles",
+  "transport": "GitHubConnectorOnly",
+  "newSmokeMutationPerformed": false,
+  "smokeEvidenceUse": "SameSessionPreviouslyProvedWrites_ReusedWithFreshFourRefReadback_NotNewSmokeExecution",
+  "retainedSmokeBranches": "Remain_NoConnectorDeleteRefCapabilityUsed",
+  "expectedDemoSoleParent": "0219de91f685f4bbea43a31fb1c7536f6b21c128",
+  "expectedBaseTree": "474fbddce6a51cd67ef42652a52f66084de99a3f",
+  "otherThreeFeatureHeadsMustRemainUnchanged": true,
+  "macPathsAreReferenceIdentitiesOnly": true,
+  "publicationIdentity": "ContainingCommit_FinalExternalReadbackProvidesExactSHA"
+}

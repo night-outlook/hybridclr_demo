@@ -1,3 +1,48 @@
+# Current direction — independent review of the project-owned qualification proposal
+
+**D5B-P01-PROJECT-OWNED-QUALIFICATION-PROPOSAL-R01. Next role: Independently Review.** User-authorized scope: prepare and publish a separate source-only alternative to the inaccessible PE-01/PE-03 evidence route, with explicit trust assumptions, policy/effects changes and remaining evidence. Independent verdict Pending. **No Local assignment. BindingBlocked / provider adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION.**
+
+## Read order and review objective
+
+Read README, then **Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROJECT_OWNED_QUALIFICATION_PROPOSAL_R01_2026-12-09/**: INDEPENDENT_REVIEW_REQUEST.md, PROPOSAL.md, CANDIDATE_DESIGN.md, EVIDENCE_AND_GATES.md, STATE.json, SOURCE_INPUTS.json, SOURCE_CHECKS.json, PRESERVATION.json, REMOTE_STATE.json and PUBLICATION_CONTRACT.json. The requested review evaluates this concrete new assurance proposal, not the already-passed reader or validators.
+
+The proposed subject is one native C supervisor with separate observation, synthetic qualification and caller modes. It replaces the opaque-service evidence route with project-owned reviewed source plus a deliberately proposed local platform/toolchain/bootstrap root. That root is not presently adopted, independently authenticated or bound to a host. The old provider remains unqualified. No old PE-01/03 record is fabricated and no global absence is inferred from the user's access report.
+
+Explicit future changes include a new admitted native supervisor, its build/bootstrap/current-session evidence, and one private attempt directory with up to six files/73,730 payload bytes plus separately accounted filesystem overhead. They are proposed effects only; exact deployment/storage paths and setup/observation budgets remain unbound. The new observer cannot supply PE-02 provenance by hashing candidate Python. Independent complete runtime-origin/selection/startup/import/native/capability evidence remains required.
+
+## Exact repository identities
+
+All branches: **codex/assembly-shadow-r01b-h1**. Canonical remotes: https://github.com/night-outlook/<repository>.git. These Mac paths are reference identities only; no checkout was inspected or synchronized.
+
+| Repository | Reference Mac path | Exact reference |
+| --- | --- | --- |
+| night-outlook/hybridclr_demo | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo | incoming 0219de91f685f4bbea43a31fb1c7536f6b21c128; current documentation-only child identified by final external readback |
+| night-outlook/hybridclr | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr | c3c232023724cbad565b85e9b2c3beea8ce2789a |
+| night-outlook/hybridclr_unity | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity | 948c0e3b4f8891481301770115e8ba4945eea6de |
+| night-outlook/il2cpp_plus | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus | 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3 |
+
+R05 reader 1.0.3 stays at source a9e0901e4675157a6bb5e19668aff215a9b8f31b/tree a02649b158112e78877a3b04849df0e6757ece5a. Reader SHA-256 921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8; launch SHA-256 fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076. The exact seven-argument launch/literal, cwd and replacement environment remain fixed. Normal selected-record outcome stays VerifiedSelectedRecords / Partial / exit 2 with WholeR04WrapperDigestNotRecorded.
+
+Accepted R05 review b03c3bad8f87c864298b6593f036578da3ed36e7, method review b27158cc414092432cca149c06ea98c8178da33c, runtime-plan review 49f277a318521cc6d6d403f7fce2ade3c959b961 and invocation-data review 92f05cfa29160a15ccd1d4288824e48cfa7a7238 stand. Native/package/build pins and every existing executable artifact remain unchanged. Historical source test results are preserved, not rerun or promoted to new-candidate qualification.
+
+## Completed work, verification and remaining inputs
+
+Primary prepared the concrete proposal, trust/effects deltas, native boundary, eight required evidence groups, mapping to all 25 requirements and independent-review request. SOURCE_CHECKS records fresh immutable repository-byte comparisons, inert launch-pin checks, complete requirement mapping, retention arithmetic, state preservation and documentation checks. There was no native build or project test execution. All source, tests, launch artifacts, prior evidence and both Local-owned records are preserved; README/WEB changes are prefixes only.
+
+Actual candidate identities, source implementation, build/deployment/bootstrap, adopted root, independent PE-02 profile, finite current observation plan, actual caller conformance, private continuity/attempt eligibility and one-attempt approval remain required. CandidateBound false; runtime/caller NotEstablished; reader decision NotReady. All 25 actual rows remain open: 20 Unknown and five Unsupported only by the unchanged R04 recipe (CQ-03/05/06/09/10).
+
+The original same-session objects and five private anchors remain established as previously reported; values are not read or published. Only the separate prior index byte length may be null; admission/approval lengths remain established. Existing admission, verification, archive and evidence directories are preserved. A future new storage scope must establish disjoint paths and refuse collisions, not clean or reuse existing objects.
+
+## Required review, failure evidence and stopping point
+
+Independent Review returns **PassProjectOwnedQualificationProposalDesignOnly** or **ReturnRequired** with exact proposal commit/tree, input/delta/preservation checks, trust/effects/contract findings and evidence under a fresh additive review directory. No private raw streams or anchors belong in the report. A design pass returns to Primary for a separate native-source increment; it does not adopt T-01–T-05 or authorize a Local operation.
+
+Required Local commands/UI operations, validations, fixes and output paths: **none**. No Mac read/process/diagnostic/fixture/signal, private-anchor read, reader/selfcheck, deployment, synchronization, cleanup, provider outreach or Local publication is assigned. LOCAL_VALIDATION.md and RETURN_TO_WEB.md are unchanged. D5BLocalExecution/D5LocalValidation NotAuthorized; executable admission Pending; approvedEnvelopeGitBlob null; R03Accepted/H2Passed/ReadyForHumanReviewGate false; Native/Unity/Player NotRun; all 18 real Player cells NoCoverage.
+
+Stop at the independent design verdict and return to Primary. The complete incoming WEB_TO_LOCAL follows unchanged. This prefix replaces only the prior hold-only assignment for the new user-authorized source-only proposal.
+
+---
+
 # Current direction — Primary accepts the source pass and retains the PE dependency
 
 **D5B-P01-PROVIDER-EVIDENCE-CONTINUATION-R02. Current owner: Primary Implementation.** Accept **PassInvocationDataValidatorSourceOnly** from **92f05cfa29160a15ccd1d4288824e48cfa7a7238**, with no source correction. No new Local validation or independent rereview is assigned. **BindingBlocked; provider adapter Unavailable; CLOSED_NO_LOCAL_EXECUTION.**
