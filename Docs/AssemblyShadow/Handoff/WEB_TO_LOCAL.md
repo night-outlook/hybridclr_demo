@@ -1,3 +1,42 @@
+# Current checkpoint - Primary acceptance recorded; G1 awaits separate continuation
+
+**D5B-P01-PROJECT-OWNED-QUALIFICATION-PROPOSAL-R01. Accepted verdict: PassProjectOwnedQualificationProposalDesignOnly. Current owner: Primary Implementation.** Independent publication **189af31a9da0d72fa0e212cca0ce40198101cb3a**, tree **273017d0fa0fefd3efca875590437d5fe674a1c3**, reviewed proposal **e69f1970450ed1da80337c87d74cad063815587c**, tree **cd2a3e21712427b2196332ecbb52cb4e1d897a74**. No material findings or required corrections. **No Local assignment. BindingBlocked / provider adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION.**
+
+## Read order
+
+Read README, then **Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROJECT_OWNED_QUALIFICATION_PROPOSAL_R01_PRIMARY_ACCEPTANCE_2026-12-09/** PRIMARY_ACCEPTANCE.md, STATE.json, SOURCE_CHECKS.json, PRESERVATION.json, REMOTE_STATE.json and PUBLICATION_CONTRACT.json. Read the linked five-file independent report/evidence and the preserved proposal's EVIDENCE_AND_GATES.md and CANDIDATE_DESIGN.md for G1's controlling obligations.
+
+## Exact repository identities
+
+All branches are **codex/assembly-shadow-r01b-h1**; canonical remotes are https://github.com/night-outlook/<repository>.git. These Mac paths are reference identities only; no checkout was inspected or synchronized.
+
+| Repository | Reference Mac path | Exact reference |
+| --- | --- | --- |
+| night-outlook/hybridclr_demo | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo | incoming review 189af31a9da0d72fa0e212cca0ce40198101cb3a; containing documentation-only child identified by final external readback |
+| night-outlook/hybridclr | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr | c3c232023724cbad565b85e9b2c3beea8ce2789a |
+| night-outlook/hybridclr_unity | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity | 948c0e3b4f8891481301770115e8ba4945eea6de |
+| night-outlook/il2cpp_plus | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus | 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3 |
+
+## Completed work and preserved pins
+
+Primary consumed the design pass, checked the exact five-added-path review delta, 17 full document blob identities, ten proposal packet pins and four declared independent artifact pins, and reconciled all 25 requirement dispositions. The 20 review cases are retained paper reasoning, not executed tests. A fresh same-transport disposable Connector smoke passed exact remote readback. No project suite or native build ran.
+
+R05 1.0.3 stays at a9e0901e4675157a6bb5e19668aff215a9b8f31b/tree a02649b158112e78877a3b04849df0e6757ece5a. Reader SHA-256 921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8; launch SHA-256 fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076. The exact seven arguments/literal, cwd and replacement environment remain fixed. Normal outcome remains VerifiedSelectedRecords / Partial / exit 2 with WholeR04WrapperDigestNotRecorded. Full literal/argv pins and accepted review identities remain in STATE.json. Native/package/build pins and all existing executable artifacts are unchanged.
+
+## Next scope and boundaries
+
+**G1 is the next separate Primary increment upon continuation; it is not started by this receipt.** Produce one actual native supervisor source release: selected creation/wait/group backend; safe controller/worker and pre-exec/ownership handover; exact launch/input; finite no-follow observer; complete bounded capture; pre-creation 300-second supervision and first-fault 5+5 cleanup; bounded retention schemas and late-record refusal; durable stable-scope no-retry consumption; build/dependencies and focused source-host cases. Submit it as **[HANDOFF: Primary Implementation -> Independently Review]**. Preserve precise evidence levels and return any unsupported mechanism instead of weakening the contract. No new review is assigned by this receipt.
+
+G2 still requires a complete concrete package and later user root/effects decision. PE-02 independently remains necessary for G3, followed by applicable actual caller qualification at G4 and a separate one-attempt decision at G5. No trust root is adopted, no actual RA/CQ row closes and no historical PE dossier is supplied here. All 25 rows remain open: 20 Unknown and five Unsupported only by the unchanged R04 recipe. CandidateBound false; actual runtime/caller NotEstablished; reader decision NotReady.
+
+## Local validation and stopping point
+
+Required Local commands/UI operations, validation, failure-evidence collection, bounded fixes and output paths: **none**. Existing admission, verification, archive/evidence objects and original private-anchor facts remain preserved. Only the separate prior-index length may be null. No Mac read/process/diagnostic/fixture/signal, private-anchor access, reader/selfcheck, deployment, synchronization, cleanup, provider outreach or Local publication follows. Do not repeat completed Stage 1 discovery. LOCAL_VALIDATION.md and RETURN_TO_WEB.md are unchanged.
+
+D5BLocalExecution/D5LocalValidation NotAuthorized; independentlyReviewedExecutableAdmission Pending; approvedEnvelopeGitBlob null; R03Accepted/H2Passed/ReadyForHumanReviewGate false; Native/Unity/Player NotRun; all 18 real Player cells NoCoverage. Stop after this Primary acceptance publication and await the separate G1 continuation. The complete incoming WEB_TO_LOCAL follows unchanged; this prefix supersedes only the old pending independent-design-review assignment.
+
+---
+
 # Current direction — independent review of the project-owned qualification proposal
 
 **D5B-P01-PROJECT-OWNED-QUALIFICATION-PROPOSAL-R01. Next role: Independently Review.** User-authorized scope: prepare and publish a separate source-only alternative to the inaccessible PE-01/PE-03 evidence route, with explicit trust assumptions, policy/effects changes and remaining evidence. Independent verdict Pending. **No Local assignment. BindingBlocked / provider adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION.**

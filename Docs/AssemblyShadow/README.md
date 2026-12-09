@@ -1,3 +1,15 @@
+# Current checkpoint - Primary accepts the project-owned proposal design pass
+
+**Current owner: Primary Implementation.** Accepted **PassProjectOwnedQualificationProposalDesignOnly** from **189af31a9da0d72fa0e212cca0ce40198101cb3a**, reviewing proposal **e69f1970450ed1da80337c87d74cad063815587c**. Material findings and required corrections: none. **BindingBlocked / provider adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION remain.**
+
+Read [PRIMARY_ACCEPTANCE](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROJECT_OWNED_QUALIFICATION_PROPOSAL_R01_PRIMARY_ACCEPTANCE_2026-12-09/PRIMARY_ACCEPTANCE.md), [STATE](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROJECT_OWNED_QUALIFICATION_PROPOSAL_R01_PRIMARY_ACCEPTANCE_2026-12-09/STATE.json) and the linked independent report/evidence. This documentation-only receipt consumes the review; no new independent-review round or Local assignment is issued. All 25 actual requirements remain open, and PE-02 remains independently required. T-01-T-05 are not adopted.
+
+**Next separate increment upon continuation: G1 - one concrete native supervisor source release and independent source review.** It must select the backend and implement the reviewed creation/ownership/concurrency, finite observer, exact launch/input, capture/deadline, retention and durable consumption mechanisms. G1 has not started. A placeholder adapter or unrelated validator is not its deliverable. Later root/build/bootstrap/effects adoption and every Local scope retain their separate gates.
+
+The accepted R05/method/runtime-plan/invocation-data passes, private-anchor facts, existing objects, prior evidence and Local-owned records are preserved. This receipt's sole parent is the review publication above; its exact pushed SHA is supplied by final external readback. The complete incoming README follows unchanged. This prefix supersedes the historical pending-review assignment only.
+
+---
+
 # Current direction — independent design review of a project-owned qualification alternative
 
 **D5B-P01-PROJECT-OWNED-QUALIFICATION-PROPOSAL-R01. Next role: Independently Review.** The user reports no access to authenticated PE-01/PE-03 records and no known authoritative supplier, and explicitly requested this separate source-only alternative proposal. **BindingBlocked; provider adapter Unavailable; CLOSED_NO_LOCAL_EXECUTION remain.**
