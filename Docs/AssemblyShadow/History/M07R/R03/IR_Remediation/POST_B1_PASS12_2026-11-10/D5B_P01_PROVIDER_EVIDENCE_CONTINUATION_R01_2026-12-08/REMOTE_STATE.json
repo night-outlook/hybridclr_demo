@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-PROVIDER-EVIDENCE-CONTINUATION-R01",
+  "sourceBase": "49f277a318521cc6d6d403f7fce2ade3c959b961",
+  "sourceTree": "44d147b6ffda8435d8c07d962ac4d29439f02ae3",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "repositories": [
+    {
+      "repository": "night-outlook/hybridclr_demo",
+      "observedFullName": "night-outlook/hybridclr_demo",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "head": "49f277a318521cc6d6d403f7fce2ade3c959b961",
+      "tree": "44d147b6ffda8435d8c07d962ac4d29439f02ae3",
+      "smoke": {
+        "repository": "night-outlook/hybridclr_demo",
+        "baseBranch": "codex/assembly-shadow-r01b-h1",
+        "baseCommit": "49f277a318521cc6d6d403f7fce2ade3c959b961",
+        "smokeBranch": "codex/connector-smoke-pe-continuation-20261208-mxfgkt4s",
+        "smokeCommit": "2b88e082965c8d8dc6d48bb55b8ee8e34c8a957b",
+        "readbackHead": "2b88e082965c8d8dc6d48bb55b8ee8e34c8a957b",
+        "result": "Passed",
+        "cleanup": "BranchRetained_DeleteRefNotExposed",
+        "acceptanceEvidence": false
+      }
+    },
+    {
+      "repository": "night-outlook/hybridclr",
+      "observedFullName": "night-outlook/hybridclr",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "head": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+      "tree": "49a93f813700f18e05151f0abbdb34c071c89b08",
+      "smoke": {
+        "repository": "night-outlook/hybridclr",
+        "baseBranch": "codex/assembly-shadow-r01b-h1",
+        "baseCommit": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+        "smokeBranch": "codex/connector-smoke-pe-continuation-20261208-mxfgkt4s",
+        "smokeCommit": "3810288a3a82d21696110b8a047c8ea8ec6ff1e4",
+        "readbackHead": "3810288a3a82d21696110b8a047c8ea8ec6ff1e4",
+        "result": "Passed",
+        "cleanup": "BranchRetained_DeleteRefNotExposed",
+        "acceptanceEvidence": false
+      }
+    },
+    {
+      "repository": "night-outlook/hybridclr_unity",
+      "observedFullName": "night-outlook/hybridclr_unity",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "head": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "tree": "2e1d5e6e250810294914b6e32f5f21c5b1c9e5fa",
+      "smoke": {
+        "repository": "night-outlook/hybridclr_unity",
+        "baseBranch": "codex/assembly-shadow-r01b-h1",
+        "baseCommit": "948c0e3b4f8891481301770115e8ba4945eea6de",
+        "smokeBranch": "codex/connector-smoke-pe-continuation-20261208-mxfgkt4s",
+        "smokeCommit": "6042f32e9f5ce6b1255a70529131247e81b597c5",
+        "readbackHead": "6042f32e9f5ce6b1255a70529131247e81b597c5",
+        "result": "Passed",
+        "cleanup": "BranchRetained_DeleteRefNotExposed",
+        "acceptanceEvidence": false
+      }
+    },
+    {
+      "repository": "night-outlook/il2cpp_plus",
+      "observedFullName": "night-outlook/il2cpp_plus",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      },
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "head": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+      "tree": "f9633c5087dc6754a46aef41d0f87e69c90b8b11",
+      "smoke": {
+        "repository": "night-outlook/il2cpp_plus",
+        "baseBranch": "codex/assembly-shadow-r01b-h1",
+        "baseCommit": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+        "smokeBranch": "codex/connector-smoke-pe-continuation-20261208-mxfgkt4s",
+        "smokeCommit": "23121bbcffedcad3c67cdf93041cf9b85e672d48",
+        "readbackHead": "23121bbcffedcad3c67cdf93041cf9b85e672d48",
+        "result": "Passed",
+        "cleanup": "BranchRetained_DeleteRefNotExposed",
+        "acceptanceEvidence": false
+      }
+    }
+  ],
+  "reviewPublication": {
+    "commit": "49f277a318521cc6d6d403f7fce2ade3c959b961",
+    "tree": "44d147b6ffda8435d8c07d962ac4d29439f02ae3",
+    "soleParent": "041c8d38be2714fbe9273f8e37a02827730dedc7",
+    "delta": [
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_INDEPENDENT_REVIEW_2026-12-08/CANONICAL_PRESERVATION.json",
+        "status": "added"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_INDEPENDENT_REVIEW_2026-12-08/GIT_PROVENANCE.json",
+        "status": "added"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_INDEPENDENT_REVIEW_2026-12-08/GIT_TREE_EVIDENCE.json",
+        "status": "added"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_INDEPENDENT_REVIEW_2026-12-08/INDEPENDENT_EVIDENCE.json",
+        "status": "added"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_INDEPENDENT_REVIEW_2026-12-08/INDEPENDENT_REVIEW.md",
+        "status": "added"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_INDEPENDENT_REVIEW_2026-12-08/PUBLICATION_CONTRACT.json",
+        "status": "added"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_INDEPENDENT_REVIEW_2026-12-08/REMOTE_STATE_BEFORE_PUBLICATION.json",
+        "status": "added"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_INDEPENDENT_REVIEW_2026-12-08/RETRIEVED_ORIGINAL_PINS.json",
+        "status": "added"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_INDEPENDENT_REVIEW_2026-12-08/REVIEW_EVIDENCE_LAYOUT.md",
+        "status": "added"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_INDEPENDENT_REVIEW_2026-12-08/SOURCE_HOST_EXECUTION.json",
+        "status": "added"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_INDEPENDENT_REVIEW_2026-12-08/SOURCE_HOST_STATIC.json",
+        "status": "added"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_INDEPENDENT_REVIEW_2026-12-08/config.json",
+        "status": "added"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_INDEPENDENT_REVIEW_2026-12-08/graph_plan_review.md",
+        "status": "added"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_INDEPENDENT_REVIEW_2026-12-08/graph_plan_static.json",
+        "status": "added"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_INDEPENDENT_REVIEW_2026-12-08/independent_unittest.stderr.txt",
+        "status": "added"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_INDEPENDENT_REVIEW_2026-12-08/independent_unittest.stdout.txt",
+        "status": "added"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_INDEPENDENT_REVIEW_2026-12-08/inert_review_checks.py",
+        "status": "added"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_INDEPENDENT_REVIEW_2026-12-08/parser_api_audit.json",
+        "status": "added"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_INDEPENDENT_REVIEW_2026-12-08/parser_api_audit.py",
+        "status": "added"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_INDEPENDENT_REVIEW_2026-12-08/parser_api_review.md",
+        "status": "added"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_INDEPENDENT_REVIEW_2026-12-08/replay_pure_suite.py",
+        "status": "added"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_INDEPENDENT_REVIEW_2026-12-08/tests_evidence_audit.json",
+        "status": "added"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_INDEPENDENT_REVIEW_2026-12-08/tests_evidence_review.md",
+        "status": "added"
+      }
+    ]
+  },
+  "containingPublication": {
+    "soleParent": "49f277a318521cc6d6d403f7fce2ade3c959b961",
+    "actualCommit": "ContainingImmutableCommit_SuppliedExternallyAfterVerifiedReadback",
+    "postPublicationReadbackRequired": true
+  }
+}

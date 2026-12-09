@@ -1,3 +1,52 @@
+# Current direction - Primary owns the existing PE-01/02/03 evidence dependency
+
+**Current owner: Primary Implementation. Source review accepted; no material correction required.** Request **D5B-P01-PROVIDER-EVIDENCE-CONTINUATION-R01** records the completed validator review and prepares a blank index for the existing bounded provider-evidence proposal. **No Local validation or independent rereview is assigned. BindingBlocked / Unavailable / CLOSED_NO_LOCAL_EXECUTION remain unchanged.**
+
+## Read order and current objective
+
+Read README and this prefix, then [PRIMARY_ACCEPTANCE](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROVIDER_EVIDENCE_CONTINUATION_R01_2026-12-08/PRIMARY_ACCEPTANCE.md), [PE_INTAKE](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROVIDER_EVIDENCE_CONTINUATION_R01_2026-12-08/PE_INTAKE.md), [PE_INDEX.template](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROVIDER_EVIDENCE_CONTINUATION_R01_2026-12-08/PE_INDEX.template.json), [STATE](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROVIDER_EVIDENCE_CONTINUATION_R01_2026-12-08/STATE.json), SOURCE_INPUTS.json, SOURCE_CHECKS.json, PRESERVATION.json, REMOTE_STATE.json and PUBLICATION_CONTRACT.json in the same packet. Retain the existing [PROVIDER_EVIDENCE_PROPOSAL](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CANDIDATE_BINDING_DISPOSITION_R01_2026-12-08/PROVIDER_EVIDENCE_PROPOSAL.md) as the governing request.
+
+The [independent report](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_INDEPENDENT_REVIEW_2026-12-08/INDEPENDENT_REVIEW.md) and its evidence at **49f277a318521cc6d6d403f7fce2ade3c959b961** returned **PassRuntimePlanValidatorSourceOnly** for **b9296a3866ab42afdde55047d1f64278866dc161**, with no source correction. The review publication has sole parent 041c8d38be2714fbe9273f8e37a02827730dedc7 and adds exactly 23 review paths. Current source/test/design pins match the reviewed originals.
+
+## Repositories and preserved source
+
+All four branches remain **codex/assembly-shadow-r01b-h1**; canonical remotes are https://github.com/night-outlook/<repository>.git. The Mac paths are reference identities only.
+
+| Repository | Reference Mac path | Exact reference |
+| --- | --- | --- |
+| night-outlook/hybridclr_demo | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo | accepted review 49f277a318521cc6d6d403f7fce2ade3c959b961; current publication is its containing documentation-only child, identified by the final verified external reply |
+| night-outlook/hybridclr | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr | c3c232023724cbad565b85e9b2c3beea8ce2789a |
+| night-outlook/hybridclr_unity | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity | 948c0e3b4f8891481301770115e8ba4945eea6de |
+| night-outlook/il2cpp_plus | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus | 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3 |
+
+Validator source **b9296a3866ab42afdde55047d1f64278866dc161**, tree **2dabc16de58a756d0fb56c56d220a8813b31af3d**, and its three original files remain unchanged. R05 reader 1.0.3 remains at source a9e0901e4675157a6bb5e19668aff215a9b8f31b, tree a02649b158112e78877a3b04849df0e6757ece5a. Reader SHA-256 921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8; launch SHA-256 fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076. All package/native/build pins and old executable artifacts remain preserved. R05 pass b03c3bad8f87c864298b6593f036578da3ed36e7 and method pass b27158cc414092432cca149c06ea98c8178da33c stand.
+
+## Completed work and required input
+
+Primary accepted the source verdict, checked the immutable report/evidence/source identities and retained independent streams as data, refreshed these current status prefixes, and prepared PE_INTAKE.md plus an unfilled PE_INDEX.template.json. There is no source correction, new adapter, caller, resolver, executable, CLI or launch specification. The independent 101-method pass is retained evidence, not a new execution by this continuation. No project suite was rerun for these documentation-only changes.
+
+The exact pending inputs are **PE-01 authenticated actual observer/caller contracts**, **PE-02 an authenticated finite installation/selection/startup/import/native profile**, and **PE-03 exact existing caller supervision/input/capture/wait/cleanup/retention evidence**. Their real supplier, recipient/channel and availability are not established by the review return. Primary remains assessor; the provider and installation authority are input suppliers, not new project roles.
+
+The original proposal permits one private index of at most **16,384 ASCII bytes and six existing-record references total**, with shared references across groups. The blank form implements that communication aid only. It is not an executable validator input or new protocol; unfilled nulls are not evidence results. For each group, an actual response uses SuppliedExistingEvidence, PartiallySuppliedExistingEvidence or UnavailableFromKnownChannel with issuer, immutable identity, independent trust/review, coverage, evidence level and applicability/access/retention limits. A locator alone is not completed binding evidence. Do not fill unknown facts by inference or claim global nonexistence.
+
+The completed Stage 1 return remains accepted and is not requested again. Do not recollect private anchors, raw historical streams, archives or a Mac inventory. No provider outreach is authorized. The prepared request in PE_INTAKE is for review or an already admitted private return; it has not been sent to anyone. Missing inputs remain the precise blocker.
+
+## Assessment, expected return and stopping point
+
+When actual existing artifacts arrive through an admitted channel, apply the original proposal's assessment and binding procedure. Preserve S/H/A/M evidence distinctions and resolve actual authority, immutable identities, completeness, applicability and conflicts. A structurally consistent profile or completed form cannot authenticate those facts. Actual provider-bound runtime and caller plans are required before CandidateBound can be assessed; even that status would not authorize an observation or reader invocation.
+
+Return an attributed supplied-artifact assessment or exact remaining gaps. Unsupported actual API guarantees or a need for new implementation follow the proposal's separate-scope branch. No replacement API, weakened assurance policy or speculative helper is selected here. No new independent review is assigned without concrete new candidate-specific material.
+
+All 25 actual requirements remain open: 20 Unknown; five Unsupported only by the unchanged R04 recipe (CQ-03/05/06/09/10). Other facility APIs remain Unknown. CandidateBound false; actual runtime/caller qualification NotEstablished; reader decision NotReady; adapter Unavailable. All five private prior anchors and same-session objects remain established by Local's prior report; only the separate prior index byte length may be null.
+
+The unchanged future R05 launch/caller contract remains in the accepted proposal and methods. Normal selected-record outcome remains VerifiedSelectedRecords / Partial / exit 2 with WholeR04WrapperDigestNotRecorded. The private index limits are communication bounds, not runtime/read/caller budgets.
+
+Required Local validations, commands, UI operations, fixes and output paths: **none**. No Mac read, process, diagnostic, fixture, signal, reader/selfcheck invocation, deployment, synchronization, cleanup, provider contact or Local publication is authorized. LOCAL_VALIDATION.md and RETURN_TO_WEB.md remain untouched. R03Accepted/H2Passed/ReadyForHumanReviewGate remain false, approvedEnvelopeGitBlob null, executable admission Pending, native/Unity/Player NotRun and all 18 real Player cells NoCoverage.
+
+The current stopping point is the specific existing-artifact dependency. The complete prior WEB_TO_LOCAL follows unchanged; this prefix supersedes its completed independent-review assignment.
+
+---
+
 # Current direction - independent review of the pure runtime plan validator
 
 **Current request: D5B-P01-RUNTIME-PLAN-VALIDATOR-R01. Next role: Independently Review.** Primary has completed the pure implementation permitted by RUNTIME_ADMISSION_METHOD.md section 6 and prepared fresh exact-source evidence. Independent verdict is Pending. **No Local validation is assigned; CLOSED_NO_LOCAL_EXECUTION remains in force.**
