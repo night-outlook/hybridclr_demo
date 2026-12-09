@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "kind": "IndependentPureDataCounterexamples",
+  "sourceCommit": "8894cb8c464bc8629671d227c789f9fd0d227460",
+  "oracle": "ReviewedDesignJsonPlusPinnedPublicLaunchFixture_NoSubmittedTestHelpersOrPrivateImplementationConstants",
+  "acceptedProfilePolicyCrosscheck": true,
+  "cases": [
+    {
+      "id": "positive_design_derived_abc",
+      "expectedReason": null,
+      "observedReason": null,
+      "result": "ConsistentInvocationData",
+      "passed": true
+    },
+    {
+      "id": "positive_empty_is_data_only",
+      "expectedReason": null,
+      "observedReason": null,
+      "result": "ConsistentInvocationData",
+      "passed": true
+    },
+    {
+      "id": "empty_length_false_refuses",
+      "expectedReason": "StdinBindingMismatch",
+      "observedReason": "StdinBindingMismatch",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "one_byte_length_true_refuses",
+      "expectedReason": "StdinBindingMismatch",
+      "observedReason": "StdinBindingMismatch",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "one_byte_nul_positive_control",
+      "expectedReason": null,
+      "observedReason": null,
+      "result": "ConsistentInvocationData",
+      "passed": true
+    },
+    {
+      "id": "embedded_cannot_override_external",
+      "expectedReason": "StdinBindingMismatch",
+      "observedReason": "StdinBindingMismatch",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "actual_stdin_differs_same_length",
+      "expectedReason": "StdinBindingMismatch",
+      "observedReason": "StdinBindingMismatch",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "subclass_refuses_before_methods",
+      "expectedReason": "InputTypeInvalid",
+      "observedReason": "InputTypeInvalid",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "declaration_over_limit",
+      "expectedReason": "InputTooLarge",
+      "observedReason": "InputTooLarge",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "stdin_over_limit",
+      "expectedReason": "StdinTooLarge",
+      "observedReason": "StdinTooLarge",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "uppercase_expected_digest",
+      "expectedReason": "ExpectedStdinDigestInvalid",
+      "observedReason": "ExpectedStdinDigestInvalid",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "stdin_invalid_utf8",
+      "expectedReason": "StdinUtf8Invalid",
+      "observedReason": "StdinUtf8Invalid",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "decoded_duplicate_keys",
+      "expectedReason": "JsonDuplicateKey",
+      "observedReason": "JsonDuplicateKey",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "exponent_even_when_integral",
+      "expectedReason": "JsonInvalid",
+      "observedReason": "JsonInvalid",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "bom_after_whitespace",
+      "expectedReason": "JsonInvalid",
+      "observedReason": "JsonInvalid",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "nine_containers",
+      "expectedReason": "JsonDepthExceeded",
+      "observedReason": "JsonDepthExceeded",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "eight_containers_schema_reached",
+      "expectedReason": "SchemaInvalid",
+      "observedReason": "SchemaInvalid",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "1024_nodes_schema_reached",
+      "expectedReason": "SchemaInvalid",
+      "observedReason": "SchemaInvalid",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "1025_nodes_refuses",
+      "expectedReason": "JsonStructureExceeded",
+      "observedReason": "JsonStructureExceeded",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "multibyte_string_at_65536",
+      "expectedReason": "SchemaInvalid",
+      "observedReason": "SchemaInvalid",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "multibyte_string_over_65536",
+      "expectedReason": "JsonStructureExceeded",
+      "observedReason": "JsonStructureExceeded",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "valid_surrogate_pair_schema_reached",
+      "expectedReason": "SchemaInvalid",
+      "observedReason": "SchemaInvalid",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "lone_surrogate_refuses",
+      "expectedReason": "JsonInvalid",
+      "observedReason": "JsonInvalid",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "reader_binding_changed",
+      "expectedReason": "ReaderBindingMismatch",
+      "observedReason": "ReaderBindingMismatch",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "literal_same_length_mutation",
+      "expectedReason": "LaunchMismatch",
+      "observedReason": "LaunchMismatch",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "cwd_not_normalized",
+      "expectedReason": "LaunchMismatch",
+      "observedReason": "LaunchMismatch",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "extra_environment_refuses",
+      "expectedReason": "LaunchMismatch",
+      "observedReason": "LaunchMismatch",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "cleanup_start_changed",
+      "expectedReason": "CallerRequirementsMismatch",
+      "observedReason": "CallerRequirementsMismatch",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "cleanup_borrow_refuses",
+      "expectedReason": "CallerRequirementsMismatch",
+      "observedReason": "CallerRequirementsMismatch",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "cleanup_restart_refuses",
+      "expectedReason": "CallerRequirementsMismatch",
+      "observedReason": "CallerRequirementsMismatch",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "invalidity_clear_refuses",
+      "expectedReason": "CallerRequirementsMismatch",
+      "observedReason": "CallerRequirementsMismatch",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "exit_signal_conflation_refuses",
+      "expectedReason": "CallerRequirementsMismatch",
+      "observedReason": "CallerRequirementsMismatch",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "tighter_budget_not_implicitly_accepted",
+      "expectedReason": "CallerRequirementsMismatch",
+      "observedReason": "CallerRequirementsMismatch",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "complete_exit_zero_not_accepted",
+      "expectedReason": "CallerRequirementsMismatch",
+      "observedReason": "CallerRequirementsMismatch",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "exception_fixed_failure",
+      "expectedReason": "ComparisonFailure",
+      "observedReason": "ComparisonFailure",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "interrupt_fixed_refusal",
+      "expectedReason": "ComparisonInterrupted",
+      "observedReason": "ComparisonInterrupted",
+      "result": "Refused",
+      "passed": true
+    },
+    {
+      "id": "initial_envelope_for_mutation",
+      "expectedReason": null,
+      "observedReason": null,
+      "result": "ConsistentInvocationData",
+      "passed": true
+    },
+    {
+      "id": "returned_envelope_cannot_change_later_flags",
+      "expectedReason": null,
+      "observedReason": null,
+      "result": "ConsistentInvocationData",
+      "passed": true
+    }
+  ],
+  "totalCases": 38,
+  "passedCases": 38,
+  "failedCases": 0,
+  "allAuthorityFlagsFalse": true,
+  "allOutputsFixedNonEchoingAndBounded": true,
+  "sourceUnchanged": true,
+  "sourceAfter": [
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01InvocationDataV1/invocation_data_v1.py",
+      "sha256": "3b7801e6409e86969f5b31048889ff75d76fd6b738cdcb892cea9432a460d8e9"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01InvocationDataV1/test_invocation_data_v1.py",
+      "sha256": "c7ac8cc32de41dd37b75a9f43d3d33be379356b1e9e64747d82103b0c53eb145"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_INVOCATION_DATA_VALIDATOR_R01_2026-12-08/DESIGN.md",
+      "sha256": "ce05b0157b4ac99664083ae9263e040cb8ebef6436777ed6381c170eb419f5fe"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/LAUNCH_SPEC.json",
+      "sha256": "fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076"
+    }
+  ],
+  "readerExecuted": false,
+  "actualCallerQualificationEvidence": false,
+  "actualQualificationRowsClosed": 0,
+  "production": "CLOSED_NO_LOCAL_EXECUTION"
+}

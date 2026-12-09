@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "8894cb8c464bc8629671d227c789f9fd0d227460",
+  "python39GrammarParse": {
+    "files": 2,
+    "result": "Passed",
+    "runtimeExecution": false
+  },
+  "moduleImports": [
+    "hashlib",
+    "json"
+  ],
+  "moduleImportFromCount": 0,
+  "publicFunctions": [
+    "provider_adapter_status",
+    "validate_invocation_data"
+  ],
+  "topLevelIfCount": 0,
+  "testMethods": 62,
+  "distinctNormalizedMethodBodies": 62,
+  "testValidatorAttributeAccesses": [
+    "provider_adapter_status",
+    "validate_invocation_data"
+  ],
+  "methodInventoryMatchesPublishedRegistry": true,
+  "everyPrimaryVerboseMethodOccursOnceAndPassed": true,
+  "primaryStreamPinsMatched": true,
+  "testPolicyMatchesDesignAndModule": true,
+  "preservedQualificationProfilePolicyCrosscheck": true,
+  "literalPin": {
+    "path": "literal",
+    "bytes": 51953,
+    "sha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc",
+    "gitBlob": "514be1301e5dcd8bee5401401ff78fcdf795e466"
+  },
+  "canonicalArgvPin": {
+    "path": "canonicalArgv",
+    "bytes": 52168,
+    "sha256": "7250ef9c11a1afe36042e5f474d757fba9a14565c8e109838571ecc49e69bde2",
+    "gitBlob": "f57572723bdf0dfbb53f1432cd3f2e1c01ee3790"
+  },
+  "privateImplementationConstantsUsedAsTestOracle": false,
+  "moduleOperations": "ReviewedInMemoryParseCompareHashOnly",
+  "primaryCaptureUtilityExecutedByReviewer": false,
+  "primaryCaptureUtilityInspection": "Successful-path command, separate pipes, return code, timeout handling, before/after source verification and recording are consistent with retained result; original layout dependence disclosed; historical execution and authorship remain attributed claims",
+  "limits": [
+    "Python 3.9 grammar compatibility is not a 3.9 runtime test or version matrix",
+    "Static source and pure tests establish no actual provider/caller/Mac capability",
+    "No private anchors or retained Mac raw records inspected"
+  ],
+  "sourceReviewMaterialFindings": []
+}
