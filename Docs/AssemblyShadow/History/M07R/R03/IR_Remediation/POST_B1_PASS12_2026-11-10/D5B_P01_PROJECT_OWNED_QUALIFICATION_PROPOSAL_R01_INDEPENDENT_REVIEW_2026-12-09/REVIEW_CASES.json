@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-PROJECT-OWNED-QUALIFICATION-PROPOSAL-R01",
+  "reviewedCommit": "e69f1970450ed1da80337c87d74cad063815587c",
+  "kind": "IndependentDocumentScenarioAssessment",
+  "execution": "NoScenarioExecuted_DocumentReasoningOnly",
+  "count": 20,
+  "cases": [
+    {
+      "id": "C-01",
+      "scenario": "Published source differs from the binary actually started",
+      "requiredDisposition": "Source hash/self-report does not close bootstrap binding. Exact build, deployment and start selection remain E-03/T-03 obligations.",
+      "references": [
+        "PROPOSAL.md:34-35",
+        "PROPOSAL.md:41",
+        "EVIDENCE_AND_GATES.md:13,74-80"
+      ],
+      "assessment": "CoveredByExplicitDesignObligations_OperationalCapabilityUnestablished"
+    },
+    {
+      "id": "C-02",
+      "scenario": "Opaque service still owns private input, launch, cancellation or raw retention",
+      "requiredDisposition": "Name and evidence the dependency or include it in a separately accepted premise before G2 can proceed.",
+      "references": [
+        "PROPOSAL.md:41",
+        "EVIDENCE_AND_GATES.md:76"
+      ],
+      "assessment": "CoveredByExplicitDesignObligations_OperationalCapabilityUnestablished"
+    },
+    {
+      "id": "C-03",
+      "scenario": "Native observer promotes current observed Python hashes into expected authenticated identities",
+      "requiredDisposition": "Independent PE-02 origin and expected inventory remain missing; no runtime admission.",
+      "references": [
+        "CANDIDATE_DESIGN.md:21-25,100",
+        "EVIDENCE_AND_GATES.md:14,20"
+      ],
+      "assessment": "CoveredByExplicitDesignObligations_OperationalCapabilityUnestablished"
+    },
+    {
+      "id": "C-04",
+      "scenario": "Authenticated interpreter omits an earlier bytecode/archive candidate, conditional path or native library",
+      "requiredDisposition": "Complete independent selection/precedence/absence, representation and startup/import/native closure remain required.",
+      "references": [
+        "PROPOSAL.md:54",
+        "CANDIDATE_DESIGN.md:21-25",
+        "EVIDENCE_AND_GATES.md:31-38"
+      ],
+      "assessment": "CoveredByExplicitDesignObligations_OperationalCapabilityUnestablished"
+    },
+    {
+      "id": "C-05",
+      "scenario": "New session treats old anchor facts as current candidate applicability",
+      "requiredDisposition": "Retain original facts and provenance; separately bind T-05/E-07 continuity and attempt eligibility.",
+      "references": [
+        "PROPOSAL.md:37,53",
+        "EVIDENCE_AND_GATES.md:17,82,92"
+      ],
+      "assessment": "CoveredByExplicitDesignObligations_OperationalCapabilityUnestablished"
+    },
+    {
+      "id": "C-06",
+      "scenario": "Helper becomes direct parent, PATH lookup changes interpreter or literal is reconstructed",
+      "requiredDisposition": "One native supervisor remains direct parent; exact pinned seven-argument direct execution remains fixed; extra helper requires another effects/design delta.",
+      "references": [
+        "PROPOSAL.md:51,62",
+        "CANDIDATE_DESIGN.md:31-35,47"
+      ],
+      "assessment": "CoveredByExplicitDesignObligations_OperationalCapabilityUnestablished"
+    },
+    {
+      "id": "C-07",
+      "scenario": "Creation blocks before returning a child or completes after invalidation",
+      "requiredDisposition": "Timer covers creation submission; isolated worker must not block controller; invalidity remains permanent; no input resurrection, inferred target or retry.",
+      "references": [
+        "CANDIDATE_DESIGN.md:31,35,42,45,51-53,90",
+        "EVIDENCE_AND_GATES.md:66,70,88"
+      ],
+      "assessment": "CoveredByExplicitDesignObligations_OperationalCapabilityUnestablished"
+    },
+    {
+      "id": "C-08",
+      "scenario": "Pre-exec failure or control-pipe EOF is mistaken for successful exec/setup",
+      "requiredDisposition": "Actual reviewed setup and owned descriptor handover are required before private input release; an EOF alone is insufficient.",
+      "references": [
+        "CANDIDATE_DESIGN.md:33-35,42"
+      ],
+      "assessment": "CoveredByExplicitDesignObligations_OperationalCapabilityUnestablished"
+    },
+    {
+      "id": "C-09",
+      "scenario": "Leader reaped while pipes remain open, then timeout signals a recycled group number",
+      "requiredDisposition": "Ownership anchor must survive every signalling decision; no later numeric group signal after reap/lost ownership. Mechanism remains a G1 release blocker.",
+      "references": [
+        "CANDIDATE_DESIGN.md:43-47,96",
+        "EVIDENCE_AND_GATES.md:70,88"
+      ],
+      "assessment": "CoveredByExplicitDesignObligations_OperationalCapabilityUnestablished"
+    },
+    {
+      "id": "C-10",
+      "scenario": "Reader writes valid Partial/2 packet and terminates by signal",
+      "requiredDisposition": "Actual exact-child wait and exit/signal distinction control the decision; packet cannot override signal or missing reap.",
+      "references": [
+        "CANDIDATE_DESIGN.md:44,59,61,92"
+      ],
+      "assessment": "CoveredByExplicitDesignObligations_OperationalCapabilityUnestablished"
+    },
+    {
+      "id": "C-11",
+      "scenario": "Early first fault followed by repeated errors resets cleanup or gives early KILL ten seconds",
+      "requiredDisposition": "First-fault clock never resets or borrows unused attempt time; KILL ends by min(kappa+5,tau+10).",
+      "references": [
+        "CANDIDATE_DESIGN.md:51-53,95",
+        "EVIDENCE_AND_GATES.md:51"
+      ],
+      "assessment": "CoveredByExplicitDesignObligations_OperationalCapabilityUnestablished"
+    },
+    {
+      "id": "C-12",
+      "scenario": "Flooded or merged streams cause unlimited discarded cleanup reads or prefix-as-complete hashes",
+      "requiredDisposition": "Separate concurrent capture has fixed acquisition ceilings and one-byte probes; any stderr invalidates; uncounted reads and unproved complete digests are forbidden.",
+      "references": [
+        "CANDIDATE_DESIGN.md:55-59,93",
+        "EVIDENCE_AND_GATES.md:42-44,70"
+      ],
+      "assessment": "CoveredByExplicitDesignObligations_OperationalCapabilityUnestablished"
+    },
+    {
+      "id": "C-13",
+      "scenario": "Partial input write, failed close, missing EOF or repeated delivery",
+      "requiredDisposition": "Once-only approved bounded input and evidenced closure are required; any uncertainty invalidates; no new attempt resend.",
+      "references": [
+        "CANDIDATE_DESIGN.md:55,94"
+      ],
+      "assessment": "CoveredByExplicitDesignObligations_OperationalCapabilityUnestablished"
+    },
+    {
+      "id": "C-14",
+      "scenario": "Normal child completion is followed by a stalled raw write, flush or final join",
+      "requiredDisposition": "Successful persistence must finish within t0+300; invalid retention shares first-fault cleanup; no unbounded completion tail or uncertain acceptance.",
+      "references": [
+        "CANDIDATE_DESIGN.md:59,76",
+        "EVIDENCE_AND_GATES.md:66,70,88"
+      ],
+      "assessment": "CoveredByExplicitDesignObligations_OperationalCapabilityUnestablished"
+    },
+    {
+      "id": "C-15",
+      "scenario": "Success-looking manifest prepared before timeout becomes durable after timeout or appears on restart",
+      "requiredDisposition": "Permanent invalidity and timely complete retention remain necessary. G1 must define the terminal/commit protocol so stale or late bytes cannot be accepted or enable retry.",
+      "references": [
+        "CANDIDATE_DESIGN.md:51,59,80-82",
+        "EVIDENCE_AND_GATES.md:66,70,88"
+      ],
+      "assessment": "CoveredByExplicitDesignObligations_OperationalCapabilityUnestablished"
+    },
+    {
+      "id": "C-16",
+      "scenario": "Crash or concurrent launch after consumption, missing receipt or regenerated attempt token",
+      "requiredDisposition": "Durable stable-scope consumption precedes creation. Existing, unreadable, corrupt or ambiguously absent record stops; concurrent/restart/crash cases require qualification.",
+      "references": [
+        "CANDIDATE_DESIGN.md:78-80,97",
+        "EVIDENCE_AND_GATES.md:53,66,88"
+      ],
+      "assessment": "CoveredByExplicitDesignObligations_OperationalCapabilityUnestablished"
+    },
+    {
+      "id": "C-17",
+      "scenario": "New attempt path collides with preserved archive, partial attempt or an unsafe linked object",
+      "requiredDisposition": "Prove disjointness, exclusive creation and named/held identity under the declared private single-link policy; stop without alternate suffix, overwrite or cleanup.",
+      "references": [
+        "CANDIDATE_DESIGN.md:76-80,99",
+        "EVIDENCE_AND_GATES.md:74,92"
+      ],
+      "assessment": "CoveredByExplicitDesignObligations_OperationalCapabilityUnestablished"
+    },
+    {
+      "id": "C-18",
+      "scenario": "Six-file payload cap is treated as total filesystem footprint or authorizes deployment/observation outputs",
+      "requiredDisposition": "Metadata capacity is separately required; exact paths, formats, record counts and setup/observation budgets remain NotBound; other effects need separate finite plans.",
+      "references": [
+        "CANDIDATE_DESIGN.md:65-78",
+        "STATE.json:47-84",
+        "EVIDENCE_AND_GATES.md:74"
+      ],
+      "assessment": "CoveredByExplicitDesignObligations_OperationalCapabilityUnestablished"
+    },
+    {
+      "id": "C-19",
+      "scenario": "Observer/caller receipts agree and are promoted to independent corroboration",
+      "requiredDisposition": "Shared executable/platform root supplies one assumed authority; PE-02 and external bootstrap binding cannot come from self-description or matching shared-root records.",
+      "references": [
+        "PROPOSAL.md:35,43",
+        "CANDIDATE_DESIGN.md:82"
+      ],
+      "assessment": "CoveredByExplicitDesignObligations_OperationalCapabilityUnestablished"
+    },
+    {
+      "id": "C-20",
+      "scenario": "Source-host simulated clock or archived manual is treated as actual Darwin deadline/preemption proof",
+      "requiredDisposition": "Exact backend, clock suspend/resume, scheduling limits and actual process-completion/decision distinction remain later source/API/applicability requirements.",
+      "references": [
+        "CANDIDATE_DESIGN.md:35,53,103-108",
+        "EVIDENCE_AND_GATES.md:26,68,88"
+      ],
+      "assessment": "CoveredByExplicitDesignObligations_OperationalCapabilityUnestablished"
+    }
+  ],
+  "materialContradictionsFound": 0,
+  "implementationFeasibilityDemonstrated": false,
+  "actualQualificationRowsClosed": 0
+}

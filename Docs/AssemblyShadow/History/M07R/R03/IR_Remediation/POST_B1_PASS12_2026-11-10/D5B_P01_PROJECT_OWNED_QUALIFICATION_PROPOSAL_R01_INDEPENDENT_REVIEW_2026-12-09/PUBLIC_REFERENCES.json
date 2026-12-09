@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-09",
+  "timezone": "America/Los_Angeles",
+  "use": "ReadOnlyPublicMechanismReferenceVerification_NotProviderContact",
+  "references": [
+    {
+      "id": "A1",
+      "title": "Apple archived execve(2) manual",
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/execve.2.html",
+      "retrieved": true,
+      "supportedMechanism": "Explicit argv/envp arrays and descriptor inheritance/close-on-exec behavior.",
+      "limit": "Archived general mechanism description; no current Darwin build, installation, threading/pre-exec safety, supervision or bootstrap evidence."
+    },
+    {
+      "id": "A2",
+      "title": "Apple archived waitpid(2) manual",
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/waitpid.2.html",
+      "retrieved": true,
+      "supportedMechanism": "Selecting an exact child and interpreting normal-exit versus signal status.",
+      "limit": "No proof of safe signalling ownership lifetime, stalled-kernel bounded reap, current Darwin implementation or this candidate."
+    }
+  ],
+  "reviewConclusion": "References support the limited claims made by the proposal; concrete backend feasibility and applicability remain open."
+}
