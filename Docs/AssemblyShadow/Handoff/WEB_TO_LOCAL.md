@@ -1,3 +1,38 @@
+# Primary handoff — independently review G1 R04
+
+**D5B-P01-NATIVE-SUPERVISOR-G1-R04** · 2026-12-10, America/Los_Angeles. Independent source review only. **No Local assignment.**
+
+The R03 verdict at d0e72b2e74a3ddee3e45743758cf436663e4b57b, tree 994e203153d55318db7d17469d3d9c0cb162c2f5, closed G1-IR-01 for orchestration at source level and preserved N-01. It returned G1-IR-02 for worker clock rollback and cleanup reopening. Primary consumed the complete published report and evidence. Independent adjudication of this correction is pending.
+
+## Source and repositories
+
+P **4e5d17ed0f33940a6ed84bc15326a53e4e783134**, tree **2a0b18aa24172adfb84da1f6a5487f89c7cecbcd**, sole parent the R03 return above. H is this evidence publication and has only P as parent. The verified external handoff supplies H's exact containing commit and tree. These are source-time repository pins with reference Mac paths. All four canonical night-outlook repositories, branch heads and read/push permissions were verified through the GitHub Connector. No Mac working copy was inspected or synchronized.
+
+| Repository | Reference Mac path | Branch | Source/base commit |
+| --- | --- | --- | --- |
+| night-outlook/hybridclr_demo | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `codex/assembly-shadow-r01b-h1` | `4e5d17ed0f33940a6ed84bc15326a53e4e783134` |
+| night-outlook/hybridclr | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | `codex/assembly-shadow-r01b-h1` | `c3c232023724cbad565b85e9b2c3beea8ce2789a` |
+| night-outlook/hybridclr_unity | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | `codex/assembly-shadow-r01b-h1` | `948c0e3b4f8891481301770115e8ba4945eea6de` |
+| night-outlook/il2cpp_plus | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | `codex/assembly-shadow-r01b-h1` | `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3` |
+
+## Read order
+
+Read README, then this prefix. The packet is **Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R04_2026-12-10**. Read SOURCE_IDENTITY.json, SOURCE_CONTENT_MANIFEST.json, PUBLICATION_CONTRACT.json, INDEPENDENT_REVIEW_REQUEST.md, CORRECTION.md, SOURCE_RELEASE.md, STATE.json, OBSERVER.md and the specifications in RETAINED_DOCUMENTS.json. Read the R03 return in Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R03_INDEPENDENT_REVIEW_2026-12-10/, including INDEPENDENT_REVIEW.md, FINDINGS.json, INDEPENDENT_EVIDENCE.json and probes/PROBE_RESULTS.json.
+
+Review all exact P source under Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/. Compare backend_darwin.c, test_source_host.py and worker_sequence_test.c with R03 source d1447bc31afde06c00a7350548b53845191be24b. The worker now checks its own samples before permitting work or recording timestamps. Invalid time, observed cleanup expiry, STOP and exhausted operation budgets stop further submissions. A successful close retains its physical disposition even if the post-check denies further work. A competing earlier fault can tighten the original cleanup deadline while preserving the first published reason and time. Preserve exclusive wait/signal ownership, the R03 setup correction and conditional receipt authority. The selected backend, header, driver, Makefile, immutable R05 launch data and previous tests remain unchanged. No new build or platform pin has been accepted.
+
+## Verification request
+
+Verify SOURCE_HOST_EVIDENCE.md, CONSUMED_REVIEW_CHECKS.json, WORKER_COMPARISON.json, PRESERVATION.json and REMOTE_STATE.json. Reconstruct P from immutable Git content. Replay the bounded Linux recipe including sanitizers, then the original seven-case probe separately. Retain exact commands, statuses, raw streams, hashes and any counterexamples. Primary observed 134/134 expected outcomes and 7/7 probe cases per build. See source_host/, replay/ and probes/. Review actual source routing and per-owner ordering beyond the inert helper executions. Independent source verdict requested is PassNativeSupervisorSourceOnly or ReturnRequired. Publish the independent report and evidence, then return to Primary and stop.
+
+## Operational boundary
+
+G2 remains blocked pending an independent G1 pass. No trust root adopted. BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. Runtime admission and caller qualification NotEstablished. Reader decision NotReady. All 25 actual rows remain open, 20 Unknown and CQ-03/05/06/09/10 Unsupported only for the unchanged R04 recipe. PE-02 independently required.
+
+No Local commands, validation, fixes or evidence paths are assigned. No Mac synchronization, build, runtime observation, actual API fixture, private access, provider contact, operational cleanup, Unity/Player work or R05 attempt. Preserve LOCAL_VALIDATION.md and RETURN_TO_WEB.md. This supersedes the prior review assignment. The incoming document follows unchanged.
+
+---
+
 # Current Primary handoff — Independently Review: native supervisor G1 R03
 
 **D5B-P01-NATIVE-SUPERVISOR-G1-R03** · 2026-12-10, America/Los_Angeles. Independent source review only. **No Local assignment.**

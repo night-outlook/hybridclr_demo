@@ -1,3 +1,15 @@
+# Current handoff — G1 R04 worker correction awaiting independent review
+
+2026-12-10 · **D5B-P01-NATIVE-SUPERVISOR-G1-R04** · **Independently Review only. No Local assignment.**
+
+R03 closed G1-IR-01 at source level for orchestration and preserved N-01. Its independent return d0e72b2e74a3ddee3e45743758cf436663e4b57b identified G1-IR-02 in the backend worker. Primary corrected worker timing and terminal cleanup denial. Independent closure is pending. Review P **4e5d17ed0f33940a6ed84bc15326a53e4e783134**, tree **2a0b18aa24172adfb84da1f6a5487f89c7cecbcd**, and H, this containing direct evidence child.
+
+Read [WEB_TO_LOCAL](Handoff/WEB_TO_LOCAL.md) after this prefix, then the [review request](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R04_2026-12-10/INDEPENDENT_REVIEW_REQUEST.md), [correction](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R04_2026-12-10/CORRECTION.md) and [source-host evidence](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R04_2026-12-10/SOURCE_HOST_EVIDENCE.md). All 134 expected outcomes matched. The original seven-case independent probe passed separately in both builds.
+
+G2 blocked. BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. No trust root adopted. Actual runtime and caller NotEstablished. All 25 actual RA/CQ rows remain open. PE-02 independently required. This prefix supersedes the R03 assignment below.
+
+---
+
 # Current handoff — G1 R03 source awaiting independent review
 
 2026-12-10 · **D5B-P01-NATIVE-SUPERVISOR-G1-R03** · **Independently Review only. No Local assignment.**

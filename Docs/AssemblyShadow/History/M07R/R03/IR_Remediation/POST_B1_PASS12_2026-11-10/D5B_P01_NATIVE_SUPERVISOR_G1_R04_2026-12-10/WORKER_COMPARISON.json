@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "kind": "PrimaryWorkerProbeComparison",
+  "sourceCommit": "4e5d17ed0f33940a6ed84bc15326a53e4e783134",
+  "sourceTree": "2a0b18aa24172adfb84da1f6a5487f89c7cecbcd",
+  "inputReview": "d0e72b2e74a3ddee3e45743758cf436663e4b57b",
+  "reviewedSource": "d1447bc31afde06c00a7350548b53845191be24b",
+  "probePin": {
+    "bytes": 3965,
+    "sha256": "63de8c28da3c188439d462404e52c99ea5c06c25e96b267b8f54fc65f73fa66c",
+    "gitBlob": "3838ebe3eb87423b49c1d746801f304ad715e9b4"
+  },
+  "inheritedCommandsWithSameExpectedAndActualStatus": 128,
+  "unchangedInheritedStreams": 253,
+  "changedInheritedStreams": [
+    {
+      "name": "backend_symbols.stdout.txt",
+      "before": {
+        "bytes": 1679,
+        "sha256": "7992395fd08cfe842d87b1e291a92d456f93bdb363a14b7142b960b93dc39dd6",
+        "gitBlob": "5e55f0badac7d012e0f3ef057387fdd804439db8"
+      },
+      "after": {
+        "bytes": 1679,
+        "sha256": "5cd653f27bbf239857ec466559c1421be6c5c7a7c289de8b155a78e88304e737",
+        "gitBlob": "ec0509204a1debad15c5dc831662166200765b10"
+      },
+      "symbolsAndKindsMatch": true
+    },
+    {
+      "name": "init_sequence_symbols.stdout.txt",
+      "before": {
+        "bytes": 3519,
+        "sha256": "4ed180b7d6cc3b9ba1d216de2e40b1c0441ff2c84b93ddad243d875f9df00d7f",
+        "gitBlob": "707106acde2d896ed73631029d996cbf4b8a9fb1"
+      },
+      "after": {
+        "bytes": 3519,
+        "sha256": "b93cc91c8dc1b091e683e197f81d9f3631b43911358a268cbb609ff4a67ff34c",
+        "gitBlob": "38082e0f6b48737b2294916c23a2f67bff0c8664"
+      },
+      "symbolsAndKindsMatch": true
+    },
+    {
+      "name": "init_sequence_sanitize_symbols.stdout.txt",
+      "before": {
+        "bytes": 5379,
+        "sha256": "a3d841cd81886fe2e8ad4e066dd2fb1582b1922a717f08a5dc13442ebf0378ef",
+        "gitBlob": "6b6c36140ccb29b984af93e84888ced884681a75"
+      },
+      "after": {
+        "bytes": 5379,
+        "sha256": "866898ca81058408600adcc40a0bd2d9dd30ee79b6acc2367dac9eb8bf98343c",
+        "gitBlob": "563f341ffffc54052c109b53c66125222d6a1bbc"
+      },
+      "symbolsAndKindsMatch": true
+    }
+  ],
+  "newWorkerCommands": 6,
+  "workerCasesPerBuild": 46,
+  "checksPerBuild": 2511,
+  "workerBuildOutputsIdentical": true,
+  "independentProbeReplayByPrimary": true,
+  "probeSourceUnchanged": true,
+  "probeCommandsSeparateFromRunner": 6,
+  "probeOutputs": {
+    "normal": {
+      "incoming": "valid ticks=250,251 gate1=1 gate2=1 expectedGate2=1 faultNs=0 checks=pass\nrollback ticks=250,249 gate1=1 gate2=1 expectedGate2=0 faultNs=0 checks=FAIL\nwithin ticks=221,222,then223 limit=230 samples=23 closes=11 expectedCloses=11 fd0=-1 fd1=-1 expired=0 allClosed=1 finalNs=223000000000 faultNs=220000000000 checks=pass\nexpired ticks=230,230,then230 limit=230 samples=11 closes=0 expectedCloses=0 fd0=3 fd1=4 expired=1 allClosed=0 finalNs=0 faultNs=220000000000 checks=pass\npre_expiry_then_lower ticks=230,225,then225 limit=230 samples=21 closes=10 expectedCloses=0 fd0=3 fd1=-1 expired=1 allClosed=0 finalNs=0 faultNs=220000000000 checks=FAIL\npost_expiry_then_lower ticks=229,230,then225 limit=230 samples=23 closes=11 expectedCloses=1 fd0=-1 fd1=-1 expired=1 allClosed=1 finalNs=225000000000 faultNs=220000000000 checks=FAIL\nkill_expiry_then_lower ticks=226,224,then224 limit=226 samples=21 closes=10 expectedCloses=0 fd0=3 fd1=-1 expired=1 allClosed=0 finalNs=0 faultNs=220000000000 checks=FAIL\ncases=7 failed=4\n",
+      "corrected": "valid ticks=250,251 gate1=1 gate2=1 expectedGate2=1 faultNs=0 checks=pass\nrollback ticks=250,249 gate1=1 gate2=0 expectedGate2=0 faultNs=250000000000 checks=pass\nwithin ticks=221,222,then223 limit=230 samples=22 closes=11 expectedCloses=11 fd0=-1 fd1=-1 expired=0 allClosed=1 finalNs=223000000000 faultNs=220000000000 checks=pass\nexpired ticks=230,230,then230 limit=230 samples=1 closes=0 expectedCloses=0 fd0=3 fd1=4 expired=1 allClosed=0 finalNs=0 faultNs=220000000000 checks=pass\npre_expiry_then_lower ticks=230,225,then225 limit=230 samples=1 closes=0 expectedCloses=0 fd0=3 fd1=4 expired=1 allClosed=0 finalNs=0 faultNs=220000000000 checks=pass\npost_expiry_then_lower ticks=229,230,then225 limit=230 samples=2 closes=1 expectedCloses=1 fd0=-1 fd1=4 expired=1 allClosed=0 finalNs=0 faultNs=220000000000 checks=pass\nkill_expiry_then_lower ticks=226,224,then224 limit=226 samples=1 closes=0 expectedCloses=0 fd0=3 fd1=4 expired=1 allClosed=0 finalNs=0 faultNs=220000000000 checks=pass\ncases=7 failed=0\n"
+    },
+    "sanitized": {
+      "incoming": "valid ticks=250,251 gate1=1 gate2=1 expectedGate2=1 faultNs=0 checks=pass\nrollback ticks=250,249 gate1=1 gate2=1 expectedGate2=0 faultNs=0 checks=FAIL\nwithin ticks=221,222,then223 limit=230 samples=23 closes=11 expectedCloses=11 fd0=-1 fd1=-1 expired=0 allClosed=1 finalNs=223000000000 faultNs=220000000000 checks=pass\nexpired ticks=230,230,then230 limit=230 samples=11 closes=0 expectedCloses=0 fd0=3 fd1=4 expired=1 allClosed=0 finalNs=0 faultNs=220000000000 checks=pass\npre_expiry_then_lower ticks=230,225,then225 limit=230 samples=21 closes=10 expectedCloses=0 fd0=3 fd1=-1 expired=1 allClosed=0 finalNs=0 faultNs=220000000000 checks=FAIL\npost_expiry_then_lower ticks=229,230,then225 limit=230 samples=23 closes=11 expectedCloses=1 fd0=-1 fd1=-1 expired=1 allClosed=1 finalNs=225000000000 faultNs=220000000000 checks=FAIL\nkill_expiry_then_lower ticks=226,224,then224 limit=226 samples=21 closes=10 expectedCloses=0 fd0=3 fd1=-1 expired=1 allClosed=0 finalNs=0 faultNs=220000000000 checks=FAIL\ncases=7 failed=4\n",
+      "corrected": "valid ticks=250,251 gate1=1 gate2=1 expectedGate2=1 faultNs=0 checks=pass\nrollback ticks=250,249 gate1=1 gate2=0 expectedGate2=0 faultNs=250000000000 checks=pass\nwithin ticks=221,222,then223 limit=230 samples=22 closes=11 expectedCloses=11 fd0=-1 fd1=-1 expired=0 allClosed=1 finalNs=223000000000 faultNs=220000000000 checks=pass\nexpired ticks=230,230,then230 limit=230 samples=1 closes=0 expectedCloses=0 fd0=3 fd1=4 expired=1 allClosed=0 finalNs=0 faultNs=220000000000 checks=pass\npre_expiry_then_lower ticks=230,225,then225 limit=230 samples=1 closes=0 expectedCloses=0 fd0=3 fd1=4 expired=1 allClosed=0 finalNs=0 faultNs=220000000000 checks=pass\npost_expiry_then_lower ticks=229,230,then225 limit=230 samples=2 closes=1 expectedCloses=1 fd0=-1 fd1=4 expired=1 allClosed=0 finalNs=0 faultNs=220000000000 checks=pass\nkill_expiry_then_lower ticks=226,224,then224 limit=226 samples=1 closes=0 expectedCloses=0 fd0=3 fd1=4 expired=1 allClosed=0 finalNs=0 faultNs=220000000000 checks=pass\ncases=7 failed=0\n"
+    }
+  },
+  "probePassedControlsEachBuild": 3,
+  "originalFailedExpectationsEachBuild": 4,
+  "correctedFailedExpectationsEachBuild": 0,
+  "actualDarwinApisRun": false,
+  "workerEntryRun": false,
+  "productionAcceptanceDemonstrated": false
+}
