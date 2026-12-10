@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-NATIVE-SUPERVISOR-G1-R03",
+  "verdict": "ReturnRequired",
+  "G1IR01Closure": "Closed_SourceOnly_OrchestrationIncludingSynchronousInitializationAndPreWorkerAbort",
+  "G1IR02Closure": "Open",
+  "materialFindings": [
+    {
+      "id": "G1-IR-02",
+      "priority": "P2",
+      "material": true,
+      "blocksSourcePass": true,
+      "disposition": "Open",
+      "title": "Backend worker accepts rollback and can resume operations after observed cleanup expiry",
+      "sourceCommit": "d1447bc31afde06c00a7350548b53845191be24b",
+      "sourceTree": "9dd8826a4bb3ca61bd880efb8107b5219bb4856a",
+      "introducedByR03": false,
+      "locations": [
+        "driver.c:874-901,978-997",
+        "backend_darwin.c:414-466,494-541,884-913,975-985",
+        "driver.c:365-436"
+      ],
+      "contractReferences": [
+        {
+          "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R03_2026-12-10/INDEPENDENT_REVIEW_REQUEST.md",
+          "lines": "7-11"
+        },
+        {
+          "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R03_2026-12-10/SOURCE_RELEASE.md",
+          "lines": "53-57"
+        },
+        {
+          "path": "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md",
+          "lines": "22-24"
+        },
+        {
+          "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R01_2026-12-09/INDEPENDENT_REVIEW_REQUEST.md",
+          "lines": "18"
+        }
+      ],
+      "cause": "No backend-worker time watermark. action_allowed sets cleanup_expired but never consults it. close_owned ignores post-check denial, close_all keeps iterating, and the final timestamp is a raw sample.",
+      "conditions": [
+        "Single worker owner, scripted samples in observed order and no intervening STOP",
+        "Cleanup uses original fault at 220 s with no start, as on launch refusal after transfer",
+        "Normal action uses RUN after modeled start at 200 s and deadline 500 s",
+        "Early KILL variant directly models the tighter helper limit"
+      ],
+      "evidenceLevel": "S_SourcePathAndH_ExecutedPureWorkerHelperCounterexamples",
+      "probe": "probes/worker_gate.c",
+      "records": "probes/PROBE_RESULTS.json",
+      "builds": [
+        "normal",
+        "ASan/UBSan"
+      ],
+      "casesPerBuild": 7,
+      "passedControlsPerBuild": 3,
+      "failedContractExpectationsPerBuild": 4,
+      "actualWorkerEntryExecuted": false,
+      "actualCreationExecuted": false,
+      "actualDarwinRegressionDemonstrated": false,
+      "actualExitZeroDemonstrated": false,
+      "cleanupFirstFaultRetained": true,
+      "observedEachBuild": [
+        {
+          "case": "rollback",
+          "seconds": [
+            250,
+            249
+          ],
+          "expectedSecondGate": false,
+          "actualSecondGate": true,
+          "actualFaultNs": 0
+        },
+        {
+          "case": "pre_expiry_then_lower",
+          "seconds": [
+            230,
+            225
+          ],
+          "repeatedLast": true,
+          "deadlineSeconds": 230,
+          "expectedCloses": 0,
+          "actualCloses": 10
+        },
+        {
+          "case": "post_expiry_then_lower",
+          "seconds": [
+            229,
+            230,
+            225
+          ],
+          "repeatedLast": true,
+          "deadlineSeconds": 230,
+          "expectedCloses": 1,
+          "actualCloses": 11,
+          "expired": true,
+          "allClosed": true,
+          "actualFinalCloseSeconds": 225
+        },
+        {
+          "case": "kill_expiry_then_lower",
+          "seconds": [
+            226,
+            224
+          ],
+          "repeatedLast": true,
+          "killSeconds": 221,
+          "deadlineSeconds": 226,
+          "expectedCloses": 0,
+          "actualCloses": 10
+        }
+      ],
+      "impact": "Normal pre-creation eligibility survives an unreported rollback. In fault cleanup, new submissions can follow observed expiry. The retained fault and expiry prevent clean acceptance of these cleanup examples.",
+      "requiredCorrection": [
+        "Check all worker-owned samples with a monotone history and permanent refusal on clock anomalies, preserving original cutoffs.",
+        "Stop new operations permanently after observed cleanup expiry, including denied post-checks. Retain unresolved and uncertain slots accurately and guard final timestamps.",
+        "Retain pre-worker fixes and add bounded worker regressions with positive controls, both clock gates, invalid samples, STOP, post-close and tighter-limit cases. Repeat independent source review before G2."
+      ]
+    }
+  ],
+  "closedFindings": [
+    {
+      "id": "G1-IR-01",
+      "disposition": "Closed_SourceOnly_OrchestrationIncludingSynchronousInitializationAndPreWorkerAbort",
+      "basis": "Both setup guards, launch guard, no nested read, post-error guard, exclusive bounded abort, checked completion and permanent faults. Four R02 sequences refused in both modes in both builds.",
+      "evidence": "CASE_COMPARISON.json"
+    },
+    {
+      "id": "N-01",
+      "disposition": "Resolved_DocumentationOnly_PreservedFromR02"
+    }
+  ]
+}

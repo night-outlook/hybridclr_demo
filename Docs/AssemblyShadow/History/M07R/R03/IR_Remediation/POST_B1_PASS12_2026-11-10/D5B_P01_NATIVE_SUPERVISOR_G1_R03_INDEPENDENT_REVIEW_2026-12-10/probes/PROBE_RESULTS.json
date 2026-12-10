@@ -1,0 +1,201 @@
+{
+  "sourceCommit": "d1447bc31afde06c00a7350548b53845191be24b",
+  "sourceTree": "9dd8826a4bb3ca61bd880efb8107b5219bb4856a",
+  "sourceUnchanged": true,
+  "probe": {
+    "bytes": 3965,
+    "sha256": "63de8c28da3c188439d462404e52c99ea5c06c25e96b267b8f54fc65f73fa66c",
+    "gitBlob": "3838ebe3eb87423b49c1d746801f304ad715e9b4"
+  },
+  "symbolGate": "test_source_host.py check_init_symbols, required before both executions",
+  "records": [
+    {
+      "name": "normal_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DP01_DRIVER_SOURCE_HOST_TEST",
+        "-D__APPLE__",
+        "-DF_SETNOSIGPIPE=73",
+        "-Itest_support/darwin_declarations",
+        "-I.",
+        "/workspace/scratch/47b2e548ac58/r03audit/probes/worker_gate.c",
+        "-Wl,--gc-sections",
+        "-Wl,--undefined=g1_backend_abort_setup",
+        "-o",
+        "/workspace/scratch/47b2e548ac58/r03audit/worker_gate_normal"
+      ],
+      "cwd": "/workspace/scratch/47b2e548ac58/r03audit/source",
+      "environmentOverrides": {},
+      "timeoutSeconds": 45,
+      "actualExit": 0,
+      "expectedExit": 0,
+      "elapsedNanoseconds": 438671181,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "name": "normal_symbols",
+      "argv": [
+        "nm",
+        "/workspace/scratch/47b2e548ac58/r03audit/worker_gate_normal"
+      ],
+      "cwd": "/workspace/scratch/47b2e548ac58/r03audit/source",
+      "environmentOverrides": {},
+      "timeoutSeconds": 45,
+      "actualExit": 0,
+      "expectedExit": 0,
+      "elapsedNanoseconds": 2409343,
+      "stdout": {
+        "bytes": 2851,
+        "sha256": "6948cd155f207eda6cf4380bf243601e51333e324f94805b553bde0c0927046a",
+        "gitBlob": "db996d2d54ad1f41d87f66c0809341e677a2a45b"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "check_init_symbols": "passed"
+    },
+    {
+      "name": "normal_run",
+      "argv": [
+        "/workspace/scratch/47b2e548ac58/r03audit/worker_gate_normal"
+      ],
+      "cwd": "/workspace/scratch/47b2e548ac58/r03audit/source",
+      "environmentOverrides": {},
+      "timeoutSeconds": 45,
+      "actualExit": 1,
+      "expectedExit": 0,
+      "elapsedNanoseconds": 1405119,
+      "stdout": {
+        "bytes": 1014,
+        "sha256": "1ef83a77452b59124bdd66e79ae2bb362243f073edc671422037e7f612b890e4",
+        "gitBlob": "5cd17efdb8be09752bf35b650eea2fe979f6ef8f"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "name": "sanitized_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DP01_DRIVER_SOURCE_HOST_TEST",
+        "-D__APPLE__",
+        "-DF_SETNOSIGPIPE=73",
+        "-Itest_support/darwin_declarations",
+        "-I.",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "/workspace/scratch/47b2e548ac58/r03audit/probes/worker_gate.c",
+        "-Wl,--gc-sections",
+        "-Wl,--undefined=g1_backend_abort_setup",
+        "-o",
+        "/workspace/scratch/47b2e548ac58/r03audit/worker_gate_sanitized"
+      ],
+      "cwd": "/workspace/scratch/47b2e548ac58/r03audit/source",
+      "environmentOverrides": {},
+      "timeoutSeconds": 45,
+      "actualExit": 0,
+      "expectedExit": 0,
+      "elapsedNanoseconds": 1683794866,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "name": "sanitized_symbols",
+      "argv": [
+        "nm",
+        "/workspace/scratch/47b2e548ac58/r03audit/worker_gate_sanitized"
+      ],
+      "cwd": "/workspace/scratch/47b2e548ac58/r03audit/source",
+      "environmentOverrides": {},
+      "timeoutSeconds": 45,
+      "actualExit": 0,
+      "expectedExit": 0,
+      "elapsedNanoseconds": 3237351,
+      "stdout": {
+        "bytes": 4438,
+        "sha256": "23cb0d20d041b6a6734d3f9b9f40ade100239f0a664c869dc0a1eb843243ef49",
+        "gitBlob": "86c589d6f0ab7622fff34d5d9f560e1a10820b5a"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "check_init_symbols": "passed"
+    },
+    {
+      "name": "sanitized_run",
+      "argv": [
+        "/workspace/scratch/47b2e548ac58/r03audit/worker_gate_sanitized"
+      ],
+      "cwd": "/workspace/scratch/47b2e548ac58/r03audit/source",
+      "environmentOverrides": {
+        "ASAN_OPTIONS": "detect_leaks=0",
+        "UBSAN_OPTIONS": "halt_on_error=1"
+      },
+      "timeoutSeconds": 45,
+      "actualExit": 1,
+      "expectedExit": 0,
+      "elapsedNanoseconds": 6267629,
+      "stdout": {
+        "bytes": 1014,
+        "sha256": "1ef83a77452b59124bdd66e79ae2bb362243f073edc671422037e7f612b890e4",
+        "gitBlob": "5cd17efdb8be09752bf35b650eea2fe979f6ef8f"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    }
+  ],
+  "model": "Seven independent finite scenarios per build. The P initializer, fault publication, clock conversion, normal_action_allowed and close_all use P initialization doubles and scripted ticks. Worker handover, start state and early KILL fields are modeled. No thread entry, process creation, native operation, reader or live acceptance.",
+  "maximumTicksPerCase": 32,
+  "units": "seconds on input, 1:1 synthetic timebase after conversion to ns",
+  "contractExpectedExit": 0
+}

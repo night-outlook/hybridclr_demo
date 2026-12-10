@@ -1,0 +1,8 @@
+valid ticks=250,251 gate1=1 gate2=1 expectedGate2=1 faultNs=0 checks=pass
+rollback ticks=250,249 gate1=1 gate2=1 expectedGate2=0 faultNs=0 checks=FAIL
+within ticks=221,222,then223 limit=230 samples=23 closes=11 expectedCloses=11 fd0=-1 fd1=-1 expired=0 allClosed=1 finalNs=223000000000 faultNs=220000000000 checks=pass
+expired ticks=230,230,then230 limit=230 samples=11 closes=0 expectedCloses=0 fd0=3 fd1=4 expired=1 allClosed=0 finalNs=0 faultNs=220000000000 checks=pass
+pre_expiry_then_lower ticks=230,225,then225 limit=230 samples=21 closes=10 expectedCloses=0 fd0=3 fd1=-1 expired=1 allClosed=0 finalNs=0 faultNs=220000000000 checks=FAIL
+post_expiry_then_lower ticks=229,230,then225 limit=230 samples=23 closes=11 expectedCloses=1 fd0=-1 fd1=-1 expired=1 allClosed=1 finalNs=225000000000 faultNs=220000000000 checks=FAIL
+kill_expiry_then_lower ticks=226,224,then224 limit=226 samples=21 closes=10 expectedCloses=0 fd0=3 fd1=-1 expired=1 allClosed=0 finalNs=0 faultNs=220000000000 checks=FAIL
+cases=7 failed=4
