@@ -1,0 +1,88 @@
+{
+  "records": [
+    {
+      "name": "compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DP01_DRIVER_SOURCE_HOST_TEST",
+        "clock_sequence_test.c",
+        "control.c",
+        "hash.c",
+        "json.c",
+        "packet.c",
+        "fixture.c",
+        "-Wl,--gc-sections",
+        "-o",
+        "/workspace/scratch/0f0f960750fa/g1r02/test_development/sanitize_01/clock_sequence_asan"
+      ],
+      "cwd": "/workspace/scratch/0f0f960750fa/g1r02/src",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2665461554,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutCompleteUtf8": "",
+      "stderrCompleteUtf8": ""
+    },
+    {
+      "name": "symbols",
+      "argv": [
+        "nm",
+        "/workspace/scratch/0f0f960750fa/g1r02/test_development/sanitize_01/clock_sequence_asan"
+      ],
+      "cwd": "/workspace/scratch/0f0f960750fa/g1r02/src",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 7597227,
+      "stdoutBytes": 5745,
+      "stderrBytes": 0,
+      "stdoutSha256": "53c390d998057a0888608fb1b2c4b8195b14b09f5122c846ae0778112337a968",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutCompleteUtf8": "0000000000074da0 d _DYNAMIC\n                 U _Exit@GLIBC_2.2.5\n0000000000074fe8 d _GLOBAL_OFFSET_TABLE_\n                 w _ITM_deregisterTMCloneTable\n                 w _ITM_registerTMCloneTable\n0000000000072bd4 r __FRAME_END__\n0000000000071e00 r __GNU_EH_FRAME_HDR\n00000000000bcd60 D __TMC_END__\n0000000000072bd8 r __abi_tag\n                 U __asan_handle_no_return\n                 U __asan_init\n00000000000bcd68 B __asan_option_detect_stack_use_after_return\n                 U __asan_register_globals\n                 U __asan_report_load1\n                 U __asan_report_load4\n                 U __asan_report_load8\n                 U __asan_report_load_n\n                 U __asan_report_store1\n                 U __asan_report_store4\n                 U __asan_report_store8\n                 U __asan_report_store_n\n                 U __asan_stack_malloc_0\n                 U __asan_stack_malloc_1\n                 U __asan_stack_malloc_2\n                 U __asan_unregister_globals\n                 U __asan_version_mismatch_check_v8\n00000000000bcd60 B __bss_start\n                 w __cxa_finalize@GLIBC_2.2.5\n00000000000452f0 t __do_global_dtors_aux\n00000000000734f8 d __do_global_dtors_aux_fini_array_entry\n0000000000075120 D __dso_handle\n00000000000734c0 d __frame_dummy_init_array_entry\n                 w __gmon_start__\n                 U __libc_start_main@GLIBC_2.34\n0000000000073488 D __local_asan_preinit\n                 U __ubsan_handle_add_overflow\n                 U __ubsan_handle_load_invalid_value\n                 U __ubsan_handle_negate_overflow\n                 U __ubsan_handle_nonnull_arg\n                 U __ubsan_handle_out_of_bounds\n                 U __ubsan_handle_pointer_overflow\n                 U __ubsan_handle_sub_overflow\n                 U __ubsan_handle_type_mismatch_v1\n00000000000bcd60 D _edata\n00000000005912e0 B _end\n00000000000610c0 T _fini\n0000000000045000 T _init\n0000000000045250 T _start\n000000000005875a t _sub_D_00099_0\n0000000000059872 t _sub_D_00099_0\n00000000000598aa t _sub_D_00099_0\n000000000005f244 t _sub_D_00099_0\n0000000000060f3b t _sub_D_00099_0\n0000000000061088 t _sub_D_00099_0\n0000000000058771 t _sub_I_00099_1\n0000000000059889 t _sub_I_00099_1\n00000000000598c1 t _sub_I_00099_1\n000000000005f25b t _sub_I_00099_1\n0000000000060f52 t _sub_I_00099_1\n000000000006109f t _sub_I_00099_1\n0000000000046401 t active_deadline\n000000000004a280 t add_event\n000000000004ab8c t backend_clean\n00000000000bce80 b backend_fault_calls\n0000000000046a66 t backend_timing_fault\n000000000005f2a0 t boolean\n00000000000bd2c0 b case_name\n0000000000073500 d cases\n000000000004ccc9 t check_fault\n000000000004c435 t check_finished\n000000000004c714 t check_snapshot\n0000000000058ee8 t check_time\n00000000000bcf00 b checks\n000000000004b85b t clamp_fault\n000000000004d727 t cleanup_deadline\n000000000004d986 t cleanup_expired\n00000000000bcf40 b clock_calls\n00000000000bcd6c b completed.0\n000000000004c231 t constant_script\n00000000003273c0 b context\n000000000004d167 t controller_fault\n00000000000462fe t deadline_reason\n0000000000045280 t deregister_tm_clones\n000000000004aa08 t digest_word\n000000000005f27c t equal\n00000000000bcec0 b failures\n000000000004663c t fault_reason\n00000000000bd300 b finalize_stub\n0000000000053e8b t finish_process\n                 U fprintf\n0000000000045330 t frame_dummy\n000000000004da18 T g1_backend_clock_ns\n0000000000074000 d gapkeys.2\n000000000006a600 r hex.0\n0000000000071ce0 r hex.0\n000000000006a540 r idle_delay\n000000000006a760 r init.2\n0000000000045339 t initialize_atomics\n0000000000071dc0 r input\n0000000000074040 d integrity_true.3\n0000000000327380 b interrupted\n000000000006a640 r k.1\n0000000000054c2c T main\n000000000004e074 t make_snapshot\n                 U memcmp\n                 U memcpy\n                 U memset\n000000000004693e t min_nonzero\n                 U nanosleep@GLIBC_2.2.5\n000000000004b8f0 t observation_exit_ready\n000000000005f368 t oneof\n000000000004d447 t orchestration_fault\n000000000004dfe8 t orchestration_fault_now\n000000000006a4a0 r output.0\n00000000000596b5 T p01_control_accepted\n00000000000589a1 T p01_control_fault\n0000000000058792 T p01_control_init\n00000000000594e1 T p01_control_process_complete\n0000000000059594 T p01_control_retained\n0000000000059270 T p01_control_submit\n0000000000060f73 T p01_fixture_clean\n000000000005e5c1 T p01_json_get\n000000000005ea55 T p01_json_integer\n000000000005eff1 T p01_json_keys\n000000000005de17 T p01_json_parse\n000000000005e21f T p01_json_string\n000000000005f42e T p01_packet_classify\n0000000000052b1e T p01_private_io_status_get\n00000000000535c2 T p01_store_get_finalize\n000000000005357b T p01_store_submit_finalize\n0000000000071d20 r packet\n0000000000073ec0 d pairs.0\n00000000000bcd80 b permit_store_transport\n                 U printf\n0000000000052bd9 t private_io_complete\n00000000000bd460 b probe\n000000000004bbf9 t process_exit_ready\n00000000000740e0 d prod.5\n00000000000740a0 d prov.4\n0000000000059cac t put\n0000000000074240 d reader_refusal_codes\n00000000000741c0 d refusal.7\n00000000000452b0 t register_tm_clones\n00000000000536f9 t retain_snapshot\n00000000000bd260 b script\n00000000000bcfc0 b script_count\n00000000000bcf80 b script_used\n0000000000073fa0 d selected_records.1\n000000000004c159 t set_script\n00000000000bd3e0 b status_stub\n00000000000bcd60 B stderr@GLIBC_2.2.5\n00000000000bce00 b store_get_calls\n00000000000bce40 b store_submit_calls\n00000000000bcdc0 b store_tighten_calls\n                 U strcmp\n000000000005a56c t string\n                 U strlen\n00000000000bd000 b submitted_deadline\n0000000000074120 d success.6\n000000000005a2ab t tok\n00000000000bd040 b trace\n0000000000059ec2 t u16\n000000000005b645 t value\n000000000004dcc5 t worker_guard\n00000000000598e2 t ws\n",
+      "stderrCompleteUtf8": ""
+    }
+  ],
+  "symbolChecks": [
+    {
+      "path": "symbols.stdout.txt",
+      "forbiddenSymbols": [
+        "nanosleep@"
+      ],
+      "passed": false
+    }
+  ],
+  "executionBlockedBySymbolGate": true,
+  "resolution": "The published source_host/clock_sequence_sanitize_compile and clock_sequence_sanitize_symbols records use O2, preserve the full symbol gate, and are followed by the 34 passing source_host/clock_sanitize_* case records. No case was run from this O1 development binary.",
+  "sourcePins": {
+    "driver.c": "51aaf848caa98c58d2063692979aa422399cd59fd23ef387f67bcde349b09b7b",
+    "clock_sequence_test.c": "2828526fbffe70f58bd6987113454fd327f7d1269955129f77c762f50927601c",
+    "test_source_host.py": "a4c5259899f3ddc12f08c1e1037969906842a71878853d54c4d68a7b718eb361",
+    "control.c": "d23054bc3fa673875ebd20a33e579a8902f1a3b68dadeb082e89dc05cbb2efd3",
+    "hash.c": "e1f6618788ef369ae5902b9de442a9d89cbd96ad71efc3e72f87a70565548df5",
+    "json.c": "2ca239c8561b35b1e3ade75adff70ff0164306021f18cc67184048f3dfa36b58",
+    "packet.c": "1986c26eebcd1face80501157875a9cf01a08995cb9681a45241192b0e3a9fd8",
+    "fixture.c": "f9daf9d8d53edaa68afe8845647824f1a665e39be2c579eb88cac40e709487c2"
+  },
+  "streamRetention": "Complete original separate stdout/stderr fields; UTF-8 byte lengths/digests verified; no truncation or stream merging",
+  "retainedDevelopmentResolution": "Rebuilt the clock test at its normal -O2 level with ASan/UBSan; see sanitize_02. No test cases were executed from this -O1 binary.",
+  "kind": "PrimarySanitizerPreparationSymbolRefusal",
+  "nativeOrTestCaseExecution": "NotRun_SymbolGateRejectedO1Binary",
+  "finalRecipe": "Exact published runner uses O2 for clock harness; full symbol gate unchanged; source_host contains the authoritative fresh O2 ASan/UBSan replay"
+}

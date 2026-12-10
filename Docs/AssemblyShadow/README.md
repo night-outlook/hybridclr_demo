@@ -1,3 +1,17 @@
+# Current handoff — corrected G1 R02 source ready for independent review (2026-12-09)
+
+**Next role: Independently Review. No Local assignment.** Primary consumed the R01 `ReturnRequired` publication `3ea26709728167277e271d2e1703eb03187e8ad3`, corrected **G1-IR-01** and clarified **N-01**. Independent closure and a G1 source pass remain Pending.
+
+Corrected source: **`52e4229133b5685d3eae750990b0395087f24c7a`**, tree **`45856fe83379661d379cf660a9cac4b79fc0f3c3`**, sole parent the independent return above. Source directory: `Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/`. Packet: [History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_2026-12-09/](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_2026-12-09/CORRECTION.md).
+
+Read the R02 `SOURCE_IDENTITY.json`, `CORRECTION.md`, `INDEPENDENT_REVIEW_REQUEST.md`, `SOURCE_RELEASE.md`, `STATE.json`, `OBSERVER.md`, retained architecture-document pins, and `SOURCE_HOST_EVIDENCE.md` with its raw records. The exact-source replay matched **120/120** expected command outcomes, including 34 scripted clock cases / 1,310 checks in normal and sanitized builds. The unchanged reviewer harness reproduces the four R01 failures and satisfies all four refusal expectations on corrected source.
+
+G2 remains blocked until a corrected G1 independent source pass. BindingBlocked; adapter Unavailable; CLOSED_NO_LOCAL_EXECUTION; all 25 actual RA/CQ rows open; PE-02 independently required; no trust root adopted; runtime/caller NotEstablished; reader decision NotReady. No Mac operation or Local validation is assigned. The containing evidence/handoff child supplies its exact identity through the final external Git readback; source and evidence identities have separate roles.
+
+Every incoming README byte follows unchanged. This prefix supersedes the historical pending R01 assignment only.
+
+---
+
 # Current handoff — G1 native source ready for independent review (2026-12-09)
 
 **Next role: Independently Review. No Local assignment.** Primary continued the accepted design into one concrete native supervisor source release and exact-source source-host evidence. Independent verdict is Pending; requested outcome is `PassNativeSupervisorSourceOnly` or `ReturnRequired`.

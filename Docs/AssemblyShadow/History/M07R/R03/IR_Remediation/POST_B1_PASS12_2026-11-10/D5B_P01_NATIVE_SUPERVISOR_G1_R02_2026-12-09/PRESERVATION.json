@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 1,
+  "kind": "G1R02Preservation",
+  "incomingReviewCommit": "3ea26709728167277e271d2e1703eb03187e8ad3",
+  "sourceCommit": "52e4229133b5685d3eae750990b0395087f24c7a",
+  "stateFieldsComparedEqual": [
+    "binding",
+    "providerAdapter",
+    "acceptedReader",
+    "acceptedDesign",
+    "acceptedRuntimePlanValidator",
+    "acceptedInvocationDataValidator",
+    "carriedEstablishedEvidence",
+    "requirementCounts",
+    "unsupportedUnchangedR04RecipeIds",
+    "otherFacilityApis",
+    "existingProviderEvidenceRoute",
+    "gates"
+  ],
+  "stateFieldValues": {
+    "binding": {
+      "previousState": "NotBound_AwaitingStage1Evidence",
+      "currentState": "BindingBlocked",
+      "candidateBound": false,
+      "actualRuntimeAdmission": "NotEstablished",
+      "actualCallerQualification": "NotEstablished",
+      "readerScopeDecision": "NotReady",
+      "readerInvocationAuthorized": false
+    },
+    "providerAdapter": "Unavailable",
+    "acceptedReader": {
+      "version": "1.0.3",
+      "requestId": "D5B-P01-RECONCILIATION-READER-R05",
+      "sourceCommit": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+      "sourceTree": "a02649b158112e78877a3b04849df0e6757ece5a",
+      "independentVerdictCommit": "b03c3bad8f87c864298b6593f036578da3ed36e7",
+      "verdict": "PassPreservedRecordReaderSourceOnly",
+      "INV05": "Closed_SourceOnly",
+      "OUT01": "Closed_PreservedWithinExistingFiniteBoundary",
+      "sourcePath": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/p01_reconcile_v1.py",
+      "sourcePin": {
+        "bytes": 156028,
+        "sha256": "921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8",
+        "gitBlob": "fd28e4eacd3aa8548786c9594b7b34e2bb729265"
+      },
+      "launchPath": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/LAUNCH_SPEC.json",
+      "launchPin": {
+        "bytes": 54191,
+        "sha256": "fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076",
+        "gitBlob": "c7b576d78162ac99b6f5e8d4da4fbe5984afca68"
+      },
+      "literalArgumentPin": {
+        "bytes": 51953,
+        "sha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc",
+        "gitBlob": "514be1301e5dcd8bee5401401ff78fcdf795e466"
+      },
+      "canonicalArgvPin": {
+        "bytes": 52168,
+        "sha256": "7250ef9c11a1afe36042e5f474d757fba9a14565c8e109838571ecc49e69bde2",
+        "gitBlob": "f57572723bdf0dfbb53f1432cd3f2e1c01ee3790"
+      },
+      "canonicalArgvEncoding": "JSON ensure_ascii=true sort_keys=true separators=(comma,colon) followed by LF; UTF-8/ASCII",
+      "argumentCount": 7,
+      "prefixArguments": [
+        "/usr/bin/python3",
+        "-I",
+        "-S",
+        "-B",
+        "-c"
+      ],
+      "finalArgument": "--anchors-stdin",
+      "literalArgumentSource": "Unchanged launchPath argv[5]; never reconstruct as a shell command",
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin:/usr/sbin:/sbin"
+      },
+      "cwd": "/",
+      "sourceEffects": {
+        "applicationWrites": 0,
+        "captureReplay": false,
+        "childProcesses": 0,
+        "deploymentChanges": false,
+        "network": false,
+        "newPythonProcess": 1,
+        "optionalSelfcheckRead": false,
+        "repositorySync": false
+      }
+    },
+    "acceptedDesign": {
+      "publication": "9ec18ac9503249047291d1e5248dc9d94769aaa7",
+      "independentVerdictCommit": "b27158cc414092432cca149c06ea98c8178da33c",
+      "verdict": "PassRuntimeCallerQualificationDesignOnly",
+      "materialMethodCorrectionsRequired": false
+    },
+    "acceptedRuntimePlanValidator": {
+      "requestId": "D5B-P01-RUNTIME-PLAN-VALIDATOR-R01",
+      "verdict": "PassRuntimePlanValidatorSourceOnly",
+      "independentPublication": "49f277a318521cc6d6d403f7fce2ade3c959b961",
+      "reviewedSource": "b9296a3866ab42afdde55047d1f64278866dc161",
+      "reviewedSourceTree": "2dabc16de58a756d0fb56c56d220a8813b31af3d",
+      "materialFindings": [],
+      "sourceCorrectionRequired": false,
+      "sourcePins": [
+        {
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1/runtime_plan_v1.py",
+          "bytes": 23528,
+          "sha256": "7debe43437098df97fb9b4bee5f8d7cad136090bae34931e1e2ade02dd0ce0b5",
+          "gitBlob": "bad94c52144ca0f1cbbc04966141ae56488d0c08"
+        },
+        {
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1/test_runtime_plan_v1.py",
+          "bytes": 72962,
+          "sha256": "c3e6d5c207f17eee320cdf92983f3c82f154231f1ee67491a286664cc6618775",
+          "gitBlob": "6f7aaaeed4eea587f07e70137a3b4412bb58909c"
+        },
+        {
+          "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08/DESIGN.md",
+          "bytes": 17379,
+          "sha256": "0fa6564602cb9f9125a0feb2f7b3f79a788048e2330e52b4ae965d327e70f3a6",
+          "gitBlob": "a616f1b3694492a42037e48715c20b4c6e407b75"
+        }
+      ],
+      "reportedIndependentTestMethods": 101,
+      "distinctNormalizedMethodBodies": 100,
+      "reportedIndependentResult": "Passed_NormalExit0_NoFailuresErrorsSkips",
+      "evidenceUse": "RetainedIndependentSourceHostEvidence_NotRerunByThisContinuation",
+      "actualQualificationRowsClosed": 0
+    },
+    "acceptedInvocationDataValidator": {
+      "requestId": "D5B-P01-INVOCATION-DATA-VALIDATOR-R01",
+      "verdict": "PassInvocationDataValidatorSourceOnly",
+      "independentPublication": "92f05cfa29160a15ccd1d4288824e48cfa7a7238",
+      "reviewedSource": "8894cb8c464bc8629671d227c789f9fd0d227460",
+      "reviewedSourceTree": "dec82eb2e8ed5c48edf8fc76fa3ce8c40a0a1bc4",
+      "materialFindings": [],
+      "requiredSourceCorrections": [],
+      "sourcePins": [
+        {
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/P01InvocationDataV1/invocation_data_v1.py",
+          "bytes": 13153,
+          "sha256": "3b7801e6409e86969f5b31048889ff75d76fd6b738cdcb892cea9432a460d8e9",
+          "gitBlob": "28d27843da31b7e1ab64768ca6de30a678583cd6"
+        },
+        {
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/P01InvocationDataV1/test_invocation_data_v1.py",
+          "bytes": 46960,
+          "sha256": "c7ac8cc32de41dd37b75a9f43d3d33be379356b1e9e64747d82103b0c53eb145",
+          "gitBlob": "ecdbce6d6ab28ce470a798ebeacd00a2fbc1e36e"
+        },
+        {
+          "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_INVOCATION_DATA_VALIDATOR_R01_2026-12-08/DESIGN.md",
+          "bytes": 15761,
+          "sha256": "ce05b0157b4ac99664083ae9263e040cb8ebef6436777ed6381c170eb419f5fe",
+          "gitBlob": "9f2c363b6623db145fa333a498adefc912e374f3"
+        }
+      ],
+      "reportedIndependentReplayMethods": 62,
+      "reportedIndependentReplayNormalExit": 0,
+      "reportedIndependentReplayCompleteSeparateStreams": true,
+      "reportedIndependentProbeCases": 38,
+      "reportedIndependentProbeFailures": 0,
+      "probeCaptureScope": "RetainedResultJSONAndReviewerReportedToolExit_SeparateProbeStreamsNotArchived",
+      "evidenceUse": "RetainedIndependentEvidence_CheckedAsData_NotRerunByThisContinuation",
+      "actualQualificationRowsClosed": 0,
+      "nonblockingObservations": [
+        {
+          "id": "N-01",
+          "category": "RegressionPrecision",
+          "location": "Tools/AssemblyShadow/R03IR/D5Local/P01InvocationDataV1/test_invocation_data_v1.py:817-825",
+          "summary": "Submitted boolean byteLength cases use length three and do not isolate zero/one equality aliases. Current implementation is correct.",
+          "cases": [
+            {
+              "id": "empty_length_false_refuses",
+              "input": "Synthetic empty bytes, correct digest, byteLength=false",
+              "expected": "StdinBindingMismatch",
+              "observed": "StdinBindingMismatch"
+            },
+            {
+              "id": "one_byte_length_true_refuses",
+              "input": "Synthetic one NUL byte, correct digest, byteLength=true",
+              "expected": "StdinBindingMismatch",
+              "observed": "StdinBindingMismatch"
+            }
+          ],
+          "blocking": false,
+          "sourceCorrectionRequired": false,
+          "recommendation": "Retain these precise cases at future ordinary test maintenance; no new implementation scope is assigned."
+        }
+      ],
+      "N01Disposition": "AcknowledgedOptionalFutureRegressionMaintenance_NoCurrentSourceChangeOrReviewCondition"
+    },
+    "carriedEstablishedEvidence": {
+      "sourceAndLaunch": "Matched_LocalReportAndPrimaryImmutableSourceCheck",
+      "sameSessionExistingObjects": "EstablishedByLocalPrivateEvidenceReport",
+      "mandatoryPriorAnchors": {
+        "indexSha256": "EstablishedByLocalPrivateEvidenceReport",
+        "admissionSha256": "EstablishedByLocalPrivateEvidenceReport",
+        "approvalSha256": "EstablishedByLocalPrivateEvidenceReport",
+        "originalCount": "EstablishedByLocalPrivateEvidenceReport",
+        "archiveTotalBytes": "EstablishedByLocalPrivateEvidenceReport"
+      },
+      "privateAnchorValuesIncluded": false,
+      "separatePriorByteLengths": {
+        "index": "Unavailable_NullPermitted",
+        "admission": "EstablishedByLocalPrivateEvidenceReport",
+        "approval": "EstablishedByLocalPrivateEvidenceReport"
+      },
+      "privateValuesIndependentlyInspectedByPrimary": false,
+      "freshMacObservationClaimed": false
+    },
+    "requirementCounts": {
+      "total": 25,
+      "supportedFullCandidateRequirements": 0,
+      "unknown": 20,
+      "unsupportedUnchangedR04RecipeOnly": 5
+    },
+    "unsupportedUnchangedR04RecipeIds": [
+      "CQ-03",
+      "CQ-05",
+      "CQ-06",
+      "CQ-09",
+      "CQ-10"
+    ],
+    "otherFacilityApis": "Unknown_NotProvedUnsupported",
+    "existingProviderEvidenceRoute": {
+      "proposalId": "D5B-P01-PROVIDER-EVIDENCE-RESOLUTION-PROPOSAL-R01",
+      "proposal": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CANDIDATE_BINDING_DISPOSITION_R01_2026-12-08/PROVIDER_EVIDENCE_PROPOSAL.md",
+      "groups": {
+        "PE-01": "AuthenticatedActualFacilityContracts",
+        "PE-02": "AuthenticatedFiniteInstallationSelectionDependencyProfile",
+        "PE-03": "ExactCallerSupervisionCaptureAndRetentionEvidence"
+      },
+      "oldRequestAndTemplateUnchanged": true,
+      "privateIndexAsciiMaximum": 16384,
+      "existingRecordReferencesMaximum": 6,
+      "availabilityStatus": "NoAuthenticatedSupplierAvailabilityResponse_NewUserAccessStatementOnly",
+      "newCandidateRecordsAreSeparateEffectsScope": true
+    },
+    "gates": {
+      "production": "CLOSED_NO_LOCAL_EXECUTION",
+      "D5BLocalExecution": "NotAuthorized",
+      "D5LocalValidation": "NotAuthorized",
+      "independentlyReviewedExecutableAdmission": "Pending",
+      "approvedEnvelopeGitBlob": null,
+      "R03Accepted": false,
+      "H2Passed": false,
+      "ReadyForHumanReviewGate": false,
+      "nativeUnityPlayer": "NotRun",
+      "realPlayerCellsNoCoverage": 18
+    }
+  },
+  "sourceUnchangedCount": 41,
+  "sourceChanges": [
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/clock_sequence_test.c",
+      "status": "added",
+      "oldGitBlob": null,
+      "bytes": 19318,
+      "sha256": "2828526fbffe70f58bd6987113454fd327f7d1269955129f77c762f50927601c",
+      "gitBlob": "1cf96778fa46d2b8be807053e86ca67b3e9c7238"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/driver.c",
+      "status": "modified",
+      "oldGitBlob": "d9c38dc812eb793e0336d1d28a2a594b4c59645d",
+      "bytes": 57742,
+      "sha256": "51aaf848caa98c58d2063692979aa422399cd59fd23ef387f67bcde349b09b7b",
+      "gitBlob": "9d89a0c5f0bc0c33c15ad4ea2211fb0602e643a8"
+    },
+    {
+      "path": "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/test_source_host.py",
+      "status": "modified",
+      "oldGitBlob": "e9f13d68382400bc183e993346b150037f1bc82d",
+      "bytes": 14198,
+      "sha256": "a8f5aae8b38e02e0278602dad777fbd40c69b56f0c8d45040991bd2be02a4164",
+      "gitBlob": "f7843e58a91b614e842ec9e9685f876603ade163"
+    }
+  ],
+  "localOwnedRecords": [
+    {
+      "path": "LOCAL_VALIDATION.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "152930a2e75d6db8a5cb84285ac315056caa610e",
+      "size": 1328869,
+      "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/152930a2e75d6db8a5cb84285ac315056caa610e"
+    },
+    {
+      "path": "RETURN_TO_WEB.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c071b44c9fd6429fafa3bb4707c0a0a5837bdc4a",
+      "size": 731751,
+      "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/c071b44c9fd6429fafa3bb4707c0a0a5837bdc4a"
+    }
+  ],
+  "entryPoints": {
+    "Docs/AssemblyShadow/README.md": {
+      "incoming": {
+        "bytes": 534529,
+        "sha256": "e0fac2428ec564742fdba8ec9454a72677d60d0d125c4966f97151b8b8907958",
+        "gitBlob": "4a100e018ba525b48300d0b95182b6214732efad"
+      },
+      "newPrefix": {
+        "bytes": 1929,
+        "sha256": "16a24383a9d77ebd094c220a854b73329c46ad3cc496f61fd5e2c1d496c36342",
+        "gitBlob": "18aef22a81421df9ca78f9f70cd6687f54b2e1a7"
+      },
+      "fullResult": {
+        "bytes": 536458,
+        "sha256": "4d6f0c1aabd3d2e14747662c7af7e74e74dabc759629eec8450d08b9893dba01",
+        "gitBlob": "3d18ea3a2ac0de8f5ff65a739d111d39b0ff5d48"
+      },
+      "completeIncomingSuffixPreserved": true
+    },
+    "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md": {
+      "incoming": {
+        "bytes": 671178,
+        "sha256": "b9628f0f329831e721a2f3f117d95d07b44785134ec6089100bd312282258bc1",
+        "gitBlob": "6e9ba4ac4aba7d17459f7b02db479311a9bfbd75"
+      },
+      "newPrefix": {
+        "bytes": 7228,
+        "sha256": "8d5438bc01c8dc4aa7bc65689f59e37497ee0dac9a51127abb25041f4065ba58",
+        "gitBlob": "ec104a9a15bad2f7255ad714f2db8183116aa261"
+      },
+      "fullResult": {
+        "bytes": 678406,
+        "sha256": "3cc43bdf5b19847afa5bdf0698307fd235c8c301540bd9a4f986864b1f31b090",
+        "gitBlob": "856fa9bd75f96333fc390b5b722a1a2a476635d4"
+      },
+      "completeIncomingSuffixPreserved": true
+    }
+  },
+  "oldReviewAndHistoryBytesPreserved": true,
+  "R01ObserverDocumentPreserved": true,
+  "privateAnchorValuesReadOrPublished": false,
+  "freshMacObservationClaimed": false,
+  "trustRootAdopted": false,
+  "actualQualificationRowsClosed": 0,
+  "localAssignment": "None",
+  "proof": "Exact source delta and subsequent evidence-only delta; existing bytes outside declared source files and prepend-only entry points are inherited unchanged"
+}

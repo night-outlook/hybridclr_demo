@@ -1,3 +1,50 @@
+# Current Primary handoff — Independently Review: corrected G1 R02
+
+Date: 2026-12-09, America/Los_Angeles. Request: **D5B-P01-NATIVE-SUPERVISOR-G1-R02**.
+
+**Assignment: corrected exact-source independent review only. No Local assignment.** R01 returned `ReturnRequired` at `3ea26709728167277e271d2e1703eb03187e8ad3` (tree `57c60f50f287ecf419147250b658da11c6307b34`) for **G1-IR-01**. Primary consumed the full report/evidence, corrected the orchestration clock/clean-completion paths, and clarified nonblocking N-01. Closure remains an independent determination.
+
+## Exact source and repository identities
+
+Source P: **52e4229133b5685d3eae750990b0395087f24c7a**, tree **45856fe83379661d379cf660a9cac4b79fc0f3c3**, sole parent **3ea26709728167277e271d2e1703eb03187e8ad3**. This containing evidence/handoff commit is P's direct child. Its exact latest pushed HEAD/tree are supplied by the final external readback; no self-referential pin is embedded. The unchanged R01 source and evidence remain preserved at `8fcfa02154d0d5337345923181415c7f328a8ce2` and `6c507fd494e645fe458322ef633ef0cab53bdfde`.
+
+These are reference isolated Mac worktree paths only, not inspected or synchronized in this source task. Canonical remotes are `https://github.com/night-outlook/<repository>.git`. All four Connector identities, branch access and read/push permissions were verified. Table gives exact corrected source/base pins; the final copyable handoff reports the later containing demo evidence HEAD.
+
+| Repository | Reference Mac path | Branch | Corrected source/base commit |
+| --- | --- | --- | --- |
+| night-outlook/hybridclr_demo | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `codex/assembly-shadow-r01b-h1` | `52e4229133b5685d3eae750990b0395087f24c7a` |
+| night-outlook/hybridclr | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | `codex/assembly-shadow-r01b-h1` | `c3c232023724cbad565b85e9b2c3beea8ce2789a` |
+| night-outlook/hybridclr_unity | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | `codex/assembly-shadow-r01b-h1` | `948c0e3b4f8891481301770115e8ba4945eea6de` |
+| night-outlook/il2cpp_plus | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | `codex/assembly-shadow-r01b-h1` | `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3` |
+
+## Read order
+
+Read README, then this prefix. R02 packet: **Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_2026-12-09**. Read `SOURCE_IDENTITY.json`, `CORRECTION.md`, `INDEPENDENT_REVIEW_REQUEST.md`, `SOURCE_RELEASE.md`, `STATE.json`, `CONSUMED_REVIEW_CHECKS.json`; then `OBSERVER.md` and `RETAINED_DOCUMENTS.json` for unchanged backend/retention/protocol/build obligations. Read the R01 independent report/FINDINGS and raw clock probe against its immutable publication. Review exact P source, current `SOURCE_HOST_EVIDENCE.md`, raw `source_host/` and `replay/` records, `FOCUSED_BEFORE_AFTER.json`, `TEST_PREPARATION.json`, preservation/remote/publication records.
+
+## Implementation completed
+
+Production changes are confined to driver.c. All orchestration clock samples now use the checked guard, including completion and fault-only sampling. Snapshot capture reuses checked time, clears stale state and refuses on a final guard failure or changed fault. Process clean eligibility is recomputed after snapshot checks. Private-I/O completion and retained acknowledgement apply the same deadline/fault discipline; Observe and retained clean flags require a fault-free state. The controller/store clock owners and original active/cleanup arithmetic are unchanged.
+
+Added clock_sequence_test.c and integrated it into the existing source-host runner. The original driver test source and 40 other existing source files are unchanged. N-01 corrects the new observer prose to complete-acquisition identity checks, including EOF, then final all-file checks. No observer implementation or per-read requirement was added. Source P changes exactly two existing source files, adds one test and seven R02 source/document/manifest files; its 44 complete source files and all 51 source/document readbacks are verified.
+
+## Evidence and expected independent result
+
+The frozen-P replay matched **120/120** command outcomes, with normal outer exit 0, empty stderr and unchanged source. New scripted suite: **34 cases / 1,310 checks**, normal and ASan/UBSan. Existing core12/125, driver12/817, observer30, request21, refusal49, store22, private-I/O17, pure backend5 and nine short subjects retain their passing source-host outcomes. Full streams and actual statuses are committed. Declaration-only checks are not a Darwin SDK build; leak detection was disabled. The preparatory O1 symbol refusal and final O2 clock-test recipe are documented without weakening exclusions.
+
+The unchanged independent harness reproduces four failures on R01 and passes their refusal expectations on corrected source; the new Primary harness also demonstrates old-source regression sensitivity. All 22 differential commands and 44 complete streams are retained as distinct JSON fields with byte/hash/status pins. These are preparation/exact-source S/H facts, not actual Mach clock anomalies, production exit-0 observations, Mac qualification or an independent verdict.
+
+Review G1-IR-01 closure, timestamp ownership/validity, original cutoff and permanent first fault, clean-publication ordering, terminal snapshot fault handling, acknowledgement/Observe boundaries, no resurrection and cleanup caps. Confirm unchanged contract/authority boundaries and the precise N-01 wording. Return **PassNativeSupervisorSourceOnly** or **ReturnRequired**, with exact source/tree/handoff pins, findings and complete evidence, then return to Primary and stop. A source pass permits later separate G2 package preparation; root/effects adoption and every Local scope remain separately gated.
+
+## Preservation and Local boundary
+
+BindingBlocked; adapter Unavailable; CLOSED_NO_LOCAL_EXECUTION. All 25 actual requirements remain open (20 Unknown, CQ-03/05/06/09/10 Unsupported for unchanged R04 recipe only). PE-02 independently required. T-01–T-05 proposed, actual runtime/caller NotEstablished, reader decision NotReady. R05 source/launch/literal/argv and accepted passes, private historical facts, original objects and all prior evidence remain preserved. G2 is blocked until corrected G1 source pass; G3 actual binding/PE-02, G4 actual API qualification and G5 separate at-most-once decision remain later.
+
+**Required Local validations, Mac commands/UI actions, permitted bounded Local fixes and Local output paths: none.** No synchronization, Darwin build, actual API fixture, installed-runtime observation, private-anchor/archive read, provider outreach, cleanup/reuse or R05 attempt follows. Report material source issues to Primary. Preserve LOCAL_VALIDATION.md and RETURN_TO_WEB.md byte-for-byte.
+
+Only the declared source correction/new test, R02 additive documents/evidence and entry-point prefixes are changed. The same-session Connector smoke proof was freshly reverified and remains explicitly recorded. The full incoming WEB_TO_LOCAL follows unchanged; this prefix replaces its old R01 review assignment.
+
+---
+
 # Current Primary handoff — Independently Review: G1 native supervisor R01
 
 Date: 2026-12-09, America/Los_Angeles. Request: `D5B-P01-NATIVE-SUPERVISOR-G1-R01`.
