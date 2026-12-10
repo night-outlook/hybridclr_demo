@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "kind": "IndependentUnexecutedSourceControlFlowTraces",
+  "requestId": "D5B-P01-NATIVE-SUPERVISOR-G1-R02",
+  "findingId": "G1-IR-01",
+  "sourceCommit": "52e4229133b5685d3eae750990b0395087f24c7a",
+  "sourceTree": "45856fe83379661d379cf660a9cac4b79fc0f3c3",
+  "evidenceLevel": "S_SourceReasoning_NotExecutedBackendEvidence",
+  "executed": false,
+  "backendInitializerExecuted": false,
+  "nativeAPIsInvoked": false,
+  "actualDarwinClockRegressionDemonstrated": false,
+  "actualProductionExit0AcceptanceDemonstrated": false,
+  "commonPreconditions": {
+    "mode": "QualifyOrCall_SetupBeforeAttemptArming",
+    "setupStartNs": 100000000000,
+    "setupEndNs": 220000000000,
+    "preInitializationGuardNs": 190000000000,
+    "orchestrationLastNsAfterGuard": 190000000000,
+    "sharedFirstFaultNs": 0,
+    "backendFaultNs": 0,
+    "unrelatedInitializationOperations": "AssumedToSucceed_ConditionalSourceCounterexample",
+    "controllerSamples": "AssumedValidInOwnOrder_BelowSetupCutoffUntilArm",
+    "nativeClockModel": "ReceivedSampleModel_NoActualMachFailureClaim"
+  },
+  "observedSourceCallPath": [
+    {
+      "location": "driver.c:925",
+      "operation": "worker_guard(d,0)",
+      "role": "OrchestrationThread"
+    },
+    {
+      "location": "driver.c:930",
+      "operation": "Synchronous g1_backend_init",
+      "role": "OrchestrationThread"
+    },
+    {
+      "location": "backend_darwin.c:266",
+      "operation": "Sample clock; reject only zero; discard nonzero value",
+      "role": "OrchestrationThread"
+    },
+    {
+      "location": "backend_darwin.c:294-295",
+      "operation": "READY then return0 if all other checks succeed"
+    },
+    {
+      "location": "driver.c:932",
+      "operation": "worker_guard(d,0) against unchanged watermark"
+    },
+    {
+      "location": "driver.c:939",
+      "operation": "Only now create separate backend worker"
+    },
+    {
+      "location": "driver.c:945-946",
+      "operation": "Guard then publish launch_ready"
+    },
+    {
+      "location": "driver.c:1217-1242",
+      "operation": "Controller may arm attempt if own predicates/samples remain valid"
+    }
+  ],
+  "cases": [
+    {
+      "id": "initializer_rollback",
+      "initializerSampleNs": 185000000000,
+      "postInitializationGuardNs": 200000000000,
+      "laterLaunchGuardNs": 201000000000,
+      "possibleControllerArmNs": 202000000000,
+      "missedObligation": "ImmediateSameThreadRollback",
+      "expectedRequiredBehavior": "CLOCK at prior checked190; permanently refuse",
+      "inferredCurrentBehavior": {
+        "initializerClockPredicatePasses": true,
+        "sampleRecordedInOrchestrationHistory": false,
+        "orchestrationWatermarkAfterInitializerNs": 190000000000,
+        "postInitializationGuardPasses": true,
+        "sharedFaultFromThisSequenceNs": 0,
+        "launchReadyCanBePublished": true
+      },
+      "executed": false
+    },
+    {
+      "id": "initializer_untracked_high",
+      "initializerSampleNs": 210000000000,
+      "postInitializationGuardNs": 200000000000,
+      "laterLaunchGuardNs": 201000000000,
+      "possibleControllerArmNs": 202000000000,
+      "missedObligation": "HighSampleNotTrackedBeforeNextRollback",
+      "expectedRequiredBehavior": "Track210, then reject200 with permanentCLOCK",
+      "inferredCurrentBehavior": {
+        "initializerClockPredicatePasses": true,
+        "sampleRecordedInOrchestrationHistory": false,
+        "orchestrationWatermarkAfterInitializerNs": 190000000000,
+        "postInitializationGuardPasses": true,
+        "sharedFaultFromThisSequenceNs": 0,
+        "launchReadyCanBePublished": true
+      },
+      "executed": false
+    },
+    {
+      "id": "initializer_max",
+      "initializerSampleNs": 18446744073709551615,
+      "postInitializationGuardNs": 200000000000,
+      "laterLaunchGuardNs": 201000000000,
+      "possibleControllerArmNs": 202000000000,
+      "missedObligation": "InvalidMaximumSentinel",
+      "expectedRequiredBehavior": "RejectMAX with permanentCLOCK",
+      "inferredCurrentBehavior": {
+        "initializerClockPredicatePasses": true,
+        "sampleRecordedInOrchestrationHistory": false,
+        "orchestrationWatermarkAfterInitializerNs": 190000000000,
+        "postInitializationGuardPasses": true,
+        "sharedFaultFromThisSequenceNs": 0,
+        "launchReadyCanBePublished": true
+      },
+      "executed": false
+    },
+    {
+      "id": "initializer_setup_expiry",
+      "initializerSampleNs": 230000000000,
+      "postInitializationGuardNs": 200000000000,
+      "laterLaunchGuardNs": 201000000000,
+      "possibleControllerArmNs": 202000000000,
+      "missedObligation": "ObservedOriginalSetupCutoffDiscarded",
+      "expectedRequiredBehavior": "PermanentSETUP fault at220; no fresh interval or launch after recovery",
+      "inferredCurrentBehavior": {
+        "initializerClockPredicatePasses": true,
+        "sampleRecordedInOrchestrationHistory": false,
+        "orchestrationWatermarkAfterInitializerNs": 190000000000,
+        "postInitializationGuardPasses": true,
+        "sharedFaultFromThisSequenceNs": 0,
+        "launchReadyCanBePublished": true
+      },
+      "executed": false
+    }
+  ],
+  "zeroCase": "Initializer rejects zero; not one of the residual counterexamples",
+  "currentOutcomeQualification": "All consequences are inferred from exact source with stated preconditions, not recorded runtime observations.",
+  "requiredCorrection": "Remove unchecked initialization read or validate its actual received sample using orchestration history, original cutoff and permanent faults; retain independent worker clocks."
+}

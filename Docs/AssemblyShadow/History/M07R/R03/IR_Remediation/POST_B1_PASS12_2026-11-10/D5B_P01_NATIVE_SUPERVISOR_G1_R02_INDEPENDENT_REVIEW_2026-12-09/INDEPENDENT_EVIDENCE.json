@@ -1,0 +1,2871 @@
+{
+  "schemaVersion": 1,
+  "kind": "IndependentNativeSupervisorG1R02SourceReviewEvidence",
+  "requestId": "D5B-P01-NATIVE-SUPERVISOR-G1-R02",
+  "reviewDate": "2026-12-09",
+  "timezone": "America/Los_Angeles",
+  "role": "IndependentlyReview",
+  "nextRole": "PrimaryImplementation",
+  "verdict": "ReturnRequired",
+  "sourceReviewPassed": false,
+  "G1IR01Closure": "Open_OriginalCompletionCounterexamplesCorrected_InitializerSamplingOmissionRemains",
+  "materialFindingCount": 1,
+  "requiredSourceCorrections": [
+    "G1-IR-01"
+  ],
+  "exactSubject": {
+    "repository": "night-outlook/hybridclr_demo",
+    "branch": "codex/assembly-shadow-r01b-h1",
+    "sourceCommit": "52e4229133b5685d3eae750990b0395087f24c7a",
+    "sourceTree": "45856fe83379661d379cf660a9cac4b79fc0f3c3",
+    "sourceSoleParent": "3ea26709728167277e271d2e1703eb03187e8ad3",
+    "sourceSoleParentTree": "57c60f50f287ecf419147250b658da11c6307b34",
+    "handoffCommit": "adb6d3e274e9b12b79649598aa7c3df05d70fb76",
+    "handoffTree": "ed19fd4b30ac3ed54734cd5c3e02fe0f0629af20",
+    "handoffSoleParent": "52e4229133b5685d3eae750990b0395087f24c7a",
+    "sourceDirectory": "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+    "sourceFileCount": 44,
+    "sourcePins": {
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/Makefile": {
+        "bytes": 804,
+        "sha256": "bbb85cbc7c190550d14324a084c40cc995a895853683305b696975187406122a",
+        "gitBlob": "b2aeee8e2dd4048c3e496845cbee347a171cdf83"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/backend_darwin.c": {
+        "bytes": 36618,
+        "sha256": "3caa6c4b80f7a5a3804af8655fdbae15e8ba6bb3e1113ed43c2829e4073a5894",
+        "gitBlob": "1919a243727630a4551b379cae79d181f3223d9d"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/backend_darwin.h": {
+        "bytes": 6102,
+        "sha256": "49fc5bd5b5ee0034cfe03028366a69963bbfd4437c1b627a8ac04526d64bbd9e",
+        "gitBlob": "b3bf0d839b301a7f21e116688c75c1d9b0e278d1"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/backend_test.c": {
+        "bytes": 4758,
+        "sha256": "151e52d5c86329b5707791c9ee6910c1035562cad2e6268b7e3d94a61c4004ec",
+        "gitBlob": "6f961decb68da01c687c7b85cb938d64a8ddec8e"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/clock_sequence_test.c": {
+        "bytes": 19318,
+        "sha256": "2828526fbffe70f58bd6987113454fd327f7d1269955129f77c762f50927601c",
+        "gitBlob": "1cf96778fa46d2b8be807053e86ca67b3e9c7238"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/control.c": {
+        "bytes": 3528,
+        "sha256": "d23054bc3fa673875ebd20a33e579a8902f1a3b68dadeb082e89dc05cbb2efd3",
+        "gitBlob": "02c0046721d46e056e99736884c8f5f8de8d2782"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/control.h": {
+        "bytes": 1338,
+        "sha256": "48a3d5e0ba562e81af4e7029e4f43a05fc3bbd83e8e53025422ca183fa3ae274",
+        "gitBlob": "883e8713978a638c750100c19283fabb92e82381"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/core_test.c": {
+        "bytes": 11598,
+        "sha256": "8678b556a3a9be1bd0801d6922482e5d32b67cc041aff89d70123d54063ff93a",
+        "gitBlob": "41f9d2bdd297b196afbb6621aabf310e7fdb39b0"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/driver.c": {
+        "bytes": 57742,
+        "sha256": "51aaf848caa98c58d2063692979aa422399cd59fd23ef387f67bcde349b09b7b",
+        "gitBlob": "9d89a0c5f0bc0c33c15ad4ea2211fb0602e643a8"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/driver.h": {
+        "bytes": 484,
+        "sha256": "1cf4591de8cca60eb02ca4d8d3860b4b2d596e7e64cec11ddced3fc7cbe68ed0",
+        "gitBlob": "9c02f7733c4d562ccbc3569d9892c565926804a9"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/driver_test.c": {
+        "bytes": 23011,
+        "sha256": "c172eb5bb7c36c17100d6625df17add97e6a6c8c9d278e0558ab6e184558b1a1",
+        "gitBlob": "c726189cc9b93941f63617871b9ed3094511593d"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/fixture.c": {
+        "bytes": 3390,
+        "sha256": "f9daf9d8d53edaa68afe8845647824f1a665e39be2c579eb88cac40e709487c2",
+        "gitBlob": "bb85ec58cff1b2edd8978f099e4f7aad24ef9586"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/fixture.h": {
+        "bytes": 417,
+        "sha256": "4687655e8baba08dcb898791607e0dbd99f9e3400693c18f5746fcc376738df2",
+        "gitBlob": "10d20180141e0ea40f8dda131d7b7117a864ca0e"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/fixture_test_main.c": {
+        "bytes": 169,
+        "sha256": "7951ed090c3486a6dc8df9d78bfe4610d62e123b72cb76c8951084e693d08ffb",
+        "gitBlob": "e6de6aa8f50ce5c665ac701b6e170da96308875b"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/hash.c": {
+        "bytes": 3299,
+        "sha256": "e1f6618788ef369ae5902b9de442a9d89cbd96ad71efc3e72f87a70565548df5",
+        "gitBlob": "fea88f7c91b268efb36e9af316907736bf67ea01"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/hash.h": {
+        "bytes": 459,
+        "sha256": "97fec9ed07326bfe0eccde72d65ac48f18d8946433ce3a2ca3300e98c30f88f2",
+        "gitBlob": "3adb70e74aba3e46c92b4e1ac24eaf9dfc9a738e"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/json.c": {
+        "bytes": 6136,
+        "sha256": "2ca239c8561b35b1e3ade75adff70ff0164306021f18cc67184048f3dfa36b58",
+        "gitBlob": "0369447ed41d58287247959103206caa063ac101"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/json.h": {
+        "bytes": 853,
+        "sha256": "5e5477f191ef942cd665b1dd6143fa87cb8098db43e32cf11f91789547a8b9d6",
+        "gitBlob": "32eae88ba43b79a9e45708309d28558fb5c4e903"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/launch.c": {
+        "bytes": 905,
+        "sha256": "29738a4bc5bc34ae2dae3636ae99c2eade959d1a71114ea6d76ee89dc5dfda1b",
+        "gitBlob": "f94944429d473d5da7cdb20be2da8e26c8d13459"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/launch.h": {
+        "bytes": 649,
+        "sha256": "420e0f139f1f216c41c5d3703e3725a478d5ad52b47c07248a3ffea4c3f9ac3e",
+        "gitBlob": "09a692febe5f8efe48402634355f2547b1ff93e5"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/main.c": {
+        "bytes": 846,
+        "sha256": "0cb9e25d17fe296f0dbda1b1b419fab923d92ae7c81d678ee7b20534b38cdb26",
+        "gitBlob": "2e68f422353958d6deac6becfae4cf83280d2c9e"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/observer.c": {
+        "bytes": 36294,
+        "sha256": "b396977c06880d01a3bd0eb9493d2b4238d1b9c8f0a83b22c7adc01eaf79d9a7",
+        "gitBlob": "d606ea4e11010846f3937710763491417687762f"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/observer.h": {
+        "bytes": 8224,
+        "sha256": "b4d86571e570c0a9348a08a132a23bbc982e30b36fda867242d1ecbd5a90ccd0",
+        "gitBlob": "92bb5f6ee35ebfa8cf046ea5435eed6bfe2129a2"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/observer_test.c": {
+        "bytes": 17027,
+        "sha256": "e777668b3c2a77c21481d8c60820af07904593d24d92f84a320287111d42066c",
+        "gitBlob": "e71c04a98089733f5d40e98d466c4d12a1b22800"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/packet.c": {
+        "bytes": 19773,
+        "sha256": "1986c26eebcd1face80501157875a9cf01a08995cb9681a45241192b0e3a9fd8",
+        "gitBlob": "ba7531c9dc1b80118ea91abee520b169288c81dc"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/packet.h": {
+        "bytes": 450,
+        "sha256": "d0e9f4d0092c90291bd71a7f98dbe66578fc8fab883997384c4e4c54d7e95d48",
+        "gitBlob": "9816d4017d7a49a3accf8071a8db6c31a5402880"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/packet_refusal_test.c": {
+        "bytes": 7527,
+        "sha256": "37069d00faa7523ed682b231668047288e3c9b99969fcd0f14e1ed57854633ef",
+        "gitBlob": "d12a616962ce3febe3df1b674532f793a7a130fa"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/packet_vectors.inc": {
+        "bytes": 2274,
+        "sha256": "0e708d328fff593cbf42852cea21a97dd3e8eeb4a91909639ffb13e85ce79112",
+        "gitBlob": "7321b6f66697da14afa961d8fb56d179acc07036"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/private_io.c": {
+        "bytes": 20526,
+        "sha256": "37352ecd2f5f069b03f5283a25315d35d9c4d414d794eac0f389e17e73f72b71",
+        "gitBlob": "2c2b370e09c038528b26666b7ea15cf78f62cdf8"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/private_io.h": {
+        "bytes": 2091,
+        "sha256": "cce78e0dc95b5590dce5090625cb4e9c13f02a2ac52d0cee44ad119ea7f9d2e4",
+        "gitBlob": "3f125093d9e72ed6d2120907292b35ad27c829ad"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/private_io_test.c": {
+        "bytes": 14850,
+        "sha256": "9dddb2e5585887c1b5cc2c84a4fa417606b75a0e8bed3d6d04b3f18c57020441",
+        "gitBlob": "a1e7a3175b79fb635a626fc1e2b4659e8c34ddb4"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/r05_literal.inc": {
+        "bytes": 183800,
+        "sha256": "cc3b02590f7b4df7b8ee667f05aed1885192f710e51f4bbd78745dcc6374fa67",
+        "gitBlob": "3428b21c1abc3fc27164d2c4f7f0e80d78584025"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/request.c": {
+        "bytes": 9528,
+        "sha256": "529a393ba81e100e2a521b24f7874db8cdda80486f3d5add6ae146c0b29d2278",
+        "gitBlob": "35cf1a95ed7e5558d1b4c138730b16a75efbcb4e"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/request.h": {
+        "bytes": 1546,
+        "sha256": "dc2933770acde711be773946d410a0753582c66a30fd87e6d859fad6df7e4142",
+        "gitBlob": "e7b39ec7e25b11a8debbb137bdeef273adcad58c"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/request_observation_test.c": {
+        "bytes": 11194,
+        "sha256": "9c4d97a669604dac65e865203e8b685ee540fd38ac87c49c52b7a64811d3f58c",
+        "gitBlob": "6491630f9fea2cd999dc22032a17e461f1cf3138"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/store.c": {
+        "bytes": 38315,
+        "sha256": "95329462aed8ea7d225f1a60a68d419a3983fe5480114d94b7ad1f533875d4ad",
+        "gitBlob": "c3b77f4996bb11e05fff9646f6f98d8308ec7358"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/store.h": {
+        "bytes": 8980,
+        "sha256": "03e13bb35d53920bfb18d712a7658b5b47bfcf7bacc4749394a61dccd47ce7b5",
+        "gitBlob": "e1d522a0fc164e3815985d55bb76efded8d8d048"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/store_test.c": {
+        "bytes": 25739,
+        "sha256": "dae3c8f4622d17b55b22e80b9e05ccb3a454914a292ede2696e78b7b9751d573",
+        "gitBlob": "7e566fc532fd1bbae759ec906dd10bf9569a84cd"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/test_source_host.py": {
+        "bytes": 14198,
+        "sha256": "a8f5aae8b38e02e0278602dad777fbd40c69b56f0c8d45040991bd2be02a4164",
+        "gitBlob": "f7843e58a91b614e842ec9e9685f876603ade163"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/test_support/darwin_declarations/README.md": {
+        "bytes": 842,
+        "sha256": "5b158094056e2fe34bdfaf7a96cd13a4ee58be05d0a1dcc5942c738f49fd012d",
+        "gitBlob": "124279686365c11afbedf6679fccfa13e5a1a243"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/test_support/darwin_declarations/libproc.h": {
+        "bytes": 67,
+        "sha256": "4be54253f5547271f8bd8cd639c92636ff435b8d1d175fd3cbf3702387bd120a",
+        "gitBlob": "19f5b705b96abb67e507a9c8d070382a97980f35"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/test_support/darwin_declarations/mach/mach_time.h": {
+        "bytes": 178,
+        "sha256": "7286cbfa658ccf289618ee08e883a641efc57e35b071f34f59c9568b523cf604",
+        "gitBlob": "e207f2408cf9edfd900b67685defb4f1633747c8"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/test_support/darwin_declarations/sys/event.h": {
+        "bytes": 610,
+        "sha256": "5cb7fbe204e82a860553e0e450ff8703ae1131b97b98139b9f0d9c8c0cb9b140",
+        "gitBlob": "4d458be7da34c4f3b9635f1822cfd96650f8efb7"
+      },
+      "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/test_support/darwin_declarations/sys/proc_info.h": {
+        "bytes": 109,
+        "sha256": "32e09dd6f5f4bf122842345195bb1b7734eac7d5c2626e5353359b745c885123",
+        "gitBlob": "ca47242ac7233992ca33149d1eb26c900f0e3602"
+      }
+    },
+    "inputPacket": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_2026-12-09"
+  },
+  "integrity": {
+    "artifact": "INTEGRITY_CHECKS.json",
+    "allChecksPassed": true,
+    "sourceFilesMatched": 44,
+    "existingSourceUnchanged": 41,
+    "sourceManifestContentPinsMatched": 50,
+    "sourceManifestOwnPinMatched": true,
+    "HArtifactPinsMatched": 254,
+    "allSubmittedPacketFilesMatched": 260,
+    "sourceDelta": {
+      "added": 8,
+      "modified": 2,
+      "deleted": 0,
+      "renamed": 0
+    },
+    "handoffDelta": {
+      "added": 253,
+      "modified": 2,
+      "deleted": 0,
+      "renamed": 0
+    },
+    "sourceUnchangedAfterAllExecution": true
+  },
+  "findings": {
+    "schemaVersion": 1,
+    "requestId": "D5B-P01-NATIVE-SUPERVISOR-G1-R02",
+    "verdict": "ReturnRequired",
+    "G1IR01Closure": "Open_OriginalCompletionCounterexamplesCorrected_InitializerSamplingOmissionRemains",
+    "materialFindings": [
+      {
+        "id": "G1-IR-01",
+        "disposition": "Open_ResidualSameRootCause",
+        "priority": "P2",
+        "material": true,
+        "blocksSourcePass": true,
+        "title": "Synchronous backend initialization discards an unchecked orchestration clock sample",
+        "sourceCommit": "52e4229133b5685d3eae750990b0395087f24c7a",
+        "sourceTree": "45856fe83379661d379cf660a9cac4b79fc0f3c3",
+        "newRegressionIntroducedByR02": false,
+        "locations": [
+          "driver.c:925-946",
+          "backend_darwin.c:238-295",
+          "backend_darwin.c:266",
+          "driver.c:1217-1242"
+        ],
+        "contractReferences": [
+          {
+            "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_2026-12-09/INDEPENDENT_REVIEW_REQUEST.md",
+            "lines": "16-20"
+          },
+          {
+            "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_2026-12-09/CORRECTION.md",
+            "lines": "21"
+          },
+          {
+            "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_2026-12-09/SOURCE_RELEASE.md",
+            "lines": "51-55"
+          }
+        ],
+        "cause": "Initializer runs synchronously on orchestration before backend pthread_create. Its nonzero-only raw clock read bypasses same-thread watermark, invalid-MAX, original setup cutoff and permanent fault publication.",
+        "evidenceLevel": "S_SourceInspectionAndUnexecutedConditionalControlFlowTraces",
+        "executedCounterexamplesForResidual": 0,
+        "sourceTraceCases": 4,
+        "sourceTraceArtifact": "SOURCE_TRACES.json",
+        "actualInitializerExecuted": false,
+        "actualNativeAPIsExecuted": false,
+        "actualMachRegressionDemonstrated": false,
+        "actualProductionExit0AcceptanceDemonstrated": false,
+        "conditions": [
+          "Valid prepared setup with original cutoff220 and checked190",
+          "Unrelated initialization operations succeed",
+          "Controller does not separately observe the discarded anomaly"
+        ],
+        "inferredConsequence": "Initializer nonzero sample185/210/MAX/230 can be discarded; subsequent200 passes stale190; later201 can publish launch_ready. Expired230 is not clamped to220 and recovery can allow a new attempt.",
+        "coverageGap": [
+          "Clock harness initializes backend/armed completed facts before testing",
+          "Case dispatch does not traverse process_attempt/backend_init",
+          "Normal and sanitized symbol gates expressly exclude backend_init",
+          "Original driver test clock is constant"
+        ],
+        "correctedR01Counterexamples": [
+          "snapshot_rollback",
+          "finish_rollback",
+          "finish_untracked_high",
+          "finish_deadline"
+        ],
+        "independentOriginalHarnessRefusalExpectationsPassed": 4,
+        "requiredCorrection": [
+          "Eliminate unchecked initialization clock sample or validate its actual value with orchestration guard/history/cutoff/fault discipline",
+          "Add finite interface-appropriate pure initialization-boundary regressions without omitting remaining production read from the test",
+          "Assert no recovery to launch/clean completion after invalidity and no new cleanup interval",
+          "Freeze new immutable source/evidence and resubmit beforeG2"
+        ],
+        "implementationCorrectedByReviewer": false
+      }
+    ],
+    "nonblockingObservations": [
+      {
+        "id": "N-01",
+        "disposition": "Resolved_DocumentationOnly",
+        "material": false,
+        "sourceChanged": false,
+        "location": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_2026-12-09/OBSERVER.md:127-130",
+        "matches": [
+          "observer.c:493-526",
+          "observer.c:595-610",
+          "unchanged seven metadata observations per ordinary object"
+        ]
+      }
+    ],
+    "additionalMaterialFindings": [],
+    "requiredSourceCorrections": [
+      "G1-IR-01"
+    ]
+  },
+  "reviewDispositions": {
+    "originalFourCompletionCounterexamples": "Corrected_SourceInspected_IndependentUnchangedHarnessPassed",
+    "snapshotAndProcessPublicationOrdering": "Corrected_SourceAndPureRegressionEvidence",
+    "privateIOObserveRetentionCompletion": "GuardedSamplesAndFaultFreeEligibilityPreserved",
+    "latchedFaultNoResurrection": "Preserved_SourceAndBoundedRegressions",
+    "originalCutoffAndCleanupArithmetic": "Unchanged_ExistingLatchedFaultBehaviorPassed",
+    "allOrchestrationSamplingCoverage": "Incomplete_SynchronousBackendInitializerRead",
+    "stableConsumptionAndConditionalReceipt": "Preserved_SourceOnly_NoOperationalAuthority",
+    "N01": "Resolved_DocumentationOnly",
+    "backendLaunchInputCaptureWait": "UnchangedSourceContract_PriorAnalysisRetained_NoActualQualification",
+    "finiteObserverPE02Boundary": "Preserved_IndependentPE02Required"
+  },
+  "sourceHostEvidence": {
+    "primaryRetained": {
+      "commands": 120,
+      "expectedOutcomesMatched": 120,
+      "separateStreamsVerified": 240,
+      "sourcePinsMatched": 44,
+      "scriptedClock": {
+        "clock_": {
+          "cases": 34,
+          "checks": 1310
+        },
+        "clock_sanitize_": {
+          "cases": 34,
+          "checks": 1310
+        }
+      },
+      "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.12.16",
+      "compiler": "/usr/bin/cc",
+      "leakSanitizer": "NotRun: host ptrace; detect_leaks=0"
+    },
+    "primaryBeforeAfter": {
+      "commands": 22,
+      "streams": 44,
+      "allComparisonOutcomesMatched": true,
+      "originalCorrectionExpectationsFailed": [
+        "original_review_snapshot_rollback",
+        "original_review_finish_rollback",
+        "original_review_finish_untracked_high",
+        "original_review_finish_deadline",
+        "original_primary_snapshot_rollback",
+        "original_primary_finish_rollback",
+        "original_primary_finish_untracked_high",
+        "original_primary_finish_deadline"
+      ],
+      "oldFailuresNotRelabelledAsCorrectionPass": true
+    },
+    "primaryRejectedPreparation": {
+      "commands": 2,
+      "streams": 4,
+      "symbolGateRefusalRetained": true,
+      "casesNotRunFromRejectedBinary": true
+    },
+    "independentReplay": {
+      "command": "replay/COMMAND.json",
+      "result": "replay/RESULT.json",
+      "summary": "replay/source_host/SUMMARY.json",
+      "commands": 120,
+      "expectedOutcomesMatched": 120,
+      "separateStreamsVerified": 240,
+      "sourcePinsMatched": 44,
+      "scriptedClock": {
+        "clock_": {
+          "cases": 34,
+          "checks": 1310
+        },
+        "clock_sanitize_": {
+          "cases": 34,
+          "checks": 1310
+        }
+      },
+      "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.12.16",
+      "compiler": "/usr/bin/cc",
+      "leakSanitizer": "NotRun: host ptrace; detect_leaks=0",
+      "outerResult": {
+        "actualExit": 0,
+        "timedOut": false,
+        "elapsedNanoseconds": 21766444295,
+        "stdoutBytes": 132,
+        "stderrBytes": 0,
+        "stdoutSha256": "abedc011b0054bd4e0f2f35d7fb395dcc83576df00e7cce8f3dee77753f7fd12",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sourceUnchanged": true,
+        "completeSeparateStreams": true,
+        "suitePassed": true,
+        "commands": 120,
+        "commandsMatchedExpected": 120
+      },
+      "runnerInvocations": 1
+    },
+    "independentUnchangedReviewerHarness": {
+      "artifact": "probes/PROBE_RESULTS.json",
+      "commands": 7,
+      "streams": 14,
+      "positiveControlsPassed": 1,
+      "originalNegativeRefusalExpectationsPassed": 4,
+      "allExpectedOutcomesMatched": true,
+      "harnessUnchanged": true,
+      "harnessGitBlob": "cf8e0010f5d0bba6c6269109940962f83238a399",
+      "sourceUnchanged": true,
+      "initializerExecuted": false,
+      "snapshotBuiltField": "Direct helper return only for snapshot/control; initialized true for void finish_process cases",
+      "expectedClockFaultField": "Generic nonzero fault expectation, including deadline; not an exact fault-class assertion",
+      "oldSourceRerunByThisReview": false
+    },
+    "residualInitializerCounterexamples": {
+      "artifact": "SOURCE_TRACES.json",
+      "caseCount": 4,
+      "executed": false,
+      "evidenceLevel": "S_SourceReasoningOnly"
+    }
+  },
+  "evidenceLevels": {
+    "S": "Exact-source review and static initializer counterexamples",
+    "H": "Linux source-host suite and pure completion harness replay only",
+    "A": "NotRun_ActualDarwinAPIsAndCandidateQualification",
+    "M": "NotRun_CurrentMacRuntimeAndApplicability"
+  },
+  "testLimitations": [
+    "34 scenarios per build;1310 repeated assertions are not1310 independent scenarios",
+    "Immediate in-memory retention acknowledgement doubles; no production store worker in clock harness",
+    "Finish cases do not run complete finish-to-retention-to-ack path",
+    "No concurrent fault injection or race-freedom proof",
+    "Handwritten Darwin declaration compile is notSDK/ABI qualification",
+    "ASan/UBSan with leak detectiondisabled; noLSanpass",
+    "No backend initializer or native backend/API/reader run",
+    "No production exit0 acceptance or actual Mach-clock anomaly demonstrated",
+    "Per-command syntheticstdin defined by pinnedrunner; commands do not claim stdin digest fields"
+  ],
+  "preservation": {
+    "stateFields": {
+      "binding": {
+        "previousState": "NotBound_AwaitingStage1Evidence",
+        "currentState": "BindingBlocked",
+        "candidateBound": false,
+        "actualRuntimeAdmission": "NotEstablished",
+        "actualCallerQualification": "NotEstablished",
+        "readerScopeDecision": "NotReady",
+        "readerInvocationAuthorized": false
+      },
+      "providerAdapter": "Unavailable",
+      "acceptedReader": {
+        "version": "1.0.3",
+        "requestId": "D5B-P01-RECONCILIATION-READER-R05",
+        "sourceCommit": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+        "sourceTree": "a02649b158112e78877a3b04849df0e6757ece5a",
+        "independentVerdictCommit": "b03c3bad8f87c864298b6593f036578da3ed36e7",
+        "verdict": "PassPreservedRecordReaderSourceOnly",
+        "INV05": "Closed_SourceOnly",
+        "OUT01": "Closed_PreservedWithinExistingFiniteBoundary",
+        "sourcePath": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/p01_reconcile_v1.py",
+        "sourcePin": {
+          "bytes": 156028,
+          "sha256": "921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8",
+          "gitBlob": "fd28e4eacd3aa8548786c9594b7b34e2bb729265"
+        },
+        "launchPath": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/LAUNCH_SPEC.json",
+        "launchPin": {
+          "bytes": 54191,
+          "sha256": "fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076",
+          "gitBlob": "c7b576d78162ac99b6f5e8d4da4fbe5984afca68"
+        },
+        "literalArgumentPin": {
+          "bytes": 51953,
+          "sha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc",
+          "gitBlob": "514be1301e5dcd8bee5401401ff78fcdf795e466"
+        },
+        "canonicalArgvPin": {
+          "bytes": 52168,
+          "sha256": "7250ef9c11a1afe36042e5f474d757fba9a14565c8e109838571ecc49e69bde2",
+          "gitBlob": "f57572723bdf0dfbb53f1432cd3f2e1c01ee3790"
+        },
+        "canonicalArgvEncoding": "JSON ensure_ascii=true sort_keys=true separators=(comma,colon) followed by LF; UTF-8/ASCII",
+        "argumentCount": 7,
+        "prefixArguments": [
+          "/usr/bin/python3",
+          "-I",
+          "-S",
+          "-B",
+          "-c"
+        ],
+        "finalArgument": "--anchors-stdin",
+        "literalArgumentSource": "Unchanged launchPath argv[5]; never reconstruct as a shell command",
+        "environment": {
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/bin:/bin:/usr/sbin:/sbin"
+        },
+        "cwd": "/",
+        "sourceEffects": {
+          "applicationWrites": 0,
+          "captureReplay": false,
+          "childProcesses": 0,
+          "deploymentChanges": false,
+          "network": false,
+          "newPythonProcess": 1,
+          "optionalSelfcheckRead": false,
+          "repositorySync": false
+        }
+      },
+      "acceptedDesign": {
+        "publication": "9ec18ac9503249047291d1e5248dc9d94769aaa7",
+        "independentVerdictCommit": "b27158cc414092432cca149c06ea98c8178da33c",
+        "verdict": "PassRuntimeCallerQualificationDesignOnly",
+        "materialMethodCorrectionsRequired": false
+      },
+      "acceptedRuntimePlanValidator": {
+        "requestId": "D5B-P01-RUNTIME-PLAN-VALIDATOR-R01",
+        "verdict": "PassRuntimePlanValidatorSourceOnly",
+        "independentPublication": "49f277a318521cc6d6d403f7fce2ade3c959b961",
+        "reviewedSource": "b9296a3866ab42afdde55047d1f64278866dc161",
+        "reviewedSourceTree": "2dabc16de58a756d0fb56c56d220a8813b31af3d",
+        "materialFindings": [],
+        "sourceCorrectionRequired": false,
+        "sourcePins": [
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1/runtime_plan_v1.py",
+            "bytes": 23528,
+            "sha256": "7debe43437098df97fb9b4bee5f8d7cad136090bae34931e1e2ade02dd0ce0b5",
+            "gitBlob": "bad94c52144ca0f1cbbc04966141ae56488d0c08"
+          },
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1/test_runtime_plan_v1.py",
+            "bytes": 72962,
+            "sha256": "c3e6d5c207f17eee320cdf92983f3c82f154231f1ee67491a286664cc6618775",
+            "gitBlob": "6f7aaaeed4eea587f07e70137a3b4412bb58909c"
+          },
+          {
+            "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08/DESIGN.md",
+            "bytes": 17379,
+            "sha256": "0fa6564602cb9f9125a0feb2f7b3f79a788048e2330e52b4ae965d327e70f3a6",
+            "gitBlob": "a616f1b3694492a42037e48715c20b4c6e407b75"
+          }
+        ],
+        "reportedIndependentTestMethods": 101,
+        "distinctNormalizedMethodBodies": 100,
+        "reportedIndependentResult": "Passed_NormalExit0_NoFailuresErrorsSkips",
+        "evidenceUse": "RetainedIndependentSourceHostEvidence_NotRerunByThisContinuation",
+        "actualQualificationRowsClosed": 0
+      },
+      "acceptedInvocationDataValidator": {
+        "requestId": "D5B-P01-INVOCATION-DATA-VALIDATOR-R01",
+        "verdict": "PassInvocationDataValidatorSourceOnly",
+        "independentPublication": "92f05cfa29160a15ccd1d4288824e48cfa7a7238",
+        "reviewedSource": "8894cb8c464bc8629671d227c789f9fd0d227460",
+        "reviewedSourceTree": "dec82eb2e8ed5c48edf8fc76fa3ce8c40a0a1bc4",
+        "materialFindings": [],
+        "requiredSourceCorrections": [],
+        "sourcePins": [
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Local/P01InvocationDataV1/invocation_data_v1.py",
+            "bytes": 13153,
+            "sha256": "3b7801e6409e86969f5b31048889ff75d76fd6b738cdcb892cea9432a460d8e9",
+            "gitBlob": "28d27843da31b7e1ab64768ca6de30a678583cd6"
+          },
+          {
+            "path": "Tools/AssemblyShadow/R03IR/D5Local/P01InvocationDataV1/test_invocation_data_v1.py",
+            "bytes": 46960,
+            "sha256": "c7ac8cc32de41dd37b75a9f43d3d33be379356b1e9e64747d82103b0c53eb145",
+            "gitBlob": "ecdbce6d6ab28ce470a798ebeacd00a2fbc1e36e"
+          },
+          {
+            "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_INVOCATION_DATA_VALIDATOR_R01_2026-12-08/DESIGN.md",
+            "bytes": 15761,
+            "sha256": "ce05b0157b4ac99664083ae9263e040cb8ebef6436777ed6381c170eb419f5fe",
+            "gitBlob": "9f2c363b6623db145fa333a498adefc912e374f3"
+          }
+        ],
+        "reportedIndependentReplayMethods": 62,
+        "reportedIndependentReplayNormalExit": 0,
+        "reportedIndependentReplayCompleteSeparateStreams": true,
+        "reportedIndependentProbeCases": 38,
+        "reportedIndependentProbeFailures": 0,
+        "probeCaptureScope": "RetainedResultJSONAndReviewerReportedToolExit_SeparateProbeStreamsNotArchived",
+        "evidenceUse": "RetainedIndependentEvidence_CheckedAsData_NotRerunByThisContinuation",
+        "actualQualificationRowsClosed": 0,
+        "nonblockingObservations": [
+          {
+            "id": "N-01",
+            "category": "RegressionPrecision",
+            "location": "Tools/AssemblyShadow/R03IR/D5Local/P01InvocationDataV1/test_invocation_data_v1.py:817-825",
+            "summary": "Submitted boolean byteLength cases use length three and do not isolate zero/one equality aliases. Current implementation is correct.",
+            "cases": [
+              {
+                "id": "empty_length_false_refuses",
+                "input": "Synthetic empty bytes, correct digest, byteLength=false",
+                "expected": "StdinBindingMismatch",
+                "observed": "StdinBindingMismatch"
+              },
+              {
+                "id": "one_byte_length_true_refuses",
+                "input": "Synthetic one NUL byte, correct digest, byteLength=true",
+                "expected": "StdinBindingMismatch",
+                "observed": "StdinBindingMismatch"
+              }
+            ],
+            "blocking": false,
+            "sourceCorrectionRequired": false,
+            "recommendation": "Retain these precise cases at future ordinary test maintenance; no new implementation scope is assigned."
+          }
+        ],
+        "N01Disposition": "AcknowledgedOptionalFutureRegressionMaintenance_NoCurrentSourceChangeOrReviewCondition"
+      },
+      "carriedEstablishedEvidence": {
+        "sourceAndLaunch": "Matched_LocalReportAndPrimaryImmutableSourceCheck",
+        "sameSessionExistingObjects": "EstablishedByLocalPrivateEvidenceReport",
+        "mandatoryPriorAnchors": {
+          "indexSha256": "EstablishedByLocalPrivateEvidenceReport",
+          "admissionSha256": "EstablishedByLocalPrivateEvidenceReport",
+          "approvalSha256": "EstablishedByLocalPrivateEvidenceReport",
+          "originalCount": "EstablishedByLocalPrivateEvidenceReport",
+          "archiveTotalBytes": "EstablishedByLocalPrivateEvidenceReport"
+        },
+        "privateAnchorValuesIncluded": false,
+        "separatePriorByteLengths": {
+          "index": "Unavailable_NullPermitted",
+          "admission": "EstablishedByLocalPrivateEvidenceReport",
+          "approval": "EstablishedByLocalPrivateEvidenceReport"
+        },
+        "privateValuesIndependentlyInspectedByPrimary": false,
+        "freshMacObservationClaimed": false
+      },
+      "requirementCounts": {
+        "total": 25,
+        "supportedFullCandidateRequirements": 0,
+        "unknown": 20,
+        "unsupportedUnchangedR04RecipeOnly": 5
+      },
+      "unsupportedUnchangedR04RecipeIds": [
+        "CQ-03",
+        "CQ-05",
+        "CQ-06",
+        "CQ-09",
+        "CQ-10"
+      ],
+      "otherFacilityApis": "Unknown_NotProvedUnsupported",
+      "existingProviderEvidenceRoute": {
+        "proposalId": "D5B-P01-PROVIDER-EVIDENCE-RESOLUTION-PROPOSAL-R01",
+        "proposal": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CANDIDATE_BINDING_DISPOSITION_R01_2026-12-08/PROVIDER_EVIDENCE_PROPOSAL.md",
+        "groups": {
+          "PE-01": "AuthenticatedActualFacilityContracts",
+          "PE-02": "AuthenticatedFiniteInstallationSelectionDependencyProfile",
+          "PE-03": "ExactCallerSupervisionCaptureAndRetentionEvidence"
+        },
+        "oldRequestAndTemplateUnchanged": true,
+        "privateIndexAsciiMaximum": 16384,
+        "existingRecordReferencesMaximum": 6,
+        "availabilityStatus": "NoAuthenticatedSupplierAvailabilityResponse_NewUserAccessStatementOnly",
+        "newCandidateRecordsAreSeparateEffectsScope": true
+      },
+      "gates": {
+        "production": "CLOSED_NO_LOCAL_EXECUTION",
+        "D5BLocalExecution": "NotAuthorized",
+        "D5LocalValidation": "NotAuthorized",
+        "independentlyReviewedExecutableAdmission": "Pending",
+        "approvedEnvelopeGitBlob": null,
+        "R03Accepted": false,
+        "H2Passed": false,
+        "ReadyForHumanReviewGate": false,
+        "nativeUnityPlayer": "NotRun",
+        "realPlayerCellsNoCoverage": 18
+      }
+    },
+    "entryPointPrefixes": {
+      "Docs/AssemblyShadow/README.md": {
+        "incoming": {
+          "bytes": 534529,
+          "sha256": "e0fac2428ec564742fdba8ec9454a72677d60d0d125c4966f97151b8b8907958",
+          "gitBlob": "4a100e018ba525b48300d0b95182b6214732efad"
+        },
+        "newPrefix": {
+          "bytes": 1929,
+          "sha256": "16a24383a9d77ebd094c220a854b73329c46ad3cc496f61fd5e2c1d496c36342",
+          "gitBlob": "18aef22a81421df9ca78f9f70cd6687f54b2e1a7"
+        },
+        "fullResult": {
+          "bytes": 536458,
+          "sha256": "4d6f0c1aabd3d2e14747662c7af7e74e74dabc759629eec8450d08b9893dba01",
+          "gitBlob": "3d18ea3a2ac0de8f5ff65a739d111d39b0ff5d48"
+        },
+        "completeIncomingSuffixPreserved": true
+      },
+      "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md": {
+        "incoming": {
+          "bytes": 671178,
+          "sha256": "b9628f0f329831e721a2f3f117d95d07b44785134ec6089100bd312282258bc1",
+          "gitBlob": "6e9ba4ac4aba7d17459f7b02db479311a9bfbd75"
+        },
+        "newPrefix": {
+          "bytes": 7228,
+          "sha256": "8d5438bc01c8dc4aa7bc65689f59e37497ee0dac9a51127abb25041f4065ba58",
+          "gitBlob": "ec104a9a15bad2f7255ad714f2db8183116aa261"
+        },
+        "fullResult": {
+          "bytes": 678406,
+          "sha256": "3cc43bdf5b19847afa5bdf0698307fd235c8c301540bd9a4f986864b1f31b090",
+          "gitBlob": "856fa9bd75f96333fc390b5b722a1a2a476635d4"
+        },
+        "completeIncomingSuffixPreserved": true
+      }
+    },
+    "localOwnedRecords": [
+      {
+        "path": "LOCAL_VALIDATION.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "152930a2e75d6db8a5cb84285ac315056caa610e",
+        "size": 1328869,
+        "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/152930a2e75d6db8a5cb84285ac315056caa610e"
+      },
+      {
+        "path": "RETURN_TO_WEB.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c071b44c9fd6429fafa3bb4707c0a0a5837bdc4a",
+        "size": 731751,
+        "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/c071b44c9fd6429fafa3bb4707c0a0a5837bdc4a"
+      }
+    ],
+    "R05Pins": {
+      "source": {
+        "bytes": 156028,
+        "sha256": "921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8",
+        "gitBlob": "fd28e4eacd3aa8548786c9594b7b34e2bb729265"
+      },
+      "launch": {
+        "bytes": 54191,
+        "sha256": "fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076",
+        "gitBlob": "c7b576d78162ac99b6f5e8d4da4fbe5984afca68"
+      },
+      "literal": {
+        "bytes": 51953,
+        "sha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc",
+        "gitBlob": "514be1301e5dcd8bee5401401ff78fcdf795e466"
+      },
+      "canonicalArgv": {
+        "bytes": 52168,
+        "sha256": "7250ef9c11a1afe36042e5f474d757fba9a14565c8e109838571ecc49e69bde2",
+        "gitBlob": "f57572723bdf0dfbb53f1432cd3f2e1c01ee3790"
+      },
+      "nativeLiteralTerminatorCount": 1,
+      "sourceAndLaunchFreshMetadataMatched": true
+    },
+    "retainedArchitecturePins": [
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R01_2026-12-09/BACKEND.md",
+        "bytes": 27154,
+        "sha256": "87ee00b4aaa7f876c5cbcc833c01a1f8e1af3e49d7832d386142c0bef9bb83bb",
+        "gitBlob": "c9ad887aabdba8e8dc220f9d95d7d7ac95b258ba"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R01_2026-12-09/RETENTION.md",
+        "bytes": 24245,
+        "sha256": "53d19bb604a6fd74d8d54ebd1867aaadf3cbc089ccb1ae5c9f77ba392b24ae15",
+        "gitBlob": "e786043a1357bf124dbeb02053a8c9b84d9f3c1a"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R01_2026-12-09/PROTOCOL.md",
+        "bytes": 11127,
+        "sha256": "d9a600cb626379c918933efcb62af20ebb82ce988140ac2b3971a6c73d252ebc",
+        "gitBlob": "ac4e9760d7625d882015b21382aa251075ff4d59"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R01_2026-12-09/BUILD_AND_DEPENDENCIES.md",
+        "bytes": 7384,
+        "sha256": "7629a4cf3fa477309706b97455c2608b619d17ddca7f9d53b168bebe8a0ecfbc",
+        "gitBlob": "77a869efaf11000f486fff717db46312c2fbf144"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R01_2026-12-09/COVERAGE_AND_LIMITS.md",
+        "bytes": 8424,
+        "sha256": "6468a8395cbba4030d94cb55c83d62a398336ba7cbf6b9a7ae1d0518495e9c12",
+        "gitBlob": "5745ef922234f4ed5d2d99fe43c520fcc4a522f5"
+      }
+    ],
+    "priorReview": {
+      "commit": "3ea26709728167277e271d2e1703eb03187e8ad3",
+      "verdict": "ReturnRequired",
+      "declaredArtifacts": 122,
+      "freshKeyArtifactReadbacks": 5,
+      "allPriorPathsUnchangedByCompleteDeltas": true
+    },
+    "privateValuesRead": false,
+    "historicalFactsPreserved": true,
+    "existingObjectsTouched": false
+  },
+  "acceptedPasses": {
+    "reader": "b03c3bad8f87c864298b6593f036578da3ed36e7",
+    "methods": "b27158cc414092432cca149c06ea98c8178da33c",
+    "runtimePlan": "49f277a318521cc6d6d403f7fce2ade3c959b961",
+    "invocationData": "92f05cfa29160a15ccd1d4288824e48cfa7a7238",
+    "projectOwnedProposal": "189af31a9da0d72fa0e212cca0ce40198101cb3a"
+  },
+  "authority": {
+    "binding": "BindingBlocked",
+    "providerAdapter": "Unavailable",
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "trustRootAdopted": false,
+    "actualRAorCQRowsClosed": 0,
+    "allActualRowsOpen": 25,
+    "unknownRows": 20,
+    "unsupportedUnchangedR04RecipeOnly": [
+      "CQ-03",
+      "CQ-05",
+      "CQ-06",
+      "CQ-09",
+      "CQ-10"
+    ],
+    "PE02IndependentlyRequired": true,
+    "actualRuntimeAdmission": "NotEstablished",
+    "actualCallerQualification": "NotEstablished",
+    "readerScopeDecision": "NotReady",
+    "G2": "Blocked_PendingCorrectedG1IndependentSourcePass",
+    "localAssignment": "None",
+    "readerInvocationAuthorized": false
+  },
+  "reviewEffects": {
+    "implementationChanged": false,
+    "sourceHostSuiteRuns": 1,
+    "unchangedReviewerHarnessRuns": 1,
+    "sourceHostSyntheticObjectsOnly": true,
+    "backendInitializerExecuted": false,
+    "actualDarwinBuilds": 0,
+    "actualAPIFixtures": 0,
+    "MacReadsOrProcesses": 0,
+    "checkoutSynchronization": false,
+    "privateAnchorOrArchiveReads": 0,
+    "providerOutreach": false,
+    "operationalCleanupOrReuse": false,
+    "LocalPublication": false,
+    "existingLocalOwnedRecordChanges": false,
+    "readerAttempts": 0,
+    "trustRootAdopted": false
+  },
+  "requiredNextStep": "Primary corrects the remaining initialization sampling boundary, adds finite pure coverage, freezes new P/H and returns for independent review beforeG2; noLocalassignment.",
+  "publicationContract": {
+    "repository": "night-outlook/hybridclr_demo",
+    "branch": "codex/assembly-shadow-r01b-h1",
+    "soleParent": "adb6d3e274e9b12b79649598aa7c3df05d70fb76",
+    "baseTree": "ed19fd4b30ac3ed54734cd5c3e02fe0f0629af20",
+    "reviewDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09",
+    "directoryAbsentAtH": true,
+    "documentationAndReviewEvidenceOnly": true,
+    "expectedModifiedPaths": [],
+    "expectedDeletedPaths": [],
+    "expectedRenamedPaths": [],
+    "binaryPublicationAllowed": false,
+    "implementationChangesAllowed": false,
+    "forceUpdateAllowed": false,
+    "requiredExpectedHead": "adb6d3e274e9b12b79649598aa7c3df05d70fb76",
+    "publicationIdentity": "Containing Git commit/tree and external final readback; no self-referential commit pin",
+    "requiredFinalVerification": [
+      "Sole parentH and exact tree",
+      "Exact additive path delta",
+      "Complete file content and Gitblob readback",
+      "Leased nonforce feature ref update",
+      "Fresh four-repository heads"
+    ],
+    "connectorWritePath": {
+      "sameSessionProofReverified": true,
+      "branch": "refs/heads/codex/primary-proposal-acceptance-r01-smoke-20261209-6a96f608",
+      "commit": "16bca49c2caf41f220443d0fb485bbc28456a13f",
+      "tree": "364c260e6fb83c6a9dd2066a9cf67094a141b70d",
+      "newSmokeMutation": false,
+      "cleanupPerformed": false
+    },
+    "expectedAddedPaths": [
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/FINDINGS.json",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/INDEPENDENT_EVIDENCE.json",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/INDEPENDENT_REVIEW.md",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/INTEGRITY_CHECKS.json",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/SOURCE_TRACES.json",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/probes/PROBE_RESULTS.json",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/probes/clock_sequence_probe.c",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/probes/compile.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/probes/compile.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/probes/finish_deadline.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/probes/finish_deadline.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/probes/finish_rollback.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/probes/finish_rollback.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/probes/finish_untracked_high.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/probes/finish_untracked_high.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/probes/monotone_control.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/probes/monotone_control.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/probes/snapshot_rollback.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/probes/snapshot_rollback.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/probes/symbols.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/probes/symbols.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/COMMAND.json",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/RESULT.json",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/runner.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/runner.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/SUMMARY.json",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/backend_declarations_compile.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/backend_declarations_compile.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/backend_pure.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/backend_pure.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/backend_pure_link.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/backend_pure_link.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/backend_symbols.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/backend_symbols.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/backend_test_compile.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/backend_test_compile.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_cleanup_early_kill_5.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_cleanup_early_kill_5.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_cleanup_first_fault_10.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_cleanup_first_fault_10.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_finish_completion_max.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_finish_completion_max.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_finish_completion_zero.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_finish_completion_zero.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_finish_deadline.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_finish_deadline.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_finish_monotone.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_finish_monotone.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_finish_rollback.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_finish_rollback.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_finish_snapshot_deadline.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_finish_snapshot_deadline.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_finish_snapshot_max.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_finish_snapshot_max.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_finish_snapshot_zero.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_finish_snapshot_zero.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_finish_terminal_deadline.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_finish_terminal_deadline.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_finish_terminal_max.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_finish_terminal_max.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_finish_terminal_rollback.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_finish_terminal_rollback.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_finish_terminal_zero.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_finish_terminal_zero.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_finish_untracked_high.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_finish_untracked_high.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_private_deadline.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_private_deadline.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_private_max.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_private_max.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_private_monotone.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_private_monotone.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_private_rollback.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_private_rollback.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_private_zero.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_private_zero.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_retain_deadline.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_retain_deadline.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_retain_max.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_retain_max.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_retain_monotone.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_retain_monotone.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_retain_rollback.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_retain_rollback.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_retain_zero.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_retain_zero.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_cleanup_early_kill_5.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_cleanup_early_kill_5.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_cleanup_first_fault_10.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_cleanup_first_fault_10.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_finish_completion_max.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_finish_completion_max.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_finish_completion_zero.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_finish_completion_zero.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_finish_deadline.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_finish_deadline.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_finish_monotone.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_finish_monotone.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_finish_rollback.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_finish_rollback.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_finish_snapshot_deadline.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_finish_snapshot_deadline.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_finish_snapshot_max.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_finish_snapshot_max.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_finish_snapshot_zero.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_finish_snapshot_zero.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_finish_terminal_deadline.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_finish_terminal_deadline.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_finish_terminal_max.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_finish_terminal_max.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_finish_terminal_rollback.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_finish_terminal_rollback.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_finish_terminal_zero.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_finish_terminal_zero.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_finish_untracked_high.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_finish_untracked_high.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_private_deadline.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_private_deadline.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_private_max.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_private_max.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_private_monotone.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_private_monotone.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_private_rollback.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_private_rollback.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_private_zero.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_private_zero.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_retain_deadline.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_retain_deadline.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_retain_max.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_retain_max.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_retain_monotone.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_retain_monotone.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_retain_rollback.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_retain_rollback.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_retain_zero.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_retain_zero.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_snapshot_guard_deadline.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_snapshot_guard_deadline.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_snapshot_guard_max.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_snapshot_guard_max.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_snapshot_guard_zero.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_snapshot_guard_zero.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_snapshot_monotone.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_snapshot_monotone.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_snapshot_rollback.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_snapshot_rollback.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_snapshot_terminal_deadline.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_snapshot_terminal_deadline.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_snapshot_terminal_late.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_snapshot_terminal_late.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_snapshot_terminal_max.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_snapshot_terminal_max.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_snapshot_terminal_zero.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sanitize_snapshot_terminal_zero.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sequence_compile.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sequence_compile.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sequence_sanitize_compile.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sequence_sanitize_compile.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sequence_sanitize_symbols.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sequence_sanitize_symbols.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sequence_symbols.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_sequence_symbols.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_snapshot_guard_deadline.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_snapshot_guard_deadline.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_snapshot_guard_max.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_snapshot_guard_max.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_snapshot_guard_zero.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_snapshot_guard_zero.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_snapshot_monotone.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_snapshot_monotone.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_snapshot_rollback.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_snapshot_rollback.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_snapshot_terminal_deadline.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_snapshot_terminal_deadline.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_snapshot_terminal_late.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_snapshot_terminal_late.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_snapshot_terminal_max.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_snapshot_terminal_max.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_snapshot_terminal_zero.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/clock_snapshot_terminal_zero.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/compiler.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/compiler.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/core.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/core.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/core_compile.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/core_compile.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/core_sanitize.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/core_sanitize.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/core_sanitize_compile.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/core_sanitize_compile.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/declarations_driver.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/declarations_driver.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/declarations_main.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/declarations_main.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/declarations_observer.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/declarations_observer.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/declarations_private_io.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/declarations_private_io.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/declarations_store.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/declarations_store.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/driver_pure.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/driver_pure.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/driver_pure_compile.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/driver_pure_compile.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/driver_symbols.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/driver_symbols.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/fixture_01.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/fixture_01.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/fixture_02.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/fixture_02.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/fixture_03.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/fixture_03.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/fixture_04.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/fixture_04.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/fixture_05.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/fixture_05.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/fixture_06.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/fixture_06.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/fixture_07.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/fixture_07.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/fixture_08.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/fixture_08.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/fixture_09.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/fixture_09.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/fixture_compile.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/fixture_compile.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/observer.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/observer.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/observer_compile.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/observer_compile.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/observer_sanitize.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/observer_sanitize.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/observer_sanitize_compile.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/observer_sanitize_compile.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/packet_refusal.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/packet_refusal.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/packet_refusal_compile.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/packet_refusal_compile.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/private_io.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/private_io.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/private_io_compile.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/private_io_compile.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/private_io_link.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/private_io_link.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/private_io_sanitize.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/private_io_sanitize.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/private_io_sanitize_compile.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/private_io_sanitize_compile.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/private_io_sanitize_link.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/private_io_sanitize_link.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/request_observation.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/request_observation.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/request_observation_compile.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/request_observation_compile.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/store.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/store.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/store_compile.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/store_compile.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/store_link.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/store_link.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/store_sanitize.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/store_sanitize.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/store_sanitize_compile.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/store_sanitize_compile.stdout.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/store_sanitize_link.stderr.txt",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/replay/source_host/store_sanitize_link.stdout.txt"
+    ],
+    "expectedAddedCount": 266
+  },
+  "artifactPins": [
+    {
+      "path": "FINDINGS.json",
+      "bytes": 4265,
+      "sha256": "b6da7b38b657a8839ce046c3518aba4ca85fa9bde48ed8642a3fa4a0424bf9c2",
+      "gitBlob": "4803ac2c06278a9cd561e789f7dbd73e09f0957e"
+    },
+    {
+      "path": "INDEPENDENT_REVIEW.md",
+      "bytes": 21231,
+      "sha256": "dcbd30b5c96905152440eed3aeddb43dc03160d07f8b05c5b98b2d197fdcf63d",
+      "gitBlob": "a11efe3c51ec14dbc3c7b69a7683ae6acda624cd"
+    },
+    {
+      "path": "INTEGRITY_CHECKS.json",
+      "bytes": 188359,
+      "sha256": "3a32169710498ae85e917c2bf4c1ffb8e9333528e18d88b6942be86616743724",
+      "gitBlob": "dde53e115549b7b7eb9a5a665eaea00dd2d1dfc6"
+    },
+    {
+      "path": "SOURCE_TRACES.json",
+      "bytes": 5591,
+      "sha256": "9c3178b62d55c339bf3ad57d05664b10ea1c231f3b643d533dcd8e8d32b573b6",
+      "gitBlob": "90669b4a9fb59e0659f6039f4d1e437f65f29cba"
+    },
+    {
+      "path": "probes/PROBE_RESULTS.json",
+      "bytes": 6786,
+      "sha256": "c8fcd473e93b108e7710a278428092076312812f3528b5660748f9201b3b0630",
+      "gitBlob": "54c6129cc564a88d084c5745385413d22b22158c"
+    },
+    {
+      "path": "probes/clock_sequence_probe.c",
+      "bytes": 5968,
+      "sha256": "631283715b98d40dba0cc1856d41beb6b68cad70c55fdcdb56e825e237af059f",
+      "gitBlob": "cf8e0010f5d0bba6c6269109940962f83238a399"
+    },
+    {
+      "path": "probes/compile.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "probes/compile.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "probes/finish_deadline.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "probes/finish_deadline.stdout.txt",
+      "bytes": 319,
+      "sha256": "d3da9223a6f46337a702fe65a6d9562f5af795e01d53523017977a184653917e",
+      "gitBlob": "0a9a7a7d05b657836a7de9a94cbf0f1bc6699ade"
+    },
+    {
+      "path": "probes/finish_rollback.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "probes/finish_rollback.stdout.txt",
+      "bytes": 319,
+      "sha256": "df89e807bd409077f0c11f8fb200419d118bc1edb42555c627143e58d954cf60",
+      "gitBlob": "a5e33fd673aa93ac5769fd8a22493e02f9d605f2"
+    },
+    {
+      "path": "probes/finish_untracked_high.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "probes/finish_untracked_high.stdout.txt",
+      "bytes": 325,
+      "sha256": "ae10d7f88794f2b9122576ad59d52d08282b35ffbafae6286212390ff0d9f4e3",
+      "gitBlob": "fc8dc6adfd8b17cfcd31c3092bbf160195afd6be"
+    },
+    {
+      "path": "probes/monotone_control.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "probes/monotone_control.stdout.txt",
+      "bytes": 321,
+      "sha256": "44465b117eff4365148bb4e420d1046512d32359862cd91474b797c8828bd7c2",
+      "gitBlob": "4858aa32e67c1c38465cb60200d097e67a673832"
+    },
+    {
+      "path": "probes/snapshot_rollback.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "probes/snapshot_rollback.stdout.txt",
+      "bytes": 333,
+      "sha256": "0beaa45c571f7a746b2479d2aaae6237550868299c992efdb2a5be74871a5c73",
+      "gitBlob": "9456b27d399efdf25aae3747126bc45043fc1e68"
+    },
+    {
+      "path": "probes/symbols.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "probes/symbols.stdout.txt",
+      "bytes": 2486,
+      "sha256": "4e809d4501b610571651bcf675c66fc7ae16a4eb3ec7a8749f4702e424e09379",
+      "gitBlob": "e33f437d3f157562350f6f3b525fe081673a70e3"
+    },
+    {
+      "path": "replay/COMMAND.json",
+      "bytes": 12101,
+      "sha256": "48563c491e99a15d6832516dfd663efc9707613e0897907966b5638e0f31a829",
+      "gitBlob": "b6f04d32292fef4a0d6337d4f4bb5ef9e73bd6f8"
+    },
+    {
+      "path": "replay/RESULT.json",
+      "bytes": 11647,
+      "sha256": "e3eb8d3dcfb6ad8a7d005d30d32d20bf3eb960e93714e82ee33ad6ab88698b32",
+      "gitBlob": "50ede623772cd814aa0a128b15ba859eb1eeb5f4"
+    },
+    {
+      "path": "replay/runner.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/runner.stdout.txt",
+      "bytes": 132,
+      "sha256": "abedc011b0054bd4e0f2f35d7fb395dcc83576df00e7cce8f3dee77753f7fd12",
+      "gitBlob": "25dd9c51f2c90d9276c9986f19d51f7d035ac991"
+    },
+    {
+      "path": "replay/source_host/SUMMARY.json",
+      "bytes": 93991,
+      "sha256": "34990f50692182a5855d761f15e5a967402be2415b8e5de8346377982d7da6b6",
+      "gitBlob": "dc4708fb6597232cd5ee02e14e7e6bfb4461bb90"
+    },
+    {
+      "path": "replay/source_host/backend_declarations_compile.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/backend_declarations_compile.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/backend_pure.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/backend_pure.stdout.txt",
+      "bytes": 68,
+      "sha256": "843a89aa44cc0edf66bd7080a0803786aa5b322f6d65a3686e09eaf2acc8df71",
+      "gitBlob": "90530b87814ea62d84ace789e8e3959effc8613b"
+    },
+    {
+      "path": "replay/source_host/backend_pure_link.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/backend_pure_link.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/backend_symbols.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/backend_symbols.stdout.txt",
+      "bytes": 1679,
+      "sha256": "7992395fd08cfe842d87b1e291a92d456f93bdb363a14b7142b960b93dc39dd6",
+      "gitBlob": "5e55f0badac7d012e0f3ef057387fdd804439db8"
+    },
+    {
+      "path": "replay/source_host/backend_test_compile.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/backend_test_compile.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_cleanup_early_kill_5.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_cleanup_early_kill_5.stdout.txt",
+      "bytes": 918,
+      "sha256": "2564d59431f09fc40e8644b9aff0cb0e6c82147c9065345d1e788b45373da475",
+      "gitBlob": "6714121e53bb4d3b7f9b56d3b2c8291517b39188"
+    },
+    {
+      "path": "replay/source_host/clock_cleanup_first_fault_10.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_cleanup_first_fault_10.stdout.txt",
+      "bytes": 920,
+      "sha256": "714401af1f2441cd37f6410a051b25c2f6e1dad3489ccc17e52b345a0bd2eb46",
+      "gitBlob": "5954635ae3a9387241c29923c318d6d662d6a172"
+    },
+    {
+      "path": "replay/source_host/clock_finish_completion_max.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_finish_completion_max.stdout.txt",
+      "bytes": 845,
+      "sha256": "452a71de629d3a132cf6a807bc7f8c3d832e6ece8ec0c296acfb8874e1769789",
+      "gitBlob": "9ab478edccd468938e4694d716ad44afb5290f35"
+    },
+    {
+      "path": "replay/source_host/clock_finish_completion_zero.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_finish_completion_zero.stdout.txt",
+      "bytes": 808,
+      "sha256": "f55864958343807fa80ad95bcb4bf6c9a7e80f8b9ee53f2aa5d3ce281b6df623",
+      "gitBlob": "4c145e36275214cbaffb4fc644b918b0c9f2a1dc"
+    },
+    {
+      "path": "replay/source_host/clock_finish_deadline.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_finish_deadline.stdout.txt",
+      "bytes": 849,
+      "sha256": "b1e76f1db0473783499727876d79ace44cc3f47476adae1ab577da35d473eb58",
+      "gitBlob": "450cc32b97f1aeb38f7a14374ff6cda4a6673a30"
+    },
+    {
+      "path": "replay/source_host/clock_finish_monotone.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_finish_monotone.stdout.txt",
+      "bytes": 714,
+      "sha256": "5c3991852e4f7a6e48dc0e44ce728e8b81ddc62b42a2ea02edd8911ead2a98da",
+      "gitBlob": "4e18aa8395946c5cf453aa96e3d211911b040280"
+    },
+    {
+      "path": "replay/source_host/clock_finish_rollback.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_finish_rollback.stdout.txt",
+      "bytes": 823,
+      "sha256": "5834b9f2c45815a39ce935d5ce76611420d4cffae463838c23d1da67228fc7ae",
+      "gitBlob": "37442abca38ff206f693fb861364f5d7d1d16089"
+    },
+    {
+      "path": "replay/source_host/clock_finish_snapshot_deadline.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_finish_snapshot_deadline.stdout.txt",
+      "bytes": 869,
+      "sha256": "0bd846e53ac27819dcc9d9fc8f51d3d6bd11a5a4bce256b3301c8c8560e22f7e",
+      "gitBlob": "af20eae7da28c8b035dbc18eaf3b4ed5ceb185a1"
+    },
+    {
+      "path": "replay/source_host/clock_finish_snapshot_max.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_finish_snapshot_max.stdout.txt",
+      "bytes": 856,
+      "sha256": "d28643bf71a7b2c9dcfc8dfe079fcd3ee823ac82fed4a5c33309bd7feb9ee992",
+      "gitBlob": "aa2226bd7e4722e604a940f34193640131e6414a"
+    },
+    {
+      "path": "replay/source_host/clock_finish_snapshot_zero.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_finish_snapshot_zero.stdout.txt",
+      "bytes": 819,
+      "sha256": "e7e00bde3c38f3aee1d6686504c3b34c38d3e2a03832c18677f4fd42aacd4e86",
+      "gitBlob": "56f8cff0dc9180a20932bed09ee84fe21989c4a4"
+    },
+    {
+      "path": "replay/source_host/clock_finish_terminal_deadline.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_finish_terminal_deadline.stdout.txt",
+      "bytes": 869,
+      "sha256": "3ba52557f31a0f702427563c5ebff2b0d86a140b056f3a1de06a35b6be22c3bf",
+      "gitBlob": "3ca840469706d77e4d2f2115dacf7bc5ecdd4601"
+    },
+    {
+      "path": "replay/source_host/clock_finish_terminal_max.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_finish_terminal_max.stdout.txt",
+      "bytes": 880,
+      "sha256": "e66073026499563213d15a266e4dbbc23cd0506037662e271865063bea2b9151",
+      "gitBlob": "9ab69010cd12d2b645b52991834c15673820ca8e"
+    },
+    {
+      "path": "replay/source_host/clock_finish_terminal_rollback.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_finish_terminal_rollback.stdout.txt",
+      "bytes": 869,
+      "sha256": "7023b01e3a7f250a090f5f671e2dc8eaf7c37fd3215e8eda4388ccf6f5ee93f2",
+      "gitBlob": "ba91de2f345ab8b2b06e05ff0398f82dc2b28f4e"
+    },
+    {
+      "path": "replay/source_host/clock_finish_terminal_zero.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_finish_terminal_zero.stdout.txt",
+      "bytes": 843,
+      "sha256": "9ed10cd325e4b3e5f4dbd60e5009fcfec36c37ab3a41fbbbd58b07bbc9938827",
+      "gitBlob": "4b7bf1a7e4d24215c2984b14a2d2a524ac51a1e3"
+    },
+    {
+      "path": "replay/source_host/clock_finish_untracked_high.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_finish_untracked_high.stdout.txt",
+      "bytes": 842,
+      "sha256": "2900027b18e869666470f7a86342607cf4ba141c9ef36ce6d6055e836f145fd3",
+      "gitBlob": "ac1bec341ac457e94fa4ae35c6fb515564997c10"
+    },
+    {
+      "path": "replay/source_host/clock_private_deadline.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_private_deadline.stdout.txt",
+      "bytes": 709,
+      "sha256": "d1a8fd58a39873616e42647e64d967287714f20b495ec5a9f30d84c63ee70403",
+      "gitBlob": "f6e086157d5ffd13ae92dbea78711aadc48f46f5"
+    },
+    {
+      "path": "replay/source_host/clock_private_max.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_private_max.stdout.txt",
+      "bytes": 721,
+      "sha256": "d877a39988d00abd2161b74b7d6d85b19b28f657829fd25a868f2edb84c7c1cf",
+      "gitBlob": "5744472bb5e18d06279e5ff20d955647e540046a"
+    },
+    {
+      "path": "replay/source_host/clock_private_monotone.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_private_monotone.stdout.txt",
+      "bytes": 639,
+      "sha256": "0fb462941f97a73e9a750c1dfc1d58ac6953c2c28669165a5fcafe10371be953",
+      "gitBlob": "67aafec30ea7a97f634bb383a2f4cb8649036bc6"
+    },
+    {
+      "path": "replay/source_host/clock_private_rollback.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_private_rollback.stdout.txt",
+      "bytes": 710,
+      "sha256": "480f1334a6156a1c9e994fc542f08aafe91b9edbf987a347bc71fc84a196e12f",
+      "gitBlob": "eba9f228e6275cf03eeea17cc09e3faf7ffcc85e"
+    },
+    {
+      "path": "replay/source_host/clock_private_zero.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_private_zero.stdout.txt",
+      "bytes": 684,
+      "sha256": "a19257e2d155a628504e52d6824c211a1905d298f12a4c2592f08b03d3916ddc",
+      "gitBlob": "c8cd1025e81379975910108a668dcc3f356fc870"
+    },
+    {
+      "path": "replay/source_host/clock_retain_deadline.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_retain_deadline.stdout.txt",
+      "bytes": 760,
+      "sha256": "1c81761c525de913e32e7e7478e0b4b403e6f5f52ce30e30573751fde14fbaa2",
+      "gitBlob": "aab5a533c549a71898a747bc51f220b4701aee5b"
+    },
+    {
+      "path": "replay/source_host/clock_retain_max.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_retain_max.stdout.txt",
+      "bytes": 771,
+      "sha256": "f19c9e70b5da27ed15efb036264984f2387c6216b73091bc8d42fe4dc5cc87b1",
+      "gitBlob": "4dcc4439437e089c85cc4f398d2b79f223beebd7"
+    },
+    {
+      "path": "replay/source_host/clock_retain_monotone.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_retain_monotone.stdout.txt",
+      "bytes": 664,
+      "sha256": "288a4967642fd2bb6a2c209d0afb8c342824c0b72804e2c3c7f14e3cac4f4110",
+      "gitBlob": "2efe7c5f1e835c6e83b4a26a9ad4675cb34e5283"
+    },
+    {
+      "path": "replay/source_host/clock_retain_rollback.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_retain_rollback.stdout.txt",
+      "bytes": 760,
+      "sha256": "dde995f936cd30d64af688194cb1ad1542fe0f022b677d25beab416552f642f0",
+      "gitBlob": "7d4eb432e06e920d7b91f666a316f914c0c84eeb"
+    },
+    {
+      "path": "replay/source_host/clock_retain_zero.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_retain_zero.stdout.txt",
+      "bytes": 734,
+      "sha256": "764ab7145c93df4b2de4b452c38d843a6f95fec1172387144c837a2e9fe365c9",
+      "gitBlob": "795ecdff5eebdb35756b0227553afa71f45ee421"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_cleanup_early_kill_5.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_cleanup_early_kill_5.stdout.txt",
+      "bytes": 918,
+      "sha256": "2564d59431f09fc40e8644b9aff0cb0e6c82147c9065345d1e788b45373da475",
+      "gitBlob": "6714121e53bb4d3b7f9b56d3b2c8291517b39188"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_cleanup_first_fault_10.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_cleanup_first_fault_10.stdout.txt",
+      "bytes": 920,
+      "sha256": "714401af1f2441cd37f6410a051b25c2f6e1dad3489ccc17e52b345a0bd2eb46",
+      "gitBlob": "5954635ae3a9387241c29923c318d6d662d6a172"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_finish_completion_max.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_finish_completion_max.stdout.txt",
+      "bytes": 845,
+      "sha256": "452a71de629d3a132cf6a807bc7f8c3d832e6ece8ec0c296acfb8874e1769789",
+      "gitBlob": "9ab478edccd468938e4694d716ad44afb5290f35"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_finish_completion_zero.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_finish_completion_zero.stdout.txt",
+      "bytes": 808,
+      "sha256": "f55864958343807fa80ad95bcb4bf6c9a7e80f8b9ee53f2aa5d3ce281b6df623",
+      "gitBlob": "4c145e36275214cbaffb4fc644b918b0c9f2a1dc"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_finish_deadline.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_finish_deadline.stdout.txt",
+      "bytes": 849,
+      "sha256": "b1e76f1db0473783499727876d79ace44cc3f47476adae1ab577da35d473eb58",
+      "gitBlob": "450cc32b97f1aeb38f7a14374ff6cda4a6673a30"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_finish_monotone.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_finish_monotone.stdout.txt",
+      "bytes": 714,
+      "sha256": "5c3991852e4f7a6e48dc0e44ce728e8b81ddc62b42a2ea02edd8911ead2a98da",
+      "gitBlob": "4e18aa8395946c5cf453aa96e3d211911b040280"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_finish_rollback.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_finish_rollback.stdout.txt",
+      "bytes": 823,
+      "sha256": "5834b9f2c45815a39ce935d5ce76611420d4cffae463838c23d1da67228fc7ae",
+      "gitBlob": "37442abca38ff206f693fb861364f5d7d1d16089"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_finish_snapshot_deadline.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_finish_snapshot_deadline.stdout.txt",
+      "bytes": 869,
+      "sha256": "0bd846e53ac27819dcc9d9fc8f51d3d6bd11a5a4bce256b3301c8c8560e22f7e",
+      "gitBlob": "af20eae7da28c8b035dbc18eaf3b4ed5ceb185a1"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_finish_snapshot_max.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_finish_snapshot_max.stdout.txt",
+      "bytes": 856,
+      "sha256": "d28643bf71a7b2c9dcfc8dfe079fcd3ee823ac82fed4a5c33309bd7feb9ee992",
+      "gitBlob": "aa2226bd7e4722e604a940f34193640131e6414a"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_finish_snapshot_zero.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_finish_snapshot_zero.stdout.txt",
+      "bytes": 819,
+      "sha256": "e7e00bde3c38f3aee1d6686504c3b34c38d3e2a03832c18677f4fd42aacd4e86",
+      "gitBlob": "56f8cff0dc9180a20932bed09ee84fe21989c4a4"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_finish_terminal_deadline.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_finish_terminal_deadline.stdout.txt",
+      "bytes": 869,
+      "sha256": "3ba52557f31a0f702427563c5ebff2b0d86a140b056f3a1de06a35b6be22c3bf",
+      "gitBlob": "3ca840469706d77e4d2f2115dacf7bc5ecdd4601"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_finish_terminal_max.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_finish_terminal_max.stdout.txt",
+      "bytes": 880,
+      "sha256": "e66073026499563213d15a266e4dbbc23cd0506037662e271865063bea2b9151",
+      "gitBlob": "9ab69010cd12d2b645b52991834c15673820ca8e"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_finish_terminal_rollback.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_finish_terminal_rollback.stdout.txt",
+      "bytes": 869,
+      "sha256": "7023b01e3a7f250a090f5f671e2dc8eaf7c37fd3215e8eda4388ccf6f5ee93f2",
+      "gitBlob": "ba91de2f345ab8b2b06e05ff0398f82dc2b28f4e"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_finish_terminal_zero.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_finish_terminal_zero.stdout.txt",
+      "bytes": 843,
+      "sha256": "9ed10cd325e4b3e5f4dbd60e5009fcfec36c37ab3a41fbbbd58b07bbc9938827",
+      "gitBlob": "4b7bf1a7e4d24215c2984b14a2d2a524ac51a1e3"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_finish_untracked_high.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_finish_untracked_high.stdout.txt",
+      "bytes": 842,
+      "sha256": "2900027b18e869666470f7a86342607cf4ba141c9ef36ce6d6055e836f145fd3",
+      "gitBlob": "ac1bec341ac457e94fa4ae35c6fb515564997c10"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_private_deadline.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_private_deadline.stdout.txt",
+      "bytes": 709,
+      "sha256": "d1a8fd58a39873616e42647e64d967287714f20b495ec5a9f30d84c63ee70403",
+      "gitBlob": "f6e086157d5ffd13ae92dbea78711aadc48f46f5"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_private_max.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_private_max.stdout.txt",
+      "bytes": 721,
+      "sha256": "d877a39988d00abd2161b74b7d6d85b19b28f657829fd25a868f2edb84c7c1cf",
+      "gitBlob": "5744472bb5e18d06279e5ff20d955647e540046a"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_private_monotone.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_private_monotone.stdout.txt",
+      "bytes": 639,
+      "sha256": "0fb462941f97a73e9a750c1dfc1d58ac6953c2c28669165a5fcafe10371be953",
+      "gitBlob": "67aafec30ea7a97f634bb383a2f4cb8649036bc6"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_private_rollback.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_private_rollback.stdout.txt",
+      "bytes": 710,
+      "sha256": "480f1334a6156a1c9e994fc542f08aafe91b9edbf987a347bc71fc84a196e12f",
+      "gitBlob": "eba9f228e6275cf03eeea17cc09e3faf7ffcc85e"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_private_zero.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_private_zero.stdout.txt",
+      "bytes": 684,
+      "sha256": "a19257e2d155a628504e52d6824c211a1905d298f12a4c2592f08b03d3916ddc",
+      "gitBlob": "c8cd1025e81379975910108a668dcc3f356fc870"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_retain_deadline.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_retain_deadline.stdout.txt",
+      "bytes": 760,
+      "sha256": "1c81761c525de913e32e7e7478e0b4b403e6f5f52ce30e30573751fde14fbaa2",
+      "gitBlob": "aab5a533c549a71898a747bc51f220b4701aee5b"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_retain_max.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_retain_max.stdout.txt",
+      "bytes": 771,
+      "sha256": "f19c9e70b5da27ed15efb036264984f2387c6216b73091bc8d42fe4dc5cc87b1",
+      "gitBlob": "4dcc4439437e089c85cc4f398d2b79f223beebd7"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_retain_monotone.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_retain_monotone.stdout.txt",
+      "bytes": 664,
+      "sha256": "288a4967642fd2bb6a2c209d0afb8c342824c0b72804e2c3c7f14e3cac4f4110",
+      "gitBlob": "2efe7c5f1e835c6e83b4a26a9ad4675cb34e5283"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_retain_rollback.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_retain_rollback.stdout.txt",
+      "bytes": 760,
+      "sha256": "dde995f936cd30d64af688194cb1ad1542fe0f022b677d25beab416552f642f0",
+      "gitBlob": "7d4eb432e06e920d7b91f666a316f914c0c84eeb"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_retain_zero.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_retain_zero.stdout.txt",
+      "bytes": 734,
+      "sha256": "764ab7145c93df4b2de4b452c38d843a6f95fec1172387144c837a2e9fe365c9",
+      "gitBlob": "795ecdff5eebdb35756b0227553afa71f45ee421"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_snapshot_guard_deadline.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_snapshot_guard_deadline.stdout.txt",
+      "bytes": 842,
+      "sha256": "45d0cfa2820afb2d4658b944dcb3cecaee8a2689ec4d279b6991c02200afa33d",
+      "gitBlob": "9df697f8f64673d5cbf7c3ca124ff67632e593be"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_snapshot_guard_max.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_snapshot_guard_max.stdout.txt",
+      "bytes": 830,
+      "sha256": "819945cc0bacb943f54da628d48dae84821ac91e8f87a8e9ac9a34e7b6c762db",
+      "gitBlob": "380e2fac84c6e14d561af9e9ca6f70f5685bb54b"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_snapshot_guard_zero.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_snapshot_guard_zero.stdout.txt",
+      "bytes": 793,
+      "sha256": "113b7eb14972a2da8747b7c4ad0ed19fbf9e64ee43aa9d14003ebf1b2e1f87b8",
+      "gitBlob": "1986382976c548cb0ddba5246dae9570eca814dd"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_snapshot_monotone.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_snapshot_monotone.stdout.txt",
+      "bytes": 690,
+      "sha256": "9394801461da85c4d922e4ca4d0cf169ade8adc01a11528c6fbb3a0faf63673f",
+      "gitBlob": "2b176df06a4ce55c616c20fbae87a04db108cab3"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_snapshot_rollback.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_snapshot_rollback.stdout.txt",
+      "bytes": 837,
+      "sha256": "45922de8755ef78dd8ba6392e79bf29f320c4574a52f64274adc8ea9cf10f515",
+      "gitBlob": "c353ae1245fee06a1d1bbb71be586c07ae0db297"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_snapshot_terminal_deadline.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_snapshot_terminal_deadline.stdout.txt",
+      "bytes": 846,
+      "sha256": "8568326db3e9dd022d0e5db6c4d041aad2a901b26aa4b43f1cf5d4bb28fa77a3",
+      "gitBlob": "e3ec7bdfad8421d834ef101d8a5b2c8f8bf4f9fb"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_snapshot_terminal_late.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_snapshot_terminal_late.stdout.txt",
+      "bytes": 842,
+      "sha256": "4b41a667ac8c6320ad4116b54346434799c0b391bc5da2aa207ae6fcbfe0f3c8",
+      "gitBlob": "4ba616f2b0a32afdad3652694d8e7cb6fde9f7e0"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_snapshot_terminal_max.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_snapshot_terminal_max.stdout.txt",
+      "bytes": 857,
+      "sha256": "8689fe5e8beff265db75c6e3fc87ca169003980f5f8c389020adb759dbb1c51a",
+      "gitBlob": "84f0430d91a5864cc9ec7d691820511b08a02a30"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_snapshot_terminal_zero.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sanitize_snapshot_terminal_zero.stdout.txt",
+      "bytes": 820,
+      "sha256": "17ed06b35f1afb528a95e3e481850c34e11de034b55a9e070640081f77970d58",
+      "gitBlob": "bc4876f653b97a986ff233aabc57726da6ecd890"
+    },
+    {
+      "path": "replay/source_host/clock_sequence_compile.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sequence_compile.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sequence_sanitize_compile.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sequence_sanitize_compile.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sequence_sanitize_symbols.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sequence_sanitize_symbols.stdout.txt",
+      "bytes": 5888,
+      "sha256": "5dd689e0eee5a694b5bc2f5a9686d54830f4b6fb5caa8def49fed9b4095c6937",
+      "gitBlob": "9fcb5e98e367a90a043e74b87c3994867a5be9c7"
+    },
+    {
+      "path": "replay/source_host/clock_sequence_symbols.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_sequence_symbols.stdout.txt",
+      "bytes": 3693,
+      "sha256": "45b5eed1763d1a3397bc50ce0abd04300bed145ed228522810dd2cefe2d0d3e7",
+      "gitBlob": "41731497c02b7ff322699c95ae1d4818fa9bb521"
+    },
+    {
+      "path": "replay/source_host/clock_snapshot_guard_deadline.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_snapshot_guard_deadline.stdout.txt",
+      "bytes": 842,
+      "sha256": "45d0cfa2820afb2d4658b944dcb3cecaee8a2689ec4d279b6991c02200afa33d",
+      "gitBlob": "9df697f8f64673d5cbf7c3ca124ff67632e593be"
+    },
+    {
+      "path": "replay/source_host/clock_snapshot_guard_max.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_snapshot_guard_max.stdout.txt",
+      "bytes": 830,
+      "sha256": "819945cc0bacb943f54da628d48dae84821ac91e8f87a8e9ac9a34e7b6c762db",
+      "gitBlob": "380e2fac84c6e14d561af9e9ca6f70f5685bb54b"
+    },
+    {
+      "path": "replay/source_host/clock_snapshot_guard_zero.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_snapshot_guard_zero.stdout.txt",
+      "bytes": 793,
+      "sha256": "113b7eb14972a2da8747b7c4ad0ed19fbf9e64ee43aa9d14003ebf1b2e1f87b8",
+      "gitBlob": "1986382976c548cb0ddba5246dae9570eca814dd"
+    },
+    {
+      "path": "replay/source_host/clock_snapshot_monotone.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_snapshot_monotone.stdout.txt",
+      "bytes": 690,
+      "sha256": "9394801461da85c4d922e4ca4d0cf169ade8adc01a11528c6fbb3a0faf63673f",
+      "gitBlob": "2b176df06a4ce55c616c20fbae87a04db108cab3"
+    },
+    {
+      "path": "replay/source_host/clock_snapshot_rollback.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_snapshot_rollback.stdout.txt",
+      "bytes": 837,
+      "sha256": "45922de8755ef78dd8ba6392e79bf29f320c4574a52f64274adc8ea9cf10f515",
+      "gitBlob": "c353ae1245fee06a1d1bbb71be586c07ae0db297"
+    },
+    {
+      "path": "replay/source_host/clock_snapshot_terminal_deadline.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_snapshot_terminal_deadline.stdout.txt",
+      "bytes": 846,
+      "sha256": "8568326db3e9dd022d0e5db6c4d041aad2a901b26aa4b43f1cf5d4bb28fa77a3",
+      "gitBlob": "e3ec7bdfad8421d834ef101d8a5b2c8f8bf4f9fb"
+    },
+    {
+      "path": "replay/source_host/clock_snapshot_terminal_late.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_snapshot_terminal_late.stdout.txt",
+      "bytes": 842,
+      "sha256": "4b41a667ac8c6320ad4116b54346434799c0b391bc5da2aa207ae6fcbfe0f3c8",
+      "gitBlob": "4ba616f2b0a32afdad3652694d8e7cb6fde9f7e0"
+    },
+    {
+      "path": "replay/source_host/clock_snapshot_terminal_max.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_snapshot_terminal_max.stdout.txt",
+      "bytes": 857,
+      "sha256": "8689fe5e8beff265db75c6e3fc87ca169003980f5f8c389020adb759dbb1c51a",
+      "gitBlob": "84f0430d91a5864cc9ec7d691820511b08a02a30"
+    },
+    {
+      "path": "replay/source_host/clock_snapshot_terminal_zero.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/clock_snapshot_terminal_zero.stdout.txt",
+      "bytes": 820,
+      "sha256": "17ed06b35f1afb528a95e3e481850c34e11de034b55a9e070640081f77970d58",
+      "gitBlob": "bc4876f653b97a986ff233aabc57726da6ecd890"
+    },
+    {
+      "path": "replay/source_host/compiler.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/compiler.stdout.txt",
+      "bytes": 231,
+      "sha256": "78fc11ae2c3ff7c235eb18ed90989d18f6cc864fb27027f839368cd0888deebc",
+      "gitBlob": "78d46100912b338cf65718f4a608145ceb807e04"
+    },
+    {
+      "path": "replay/source_host/core.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/core.stdout.txt",
+      "bytes": 1016,
+      "sha256": "dbfa81645b327fdfdd36a77adeff4b39dd1280f324839baee58a8983be86add0",
+      "gitBlob": "434519face4d9ee9d2ecbf287086b42b11ac2ef1"
+    },
+    {
+      "path": "replay/source_host/core_compile.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/core_compile.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/core_sanitize.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/core_sanitize.stdout.txt",
+      "bytes": 1016,
+      "sha256": "dbfa81645b327fdfdd36a77adeff4b39dd1280f324839baee58a8983be86add0",
+      "gitBlob": "434519face4d9ee9d2ecbf287086b42b11ac2ef1"
+    },
+    {
+      "path": "replay/source_host/core_sanitize_compile.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/core_sanitize_compile.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/declarations_driver.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/declarations_driver.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/declarations_main.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/declarations_main.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/declarations_observer.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/declarations_observer.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/declarations_private_io.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/declarations_private_io.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/declarations_store.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/declarations_store.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/driver_pure.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/driver_pure.stdout.txt",
+      "bytes": 77,
+      "sha256": "84c5ec3fb3f61705e3514ab59f57e90b7822ee160acefd4e91dd3907a2b99f09",
+      "gitBlob": "4bcb74b97cd7fa6e3348dd7d4e61e622b3b31a21"
+    },
+    {
+      "path": "replay/source_host/driver_pure_compile.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/driver_pure_compile.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/driver_symbols.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/driver_symbols.stdout.txt",
+      "bytes": 455,
+      "sha256": "0a90742001b3b170ea91c547a4bcf519e936bca6168b54effb2d29963b3d2502",
+      "gitBlob": "df7c36513958ec00a5e530d98dc7d4bcc4c5c1d7"
+    },
+    {
+      "path": "replay/source_host/fixture_01.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/fixture_01.stdout.txt",
+      "bytes": 102,
+      "sha256": "1b882d5b9b386a978e3244dbdf0fe6151f5a7d19b01104cf8674c4db8f9c2d8f",
+      "gitBlob": "2c19509c500d8bb6e0ec034b05e6cecf162e6772"
+    },
+    {
+      "path": "replay/source_host/fixture_02.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/fixture_02.stdout.txt",
+      "bytes": 102,
+      "sha256": "1b882d5b9b386a978e3244dbdf0fe6151f5a7d19b01104cf8674c4db8f9c2d8f",
+      "gitBlob": "2c19509c500d8bb6e0ec034b05e6cecf162e6772"
+    },
+    {
+      "path": "replay/source_host/fixture_03.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/fixture_03.stdout.txt",
+      "bytes": 102,
+      "sha256": "1b882d5b9b386a978e3244dbdf0fe6151f5a7d19b01104cf8674c4db8f9c2d8f",
+      "gitBlob": "2c19509c500d8bb6e0ec034b05e6cecf162e6772"
+    },
+    {
+      "path": "replay/source_host/fixture_04.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/fixture_04.stdout.txt",
+      "bytes": 32768,
+      "sha256": "a38480058050fe956d330b3cd12b2c930354a155a7f4dc78b0f79887fea1e3d2",
+      "gitBlob": "7c6fbe04200807f177b506fe654a9d76b3f561f0"
+    },
+    {
+      "path": "replay/source_host/fixture_05.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/fixture_05.stdout.txt",
+      "bytes": 32769,
+      "sha256": "4452115f81101e29d569d62a0bdf185948782f77b080e7c73b1f91b61120a335",
+      "gitBlob": "ce857c5eb2f81708823e5d9620a533ed482954c4"
+    },
+    {
+      "path": "replay/source_host/fixture_06.stderr.txt",
+      "bytes": 1,
+      "sha256": "4b68ab3847feda7d6c62c1fbcbeebfa35eab7351ed5e78f4ddadea5df64b8015",
+      "gitBlob": "500c0709ca24338426091ca19777e13a1920ebdf"
+    },
+    {
+      "path": "replay/source_host/fixture_06.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/fixture_07.stderr.txt",
+      "bytes": 4096,
+      "sha256": "d349a508c76fad12956a99adc3346b607f2309a4e6f546872d04345ba781088c",
+      "gitBlob": "2b8a455a1e323a87482fe10ad81ed0c8095df367"
+    },
+    {
+      "path": "replay/source_host/fixture_07.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/fixture_08.stderr.txt",
+      "bytes": 4097,
+      "sha256": "03f4b20f81b15377d1263743a4475a267ddbab149fba94d4252200bc741b7ab3",
+      "gitBlob": "1a60fd03cda0aa5f3552d937a611b6aeb1921216"
+    },
+    {
+      "path": "replay/source_host/fixture_08.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/fixture_09.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/fixture_09.stdout.txt",
+      "bytes": 102,
+      "sha256": "1b882d5b9b386a978e3244dbdf0fe6151f5a7d19b01104cf8674c4db8f9c2d8f",
+      "gitBlob": "2c19509c500d8bb6e0ec034b05e6cecf162e6772"
+    },
+    {
+      "path": "replay/source_host/fixture_compile.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/fixture_compile.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/observer.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/observer.stdout.txt",
+      "bytes": 80,
+      "sha256": "b7c69649a4380ac932f34f5cffbd7a4bf71ecb5cee4a56b943b3c430776d6474",
+      "gitBlob": "76f90e2dfd64a423950fc882e448605625a8550d"
+    },
+    {
+      "path": "replay/source_host/observer_compile.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/observer_compile.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/observer_sanitize.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/observer_sanitize.stdout.txt",
+      "bytes": 80,
+      "sha256": "b7c69649a4380ac932f34f5cffbd7a4bf71ecb5cee4a56b943b3c430776d6474",
+      "gitBlob": "76f90e2dfd64a423950fc882e448605625a8550d"
+    },
+    {
+      "path": "replay/source_host/observer_sanitize_compile.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/observer_sanitize_compile.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/packet_refusal.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/packet_refusal.stdout.txt",
+      "bytes": 78,
+      "sha256": "a23bc6a484be14458da4789564c797fc419445b279d580b632c5622e0d4632a6",
+      "gitBlob": "164e6f01ff8fd56320b649fec73c4247627fb00a"
+    },
+    {
+      "path": "replay/source_host/packet_refusal_compile.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/packet_refusal_compile.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/private_io.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/private_io.stdout.txt",
+      "bytes": 144,
+      "sha256": "a1fbbf8541b9d99b7ed2f54a2249d8d56dee30a94717fa1e2aa3094e67a69906",
+      "gitBlob": "be0762a1e59c40f697ce98bcc2642ea453a5abf8"
+    },
+    {
+      "path": "replay/source_host/private_io_compile.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/private_io_compile.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/private_io_link.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/private_io_link.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/private_io_sanitize.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/private_io_sanitize.stdout.txt",
+      "bytes": 144,
+      "sha256": "a1fbbf8541b9d99b7ed2f54a2249d8d56dee30a94717fa1e2aa3094e67a69906",
+      "gitBlob": "be0762a1e59c40f697ce98bcc2642ea453a5abf8"
+    },
+    {
+      "path": "replay/source_host/private_io_sanitize_compile.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/private_io_sanitize_compile.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/private_io_sanitize_link.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/private_io_sanitize_link.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/request_observation.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/request_observation.stdout.txt",
+      "bytes": 102,
+      "sha256": "27853aff4fc15f8067b9ee83955aff3fad6a490772c9757c69167831561b1d27",
+      "gitBlob": "d11fba6595ff47e4ea9d3a8947f3e9d20e11fea1"
+    },
+    {
+      "path": "replay/source_host/request_observation_compile.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/request_observation_compile.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/store.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/store.stdout.txt",
+      "bytes": 113,
+      "sha256": "862342a4ed026220e39059df5b3d45a8810d2b825489cef0af6ffab5bbe4b609",
+      "gitBlob": "c9454f4f7c8a3f3148547370df88ad25ca4c8d34"
+    },
+    {
+      "path": "replay/source_host/store_compile.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/store_compile.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/store_link.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/store_link.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/store_sanitize.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/store_sanitize.stdout.txt",
+      "bytes": 113,
+      "sha256": "862342a4ed026220e39059df5b3d45a8810d2b825489cef0af6ffab5bbe4b609",
+      "gitBlob": "c9454f4f7c8a3f3148547370df88ad25ca4c8d34"
+    },
+    {
+      "path": "replay/source_host/store_sanitize_compile.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/store_sanitize_compile.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/store_sanitize_link.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "replay/source_host/store_sanitize_link.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    }
+  ],
+  "selfPinRule": "This JSON excludes its own artifact pin; containing Git tree and external final readback bind every file.",
+  "repositoryBootstrap": [
+    {
+      "repository": "night-outlook/hybridclr_demo",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "commit": "adb6d3e274e9b12b79649598aa7c3df05d70fb76",
+      "remoteVerified": true,
+      "identityMatched": true,
+      "connectorRead": true,
+      "connectorPush": true,
+      "referenceMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo",
+      "MacPathInspectedOrSynchronized": false
+    },
+    {
+      "repository": "night-outlook/hybridclr",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "commit": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+      "remoteVerified": true,
+      "identityMatched": true,
+      "connectorRead": true,
+      "connectorPush": true,
+      "referenceMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr",
+      "MacPathInspectedOrSynchronized": false
+    },
+    {
+      "repository": "night-outlook/hybridclr_unity",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "commit": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "remoteVerified": true,
+      "identityMatched": true,
+      "connectorRead": true,
+      "connectorPush": true,
+      "referenceMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity",
+      "MacPathInspectedOrSynchronized": false
+    },
+    {
+      "repository": "night-outlook/il2cpp_plus",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "commit": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+      "remoteVerified": true,
+      "identityMatched": true,
+      "connectorRead": true,
+      "connectorPush": true,
+      "referenceMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus",
+      "MacPathInspectedOrSynchronized": false
+    }
+  ],
+  "repositoryHeadsImmediatelyBeforePublication": [
+    {
+      "repository": "night-outlook/hybridclr_demo",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "commit": "adb6d3e274e9b12b79649598aa7c3df05d70fb76",
+      "remoteVerified": true
+    },
+    {
+      "repository": "night-outlook/hybridclr",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "commit": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+      "remoteVerified": true
+    },
+    {
+      "repository": "night-outlook/hybridclr_unity",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "commit": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "remoteVerified": true
+    },
+    {
+      "repository": "night-outlook/il2cpp_plus",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "commit": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+      "remoteVerified": true
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-NATIVE-SUPERVISOR-G1-R02",
+  "verdict": "ReturnRequired",
+  "G1IR01Closure": "Open_OriginalCompletionCounterexamplesCorrected_InitializerSamplingOmissionRemains",
+  "materialFindings": [
+    {
+      "id": "G1-IR-01",
+      "disposition": "Open_ResidualSameRootCause",
+      "priority": "P2",
+      "material": true,
+      "blocksSourcePass": true,
+      "title": "Synchronous backend initialization discards an unchecked orchestration clock sample",
+      "sourceCommit": "52e4229133b5685d3eae750990b0395087f24c7a",
+      "sourceTree": "45856fe83379661d379cf660a9cac4b79fc0f3c3",
+      "newRegressionIntroducedByR02": false,
+      "locations": [
+        "driver.c:925-946",
+        "backend_darwin.c:238-295",
+        "backend_darwin.c:266",
+        "driver.c:1217-1242"
+      ],
+      "contractReferences": [
+        {
+          "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_2026-12-09/INDEPENDENT_REVIEW_REQUEST.md",
+          "lines": "16-20"
+        },
+        {
+          "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_2026-12-09/CORRECTION.md",
+          "lines": "21"
+        },
+        {
+          "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_2026-12-09/SOURCE_RELEASE.md",
+          "lines": "51-55"
+        }
+      ],
+      "cause": "Initializer runs synchronously on orchestration before backend pthread_create. Its nonzero-only raw clock read bypasses same-thread watermark, invalid-MAX, original setup cutoff and permanent fault publication.",
+      "evidenceLevel": "S_SourceInspectionAndUnexecutedConditionalControlFlowTraces",
+      "executedCounterexamplesForResidual": 0,
+      "sourceTraceCases": 4,
+      "sourceTraceArtifact": "SOURCE_TRACES.json",
+      "actualInitializerExecuted": false,
+      "actualNativeAPIsExecuted": false,
+      "actualMachRegressionDemonstrated": false,
+      "actualProductionExit0AcceptanceDemonstrated": false,
+      "conditions": [
+        "Valid prepared setup with original cutoff220 and checked190",
+        "Unrelated initialization operations succeed",
+        "Controller does not separately observe the discarded anomaly"
+      ],
+      "inferredConsequence": "Initializer nonzero sample185/210/MAX/230 can be discarded; subsequent200 passes stale190; later201 can publish launch_ready. Expired230 is not clamped to220 and recovery can allow a new attempt.",
+      "coverageGap": [
+        "Clock harness initializes backend/armed completed facts before testing",
+        "Case dispatch does not traverse process_attempt/backend_init",
+        "Normal and sanitized symbol gates expressly exclude backend_init",
+        "Original driver test clock is constant"
+      ],
+      "correctedR01Counterexamples": [
+        "snapshot_rollback",
+        "finish_rollback",
+        "finish_untracked_high",
+        "finish_deadline"
+      ],
+      "independentOriginalHarnessRefusalExpectationsPassed": 4,
+      "requiredCorrection": [
+        "Eliminate unchecked initialization clock sample or validate its actual value with orchestration guard/history/cutoff/fault discipline",
+        "Add finite interface-appropriate pure initialization-boundary regressions without omitting remaining production read from the test",
+        "Assert no recovery to launch/clean completion after invalidity and no new cleanup interval",
+        "Freeze new immutable source/evidence and resubmit beforeG2"
+      ],
+      "implementationCorrectedByReviewer": false
+    }
+  ],
+  "nonblockingObservations": [
+    {
+      "id": "N-01",
+      "disposition": "Resolved_DocumentationOnly",
+      "material": false,
+      "sourceChanged": false,
+      "location": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_2026-12-09/OBSERVER.md:127-130",
+      "matches": [
+        "observer.c:493-526",
+        "observer.c:595-610",
+        "unchanged seven metadata observations per ordinary object"
+      ]
+    }
+  ],
+  "additionalMaterialFindings": [],
+  "requiredSourceCorrections": [
+    "G1-IR-01"
+  ]
+}
