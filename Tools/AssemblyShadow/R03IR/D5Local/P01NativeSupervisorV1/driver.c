@@ -231,6 +231,8 @@ static uint64_t store_clock(void *unused)
     return g1_backend_clock_ns();
 }
 
+static int worker_guard(void *opaque, int cleanup);
+
 /* Consume this thread's fixed TLS record before another private-I/O call. */
 static bool private_io_complete(struct driver *d, unsigned role, int result,
                                 enum p01_fault fault)
@@ -238,16 +240,11 @@ static bool private_io_complete(struct driver *d, unsigned role, int result,
     const struct p01_private_io_status *status;
     if (role >= 4) return false;
     p01_private_io_status_get(&d->private_status[role]);
-    d->private_status_ns[role] = g1_backend_clock_ns();
+    d->private_status_ns[role] = 0;
     d->private_status_present[role] = true;
+    if (worker_guard(d, 1)) return false;
+    d->private_status_ns[role] = d->orchestration_last_ns;
     status = &d->private_status[role];
-    if (!d->private_status_ns[role] || d->private_status_ns[role] == UINT64_MAX ||
-        d->private_status_ns[role] < d->orchestration_last_ns) {
-        orchestration_fault(d, P01_FAULT_CLOCK,
-            d->orchestration_last_ns ? d->orchestration_last_ns : 1);
-        return false;
-    }
-    d->orchestration_last_ns = d->private_status_ns[role];
     if (result || status->reason != P01_PRIVATE_IO_OK ||
         status->close_unknown_count || status->close_unknown_slots ||
         status->open_count || status->open_slots ||
@@ -288,6 +285,13 @@ static int worker_guard(void *opaque, int cleanup)
     return !cutoff || now >= cutoff ? -1 : 0;
 }
 
+/* Fault-only observations share the same clock history and original cutoffs. */
+static void orchestration_fault_now(struct driver *d, enum p01_fault reason)
+{
+    if (!worker_guard(d, 1))
+        orchestration_fault(d, reason, d->orchestration_last_ns);
+}
+
 static uint32_t observer_stop(void *opaque, int cleanup)
 {
     struct driver *d = opaque;
@@ -302,9 +306,8 @@ static uint32_t observer_stop(void *opaque, int cleanup)
 static void observer_fault(void *opaque, uint32_t reason)
 {
     struct driver *d = opaque;
-    orchestration_fault(d,
-        reason == P01_OBS_DEADLINE ? P01_FAULT_DEADLINE : P01_FAULT_SETUP,
-        g1_backend_clock_ns());
+    orchestration_fault_now(d,
+        reason == P01_OBS_DEADLINE ? P01_FAULT_DEADLINE : P01_FAULT_SETUP);
 }
 
 static bool await_boot(struct driver *d)
@@ -333,7 +336,7 @@ static bool prepare_store(struct driver *d)
     rc = p01_store_submit_prepare(&d->store, &d->request.store,
         atomic_load_explicit(&d->setup_end_ns, memory_order_acquire));
     if (rc != P01_STORE_OK) {
-        orchestration_fault(d, P01_FAULT_STORAGE, g1_backend_clock_ns());
+        orchestration_fault_now(d, P01_FAULT_STORAGE);
         return false;
     }
     for (polls = 0; polls < P01_DRIVER_POLLS; ++polls) {
@@ -342,9 +345,11 @@ static bool prepare_store(struct driver *d)
                 !d->prepare_result.complete || !d->prepare_result.consumed ||
                 d->prepare_result.close_unknown ||
                 !p01_store_descriptors(&d->store, d->store_descriptors)) {
-                orchestration_fault(d, P01_FAULT_STORAGE,
-                    d->prepare_result.failure_ns ? d->prepare_result.failure_ns :
-                    g1_backend_clock_ns());
+                if (d->prepare_result.failure_ns)
+                    orchestration_fault(d, P01_FAULT_STORAGE,
+                                        d->prepare_result.failure_ns);
+                else
+                    orchestration_fault_now(d, P01_FAULT_STORAGE);
                 return false;
             }
             atomic_store_explicit(&d->prepared, 1, memory_order_release);
@@ -353,7 +358,7 @@ static bool prepare_store(struct driver *d)
         if (worker_guard(d, 0)) return false;
         (void)nanosleep(&idle_delay, NULL);
     }
-    orchestration_fault(d, P01_FAULT_PROTOCOL, g1_backend_clock_ns());
+    orchestration_fault_now(d, P01_FAULT_PROTOCOL);
     return false;
 }
 
@@ -559,9 +564,14 @@ static bool make_snapshot(struct driver *d, bool have_backend,
     struct p01_store_snapshot *s = &d->snapshot;
     const struct g1_backend_result *r = have_backend ? &d->backend.result : NULL;
     uint64_t now;
-    if (worker_guard(d, 1)) return false;
-    now = g1_backend_clock_ns();
     memset(s, 0, sizeof(*s));
+    if (worker_guard(d, 1)) {
+        s->first_fault_ns = atomic_load_explicit(&d->shared_first_fault_ns,
+                                                memory_order_acquire);
+        s->first_fault_code = s->first_fault_ns ? fault_reason(d, s->first_fault_ns) : 0;
+        return false;
+    }
+    now = d->orchestration_last_ns;
     s->t0_ns = atomic_load_explicit(&d->attempt_t0_ns, memory_order_acquire);
     s->snapshot_ns = now;
     s->first_fault_ns = atomic_load_explicit(&d->shared_first_fault_ns,
@@ -667,7 +677,17 @@ static bool make_snapshot(struct driver *d, bool have_backend,
                                                 memory_order_acquire);
         s->first_fault_code = fault_reason(d, s->first_fault_ns);
     }
-    return worker_guard(d, 1) == 0;
+    if (worker_guard(d, 1) ||
+        atomic_load_explicit(&d->shared_first_fault_ns,
+                             memory_order_acquire) != s->first_fault_ns) {
+        /* A later observation cannot be represented by this earlier snapshot. */
+        s->events_complete = 0;
+        s->first_fault_ns = atomic_load_explicit(&d->shared_first_fault_ns,
+                                                memory_order_acquire);
+        s->first_fault_code = s->first_fault_ns ? fault_reason(d, s->first_fault_ns) : 0;
+        return false;
+    }
+    return true;
 }
 
 /* Store submit/tighten has this one producer only. Main never calls them. */
@@ -681,7 +701,7 @@ static void retain_snapshot(struct driver *d)
     deadline = fault ? cleanup_deadline(d, fault) : active_deadline(d);
     rc = p01_store_submit_finalize(&d->store, &d->snapshot, deadline);
     if (rc != P01_STORE_OK) {
-        orchestration_fault(d, P01_FAULT_STORAGE, g1_backend_clock_ns());
+        orchestration_fault_now(d, P01_FAULT_STORAGE);
         return;
     }
     for (polls = 0; polls < P01_DRIVER_POLLS; ++polls) {
@@ -692,9 +712,16 @@ static void retain_snapshot(struct driver *d)
                 (r->closed_descriptors & 255u) == 255u &&
                 (r->durable_files & 63u) == 63u &&
                 r->total_payload <= P01_STORE_PAYLOAD_MAX;
-            if (!clean)
-                orchestration_fault(d, P01_FAULT_STORAGE,
-                    r->failure_ns ? r->failure_ns : g1_backend_clock_ns());
+            if (!clean) {
+                if (r->failure_ns)
+                    orchestration_fault(d, P01_FAULT_STORAGE, r->failure_ns);
+                else
+                    orchestration_fault_now(d, P01_FAULT_STORAGE);
+            }
+            /* Cleanup permission does not make a late acknowledgement clean. */
+            if (worker_guard(d, 1) ||
+                atomic_load_explicit(&d->shared_first_fault_ns,
+                                     memory_order_acquire)) clean = false;
             atomic_store_explicit(&d->retention_clean, clean, memory_order_relaxed);
             atomic_store_explicit(&d->retention_done, 1, memory_order_release);
             return;
@@ -704,13 +731,13 @@ static void retain_snapshot(struct driver *d)
         if (fault) p01_store_tighten_deadline(&d->store, cleanup_deadline(d, fault));
         (void)nanosleep(&idle_delay, NULL);
     }
-    orchestration_fault(d, P01_FAULT_PROTOCOL, g1_backend_clock_ns());
+    orchestration_fault_now(d, P01_FAULT_PROTOCOL);
 }
 
 static void finish_process(struct driver *d, bool have_backend)
 {
     enum p01_packet packet = P01_PACKET_INVALID;
-    bool clean = false, classified = false;
+    bool clean = false, classified = false, snapshot_ready;
     uint64_t fault, kill;
     if (have_backend) {
         const struct g1_backend_result *r = &d->backend.result;
@@ -718,9 +745,10 @@ static void finish_process(struct driver *d, bool have_backend)
         if (fault) min_nonzero(&d->shared_first_fault_ns, fault);
         kill = atomic_load_explicit(&d->backend.kill_started_ns, memory_order_acquire);
         if (kill) min_nonzero(&d->kill_started_ns, kill);
-        clean = backend_clean(d);
-        {
-            uint64_t now = g1_backend_clock_ns();
+        d->backend_timing_complete = false;
+        if (!worker_guard(d, 1)) {
+            uint64_t now = d->orchestration_last_ns;
+            clean = backend_clean(d);
             enum p01_fault timing = backend_timing_fault(r,
                 atomic_load_explicit(&d->attempt_t0_ns, memory_order_acquire),
                 now, clean);
@@ -743,12 +771,15 @@ static void finish_process(struct driver *d, bool have_backend)
         }
     }
     if (!clean || !classified)
-        orchestration_fault(d, clean ? P01_FAULT_PACKET : P01_FAULT_PROCESS,
-                            g1_backend_clock_ns());
+        orchestration_fault_now(d, clean ? P01_FAULT_PACKET : P01_FAULT_PROCESS);
+    /* Provisional only for snapshot validation; process_done is still unset. */
     atomic_store_explicit(&d->process_clean, clean, memory_order_relaxed);
-    atomic_store_explicit(&d->packet_clean, classified, memory_order_relaxed);
+    snapshot_ready = make_snapshot(d, have_backend, packet);
+    clean = clean && snapshot_ready && backend_clean(d);
+    atomic_store_explicit(&d->process_clean, clean, memory_order_relaxed);
+    atomic_store_explicit(&d->packet_clean, clean && classified, memory_order_relaxed);
     atomic_store_explicit(&d->process_done, 1, memory_order_release);
-    if (make_snapshot(d, have_backend, packet)) retain_snapshot(d);
+    if (snapshot_ready) retain_snapshot(d);
 }
 
 static void observe(struct driver *d)
@@ -770,14 +801,14 @@ static void observe(struct driver *d)
         (void)nanosleep(&idle_delay, NULL);
     }
     if (polls == P01_DRIVER_POLLS || worker_guard(d, 0)) {
-        orchestration_fault(d, P01_FAULT_PROTOCOL, g1_backend_clock_ns());
+        orchestration_fault_now(d, P01_FAULT_PROTOCOL);
         return;
     }
     p01_observer_run(&d->request.profile, &d->request.plan, &callbacks,
                      d->scratch, sizeof(d->scratch), &d->observation);
     if (d->observation.reason != P01_OBS_OK || !d->observation.compared ||
         d->observation.close_uncertainties || d->observation.unresolved_descriptors)
-        orchestration_fault(d, P01_FAULT_SETUP, g1_backend_clock_ns());
+        orchestration_fault_now(d, P01_FAULT_SETUP);
     if (worker_guard(d, 1)) return;
     if (d->request.plan.private_result_bytes <= P01_OBSERVE_HEADER_RESERVE ||
         d->request.plan.private_result_bytes > sizeof(d->observation_bytes) ||
@@ -785,7 +816,7 @@ static void observe(struct driver *d)
             d->observation_bytes + P01_OBSERVE_HEADER_RESERVE,
             d->request.plan.private_result_bytes - P01_OBSERVE_HEADER_RESERVE,
             &raw_bytes) != P01_OBS_OK) {
-        orchestration_fault(d, P01_FAULT_PROTOCOL, g1_backend_clock_ns());
+        orchestration_fault_now(d, P01_FAULT_PROTOCOL);
         return;
     }
     if (worker_guard(d, 1)) return;
@@ -804,12 +835,13 @@ static void observe(struct driver *d)
                                    worker_guard, d);
     if (!private_io_complete(d, 3, io_result, P01_FAULT_STORAGE) ||
         d->private_status[3].written_bytes != bytes) {
-        orchestration_fault(d, P01_FAULT_STORAGE, g1_backend_clock_ns());
+        orchestration_fault_now(d, P01_FAULT_STORAGE);
         return;
     }
     atomic_store_explicit(&d->observe_clean,
         d->observation.reason == P01_OBS_OK && d->observation.compared &&
-        !d->observation.close_uncertainties && !d->observation.unresolved_descriptors,
+        !d->observation.close_uncertainties && !d->observation.unresolved_descriptors &&
+        !atomic_load_explicit(&d->shared_first_fault_ns, memory_order_acquire),
         memory_order_relaxed);
     atomic_store_explicit(&d->observe_retained, 1, memory_order_release);
 }
@@ -823,7 +855,7 @@ static void process_attempt(struct driver *d)
     int rc;
     bool created_thread = false;
     if (!p01_launch_verify() || worker_guard(d, 0)) {
-        orchestration_fault(d, P01_FAULT_PROTOCOL, g1_backend_clock_ns());
+        orchestration_fault_now(d, P01_FAULT_PROTOCOL);
         return;
     }
     if (d->mode == P01_MODE_CALL) {
@@ -833,7 +865,7 @@ static void process_attempt(struct driver *d)
             d->private_status[1].acquired_bytes != d->input_length ||
             d->input_length != d->request.input_bytes ||
             !p01_input_verify(d->input, d->input_length, d->request.input_sha256)) {
-            orchestration_fault(d, P01_FAULT_SETUP, g1_backend_clock_ns());
+            orchestration_fault_now(d, P01_FAULT_SETUP);
             return;
         }
         d->backend_config.path = p01_launch_path();
@@ -844,7 +876,7 @@ static void process_attempt(struct driver *d)
             synthetic_length != d->request.input_bytes ||
             !p01_input_verify(synthetic, synthetic_length, d->request.input_sha256) ||
             strcmp(d->invoked_executable, d->request.self_path)) {
-            orchestration_fault(d, P01_FAULT_SETUP, g1_backend_clock_ns());
+            orchestration_fault_now(d, P01_FAULT_SETUP);
             return;
         }
         rc = p01_self_compare(d->request.self_path, d->request.self_bytes,
@@ -852,7 +884,7 @@ static void process_attempt(struct driver *d)
                 d->scratch, sizeof(d->scratch), worker_guard, d);
         if (!private_io_complete(d, 2, rc, P01_FAULT_SETUP) ||
             d->private_status[2].acquired_bytes != d->request.self_bytes) {
-            orchestration_fault(d, P01_FAULT_SETUP, g1_backend_clock_ns());
+            orchestration_fault_now(d, P01_FAULT_SETUP);
             return;
         }
         memcpy(d->input, synthetic, synthetic_length);
@@ -882,7 +914,7 @@ static void process_attempt(struct driver *d)
             d->backend_config.cwd, invocation) ||
         strcmp(invocation, d->request.store.actual_invocation_sha256) ||
         worker_guard(d, 0)) {
-        orchestration_fault(d, P01_FAULT_PROTOCOL, g1_backend_clock_ns());
+        orchestration_fault_now(d, P01_FAULT_PROTOCOL);
         return;
     }
     if (!prepare_store(d)) {
@@ -898,7 +930,7 @@ static void process_attempt(struct driver *d)
     rc = g1_backend_init(&d->backend, &d->backend_config);
     atomic_store_explicit(&d->backend_initialized, 1, memory_order_release);
     if (rc || worker_guard(d, 0)) {
-        orchestration_fault(d, P01_FAULT_SETUP, g1_backend_clock_ns());
+        orchestration_fault_now(d, P01_FAULT_SETUP);
         /* No start was published: this claims the worker only to close setup. */
         (void)g1_backend_worker(&d->backend);
         finish_process(d, true);
@@ -906,7 +938,7 @@ static void process_attempt(struct driver *d)
     }
     rc = pthread_create(&d->backend_thread, NULL, g1_backend_worker, &d->backend);
     if (rc) {
-        orchestration_fault(d, P01_FAULT_SETUP, g1_backend_clock_ns());
+        orchestration_fault_now(d, P01_FAULT_SETUP);
         (void)g1_backend_worker(&d->backend);
     } else {
         created_thread = true;
@@ -922,7 +954,7 @@ static void process_attempt(struct driver *d)
             (void)nanosleep(&idle_delay, NULL);
         }
         if (polls == P01_DRIVER_POLLS) {
-            orchestration_fault(d, P01_FAULT_PROTOCOL, g1_backend_clock_ns());
+            orchestration_fault_now(d, P01_FAULT_PROTOCOL);
             return;
         }
     }
@@ -945,7 +977,7 @@ static void *orchestration_entry(void *opaque)
         d->request.mode != d->mode || d->request.store.owner_uid == 0 ||
         d->request.store.owner_uid != (uint64_t)getuid() ||
         d->request.store.owner_uid != (uint64_t)geteuid()) {
-        orchestration_fault(d, P01_FAULT_SETUP, g1_backend_clock_ns());
+        orchestration_fault_now(d, P01_FAULT_SETUP);
         goto done;
     }
     requested_end = add(atomic_load_explicit(&d->setup_start_ns, memory_order_acquire),

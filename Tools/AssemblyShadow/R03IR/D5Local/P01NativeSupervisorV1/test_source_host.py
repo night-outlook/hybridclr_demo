@@ -19,6 +19,26 @@ import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parent
+CLOCK_SEQUENCE_CASES = (
+    "snapshot_rollback", "finish_rollback", "finish_untracked_high", "finish_deadline",
+    "snapshot_monotone", "finish_monotone", "snapshot_guard_zero", "snapshot_guard_max",
+    "snapshot_terminal_zero", "snapshot_terminal_max", "snapshot_guard_deadline",
+    "snapshot_terminal_deadline", "snapshot_terminal_late", "finish_completion_zero",
+    "finish_completion_max", "finish_snapshot_zero", "finish_snapshot_max",
+    "finish_snapshot_deadline", "finish_terminal_rollback", "finish_terminal_zero",
+    "finish_terminal_max", "finish_terminal_deadline", "private_monotone", "private_zero",
+    "private_max", "private_rollback", "private_deadline", "retain_monotone",
+    "retain_rollback", "retain_zero", "retain_max", "retain_deadline",
+    "cleanup_first_fault_10", "cleanup_early_kill_5",
+)
+
+# Check both imported APIs and defined production entries in the included-source
+# tests. The transport doubles and pure packet/fixture classifiers are permitted.
+PURE_DRIVER_FORBIDDEN = re.compile(
+    r"\b(?:fork|execve|kill|waitpid|kevent|kqueue|proc_pidinfo|pthread_create|"
+    r"open|openat|read|write|close|fsync|nanosleep|p01_driver_run|p01_fixture_entry|"
+    r"p01_store_worker|p01_observer_run|p01_private_(?:request|result)|p01_pipe_read|"
+    r"g1_backend_(?:init|worker|start|clock_init|command))(?:@|$)", re.MULTILINE)
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -97,6 +117,15 @@ def main() -> int:
             driver_symbols = run("driver_symbols", ["nm", "-u", str(build / "driver")]).stdout.decode()
             if re.search(r"\b(?:fork|execve|kill|waitpid|kevent|kqueue|proc_pidinfo|pthread_create|open|openat|read|write|close|fsync|nanosleep)(?:@|$)", driver_symbols, re.MULTILINE):
                 raise RuntimeError("production I/O/thread/process APIs remained in pure driver test")
+            clock_sources = ["-DP01_DRIVER_SOURCE_HOST_TEST", "clock_sequence_test.c",
+                             "control.c", "hash.c", "json.c", "packet.c", "fixture.c"]
+            run("clock_sequence_compile", flags + sections + clock_sources +
+                ["-Wl,--gc-sections", "-o", str(build / "clock_sequence")])
+            clock_symbols = run("clock_sequence_symbols", ["nm", str(build / "clock_sequence")]).stdout.decode()
+            if PURE_DRIVER_FORBIDDEN.search(clock_symbols):
+                raise RuntimeError("production entry or I/O/thread/process API remained in clock test")
+            for case in CLOCK_SEQUENCE_CASES:
+                run("clock_" + case, [str(build / "clock_sequence"), case])
             # Declaration-only checks are not compilation against a Darwin SDK.
             for source in ("main.c", "driver.c", "private_io.c", "store.c", "observer.c"):
                 run("declarations_" + source[:-2], flags + declarations + ["-DF_FULLFSYNC=51", "-Dst_mtimespec=st_mtim", "-Dst_ctimespec=st_ctim", "-fsyntax-only", source])
@@ -127,6 +156,17 @@ def main() -> int:
                 run("private_io_sanitize_compile", sanitize + private_wrapped + ["-c", "private_io.c", "-o", str(build / "private_io_asan.o")])
                 run("private_io_sanitize_link", sanitize + ["private_io_test.c", "hash.c", str(build / "private_io_asan.o"), "-o", str(build / "private_io_asan")])
                 run("private_io_sanitize", [str(build / "private_io_asan")], env=sanit_env)
+                # Keep the pure test's normal optimization level: it folds the
+                # immediate transport acknowledgement before section GC, so the
+                # unreachable production polling/sleep branch is also removed.
+                run("clock_sequence_sanitize_compile", sanitize + ["-O2"] + sections + clock_sources +
+                    ["-Wl,--gc-sections", "-o", str(build / "clock_sequence_asan")])
+                clock_sanitize_symbols = run("clock_sequence_sanitize_symbols",
+                    ["nm", str(build / "clock_sequence_asan")]).stdout.decode()
+                if PURE_DRIVER_FORBIDDEN.search(clock_sanitize_symbols):
+                    raise RuntimeError("production API remained in sanitized clock test")
+                for case in CLOCK_SEQUENCE_CASES:
+                    run("clock_sanitize_" + case, [str(build / "clock_sequence_asan"), case], env=sanit_env)
         passed = True
     finally:
         sources = {str(p.relative_to(ROOT)): {"bytes": p.stat().st_size, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
@@ -136,6 +176,7 @@ def main() -> int:
                    "productionDarwinExecutableRun": False, "DarwinSDKBuild": False,
                    "R05ReaderExecuted": False, "privateAnchorsRead": False,
                    "actualRAorCQRowsClosed": 0, "sanitizersRequested": args.sanitizers,
+                   "scriptedClockCases": len(CLOCK_SEQUENCE_CASES),
                    "leakSanitizer": "NotRun: host ptrace; detect_leaks=0",
                    "records": records, "sourceFiles": sources}
         (evidence / "SUMMARY.json").write_text(json.dumps(summary, indent=2) + "\n")
