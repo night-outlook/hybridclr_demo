@@ -73,8 +73,8 @@ atomic_min_nonzero(atomic_uint_fast64_t *value, uint64_t proposed)
     while ((old == 0 || proposed < old) &&
            !atomic_compare_exchange_strong_explicit(value, &old, proposed,
                memory_order_acq_rel, memory_order_acquire)) {
-        /* Each failure requires a real earlier publication. In this driver:
-         * one winning fault plus at most TERM/KILL/STOP deadline proposals. */
+        /* Every failure requires a strictly earlier published deadline.
+         * Fault and command proposals are bounded by their callers. */
     }
 }
 
@@ -130,7 +130,14 @@ g1_backend_fault(struct g1_backend *b, enum g1_backend_fault reason,
         reason = G1_BF_TIMEOUT;
     }
     if (!atomic_compare_exchange_strong_explicit(&b->first_fault_ns, &absent,
-            now_ns, memory_order_acq_rel, memory_order_acquire)) return false;
+            now_ns, memory_order_acq_rel, memory_order_acquire)) {
+        /* A later claimant may carry an earlier original fault. Keep the
+         * winning metadata but never let that race lengthen cleanup. */
+        if (now_ns < absent)
+            atomic_min_nonzero(&b->cleanup_deadline_ns,
+                               add_saturating(now_ns, G1_CLEANUP_NS));
+        return false;
+    }
     atomic_store_explicit(&b->first_fault, (unsigned)reason, memory_order_release);
     atomic_min_nonzero(&b->cleanup_deadline_ns,
                        add_saturating(now_ns, G1_CLEANUP_NS));
@@ -420,49 +427,104 @@ struct worker_context {
     bool stdin_registered;
     bool wait_failed;
     bool call_budget_exhausted;
+    bool stopped;
+    uint64_t last_ns;
+    uint64_t limit_ns;
     uint8_t report_bytes[sizeof(struct child_report) * 2u + 1u];
     size_t report_have;
     size_t reports_parsed;
 };
 
-/* Returns false without further work after STOP or an expired action budget. */
+/* One elapsed-time read site for this worker. Before a successful claim
+ * only the private context and atomic backend fields may be touched. */
+static uint64_t
+worker_read_time(struct worker_context *w)
+{
+    uint64_t floor = w->last_ns;
+    uint64_t now;
+    if (w->stopped) return 0;
+    if (!floor && atomic_load_explicit(&w->b->start, memory_order_acquire))
+        floor = atomic_load_explicit(&w->b->t0_ns, memory_order_relaxed);
+    now = g1_backend_clock_ns();
+    if (!now || now == UINT64_MAX || now < floor) {
+        /* The 1 ns fallback is only for an unanchored first fault. An
+         * unusable tick supplies no earlier time for an existing fault. */
+        if (!atomic_load_explicit(&w->b->first_fault_ns, memory_order_acquire))
+            (void)g1_backend_fault(w->b, G1_BF_CLOCK, floor ? floor : 1);
+        w->stopped = true;
+        return 0;
+    }
+    w->last_ns = now;
+    return now;
+}
+
+/* Recheck current limits without taking a second sample. An attempt timeout
+ * allows only bounded cleanup. Observed cleanup expiry is terminal even if
+ * a later operation would have received an earlier time. */
 static bool
-action_allowed(struct worker_context *w, uint64_t *now_out)
+worker_limits(struct worker_context *w)
 {
     struct g1_backend *b = w->b;
-    uint64_t now = g1_backend_clock_ns();
-    uint64_t fault, limit, supplied, kill_started, attempt_deadline;
+    uint64_t fault, end, supplied, kill_started;
     unsigned command = atomic_load_explicit(&b->command, memory_order_acquire);
-    if (w->call_budget_exhausted) return false;
-    if (now == 0) {
-        (void)g1_backend_fault(b, G1_BF_CLOCK, 1);
+    if (w->stopped || w->call_budget_exhausted || b->result.cleanup_expired ||
+        command == G1_BC_STOP) {
+        w->stopped = true;
         return false;
     }
-    if (now_out != NULL) *now_out = now;
-    if (command == G1_BC_STOP) return false;
+    end = atomic_load_explicit(&b->attempt_deadline_ns, memory_order_acquire);
     fault = atomic_load_explicit(&b->first_fault_ns, memory_order_acquire);
-    attempt_deadline = atomic_load_explicit(&b->attempt_deadline_ns,
-                                            memory_order_acquire);
-    if (fault == 0 && now >= attempt_deadline) {
-        (void)g1_backend_fault(b, G1_BF_TIMEOUT, attempt_deadline);
+    if (!fault && end && w->last_ns >= end) {
+        (void)g1_backend_fault(b, G1_BF_TIMEOUT, end);
         fault = atomic_load_explicit(&b->first_fault_ns, memory_order_acquire);
     }
-    if (fault != 0) {
+    if (fault) {
         state_advance(b, G1_BS_CLEANUP);
-        limit = add_saturating(fault, G1_CLEANUP_NS);
-        supplied = atomic_load_explicit(&b->cleanup_deadline_ns,
-                                        memory_order_acquire);
-        if (supplied != 0) limit = minimum(limit, supplied);
-        kill_started = atomic_load_explicit(&b->kill_started_ns,
-                                            memory_order_acquire);
-        if (kill_started != 0)
-            limit = minimum(limit, add_saturating(kill_started, G1_TERM_NS));
-        if (now >= limit) {
+        if (end) fault = minimum(fault, end);
+        end = add_saturating(fault, G1_CLEANUP_NS);
+        supplied = atomic_load_explicit(&b->cleanup_deadline_ns, memory_order_acquire);
+        if (supplied) end = minimum(end, supplied);
+        kill_started = atomic_load_explicit(&b->kill_started_ns, memory_order_acquire);
+        if (kill_started) end = minimum(end, add_saturating(kill_started, G1_TERM_NS));
+        if (w->last_ns >= end) {
             b->result.cleanup_expired = true;
+            w->stopped = true;
             return false;
         }
     }
+    if (!end || !w->last_ns) {
+        (void)g1_backend_fault(b, G1_BF_CLOCK, w->last_ns ? w->last_ns : 1);
+        w->stopped = true;
+        return false;
+    }
+    w->limit_ns = end;
     return true;
+}
+
+static bool
+action_allowed(struct worker_context *w, uint64_t *now_out)
+{
+    if (now_out) *now_out = 0;
+    if (!worker_read_time(w) || !worker_limits(w)) return false;
+    if (now_out) *now_out = w->last_ns;
+    return true;
+}
+
+/* Zero always means that this fact lacks a usable timestamp. A failed
+ * observation can never borrow the next time or the previous watermark. */
+static uint64_t
+worker_timestamp(struct worker_context *w)
+{
+    return action_allowed(w, NULL) ? w->last_ns : 0;
+}
+
+static void
+worker_fault_now(struct worker_context *w, enum g1_backend_fault reason)
+{
+    uint64_t now = worker_read_time(w);
+    if (!now) return;
+    (void)g1_backend_fault(w->b, reason, now);
+    (void)worker_limits(w);
 }
 
 /*
@@ -474,18 +536,23 @@ static bool
 reserve_call(struct worker_context *w, uint64_t *count, uint64_t cap,
              bool allowed_during_cleanup)
 {
-    uint64_t fault = atomic_load_explicit(&w->b->first_fault_ns,
-                                          memory_order_acquire);
-    if (*count >= cap - G1_CLEANUP_CALL_RESERVE && fault == 0) {
-        (void)g1_backend_fault(w->b, G1_BF_OPERATION_LIMIT,
-                               g1_backend_clock_ns());
-        fault = atomic_load_explicit(&w->b->first_fault_ns, memory_order_acquire);
+    struct g1_backend *b = w->b;
+    if (w->stopped) return false;
+    if (*count >= cap - G1_CLEANUP_CALL_RESERVE &&
+        !atomic_load_explicit(&b->first_fault_ns, memory_order_acquire)) {
+        /* The extra fault sample may change phase or deny work. Never submit
+         * using the previous gate's time or a precomputed poll interval. */
+        worker_fault_now(w, G1_BF_OPERATION_LIMIT);
+        if (*count < cap) return false;
     }
     if (*count >= cap) {
         w->call_budget_exhausted = true;
+        w->stopped = true;
         return false;
     }
-    if (fault != 0 && !allowed_during_cleanup) return false;
+    if (!worker_limits(w)) return false;
+    if (!allowed_during_cleanup &&
+        atomic_load_explicit(&b->first_fault_ns, memory_order_acquire)) return false;
     ++*count;
     return true;
 }
@@ -494,27 +561,25 @@ static bool
 normal_action_allowed(struct worker_context *w)
 {
     if (!action_allowed(w, NULL)) return false;
-    return atomic_load_explicit(&w->b->first_fault_ns, memory_order_acquire) == 0
-        && atomic_load_explicit(&w->b->command, memory_order_acquire) == G1_BC_RUN;
+    unsigned command = atomic_load_explicit(&w->b->command, memory_order_acquire);
+    if (command == G1_BC_STOP) w->stopped = true;
+    return command == G1_BC_RUN &&
+        !atomic_load_explicit(&w->b->first_fault_ns, memory_order_acquire);
 }
 
 static bool
 close_owned(struct worker_context *w, int *fd)
 {
-    int old;
     if (*fd == -1) return true;
-    if (*fd < 0) return false;
-    if (!action_allowed(w, NULL)) return false;
-    old = *fd;
-    if (close(old) == 0) {
-        *fd = -1;
-        (void)action_allowed(w, NULL);
-        return true;
+    if (*fd < 0 || !action_allowed(w, NULL)) return false;
+    if (close(*fd) == 0) {
+        *fd = -1; /* factual disposition survives a denied post-check */
+        return action_allowed(w, NULL);
     }
     w->b->result.close_uncertain = true;
     w->b->result.close_errno = errno;
     *fd = -2;
-    (void)g1_backend_fault(w->b, G1_BF_CLOSE, g1_backend_clock_ns());
+    worker_fault_now(w, G1_BF_CLOSE);
     return false;
 }
 
@@ -530,14 +595,24 @@ close_all(struct worker_context *w)
         &b->go_pipe[0], &b->go_pipe[1], &b->kq
     };
     size_t i;
-    bool all_closed = true;
+    uint64_t completed = 0;
+    bool all_closed = !b->result.close_uncertain;
     for (i = 0; i < sizeof(fds) / sizeof(fds[0]); ++i) {
-        if (*fds[i] >= 0) (void)close_owned(w, fds[i]);
+        if (w->stopped) return;
+        if (*fds[i] >= 0) {
+            if (close_owned(w, fds[i])) completed = w->last_ns;
+            else all_closed = false;
+        }
         if (*fds[i] != -1) all_closed = false;
     }
-    b->result.all_parent_pipes_closed = all_closed && !b->result.close_uncertain;
-    if (b->result.all_parent_pipes_closed)
-        b->result.final_close_ns = g1_backend_clock_ns();
+    if (!all_closed || w->stopped) return;
+    /* Reuse the last successful post-check. If every slot was already
+     * closed, this final observation needs its own checked sample. */
+    if (!completed) completed = worker_timestamp(w);
+    if (completed) {
+        b->result.final_close_ns = completed;
+        b->result.all_parent_pipes_closed = true;
+    }
 }
 
 static bool
@@ -555,7 +630,7 @@ register_event(struct worker_context *w, uintptr_t ident, int16_t filter,
     n = kevent(w->b->kq, &change, 1, &receipt, 1, &zero);
     if (n != 1 || !(receipt.flags & EV_ERROR) || receipt.data != 0 ||
         receipt.ident != ident || receipt.filter != filter) {
-        (void)g1_backend_fault(w->b, G1_BF_KQUEUE, g1_backend_clock_ns());
+        worker_fault_now(w, G1_BF_KQUEUE);
         return false;
     }
     return action_allowed(w, NULL);
@@ -572,20 +647,20 @@ read_reports(struct worker_context *w)
              sizeof(w->report_bytes) - w->report_have);
     if (n < 0) {
         if (errno != EAGAIN && errno != EWOULDBLOCK && errno != EINTR)
-            (void)g1_backend_fault(b, G1_BF_CONTROL, g1_backend_clock_ns());
+            worker_fault_now(w, G1_BF_CONTROL);
         return;
     }
     if (n == 0) {
         b->result.control_eof = true;
         if (w->report_have % sizeof(struct child_report) != 0 ||
             !b->result.setup_proved)
-            (void)g1_backend_fault(b, G1_BF_CONTROL, g1_backend_clock_ns());
+            worker_fault_now(w, G1_BF_CONTROL);
         (void)close_owned(w, &b->ready_pipe[0]);
         return;
     }
     w->report_have += (size_t)n;
     if (w->report_have == sizeof(w->report_bytes)) {
-        (void)g1_backend_fault(b, G1_BF_CONTROL, g1_backend_clock_ns());
+        worker_fault_now(w, G1_BF_CONTROL);
         (void)close_owned(w, &b->ready_pipe[0]);
         return;
     }
@@ -598,26 +673,24 @@ read_reports(struct worker_context *w)
         if (report.magic != G1_REPORT_MAGIC ||
             report.pid != b->result.child_pid ||
             (report.kind != G1_REPORT_READY && report.kind != G1_REPORT_FAILURE)) {
-            (void)g1_backend_fault(b, G1_BF_CONTROL, g1_backend_clock_ns());
+            worker_fault_now(w, G1_BF_CONTROL);
             continue;
         }
         if (report.kind == G1_REPORT_READY) {
             if (w->reports_parsed != 1 || report.stage != CHILD_READY ||
                 report.error != 0 || b->result.setup_proved) {
-                (void)g1_backend_fault(b, G1_BF_CONTROL, g1_backend_clock_ns());
+                worker_fault_now(w, G1_BF_CONTROL);
             } else {
                 b->result.setup_proved = true;
                 b->result.child_pgid = b->result.child_pid;
-                b->result.setup_observed_ns = g1_backend_clock_ns();
+                b->result.setup_observed_ns = worker_timestamp(w);
                 state_advance(b, G1_BS_SETUP_READY);
             }
         } else {
             b->result.setup_stage = (int)report.stage;
             b->result.setup_errno = report.error;
             if (report.stage == CHILD_EXEC) b->result.exec_errno = report.error;
-            (void)g1_backend_fault(b,
-                report.stage == CHILD_EXEC ? G1_BF_EXEC : G1_BF_SETUP,
-                g1_backend_clock_ns());
+            worker_fault_now(w, report.stage == CHILD_EXEC ? G1_BF_EXEC : G1_BF_SETUP);
         }
     }
 }
@@ -637,27 +710,25 @@ read_stream(struct worker_context *w, bool standard_error)
     n = read(*fd, bytes + *length, cap - *length);
     if (n < 0) {
         if (errno != EAGAIN && errno != EWOULDBLOCK && errno != EINTR)
-            (void)g1_backend_fault(b, G1_BF_CAPTURE, g1_backend_clock_ns());
+            worker_fault_now(w, G1_BF_CAPTURE);
         return;
     }
     if (n == 0) {
         if (standard_error) {
             b->result.stderr_eof = true;
-            b->result.stderr_eof_ns = g1_backend_clock_ns();
+            b->result.stderr_eof_ns = worker_timestamp(w);
         } else {
             b->result.stdout_eof = true;
-            b->result.stdout_eof_ns = g1_backend_clock_ns();
+            b->result.stdout_eof_ns = worker_timestamp(w);
         }
         (void)close_owned(w, fd);
         return;
     }
     *length += (size_t)n;
     if (standard_error)
-        (void)g1_backend_fault(b, G1_BF_STDERR_PRESENT, g1_backend_clock_ns());
+        worker_fault_now(w, G1_BF_STDERR_PRESENT);
     if (*length == cap) {
-        (void)g1_backend_fault(b,
-            standard_error ? G1_BF_STDERR_OVERFLOW : G1_BF_STDOUT_OVERFLOW,
-            g1_backend_clock_ns());
+        worker_fault_now(w, standard_error ? G1_BF_STDERR_OVERFLOW : G1_BF_STDOUT_OVERFLOW);
         (void)close_owned(w, fd);
     }
 }
@@ -677,7 +748,7 @@ send_go(struct worker_context *w)
         (void)close_owned(w, &b->go_pipe[1]);
     } else if (!(n < 0 && (errno == EAGAIN || errno == EWOULDBLOCK ||
                           errno == EINTR))) {
-        (void)g1_backend_fault(b, G1_BF_CONTROL, g1_backend_clock_ns());
+        worker_fault_now(w, G1_BF_CONTROL);
     }
 }
 
@@ -701,13 +772,13 @@ write_input(struct worker_context *w)
         if (n > 0) b->result.input_written += (size_t)n;
         else if (!(n < 0 && (errno == EAGAIN || errno == EWOULDBLOCK ||
                             errno == EINTR)))
-            (void)g1_backend_fault(b, G1_BF_INPUT, g1_backend_clock_ns());
+            worker_fault_now(w, G1_BF_INPUT);
     }
     if (b->result.input_written == b->config.input_len &&
         normal_action_allowed(w)) {
         b->result.input_closed = close_owned(w, &b->stdin_pipe[1]);
         if (b->result.input_closed)
-            b->result.input_close_ns = g1_backend_clock_ns();
+            b->result.input_close_ns = w->last_ns;
     }
 }
 
@@ -725,10 +796,14 @@ cleanup_signals(struct worker_context *w)
     fault = atomic_load_explicit(&b->first_fault_ns, memory_order_acquire);
     if (fault == 0) return;
     command = atomic_load_explicit(&b->command, memory_order_acquire);
+    if (command == G1_BC_STOP) {
+        w->stopped = true;
+        return;
+    }
     if (command >= G1_BC_KILL || now >= add_saturating(fault, G1_TERM_NS)) {
         (void)atomic_compare_exchange_strong_explicit(&b->kill_started_ns,
             &absent, now, memory_order_release, memory_order_relaxed);
-        if (!action_allowed(w, NULL)) return;
+        if (!action_allowed(w, &now)) return;
         if (b->result.kill_attempted) {
             b->result.signals_closed = true;
             return;
@@ -754,12 +829,13 @@ cleanup_signals(struct worker_context *w)
     }
     result = kill(target, signal_number);
     signal_error = result < 0 ? errno : 0;
-    if (signal_number == SIGTERM) b->result.term_return_ns = g1_backend_clock_ns();
-    else b->result.kill_return_ns = g1_backend_clock_ns();
+    now = worker_timestamp(w);
+    if (signal_number == SIGTERM) b->result.term_return_ns = now;
+    else b->result.kill_return_ns = now;
     if (result < 0) {
         if (signal_number == SIGTERM) b->result.term_errno = signal_error;
         else b->result.kill_errno = signal_error;
-        (void)g1_backend_fault(b, G1_BF_SIGNAL, g1_backend_clock_ns());
+        if (now) (void)g1_backend_fault(b, G1_BF_SIGNAL, now);
     }
     /* This worker is the only signal caller. No pending call remains here. */
     if (signal_number == SIGKILL) b->result.signals_closed = true;
@@ -780,23 +856,23 @@ collect_wait(struct worker_context *w)
         b->result.wait_status = status;
         if (WIFEXITED(status) || WIFSIGNALED(status)) {
             b->result.reaped = true;
-            b->result.reap_ns = g1_backend_clock_ns();
-            if (WIFSIGNALED(status))
+            b->result.reap_ns = worker_timestamp(w);
+            if (WIFSIGNALED(status) && b->result.reap_ns)
                 (void)g1_backend_fault(b, G1_BF_WAIT, b->result.reap_ns);
         } else {
             b->result.ownership_unresolved = true;
             w->wait_failed = true;
-            (void)g1_backend_fault(b, G1_BF_WAIT, g1_backend_clock_ns());
+            worker_fault_now(w, G1_BF_WAIT);
         }
     } else if (result < 0 && errno != EINTR) {
         b->result.wait_errno = errno;
         b->result.ownership_unresolved = true;
         w->wait_failed = true;
-        (void)g1_backend_fault(b, G1_BF_WAIT, g1_backend_clock_ns());
+        worker_fault_now(w, G1_BF_WAIT);
     } else if (result > 0) {
         b->result.ownership_unresolved = true;
         w->wait_failed = true;
-        (void)g1_backend_fault(b, G1_BF_WAIT, g1_backend_clock_ns());
+        worker_fault_now(w, G1_BF_WAIT);
     }
     (void)action_allowed(w, NULL);
 }
@@ -807,44 +883,38 @@ poll_events(struct worker_context *w)
     struct g1_backend *b = w->b;
     struct kevent events[8];
     struct timespec timeout;
-    uint64_t now, end, fault, kill_started, supplied, span;
+    uint64_t now, end, fault, span;
     int n, i;
-    if (!action_allowed(w, &now)) return;
-    end = atomic_load_explicit(&b->attempt_deadline_ns, memory_order_acquire);
+    if (!action_allowed(w, &now) ||
+        !reserve_call(w, &b->result.poll_calls, G1_POLL_CALL_CAP, true)) return;
+    /* The reservation rechecked the limit and took no extra tick on success. */
+    end = w->limit_ns;
     fault = atomic_load_explicit(&b->first_fault_ns, memory_order_acquire);
-    if (fault != 0) {
-        end = add_saturating(fault, G1_CLEANUP_NS);
-        supplied = atomic_load_explicit(&b->cleanup_deadline_ns, memory_order_acquire);
-        if (supplied != 0) end = minimum(end, supplied);
-        kill_started = atomic_load_explicit(&b->kill_started_ns, memory_order_acquire);
-        if (kill_started != 0) end = minimum(end, add_saturating(kill_started, G1_TERM_NS));
-        else if (now < add_saturating(fault, G1_TERM_NS))
-            end = minimum(end, add_saturating(fault, G1_TERM_NS));
-    }
-    if (end <= now) return;
+    if (fault && !atomic_load_explicit(&b->kill_started_ns, memory_order_acquire) &&
+        now < add_saturating(fault, G1_TERM_NS))
+        end = minimum(end, add_saturating(fault, G1_TERM_NS));
     span = minimum(end - now, G1_EVENT_SLICE_NS);
     timeout.tv_sec = 0;
     timeout.tv_nsec = (long)span;
-    if (!reserve_call(w, &b->result.poll_calls, G1_POLL_CALL_CAP, true)) return;
     n = kevent(b->kq, NULL, 0, events, 8, &timeout);
     if (n < 0) {
         if (errno != EINTR)
-            (void)g1_backend_fault(b, G1_BF_KQUEUE, g1_backend_clock_ns());
+            worker_fault_now(w, G1_BF_KQUEUE);
         return;
     }
     for (i = 0; i < n; ++i) {
         if (events[i].flags & EV_ERROR) {
-            (void)g1_backend_fault(b, G1_BF_KQUEUE, g1_backend_clock_ns());
+            worker_fault_now(w, G1_BF_KQUEUE);
             continue;
         }
         if (events[i].filter == EVFILT_PROC &&
             events[i].ident == (uintptr_t)b->result.child_pid) {
             if (events[i].fflags & NOTE_EXEC) {
                 if (!w->go_sent || !b->result.setup_proved)
-                    (void)g1_backend_fault(b, G1_BF_EXEC, g1_backend_clock_ns());
+                    worker_fault_now(w, G1_BF_EXEC);
                 else {
                     b->result.exec_observed = true;
-                    b->result.exec_observed_ns = g1_backend_clock_ns();
+                    b->result.exec_observed_ns = worker_timestamp(w);
                     state_advance(b, G1_BS_EXEC_OBSERVED);
                 }
             }
@@ -853,7 +923,7 @@ poll_events(struct worker_context *w)
                 if (!b->result.exec_observed ||
                     b->result.input_written != b->config.input_len ||
                     !b->result.input_closed)
-                    (void)g1_backend_fault(b, G1_BF_INPUT, g1_backend_clock_ns());
+                    worker_fault_now(w, G1_BF_INPUT);
             }
         }
     }
@@ -873,23 +943,28 @@ g1_backend_worker(void *opaque)
     int error;
     bool unclaimed = false;
     unsigned start_polls;
-    if (!atomic_compare_exchange_strong_explicit(&b->worker_claimed, &unclaimed,
-            true, memory_order_acq_rel, memory_order_acquire)) {
-        (void)g1_backend_fault(b, G1_BF_EXTERNAL, g1_backend_clock_ns());
-        return NULL;
-    }
     memset(&w, 0, sizeof(w));
     w.b = b;
+    if (!atomic_compare_exchange_strong_explicit(&b->worker_claimed, &unclaimed,
+            true, memory_order_acq_rel, memory_order_acquire)) {
+        /* No result or slot access by a losing claimant. */
+        now = worker_read_time(&w);
+        if (now) (void)g1_backend_fault(b, G1_BF_EXTERNAL, now);
+        return NULL;
+    }
     state_advance(b, G1_BS_WAIT_START);
     for (start_polls = 0; start_polls < G1_START_POLL_CAP; ++start_polls) {
         if (atomic_load_explicit(&b->start, memory_order_acquire)) break;
-        if (atomic_load_explicit(&b->command, memory_order_acquire) == G1_BC_STOP ||
-            atomic_load_explicit(&b->first_fault_ns, memory_order_acquire) != 0)
+        if (atomic_load_explicit(&b->command, memory_order_acquire) == G1_BC_STOP) {
+            w.stopped = true;
+            goto finish;
+        }
+        if (atomic_load_explicit(&b->first_fault_ns, memory_order_acquire) != 0)
             goto finish;
         (void)nanosleep(&idle, NULL);
     }
     if (start_polls == G1_START_POLL_CAP) {
-        (void)g1_backend_fault(b, G1_BF_OPERATION_LIMIT, g1_backend_clock_ns());
+        worker_fault_now(&w, G1_BF_OPERATION_LIMIT);
         goto finish;
     }
     if (!normal_action_allowed(&w)) goto finish;
@@ -900,12 +975,12 @@ g1_backend_worker(void *opaque)
     sigfillset(&blocked);
     error = pthread_sigmask(SIG_SETMASK, &blocked, NULL);
     if (error != 0) {
-        (void)g1_backend_fault(b, G1_BF_SETUP, g1_backend_clock_ns());
+        worker_fault_now(&w, G1_BF_SETUP);
         goto finish;
     }
     error = audit_descriptors(b->config.fd_ceiling);
     if (error != 0) {
-        (void)g1_backend_fault(b, G1_BF_FD_ROSTER, g1_backend_clock_ns());
+        worker_fault_now(&w, G1_BF_FD_ROSTER);
         goto finish;
     }
     if (!normal_action_allowed(&w)) goto finish;
@@ -913,11 +988,12 @@ g1_backend_worker(void *opaque)
     pid = fork();
     if (pid == 0) child_main(b, &defaults, &empty);
     error = errno;
-    b->result.fork_return_ns = g1_backend_clock_ns();
+    b->result.fork_return_ns = worker_timestamp(&w);
     b->result.fork_returned = true;
     if (pid < 0) {
         b->result.fork_errno = error;
-        (void)g1_backend_fault(b, G1_BF_FORK, g1_backend_clock_ns());
+        if (b->result.fork_return_ns)
+            (void)g1_backend_fault(b, G1_BF_FORK, b->result.fork_return_ns);
         goto finish;
     }
     b->result.created = true;
@@ -925,7 +1001,7 @@ g1_backend_worker(void *opaque)
     state_advance(b, G1_BS_CHILD_CREATED);
     if (!normal_action_allowed(&w)) {
         b->result.late_creation = true;
-        (void)g1_backend_fault(b, G1_BF_LATE_CREATION, g1_backend_clock_ns());
+        worker_fault_now(&w, G1_BF_LATE_CREATION);
     }
     /* No GO can be released before the registered process filter and READY. */
     (void)close_owned(&w, &b->stdin_pipe[0]);
@@ -952,7 +1028,7 @@ g1_backend_worker(void *opaque)
             if (b->stdin_pipe[1] >= 0) {
                 b->result.input_closed = close_owned(&w, &b->stdin_pipe[1]);
                 if (b->result.input_closed)
-                    b->result.input_close_ns = g1_backend_clock_ns();
+                    b->result.input_close_ns = w.last_ns;
             }
             cleanup_signals(&w);
         } else {

@@ -1,0 +1,547 @@
+{
+  "schemaVersion": 1,
+  "kind": "NativeSupervisorG1SourceRelease",
+  "requestId": "D5B-P01-NATIVE-SUPERVISOR-G1-R04",
+  "date": "2026-12-10",
+  "timezone": "America/Los_Angeles",
+  "incomingCommit": "d0e72b2e74a3ddee3e45743758cf436663e4b57b",
+  "incomingTree": "994e203153d55318db7d17469d3d9c0cb162c2f5",
+  "userScope": {
+    "statement": "Continue Primary Implementation until independently review or local validation",
+    "authorized": "Correct G1-IR-02 in the backend worker. Publish an immutable source/evidence pair for independent review. No Local assignment.",
+    "G1Started": true,
+    "separateG1ContinuationReceived": true,
+    "noMacOperation": true,
+    "noProviderOutreach": true
+  },
+  "ownership": {
+    "currentProjectOwner": "PrimaryImplementation",
+    "nextRole": "IndependentlyReview",
+    "assignment": "G1CorrectedExactNativeSourceAndSourceHostEvidenceOnly",
+    "localAssignment": "None",
+    "newIndependentReviewAssigned": true,
+    "completedStage1DiscoveryReissued": false
+  },
+  "independentReview": {
+    "verdict": "PassProjectOwnedQualificationProposalDesignOnly",
+    "reviewedProposalCommit": "e69f1970450ed1da80337c87d74cad063815587c",
+    "reviewedProposalTree": "cd2a3e21712427b2196332ecbb52cb4e1d897a74",
+    "publication": "189af31a9da0d72fa0e212cca0ce40198101cb3a",
+    "publicationTree": "273017d0fa0fefd3efca875590437d5fe674a1c3",
+    "materialFindings": [],
+    "requiredCorrections": [],
+    "primaryDisposition": "Accepted_DesignOnly",
+    "passAdoptsTrustRoot": false,
+    "passAuthorizesLocalOperation": false,
+    "retainedPaperCounterexamples": 20,
+    "executedCounterexamples": 0,
+    "currentSourceVerdict": "Pending_SeparateG1R04IndependentReviewRequired"
+  },
+  "alternative": {
+    "candidate": "OneProjectOwnedNativeCSupervisor_SeparateObserveQualifyCallModes",
+    "status": "SourceImplemented_NotDarwinBuilt_NotDeployed_NotAdmitted",
+    "newAssurancePathProposed": true,
+    "trustRootStatus": "Proposed_NotAdopted_NotIndependentlyAuthenticated",
+    "trustPremises": [
+      "T-01_LocalPlatformBase",
+      "T-02_NamedToolchainAndBuild",
+      "T-03_BootstrapAndPrivateRetention",
+      "T-04_ChangeControlAndApplicability",
+      "T-05_PrivateOriginalSessionContinuity"
+    ],
+    "newObserverCallerImplementationSuppliesHistoricalPERecords": false,
+    "historicalPE01PE03RecordsSupplied": false,
+    "PE02RequirementsChanged": false,
+    "candidateRuntimeAssumedAuthentic": false,
+    "opaqueServiceDependencyMayBeSilentlyOmitted": false,
+    "proposedFutureAttemptRetention": {
+      "directories": 1,
+      "fileCountMaximum": 6,
+      "objects": [
+        {
+          "path": "attempt.json",
+          "maximumBytes": 4096
+        },
+        {
+          "path": "stdout.bin",
+          "maximumBytes": 32769
+        },
+        {
+          "path": "stderr.bin",
+          "maximumBytes": 4097
+        },
+        {
+          "path": "events.bin",
+          "maximumBytes": 16384
+        },
+        {
+          "path": "caller_receipt.json",
+          "maximumBytes": 8192
+        },
+        {
+          "path": "manifest.json",
+          "maximumBytes": 8192
+        }
+      ],
+      "aggregatePayloadBytesMaximum": 73730,
+      "filesystemMetadataCapacityIncluded": false,
+      "filesystemCapacityDecisionRequired": true,
+      "actualParentAndPaths": "NotBound",
+      "recordFormatsAndCountCeilings": "ImplementedInG1Source_IndependentReviewPending_NotOperationallyBound",
+      "setupAndObservationBudgets": "FiniteSourceMaximaImplemented_ExactScopeAndActualApplicabilityNotBound",
+      "successfulAttemptPersistenceDeadline": "t0+300seconds",
+      "invalidAttemptPersistenceDeadline": "SharesFirstFaultCleanup_AtMostTauPlus10_NoKillPhaseOver5",
+      "authorizesCurrentCreation": false
+    },
+    "futureEvidenceRequired": [
+      "E-01",
+      "E-02",
+      "E-03",
+      "E-04",
+      "E-05",
+      "E-06",
+      "E-07",
+      "E-08"
+    ],
+    "nextAfterDesignPass": "G1R04CorrectedSourcePrepared_SeparateIndependentSourceReviewRequired",
+    "nativeBackend": {
+      "selection": "DarwinDirectParentFork_SafePreExec_Execve_KqueueNOTE_EXECandNOTE_EXIT_UnreapedChildSessionGroup_ExactWaitpid",
+      "alternateBackend": false,
+      "productionTarget": "arm64_Darwin_macOS13Minimum",
+      "DarwinSDKBuild": "NotRun",
+      "actualAPIs": "NotRun",
+      "supportedObservation": "DirectSameOrdinaryImage_1MiBPerFile_16MiBAggregate_FiniteRoster_UnsupportedFormsRefuse"
+    }
+  },
+  "binding": {
+    "previousState": "NotBound_AwaitingStage1Evidence",
+    "currentState": "BindingBlocked",
+    "candidateBound": false,
+    "actualRuntimeAdmission": "NotEstablished",
+    "actualCallerQualification": "NotEstablished",
+    "readerScopeDecision": "NotReady",
+    "readerInvocationAuthorized": false
+  },
+  "providerAdapter": "Unavailable",
+  "acceptedReader": {
+    "version": "1.0.3",
+    "requestId": "D5B-P01-RECONCILIATION-READER-R05",
+    "sourceCommit": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+    "sourceTree": "a02649b158112e78877a3b04849df0e6757ece5a",
+    "independentVerdictCommit": "b03c3bad8f87c864298b6593f036578da3ed36e7",
+    "verdict": "PassPreservedRecordReaderSourceOnly",
+    "INV05": "Closed_SourceOnly",
+    "OUT01": "Closed_PreservedWithinExistingFiniteBoundary",
+    "sourcePath": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/p01_reconcile_v1.py",
+    "sourcePin": {
+      "bytes": 156028,
+      "sha256": "921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8",
+      "gitBlob": "fd28e4eacd3aa8548786c9594b7b34e2bb729265"
+    },
+    "launchPath": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/LAUNCH_SPEC.json",
+    "launchPin": {
+      "bytes": 54191,
+      "sha256": "fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076",
+      "gitBlob": "c7b576d78162ac99b6f5e8d4da4fbe5984afca68"
+    },
+    "literalArgumentPin": {
+      "bytes": 51953,
+      "sha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc",
+      "gitBlob": "514be1301e5dcd8bee5401401ff78fcdf795e466"
+    },
+    "canonicalArgvPin": {
+      "bytes": 52168,
+      "sha256": "7250ef9c11a1afe36042e5f474d757fba9a14565c8e109838571ecc49e69bde2",
+      "gitBlob": "f57572723bdf0dfbb53f1432cd3f2e1c01ee3790"
+    },
+    "canonicalArgvEncoding": "JSON ensure_ascii=true sort_keys=true separators=(comma,colon) followed by LF; UTF-8/ASCII",
+    "argumentCount": 7,
+    "prefixArguments": [
+      "/usr/bin/python3",
+      "-I",
+      "-S",
+      "-B",
+      "-c"
+    ],
+    "finalArgument": "--anchors-stdin",
+    "literalArgumentSource": "Unchanged launchPath argv[5]; never reconstruct as a shell command",
+    "environment": {
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/usr/bin:/bin:/usr/sbin:/sbin"
+    },
+    "cwd": "/",
+    "sourceEffects": {
+      "applicationWrites": 0,
+      "captureReplay": false,
+      "childProcesses": 0,
+      "deploymentChanges": false,
+      "network": false,
+      "newPythonProcess": 1,
+      "optionalSelfcheckRead": false,
+      "repositorySync": false
+    }
+  },
+  "acceptedDesign": {
+    "publication": "9ec18ac9503249047291d1e5248dc9d94769aaa7",
+    "independentVerdictCommit": "b27158cc414092432cca149c06ea98c8178da33c",
+    "verdict": "PassRuntimeCallerQualificationDesignOnly",
+    "materialMethodCorrectionsRequired": false
+  },
+  "acceptedRuntimePlanValidator": {
+    "requestId": "D5B-P01-RUNTIME-PLAN-VALIDATOR-R01",
+    "verdict": "PassRuntimePlanValidatorSourceOnly",
+    "independentPublication": "49f277a318521cc6d6d403f7fce2ade3c959b961",
+    "reviewedSource": "b9296a3866ab42afdde55047d1f64278866dc161",
+    "reviewedSourceTree": "2dabc16de58a756d0fb56c56d220a8813b31af3d",
+    "materialFindings": [],
+    "sourceCorrectionRequired": false,
+    "sourcePins": [
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1/runtime_plan_v1.py",
+        "bytes": 23528,
+        "sha256": "7debe43437098df97fb9b4bee5f8d7cad136090bae34931e1e2ade02dd0ce0b5",
+        "gitBlob": "bad94c52144ca0f1cbbc04966141ae56488d0c08"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1/test_runtime_plan_v1.py",
+        "bytes": 72962,
+        "sha256": "c3e6d5c207f17eee320cdf92983f3c82f154231f1ee67491a286664cc6618775",
+        "gitBlob": "6f7aaaeed4eea587f07e70137a3b4412bb58909c"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08/DESIGN.md",
+        "bytes": 17379,
+        "sha256": "0fa6564602cb9f9125a0feb2f7b3f79a788048e2330e52b4ae965d327e70f3a6",
+        "gitBlob": "a616f1b3694492a42037e48715c20b4c6e407b75"
+      }
+    ],
+    "reportedIndependentTestMethods": 101,
+    "distinctNormalizedMethodBodies": 100,
+    "reportedIndependentResult": "Passed_NormalExit0_NoFailuresErrorsSkips",
+    "evidenceUse": "RetainedIndependentSourceHostEvidence_NotRerunByThisContinuation",
+    "actualQualificationRowsClosed": 0
+  },
+  "acceptedInvocationDataValidator": {
+    "requestId": "D5B-P01-INVOCATION-DATA-VALIDATOR-R01",
+    "verdict": "PassInvocationDataValidatorSourceOnly",
+    "independentPublication": "92f05cfa29160a15ccd1d4288824e48cfa7a7238",
+    "reviewedSource": "8894cb8c464bc8629671d227c789f9fd0d227460",
+    "reviewedSourceTree": "dec82eb2e8ed5c48edf8fc76fa3ce8c40a0a1bc4",
+    "materialFindings": [],
+    "requiredSourceCorrections": [],
+    "sourcePins": [
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/P01InvocationDataV1/invocation_data_v1.py",
+        "bytes": 13153,
+        "sha256": "3b7801e6409e86969f5b31048889ff75d76fd6b738cdcb892cea9432a460d8e9",
+        "gitBlob": "28d27843da31b7e1ab64768ca6de30a678583cd6"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/P01InvocationDataV1/test_invocation_data_v1.py",
+        "bytes": 46960,
+        "sha256": "c7ac8cc32de41dd37b75a9f43d3d33be379356b1e9e64747d82103b0c53eb145",
+        "gitBlob": "ecdbce6d6ab28ce470a798ebeacd00a2fbc1e36e"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_INVOCATION_DATA_VALIDATOR_R01_2026-12-08/DESIGN.md",
+        "bytes": 15761,
+        "sha256": "ce05b0157b4ac99664083ae9263e040cb8ebef6436777ed6381c170eb419f5fe",
+        "gitBlob": "9f2c363b6623db145fa333a498adefc912e374f3"
+      }
+    ],
+    "reportedIndependentReplayMethods": 62,
+    "reportedIndependentReplayNormalExit": 0,
+    "reportedIndependentReplayCompleteSeparateStreams": true,
+    "reportedIndependentProbeCases": 38,
+    "reportedIndependentProbeFailures": 0,
+    "probeCaptureScope": "RetainedResultJSONAndReviewerReportedToolExit_SeparateProbeStreamsNotArchived",
+    "evidenceUse": "RetainedIndependentEvidence_CheckedAsData_NotRerunByThisContinuation",
+    "actualQualificationRowsClosed": 0,
+    "nonblockingObservations": [
+      {
+        "id": "N-01",
+        "category": "RegressionPrecision",
+        "location": "Tools/AssemblyShadow/R03IR/D5Local/P01InvocationDataV1/test_invocation_data_v1.py:817-825",
+        "summary": "Submitted boolean byteLength cases use length three and do not isolate zero/one equality aliases. Current implementation is correct.",
+        "cases": [
+          {
+            "id": "empty_length_false_refuses",
+            "input": "Synthetic empty bytes, correct digest, byteLength=false",
+            "expected": "StdinBindingMismatch",
+            "observed": "StdinBindingMismatch"
+          },
+          {
+            "id": "one_byte_length_true_refuses",
+            "input": "Synthetic one NUL byte, correct digest, byteLength=true",
+            "expected": "StdinBindingMismatch",
+            "observed": "StdinBindingMismatch"
+          }
+        ],
+        "blocking": false,
+        "sourceCorrectionRequired": false,
+        "recommendation": "Retain these precise cases at future ordinary test maintenance; no new implementation scope is assigned."
+      }
+    ],
+    "N01Disposition": "AcknowledgedOptionalFutureRegressionMaintenance_NoCurrentSourceChangeOrReviewCondition"
+  },
+  "carriedEstablishedEvidence": {
+    "sourceAndLaunch": "Matched_LocalReportAndPrimaryImmutableSourceCheck",
+    "sameSessionExistingObjects": "EstablishedByLocalPrivateEvidenceReport",
+    "mandatoryPriorAnchors": {
+      "indexSha256": "EstablishedByLocalPrivateEvidenceReport",
+      "admissionSha256": "EstablishedByLocalPrivateEvidenceReport",
+      "approvalSha256": "EstablishedByLocalPrivateEvidenceReport",
+      "originalCount": "EstablishedByLocalPrivateEvidenceReport",
+      "archiveTotalBytes": "EstablishedByLocalPrivateEvidenceReport"
+    },
+    "privateAnchorValuesIncluded": false,
+    "separatePriorByteLengths": {
+      "index": "Unavailable_NullPermitted",
+      "admission": "EstablishedByLocalPrivateEvidenceReport",
+      "approval": "EstablishedByLocalPrivateEvidenceReport"
+    },
+    "privateValuesIndependentlyInspectedByPrimary": false,
+    "freshMacObservationClaimed": false
+  },
+  "requirementCounts": {
+    "total": 25,
+    "supportedFullCandidateRequirements": 0,
+    "unknown": 20,
+    "unsupportedUnchangedR04RecipeOnly": 5
+  },
+  "unsupportedUnchangedR04RecipeIds": [
+    "CQ-03",
+    "CQ-05",
+    "CQ-06",
+    "CQ-09",
+    "CQ-10"
+  ],
+  "otherFacilityApis": "Unknown_NotProvedUnsupported",
+  "existingProviderEvidenceRoute": {
+    "proposalId": "D5B-P01-PROVIDER-EVIDENCE-RESOLUTION-PROPOSAL-R01",
+    "proposal": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CANDIDATE_BINDING_DISPOSITION_R01_2026-12-08/PROVIDER_EVIDENCE_PROPOSAL.md",
+    "groups": {
+      "PE-01": "AuthenticatedActualFacilityContracts",
+      "PE-02": "AuthenticatedFiniteInstallationSelectionDependencyProfile",
+      "PE-03": "ExactCallerSupervisionCaptureAndRetentionEvidence"
+    },
+    "oldRequestAndTemplateUnchanged": true,
+    "privateIndexAsciiMaximum": 16384,
+    "existingRecordReferencesMaximum": 6,
+    "availabilityStatus": "NoAuthenticatedSupplierAvailabilityResponse_NewUserAccessStatementOnly",
+    "newCandidateRecordsAreSeparateEffectsScope": true
+  },
+  "currentEffects": {
+    "sourceOrTestChanges": true,
+    "G1ImplementationStarted": true,
+    "sourceHostEvidence": "SeePublishedSourceHostSummary_ExactSourceBinding",
+    "nativeDarwinBuilds": 0,
+    "newMacReads": 0,
+    "newMacProcesses": 0,
+    "newMacDiagnostics": 0,
+    "newMacFixtureExecutions": 0,
+    "readerAttempts": 0,
+    "privateAnchorReads": 0,
+    "providerOutreach": false,
+    "checkoutSynchronization": false,
+    "existingObjectCleanup": false,
+    "localPublication": false,
+    "localOwnedRecordChanges": false,
+    "proposedOperationalPrivateAttemptRecordsCreated": false,
+    "sourceHostSyntheticTemporaryObjects": "CreatedOnlyForFocusedPortableTests_NotOperationalRecords",
+    "githubSourceAndDocumentationPublication": true
+  },
+  "gates": {
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "D5BLocalExecution": "NotAuthorized",
+    "D5LocalValidation": "NotAuthorized",
+    "independentlyReviewedExecutableAdmission": "Pending",
+    "approvedEnvelopeGitBlob": null,
+    "R03Accepted": false,
+    "H2Passed": false,
+    "ReadyForHumanReviewGate": false,
+    "nativeUnityPlayer": "NotRun",
+    "realPlayerCellsNoCoverage": 18
+  },
+  "receiptId": "D5B-P01-NATIVE-SUPERVISOR-G1-R04-PRIMARY-SOURCE-RELEASE",
+  "nextIncrement": {
+    "gate": "G1",
+    "status": "CorrectedR04SourcePrepared_AwaitingIndependentSourceReview",
+    "deliverable": "ExactNativeSource_DesignBuildProtocol_FocusedSourceHostEvidence_SeparateIndependentSourceReview",
+    "controllingDocuments": [
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROJECT_OWNED_QUALIFICATION_PROPOSAL_R01_2026-12-09/EVIDENCE_AND_GATES.md",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROJECT_OWNED_QUALIFICATION_PROPOSAL_R01_2026-12-09/CANDIDATE_DESIGN.md",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROJECT_OWNED_QUALIFICATION_PROPOSAL_R01_INDEPENDENT_REVIEW_2026-12-09/INDEPENDENT_REVIEW.md"
+    ],
+    "existingImplementationObligations": [
+      {
+        "id": "I-01",
+        "obligation": "Select and prove actual creation, safe pre-exec/threading, handover and shutdown mechanism; pending creation cannot block the sole controller or resurrect an invalid attempt.",
+        "existingGates": [
+          "G1",
+          "G4"
+        ],
+        "capabilityEstablished": false,
+        "G1SourceImplementation": "Prepared_ForIndependentReview"
+      },
+      {
+        "id": "I-02",
+        "obligation": "Keep ownership valid through every signalling decision; exact-child wait/reap; no signal to a reused identifier after reap or uncertain creation.",
+        "existingGates": [
+          "G1",
+          "G4"
+        ],
+        "capabilityEstablished": false,
+        "G1SourceImplementation": "Prepared_ForIndependentReview"
+      },
+      {
+        "id": "I-03",
+        "obligation": "Implement monotone first-fault 300+5+5 accounting and an early-KILL limit, with clock/suspend applicability and honest decision/completion distinctions.",
+        "existingGates": [
+          "G1",
+          "G4"
+        ],
+        "capabilityEstablished": false,
+        "G1SourceImplementation": "Prepared_ForIndependentReview"
+      },
+      {
+        "id": "I-04",
+        "obligation": "Prove complete separate bounded capture and persistence deadlines, including terminal-state readers rejecting stale or late success-looking bytes.",
+        "existingGates": [
+          "G1",
+          "G4"
+        ],
+        "capabilityEstablished": false,
+        "G1SourceImplementation": "Prepared_ForIndependentReview"
+      },
+      {
+        "id": "I-05",
+        "obligation": "Define durable stable-scope pre-creation consumption, disjoint exclusive retention and refusal under crash, concurrency, lost/ambiguous records or regenerated tokens.",
+        "existingGates": [
+          "G1",
+          "G2",
+          "G4",
+          "G5"
+        ],
+        "capabilityEstablished": false,
+        "G1SourceImplementation": "Prepared_ForIndependentReview"
+      }
+    ],
+    "independentReviewHandoffName": "[HANDOFF: Primary Implementation -> Independently Review]",
+    "automaticLocalAssignment": false,
+    "sourceWorkCanProgressWithoutPE02UponContinuation": true,
+    "actualAdmissionStillRequiresIndependentPE02": true
+  },
+  "gateSequence": [
+    {
+      "id": "G0",
+      "status": "ThisDesignOnlyPass",
+      "authorityGranted": "None"
+    },
+    {
+      "id": "G1",
+      "status": "R03ReturnConsumed_R04CorrectedSourceIndependentReviewPending",
+      "deliverable": "One native supervisor source release, selected backend, finite observer, state/concurrency rules, retention and consumption protocol, build/dependencies, focused source-host cases and independent source review",
+      "automaticLocalAssignment": false
+    },
+    {
+      "id": "G2",
+      "status": "Blocked_PendingCorrectedG1SourcePass_ThenSeparateConcreteRootBuildBootstrapEffectsDecision",
+      "requiresLaterRootAdoptionDecision": true
+    },
+    {
+      "id": "G3",
+      "status": "Blocked_ActualBindingAndRuntimeAdmissionIncludingIndependentPE02"
+    },
+    {
+      "id": "G4",
+      "status": "NotRun_ActualCandidateSyntheticQualificationAfterApplicableRuntimeGate"
+    },
+    {
+      "id": "G5",
+      "status": "NotReady_SeparateAtMostOnceR05Decision"
+    }
+  ],
+  "sourceReviewDecisionRequested": {
+    "passName": "PassNativeSupervisorSourceOnly",
+    "alternative": "ReturnRequired",
+    "scope": "ExactSourceAndAccuratelyScopedSourceHostEvidenceOnly",
+    "doesNotAdoptRoot": true,
+    "doesNotCloseActualRows": true,
+    "doesNotAssignLocal": true
+  },
+  "returnedNativeSourceReview": {
+    "requestId": "D5B-P01-NATIVE-SUPERVISOR-G1-R03",
+    "verdict": "ReturnRequired",
+    "publication": "d0e72b2e74a3ddee3e45743758cf436663e4b57b",
+    "publicationTree": "994e203153d55318db7d17469d3d9c0cb162c2f5",
+    "reviewedSource": "d1447bc31afde06c00a7350548b53845191be24b",
+    "reviewedSourceTree": "9dd8826a4bb3ca61bd880efb8107b5219bb4856a",
+    "reviewedHandoff": "8cf25133ccb7e1bbb803a2c699302a5d2742ddc6",
+    "reviewedHandoffTree": "45ff04a5dc8a518d530ce8200804359cd153c4ea",
+    "materialFindings": [
+      "G1-IR-02"
+    ],
+    "G1IR01": "Closed_SourceOnly_OrchestrationIncludingSynchronousInitializationAndPreWorkerAbort",
+    "N01": "Resolved_DocumentationOnly_PreservedFromR02",
+    "retainedIndependentReplayCommands": 128,
+    "retainedIndependentProbeCommands": 6,
+    "probeFailedRefusalExpectationsPerBuild": 4,
+    "primaryDisposition": "Consumed_CorrectedSourceResubmission_IndependentClosurePending",
+    "G2Status": "Blocked_PendingCorrectedG1IndependentSourcePass"
+  },
+  "correction": {
+    "id": "G1-IR-02",
+    "scope": "BackendWorkerClockHistory_OriginalCleanupLimits_TerminalDenial",
+    "G1IR01": "Closed_SourceOnly_OrchestrationIncludingSynchronousInitializationAndPreWorkerAbort",
+    "N01": "Resolved_DocumentationOnly_PreservedFromR02",
+    "independentClosure": "Pending",
+    "newBackend": false,
+    "timingLimitChange": false,
+    "wireFormatChange": false,
+    "newLocalEffectsAuthorized": false,
+    "prestartOwnership": "OrchestrationUntilSuccessfulThreadCreation",
+    "workerClaim": "Exclusive",
+    "runtimeDecisionChanged": false
+  },
+  "earlierNativeSourceReview": {
+    "requestId": "D5B-P01-NATIVE-SUPERVISOR-G1-R01",
+    "verdict": "ReturnRequired",
+    "publication": "3ea26709728167277e271d2e1703eb03187e8ad3",
+    "publicationTree": "57c60f50f287ecf419147250b658da11c6307b34",
+    "reviewedSource": "8fcfa02154d0d5337345923181415c7f328a8ce2",
+    "reviewedSourceTree": "7db4aac82353a5b2327c0f6c14043f75c758748b",
+    "reviewedHandoff": "6c507fd494e645fe458322ef633ef0cab53bdfde",
+    "materialFindings": [
+      "G1-IR-01"
+    ],
+    "nonblockingObservations": [
+      "N-01"
+    ],
+    "primaryDisposition": "Consumed_CorrectedSourceResubmission_IndependentClosurePending",
+    "retainedIndependentReplayCommands": 48,
+    "retainedIndependentNegativeClockExpectationsFailed": 4,
+    "G2Status": "Blocked_PendingCorrectedG1IndependentSourcePass"
+  },
+  "priorR02Return": {
+    "requestId": "D5B-P01-NATIVE-SUPERVISOR-G1-R02",
+    "verdict": "ReturnRequired",
+    "publication": "459e10c9ca7c3c74b323fb4442bb92198b8b4828",
+    "publicationTree": "6e7064e4265e9e44f85960369060ac67df835f97",
+    "reviewedSource": "52e4229133b5685d3eae750990b0395087f24c7a",
+    "reviewedSourceTree": "45856fe83379661d379cf660a9cac4b79fc0f3c3",
+    "reviewedHandoff": "adb6d3e274e9b12b79649598aa7c3df05d70fb76",
+    "reviewedHandoffTree": "ed19fd4b30ac3ed54734cd5c3e02fe0f0629af20",
+    "materialFindings": [
+      "G1-IR-01"
+    ],
+    "N01": "Resolved_DocumentationOnly",
+    "retainedIndependentReplayCommands": 120,
+    "retainedUnchangedHarnessCommands": 7,
+    "conditionalInitializationTraces": 4,
+    "independentTracesExecuted": false,
+    "primaryDisposition": "Consumed_CorrectedSourceResubmission_IndependentClosurePending",
+    "G2Status": "Blocked_PendingCorrectedG1IndependentSourcePass"
+  }
+}

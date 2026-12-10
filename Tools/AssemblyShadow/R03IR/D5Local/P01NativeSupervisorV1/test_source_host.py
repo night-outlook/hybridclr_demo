@@ -179,6 +179,23 @@ def main() -> int:
                 run(name, [executable], env=env)
 
             run_init_sequence("init_sequence", flags)
+
+            def run_worker_sequence(name: str, options: list[str],
+                                    env: dict[str, str] | None = None) -> None:
+                # Use the same inert setup and complete symbol gate as the
+                # reviewer probe. Retain abort and the clock initializer
+                # even if the latter is inlined at every call site.
+                executable = str(build / name)
+                run(name + "_compile", options + sections + declarations +
+                    ["-DP01_DRIVER_SOURCE_HOST_TEST", "worker_sequence_test.c",
+                     "-Wl,--gc-sections", "-Wl,--undefined=g1_backend_abort_setup",
+                     "-Wl,--undefined=g1_backend_clock_init",
+                     "-o", executable])
+                symbols = run(name + "_symbols", ["nm", executable]).stdout.decode()
+                check_init_symbols(symbols)
+                run(name, [executable], env=env)
+
+            run_worker_sequence("worker_sequence", flags)
             # Declaration-only checks are not compilation against a Darwin SDK.
             for source in ("main.c", "driver.c", "private_io.c", "store.c", "observer.c"):
                 run("declarations_" + source[:-2], flags + declarations + ["-DF_FULLFSYNC=51", "-Dst_mtimespec=st_mtim", "-Dst_ctimespec=st_ctim", "-fsyntax-only", source])
@@ -221,6 +238,7 @@ def main() -> int:
                 for case in CLOCK_SEQUENCE_CASES:
                     run("clock_sanitize_" + case, [str(build / "clock_sequence_asan"), case], env=sanit_env)
                 run_init_sequence("init_sequence_sanitize", sanitize + ["-O2"], sanit_env)
+                run_worker_sequence("worker_sequence_sanitize", sanitize + ["-O2"], sanit_env)
         passed = True
     finally:
         sources = {str(p.relative_to(ROOT)): {"bytes": p.stat().st_size, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
