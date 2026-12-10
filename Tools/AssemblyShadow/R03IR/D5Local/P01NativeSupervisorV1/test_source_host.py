@@ -40,6 +40,44 @@ PURE_DRIVER_FORBIDDEN = re.compile(
     r"p01_store_worker|p01_observer_run|p01_private_(?:request|result)|p01_pipe_read|"
     r"g1_backend_(?:init|worker|start|clock_init|command))(?:@|$)", re.MULTILINE)
 
+# The initialization harness links real backend setup and clock conversion.
+# Its only host dependencies are test diagnostics, memory and runtime support.
+INIT_BACKEND = frozenset({
+    "g1_backend_init", "g1_backend_clock_init", "g1_backend_clock_ns",
+    "g1_backend_abort_setup", "g1_backend_fault",
+})
+INIT_IMPORT = re.compile(
+    r"(?:_ITM_(?:de)?registerTMCloneTable|__gmon_start__|__cxa_finalize|"
+    r"__libc_start_main|__assert_fail|__errno_location|__stack_chk_fail|"
+    r"__(?:asan|ubsan)_\w+|memcpy|memmove|memset|memcmp|strcmp|strlen|"
+    r"stderr|stdout|puts|putchar|fputc|fwrite|printf|fprintf|__f?printf_chk|_Exit|abort)")
+INIT_FORBIDDEN = re.compile(
+    r"(?:mach_\w+|pthread_\w+|sigaction|getpid|pipe2?|fcntl|dup2?|setsid|chdir|"
+    r"fork|execve|kill|waitpid|kevent|kqueue|proc_pidinfo|nanosleep|"
+    r"open|openat|read|write|close|fsync|child_main|process_attempt|"
+    r"orchestration_entry|store_entry|prepare_store|observe|retain_snapshot|"
+    r"finish_process|initialize_signals|stop_and_exit|p01_(?!control_)\w+)")
+
+def check_init_symbols(symbols: str) -> None:
+    """Require the real initializer and abort code, but no native dependencies."""
+    defined = set()
+    for line in symbols.splitlines():
+        fields = line.split()
+        if len(fields) not in (2, 3):
+            raise RuntimeError(f"unexpected initialization nm record: {line!r}")
+        kind, name = fields[-2:]
+        name = name.split("@", 1)[0]
+        if len(fields) == 2 and not INIT_IMPORT.fullmatch(name):
+            raise RuntimeError(f"unexpected initialization test import: {name}")
+        if len(fields) == 3 and kind == "T":
+            defined.add(name)
+        # Check defined entries too, including compiler-generated clones.
+        base = name.split(".", 1)[0]
+        if INIT_FORBIDDEN.fullmatch(base) or (base.startswith("g1_backend_") and base not in INIT_BACKEND):
+            raise RuntimeError(f"production API remained in initialization test: {name}")
+    if INIT_BACKEND - defined:
+        raise RuntimeError(f"missing initialization test functions: {sorted(INIT_BACKEND - defined)}")
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence-dir", type=Path, required=True)
@@ -126,6 +164,21 @@ def main() -> int:
                 raise RuntimeError("production entry or I/O/thread/process API remained in clock test")
             for case in CLOCK_SEQUENCE_CASES:
                 run("clock_" + case, [str(build / "clock_sequence"), case])
+
+            def run_init_sequence(name: str, options: list[str], env: dict[str, str] | None = None) -> None:
+                backend = str(build / (name + ".o"))
+                executable = str(build / name)
+                common = options + sections + ["-DP01_DRIVER_SOURCE_HOST_TEST"]
+                # Only the backend double needs Darwin declarations.
+                run(name + "_compile", common + declarations +
+                    ["-c", "init_backend_test.c", "-o", backend])
+                run(name + "_link", common + ["init_sequence_test.c", "control.c", backend,
+                                             "-Wl,--gc-sections", "-o", executable])
+                symbols = run(name + "_symbols", ["nm", executable]).stdout.decode()
+                check_init_symbols(symbols)
+                run(name, [executable], env=env)
+
+            run_init_sequence("init_sequence", flags)
             # Declaration-only checks are not compilation against a Darwin SDK.
             for source in ("main.c", "driver.c", "private_io.c", "store.c", "observer.c"):
                 run("declarations_" + source[:-2], flags + declarations + ["-DF_FULLFSYNC=51", "-Dst_mtimespec=st_mtim", "-Dst_ctimespec=st_ctim", "-fsyntax-only", source])
@@ -167,6 +220,7 @@ def main() -> int:
                     raise RuntimeError("production API remained in sanitized clock test")
                 for case in CLOCK_SEQUENCE_CASES:
                     run("clock_sanitize_" + case, [str(build / "clock_sequence_asan"), case], env=sanit_env)
+                run_init_sequence("init_sequence_sanitize", sanitize + ["-O2"], sanit_env)
         passed = True
     finally:
         sources = {str(p.relative_to(ROOT)): {"bytes": p.stat().st_size, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}

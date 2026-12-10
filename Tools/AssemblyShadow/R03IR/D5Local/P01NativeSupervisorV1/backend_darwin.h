@@ -134,7 +134,7 @@ struct g1_backend {
     /* Immutable after init; pointed-to argv/env/cwd storage must stay alive. */
     struct g1_backend_config config;
     uint8_t input_bytes[G1_INPUT_CAP];
-    /* Single owner: backend worker. Read only after acquire(done)==true. */
+    /* Single owner: setup until transfer to worker. Read after acquire(done). */
     struct g1_backend_result result;
     int stdin_pipe[2];
     int stdout_pipe[2];
@@ -170,10 +170,18 @@ uint64_t g1_backend_clock_ns(void);
  * Held output FDs may be written, but not concurrently closed before fork and
  * child setup complete. Config/argv/env/cwd are frozen and lifetime-pinned
  * until done or process termination, including after a controller deadline.
- * The bounded own-FD roster is rechecked immediately before fork.
+ * The bounded own-FD roster is rechecked immediately before fork. The setup
+ * owner must guard time before and after this clock-free call. For non-null
+ * arguments even an error leaves all acquired slots with that owner: abort
+ * setup once on failure, or transfer to one worker on success.
  */
 int g1_backend_init(struct g1_backend *b,
                     const struct g1_backend_config *config);
+
+/* Only after permanent fault, before creating any worker or submitting start.
+ * checked_now returns a checked cleanup timestamp, or zero to stop closing. */
+void g1_backend_abort_setup(struct g1_backend *b,
+                            uint64_t (*checked_now)(void *), void *owner);
 
 /* Release once, immediately after the controller arms the attempt clock. */
 int g1_backend_start(struct g1_backend *b, uint64_t t0_ns,

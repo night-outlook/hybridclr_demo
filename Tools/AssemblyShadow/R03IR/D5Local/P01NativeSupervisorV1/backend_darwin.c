@@ -211,8 +211,11 @@ make_pipe(int fd[2], bool read_nonblocking, bool write_nonblocking,
     return error;
 }
 
-static void
-init_unwind(struct g1_backend *b)
+/* No backend thread exists on this path. Keep all time observations with
+ * the setup owner; never enter worker polling or sample a second clock. */
+void
+g1_backend_abort_setup(struct g1_backend *b,
+                       uint64_t (*checked_now)(void *), void *owner)
 {
     int *fds[] = {
         &b->stdin_pipe[0], &b->stdin_pipe[1],
@@ -222,16 +225,32 @@ init_unwind(struct g1_backend *b)
         &b->go_pipe[0], &b->go_pipe[1], &b->kq
     };
     size_t i;
+    bool unclaimed = false;
+    uint64_t completed = 0;
+    if (!atomic_load_explicit(&b->first_fault_ns, memory_order_acquire) ||
+        atomic_load_explicit(&b->submitted, memory_order_acquire) ||
+        !atomic_compare_exchange_strong_explicit(&b->worker_claimed, &unclaimed,
+            true, memory_order_acq_rel, memory_order_acquire)) return;
+    state_advance(b, G1_BS_CLEANUP);
     for (i = 0; i < sizeof(fds) / sizeof(fds[0]); ++i) {
         if (*fds[i] >= 0) {
+            if (!checked_now(owner)) break;
             if (close(*fds[i]) == 0) *fds[i] = -1;
             else {
                 b->result.close_uncertain = true;
                 b->result.close_errno = errno;
                 *fds[i] = -2; /* never retry a close of uncertain disposition */
             }
+            completed = checked_now(owner);
+            if (!completed) break;
         }
     }
+    if (i == sizeof(fds) / sizeof(fds[0]) && completed && !b->result.close_uncertain) {
+        b->result.all_parent_pipes_closed = true;
+        b->result.final_close_ns = completed;
+    }
+    state_advance(b, G1_BS_FINISHED);
+    atomic_store_explicit(&b->done, true, memory_order_release);
 }
 
 int
@@ -263,7 +282,7 @@ g1_backend_init(struct g1_backend *b,
     if (!atomic_is_lock_free(&b->start) || !atomic_is_lock_free(&b->done) ||
         !atomic_is_lock_free(&b->command) ||
         !atomic_is_lock_free(&b->first_fault_ns)) return ENOTSUP;
-    if (g1_backend_clock_ns() == 0 || config->path == NULL ||
+    if (config->path == NULL ||
         config->argv == NULL || config->argv[0] == NULL ||
         config->envp == NULL || config->cwd == NULL ||
         config->input == NULL || config->input_len == 0 ||
@@ -287,10 +306,7 @@ g1_backend_init(struct g1_backend *b,
         else error = configure_fd(b->kq, false, false);
     }
     if (error == 0) error = audit_descriptors(config->fd_ceiling);
-    if (error != 0) {
-        init_unwind(b);
-        return error;
-    }
+    if (error != 0) return error; /* caller retains partial setup for guarded abort */
     state_advance(b, G1_BS_READY);
     return 0;
 }

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "kind": "G1R03RetainedArchitectureDocuments",
+  "sourcePublication": "8fcfa02154d0d5337345923181415c7f328a8ce2",
+  "availableUnchangedAtIncomingReview": "459e10c9ca7c3c74b323fb4442bb92198b8b4828",
+  "R03Overrides": [
+    "SOURCE_RELEASE.md",
+    "CORRECTION.md",
+    "STATE.json",
+    "OBSERVER.md",
+    "INDEPENDENT_REVIEW_REQUEST.md",
+    "SOURCE_HOST_EVIDENCE.md"
+  ],
+  "files": [
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R01_2026-12-09/BACKEND.md",
+      "bytes": 27154,
+      "sha256": "87ee00b4aaa7f876c5cbcc833c01a1f8e1af3e49d7832d386142c0bef9bb83bb",
+      "gitBlob": "c9ad887aabdba8e8dc220f9d95d7d7ac95b258ba"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R01_2026-12-09/RETENTION.md",
+      "bytes": 24245,
+      "sha256": "53d19bb604a6fd74d8d54ebd1867aaadf3cbc089ccb1ae5c9f77ba392b24ae15",
+      "gitBlob": "e786043a1357bf124dbeb02053a8c9b84d9f3c1a"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R01_2026-12-09/PROTOCOL.md",
+      "bytes": 11127,
+      "sha256": "d9a600cb626379c918933efcb62af20ebb82ce988140ac2b3971a6c73d252ebc",
+      "gitBlob": "ac4e9760d7625d882015b21382aa251075ff4d59"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R01_2026-12-09/BUILD_AND_DEPENDENCIES.md",
+      "bytes": 7384,
+      "sha256": "7629a4cf3fa477309706b97455c2608b619d17ddca7f9d53b168bebe8a0ecfbc",
+      "gitBlob": "77a869efaf11000f486fff717db46312c2fbf144"
+    },
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R01_2026-12-09/COVERAGE_AND_LIMITS.md",
+      "bytes": 8424,
+      "sha256": "6468a8395cbba4030d94cb55c83d62a398336ba7cbf6b9a7ae1d0518495e9c12",
+      "gitBlob": "5745ef922234f4ed5d2d99fe43c520fcc4a522f5"
+    }
+  ],
+  "testCountAuthority": "R01 and R02 counts are historical. Current: R03 SOURCE_HOST_EVIDENCE.md and source_host/SUMMARY.json.",
+  "noOperationalAuthority": true,
+  "interfaceOverride": "backend_darwin.h: explicit pre-worker fault-only abort API; setup owns partial descriptors until guarded abort or transfer"
+}

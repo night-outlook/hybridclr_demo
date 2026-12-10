@@ -1,0 +1,17 @@
+# D5B-P01-NATIVE-SUPERVISOR-G1-R03 — independent source review
+
+**Next role: Independently Review.** Issue **PassNativeSupervisorSourceOnly** or **ReturnRequired** on the exact source P and its sole evidence child H. Determine G1-IR-01 independently. Primary has not closed it. No Local assignment.
+
+1. Read Docs/AssemblyShadow/README.md, then Handoff/WEB_TO_LOCAL.md at H. Verify all four repository heads and this packet's SOURCE_IDENTITY.json, PUBLICATION_CONTRACT.json and SOURCE_CONTENT_MANIFEST.json against Git. The parent before P is the R02 return at `459e10c9ca7c3c74b323fb4442bb92198b8b4828`.
+2. Read that return's INDEPENDENT_REVIEW.md, FINDINGS.json and SOURCE_TRACES.json in `Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/`. Compare against reviewed source `52e4229133b5685d3eae750990b0395087f24c7a`. Preserve R02's corrected completion evidence and resolved N-01. Its initializer cases were conditional source traces only.
+3. Read CORRECTION.md, SOURCE_RELEASE.md, STATE.json, OBSERVER.md and the pinned references in RETAINED_DOCUMENTS.json. Review full source, especially driver.c, backend_darwin.c/.h, init_backend_test.c, init_sequence_test.c and test_source_host.py. Check the transitive call graph, not just direct driver reads.
+4. Check actual checked samples around initialization, absent nested read, guard on nonzero return, original fault time, no resurrection to launch or clean completion, ownership through both failed and successful thread creation, partial slot handling, stop and earliest cleanup limits. Check no inline worker, no re-close after uncertainty, and no later clean result after failed snapshot, private I/O or retention acknowledgement.
+5. Inspect SOURCE_HOST_EVIDENCE.md, replay/, source_host/, FOCUSED_MUTATION.json and CONSUMED_REVIEW_CHECKS.json. Reconstruct all exact sources in a fresh host directory; run the finite source-host recipe with sanitizers and retain complete streams, statuses, hashes and any new focused probes. Compare all 26 scenarios in both modes, the 34 completion scenarios and prior control/refusal observations. The one-line mutant is a sensitivity check, not the historical R02 binary. Distinguish synthetic tests, declaration-only compilation, source inference and actual platform gaps.
+
+The R01 report's other source dispositions remain useful retained analysis; they were not a partial G1 pass. Assess whether this correction introduces any material regression in the existing source contract. Preserve the conditional evidence-only receipt interpretation and actual platform/bootstrap/PE-02 dependencies.
+
+## Return and boundaries
+
+Publish the independent verdict against the exact corrected source commit/tree and handoff identity, with findings, raw replay/probe evidence and precise S/H/A/M limits; then return to Primary and stop. Internal Primary code checks are preparation, not this verdict. A pass permits later separate G2 package preparation only; it adopts no trust root and authorizes no Local effect.
+
+Keep BindingBlocked, adapter Unavailable, CLOSED_NO_LOCAL_EXECUTION, all 25 actual RA/CQ rows open, PE-02 independently required, runtime/caller NotEstablished and reader decision NotReady. No Mac/Darwin build, actual API fixture, installed-runtime observation, private-anchor/archive access, synchronization, cleanup/reuse, provider outreach, Local publication or R05 attempt is assigned.

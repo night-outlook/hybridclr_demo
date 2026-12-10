@@ -846,6 +846,60 @@ static void observe(struct driver *d)
     atomic_store_explicit(&d->observe_retained, 1, memory_order_release);
 }
 
+/* Orchestration still owns the setup descriptors. Respect any tighter
+ * backend command as well as the shared fault and KILL ceilings. */
+static uint64_t setup_close_time(void *opaque)
+{
+    struct driver *d = opaque;
+    struct g1_backend *b = &d->backend;
+    uint64_t limit, kill, fault;
+    int denied = worker_guard(d, 1);
+    fault = atomic_load_explicit(&d->shared_first_fault_ns, memory_order_acquire);
+    limit = atomic_load_explicit(&b->cleanup_deadline_ns, memory_order_acquire);
+    kill = atomic_load_explicit(&b->kill_started_ns, memory_order_acquire);
+    if (!fault || !limit) return 0;
+    limit = lesser(limit, cleanup_deadline(d, fault));
+    if (kill) limit = lesser(limit, add(kill, 5 * P01_NS));
+    if (d->orchestration_last_ns >= limit) {
+        b->result.cleanup_expired = true;
+        return 0;
+    }
+    if (denied || atomic_load_explicit(&b->command, memory_order_acquire) == G1_BC_STOP)
+        return 0;
+    return d->orchestration_last_ns;
+}
+
+/* Store idle with every output descriptor held. All path I/O is over.
+ * True means a worker exists and must be observed even on launch refusal. */
+static bool setup_backend(struct driver *d)
+{
+    int rc;
+    uint64_t fault;
+    if (worker_guard(d, 0)) return false;
+    rc = g1_backend_init(&d->backend, &d->backend_config);
+    atomic_store_explicit(&d->backend_initialized, 1, memory_order_release);
+    if (!worker_guard(d, 0)) {
+        if (rc) {
+            orchestration_fault(d, P01_FAULT_SETUP, d->orchestration_last_ns);
+        } else if (pthread_create(&d->backend_thread, NULL, g1_backend_worker,
+                                  &d->backend) == 0) {
+            if (!worker_guard(d, 0))
+                atomic_store_explicit(&d->launch_ready, 1, memory_order_release);
+            return true;
+        } else {
+            orchestration_fault_now(d, P01_FAULT_SETUP);
+        }
+    }
+    /* A shared fault can predate backend_initialized. Transfer its original
+     * time rather than starting another cleanup interval. */
+    fault = atomic_load_explicit(&d->shared_first_fault_ns, memory_order_acquire);
+    if (fault) {
+        (void)g1_backend_fault(&d->backend, G1_BF_EXTERNAL, fault);
+        g1_backend_abort_setup(&d->backend, setup_close_time, d);
+    }
+    return false;
+}
+
 static void process_attempt(struct driver *d)
 {
     const unsigned char *synthetic;
@@ -853,7 +907,6 @@ static void process_attempt(struct driver *d)
     uint64_t polls, fault;
     size_t synthetic_length;
     int rc;
-    bool created_thread = false;
     if (!p01_launch_verify() || worker_guard(d, 0)) {
         orchestration_fault_now(d, P01_FAULT_PROTOCOL);
         return;
@@ -922,41 +975,24 @@ static void process_attempt(struct driver *d)
             finish_process(d, false);
         return;
     }
-    if (worker_guard(d, 0)) {
-        finish_process(d, false);
-        return;
-    }
-    /* Store is idle with every output descriptor held. All path I/O is over. */
-    rc = g1_backend_init(&d->backend, &d->backend_config);
-    atomic_store_explicit(&d->backend_initialized, 1, memory_order_release);
-    if (rc || worker_guard(d, 0)) {
-        orchestration_fault_now(d, P01_FAULT_SETUP);
-        /* No start was published: this claims the worker only to close setup. */
-        (void)g1_backend_worker(&d->backend);
-        finish_process(d, true);
-        return;
-    }
-    rc = pthread_create(&d->backend_thread, NULL, g1_backend_worker, &d->backend);
-    if (rc) {
-        orchestration_fault_now(d, P01_FAULT_SETUP);
-        (void)g1_backend_worker(&d->backend);
-    } else {
-        created_thread = true;
-        if (!worker_guard(d, 0))
-            atomic_store_explicit(&d->launch_ready, 1, memory_order_release);
-    }
-    if (created_thread) {
-        for (polls = 0; polls < P01_DRIVER_POLLS; ++polls) {
-            if (atomic_load_explicit(&d->backend.done, memory_order_acquire)) break;
-            fault = atomic_load_explicit(&d->backend.first_fault_ns, memory_order_acquire);
-            if (fault) min_nonzero(&d->shared_first_fault_ns, fault);
-            if (worker_guard(d, 1)) return;
-            (void)nanosleep(&idle_delay, NULL);
-        }
-        if (polls == P01_DRIVER_POLLS) {
-            orchestration_fault_now(d, P01_FAULT_PROTOCOL);
+    if (!setup_backend(d)) {
+        bool initialized = atomic_load_explicit(&d->backend_initialized,
+                                                 memory_order_acquire) != 0;
+        if (initialized && !atomic_load_explicit(&d->backend.done, memory_order_acquire))
             return;
-        }
+        finish_process(d, initialized);
+        return;
+    }
+    for (polls = 0; polls < P01_DRIVER_POLLS; ++polls) {
+        if (atomic_load_explicit(&d->backend.done, memory_order_acquire)) break;
+        fault = atomic_load_explicit(&d->backend.first_fault_ns, memory_order_acquire);
+        if (fault) min_nonzero(&d->shared_first_fault_ns, fault);
+        if (worker_guard(d, 1)) return;
+        (void)nanosleep(&idle_delay, NULL);
+    }
+    if (polls == P01_DRIVER_POLLS) {
+        orchestration_fault_now(d, P01_FAULT_PROTOCOL);
+        return;
     }
     finish_process(d, true);
 }
