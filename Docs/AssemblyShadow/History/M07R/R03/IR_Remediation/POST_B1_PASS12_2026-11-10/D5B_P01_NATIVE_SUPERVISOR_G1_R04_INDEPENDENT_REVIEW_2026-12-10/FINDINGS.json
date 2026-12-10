@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-NATIVE-SUPERVISOR-G1-R04",
+  "verdict": "ReturnRequired",
+  "sourceCommit": "4e5d17ed0f33940a6ed84bc15326a53e4e783134",
+  "sourceTree": "2a0b18aa24172adfb84da1f6a5487f89c7cecbcd",
+  "handoffCommit": "b82e0bacc35ce939c20b5755b4933313156b1a9a",
+  "handoffTree": "38daba25601c746c0476f02029fddab8d3c3aa1d",
+  "G1IR01Closure": "Closed_SourceOnly_OrchestrationIncludingSynchronousInitializationAndPreWorkerAbort",
+  "G1IR02Closure": "Closed_SourceOnly",
+  "G1IR02Scope": "Worker-local clock history, final cleanup cutoff, irreversible refusal and physical slot disposition",
+  "materialFindings": [
+    {
+      "id": "G1-IR-03",
+      "priority": "P2",
+      "material": true,
+      "blocksSourcePass": true,
+      "disposition": "Open",
+      "sourceCommit": "4e5d17ed0f33940a6ed84bc15326a53e4e783134",
+      "sourceTree": "2a0b18aa24172adfb84da1f6a5487f89c7cecbcd",
+      "probe": "supplement/deadline_gate.c",
+      "records": "supplement/PROBE_RESULTS.json",
+      "builds": [
+        "normal",
+        "ASan/UBSan"
+      ],
+      "actualDriverOrWorkerEntryExecuted": false,
+      "actualDarwinRegressionDemonstrated": false,
+      "cleanAcceptanceDemonstrated": false,
+      "title": "An earlier fault tightens final cleanup but leaves the worker TERM boundary at the winner's time",
+      "locations": [
+        "backend_darwin.c:119-145,465-501,785-842,880-899",
+        "driver.c:194-207,1175-1226",
+        "control.c:11-41",
+        "worker_sequence_test.c:222-232"
+      ],
+      "contractReferences": [
+        "SOURCE_RELEASE.md:59",
+        "backend_darwin.h:190-207",
+        "BACKEND.md:173-180,253-260"
+      ],
+      "evidenceLevel": "S and H. Real worker helpers with inert signal and event recorders. Scheduling order inferred from source.",
+      "conditions": [
+        "Armed 200 to 500, created unreaped child, signal authority open, command RUN",
+        "CAPTURE at 225 wins before an interruption sampled at 220 is published. Both publications precede signal choice."
+      ],
+      "observedEachBuild": [
+        "At 225 and 226 the worker independently selects TERM instead of KILL despite an effective final deadline of 230.",
+        "Winner 224 followed by 220 and poll at 224999999999 ns requests 10000000 ns rather than 1 ns."
+      ],
+      "failedCases": [
+        "at_boundary",
+        "after_boundary",
+        "competing_poll"
+      ],
+      "impact": "New TERM after the earliest phase end. Without a controller advance, the autonomous KILL threshold can coincide with final denial.",
+      "requiredCorrection": [
+        "Retain first-publisher diagnostic metadata but reduce the fault-derived phase boundary to the earliest applicable original time in signal and poll decisions.",
+        "Preserve tighter independent attempt, supplied and KILL limits, irreversible final refusal, caps and exclusive ownership. Add finite phase and poll tests."
+      ]
+    },
+    {
+      "id": "G1-IR-04",
+      "priority": "P2",
+      "material": true,
+      "blocksSourcePass": true,
+      "disposition": "Open",
+      "sourceCommit": "4e5d17ed0f33940a6ed84bc15326a53e4e783134",
+      "sourceTree": "2a0b18aa24172adfb84da1f6a5487f89c7cecbcd",
+      "probe": "supplement/deadline_gate.c",
+      "records": "supplement/PROBE_RESULTS.json",
+      "builds": [
+        "normal",
+        "ASan/UBSan"
+      ],
+      "actualDriverOrWorkerEntryExecuted": false,
+      "actualDarwinRegressionDemonstrated": false,
+      "cleanAcceptanceDemonstrated": false,
+      "title": "Controller arm and command samples can be discarded before STOP and cancellation",
+      "locations": [
+        "driver.c:1071-1085,1175-1196,1210-1279",
+        "backend_darwin.c:147-170"
+      ],
+      "contractReferences": [
+        "BACKEND.md:223-233,253-260",
+        "CORRECTION.md:16",
+        "SOURCE_RELEASE.md:51-59"
+      ],
+      "evidenceLevel": "S and H. Exact two-iteration controller loop slice with terminal decision doubles. Actual scheduling, exit and cancellation were not executed.",
+      "loop": "supplement/loop.inc",
+      "conditions": [
+        "Setup cutoff 220, modeled transfer, initialization complete and no start. No intervening orchestration completion.",
+        "One main controller owns all observations, including nested command reads."
+      ],
+      "observedEachBuild": [
+        "219, arm 230, 221, TERM 221 permits an inert close after a discarded final expiry.",
+        "220, TERM read 230, 221 also permits an inert close.",
+        "Arm rollback/zero and nested command rollback/zero fail to stop. The zero command fallback shortens the backend deadline and denies the inert close separately."
+      ],
+      "failedCases": [
+        "arm_expiry",
+        "arm_regression",
+        "arm_unavailable",
+        "command_expiry",
+        "command_regression",
+        "command_unavailable"
+      ],
+      "impact": "A responsive controller continues after its own observed clock fault or final expiry. The worker need not have witnessed that observation.",
+      "requiredCorrection": [
+        "Track every main-owner read, including abandoned arm and command reads. Preserve clamped attribution separately. Make clock anomalies and final expiry terminal without requiring a valid tick for STOP.",
+        "Exercise both arm branches and TERM/KILL with exact, competing, invalid, rollback, equal and positive cases. Retest corrected code instead of a frozen old loop."
+      ]
+    }
+  ],
+  "closedFindings": [
+    {
+      "id": "G1-IR-01",
+      "disposition": "Closed_SourceOnly",
+      "scope": "Orchestration including synchronous initialization and setup abort"
+    },
+    {
+      "id": "G1-IR-02",
+      "disposition": "Closed_SourceOnly",
+      "scope": "Original worker rollback and terminal cleanup refusal",
+      "probe": "probes/worker_gate.c",
+      "evidence": "CASE_COMPARISON.json",
+      "passedPerBuild": 7,
+      "formerFailuresCorrectedPerBuild": 4
+    },
+    {
+      "id": "N-01",
+      "disposition": "Resolved_DocumentationOnly_PreservedFromR02"
+    }
+  ],
+  "nextRole": "PrimaryImplementation",
+  "G2": "Blocked_PendingCorrectedG1IndependentSourcePass",
+  "localAssignment": "None"
+}

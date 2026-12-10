@@ -1,0 +1,2957 @@
+{
+  "schemaVersion": 1,
+  "suite": "G1NativeSourceHost",
+  "passed": true,
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "compiler": "/usr/bin/cc",
+  "productionDarwinExecutableRun": false,
+  "DarwinSDKBuild": false,
+  "R05ReaderExecuted": false,
+  "privateAnchorsRead": false,
+  "actualRAorCQRowsClosed": 0,
+  "sanitizersRequested": true,
+  "scriptedClockCases": 34,
+  "leakSanitizer": "NotRun: host ptrace; detect_leaks=0",
+  "records": [
+    {
+      "name": "compiler",
+      "argv": [
+        "/usr/bin/cc",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 1667125,
+      "stdoutBytes": 231,
+      "stderrBytes": 0,
+      "stdoutSha256": "78fc11ae2c3ff7c235eb18ed90989d18f6cc864fb27027f839368cd0888deebc",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "core_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "core_test.c",
+        "hash.c",
+        "json.c",
+        "launch.c",
+        "packet.c",
+        "control.c",
+        "request.c",
+        "fixture.c",
+        "observer.c",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/core"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2045238580,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "core",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/core"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 4800973,
+      "stdoutBytes": 1016,
+      "stderrBytes": 0,
+      "stdoutSha256": "dbfa81645b327fdfdd36a77adeff4b39dd1280f324839baee58a8983be86add0",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "packet_refusal_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "packet_refusal_test.c",
+        "packet.c",
+        "json.c",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/packet_refusal"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 379801465,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "packet_refusal",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/packet_refusal"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 1299807,
+      "stdoutBytes": 78,
+      "stderrBytes": 0,
+      "stdoutSha256": "a23bc6a484be14458da4789564c797fc419445b279d580b632c5622e0d4632a6",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "request_observation_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "request_observation_test.c",
+        "request.c",
+        "hash.c",
+        "observer.c",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/request_observation"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 1137903915,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "request_observation",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/request_observation"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 5026568,
+      "stdoutBytes": 102,
+      "stderrBytes": 0,
+      "stdoutSha256": "27853aff4fc15f8067b9ee83955aff3fad6a490772c9757c69167831561b1d27",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "observer_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-DP01_OBSERVER_TEST_WRAP",
+        "observer_test.c",
+        "observer.c",
+        "hash.c",
+        "-Wl,--wrap=close",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/observer"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 740517482,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "observer",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/observer"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2977691,
+      "stdoutBytes": 80,
+      "stderrBytes": 0,
+      "stdoutSha256": "b7c69649a4380ac932f34f5cffbd7a4bf71ecb5cee4a56b943b3c430776d6474",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "store_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-Dwrite=p01_test_write",
+        "-Dfsync=p01_test_fsync",
+        "-Dclose=p01_test_close",
+        "-c",
+        "store.c",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/store.o"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 454977016,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "store_link",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "store_test.c",
+        "hash.c",
+        "json.c",
+        "/tmp/p01-g1-source-host-wg_43alj/store.o",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/store"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 509534265,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "store",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/store"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 166346358,
+      "stdoutBytes": 113,
+      "stderrBytes": 0,
+      "stdoutSha256": "862342a4ed026220e39059df5b3d45a8810d2b825489cef0af6ffab5bbe4b609",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "private_io_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-Dopenat=p01_io_test_openat",
+        "-Dfstat=p01_io_test_fstat",
+        "-Dread=p01_io_test_read",
+        "-Dwrite=p01_io_test_write",
+        "-Dfsync=p01_io_test_fsync",
+        "-Dclose=p01_io_test_close",
+        "-c",
+        "private_io.c",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/private_io.o"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 309585622,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "private_io_link",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "private_io_test.c",
+        "hash.c",
+        "/tmp/p01-g1-source-host-wg_43alj/private_io.o",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/private_io"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 240444602,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "private_io",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/private_io"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 22446011,
+      "stdoutBytes": 144,
+      "stderrBytes": 0,
+      "stdoutSha256": "a1fbbf8541b9d99b7ed2f54a2249d8d56dee30a94717fa1e2aa3094e67a69906",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "backend_declarations_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-D__APPLE__",
+        "-DF_SETNOSIGPIPE=73",
+        "-Itest_support/darwin_declarations",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-c",
+        "backend_darwin.c",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/backend.o"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 419218500,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "backend_test_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-DG1_BACKEND_SOURCE_HOST_TEST",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-c",
+        "backend_test.c",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/backend_test.o"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 74327808,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "backend_pure_link",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "/tmp/p01-g1-source-host-wg_43alj/backend.o",
+        "/tmp/p01-g1-source-host-wg_43alj/backend_test.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/backend"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 19607258,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "backend_pure",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/backend"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 1495803,
+      "stdoutBytes": 68,
+      "stderrBytes": 0,
+      "stdoutSha256": "843a89aa44cc0edf66bd7080a0803786aa5b322f6d65a3686e09eaf2acc8df71",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "backend_symbols",
+      "argv": [
+        "nm",
+        "/tmp/p01-g1-source-host-wg_43alj/backend"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 3332093,
+      "stdoutBytes": 1679,
+      "stderrBytes": 0,
+      "stdoutSha256": "5cd653f27bbf239857ec466559c1421be6c5c7a7c289de8b155a78e88304e737",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "driver_pure_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DP01_DRIVER_SOURCE_HOST_TEST",
+        "driver_test.c",
+        "control.c",
+        "hash.c",
+        "-Wl,--gc-sections",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/driver"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 953007017,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "driver_pure",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/driver"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 5570292,
+      "stdoutBytes": 77,
+      "stderrBytes": 0,
+      "stdoutSha256": "84c5ec3fb3f61705e3514ab59f57e90b7822ee160acefd4e91dd3907a2b99f09",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "driver_symbols",
+      "argv": [
+        "nm",
+        "-u",
+        "/tmp/p01-g1-source-host-wg_43alj/driver"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2569957,
+      "stdoutBytes": 455,
+      "stderrBytes": 0,
+      "stdoutSha256": "0a90742001b3b170ea91c547a4bcf519e936bca6168b54effb2d29963b3d2502",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sequence_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DP01_DRIVER_SOURCE_HOST_TEST",
+        "clock_sequence_test.c",
+        "control.c",
+        "hash.c",
+        "json.c",
+        "packet.c",
+        "fixture.c",
+        "-Wl,--gc-sections",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 1104109056,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sequence_symbols",
+      "argv": [
+        "nm",
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2227311,
+      "stdoutBytes": 3693,
+      "stderrBytes": 0,
+      "stdoutSha256": "45b5eed1763d1a3397bc50ce0abd04300bed145ed228522810dd2cefe2d0d3e7",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_snapshot_rollback",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "snapshot_rollback"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2155496,
+      "stdoutBytes": 837,
+      "stderrBytes": 0,
+      "stdoutSha256": "45922de8755ef78dd8ba6392e79bf29f320c4574a52f64274adc8ea9cf10f515",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_finish_rollback",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "finish_rollback"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2140339,
+      "stdoutBytes": 823,
+      "stderrBytes": 0,
+      "stdoutSha256": "5834b9f2c45815a39ce935d5ce76611420d4cffae463838c23d1da67228fc7ae",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_finish_untracked_high",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "finish_untracked_high"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2394313,
+      "stdoutBytes": 842,
+      "stderrBytes": 0,
+      "stdoutSha256": "2900027b18e869666470f7a86342607cf4ba141c9ef36ce6d6055e836f145fd3",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_finish_deadline",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "finish_deadline"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2578841,
+      "stdoutBytes": 849,
+      "stderrBytes": 0,
+      "stdoutSha256": "b1e76f1db0473783499727876d79ace44cc3f47476adae1ab577da35d473eb58",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_snapshot_monotone",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "snapshot_monotone"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2453366,
+      "stdoutBytes": 690,
+      "stderrBytes": 0,
+      "stdoutSha256": "9394801461da85c4d922e4ca4d0cf169ade8adc01a11528c6fbb3a0faf63673f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_finish_monotone",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "finish_monotone"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2127750,
+      "stdoutBytes": 714,
+      "stderrBytes": 0,
+      "stdoutSha256": "5c3991852e4f7a6e48dc0e44ce728e8b81ddc62b42a2ea02edd8911ead2a98da",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_snapshot_guard_zero",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "snapshot_guard_zero"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2416549,
+      "stdoutBytes": 793,
+      "stderrBytes": 0,
+      "stdoutSha256": "113b7eb14972a2da8747b7c4ad0ed19fbf9e64ee43aa9d14003ebf1b2e1f87b8",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_snapshot_guard_max",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "snapshot_guard_max"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2469498,
+      "stdoutBytes": 830,
+      "stderrBytes": 0,
+      "stdoutSha256": "819945cc0bacb943f54da628d48dae84821ac91e8f87a8e9ac9a34e7b6c762db",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_snapshot_terminal_zero",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "snapshot_terminal_zero"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2200688,
+      "stdoutBytes": 820,
+      "stderrBytes": 0,
+      "stdoutSha256": "17ed06b35f1afb528a95e3e481850c34e11de034b55a9e070640081f77970d58",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_snapshot_terminal_max",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "snapshot_terminal_max"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2546614,
+      "stdoutBytes": 857,
+      "stderrBytes": 0,
+      "stdoutSha256": "8689fe5e8beff265db75c6e3fc87ca169003980f5f8c389020adb759dbb1c51a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_snapshot_guard_deadline",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "snapshot_guard_deadline"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2319549,
+      "stdoutBytes": 842,
+      "stderrBytes": 0,
+      "stdoutSha256": "45d0cfa2820afb2d4658b944dcb3cecaee8a2689ec4d279b6991c02200afa33d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_snapshot_terminal_deadline",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "snapshot_terminal_deadline"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2733804,
+      "stdoutBytes": 846,
+      "stderrBytes": 0,
+      "stdoutSha256": "8568326db3e9dd022d0e5db6c4d041aad2a901b26aa4b43f1cf5d4bb28fa77a3",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_snapshot_terminal_late",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "snapshot_terminal_late"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2166202,
+      "stdoutBytes": 842,
+      "stderrBytes": 0,
+      "stdoutSha256": "4b41a667ac8c6320ad4116b54346434799c0b391bc5da2aa207ae6fcbfe0f3c8",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_finish_completion_zero",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "finish_completion_zero"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2607490,
+      "stdoutBytes": 808,
+      "stderrBytes": 0,
+      "stdoutSha256": "f55864958343807fa80ad95bcb4bf6c9a7e80f8b9ee53f2aa5d3ce281b6df623",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_finish_completion_max",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "finish_completion_max"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2222983,
+      "stdoutBytes": 845,
+      "stderrBytes": 0,
+      "stdoutSha256": "452a71de629d3a132cf6a807bc7f8c3d832e6ece8ec0c296acfb8874e1769789",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_finish_snapshot_zero",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "finish_snapshot_zero"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2805943,
+      "stdoutBytes": 819,
+      "stderrBytes": 0,
+      "stdoutSha256": "e7e00bde3c38f3aee1d6686504c3b34c38d3e2a03832c18677f4fd42aacd4e86",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_finish_snapshot_max",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "finish_snapshot_max"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2139015,
+      "stdoutBytes": 856,
+      "stderrBytes": 0,
+      "stdoutSha256": "d28643bf71a7b2c9dcfc8dfe079fcd3ee823ac82fed4a5c33309bd7feb9ee992",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_finish_snapshot_deadline",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "finish_snapshot_deadline"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2713474,
+      "stdoutBytes": 869,
+      "stderrBytes": 0,
+      "stdoutSha256": "0bd846e53ac27819dcc9d9fc8f51d3d6bd11a5a4bce256b3301c8c8560e22f7e",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_finish_terminal_rollback",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "finish_terminal_rollback"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2713164,
+      "stdoutBytes": 869,
+      "stderrBytes": 0,
+      "stdoutSha256": "7023b01e3a7f250a090f5f671e2dc8eaf7c37fd3215e8eda4388ccf6f5ee93f2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_finish_terminal_zero",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "finish_terminal_zero"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2420287,
+      "stdoutBytes": 843,
+      "stderrBytes": 0,
+      "stdoutSha256": "9ed10cd325e4b3e5f4dbd60e5009fcfec36c37ab3a41fbbbd58b07bbc9938827",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_finish_terminal_max",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "finish_terminal_max"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 3512112,
+      "stdoutBytes": 880,
+      "stderrBytes": 0,
+      "stdoutSha256": "e66073026499563213d15a266e4dbbc23cd0506037662e271865063bea2b9151",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_finish_terminal_deadline",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "finish_terminal_deadline"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2876821,
+      "stdoutBytes": 869,
+      "stderrBytes": 0,
+      "stdoutSha256": "3ba52557f31a0f702427563c5ebff2b0d86a140b056f3a1de06a35b6be22c3bf",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_private_monotone",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "private_monotone"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2940575,
+      "stdoutBytes": 639,
+      "stderrBytes": 0,
+      "stdoutSha256": "0fb462941f97a73e9a750c1dfc1d58ac6953c2c28669165a5fcafe10371be953",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_private_zero",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "private_zero"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2304283,
+      "stdoutBytes": 684,
+      "stderrBytes": 0,
+      "stdoutSha256": "a19257e2d155a628504e52d6824c211a1905d298f12a4c2592f08b03d3916ddc",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_private_max",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "private_max"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2636600,
+      "stdoutBytes": 721,
+      "stderrBytes": 0,
+      "stdoutSha256": "d877a39988d00abd2161b74b7d6d85b19b28f657829fd25a868f2edb84c7c1cf",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_private_rollback",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "private_rollback"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2076058,
+      "stdoutBytes": 710,
+      "stderrBytes": 0,
+      "stdoutSha256": "480f1334a6156a1c9e994fc542f08aafe91b9edbf987a347bc71fc84a196e12f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_private_deadline",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "private_deadline"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2367592,
+      "stdoutBytes": 709,
+      "stderrBytes": 0,
+      "stdoutSha256": "d1a8fd58a39873616e42647e64d967287714f20b495ec5a9f30d84c63ee70403",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_retain_monotone",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "retain_monotone"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2111924,
+      "stdoutBytes": 664,
+      "stderrBytes": 0,
+      "stdoutSha256": "288a4967642fd2bb6a2c209d0afb8c342824c0b72804e2c3c7f14e3cac4f4110",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_retain_rollback",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "retain_rollback"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 1976863,
+      "stdoutBytes": 760,
+      "stderrBytes": 0,
+      "stdoutSha256": "dde995f936cd30d64af688194cb1ad1542fe0f022b677d25beab416552f642f0",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_retain_zero",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "retain_zero"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2352511,
+      "stdoutBytes": 734,
+      "stderrBytes": 0,
+      "stdoutSha256": "764ab7145c93df4b2de4b452c38d843a6f95fec1172387144c837a2e9fe365c9",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_retain_max",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "retain_max"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 1972935,
+      "stdoutBytes": 771,
+      "stderrBytes": 0,
+      "stdoutSha256": "f19c9e70b5da27ed15efb036264984f2387c6216b73091bc8d42fe4dc5cc87b1",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_retain_deadline",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "retain_deadline"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2197810,
+      "stdoutBytes": 760,
+      "stderrBytes": 0,
+      "stdoutSha256": "1c81761c525de913e32e7e7478e0b4b403e6f5f52ce30e30573751fde14fbaa2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_cleanup_first_fault_10",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "cleanup_first_fault_10"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2275767,
+      "stdoutBytes": 920,
+      "stderrBytes": 0,
+      "stdoutSha256": "714401af1f2441cd37f6410a051b25c2f6e1dad3489ccc17e52b345a0bd2eb46",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_cleanup_early_kill_5",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence",
+        "cleanup_early_kill_5"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2573738,
+      "stdoutBytes": 918,
+      "stderrBytes": 0,
+      "stdoutSha256": "2564d59431f09fc40e8644b9aff0cb0e6c82147c9065345d1e788b45373da475",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "init_sequence_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DP01_DRIVER_SOURCE_HOST_TEST",
+        "-D__APPLE__",
+        "-DF_SETNOSIGPIPE=73",
+        "-Itest_support/darwin_declarations",
+        "-c",
+        "init_backend_test.c",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/init_sequence.o"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 393415271,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "init_sequence_link",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DP01_DRIVER_SOURCE_HOST_TEST",
+        "init_sequence_test.c",
+        "control.c",
+        "/tmp/p01-g1-source-host-wg_43alj/init_sequence.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/init_sequence"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 406489223,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "init_sequence_symbols",
+      "argv": [
+        "nm",
+        "/tmp/p01-g1-source-host-wg_43alj/init_sequence"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2730299,
+      "stdoutBytes": 3519,
+      "stderrBytes": 0,
+      "stdoutSha256": "b93cc91c8dc1b091e683e197f81d9f3631b43911358a268cbb609ff4a67ff34c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "init_sequence",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/init_sequence"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 7384345,
+      "stdoutBytes": 6000,
+      "stderrBytes": 0,
+      "stdoutSha256": "ef15df47fed509696b307f0d2457dddea3986dd1b0476e9d614c3739f024c49f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "worker_sequence_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-D__APPLE__",
+        "-DF_SETNOSIGPIPE=73",
+        "-Itest_support/darwin_declarations",
+        "-DP01_DRIVER_SOURCE_HOST_TEST",
+        "worker_sequence_test.c",
+        "-Wl,--gc-sections",
+        "-Wl,--undefined=g1_backend_abort_setup",
+        "-Wl,--undefined=g1_backend_clock_init",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/worker_sequence"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 625458953,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "worker_sequence_symbols",
+      "argv": [
+        "nm",
+        "/tmp/p01-g1-source-host-wg_43alj/worker_sequence"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2312684,
+      "stdoutBytes": 3157,
+      "stderrBytes": 0,
+      "stdoutSha256": "2d5d3b689e81711ce4ffeec306ed1f2d5b4eab7343e36788232969386ff75ebf",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "worker_sequence",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/worker_sequence"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 1025131,
+      "stdoutBytes": 5544,
+      "stderrBytes": 0,
+      "stdoutSha256": "cffd324f6a8385c628296e9312b15ec6f1cae5609ebd4eed8da502c4e30288b5",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "declarations_main",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-D__APPLE__",
+        "-DF_SETNOSIGPIPE=73",
+        "-Itest_support/darwin_declarations",
+        "-DF_FULLFSYNC=51",
+        "-Dst_mtimespec=st_mtim",
+        "-Dst_ctimespec=st_ctim",
+        "-fsyntax-only",
+        "main.c"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 20693054,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "declarations_driver",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-D__APPLE__",
+        "-DF_SETNOSIGPIPE=73",
+        "-Itest_support/darwin_declarations",
+        "-DF_FULLFSYNC=51",
+        "-Dst_mtimespec=st_mtim",
+        "-Dst_ctimespec=st_ctim",
+        "-fsyntax-only",
+        "driver.c"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 36630360,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "declarations_private_io",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-D__APPLE__",
+        "-DF_SETNOSIGPIPE=73",
+        "-Itest_support/darwin_declarations",
+        "-DF_FULLFSYNC=51",
+        "-Dst_mtimespec=st_mtim",
+        "-Dst_ctimespec=st_ctim",
+        "-fsyntax-only",
+        "private_io.c"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 19749072,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "declarations_store",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-D__APPLE__",
+        "-DF_SETNOSIGPIPE=73",
+        "-Itest_support/darwin_declarations",
+        "-DF_FULLFSYNC=51",
+        "-Dst_mtimespec=st_mtim",
+        "-Dst_ctimespec=st_ctim",
+        "-fsyntax-only",
+        "store.c"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 50377875,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "declarations_observer",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-D__APPLE__",
+        "-DF_SETNOSIGPIPE=73",
+        "-Itest_support/darwin_declarations",
+        "-DF_FULLFSYNC=51",
+        "-Dst_mtimespec=st_mtim",
+        "-Dst_ctimespec=st_ctim",
+        "-fsyntax-only",
+        "observer.c"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 29437575,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "fixture_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "fixture_test_main.c",
+        "fixture.c",
+        "launch.c",
+        "hash.c",
+        "json.c",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/fixture"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 667945138,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "fixture_01",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/fixture",
+        "--g1-fixture",
+        "1",
+        {
+          "bytes": 51953,
+          "sha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc",
+          "meaning": "inert pinned R05 literal"
+        }
+      ],
+      "cwd": "/",
+      "expectedExit": 2,
+      "actualExit": 2,
+      "elapsedNanoseconds": 1601608,
+      "stdoutBytes": 102,
+      "stderrBytes": 0,
+      "stdoutSha256": "1b882d5b9b386a978e3244dbdf0fe6151f5a7d19b01104cf8674c4db8f9c2d8f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "fixture_02",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/fixture",
+        "--g1-fixture",
+        "2",
+        {
+          "bytes": 51953,
+          "sha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc",
+          "meaning": "inert pinned R05 literal"
+        }
+      ],
+      "cwd": "/",
+      "expectedExit": 2,
+      "actualExit": 2,
+      "elapsedNanoseconds": 1211683,
+      "stdoutBytes": 102,
+      "stderrBytes": 0,
+      "stdoutSha256": "1b882d5b9b386a978e3244dbdf0fe6151f5a7d19b01104cf8674c4db8f9c2d8f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "fixture_03",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/fixture",
+        "--g1-fixture",
+        "3",
+        {
+          "bytes": 51953,
+          "sha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc",
+          "meaning": "inert pinned R05 literal"
+        }
+      ],
+      "cwd": "/",
+      "expectedExit": 2,
+      "actualExit": 2,
+      "elapsedNanoseconds": 1349460,
+      "stdoutBytes": 102,
+      "stderrBytes": 0,
+      "stdoutSha256": "1b882d5b9b386a978e3244dbdf0fe6151f5a7d19b01104cf8674c4db8f9c2d8f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "fixture_04",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/fixture",
+        "--g1-fixture",
+        "4",
+        {
+          "bytes": 51953,
+          "sha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc",
+          "meaning": "inert pinned R05 literal"
+        }
+      ],
+      "cwd": "/",
+      "expectedExit": 2,
+      "actualExit": 2,
+      "elapsedNanoseconds": 1116094,
+      "stdoutBytes": 32768,
+      "stderrBytes": 0,
+      "stdoutSha256": "a38480058050fe956d330b3cd12b2c930354a155a7f4dc78b0f79887fea1e3d2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "fixture_05",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/fixture",
+        "--g1-fixture",
+        "5",
+        {
+          "bytes": 51953,
+          "sha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc",
+          "meaning": "inert pinned R05 literal"
+        }
+      ],
+      "cwd": "/",
+      "expectedExit": 2,
+      "actualExit": 2,
+      "elapsedNanoseconds": 1412639,
+      "stdoutBytes": 32769,
+      "stderrBytes": 0,
+      "stdoutSha256": "4452115f81101e29d569d62a0bdf185948782f77b080e7c73b1f91b61120a335",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "fixture_06",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/fixture",
+        "--g1-fixture",
+        "6",
+        {
+          "bytes": 51953,
+          "sha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc",
+          "meaning": "inert pinned R05 literal"
+        }
+      ],
+      "cwd": "/",
+      "expectedExit": 2,
+      "actualExit": 2,
+      "elapsedNanoseconds": 2331391,
+      "stdoutBytes": 0,
+      "stderrBytes": 1,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "4b68ab3847feda7d6c62c1fbcbeebfa35eab7351ed5e78f4ddadea5df64b8015",
+      "passed": true
+    },
+    {
+      "name": "fixture_07",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/fixture",
+        "--g1-fixture",
+        "7",
+        {
+          "bytes": 51953,
+          "sha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc",
+          "meaning": "inert pinned R05 literal"
+        }
+      ],
+      "cwd": "/",
+      "expectedExit": 2,
+      "actualExit": 2,
+      "elapsedNanoseconds": 1591258,
+      "stdoutBytes": 0,
+      "stderrBytes": 4096,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "d349a508c76fad12956a99adc3346b607f2309a4e6f546872d04345ba781088c",
+      "passed": true
+    },
+    {
+      "name": "fixture_08",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/fixture",
+        "--g1-fixture",
+        "8",
+        {
+          "bytes": 51953,
+          "sha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc",
+          "meaning": "inert pinned R05 literal"
+        }
+      ],
+      "cwd": "/",
+      "expectedExit": 2,
+      "actualExit": 2,
+      "elapsedNanoseconds": 3792505,
+      "stdoutBytes": 0,
+      "stderrBytes": 4097,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "03f4b20f81b15377d1263743a4475a267ddbab149fba94d4252200bc741b7ab3",
+      "passed": true
+    },
+    {
+      "name": "fixture_09",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/fixture",
+        "--g1-fixture",
+        "9",
+        {
+          "bytes": 51953,
+          "sha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc",
+          "meaning": "inert pinned R05 literal"
+        }
+      ],
+      "cwd": "/",
+      "expectedExit": -15,
+      "actualExit": -15,
+      "elapsedNanoseconds": 1606836,
+      "stdoutBytes": 102,
+      "stderrBytes": 0,
+      "stdoutSha256": "1b882d5b9b386a978e3244dbdf0fe6151f5a7d19b01104cf8674c4db8f9c2d8f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "core_sanitize_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "core_test.c",
+        "hash.c",
+        "json.c",
+        "launch.c",
+        "packet.c",
+        "control.c",
+        "request.c",
+        "fixture.c",
+        "observer.c",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/core_asan"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 4014512818,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "core_sanitize",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/core_asan"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 25609926,
+      "stdoutBytes": 1016,
+      "stderrBytes": 0,
+      "stdoutSha256": "dbfa81645b327fdfdd36a77adeff4b39dd1280f324839baee58a8983be86add0",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "observer_sanitize_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-DP01_OBSERVER_TEST_WRAP",
+        "observer_test.c",
+        "observer.c",
+        "hash.c",
+        "-Wl,--wrap=close",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/observer_asan"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 1967965659,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "observer_sanitize",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/observer_asan"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 10880831,
+      "stdoutBytes": 80,
+      "stderrBytes": 0,
+      "stdoutSha256": "b7c69649a4380ac932f34f5cffbd7a4bf71ecb5cee4a56b943b3c430776d6474",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "store_sanitize_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-Dwrite=p01_test_write",
+        "-Dfsync=p01_test_fsync",
+        "-Dclose=p01_test_close",
+        "-c",
+        "store.c",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/store_asan.o"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 956903332,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "store_sanitize_link",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "store_test.c",
+        "hash.c",
+        "json.c",
+        "/tmp/p01-g1-source-host-wg_43alj/store_asan.o",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/store_asan"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 1033475860,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "store_sanitize",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/store_asan"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 89866741,
+      "stdoutBytes": 113,
+      "stderrBytes": 0,
+      "stdoutSha256": "862342a4ed026220e39059df5b3d45a8810d2b825489cef0af6ffab5bbe4b609",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "private_io_sanitize_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-Dopenat=p01_io_test_openat",
+        "-Dfstat=p01_io_test_fstat",
+        "-Dread=p01_io_test_read",
+        "-Dwrite=p01_io_test_write",
+        "-Dfsync=p01_io_test_fsync",
+        "-Dclose=p01_io_test_close",
+        "-c",
+        "private_io.c",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/private_io_asan.o"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 434810600,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "private_io_sanitize_link",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "private_io_test.c",
+        "hash.c",
+        "/tmp/p01-g1-source-host-wg_43alj/private_io_asan.o",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/private_io_asan"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 400336660,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "private_io_sanitize",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/private_io_asan"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 50439105,
+      "stdoutBytes": 144,
+      "stderrBytes": 0,
+      "stdoutSha256": "a1fbbf8541b9d99b7ed2f54a2249d8d56dee30a94717fa1e2aa3094e67a69906",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sequence_sanitize_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-O2",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DP01_DRIVER_SOURCE_HOST_TEST",
+        "clock_sequence_test.c",
+        "control.c",
+        "hash.c",
+        "json.c",
+        "packet.c",
+        "fixture.c",
+        "-Wl,--gc-sections",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 4426236858,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sequence_sanitize_symbols",
+      "argv": [
+        "nm",
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 3245878,
+      "stdoutBytes": 5888,
+      "stderrBytes": 0,
+      "stdoutSha256": "5e44a8ab32bef1bb70457e897237b7755351f9bed3d592ef43d31ff4e2b43932",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_snapshot_rollback",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "snapshot_rollback"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 6826560,
+      "stdoutBytes": 837,
+      "stderrBytes": 0,
+      "stdoutSha256": "45922de8755ef78dd8ba6392e79bf29f320c4574a52f64274adc8ea9cf10f515",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_finish_rollback",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "finish_rollback"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 7062624,
+      "stdoutBytes": 823,
+      "stderrBytes": 0,
+      "stdoutSha256": "5834b9f2c45815a39ce935d5ce76611420d4cffae463838c23d1da67228fc7ae",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_finish_untracked_high",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "finish_untracked_high"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 9049779,
+      "stdoutBytes": 842,
+      "stderrBytes": 0,
+      "stdoutSha256": "2900027b18e869666470f7a86342607cf4ba141c9ef36ce6d6055e836f145fd3",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_finish_deadline",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "finish_deadline"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 6561201,
+      "stdoutBytes": 849,
+      "stderrBytes": 0,
+      "stdoutSha256": "b1e76f1db0473783499727876d79ace44cc3f47476adae1ab577da35d473eb58",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_snapshot_monotone",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "snapshot_monotone"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 6099948,
+      "stdoutBytes": 690,
+      "stderrBytes": 0,
+      "stdoutSha256": "9394801461da85c4d922e4ca4d0cf169ade8adc01a11528c6fbb3a0faf63673f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_finish_monotone",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "finish_monotone"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 6129747,
+      "stdoutBytes": 714,
+      "stderrBytes": 0,
+      "stdoutSha256": "5c3991852e4f7a6e48dc0e44ce728e8b81ddc62b42a2ea02edd8911ead2a98da",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_snapshot_guard_zero",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "snapshot_guard_zero"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 7808890,
+      "stdoutBytes": 793,
+      "stderrBytes": 0,
+      "stdoutSha256": "113b7eb14972a2da8747b7c4ad0ed19fbf9e64ee43aa9d14003ebf1b2e1f87b8",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_snapshot_guard_max",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "snapshot_guard_max"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 6749773,
+      "stdoutBytes": 830,
+      "stderrBytes": 0,
+      "stdoutSha256": "819945cc0bacb943f54da628d48dae84821ac91e8f87a8e9ac9a34e7b6c762db",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_snapshot_terminal_zero",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "snapshot_terminal_zero"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 6524140,
+      "stdoutBytes": 820,
+      "stderrBytes": 0,
+      "stdoutSha256": "17ed06b35f1afb528a95e3e481850c34e11de034b55a9e070640081f77970d58",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_snapshot_terminal_max",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "snapshot_terminal_max"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 7750997,
+      "stdoutBytes": 857,
+      "stderrBytes": 0,
+      "stdoutSha256": "8689fe5e8beff265db75c6e3fc87ca169003980f5f8c389020adb759dbb1c51a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_snapshot_guard_deadline",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "snapshot_guard_deadline"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 6211071,
+      "stdoutBytes": 842,
+      "stderrBytes": 0,
+      "stdoutSha256": "45d0cfa2820afb2d4658b944dcb3cecaee8a2689ec4d279b6991c02200afa33d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_snapshot_terminal_deadline",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "snapshot_terminal_deadline"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 7993475,
+      "stdoutBytes": 846,
+      "stderrBytes": 0,
+      "stdoutSha256": "8568326db3e9dd022d0e5db6c4d041aad2a901b26aa4b43f1cf5d4bb28fa77a3",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_snapshot_terminal_late",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "snapshot_terminal_late"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 7151953,
+      "stdoutBytes": 842,
+      "stderrBytes": 0,
+      "stdoutSha256": "4b41a667ac8c6320ad4116b54346434799c0b391bc5da2aa207ae6fcbfe0f3c8",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_finish_completion_zero",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "finish_completion_zero"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 6905888,
+      "stdoutBytes": 808,
+      "stderrBytes": 0,
+      "stdoutSha256": "f55864958343807fa80ad95bcb4bf6c9a7e80f8b9ee53f2aa5d3ce281b6df623",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_finish_completion_max",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "finish_completion_max"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 7313999,
+      "stdoutBytes": 845,
+      "stderrBytes": 0,
+      "stdoutSha256": "452a71de629d3a132cf6a807bc7f8c3d832e6ece8ec0c296acfb8874e1769789",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_finish_snapshot_zero",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "finish_snapshot_zero"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 6566969,
+      "stdoutBytes": 819,
+      "stderrBytes": 0,
+      "stdoutSha256": "e7e00bde3c38f3aee1d6686504c3b34c38d3e2a03832c18677f4fd42aacd4e86",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_finish_snapshot_max",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "finish_snapshot_max"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 7351366,
+      "stdoutBytes": 856,
+      "stderrBytes": 0,
+      "stdoutSha256": "d28643bf71a7b2c9dcfc8dfe079fcd3ee823ac82fed4a5c33309bd7feb9ee992",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_finish_snapshot_deadline",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "finish_snapshot_deadline"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 6274591,
+      "stdoutBytes": 869,
+      "stderrBytes": 0,
+      "stdoutSha256": "0bd846e53ac27819dcc9d9fc8f51d3d6bd11a5a4bce256b3301c8c8560e22f7e",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_finish_terminal_rollback",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "finish_terminal_rollback"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 5628968,
+      "stdoutBytes": 869,
+      "stderrBytes": 0,
+      "stdoutSha256": "7023b01e3a7f250a090f5f671e2dc8eaf7c37fd3215e8eda4388ccf6f5ee93f2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_finish_terminal_zero",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "finish_terminal_zero"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 6312030,
+      "stdoutBytes": 843,
+      "stderrBytes": 0,
+      "stdoutSha256": "9ed10cd325e4b3e5f4dbd60e5009fcfec36c37ab3a41fbbbd58b07bbc9938827",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_finish_terminal_max",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "finish_terminal_max"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 6886421,
+      "stdoutBytes": 880,
+      "stderrBytes": 0,
+      "stdoutSha256": "e66073026499563213d15a266e4dbbc23cd0506037662e271865063bea2b9151",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_finish_terminal_deadline",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "finish_terminal_deadline"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 5745993,
+      "stdoutBytes": 869,
+      "stderrBytes": 0,
+      "stdoutSha256": "3ba52557f31a0f702427563c5ebff2b0d86a140b056f3a1de06a35b6be22c3bf",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_private_monotone",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "private_monotone"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 6048132,
+      "stdoutBytes": 639,
+      "stderrBytes": 0,
+      "stdoutSha256": "0fb462941f97a73e9a750c1dfc1d58ac6953c2c28669165a5fcafe10371be953",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_private_zero",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "private_zero"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 6202224,
+      "stdoutBytes": 684,
+      "stderrBytes": 0,
+      "stdoutSha256": "a19257e2d155a628504e52d6824c211a1905d298f12a4c2592f08b03d3916ddc",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_private_max",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "private_max"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 6785279,
+      "stdoutBytes": 721,
+      "stderrBytes": 0,
+      "stdoutSha256": "d877a39988d00abd2161b74b7d6d85b19b28f657829fd25a868f2edb84c7c1cf",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_private_rollback",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "private_rollback"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 5756888,
+      "stdoutBytes": 710,
+      "stderrBytes": 0,
+      "stdoutSha256": "480f1334a6156a1c9e994fc542f08aafe91b9edbf987a347bc71fc84a196e12f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_private_deadline",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "private_deadline"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 7577361,
+      "stdoutBytes": 709,
+      "stderrBytes": 0,
+      "stdoutSha256": "d1a8fd58a39873616e42647e64d967287714f20b495ec5a9f30d84c63ee70403",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_retain_monotone",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "retain_monotone"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 6649624,
+      "stdoutBytes": 664,
+      "stderrBytes": 0,
+      "stdoutSha256": "288a4967642fd2bb6a2c209d0afb8c342824c0b72804e2c3c7f14e3cac4f4110",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_retain_rollback",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "retain_rollback"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 6483163,
+      "stdoutBytes": 760,
+      "stderrBytes": 0,
+      "stdoutSha256": "dde995f936cd30d64af688194cb1ad1542fe0f022b677d25beab416552f642f0",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_retain_zero",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "retain_zero"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 6012419,
+      "stdoutBytes": 734,
+      "stderrBytes": 0,
+      "stdoutSha256": "764ab7145c93df4b2de4b452c38d843a6f95fec1172387144c837a2e9fe365c9",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_retain_max",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "retain_max"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 5458390,
+      "stdoutBytes": 771,
+      "stderrBytes": 0,
+      "stdoutSha256": "f19c9e70b5da27ed15efb036264984f2387c6216b73091bc8d42fe4dc5cc87b1",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_retain_deadline",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "retain_deadline"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 7472555,
+      "stdoutBytes": 760,
+      "stderrBytes": 0,
+      "stdoutSha256": "1c81761c525de913e32e7e7478e0b4b403e6f5f52ce30e30573751fde14fbaa2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_cleanup_first_fault_10",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "cleanup_first_fault_10"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 6166651,
+      "stdoutBytes": 920,
+      "stderrBytes": 0,
+      "stdoutSha256": "714401af1f2441cd37f6410a051b25c2f6e1dad3489ccc17e52b345a0bd2eb46",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "clock_sanitize_cleanup_early_kill_5",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/clock_sequence_asan",
+        "cleanup_early_kill_5"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 8872176,
+      "stdoutBytes": 918,
+      "stderrBytes": 0,
+      "stdoutSha256": "2564d59431f09fc40e8644b9aff0cb0e6c82147c9065345d1e788b45373da475",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "init_sequence_sanitize_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-O2",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DP01_DRIVER_SOURCE_HOST_TEST",
+        "-D__APPLE__",
+        "-DF_SETNOSIGPIPE=73",
+        "-Itest_support/darwin_declarations",
+        "-c",
+        "init_backend_test.c",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/init_sequence_sanitize.o"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 1444476730,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "init_sequence_sanitize_link",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-O2",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DP01_DRIVER_SOURCE_HOST_TEST",
+        "init_sequence_test.c",
+        "control.c",
+        "/tmp/p01-g1-source-host-wg_43alj/init_sequence_sanitize.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/init_sequence_sanitize"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 1289329097,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "init_sequence_sanitize_symbols",
+      "argv": [
+        "nm",
+        "/tmp/p01-g1-source-host-wg_43alj/init_sequence_sanitize"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 3109502,
+      "stdoutBytes": 5379,
+      "stderrBytes": 0,
+      "stdoutSha256": "866898ca81058408600adcc40a0bd2d9dd30ee79b6acc2367dac9eb8bf98343c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "init_sequence_sanitize",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/init_sequence_sanitize"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 15957222,
+      "stdoutBytes": 6000,
+      "stderrBytes": 0,
+      "stdoutSha256": "ef15df47fed509696b307f0d2457dddea3986dd1b0476e9d614c3739f024c49f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "worker_sequence_sanitize_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-O1",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-O2",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-D__APPLE__",
+        "-DF_SETNOSIGPIPE=73",
+        "-Itest_support/darwin_declarations",
+        "-DP01_DRIVER_SOURCE_HOST_TEST",
+        "worker_sequence_test.c",
+        "-Wl,--gc-sections",
+        "-Wl,--undefined=g1_backend_abort_setup",
+        "-Wl,--undefined=g1_backend_clock_init",
+        "-o",
+        "/tmp/p01-g1-source-host-wg_43alj/worker_sequence_sanitize"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2161662233,
+      "stdoutBytes": 0,
+      "stderrBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "worker_sequence_sanitize_symbols",
+      "argv": [
+        "nm",
+        "/tmp/p01-g1-source-host-wg_43alj/worker_sequence_sanitize"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 3320114,
+      "stdoutBytes": 5047,
+      "stderrBytes": 0,
+      "stdoutSha256": "45db81156e991b1213c72b3ef3dfa9573d42abcf4f8f0636bd78aacaa1bcfe89",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "name": "worker_sequence_sanitize",
+      "argv": [
+        "/tmp/p01-g1-source-host-wg_43alj/worker_sequence_sanitize"
+      ],
+      "cwd": "/workspace/scratch/832837b02b3e/work/P/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 5047824,
+      "stdoutBytes": 5544,
+      "stderrBytes": 0,
+      "stdoutSha256": "cffd324f6a8385c628296e9312b15ec6f1cae5609ebd4eed8da502c4e30288b5",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    }
+  ],
+  "sourceFiles": {
+    "Makefile": {
+      "bytes": 804,
+      "sha256": "bbb85cbc7c190550d14324a084c40cc995a895853683305b696975187406122a"
+    },
+    "backend_darwin.c": {
+      "bytes": 39410,
+      "sha256": "3544d378a9636dfbd1fae0ca340c9e672b019433791a8f703246d340d573758f"
+    },
+    "backend_darwin.h": {
+      "bytes": 6619,
+      "sha256": "96df2a43503fe961bb4629acf1489058de73ad7209273e06f5ae482632aa4e98"
+    },
+    "backend_test.c": {
+      "bytes": 4758,
+      "sha256": "151e52d5c86329b5707791c9ee6910c1035562cad2e6268b7e3d94a61c4004ec"
+    },
+    "clock_sequence_test.c": {
+      "bytes": 19318,
+      "sha256": "2828526fbffe70f58bd6987113454fd327f7d1269955129f77c762f50927601c"
+    },
+    "control.c": {
+      "bytes": 3528,
+      "sha256": "d23054bc3fa673875ebd20a33e579a8902f1a3b68dadeb082e89dc05cbb2efd3"
+    },
+    "control.h": {
+      "bytes": 1338,
+      "sha256": "48a3d5e0ba562e81af4e7029e4f43a05fc3bbd83e8e53025422ca183fa3ae274"
+    },
+    "core_test.c": {
+      "bytes": 11598,
+      "sha256": "8678b556a3a9be1bd0801d6922482e5d32b67cc041aff89d70123d54063ff93a"
+    },
+    "driver.c": {
+      "bytes": 59332,
+      "sha256": "5129c322d51d401d7f62be2c4396dd18542ef2b194abcfd057fa1dfea9c257c7"
+    },
+    "driver.h": {
+      "bytes": 484,
+      "sha256": "1cf4591de8cca60eb02ca4d8d3860b4b2d596e7e64cec11ddced3fc7cbe68ed0"
+    },
+    "driver_test.c": {
+      "bytes": 23011,
+      "sha256": "c172eb5bb7c36c17100d6625df17add97e6a6c8c9d278e0558ab6e184558b1a1"
+    },
+    "fixture.c": {
+      "bytes": 3390,
+      "sha256": "f9daf9d8d53edaa68afe8845647824f1a665e39be2c579eb88cac40e709487c2"
+    },
+    "fixture.h": {
+      "bytes": 417,
+      "sha256": "4687655e8baba08dcb898791607e0dbd99f9e3400693c18f5746fcc376738df2"
+    },
+    "fixture_test_main.c": {
+      "bytes": 169,
+      "sha256": "7951ed090c3486a6dc8df9d78bfe4610d62e123b72cb76c8951084e693d08ffb"
+    },
+    "hash.c": {
+      "bytes": 3299,
+      "sha256": "e1f6618788ef369ae5902b9de442a9d89cbd96ad71efc3e72f87a70565548df5"
+    },
+    "hash.h": {
+      "bytes": 459,
+      "sha256": "97fec9ed07326bfe0eccde72d65ac48f18d8946433ce3a2ca3300e98c30f88f2"
+    },
+    "init_backend_test.c": {
+      "bytes": 3468,
+      "sha256": "e9d681309cdaef3deb53d1e73d8363459b0f7f5f41a1a00b8dda30a44ff3f216"
+    },
+    "init_sequence_test.c": {
+      "bytes": 10693,
+      "sha256": "2cbdd012a9b1e69db3db130e3a049e561b8d98567ee086ced512134a2e733e1a"
+    },
+    "json.c": {
+      "bytes": 6136,
+      "sha256": "2ca239c8561b35b1e3ade75adff70ff0164306021f18cc67184048f3dfa36b58"
+    },
+    "json.h": {
+      "bytes": 853,
+      "sha256": "5e5477f191ef942cd665b1dd6143fa87cb8098db43e32cf11f91789547a8b9d6"
+    },
+    "launch.c": {
+      "bytes": 905,
+      "sha256": "29738a4bc5bc34ae2dae3636ae99c2eade959d1a71114ea6d76ee89dc5dfda1b"
+    },
+    "launch.h": {
+      "bytes": 649,
+      "sha256": "420e0f139f1f216c41c5d3703e3725a478d5ad52b47c07248a3ffea4c3f9ac3e"
+    },
+    "main.c": {
+      "bytes": 846,
+      "sha256": "0cb9e25d17fe296f0dbda1b1b419fab923d92ae7c81d678ee7b20534b38cdb26"
+    },
+    "observer.c": {
+      "bytes": 36294,
+      "sha256": "b396977c06880d01a3bd0eb9493d2b4238d1b9c8f0a83b22c7adc01eaf79d9a7"
+    },
+    "observer.h": {
+      "bytes": 8224,
+      "sha256": "b4d86571e570c0a9348a08a132a23bbc982e30b36fda867242d1ecbd5a90ccd0"
+    },
+    "observer_test.c": {
+      "bytes": 17027,
+      "sha256": "e777668b3c2a77c21481d8c60820af07904593d24d92f84a320287111d42066c"
+    },
+    "packet.c": {
+      "bytes": 19773,
+      "sha256": "1986c26eebcd1face80501157875a9cf01a08995cb9681a45241192b0e3a9fd8"
+    },
+    "packet.h": {
+      "bytes": 450,
+      "sha256": "d0e9f4d0092c90291bd71a7f98dbe66578fc8fab883997384c4e4c54d7e95d48"
+    },
+    "packet_refusal_test.c": {
+      "bytes": 7527,
+      "sha256": "37069d00faa7523ed682b231668047288e3c9b99969fcd0f14e1ed57854633ef"
+    },
+    "packet_vectors.inc": {
+      "bytes": 2274,
+      "sha256": "0e708d328fff593cbf42852cea21a97dd3e8eeb4a91909639ffb13e85ce79112"
+    },
+    "private_io.c": {
+      "bytes": 20526,
+      "sha256": "37352ecd2f5f069b03f5283a25315d35d9c4d414d794eac0f389e17e73f72b71"
+    },
+    "private_io.h": {
+      "bytes": 2091,
+      "sha256": "cce78e0dc95b5590dce5090625cb4e9c13f02a2ac52d0cee44ad119ea7f9d2e4"
+    },
+    "private_io_test.c": {
+      "bytes": 14850,
+      "sha256": "9dddb2e5585887c1b5cc2c84a4fa417606b75a0e8bed3d6d04b3f18c57020441"
+    },
+    "r05_literal.inc": {
+      "bytes": 183800,
+      "sha256": "cc3b02590f7b4df7b8ee667f05aed1885192f710e51f4bbd78745dcc6374fa67"
+    },
+    "request.c": {
+      "bytes": 9528,
+      "sha256": "529a393ba81e100e2a521b24f7874db8cdda80486f3d5add6ae146c0b29d2278"
+    },
+    "request.h": {
+      "bytes": 1546,
+      "sha256": "dc2933770acde711be773946d410a0753582c66a30fd87e6d859fad6df7e4142"
+    },
+    "request_observation_test.c": {
+      "bytes": 11194,
+      "sha256": "9c4d97a669604dac65e865203e8b685ee540fd38ac87c49c52b7a64811d3f58c"
+    },
+    "store.c": {
+      "bytes": 38315,
+      "sha256": "95329462aed8ea7d225f1a60a68d419a3983fe5480114d94b7ad1f533875d4ad"
+    },
+    "store.h": {
+      "bytes": 8980,
+      "sha256": "03e13bb35d53920bfb18d712a7658b5b47bfcf7bacc4749394a61dccd47ce7b5"
+    },
+    "store_test.c": {
+      "bytes": 25739,
+      "sha256": "dae3c8f4622d17b55b22e80b9e05ccb3a454914a292ede2696e78b7b9751d573"
+    },
+    "test_source_host.py": {
+      "bytes": 18391,
+      "sha256": "960d33a2c0f44b5c6e8df69a76e2d2e981429336e7a1383414b37f3978c9f94e"
+    },
+    "test_support/darwin_declarations/README.md": {
+      "bytes": 842,
+      "sha256": "5b158094056e2fe34bdfaf7a96cd13a4ee58be05d0a1dcc5942c738f49fd012d"
+    },
+    "test_support/darwin_declarations/libproc.h": {
+      "bytes": 67,
+      "sha256": "4be54253f5547271f8bd8cd639c92636ff435b8d1d175fd3cbf3702387bd120a"
+    },
+    "test_support/darwin_declarations/mach/mach_time.h": {
+      "bytes": 178,
+      "sha256": "7286cbfa658ccf289618ee08e883a641efc57e35b071f34f59c9568b523cf604"
+    },
+    "test_support/darwin_declarations/sys/event.h": {
+      "bytes": 610,
+      "sha256": "5cb7fbe204e82a860553e0e450ff8703ae1131b97b98139b9f0d9c8c0cb9b140"
+    },
+    "test_support/darwin_declarations/sys/proc_info.h": {
+      "bytes": 109,
+      "sha256": "32e09dd6f5f4bf122842345195bb1b7734eac7d5c2626e5353359b745c885123"
+    },
+    "worker_sequence_test.c": {
+      "bytes": 13573,
+      "sha256": "4629adda6e38d401d338f0a188f3e60b7fe6fa6db0289819c1038173f2d322eb"
+    }
+  }
+}

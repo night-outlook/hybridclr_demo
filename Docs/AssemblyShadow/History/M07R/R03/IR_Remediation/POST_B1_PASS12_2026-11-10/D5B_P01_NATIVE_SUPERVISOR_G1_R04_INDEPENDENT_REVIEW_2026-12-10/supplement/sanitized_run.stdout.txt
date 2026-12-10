@@ -1,0 +1,19 @@
+single_later winner=225 earliestNs=225000000000 nowNs=226000000000 endNs=235000000000 selected=TERM expected=TERM pollNs=-1 expectedPollNs=-1 stopped=0 pass
+single_earlier winner=220 earliestNs=220000000000 nowNs=226000000000 endNs=230000000000 selected=KILL expected=KILL pollNs=-1 expectedPollNs=-1 stopped=0 pass
+before_boundary winner=224 earliestNs=220000000000 nowNs=224999999999 endNs=230000000000 selected=TERM expected=TERM pollNs=-1 expectedPollNs=-1 stopped=0 pass
+at_boundary winner=225 earliestNs=220000000000 nowNs=225000000000 endNs=230000000000 selected=TERM expected=KILL pollNs=-1 expectedPollNs=-1 stopped=0 FAIL
+after_boundary winner=225 earliestNs=220000000000 nowNs=226000000000 endNs=230000000000 selected=TERM expected=KILL pollNs=-1 expectedPollNs=-1 stopped=0 FAIL
+at_final winner=225 earliestNs=220000000000 nowNs=230000000000 endNs=230000000000 selected=none expected=none pollNs=-1 expectedPollNs=-1 stopped=1 pass
+single_poll winner=220 earliestNs=220000000000 nowNs=224999999999 endNs=230000000000 selected=none expected=none pollNs=1 expectedPollNs=1 stopped=0 pass
+competing_poll winner=224 earliestNs=220000000000 nowNs=224999999999 endNs=230000000000 selected=none expected=none pollNs=10000000 expectedPollNs=1 stopped=0 FAIL
+ordinary_arm samples=3 ticksNs=218000000000,219000000000,220000000000 faultNs=0 endNs=0 command=0 stop=0 expectedStop=0 closes=0 pass
+setup_timeout samples=4 ticksNs=219000000000,220000000000,221000000000,221000000000 faultNs=220000000000 endNs=230000000000 command=1 stop=0 expectedStop=0 closes=1 pass
+loop_rollback samples=2 ticksNs=219000000000,218000000000 faultNs=219000000000 endNs=229000000000 command=0 stop=1 expectedStop=1 closes=0 pass
+loop_expiry samples=3 ticksNs=220000000000,221000000000,230000000000 faultNs=220000000000 endNs=230000000000 command=1 stop=1 expectedStop=1 closes=0 pass
+arm_expiry samples=4 ticksNs=219000000000,230000000000,221000000000,221000000000 faultNs=220000000000 endNs=230000000000 command=1 stop=0 expectedStop=1 closes=1 FAIL
+arm_regression samples=4 ticksNs=219000000000,218000000000,219000000000,219000000000 faultNs=219000000000 endNs=229000000000 command=1 stop=0 expectedStop=1 closes=1 FAIL
+arm_unavailable samples=4 ticksNs=219000000000,0,219000000000,219000000000 faultNs=219000000000 endNs=229000000000 command=1 stop=0 expectedStop=1 closes=1 FAIL
+command_expiry samples=3 ticksNs=220000000000,230000000000,221000000000 faultNs=220000000000 endNs=230000000000 command=1 stop=0 expectedStop=1 closes=1 FAIL
+command_regression samples=3 ticksNs=220000000000,222000000000,221000000000 faultNs=220000000000 endNs=230000000000 command=1 stop=0 expectedStop=1 closes=1 FAIL
+command_unavailable samples=3 ticksNs=220000000000,0,221000000000 faultNs=220000000000 endNs=10000000001 command=1 stop=0 expectedStop=1 closes=0 FAIL
+cases=18 failed=9
