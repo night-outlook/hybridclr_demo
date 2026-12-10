@@ -1,3 +1,34 @@
+# Current Primary handoff — Independently Review: native supervisor G1 R03
+
+**D5B-P01-NATIVE-SUPERVISOR-G1-R03** · 2026-12-10, America/Los_Angeles. Independent source review only. **No Local assignment.**
+
+R02's independent publication 459e10c9ca7c3c74b323fb4442bb92198b8b4828, tree 6e7064e4265e9e44f85960369060ac67df835f97, returned G1-IR-01 for the remaining synchronous initializer observation. Reviewed R02 source 52e4229133b5685d3eae750990b0395087f24c7a and evidence adb6d3e274e9b12b79649598aa7c3df05d70fb76 are historical. The four original completion cases were corrected and N-01 resolved. Primary consumed the report, findings, traces and full evidence. This resubmission requests independent closure, not an automatic pass.
+
+## Repository pins
+
+Source P **d1447bc31afde06c00a7350548b53845191be24b**, tree **9dd8826a4bb3ca61bd880efb8107b5219bb4856a**, sole parent the R02 return above. H is this containing evidence commit, sole parent P. Obtain H's exact ID/tree from the external verified handoff; no self-hash is embedded here. Table shows source-time pins. All canonical night-outlook repositories, read/push permissions and heads were verified through the GitHub Connector. Reference Mac worktree paths only; not inspected or synchronized.
+
+| Repository | Reference Mac path | Branch | Source/base commit |
+| --- | --- | --- | --- |
+| night-outlook/hybridclr_demo | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `codex/assembly-shadow-r01b-h1` | `d1447bc31afde06c00a7350548b53845191be24b` |
+| night-outlook/hybridclr | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | `codex/assembly-shadow-r01b-h1` | `c3c232023724cbad565b85e9b2c3beea8ce2789a` |
+| night-outlook/hybridclr_unity | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | `codex/assembly-shadow-r01b-h1` | `948c0e3b4f8891481301770115e8ba4945eea6de` |
+| night-outlook/il2cpp_plus | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | `codex/assembly-shadow-r01b-h1` | `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3` |
+
+## Read order and scope
+
+After README and this prefix, use **Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R03_2026-12-10**. Read SOURCE_IDENTITY.json, PUBLICATION_CONTRACT.json, SOURCE_CONTENT_MANIFEST.json and INDEPENDENT_REVIEW_REQUEST.md. Read the R02 independent INDEPENDENT_REVIEW.md, FINDINGS.json and SOURCE_TRACES.json under Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R02_INDEPENDENT_REVIEW_2026-12-09/. Compare CORRECTION.md, SOURCE_RELEASE.md, STATE.json, OBSERVER.md, the pinned references in RETAINED_DOCUMENTS.json, and all exact P source in Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/. Inspect SOURCE_HOST_EVIDENCE.md, replay/, source_host/, FOCUSED_MUTATION.json, CONSUMED_REVIEW_CHECKS.json, PRESERVATION.json and REMOTE_STATE.json.
+
+Changes: driver.c brackets actual initialization, guards launch and transfers the original fault before cleanup. backend_darwin.c/.h keep initialization clock-free and replace inline worker or partial-init unwind with exclusive, checked, at-most-once setup closure. Successful worker creation transfers ownership even if launch is then refused. init_backend_test.c, init_sequence_test.c and test_source_host.py add pure bounded tests. The selected backend, spawned worker, controller, completion tests, observer, store, protocol, Makefile, immutable R05 launch and separate synthetic invocation stay in scope at their existing obligations. No new package, build or platform pin is accepted.
+
+Reconstruct P, verify all pins and run the documented Linux recipe in SOURCE_HOST_EVIDENCE.md. Primary: 128/128 expected outcomes, 256 command streams, unchanged inputs. Each normal/sanitized initialization suite passed 26 scenarios for both mode labels, including the four R02 traces. A temporary one-line mutation restored the hidden read and failed the negative expectations. Existing 34 completion scenarios passed in both builds. Review all time observations through synchronous callees, permanent faults, cleanup limits, partial descriptor ownership, publication ordering and live refusal. Initializer C executed with inert dependencies; no real Darwin API or supervised launch. Record any mismatch, exact commands, original streams, case and source pins and S/H/A/M limits.
+
+Return **PassNativeSupervisorSourceOnly** or **ReturnRequired** with an independent immutable report, findings and evidence, then stop. G2 remains blocked pending an independent G1 pass; later build/bootstrap/effects and root decisions are separate. Keep BindingBlocked, adapter Unavailable and CLOSED_NO_LOCAL_EXECUTION. T-01–T-05 not adopted. PE-02 independently required. All 25 actual rows remain open: 20 Unknown and CQ-03/05/06/09/10 Unsupported only for the unchanged R04 recipe. Runtime/caller NotEstablished; reader decision NotReady.
+
+Required Local validations, commands, fixes and output paths: none. No Mac synchronization/build, actual API fixtures, installed-runtime inspection, archive/private anchor access, provider outreach, operational reuse/cleanup, R05 attempt or Local publication. Preserve LOCAL_VALIDATION.md and RETURN_TO_WEB.md. The prior WEB_TO_LOCAL follows byte-for-byte; this prefix supersedes its pending R02 assignment.
+
+---
+
 # Current Primary handoff — Independently Review: corrected G1 R02
 
 Date: 2026-12-09, America/Los_Angeles. Request: **D5B-P01-NATIVE-SUPERVISOR-G1-R02**.

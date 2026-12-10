@@ -1,3 +1,15 @@
+# Current handoff — G1 R03 source awaiting independent review
+
+2026-12-10 · **D5B-P01-NATIVE-SUPERVISOR-G1-R03** · **Independently Review only. No Local assignment.**
+
+The R02 independent return `459e10c9ca7c3c74b323fb4442bb92198b8b4828` left G1-IR-01 open at synchronous backend initialization. Primary removed the discarded clock read, guarded setup and pre-worker abort, and added finite regressions. N-01 remains resolved. Review source **d1447bc31afde06c00a7350548b53845191be24b**, tree **9dd8826a4bb3ca61bd880efb8107b5219bb4856a**, and the containing direct evidence child. Source-host replay: 128/128 expected outcomes, including initialization and completion tests with sanitizers. No independent G1 verdict is asserted.
+
+Read [WEB_TO_LOCAL](Handoff/WEB_TO_LOCAL.md) first after this prefix, then [review request](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R03_2026-12-10/INDEPENDENT_REVIEW_REQUEST.md), [correction](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R03_2026-12-10/CORRECTION.md), and [exact replay](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R03_2026-12-10/SOURCE_HOST_EVIDENCE.md). Use the new identity/manifest and raw records, not an earlier pending assignment below.
+
+G2 remains blocked. BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. No trust root adopted; all actual RA/CQ rows open; PE-02 independently required. No attempt, Local validation or other operational work follows.
+
+---
+
 # Current handoff — corrected G1 R02 source ready for independent review (2026-12-09)
 
 **Next role: Independently Review. No Local assignment.** Primary consumed the R01 `ReturnRequired` publication `3ea26709728167277e271d2e1703eb03187e8ad3`, corrected **G1-IR-01** and clarified **N-01**. Independent closure and a G1 source pass remain Pending.

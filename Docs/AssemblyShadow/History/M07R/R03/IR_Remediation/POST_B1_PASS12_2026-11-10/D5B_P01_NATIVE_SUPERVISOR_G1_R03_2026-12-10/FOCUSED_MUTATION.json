@@ -1,0 +1,564 @@
+{
+  "schemaVersion": 1,
+  "kind": "PrimaryTargetedInitializationReadMutationControl",
+  "sourceCommit": "d1447bc31afde06c00a7350548b53845191be24b",
+  "sourceTree": "9dd8826a4bb3ca61bd880efb8107b5219bb4856a",
+  "executedBeforeSourceFreeze": true,
+  "model": "One changed condition in a temporary copy; not historical R02. Both builds use the same test driver and real included initializer with inert dependency doubles.",
+  "instructions": "Replace exactly once in backend_darwin.c, compile and link as in records, require check_init_symbols before running. Exit 1 expected only on mutant; rejected assertions are not corrected passes.",
+  "change": {
+    "from": "if (config->path == NULL ||",
+    "to": "if (g1_backend_clock_ns() == 0 || config->path == NULL ||"
+  },
+  "correctedPin": {
+    "bytes": 37629,
+    "sha256": "f5f15d36b8156d5ce04964fb9aef3f3462e1a20f8458d1e24b9022683727da83",
+    "gitBlob": "23e6045dd1f1454ec857f740bcfc75fdf8f69066"
+  },
+  "mutantPin": {
+    "bytes": 37659,
+    "sha256": "0015c1302c8aa842b7377ea3231909f163386dc12f891d23064dfbf9cef01c26",
+    "gitBlob": "5bdcfc050ae30e759df4c9974ee9d789e0df4d25"
+  },
+  "matchingCorrectedOutputOnFreshP": true,
+  "commands": 12,
+  "completeEmbeddedStreams": 24,
+  "caps": {
+    "perCommandSeconds": 45,
+    "perStreamBytes": 1048576
+  },
+  "sanitizerEnvironment": {
+    "ASAN_OPTIONS": "detect_leaks=0",
+    "UBSAN_OPTIONS": "halt_on_error=1"
+  },
+  "focusedPreparationRecords": [
+    {
+      "name": "normal_compile",
+      "argv": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DP01_DRIVER_SOURCE_HOST_TEST",
+        "-D__APPLE__",
+        "-DF_SETNOSIGPIPE=73",
+        "-Itest_support/darwin_declarations",
+        "-c",
+        "init_backend_test.c",
+        "-o",
+        "/tmp/tmpjslx62u8/init.o"
+      ],
+      "cwd": "/workspace/scratch/0f0f960750fa/g1r03/src",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 411037892,
+      "stdout": "",
+      "stdoutBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "normal_link",
+      "argv": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DP01_DRIVER_SOURCE_HOST_TEST",
+        "init_sequence_test.c",
+        "control.c",
+        "/tmp/tmpjslx62u8/init.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "/tmp/tmpjslx62u8/init"
+      ],
+      "cwd": "/workspace/scratch/0f0f960750fa/g1r03/src",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 474431637,
+      "stdout": "",
+      "stdoutBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "normal_symbols",
+      "argv": [
+        "nm",
+        "/tmp/tmpjslx62u8/init"
+      ],
+      "cwd": "/workspace/scratch/0f0f960750fa/g1r03/src",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2492410,
+      "stdout": "0000000000007dd0 d _DYNAMIC\n                 U _Exit@GLIBC_2.2.5\n0000000000007fe8 d _GLOBAL_OFFSET_TABLE_\n                 w _ITM_deregisterTMCloneTable\n                 w _ITM_registerTMCloneTable\n0000000000006170 r __FRAME_END__\n0000000000005a80 r __GNU_EH_FRAME_HDR\n0000000000005a30 r __PRETTY_FUNCTION__.0\n0000000000005a40 r __PRETTY_FUNCTION__.1\n0000000000005a60 r __PRETTY_FUNCTION__.2\n0000000000005a70 r __PRETTY_FUNCTION__.3\n0000000000008070 D __TMC_END__\n0000000000006174 r __abi_tag\n                 U __assert_fail@GLIBC_2.2.5\n0000000000008080 B __bss_start\n                 w __cxa_finalize@GLIBC_2.2.5\n0000000000001290 t __do_global_dtors_aux\n0000000000007598 d __do_global_dtors_aux_fini_array_entry\n0000000000008040 D __dso_handle\n                 U __errno_location@GLIBC_2.2.5\n0000000000007590 d __frame_dummy_init_array_entry\n                 w __gmon_start__\n                 U __libc_start_main@GLIBC_2.34\n0000000000008070 D _edata\n00000000002720e8 B _end\n0000000000004060 T _fini\n0000000000001000 T _init\n00000000000011f0 T _start\n00000000000017a0 t active_deadline\n0000000000008060 d argv.1\n0000000000003880 t audit_descriptors.part.0\n00000000000010e0 t audit_descriptors.part.0.cold\n00000000002720bc b audits\n00000000000081b8 b checks\n0000000000001430 t cleanup_deadline\n00000000002720e0 b clock_denom\n00000000002720e4 b clock_numer\n00000000002720c0 b closes\n0000000000008088 b completed.0\n0000000000001a90 t controller_fault\n00000000000081a4 b creates\n00000000000081c0 b d\n0000000000001220 t deregister_tm_clones\n0000000000008050 d envp.0\n00000000000081b4 b failures\n00000000000014c0 t fault_reason\n                 U fprintf@GLIBC_2.2.5\n00000000000012d0 t frame_dummy\n0000000000003ea0 T g1_backend_abort_setup\n00000000000039a0 T g1_backend_clock_init\n00000000000039c0 T g1_backend_clock_ns\n0000000000003a30 T g1_backend_fault\n0000000000003bc0 T g1_backend_init\n0000000000001124 t g1_backend_init.cold\n00000000000081ac b init_calls\n0000000000003e40 T init_fake_close\n0000000000001143 t init_fake_close.cold\n0000000000003b60 T init_fake_kqueue\n0000000000001105 t init_fake_kqueue.cold\n00000000000010c0 t init_fake_pipe.part.0\n0000000000003b40 T init_test_audits\n0000000000003190 T init_test_clock\n0000000000003b30 T init_test_closes\n0000000000003b20 T init_test_pipes\n0000000000003ac0 T init_test_reset\n0000000000003b50 T init_test_uncertain_close\n00000000000012e0 t initialize_atomics\n00000000000081a0 b inside\n00000000000081a8 b inside_ticks\n00000000002720b8 b interrupted\n00000000002720d0 b live\n0000000000001170 T main\n0000000000003960 t make_pipe\n00000000000010ff t make_pipe.cold\n                 U memcpy@GLIBC_2.14\n                 U memset@GLIBC_2.2.5\n00000000000017e0 t orchestration_fault\n0000000000003850 T p01_control_accepted\n00000000000032c0 T p01_control_fault\n0000000000003260 T p01_control_init\n00000000000033c0 T p01_control_kill_started\n00000000000036b0 T p01_control_process_complete\n0000000000003790 T p01_control_retained\n0000000000003580 T p01_control_submit\n0000000000003420 T p01_control_tick\n00000000002720c4 b pipes\n                 U printf@GLIBC_2.2.5\n00000000000016d0 t process_exit_ready\n00000000000081b0 b reads\n00000000002720c9 b refuse_queue\n0000000000001250 t register_tm_clones\n0000000000001b60 t run_case\n00000000000080a0 b samples\n00000000000019e0 t setup_close_time\n0000000000001540 t simulated_create\n0000000000008080 B stderr@GLIBC_2.2.5\n00000000000075a0 d suite\n00000000002720b0 b test\n00000000002720c8 b uncertain_close\n00000000000018a0 t worker_guard\n",
+      "stdoutBytes": 3519,
+      "stdoutSha256": "4ed180b7d6cc3b9ba1d216de2e40b1c0441ff2c84b93ddad243d875f9df00d7f",
+      "stderr": "",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "normal",
+      "argv": [
+        "/tmp/tmpjslx62u8/init"
+      ],
+      "cwd": "/workspace/scratch/0f0f960750fa/g1r03/src",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 7200159,
+      "stdout": "monotone mode=2 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=1 tau=0 reason=0 failures=0\nmonotone mode=3 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=1 tau=0 reason=0 failures=0\nequal mode=2 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=1 tau=0 reason=0 failures=0\nequal mode=3 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=1 tau=0 reason=0 failures=0\npre_zero mode=2 ticksInInit=0 boundaryReads=1 creates=0 closes=0 launch=0 tau=180000000000 reason=1 failures=0\npre_zero mode=3 ticksInInit=0 boundaryReads=1 creates=0 closes=0 launch=0 tau=180000000000 reason=1 failures=0\npre_max mode=2 ticksInInit=0 boundaryReads=1 creates=0 closes=0 launch=0 tau=180000000000 reason=1 failures=0\npre_max mode=3 ticksInInit=0 boundaryReads=1 creates=0 closes=0 launch=0 tau=180000000000 reason=1 failures=0\npre_rollback mode=2 ticksInInit=0 boundaryReads=1 creates=0 closes=0 launch=0 tau=180000000000 reason=1 failures=0\npre_rollback mode=3 ticksInInit=0 boundaryReads=1 creates=0 closes=0 launch=0 tau=180000000000 reason=1 failures=0\npre_cutoff mode=2 ticksInInit=0 boundaryReads=1 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=0\npre_cutoff mode=3 ticksInInit=0 boundaryReads=1 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=0\npost_rollback mode=2 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=190000000000 reason=1 failures=0\npost_rollback mode=3 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=190000000000 reason=1 failures=0\nhigh_then_rollback mode=2 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=0 tau=210000000000 reason=1 failures=0\nhigh_then_rollback mode=3 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=0 tau=210000000000 reason=1 failures=0\npost_max mode=2 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=190000000000 reason=1 failures=0\npost_max mode=3 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=190000000000 reason=1 failures=0\npost_expiry mode=2 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=0\npost_expiry mode=3 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=0\npost_zero mode=2 ticksInInit=0 boundaryReads=24 creates=0 closes=11 launch=0 tau=190000000000 reason=1 failures=0\npost_zero mode=3 ticksInInit=0 boundaryReads=24 creates=0 closes=11 launch=0 tau=190000000000 reason=1 failures=0\npost_cutoff mode=2 ticksInInit=0 boundaryReads=24 creates=0 closes=11 launch=0 tau=220000000000 reason=2 failures=0\npost_cutoff mode=3 ticksInInit=0 boundaryReads=24 creates=0 closes=11 launch=0 tau=220000000000 reason=2 failures=0\nlaunch_zero mode=2 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=0 tau=200000000000 reason=1 failures=0\nlaunch_zero mode=3 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=0 tau=200000000000 reason=1 failures=0\nlaunch_max mode=2 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=0 tau=200000000000 reason=1 failures=0\nlaunch_max mode=3 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=0 tau=200000000000 reason=1 failures=0\nlaunch_cutoff mode=2 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=0 tau=220000000000 reason=2 failures=0\nlaunch_cutoff mode=3 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=0 tau=220000000000 reason=2 failures=0\nlaunch_expiry mode=2 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=0 tau=220000000000 reason=2 failures=0\nlaunch_expiry mode=3 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=0 tau=220000000000 reason=2 failures=0\npartial_init mode=2 ticksInInit=0 boundaryReads=22 creates=0 closes=10 launch=0 tau=200000000000 reason=2 failures=0\npartial_init mode=3 ticksInInit=0 boundaryReads=22 creates=0 closes=10 launch=0 tau=200000000000 reason=2 failures=0\npartial_expired mode=2 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=0\npartial_expired mode=3 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=0\nthread_error mode=2 ticksInInit=0 boundaryReads=25 creates=1 closes=11 launch=0 tau=201000000000 reason=2 failures=0\nthread_error mode=3 ticksInInit=0 boundaryReads=25 creates=1 closes=11 launch=0 tau=201000000000 reason=2 failures=0\nuncertain_close mode=2 ticksInInit=0 boundaryReads=24 creates=0 closes=11 launch=0 tau=220000000000 reason=2 failures=0\nuncertain_close mode=3 ticksInInit=0 boundaryReads=24 creates=0 closes=11 launch=0 tau=220000000000 reason=2 failures=0\nexpiry_then_rollback mode=2 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=0\nexpiry_then_rollback mode=3 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=0\npost_close_expiry mode=2 ticksInInit=0 boundaryReads=4 creates=0 closes=1 launch=0 tau=220000000000 reason=2 failures=0\npost_close_expiry mode=3 ticksInInit=0 boundaryReads=4 creates=0 closes=1 launch=0 tau=220000000000 reason=2 failures=0\npost_close_rollback mode=2 ticksInInit=0 boundaryReads=4 creates=0 closes=1 launch=0 tau=220000000000 reason=2 failures=0\npost_close_rollback mode=3 ticksInInit=0 boundaryReads=4 creates=0 closes=1 launch=0 tau=220000000000 reason=2 failures=0\nearlier_shared mode=2 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=195000000000 reason=7 failures=0\nearlier_shared mode=3 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=195000000000 reason=7 failures=0\nkill_ceiling mode=2 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=0\nkill_ceiling mode=3 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=0\nstop mode=2 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=0\nstop mode=3 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=0\ninit: 26 scenarios x 2 modes, 2122 checks, 0 failures\n",
+      "stdoutBytes": 6000,
+      "stdoutSha256": "ef15df47fed509696b307f0d2457dddea3986dd1b0476e9d614c3739f024c49f",
+      "stderr": "",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sanitize_compile",
+      "argv": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DP01_DRIVER_SOURCE_HOST_TEST",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-D__APPLE__",
+        "-DF_SETNOSIGPIPE=73",
+        "-Itest_support/darwin_declarations",
+        "-c",
+        "init_backend_test.c",
+        "-o",
+        "/tmp/tmpjslx62u8/init.o"
+      ],
+      "cwd": "/workspace/scratch/0f0f960750fa/g1r03/src",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 1449184713,
+      "stdout": "",
+      "stdoutBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sanitize_link",
+      "argv": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DP01_DRIVER_SOURCE_HOST_TEST",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "init_sequence_test.c",
+        "control.c",
+        "/tmp/tmpjslx62u8/init.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "/tmp/tmpjslx62u8/init"
+      ],
+      "cwd": "/workspace/scratch/0f0f960750fa/g1r03/src",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 1313479240,
+      "stdout": "",
+      "stdoutBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sanitize_symbols",
+      "argv": [
+        "nm",
+        "/tmp/tmpjslx62u8/init"
+      ],
+      "cwd": "/workspace/scratch/0f0f960750fa/g1r03/src",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 2655772,
+      "stdout": "0000000000038d90 d _DYNAMIC\n                 U _Exit@GLIBC_2.2.5\n0000000000038fe8 d _GLOBAL_OFFSET_TABLE_\n                 w _ITM_deregisterTMCloneTable\n                 w _ITM_registerTMCloneTable\n000000000003777c r __FRAME_END__\n0000000000036ba0 r __GNU_EH_FRAME_HDR\n0000000000036a20 r __PRETTY_FUNCTION__.0\n0000000000036a60 r __PRETTY_FUNCTION__.1\n0000000000036aa0 r __PRETTY_FUNCTION__.2\n0000000000036ae0 r __PRETTY_FUNCTION__.3\n0000000000036b20 r __PRETTY_FUNCTION__.4\n0000000000036b60 r __PRETTY_FUNCTION__.5\n000000000005c7c0 D __TMC_END__\n0000000000037780 r __abi_tag\n                 U __asan_handle_no_return\n                 U __asan_init\n000000000005c7c8 B __asan_option_detect_stack_use_after_return\n                 U __asan_register_globals\n                 U __asan_report_load1\n                 U __asan_report_load4\n                 U __asan_report_load8\n                 U __asan_report_load_n\n                 U __asan_report_store1\n                 U __asan_report_store4\n                 U __asan_report_store8\n                 U __asan_report_store_n\n                 U __asan_stack_free_5\n                 U __asan_stack_malloc_0\n                 U __asan_stack_malloc_2\n                 U __asan_stack_malloc_5\n                 U __asan_unregister_globals\n                 U __asan_version_mismatch_check_v8\n                 U __assert_fail@GLIBC_2.2.5\n000000000005c7c0 B __bss_start\n                 w __cxa_finalize@GLIBC_2.2.5\n0000000000021f70 t __do_global_dtors_aux\n0000000000038538 d __do_global_dtors_aux_fini_array_entry\n0000000000039100 D __dso_handle\n                 U __errno_location@GLIBC_2.2.5\n0000000000038518 d __frame_dummy_init_array_entry\n                 w __gmon_start__\n                 U __libc_start_main@GLIBC_2.34\n00000000000384f8 D __local_asan_preinit\n                 U __ubsan_handle_add_overflow\n                 U __ubsan_handle_load_invalid_value\n                 U __ubsan_handle_nonnull_arg\n                 U __ubsan_handle_out_of_bounds\n                 U __ubsan_handle_pointer_overflow\n                 U __ubsan_handle_type_mismatch_v1\n000000000005c7c0 D _edata\n0000000000530b80 B _end\n0000000000031094 T _fini\n0000000000021000 T _init\n0000000000021ed0 T _start\n0000000000021d50 t _sub_D_00099_0\n0000000000021d70 t _sub_D_00099_0\n0000000000021d90 t _sub_D_00099_0\n0000000000021e70 t _sub_I_00099_1\n0000000000021e90 t _sub_I_00099_1\n0000000000021eb0 t _sub_I_00099_1\n0000000000023e10 t active_deadline\n000000000003f2e0 d argv.1\n000000000002bd10 t atomic_min_nonzero\n000000000002cb80 t audit_descriptors\n0000000000530980 b audits\n000000000002aa60 t check_time\n000000000005ca80 b checks\n00000000000231e0 t cleanup_deadline\n0000000000530b00 b clock_denom\n0000000000530b40 b clock_numer\n00000000005309c0 b closes\n000000000005c7cc b completed.0\n00000000002c6a60 b context\n0000000000024530 t controller_fault\n000000000005c940 b creates\n000000000005cac0 b d\n0000000000021f00 t deregister_tm_clones\n000000000003f2a0 d envp.0\n000000000005ca40 b failures\n0000000000022dd0 t fault_reason\n                 U fprintf\n0000000000021fb0 t frame_dummy\n000000000002fb00 T g1_backend_abort_setup\n0000000000021d1f t g1_backend_abort_setup.cold\n000000000002c020 T g1_backend_clock_init\n000000000002c140 T g1_backend_clock_ns\n000000000002c1a0 T g1_backend_fault\n000000000002d320 T g1_backend_init\n0000000000021c25 t g1_backend_init.cold\n0000000000036620 r idle_delay\n000000000005c9c0 b init_calls\n000000000002f940 T init_fake_close\n0000000000021cd1 t init_fake_close.cold\n000000000002caf0 T init_fake_fcntl\n0000000000021b7d t init_fake_fcntl.cold\n000000000002d260 T init_fake_kqueue\n0000000000021bd9 t init_fake_kqueue.cold\n000000000002c580 T init_fake_pidinfo\n0000000000021ae2 t init_fake_pidinfo.cold\n000000000002c780 T init_fake_pipe\n0000000000021b3f t init_fake_pipe.cold\n000000000002c560 T init_test_audits\n0000000000029eb0 T init_test_clock\n0000000000021a3c t init_test_clock.cold\n000000000002c550 T init_test_closes\n000000000002c540 T init_test_pipes\n000000000002c4d0 T init_test_reset\n000000000002c570 T init_test_uncertain_close\n0000000000021fc0 t initialize_atomics\n000000000005c900 b inside\n000000000005c980 b inside_ticks\n00000000002c6a20 b interrupted\n0000000000530ac0 b live\n0000000000021db0 T main\n000000000002d0b0 t make_pipe\n                 U memcpy\n                 U memset\n00000000000230b0 t min_nonzero\n0000000000024080 t orchestration_fault\n000000000002bb50 T p01_control_accepted\n000000000002a460 T p01_control_fault\n000000000002a250 T p01_control_init\n0000000000021a62 t p01_control_init.cold\n000000000002ae60 T p01_control_kill_started\n000000000002b980 T p01_control_process_complete\n000000000002ba30 T p01_control_retained\n000000000002b700 T p01_control_submit\n000000000002b150 T p01_control_tick\n0000000000021a73 t p01_control_tick.cold\n0000000000530a00 b pipes\n                 U printf\n0000000000023470 t process_exit_ready\n000000000005ca00 b reads\n0000000000530a80 b refuse_queue\n0000000000021f30 t register_tm_clones\n0000000000025140 t run_case\n0000000000021284 t run_case.cold\n000000000005c7e0 b samples\n0000000000024db0 t setup_close_time\n0000000000023930 t simulated_create\n0000000000021220 t simulated_create.cold\n000000000002be30 t state_advance\n000000000005c7c0 B stderr@GLIBC_2.2.5\n0000000000038540 d suite\n00000000002c69e0 b test\n0000000000530a40 b uncertain_close\n0000000000024980 t worker_guard\n",
+      "stdoutBytes": 5379,
+      "stdoutSha256": "a3d841cd81886fe2e8ad4e066dd2fb1582b1922a717f08a5dc13442ebf0378ef",
+      "stderr": "",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sanitize",
+      "argv": [
+        "/tmp/tmpjslx62u8/init"
+      ],
+      "cwd": "/workspace/scratch/0f0f960750fa/g1r03/src",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 11949400,
+      "stdout": "monotone mode=2 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=1 tau=0 reason=0 failures=0\nmonotone mode=3 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=1 tau=0 reason=0 failures=0\nequal mode=2 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=1 tau=0 reason=0 failures=0\nequal mode=3 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=1 tau=0 reason=0 failures=0\npre_zero mode=2 ticksInInit=0 boundaryReads=1 creates=0 closes=0 launch=0 tau=180000000000 reason=1 failures=0\npre_zero mode=3 ticksInInit=0 boundaryReads=1 creates=0 closes=0 launch=0 tau=180000000000 reason=1 failures=0\npre_max mode=2 ticksInInit=0 boundaryReads=1 creates=0 closes=0 launch=0 tau=180000000000 reason=1 failures=0\npre_max mode=3 ticksInInit=0 boundaryReads=1 creates=0 closes=0 launch=0 tau=180000000000 reason=1 failures=0\npre_rollback mode=2 ticksInInit=0 boundaryReads=1 creates=0 closes=0 launch=0 tau=180000000000 reason=1 failures=0\npre_rollback mode=3 ticksInInit=0 boundaryReads=1 creates=0 closes=0 launch=0 tau=180000000000 reason=1 failures=0\npre_cutoff mode=2 ticksInInit=0 boundaryReads=1 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=0\npre_cutoff mode=3 ticksInInit=0 boundaryReads=1 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=0\npost_rollback mode=2 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=190000000000 reason=1 failures=0\npost_rollback mode=3 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=190000000000 reason=1 failures=0\nhigh_then_rollback mode=2 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=0 tau=210000000000 reason=1 failures=0\nhigh_then_rollback mode=3 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=0 tau=210000000000 reason=1 failures=0\npost_max mode=2 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=190000000000 reason=1 failures=0\npost_max mode=3 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=190000000000 reason=1 failures=0\npost_expiry mode=2 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=0\npost_expiry mode=3 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=0\npost_zero mode=2 ticksInInit=0 boundaryReads=24 creates=0 closes=11 launch=0 tau=190000000000 reason=1 failures=0\npost_zero mode=3 ticksInInit=0 boundaryReads=24 creates=0 closes=11 launch=0 tau=190000000000 reason=1 failures=0\npost_cutoff mode=2 ticksInInit=0 boundaryReads=24 creates=0 closes=11 launch=0 tau=220000000000 reason=2 failures=0\npost_cutoff mode=3 ticksInInit=0 boundaryReads=24 creates=0 closes=11 launch=0 tau=220000000000 reason=2 failures=0\nlaunch_zero mode=2 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=0 tau=200000000000 reason=1 failures=0\nlaunch_zero mode=3 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=0 tau=200000000000 reason=1 failures=0\nlaunch_max mode=2 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=0 tau=200000000000 reason=1 failures=0\nlaunch_max mode=3 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=0 tau=200000000000 reason=1 failures=0\nlaunch_cutoff mode=2 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=0 tau=220000000000 reason=2 failures=0\nlaunch_cutoff mode=3 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=0 tau=220000000000 reason=2 failures=0\nlaunch_expiry mode=2 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=0 tau=220000000000 reason=2 failures=0\nlaunch_expiry mode=3 ticksInInit=0 boundaryReads=3 creates=1 closes=0 launch=0 tau=220000000000 reason=2 failures=0\npartial_init mode=2 ticksInInit=0 boundaryReads=22 creates=0 closes=10 launch=0 tau=200000000000 reason=2 failures=0\npartial_init mode=3 ticksInInit=0 boundaryReads=22 creates=0 closes=10 launch=0 tau=200000000000 reason=2 failures=0\npartial_expired mode=2 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=0\npartial_expired mode=3 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=0\nthread_error mode=2 ticksInInit=0 boundaryReads=25 creates=1 closes=11 launch=0 tau=201000000000 reason=2 failures=0\nthread_error mode=3 ticksInInit=0 boundaryReads=25 creates=1 closes=11 launch=0 tau=201000000000 reason=2 failures=0\nuncertain_close mode=2 ticksInInit=0 boundaryReads=24 creates=0 closes=11 launch=0 tau=220000000000 reason=2 failures=0\nuncertain_close mode=3 ticksInInit=0 boundaryReads=24 creates=0 closes=11 launch=0 tau=220000000000 reason=2 failures=0\nexpiry_then_rollback mode=2 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=0\nexpiry_then_rollback mode=3 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=0\npost_close_expiry mode=2 ticksInInit=0 boundaryReads=4 creates=0 closes=1 launch=0 tau=220000000000 reason=2 failures=0\npost_close_expiry mode=3 ticksInInit=0 boundaryReads=4 creates=0 closes=1 launch=0 tau=220000000000 reason=2 failures=0\npost_close_rollback mode=2 ticksInInit=0 boundaryReads=4 creates=0 closes=1 launch=0 tau=220000000000 reason=2 failures=0\npost_close_rollback mode=3 ticksInInit=0 boundaryReads=4 creates=0 closes=1 launch=0 tau=220000000000 reason=2 failures=0\nearlier_shared mode=2 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=195000000000 reason=7 failures=0\nearlier_shared mode=3 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=195000000000 reason=7 failures=0\nkill_ceiling mode=2 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=0\nkill_ceiling mode=3 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=0\nstop mode=2 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=0\nstop mode=3 ticksInInit=0 boundaryReads=3 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=0\ninit: 26 scenarios x 2 modes, 2122 checks, 0 failures\n",
+      "stdoutBytes": 6000,
+      "stdoutSha256": "ef15df47fed509696b307f0d2457dddea3986dd1b0476e9d614c3739f024c49f",
+      "stderr": "",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "mutationRecords": [
+    {
+      "name": "mutant_compile",
+      "argv": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DP01_DRIVER_SOURCE_HOST_TEST",
+        "-D__APPLE__",
+        "-DF_SETNOSIGPIPE=73",
+        "-Itest_support/darwin_declarations",
+        "-c",
+        "init_backend_test.c",
+        "-o",
+        "/tmp/tmpf17jg5dd/init.o"
+      ],
+      "cwd": "/tmp/tmpf17jg5dd/mutant",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 408407008,
+      "stdout": "",
+      "stdoutBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "mutant_link",
+      "argv": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DP01_DRIVER_SOURCE_HOST_TEST",
+        "init_sequence_test.c",
+        "control.c",
+        "/tmp/tmpf17jg5dd/init.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "/tmp/tmpf17jg5dd/init"
+      ],
+      "cwd": "/tmp/tmpf17jg5dd/mutant",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 456250514,
+      "stdout": "",
+      "stdoutBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "mutant_symbols",
+      "argv": [
+        "nm",
+        "/tmp/tmpf17jg5dd/init"
+      ],
+      "cwd": "/tmp/tmpf17jg5dd/mutant",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "elapsedNanoseconds": 3278814,
+      "stdout": "0000000000007dd0 d _DYNAMIC\n                 U _Exit@GLIBC_2.2.5\n0000000000007fe8 d _GLOBAL_OFFSET_TABLE_\n                 w _ITM_deregisterTMCloneTable\n                 w _ITM_registerTMCloneTable\n0000000000006170 r __FRAME_END__\n0000000000005a80 r __GNU_EH_FRAME_HDR\n0000000000005a30 r __PRETTY_FUNCTION__.0\n0000000000005a40 r __PRETTY_FUNCTION__.1\n0000000000005a60 r __PRETTY_FUNCTION__.2\n0000000000005a70 r __PRETTY_FUNCTION__.3\n0000000000008070 D __TMC_END__\n0000000000006174 r __abi_tag\n                 U __assert_fail@GLIBC_2.2.5\n0000000000008080 B __bss_start\n                 w __cxa_finalize@GLIBC_2.2.5\n0000000000001290 t __do_global_dtors_aux\n0000000000007598 d __do_global_dtors_aux_fini_array_entry\n0000000000008040 D __dso_handle\n                 U __errno_location@GLIBC_2.2.5\n0000000000007590 d __frame_dummy_init_array_entry\n                 w __gmon_start__\n                 U __libc_start_main@GLIBC_2.34\n0000000000008070 D _edata\n00000000002720e8 B _end\n0000000000004060 T _fini\n0000000000001000 T _init\n00000000000011f0 T _start\n00000000000017a0 t active_deadline\n0000000000008060 d argv.1\n0000000000003880 t audit_descriptors.part.0\n00000000000010e0 t audit_descriptors.part.0.cold\n00000000002720bc b audits\n00000000000081b8 b checks\n0000000000001430 t cleanup_deadline\n00000000002720e0 b clock_denom\n00000000002720e4 b clock_numer\n00000000002720c0 b closes\n0000000000008088 b completed.0\n0000000000001a90 t controller_fault\n00000000000081a4 b creates\n00000000000081c0 b d\n0000000000001220 t deregister_tm_clones\n0000000000008050 d envp.0\n00000000000081b4 b failures\n00000000000014c0 t fault_reason\n                 U fprintf@GLIBC_2.2.5\n00000000000012d0 t frame_dummy\n0000000000003ea0 T g1_backend_abort_setup\n00000000000039a0 T g1_backend_clock_init\n00000000000039c0 T g1_backend_clock_ns\n0000000000003a30 T g1_backend_fault\n0000000000003bc0 T g1_backend_init\n0000000000001124 t g1_backend_init.cold\n00000000000081ac b init_calls\n0000000000003e40 T init_fake_close\n0000000000001143 t init_fake_close.cold\n0000000000003b60 T init_fake_kqueue\n0000000000001105 t init_fake_kqueue.cold\n00000000000010c0 t init_fake_pipe.part.0\n0000000000003b40 T init_test_audits\n0000000000003190 T init_test_clock\n0000000000003b30 T init_test_closes\n0000000000003b20 T init_test_pipes\n0000000000003ac0 T init_test_reset\n0000000000003b50 T init_test_uncertain_close\n00000000000012e0 t initialize_atomics\n00000000000081a0 b inside\n00000000000081a8 b inside_ticks\n00000000002720b8 b interrupted\n00000000002720d0 b live\n0000000000001170 T main\n0000000000003960 t make_pipe\n00000000000010ff t make_pipe.cold\n                 U memcpy@GLIBC_2.14\n                 U memset@GLIBC_2.2.5\n00000000000017e0 t orchestration_fault\n0000000000003850 T p01_control_accepted\n00000000000032c0 T p01_control_fault\n0000000000003260 T p01_control_init\n00000000000033c0 T p01_control_kill_started\n00000000000036b0 T p01_control_process_complete\n0000000000003790 T p01_control_retained\n0000000000003580 T p01_control_submit\n0000000000003420 T p01_control_tick\n00000000002720c4 b pipes\n                 U printf@GLIBC_2.2.5\n00000000000016d0 t process_exit_ready\n00000000000081b0 b reads\n00000000002720c9 b refuse_queue\n0000000000001250 t register_tm_clones\n0000000000001b60 t run_case\n00000000000080a0 b samples\n00000000000019e0 t setup_close_time\n0000000000001540 t simulated_create\n0000000000008080 B stderr@GLIBC_2.2.5\n00000000000075a0 d suite\n00000000002720b0 b test\n00000000002720c8 b uncertain_close\n00000000000018a0 t worker_guard\n",
+      "stdoutBytes": 3519,
+      "stdoutSha256": "4ed180b7d6cc3b9ba1d216de2e40b1c0441ff2c84b93ddad243d875f9df00d7f",
+      "stderr": "",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "mutant",
+      "argv": [
+        "/tmp/tmpf17jg5dd/init"
+      ],
+      "cwd": "/tmp/tmpf17jg5dd/mutant",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "elapsedNanoseconds": 8229054,
+      "stdout": "monotone mode=2 ticksInInit=1 boundaryReads=4 creates=1 closes=0 launch=1 tau=0 reason=0 failures=3\nmonotone mode=3 ticksInInit=1 boundaryReads=4 creates=1 closes=0 launch=1 tau=0 reason=0 failures=6\nequal mode=2 ticksInInit=1 boundaryReads=4 creates=1 closes=0 launch=1 tau=0 reason=0 failures=9\nequal mode=3 ticksInInit=1 boundaryReads=4 creates=1 closes=0 launch=1 tau=0 reason=0 failures=12\npre_zero mode=2 ticksInInit=0 boundaryReads=1 creates=0 closes=0 launch=0 tau=180000000000 reason=1 failures=12\npre_zero mode=3 ticksInInit=0 boundaryReads=1 creates=0 closes=0 launch=0 tau=180000000000 reason=1 failures=12\npre_max mode=2 ticksInInit=0 boundaryReads=1 creates=0 closes=0 launch=0 tau=180000000000 reason=1 failures=12\npre_max mode=3 ticksInInit=0 boundaryReads=1 creates=0 closes=0 launch=0 tau=180000000000 reason=1 failures=12\npre_rollback mode=2 ticksInInit=0 boundaryReads=1 creates=0 closes=0 launch=0 tau=180000000000 reason=1 failures=12\npre_rollback mode=3 ticksInInit=0 boundaryReads=1 creates=0 closes=0 launch=0 tau=180000000000 reason=1 failures=12\npre_cutoff mode=2 ticksInInit=0 boundaryReads=1 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=12\npre_cutoff mode=3 ticksInInit=0 boundaryReads=1 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=12\npost_rollback mode=2 ticksInInit=1 boundaryReads=4 creates=1 closes=0 launch=1 tau=0 reason=0 failures=30\npost_rollback mode=3 ticksInInit=1 boundaryReads=4 creates=1 closes=0 launch=1 tau=0 reason=0 failures=48\nhigh_then_rollback mode=2 ticksInInit=1 boundaryReads=4 creates=1 closes=0 launch=1 tau=0 reason=0 failures=60\nhigh_then_rollback mode=3 ticksInInit=1 boundaryReads=4 creates=1 closes=0 launch=1 tau=0 reason=0 failures=72\npost_max mode=2 ticksInInit=1 boundaryReads=4 creates=1 closes=0 launch=1 tau=0 reason=0 failures=90\npost_max mode=3 ticksInInit=1 boundaryReads=4 creates=1 closes=0 launch=1 tau=0 reason=0 failures=108\npost_expiry mode=2 ticksInInit=1 boundaryReads=4 creates=1 closes=0 launch=1 tau=0 reason=0 failures=125\npost_expiry mode=3 ticksInInit=1 boundaryReads=4 creates=1 closes=0 launch=1 tau=0 reason=0 failures=142\npost_zero mode=2 ticksInInit=1 boundaryReads=3 creates=0 closes=0 launch=0 tau=191000000000 reason=2 failures=158\npost_zero mode=3 ticksInInit=1 boundaryReads=3 creates=0 closes=0 launch=0 tau=191000000000 reason=2 failures=174\npost_cutoff mode=2 ticksInInit=1 boundaryReads=25 creates=0 closes=11 launch=0 tau=220000000000 reason=2 failures=178\npost_cutoff mode=3 ticksInInit=1 boundaryReads=25 creates=0 closes=11 launch=0 tau=220000000000 reason=2 failures=182\nlaunch_zero mode=2 ticksInInit=1 boundaryReads=4 creates=0 closes=0 launch=0 tau=190000000000 reason=1 failures=192\nlaunch_zero mode=3 ticksInInit=1 boundaryReads=4 creates=0 closes=0 launch=0 tau=190000000000 reason=1 failures=202\nlaunch_max mode=2 ticksInInit=1 boundaryReads=4 creates=0 closes=0 launch=0 tau=190000000000 reason=1 failures=212\nlaunch_max mode=3 ticksInInit=1 boundaryReads=4 creates=0 closes=0 launch=0 tau=190000000000 reason=1 failures=222\nlaunch_cutoff mode=2 ticksInInit=1 boundaryReads=25 creates=0 closes=11 launch=0 tau=220000000000 reason=2 failures=230\nlaunch_cutoff mode=3 ticksInInit=1 boundaryReads=25 creates=0 closes=11 launch=0 tau=220000000000 reason=2 failures=238\nlaunch_expiry mode=2 ticksInInit=1 boundaryReads=4 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=244\nlaunch_expiry mode=3 ticksInInit=1 boundaryReads=4 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=250\npartial_init mode=2 ticksInInit=1 boundaryReads=23 creates=0 closes=10 launch=0 tau=201000000000 reason=2 failures=258\npartial_init mode=3 ticksInInit=1 boundaryReads=23 creates=0 closes=10 launch=0 tau=201000000000 reason=2 failures=266\npartial_expired mode=2 ticksInInit=1 boundaryReads=23 creates=0 closes=10 launch=0 tau=200000000000 reason=2 failures=278\npartial_expired mode=3 ticksInInit=1 boundaryReads=23 creates=0 closes=10 launch=0 tau=200000000000 reason=2 failures=290\nthread_error mode=2 ticksInInit=1 boundaryReads=26 creates=1 closes=11 launch=0 tau=202000000000 reason=2 failures=298\nthread_error mode=3 ticksInInit=1 boundaryReads=26 creates=1 closes=11 launch=0 tau=202000000000 reason=2 failures=306\nuncertain_close mode=2 ticksInInit=1 boundaryReads=25 creates=0 closes=11 launch=0 tau=220000000000 reason=2 failures=310\nuncertain_close mode=3 ticksInInit=1 boundaryReads=25 creates=0 closes=11 launch=0 tau=220000000000 reason=2 failures=314\nexpiry_then_rollback mode=2 ticksInInit=1 boundaryReads=4 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=318\nexpiry_then_rollback mode=3 ticksInInit=1 boundaryReads=4 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=322\npost_close_expiry mode=2 ticksInInit=1 boundaryReads=4 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=327\npost_close_expiry mode=3 ticksInInit=1 boundaryReads=4 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=332\npost_close_rollback mode=2 ticksInInit=1 boundaryReads=4 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=337\npost_close_rollback mode=3 ticksInInit=1 boundaryReads=4 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=342\nearlier_shared mode=2 ticksInInit=1 boundaryReads=4 creates=0 closes=0 launch=0 tau=195000000000 reason=7 failures=346\nearlier_shared mode=3 ticksInInit=1 boundaryReads=4 creates=0 closes=0 launch=0 tau=195000000000 reason=7 failures=350\nkill_ceiling mode=2 ticksInInit=1 boundaryReads=4 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=354\nkill_ceiling mode=3 ticksInInit=1 boundaryReads=4 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=358\nstop mode=2 ticksInInit=1 boundaryReads=4 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=362\nstop mode=3 ticksInInit=1 boundaryReads=4 creates=0 closes=0 launch=0 tau=220000000000 reason=2 failures=366\ninit: 26 scenarios x 2 modes, 2100 checks, 366 failures\n",
+      "stdoutBytes": 6002,
+      "stdoutSha256": "6cf15ba371bb300e31677b7c419f7c6b439a23a33fbed38688ef2a9c13ebd910",
+      "stderr": "init_sequence_test.c:103: monotone: inside_ticks == 0\ninit_sequence_test.c:176: monotone: reads == test->reads\ninit_sequence_test.c:179: monotone: !inside_ticks\ninit_sequence_test.c:103: monotone: inside_ticks == 0\ninit_sequence_test.c:176: monotone: reads == test->reads\ninit_sequence_test.c:179: monotone: !inside_ticks\ninit_sequence_test.c:103: equal: inside_ticks == 0\ninit_sequence_test.c:176: equal: reads == test->reads\ninit_sequence_test.c:179: equal: !inside_ticks\ninit_sequence_test.c:103: equal: inside_ticks == 0\ninit_sequence_test.c:176: equal: reads == test->reads\ninit_sequence_test.c:179: equal: !inside_ticks\ninit_sequence_test.c:103: post_rollback: inside_ticks == 0\ninit_sequence_test.c:175: post_rollback: transferred == worker\ninit_sequence_test.c:176: post_rollback: reads == test->reads\ninit_sequence_test.c:177: post_rollback: creates == test->creates\ninit_sequence_test.c:179: post_rollback: !inside_ticks\ninit_sequence_test.c:184: post_rollback: atomic_load(&d.launch_ready) == !tau\ninit_sequence_test.c:186: post_rollback: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:192: post_rollback: atomic_load(&b->first_fault_ns) == tau\ninit_sequence_test.c:193: post_rollback: atomic_load(&b->done) == !worker\ninit_sequence_test.c:194: post_rollback: atomic_load(&b->cleanup_deadline_ns) == tau + S(10)\ninit_sequence_test.c:198: post_rollback: atomic_load(&b->state) == G1_BS_FINISHED\ninit_sequence_test.c:204: post_rollback: b->result.cleanup_expired\ninit_sequence_test.c:206: post_rollback: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:211: post_rollback: observed_reason == test->reason\ninit_sequence_test.c:218: post_rollback: worker_guard(&d, 0) != 0\ninit_sequence_test.c:219: post_rollback: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:220: post_rollback: !atomic_load(&d.launch_ready)\ninit_sequence_test.c:143: post_rollback: process_exit_ready(&d, &c, S(241), S(242)) == !test->tau\ninit_sequence_test.c:103: post_rollback: inside_ticks == 0\ninit_sequence_test.c:175: post_rollback: transferred == worker\ninit_sequence_test.c:176: post_rollback: reads == test->reads\ninit_sequence_test.c:177: post_rollback: creates == test->creates\ninit_sequence_test.c:179: post_rollback: !inside_ticks\ninit_sequence_test.c:184: post_rollback: atomic_load(&d.launch_ready) == !tau\ninit_sequence_test.c:186: post_rollback: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:192: post_rollback: atomic_load(&b->first_fault_ns) == tau\ninit_sequence_test.c:193: post_rollback: atomic_load(&b->done) == !worker\ninit_sequence_test.c:194: post_rollback: atomic_load(&b->cleanup_deadline_ns) == tau + S(10)\ninit_sequence_test.c:198: post_rollback: atomic_load(&b->state) == G1_BS_FINISHED\ninit_sequence_test.c:204: post_rollback: b->result.cleanup_expired\ninit_sequence_test.c:206: post_rollback: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:211: post_rollback: observed_reason == test->reason\ninit_sequence_test.c:218: post_rollback: worker_guard(&d, 0) != 0\ninit_sequence_test.c:219: post_rollback: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:220: post_rollback: !atomic_load(&d.launch_ready)\ninit_sequence_test.c:143: post_rollback: process_exit_ready(&d, &c, S(241), S(242)) == !test->tau\ninit_sequence_test.c:103: high_then_rollback: inside_ticks == 0\ninit_sequence_test.c:176: high_then_rollback: reads == test->reads\ninit_sequence_test.c:179: high_then_rollback: !inside_ticks\ninit_sequence_test.c:184: high_then_rollback: atomic_load(&d.launch_ready) == !tau\ninit_sequence_test.c:186: high_then_rollback: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:192: high_then_rollback: atomic_load(&b->first_fault_ns) == tau\ninit_sequence_test.c:194: high_then_rollback: atomic_load(&b->cleanup_deadline_ns) == tau + S(10)\ninit_sequence_test.c:211: high_then_rollback: observed_reason == test->reason\ninit_sequence_test.c:218: high_then_rollback: worker_guard(&d, 0) != 0\ninit_sequence_test.c:219: high_then_rollback: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:220: high_then_rollback: !atomic_load(&d.launch_ready)\ninit_sequence_test.c:143: high_then_rollback: process_exit_ready(&d, &c, S(241), S(242)) == !test->tau\ninit_sequence_test.c:103: high_then_rollback: inside_ticks == 0\ninit_sequence_test.c:176: high_then_rollback: reads == test->reads\ninit_sequence_test.c:179: high_then_rollback: !inside_ticks\ninit_sequence_test.c:184: high_then_rollback: atomic_load(&d.launch_ready) == !tau\ninit_sequence_test.c:186: high_then_rollback: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:192: high_then_rollback: atomic_load(&b->first_fault_ns) == tau\ninit_sequence_test.c:194: high_then_rollback: atomic_load(&b->cleanup_deadline_ns) == tau + S(10)\ninit_sequence_test.c:211: high_then_rollback: observed_reason == test->reason\ninit_sequence_test.c:218: high_then_rollback: worker_guard(&d, 0) != 0\ninit_sequence_test.c:219: high_then_rollback: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:220: high_then_rollback: !atomic_load(&d.launch_ready)\ninit_sequence_test.c:143: high_then_rollback: process_exit_ready(&d, &c, S(241), S(242)) == !test->tau\ninit_sequence_test.c:103: post_max: inside_ticks == 0\ninit_sequence_test.c:175: post_max: transferred == worker\ninit_sequence_test.c:176: post_max: reads == test->reads\ninit_sequence_test.c:177: post_max: creates == test->creates\ninit_sequence_test.c:179: post_max: !inside_ticks\ninit_sequence_test.c:184: post_max: atomic_load(&d.launch_ready) == !tau\ninit_sequence_test.c:186: post_max: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:192: post_max: atomic_load(&b->first_fault_ns) == tau\ninit_sequence_test.c:193: post_max: atomic_load(&b->done) == !worker\ninit_sequence_test.c:194: post_max: atomic_load(&b->cleanup_deadline_ns) == tau + S(10)\ninit_sequence_test.c:198: post_max: atomic_load(&b->state) == G1_BS_FINISHED\ninit_sequence_test.c:204: post_max: b->result.cleanup_expired\ninit_sequence_test.c:206: post_max: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:211: post_max: observed_reason == test->reason\ninit_sequence_test.c:218: post_max: worker_guard(&d, 0) != 0\ninit_sequence_test.c:219: post_max: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:220: post_max: !atomic_load(&d.launch_ready)\ninit_sequence_test.c:143: post_max: process_exit_ready(&d, &c, S(241), S(242)) == !test->tau\ninit_sequence_test.c:103: post_max: inside_ticks == 0\ninit_sequence_test.c:175: post_max: transferred == worker\ninit_sequence_test.c:176: post_max: reads == test->reads\ninit_sequence_test.c:177: post_max: creates == test->creates\ninit_sequence_test.c:179: post_max: !inside_ticks\ninit_sequence_test.c:184: post_max: atomic_load(&d.launch_ready) == !tau\ninit_sequence_test.c:186: post_max: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:192: post_max: atomic_load(&b->first_fault_ns) == tau\ninit_sequence_test.c:193: post_max: atomic_load(&b->done) == !worker\ninit_sequence_test.c:194: post_max: atomic_load(&b->cleanup_deadline_ns) == tau + S(10)\ninit_sequence_test.c:198: post_max: atomic_load(&b->state) == G1_BS_FINISHED\ninit_sequence_test.c:204: post_max: b->result.cleanup_expired\ninit_sequence_test.c:206: post_max: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:211: post_max: observed_reason == test->reason\ninit_sequence_test.c:218: post_max: worker_guard(&d, 0) != 0\ninit_sequence_test.c:219: post_max: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:220: post_max: !atomic_load(&d.launch_ready)\ninit_sequence_test.c:143: post_max: process_exit_ready(&d, &c, S(241), S(242)) == !test->tau\ninit_sequence_test.c:103: post_expiry: inside_ticks == 0\ninit_sequence_test.c:175: post_expiry: transferred == worker\ninit_sequence_test.c:176: post_expiry: reads == test->reads\ninit_sequence_test.c:177: post_expiry: creates == test->creates\ninit_sequence_test.c:179: post_expiry: !inside_ticks\ninit_sequence_test.c:184: post_expiry: atomic_load(&d.launch_ready) == !tau\ninit_sequence_test.c:186: post_expiry: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:192: post_expiry: atomic_load(&b->first_fault_ns) == tau\ninit_sequence_test.c:193: post_expiry: atomic_load(&b->done) == !worker\ninit_sequence_test.c:194: post_expiry: atomic_load(&b->cleanup_deadline_ns) == tau + S(10)\ninit_sequence_test.c:198: post_expiry: atomic_load(&b->state) == G1_BS_FINISHED\ninit_sequence_test.c:206: post_expiry: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:211: post_expiry: observed_reason == test->reason\ninit_sequence_test.c:218: post_expiry: worker_guard(&d, 0) != 0\ninit_sequence_test.c:219: post_expiry: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:220: post_expiry: !atomic_load(&d.launch_ready)\ninit_sequence_test.c:143: post_expiry: process_exit_ready(&d, &c, S(241), S(242)) == !test->tau\ninit_sequence_test.c:103: post_expiry: inside_ticks == 0\ninit_sequence_test.c:175: post_expiry: transferred == worker\ninit_sequence_test.c:176: post_expiry: reads == test->reads\ninit_sequence_test.c:177: post_expiry: creates == test->creates\ninit_sequence_test.c:179: post_expiry: !inside_ticks\ninit_sequence_test.c:184: post_expiry: atomic_load(&d.launch_ready) == !tau\ninit_sequence_test.c:186: post_expiry: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:192: post_expiry: atomic_load(&b->first_fault_ns) == tau\ninit_sequence_test.c:193: post_expiry: atomic_load(&b->done) == !worker\ninit_sequence_test.c:194: post_expiry: atomic_load(&b->cleanup_deadline_ns) == tau + S(10)\ninit_sequence_test.c:198: post_expiry: atomic_load(&b->state) == G1_BS_FINISHED\ninit_sequence_test.c:206: post_expiry: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:211: post_expiry: observed_reason == test->reason\ninit_sequence_test.c:218: post_expiry: worker_guard(&d, 0) != 0\ninit_sequence_test.c:219: post_expiry: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:220: post_expiry: !atomic_load(&d.launch_ready)\ninit_sequence_test.c:143: post_expiry: process_exit_ready(&d, &c, S(241), S(242)) == !test->tau\ninit_sequence_test.c:103: post_zero: inside_ticks == 0\ninit_sequence_test.c:104: post_zero: rc == (test->effect == QUEUE_ERROR ? EMFILE : 0)\ninit_sequence_test.c:176: post_zero: reads == test->reads\ninit_sequence_test.c:179: post_zero: !inside_ticks\ninit_sequence_test.c:181: post_zero: init_test_pipes() == (initialized ? 5u : 0u)\ninit_sequence_test.c:182: post_zero: init_test_audits() == (!initialized ? 0u : test->effect == QUEUE_ERROR ? 1u : 2u)\ninit_sequence_test.c:183: post_zero: init_test_closes() == test->closes\ninit_sequence_test.c:186: post_zero: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:192: post_zero: atomic_load(&b->first_fault_ns) == tau\ninit_sequence_test.c:194: post_zero: atomic_load(&b->cleanup_deadline_ns) == tau + S(10)\ninit_sequence_test.c:199: post_zero: b->result.all_parent_pipes_closed == complete\ninit_sequence_test.c:200: post_zero: b->result.final_close_ns == (complete ? d.orchestration_last_ns : 0)\ninit_sequence_test.c:206: post_zero: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:211: post_zero: observed_reason == test->reason\ninit_sequence_test.c:219: post_zero: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:221: post_zero: init_test_closes() == test->closes\ninit_sequence_test.c:103: post_zero: inside_ticks == 0\ninit_sequence_test.c:104: post_zero: rc == (test->effect == QUEUE_ERROR ? EMFILE : 0)\ninit_sequence_test.c:176: post_zero: reads == test->reads\ninit_sequence_test.c:179: post_zero: !inside_ticks\ninit_sequence_test.c:181: post_zero: init_test_pipes() == (initialized ? 5u : 0u)\ninit_sequence_test.c:182: post_zero: init_test_audits() == (!initialized ? 0u : test->effect == QUEUE_ERROR ? 1u : 2u)\ninit_sequence_test.c:183: post_zero: init_test_closes() == test->closes\ninit_sequence_test.c:186: post_zero: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:192: post_zero: atomic_load(&b->first_fault_ns) == tau\ninit_sequence_test.c:194: post_zero: atomic_load(&b->cleanup_deadline_ns) == tau + S(10)\ninit_sequence_test.c:199: post_zero: b->result.all_parent_pipes_closed == complete\ninit_sequence_test.c:200: post_zero: b->result.final_close_ns == (complete ? d.orchestration_last_ns : 0)\ninit_sequence_test.c:206: post_zero: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:211: post_zero: observed_reason == test->reason\ninit_sequence_test.c:219: post_zero: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:221: post_zero: init_test_closes() == test->closes\ninit_sequence_test.c:103: post_cutoff: inside_ticks == 0\ninit_sequence_test.c:176: post_cutoff: reads == test->reads\ninit_sequence_test.c:179: post_cutoff: !inside_ticks\ninit_sequence_test.c:206: post_cutoff: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:103: post_cutoff: inside_ticks == 0\ninit_sequence_test.c:176: post_cutoff: reads == test->reads\ninit_sequence_test.c:179: post_cutoff: !inside_ticks\ninit_sequence_test.c:206: post_cutoff: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:103: launch_zero: inside_ticks == 0\ninit_sequence_test.c:175: launch_zero: transferred == worker\ninit_sequence_test.c:176: launch_zero: reads == test->reads\ninit_sequence_test.c:177: launch_zero: creates == test->creates\ninit_sequence_test.c:179: launch_zero: !inside_ticks\ninit_sequence_test.c:186: launch_zero: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:192: launch_zero: atomic_load(&b->first_fault_ns) == tau\ninit_sequence_test.c:193: launch_zero: atomic_load(&b->done) == !worker\ninit_sequence_test.c:194: launch_zero: atomic_load(&b->cleanup_deadline_ns) == tau + S(10)\ninit_sequence_test.c:219: launch_zero: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:103: launch_zero: inside_ticks == 0\ninit_sequence_test.c:175: launch_zero: transferred == worker\ninit_sequence_test.c:176: launch_zero: reads == test->reads\ninit_sequence_test.c:177: launch_zero: creates == test->creates\ninit_sequence_test.c:179: launch_zero: !inside_ticks\ninit_sequence_test.c:186: launch_zero: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:192: launch_zero: atomic_load(&b->first_fault_ns) == tau\ninit_sequence_test.c:193: launch_zero: atomic_load(&b->done) == !worker\ninit_sequence_test.c:194: launch_zero: atomic_load(&b->cleanup_deadline_ns) == tau + S(10)\ninit_sequence_test.c:219: launch_zero: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:103: launch_max: inside_ticks == 0\ninit_sequence_test.c:175: launch_max: transferred == worker\ninit_sequence_test.c:176: launch_max: reads == test->reads\ninit_sequence_test.c:177: launch_max: creates == test->creates\ninit_sequence_test.c:179: launch_max: !inside_ticks\ninit_sequence_test.c:186: launch_max: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:192: launch_max: atomic_load(&b->first_fault_ns) == tau\ninit_sequence_test.c:193: launch_max: atomic_load(&b->done) == !worker\ninit_sequence_test.c:194: launch_max: atomic_load(&b->cleanup_deadline_ns) == tau + S(10)\ninit_sequence_test.c:219: launch_max: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:103: launch_max: inside_ticks == 0\ninit_sequence_test.c:175: launch_max: transferred == worker\ninit_sequence_test.c:176: launch_max: reads == test->reads\ninit_sequence_test.c:177: launch_max: creates == test->creates\ninit_sequence_test.c:179: launch_max: !inside_ticks\ninit_sequence_test.c:186: launch_max: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:192: launch_max: atomic_load(&b->first_fault_ns) == tau\ninit_sequence_test.c:193: launch_max: atomic_load(&b->done) == !worker\ninit_sequence_test.c:194: launch_max: atomic_load(&b->cleanup_deadline_ns) == tau + S(10)\ninit_sequence_test.c:219: launch_max: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:103: launch_cutoff: inside_ticks == 0\ninit_sequence_test.c:175: launch_cutoff: transferred == worker\ninit_sequence_test.c:176: launch_cutoff: reads == test->reads\ninit_sequence_test.c:177: launch_cutoff: creates == test->creates\ninit_sequence_test.c:179: launch_cutoff: !inside_ticks\ninit_sequence_test.c:183: launch_cutoff: init_test_closes() == test->closes\ninit_sequence_test.c:193: launch_cutoff: atomic_load(&b->done) == !worker\ninit_sequence_test.c:221: launch_cutoff: init_test_closes() == test->closes\ninit_sequence_test.c:103: launch_cutoff: inside_ticks == 0\ninit_sequence_test.c:175: launch_cutoff: transferred == worker\ninit_sequence_test.c:176: launch_cutoff: reads == test->reads\ninit_sequence_test.c:177: launch_cutoff: creates == test->creates\ninit_sequence_test.c:179: launch_cutoff: !inside_ticks\ninit_sequence_test.c:183: launch_cutoff: init_test_closes() == test->closes\ninit_sequence_test.c:193: launch_cutoff: atomic_load(&b->done) == !worker\ninit_sequence_test.c:221: launch_cutoff: init_test_closes() == test->closes\ninit_sequence_test.c:103: launch_expiry: inside_ticks == 0\ninit_sequence_test.c:175: launch_expiry: transferred == worker\ninit_sequence_test.c:176: launch_expiry: reads == test->reads\ninit_sequence_test.c:177: launch_expiry: creates == test->creates\ninit_sequence_test.c:179: launch_expiry: !inside_ticks\ninit_sequence_test.c:193: launch_expiry: atomic_load(&b->done) == !worker\ninit_sequence_test.c:103: launch_expiry: inside_ticks == 0\ninit_sequence_test.c:175: launch_expiry: transferred == worker\ninit_sequence_test.c:176: launch_expiry: reads == test->reads\ninit_sequence_test.c:177: launch_expiry: creates == test->creates\ninit_sequence_test.c:179: launch_expiry: !inside_ticks\ninit_sequence_test.c:193: launch_expiry: atomic_load(&b->done) == !worker\ninit_sequence_test.c:103: partial_init: inside_ticks == 0\ninit_sequence_test.c:176: partial_init: reads == test->reads\ninit_sequence_test.c:179: partial_init: !inside_ticks\ninit_sequence_test.c:186: partial_init: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:192: partial_init: atomic_load(&b->first_fault_ns) == tau\ninit_sequence_test.c:194: partial_init: atomic_load(&b->cleanup_deadline_ns) == tau + S(10)\ninit_sequence_test.c:206: partial_init: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:219: partial_init: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:103: partial_init: inside_ticks == 0\ninit_sequence_test.c:176: partial_init: reads == test->reads\ninit_sequence_test.c:179: partial_init: !inside_ticks\ninit_sequence_test.c:186: partial_init: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:192: partial_init: atomic_load(&b->first_fault_ns) == tau\ninit_sequence_test.c:194: partial_init: atomic_load(&b->cleanup_deadline_ns) == tau + S(10)\ninit_sequence_test.c:206: partial_init: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:219: partial_init: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:103: partial_expired: inside_ticks == 0\ninit_sequence_test.c:176: partial_expired: reads == test->reads\ninit_sequence_test.c:179: partial_expired: !inside_ticks\ninit_sequence_test.c:183: partial_expired: init_test_closes() == test->closes\ninit_sequence_test.c:186: partial_expired: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:192: partial_expired: atomic_load(&b->first_fault_ns) == tau\ninit_sequence_test.c:194: partial_expired: atomic_load(&b->cleanup_deadline_ns) == tau + S(10)\ninit_sequence_test.c:199: partial_expired: b->result.all_parent_pipes_closed == complete\ninit_sequence_test.c:200: partial_expired: b->result.final_close_ns == (complete ? d.orchestration_last_ns : 0)\ninit_sequence_test.c:206: partial_expired: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:219: partial_expired: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:221: partial_expired: init_test_closes() == test->closes\ninit_sequence_test.c:103: partial_expired: inside_ticks == 0\ninit_sequence_test.c:176: partial_expired: reads == test->reads\ninit_sequence_test.c:179: partial_expired: !inside_ticks\ninit_sequence_test.c:183: partial_expired: init_test_closes() == test->closes\ninit_sequence_test.c:186: partial_expired: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:192: partial_expired: atomic_load(&b->first_fault_ns) == tau\ninit_sequence_test.c:194: partial_expired: atomic_load(&b->cleanup_deadline_ns) == tau + S(10)\ninit_sequence_test.c:199: partial_expired: b->result.all_parent_pipes_closed == complete\ninit_sequence_test.c:200: partial_expired: b->result.final_close_ns == (complete ? d.orchestration_last_ns : 0)\ninit_sequence_test.c:206: partial_expired: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:219: partial_expired: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:221: partial_expired: init_test_closes() == test->closes\ninit_sequence_test.c:103: thread_error: inside_ticks == 0\ninit_sequence_test.c:176: thread_error: reads == test->reads\ninit_sequence_test.c:179: thread_error: !inside_ticks\ninit_sequence_test.c:186: thread_error: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:192: thread_error: atomic_load(&b->first_fault_ns) == tau\ninit_sequence_test.c:194: thread_error: atomic_load(&b->cleanup_deadline_ns) == tau + S(10)\ninit_sequence_test.c:206: thread_error: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:219: thread_error: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:103: thread_error: inside_ticks == 0\ninit_sequence_test.c:176: thread_error: reads == test->reads\ninit_sequence_test.c:179: thread_error: !inside_ticks\ninit_sequence_test.c:186: thread_error: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:192: thread_error: atomic_load(&b->first_fault_ns) == tau\ninit_sequence_test.c:194: thread_error: atomic_load(&b->cleanup_deadline_ns) == tau + S(10)\ninit_sequence_test.c:206: thread_error: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:219: thread_error: atomic_load(&d.shared_first_fault_ns) == tau\ninit_sequence_test.c:103: uncertain_close: inside_ticks == 0\ninit_sequence_test.c:176: uncertain_close: reads == test->reads\ninit_sequence_test.c:179: uncertain_close: !inside_ticks\ninit_sequence_test.c:206: uncertain_close: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:103: uncertain_close: inside_ticks == 0\ninit_sequence_test.c:176: uncertain_close: reads == test->reads\ninit_sequence_test.c:179: uncertain_close: !inside_ticks\ninit_sequence_test.c:206: uncertain_close: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:103: expiry_then_rollback: inside_ticks == 0\ninit_sequence_test.c:176: expiry_then_rollback: reads == test->reads\ninit_sequence_test.c:179: expiry_then_rollback: !inside_ticks\ninit_sequence_test.c:206: expiry_then_rollback: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:103: expiry_then_rollback: inside_ticks == 0\ninit_sequence_test.c:176: expiry_then_rollback: reads == test->reads\ninit_sequence_test.c:179: expiry_then_rollback: !inside_ticks\ninit_sequence_test.c:206: expiry_then_rollback: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:103: post_close_expiry: inside_ticks == 0\ninit_sequence_test.c:179: post_close_expiry: !inside_ticks\ninit_sequence_test.c:183: post_close_expiry: init_test_closes() == test->closes\ninit_sequence_test.c:206: post_close_expiry: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:221: post_close_expiry: init_test_closes() == test->closes\ninit_sequence_test.c:103: post_close_expiry: inside_ticks == 0\ninit_sequence_test.c:179: post_close_expiry: !inside_ticks\ninit_sequence_test.c:183: post_close_expiry: init_test_closes() == test->closes\ninit_sequence_test.c:206: post_close_expiry: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:221: post_close_expiry: init_test_closes() == test->closes\ninit_sequence_test.c:103: post_close_rollback: inside_ticks == 0\ninit_sequence_test.c:179: post_close_rollback: !inside_ticks\ninit_sequence_test.c:183: post_close_rollback: init_test_closes() == test->closes\ninit_sequence_test.c:206: post_close_rollback: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:221: post_close_rollback: init_test_closes() == test->closes\ninit_sequence_test.c:103: post_close_rollback: inside_ticks == 0\ninit_sequence_test.c:179: post_close_rollback: !inside_ticks\ninit_sequence_test.c:183: post_close_rollback: init_test_closes() == test->closes\ninit_sequence_test.c:206: post_close_rollback: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:221: post_close_rollback: init_test_closes() == test->closes\ninit_sequence_test.c:103: earlier_shared: inside_ticks == 0\ninit_sequence_test.c:176: earlier_shared: reads == test->reads\ninit_sequence_test.c:179: earlier_shared: !inside_ticks\ninit_sequence_test.c:206: earlier_shared: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:103: earlier_shared: inside_ticks == 0\ninit_sequence_test.c:176: earlier_shared: reads == test->reads\ninit_sequence_test.c:179: earlier_shared: !inside_ticks\ninit_sequence_test.c:206: earlier_shared: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:103: kill_ceiling: inside_ticks == 0\ninit_sequence_test.c:176: kill_ceiling: reads == test->reads\ninit_sequence_test.c:179: kill_ceiling: !inside_ticks\ninit_sequence_test.c:206: kill_ceiling: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:103: kill_ceiling: inside_ticks == 0\ninit_sequence_test.c:176: kill_ceiling: reads == test->reads\ninit_sequence_test.c:179: kill_ceiling: !inside_ticks\ninit_sequence_test.c:206: kill_ceiling: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:103: stop: inside_ticks == 0\ninit_sequence_test.c:176: stop: reads == test->reads\ninit_sequence_test.c:179: stop: !inside_ticks\ninit_sequence_test.c:206: stop: reads == test->reads && init_test_closes() == test->closes\ninit_sequence_test.c:103: stop: inside_ticks == 0\ninit_sequence_test.c:176: stop: reads == test->reads\ninit_sequence_test.c:179: stop: !inside_ticks\ninit_sequence_test.c:206: stop: reads == test->reads && init_test_closes() == test->closes\n",
+      "stderrBytes": 26804,
+      "stderrSha256": "b21330f4851cd23dd5c185d2d96310dcf6ee135cbac8f3ed4bc7dd9759bc2aab"
+    }
+  ],
+  "observedPairs": [
+    {
+      "corrected": {
+        "case": "post_rollback",
+        "mode": 2,
+        "ticksInInit": 0,
+        "boundaryReads": 3,
+        "creates": 0,
+        "closes": 0,
+        "launch": 0,
+        "tau": 190000000000,
+        "reason": 1,
+        "failures": 0
+      },
+      "oneLineMutation": {
+        "case": "post_rollback",
+        "mode": 2,
+        "ticksInInit": 1,
+        "boundaryReads": 4,
+        "creates": 1,
+        "closes": 0,
+        "launch": 1,
+        "tau": 0,
+        "reason": 0,
+        "failures": 30
+      }
+    },
+    {
+      "corrected": {
+        "case": "post_rollback",
+        "mode": 3,
+        "ticksInInit": 0,
+        "boundaryReads": 3,
+        "creates": 0,
+        "closes": 0,
+        "launch": 0,
+        "tau": 190000000000,
+        "reason": 1,
+        "failures": 0
+      },
+      "oneLineMutation": {
+        "case": "post_rollback",
+        "mode": 3,
+        "ticksInInit": 1,
+        "boundaryReads": 4,
+        "creates": 1,
+        "closes": 0,
+        "launch": 1,
+        "tau": 0,
+        "reason": 0,
+        "failures": 48
+      }
+    },
+    {
+      "corrected": {
+        "case": "high_then_rollback",
+        "mode": 2,
+        "ticksInInit": 0,
+        "boundaryReads": 3,
+        "creates": 1,
+        "closes": 0,
+        "launch": 0,
+        "tau": 210000000000,
+        "reason": 1,
+        "failures": 0
+      },
+      "oneLineMutation": {
+        "case": "high_then_rollback",
+        "mode": 2,
+        "ticksInInit": 1,
+        "boundaryReads": 4,
+        "creates": 1,
+        "closes": 0,
+        "launch": 1,
+        "tau": 0,
+        "reason": 0,
+        "failures": 60
+      }
+    },
+    {
+      "corrected": {
+        "case": "high_then_rollback",
+        "mode": 3,
+        "ticksInInit": 0,
+        "boundaryReads": 3,
+        "creates": 1,
+        "closes": 0,
+        "launch": 0,
+        "tau": 210000000000,
+        "reason": 1,
+        "failures": 0
+      },
+      "oneLineMutation": {
+        "case": "high_then_rollback",
+        "mode": 3,
+        "ticksInInit": 1,
+        "boundaryReads": 4,
+        "creates": 1,
+        "closes": 0,
+        "launch": 1,
+        "tau": 0,
+        "reason": 0,
+        "failures": 72
+      }
+    },
+    {
+      "corrected": {
+        "case": "post_max",
+        "mode": 2,
+        "ticksInInit": 0,
+        "boundaryReads": 3,
+        "creates": 0,
+        "closes": 0,
+        "launch": 0,
+        "tau": 190000000000,
+        "reason": 1,
+        "failures": 0
+      },
+      "oneLineMutation": {
+        "case": "post_max",
+        "mode": 2,
+        "ticksInInit": 1,
+        "boundaryReads": 4,
+        "creates": 1,
+        "closes": 0,
+        "launch": 1,
+        "tau": 0,
+        "reason": 0,
+        "failures": 90
+      }
+    },
+    {
+      "corrected": {
+        "case": "post_max",
+        "mode": 3,
+        "ticksInInit": 0,
+        "boundaryReads": 3,
+        "creates": 0,
+        "closes": 0,
+        "launch": 0,
+        "tau": 190000000000,
+        "reason": 1,
+        "failures": 0
+      },
+      "oneLineMutation": {
+        "case": "post_max",
+        "mode": 3,
+        "ticksInInit": 1,
+        "boundaryReads": 4,
+        "creates": 1,
+        "closes": 0,
+        "launch": 1,
+        "tau": 0,
+        "reason": 0,
+        "failures": 108
+      }
+    },
+    {
+      "corrected": {
+        "case": "post_expiry",
+        "mode": 2,
+        "ticksInInit": 0,
+        "boundaryReads": 3,
+        "creates": 0,
+        "closes": 0,
+        "launch": 0,
+        "tau": 220000000000,
+        "reason": 2,
+        "failures": 0
+      },
+      "oneLineMutation": {
+        "case": "post_expiry",
+        "mode": 2,
+        "ticksInInit": 1,
+        "boundaryReads": 4,
+        "creates": 1,
+        "closes": 0,
+        "launch": 1,
+        "tau": 0,
+        "reason": 0,
+        "failures": 125
+      }
+    },
+    {
+      "corrected": {
+        "case": "post_expiry",
+        "mode": 3,
+        "ticksInInit": 0,
+        "boundaryReads": 3,
+        "creates": 0,
+        "closes": 0,
+        "launch": 0,
+        "tau": 220000000000,
+        "reason": 2,
+        "failures": 0
+      },
+      "oneLineMutation": {
+        "case": "post_expiry",
+        "mode": 3,
+        "ticksInInit": 1,
+        "boundaryReads": 4,
+        "creates": 1,
+        "closes": 0,
+        "launch": 1,
+        "tau": 0,
+        "reason": 0,
+        "failures": 142
+      }
+    }
+  ],
+  "fields": "failure counts in output accumulate across scenarios. boundaryReads ends at helper return; ticksInInit counts the nested calls; reason/tau captured before recovery; launch read after synthetic completion challenge. Mode 2 Qualify, 3 Call.",
+  "productionDriverRun": false,
+  "actualDarwinOperations": false,
+  "readerRun": false
+}
