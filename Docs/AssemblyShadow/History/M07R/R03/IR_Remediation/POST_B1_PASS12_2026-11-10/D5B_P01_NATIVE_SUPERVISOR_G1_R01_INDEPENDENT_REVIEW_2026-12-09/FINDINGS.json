@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-NATIVE-SUPERVISOR-G1-R01",
+  "verdict": "ReturnRequired",
+  "materialFindings": [
+    {
+      "id": "G1-IR-01",
+      "priority": "P2",
+      "material": true,
+      "blocksSourcePass": true,
+      "title": "Unchecked orchestration completion-clock samples can escape permanent invalidity",
+      "reviewedSourceCommit": "8fcfa02154d0d5337345923181415c7f328a8ce2",
+      "locations": [
+        {
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/driver.c",
+          "function": "make_snapshot",
+          "lines": [
+            562,
+            563,
+            566,
+            670
+          ]
+        },
+        {
+          "path": "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/driver.c",
+          "function": "finish_process",
+          "lines": [
+            723,
+            724,
+            725,
+            726,
+            727,
+            748,
+            749,
+            750
+          ]
+        }
+      ],
+      "contractReferences": [
+        "INDEPENDENT_REVIEW_REQUEST.md:18",
+        "SOURCE_RELEASE.md:47",
+        "driver.c:265-288"
+      ],
+      "cause": "Raw completion/snapshot clock reads are compared with backend facts but not checked against or committed to orchestration_last_ns; later recovered samples can pass the next guard against an older tracked value.",
+      "demonstratedConsequence": "A directly observed rollback can leave a complete zero-fault snapshot. The finish-process cases also publish process_clean, packet_clean and process_done as true, including after an unchecked sample beyond the original deadline.",
+      "evidenceLevel": "H_PureExactDriverHelperCounterexample",
+      "actualDarwinClockRegressionDemonstrated": false,
+      "actualProductionExit0AcceptanceDemonstrated": false,
+      "counterexamples": [
+        {
+          "id": "snapshot_rollback",
+          "clockSamplesSeconds": [
+            200,
+            195,
+            202
+          ],
+          "initialCheckedSeconds": 190,
+          "lastBackendFactSeconds": 170,
+          "attemptT0Seconds": 100,
+          "attemptDeadlineSeconds": 400,
+          "expected": "PermanentClockOrDeadlineFault_NoCleanAcceptanceAfterIt",
+          "actual": {
+            "case": "snapshot_rollback",
+            "initialLastNs": 190000000000,
+            "clockCalls": 3,
+            "snapshotNs": 195000000000,
+            "finalLastNs": 202000000000,
+            "snapshotBuilt": true,
+            "eventsComplete": 1,
+            "firstFaultNs": 0,
+            "processClean": 1,
+            "packetClean": 0,
+            "processDone": 0,
+            "backendFaultCalls": 0,
+            "storeCalls": 0,
+            "expectedClockFault": true,
+            "expectationMatched": false
+          },
+          "expectedExit": 0,
+          "actualExit": 1,
+          "stdout": "probes/snapshot_rollback.stdout.txt",
+          "stderr": "probes/snapshot_rollback.stderr.txt"
+        },
+        {
+          "id": "finish_rollback",
+          "clockSamplesSeconds": [
+            185,
+            200,
+            201,
+            202
+          ],
+          "initialCheckedSeconds": 190,
+          "lastBackendFactSeconds": 170,
+          "attemptT0Seconds": 100,
+          "attemptDeadlineSeconds": 400,
+          "expected": "PermanentClockOrDeadlineFault_NoCleanAcceptanceAfterIt",
+          "actual": {
+            "case": "finish_rollback",
+            "initialLastNs": 190000000000,
+            "clockCalls": 4,
+            "snapshotNs": 201000000000,
+            "finalLastNs": 202000000000,
+            "snapshotBuilt": true,
+            "eventsComplete": 1,
+            "firstFaultNs": 0,
+            "processClean": 1,
+            "packetClean": 1,
+            "processDone": 1,
+            "backendFaultCalls": 0,
+            "storeCalls": 0,
+            "expectedClockFault": true,
+            "expectationMatched": false
+          },
+          "expectedExit": 0,
+          "actualExit": 1,
+          "stdout": "probes/finish_rollback.stdout.txt",
+          "stderr": "probes/finish_rollback.stderr.txt"
+        },
+        {
+          "id": "finish_untracked_high",
+          "clockSamplesSeconds": [
+            210,
+            200,
+            201,
+            202
+          ],
+          "initialCheckedSeconds": 190,
+          "lastBackendFactSeconds": 170,
+          "attemptT0Seconds": 100,
+          "attemptDeadlineSeconds": 400,
+          "expected": "PermanentClockOrDeadlineFault_NoCleanAcceptanceAfterIt",
+          "actual": {
+            "case": "finish_untracked_high",
+            "initialLastNs": 190000000000,
+            "clockCalls": 4,
+            "snapshotNs": 201000000000,
+            "finalLastNs": 202000000000,
+            "snapshotBuilt": true,
+            "eventsComplete": 1,
+            "firstFaultNs": 0,
+            "processClean": 1,
+            "packetClean": 1,
+            "processDone": 1,
+            "backendFaultCalls": 0,
+            "storeCalls": 0,
+            "expectedClockFault": true,
+            "expectationMatched": false
+          },
+          "expectedExit": 0,
+          "actualExit": 1,
+          "stdout": "probes/finish_untracked_high.stdout.txt",
+          "stderr": "probes/finish_untracked_high.stderr.txt"
+        },
+        {
+          "id": "finish_deadline",
+          "clockSamplesSeconds": [
+            405,
+            200,
+            201,
+            202
+          ],
+          "initialCheckedSeconds": 190,
+          "lastBackendFactSeconds": 170,
+          "attemptT0Seconds": 100,
+          "attemptDeadlineSeconds": 400,
+          "expected": "PermanentClockOrDeadlineFault_NoCleanAcceptanceAfterIt",
+          "actual": {
+            "case": "finish_deadline",
+            "initialLastNs": 190000000000,
+            "clockCalls": 4,
+            "snapshotNs": 201000000000,
+            "finalLastNs": 202000000000,
+            "snapshotBuilt": true,
+            "eventsComplete": 1,
+            "firstFaultNs": 0,
+            "processClean": 1,
+            "packetClean": 1,
+            "processDone": 1,
+            "backendFaultCalls": 0,
+            "storeCalls": 0,
+            "expectedClockFault": true,
+            "expectationMatched": false
+          },
+          "expectedExit": 0,
+          "actualExit": 1,
+          "stdout": "probes/finish_deadline.stdout.txt",
+          "stderr": "probes/finish_deadline.stderr.txt"
+        }
+      ],
+      "positiveControl": {
+        "id": "monotone_control",
+        "samplesSeconds": [
+          200,
+          201,
+          202
+        ],
+        "expectedExit": 0,
+        "actualExit": 0,
+        "stdout": "probes/monotone_control.stdout.txt"
+      },
+      "harness": {
+        "source": "probes/clock_sequence_probe.c",
+        "results": "probes/PROBE_RESULTS.json",
+        "includesExactUnmodifiedDriver": true,
+        "nativeDriverExecuted": false,
+        "backendExecuted": false,
+        "storeExecuted": false,
+        "readerExecuted": false,
+        "syntheticMode": "Qualify_WithConstructedCompletedFacts",
+        "symbols": "probes/symbols.stdout.txt",
+        "sourceUnchanged": true,
+        "observationSemantics": "snapshotBuilt is a captured make_snapshot return only for snapshot/control cases. finish_process returns void; its cases retain the initialized snapshotBuilt field. Completion counterexamples rely on populated snapshot fields, events_complete, clean completion publications, zero fault latch and exact source flow, not that field."
+      },
+      "coverageGap": "driver_test.c:24 supplies a constant clock per helper invocation. Existing direct-guard and absent-backend-timestamp cases do not exercise decreasing intermediate samples followed by recovery.",
+      "requiredCorrection": [
+        "Use checked orchestration sampling for every completion/evidence timestamp; validate zero/invalid/overflow/rollback, advance the same-thread last timestamp and enforce the original active cutoff.",
+        "Reuse the initial checked guard timestamp in make_snapshot or equivalently validate the additional sample before using it.",
+        "Validate and track finish_process completion time; a cleanup-capable guard or new fault must not leave the clean completion publication eligible.",
+        "Preserve the first fault and original cleanup budget despite later increasing samples or otherwise clean publications.",
+        "Add scripted-clock regressions for all four demonstrated sequences, a monotone positive control and no resurrection; freeze and replay a corrected exact source then resubmit before G2."
+      ],
+      "implementationCorrectedByReviewer": false
+    }
+  ],
+  "nonblockingObservations": [
+    {
+      "id": "N-01",
+      "category": "DocumentationPrecision",
+      "material": false,
+      "blocksSourcePass": false,
+      "location": "OBSERVER.md:121-122",
+      "sourceLocations": [
+        "observer.c:498-526",
+        "observer.c:607-610",
+        "observer.c:323",
+        "observer_test.c:214-215"
+      ],
+      "finding": "The prose says held/named identity is checked after each read, while source/budget/tests implement checks after complete file acquisition plus EOF probe and again after all file acquisitions.",
+      "recommendation": "Clarify the wording to after each complete file acquisition and again after all file acquisitions. No new per-read implementation requirement is imposed.",
+      "independentlyRequiresReturn": false
+    }
+  ],
+  "requiredSourceCorrections": [
+    "G1-IR-01"
+  ],
+  "additionalMaterialFindings": []
+}

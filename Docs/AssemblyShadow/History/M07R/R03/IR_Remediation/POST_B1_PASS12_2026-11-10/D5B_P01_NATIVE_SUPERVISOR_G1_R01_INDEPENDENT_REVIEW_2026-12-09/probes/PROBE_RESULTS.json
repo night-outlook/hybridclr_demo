@@ -1,0 +1,146 @@
+{
+  "kind": "IndependentPureDriverClockSequenceProbes",
+  "reviewedSource": "8fcfa02154d0d5337345923181415c7f328a8ce2",
+  "sourceUnchanged": true,
+  "actualDriverExecuted": false,
+  "nativeBackendExecuted": false,
+  "readerExecuted": false,
+  "filesystemStoreExecuted": false,
+  "facts": "Synthetic immutable backend publications; scripted clock; exact included driver helpers; store prepared flag remains false and store transports are counted refusal stubs.",
+  "records": [
+    {
+      "name": "compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I",
+        "/workspace/scratch/47b2e548ac58/native_g1_review/exact_source/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+        "/workspace/scratch/47b2e548ac58/native_g1_review/independent_probes/clock_sequence_probe.c",
+        "/workspace/scratch/47b2e548ac58/native_g1_review/exact_source/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/control.c",
+        "/workspace/scratch/47b2e548ac58/native_g1_review/exact_source/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/hash.c",
+        "/workspace/scratch/47b2e548ac58/native_g1_review/exact_source/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/json.c",
+        "/workspace/scratch/47b2e548ac58/native_g1_review/exact_source/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/packet.c",
+        "/workspace/scratch/47b2e548ac58/native_g1_review/exact_source/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/fixture.c",
+        "-Wl,--gc-sections",
+        "-o",
+        "/workspace/scratch/47b2e548ac58/native_g1_review/independent_probes/clock_sequence_probe"
+      ],
+      "cwd": "/workspace/scratch/47b2e548ac58/native_g1_review/independent_probes",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "expectationMatched": true,
+      "elapsedNanoseconds": 804492205,
+      "stdoutBytes": 0,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "symbols",
+      "argv": [
+        "nm",
+        "-u",
+        "/workspace/scratch/47b2e548ac58/native_g1_review/independent_probes/clock_sequence_probe"
+      ],
+      "cwd": "/workspace/scratch/47b2e548ac58/native_g1_review/independent_probes",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "expectationMatched": true,
+      "elapsedNanoseconds": 1918194,
+      "stdoutBytes": 447,
+      "stdoutSha256": "d4b2916bdd5f8a0c0d5c494a25bf26a2a8b79867ba11fdb27870c6e420d0f1cf",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "monotone_control",
+      "argv": [
+        "/workspace/scratch/47b2e548ac58/native_g1_review/independent_probes/clock_sequence_probe",
+        "monotone_control"
+      ],
+      "cwd": "/workspace/scratch/47b2e548ac58/native_g1_review/independent_probes",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "expectationMatched": true,
+      "elapsedNanoseconds": 6601411,
+      "stdoutBytes": 321,
+      "stdoutSha256": "4d9f0922641df379490ef6cee60313b73cdd17530cd49b9ea5bc268628967648",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "snapshot_rollback",
+      "argv": [
+        "/workspace/scratch/47b2e548ac58/native_g1_review/independent_probes/clock_sequence_probe",
+        "snapshot_rollback"
+      ],
+      "cwd": "/workspace/scratch/47b2e548ac58/native_g1_review/independent_probes",
+      "expectedExit": 0,
+      "actualExit": 1,
+      "expectationMatched": false,
+      "elapsedNanoseconds": 5681362,
+      "stdoutBytes": 322,
+      "stdoutSha256": "25eba14d82837db04481775e0b57d22458c6581d5f8f02943cb72037fefbc446",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "finish_rollback",
+      "argv": [
+        "/workspace/scratch/47b2e548ac58/native_g1_review/independent_probes/clock_sequence_probe",
+        "finish_rollback"
+      ],
+      "cwd": "/workspace/scratch/47b2e548ac58/native_g1_review/independent_probes",
+      "expectedExit": 0,
+      "actualExit": 1,
+      "expectationMatched": false,
+      "elapsedNanoseconds": 1426051,
+      "stdoutBytes": 320,
+      "stdoutSha256": "9a360f2d791b2c2131dbd837ad4814386fd8ecb43657f143438f2cb75f8f8f0b",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "finish_untracked_high",
+      "argv": [
+        "/workspace/scratch/47b2e548ac58/native_g1_review/independent_probes/clock_sequence_probe",
+        "finish_untracked_high"
+      ],
+      "cwd": "/workspace/scratch/47b2e548ac58/native_g1_review/independent_probes",
+      "expectedExit": 0,
+      "actualExit": 1,
+      "expectationMatched": false,
+      "elapsedNanoseconds": 4408702,
+      "stdoutBytes": 326,
+      "stdoutSha256": "ba3882741966f29f66d0fc034d6456fa4e6dafb8e976a85aa8579d1237142636",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "finish_deadline",
+      "argv": [
+        "/workspace/scratch/47b2e548ac58/native_g1_review/independent_probes/clock_sequence_probe",
+        "finish_deadline"
+      ],
+      "cwd": "/workspace/scratch/47b2e548ac58/native_g1_review/independent_probes",
+      "expectedExit": 0,
+      "actualExit": 1,
+      "expectationMatched": false,
+      "elapsedNanoseconds": 1416527,
+      "stdoutBytes": 320,
+      "stdoutSha256": "f97b90e916695f84574735b948dd0aeabdc7ca5210bde15da31a96d156c83e25",
+      "stderrBytes": 0,
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

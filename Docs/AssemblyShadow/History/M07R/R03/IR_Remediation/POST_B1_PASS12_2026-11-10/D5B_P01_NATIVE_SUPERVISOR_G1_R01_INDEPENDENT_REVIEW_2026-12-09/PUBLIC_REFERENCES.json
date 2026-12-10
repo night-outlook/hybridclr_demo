@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-09",
+  "timezone": "America/Los_Angeles",
+  "scope": "Public primary-source mechanism review only; no provider contact or installed-platform observation",
+  "pinnedSources": [
+    {
+      "id": "fork",
+      "repository": "apple-oss-distributions/xnu",
+      "commit": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+      "path": "bsd/man/man2/fork.2",
+      "gitBlob": "b5bb420e0ab1ef13400dbecd654dab0c9329293e",
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/man/man2/fork.2",
+      "retrievedByRoot": true,
+      "supportedMechanism": "Post-fork application operations must remain within the documented safe subset until exec.",
+      "limit": "No installed-libSystem, compiler output, loader or atfork-lock independence established."
+    },
+    {
+      "id": "pid",
+      "repository": "apple-oss-distributions/xnu",
+      "commit": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+      "path": "bsd/kern/kern_fork.c",
+      "gitBlob": "85b9ea2152a64846f0ebfebb1c423258871b7833",
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_fork.c",
+      "retrievedByRoot": true,
+      "supportedMechanism": "Pinned XNU PID allocation excludes identities held in process, group and session tables.",
+      "limit": "Conditional source model; no current Mac kernel identity bound."
+    },
+    {
+      "id": "reap",
+      "repository": "apple-oss-distributions/xnu",
+      "commit": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+      "path": "bsd/kern/kern_exit.c",
+      "gitBlob": "1e79b94b13d36e6a6c21b4c2ba52fb74d89e5b67",
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_exit.c",
+      "retrievedByRoot": true,
+      "supportedMechanism": "Pinned reap path removes the child's process-group membership and process hash entry.",
+      "limit": "No actual wait/reap timing, cancellation or descendant-extinction proof."
+    },
+    {
+      "id": "groups",
+      "repository": "apple-oss-distributions/xnu",
+      "commit": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+      "path": "bsd/kern/kern_proc.c",
+      "gitBlob": "a08362b2e777ee607e226d869131efd5e164e526",
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_proc.c",
+      "retrievedByRoot": true,
+      "supportedMechanism": "Pinned group membership/removal rules support retaining an unreaped-child ownership anchor.",
+      "limit": "No hostile namespace or actual target applicability observation."
+    },
+    {
+      "id": "events",
+      "repository": "apple-oss-distributions/xnu",
+      "commit": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+      "path": "bsd/kern/kern_event.c",
+      "gitBlob": "ab090688b319d60951ee8148f1b4102111c16f4b",
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/kern_event.c",
+      "retrievedByRoot": true,
+      "supportedMechanism": "Process filter attaches for future edges; event flags aggregate and exit becomes one-shot.",
+      "limit": "No actual event delivery/coalescing or exec-startup qualification."
+    },
+    {
+      "id": "fdlist",
+      "repository": "apple-oss-distributions/xnu",
+      "commit": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+      "path": "bsd/kern/proc_info.c",
+      "gitBlob": "c061a09289afe73572456395af70de2cd92b69fc",
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/proc_info.c",
+      "retrievedByRoot": true,
+      "supportedMechanism": "Pinned own-descriptor enumeration is capacity bounded; source still requires descriptor quiescence.",
+      "limit": "No actual hidden runtime descriptor audit or current-build binding."
+    },
+    {
+      "id": "libc_fork",
+      "repository": "apple-oss-distributions/Libc",
+      "commit": "71bbe350ab79eef58113991d817ccc6165061a64",
+      "path": "sys/fork.c",
+      "gitBlob": "48999fe86b97ffa0e21dc7598d69f66586e90f2c",
+      "url": "https://github.com/apple-oss-distributions/Libc/blob/71bbe350ab79eef58113991d817ccc6165061a64/sys/fork.c",
+      "retrievedByRoot": true,
+      "supportedMechanism": "The fork wrapper invokes native preparation/parent/child handlers.",
+      "limit": "Moving fork into a worker does not by itself establish controller independence."
+    },
+    {
+      "id": "libsystem_atfork",
+      "repository": "apple-oss-distributions/libSystem",
+      "commit": "c23b51183e46e613375dc7639fb4bf11fbf59ba8",
+      "path": "init.c",
+      "gitBlob": "0794818515ed94c811b327068856464987dabdd4",
+      "url": "https://github.com/apple-oss-distributions/libSystem/blob/c23b51183e46e613375dc7639fb4bf11fbf59ba8/init.c",
+      "retrievedByRoot": true,
+      "supportedMechanism": "Native atfork machinery names runtime components whose locking and startup paths matter.",
+      "limit": "Exact loaded/native dependency closure and controller call-path behavior remain unqualified."
+    },
+    {
+      "id": "pthread_atfork",
+      "repository": "apple-oss-distributions/libpthread",
+      "commit": "42d026df5b07825070f60134b980a1ec2552dfee",
+      "path": "src/pthread_atfork.c",
+      "gitBlob": "3500728fe345b982bed1923498a5b7d3c1ca6f1f",
+      "url": "https://github.com/apple-oss-distributions/libpthread/blob/42d026df5b07825070f60134b980a1ec2552dfee/src/pthread_atfork.c",
+      "retrievedByRoot": true,
+      "supportedMechanism": "User atfork handlers and handler-list locking are part of the native fork dependency.",
+      "limit": "No claim that an eventual build has no additional handlers."
+    },
+    {
+      "id": "mach_time_header",
+      "repository": "apple-oss-distributions/xnu",
+      "commit": "f6217f891ac0bb64f3d375211650a4c1ff8ca1ea",
+      "path": "osfmk/mach/mach_time.h",
+      "gitBlob": "38be78aea1282675e500ba3939367fb4f8aa50c9",
+      "url": "https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/osfmk/mach/mach_time.h",
+      "retrievedByRoot": true,
+      "supportedMechanism": "Pinned Apple header describes the continuous clock as advancing during sleep.",
+      "limit": "No actual conversion/suspend/resume/current-platform test; defensive driver checks still require correction."
+    }
+  ],
+  "archivedDocumentation": [
+    {
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/kqueue.2.html",
+      "retrieved": true,
+      "mechanisms": "EV_RECEIPT, process EXEC/EXIT events, aggregation and kqueue inheritance semantics",
+      "limit": "Archived general documentation, not an SDK or actual target qualification"
+    }
+  ],
+  "retrievalLimit": [
+    {
+      "url": "https://developer.apple.com/documentation/kernel/1646199-mach_continuous_time",
+      "result": "JavaScript shell returned; linked Markdown unavailable. Mechanism statement checked against pinned Apple mach_time.h instead."
+    }
+  ],
+  "claimsCurrentMacApplicability": false
+}
