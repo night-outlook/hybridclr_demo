@@ -1,0 +1,452 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "challenge.py"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 8105,
+        "gitBlob": "a38176ff66241cf75da02dd8d72205f3c6a487b5",
+        "sha256": "b072f4eb85d2c1e9fd8ecfb30c51c636d55c7d82a94440ce7f301370171d4311"
+      },
+      "stdoutFile": "independent.json",
+      "timeoutSeconds": 20
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "challenge.py"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 8105,
+        "gitBlob": "a38176ff66241cf75da02dd8d72205f3c6a487b5",
+        "sha256": "b072f4eb85d2c1e9fd8ecfb30c51c636d55c7d82a94440ce7f301370171d4311"
+      },
+      "stdoutFile": "independent.json",
+      "timeoutSeconds": 20
+    }
+  ],
+  "evidenceCommit": "8a9f4ead7b8e77f426a67e21d4297084cffb2714",
+  "independent": {
+    "attemptReservation": 73730,
+    "controls": {
+      "additionalExamples": [
+        {
+          "counts": [
+            5,
+            3,
+            0
+          ],
+          "directories": 14,
+          "encoded": 390972,
+          "increment": 679942,
+          "logicalBytes": 6448680,
+          "regularFiles": 64
+        },
+        {
+          "counts": [
+            2,
+            4,
+            0
+          ],
+          "directories": 15,
+          "encoded": 305220,
+          "increment": 524296,
+          "logicalBytes": 6293034,
+          "regularFiles": 65
+        },
+        {
+          "counts": [
+            6,
+            17,
+            1
+          ],
+          "directories": 29,
+          "encoded": 1234676,
+          "increment": 2113572,
+          "logicalBytes": 7882310,
+          "regularFiles": 171
+        },
+        {
+          "counts": [
+            7,
+            19,
+            1
+          ],
+          "directories": 31,
+          "encoded": 1387286,
+          "increment": 2375720,
+          "logicalBytes": 8144458,
+          "regularFiles": 187
+        },
+        {
+          "counts": [
+            8,
+            19,
+            1
+          ],
+          "directories": 31,
+          "encoded": 1433588,
+          "increment": 2457640,
+          "logicalBytes": 8226378,
+          "regularFiles": 189
+        },
+        {
+          "counts": [
+            7,
+            20,
+            1
+          ],
+          "directories": 32,
+          "encoded": 1440440,
+          "increment": 2465834,
+          "logicalBytes": 8234572,
+          "regularFiles": 194
+        },
+        {
+          "counts": [
+            13,
+            42,
+            0
+          ],
+          "directories": 53,
+          "encoded": 2834394,
+          "increment": 4849748,
+          "logicalBytes": 10618486,
+          "regularFiles": 353
+        },
+        {
+          "counts": [
+            13,
+            42,
+            1
+          ],
+          "directories": 54,
+          "encoded": 2887640,
+          "increment": 4939862,
+          "logicalBytes": 10708600,
+          "regularFiles": 360
+        },
+        {
+          "counts": [
+            1024,
+            4096,
+            0
+          ],
+          "directories": 4107,
+          "encoded": 265132032,
+          "increment": 452993024,
+          "logicalBytes": 458761762,
+          "regularFiles": 30753
+        },
+        {
+          "counts": [
+            1024,
+            4096,
+            1
+          ],
+          "directories": 4108,
+          "encoded": 265185278,
+          "increment": 453083138,
+          "logicalBytes": 458851876,
+          "regularFiles": 30760
+        }
+      ],
+      "additionalHighLowPairs": 24,
+      "independentRefusals": {
+        "counts": 57,
+        "inputs": 86,
+        "roster": 6
+      },
+      "independentRosterChecks": 30,
+      "largestRoster": {
+        "conflicts": [
+          "Exceeds64Identities",
+          "RequiredTraversalForbidden"
+        ],
+        "disposition": "ConflictUnderAssumptions",
+        "distinctRequired": 9007199254740991,
+        "minimumShortfall": 9007199254740927
+      },
+      "mixedEqualCountTransitions": [
+        {
+          "counts": [
+            2147483643,
+            2,
+            1
+          ],
+          "driverSleeps": 9007199252643840,
+          "refusedEqualScopeCount": [
+            2147483642,
+            3,
+            1
+          ],
+          "refusedSleeps": 9007199254740992
+        },
+        {
+          "counts": [
+            3,
+            1431655762,
+            1
+          ],
+          "driverSleeps": 9007199252643840,
+          "refusedEqualScopeCount": [
+            2,
+            1431655763,
+            1
+          ],
+          "refusedSleeps": 9007199254740992
+        }
+      ],
+      "originalHighSleeps": [
+        9007199250546688,
+        9007199252643840
+      ],
+      "originalRefusals": {
+        "counts": 28,
+        "inputs": 42,
+        "roster": 6
+      },
+      "originalRosterCases": 16,
+      "priorRosterAt64And65": [
+        {
+          "conflicts": [],
+          "disposition": "Unresolved",
+          "distinctRequired": 64,
+          "minimumShortfall": 0
+        },
+        {
+          "conflicts": [
+            "RequiredTraversalForbidden"
+          ],
+          "disposition": "ConflictUnderAssumptions",
+          "distinctRequired": 64,
+          "minimumShortfall": 0
+        },
+        {
+          "conflicts": [
+            "Exceeds64Identities"
+          ],
+          "disposition": "ConflictUnderAssumptions",
+          "distinctRequired": 65,
+          "minimumShortfall": 1
+        },
+        {
+          "conflicts": [
+            "Exceeds64Identities",
+            "RequiredTraversalForbidden"
+          ],
+          "disposition": "ConflictUnderAssumptions",
+          "distinctRequired": 65,
+          "minimumShortfall": 1
+        }
+      ]
+    },
+    "driverFilesDarwin": 43976,
+    "fixed": {
+      "byGroup": {
+        "buildProducts": {
+          "files": 2,
+          "logicalBytes": 2097152
+        },
+        "buildWitnesses": {
+          "files": 2,
+          "logicalBytes": 2097152
+        },
+        "deployment": {
+          "files": 1,
+          "logicalBytes": 1048576
+        },
+        "deploymentWitness": {
+          "files": 1,
+          "logicalBytes": 65536
+        },
+        "stagedSource": {
+          "files": 27,
+          "logicalBytes": 460322
+        }
+      },
+      "directories": 11,
+      "logicalBytes": 5768738,
+      "regularFiles": 33
+    },
+    "matrix": {
+      "bytes": 30727,
+      "columns": 33,
+      "matchedNumericFields": 5610,
+      "rows": 170,
+      "sha256": "4ec3a73875dcc2a9159f2c01570706def1baa7004f8654bce7e19bfd4796c606"
+    },
+    "modes": {
+      "Call": {
+        "attemptDirectories": 1,
+        "backendPollCalls": 65536,
+        "backendQueues": 1,
+        "backendReadCalls": 262144,
+        "backendStartSleeps": 1048576,
+        "backendWriteCalls": 131072,
+        "directChildrenAtMost": 1,
+        "driverLoopSleeps": 6291456,
+        "fd3TransferWithProbeBytes": 524289,
+        "fd4TransferWithProbeBytes": 4097,
+        "internalPipes": 5,
+        "nativeEncodingUpperBytes": 43976,
+        "nativeFiles": 6,
+        "nativeReservationBytes": 73730,
+        "observerFilesystemCalls": 0,
+        "outerDecisionSeconds": 490,
+        "outerPipes": 5,
+        "privateOperations": 4194309,
+        "storeClockSamples": 262149,
+        "storeIdleSleeps": 1048576,
+        "storeOperations": 131072,
+        "supervisorStarts": 1,
+        "witnessEncodingUpperBytes": 9270,
+        "witnessFiles": 1,
+        "witnessReservationBytes": 16384
+      },
+      "Observe": {
+        "attemptDirectories": 0,
+        "backendPollCalls": 0,
+        "backendQueues": 0,
+        "backendReadCalls": 0,
+        "backendStartSleeps": 0,
+        "backendWriteCalls": 0,
+        "directChildrenAtMost": 0,
+        "driverLoopSleeps": 4194304,
+        "fd3TransferWithProbeBytes": 524289,
+        "fd4TransferWithProbeBytes": 0,
+        "internalPipes": 0,
+        "nativeEncodingUpperBytes": 37124,
+        "nativeFiles": 1,
+        "nativeReservationBytes": 65536,
+        "observerFilesystemCalls": 16384,
+        "outerDecisionSeconds": 810,
+        "outerPipes": 4,
+        "privateOperations": 2162929,
+        "storeClockSamples": 0,
+        "storeIdleSleeps": 1048576,
+        "storeOperations": 0,
+        "supervisorStarts": 1,
+        "witnessEncodingUpperBytes": 9178,
+        "witnessFiles": 1,
+        "witnessReservationBytes": 16384
+      },
+      "Qualify": {
+        "attemptDirectories": 1,
+        "backendPollCalls": 65536,
+        "backendQueues": 1,
+        "backendReadCalls": 262144,
+        "backendStartSleeps": 1048576,
+        "backendWriteCalls": 131072,
+        "directChildrenAtMost": 1,
+        "driverLoopSleeps": 6291456,
+        "fd3TransferWithProbeBytes": 524289,
+        "fd4TransferWithProbeBytes": 0,
+        "internalPipes": 5,
+        "nativeEncodingUpperBytes": 43976,
+        "nativeFiles": 6,
+        "nativeReservationBytes": 73730,
+        "observerFilesystemCalls": 0,
+        "outerDecisionSeconds": 490,
+        "outerPipes": 4,
+        "privateOperations": 3145966,
+        "storeClockSamples": 262149,
+        "storeIdleSleeps": 1048576,
+        "storeOperations": 131072,
+        "supervisorStarts": 1,
+        "witnessEncodingUpperBytes": 9178,
+        "witnessFiles": 1,
+        "witnessReservationBytes": 16384
+      }
+    },
+    "observeHeader": 716,
+    "observeRaw": 36408,
+    "privateContextCeilings": [
+      2097155,
+      2097154,
+      65775,
+      1048812
+    ],
+    "reportSHA256": "ec6c9f078ae2da13131d63f59b724eed573cb101a65204ea72795d13fb8bb27a",
+    "witnessFiveChannels": 9270,
+    "witnessFourChannels": 9178
+  },
+  "inputs": {
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_2026-12-11/STATE.json": {
+      "bytes": 32304,
+      "gitBlob": "a509c8becb826c8403ae117ef6123148c0d5be6f",
+      "sha256": "bb610413f3c04f5acf2f66ea1b379529686efe11e637ddedd19d7adc968ffe49"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_INDEPENDENT_REVIEW_2026-12-11/FINDINGS.json": {
+      "bytes": 20253,
+      "gitBlob": "6112f988efc9122ad6311699d6af2f55774c9ce6",
+      "sha256": "0a1b540944c1f7998e23f7c6c250ac311a841f45fbc127d26410de3b304f194d"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_EFFECTS_LEDGER_R01_2026-12-11/checks/ledger.py": {
+      "bytes": 15561,
+      "gitBlob": "edf4df35e9a0a46d21120887a0baa1434254bd93",
+      "sha256": "e28767bd2443288d18abf4868d4362007a3dae2145a9ea3b40a6c2e1ff636e59"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/BUILD_INPUTS.json": {
+      "bytes": 9467,
+      "gitBlob": "f20cd797c485fe6939a51f85a0736779297b5029",
+      "sha256": "57c95272325df24078d528b6d6ddcc386a03ac813ad3f61058fde7d6fc97af37"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/EFFECTS.json": {
+      "bytes": 5345,
+      "gitBlob": "c7481e3635c87dfd3b5b730699b58ac97c04f562",
+      "sha256": "28e22449945fbe9eb9907b8588b8d9bf92240036905fefe8c6cc5f126880349d"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/MISSING_INPUTS.json": {
+      "bytes": 7537,
+      "gitBlob": "df91c6cc102c7f9658aa4d0e8c2691bf39a5e749",
+      "sha256": "30d4fdd96ec7458eb2c0f63b2a748a5eef2bbd99c9604af249f6196dfecf3fa4"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/REQUIREMENTS.json": {
+      "bytes": 9032,
+      "gitBlob": "eb6f6255f7cd544a40807b7b604624b04a2a0c99",
+      "sha256": "52840a67e903185bc09a2f19ab835f430495b908394e31ba0e5966940064f9d0"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_OUTER_WITNESS_R01_INDEPENDENT_REVIEW_2026-12-11/FINDINGS.json": {
+      "bytes": 13246,
+      "gitBlob": "bd2c8082939bd04a77ea111e624754a3d9d56caa",
+      "sha256": "2a78fde66a3c90ea56ca589d7aba80d8eede78d0f6dee5bacbde50b06d9602de"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PRIVATE_IO_BUDGET_R01_INDEPENDENT_REVIEW_2026-12-11/FINDINGS.json": {
+      "bytes": 16571,
+      "gitBlob": "b94eb3c7c0ead916d1a1159b2809a47be04e78b2",
+      "sha256": "694d263ecfd54f19cbb13c6ebebbafe33e71a8a777bfbd31fcdffec7705cfdd3"
+    },
+    "challenge.py": {
+      "bytes": 14898,
+      "gitBlob": "34ee5ec76466d741195cd8988f95221c1502468e",
+      "sha256": "7b850d6a41f6aeee6f4bb3df08324a6a513d282dc119a5af1103cf6fdc19c2e4"
+    }
+  },
+  "normalOptimizedIdentical": true,
+  "operationalExecution": false,
+  "platform": "Linux x86_64",
+  "python": "3.12.16",
+  "sourceCommit": "cadc4cb7efbcb3ea2a7db0624bd175e2d8a7c058"
+}
