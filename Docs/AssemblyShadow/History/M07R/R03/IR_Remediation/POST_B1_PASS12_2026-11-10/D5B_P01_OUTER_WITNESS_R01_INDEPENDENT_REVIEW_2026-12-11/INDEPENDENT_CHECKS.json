@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-OUTER-WITNESS-R01",
+  "date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "repository": "night-outlook/hybridclr_demo",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "baseCommit": "f4f1da3ca3334f80d6d19ee4d5b9ff616b00a19d",
+  "baseTree": "7c7de073b3da2a8802e341c8c41fbda55838a83a",
+  "sourceCommit": "baf256cb84de0afc8206cc67eedbbc0a678a05c8",
+  "sourceTree": "34a676b9dff5a156455053787fbd18c91baf2c0a",
+  "evidenceCommit": "da77707cd5dec107a1f6e97b07c2f0dd6affcfda",
+  "evidenceTree": "0f5474db84319051c36bf3c124584fece36e0f69",
+  "reviewedDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_OUTER_WITNESS_R01_2026-12-11",
+  "method": "Run each configuration in separate temporary scratch with only outer_witness.py at P and checks/independent.py copied as independent.py. Standard input from null device, streams captured separately. Explicit checks remain enabled at both optimization levels.",
+  "subjectPin": {
+    "bytes": 10831,
+    "sha256": "d828b7e2486109c997970e0bc9e54be5d444909d77e8d3c16bef9f674456c26c",
+    "gitBlob": "71d1e21ae34424ec42d320cbd2d47f48ed70916e"
+  },
+  "testPin": {
+    "bytes": 17353,
+    "sha256": "c5c18d8be9a9241c0d814de814e0c72b8cf14bb7e4425c95ab0423d60a393efe",
+    "gitBlob": "fa58aa15a898c46738dbcbcf27f1630bac53d5d2"
+  },
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "independent.py"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 2634,
+        "sha256": "efd7cdf01e1fbbc2b0d2bf883ac6d10b7502a37f07fff31c3d0cf4bbac6dfeea",
+        "gitBlob": "fa308f88b5d2b470f7cb52ab4a3604d1ee6a8d90"
+      },
+      "stdoutFile": "raw/normal-independent.stdout.txt",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "independent.py"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 2634,
+        "sha256": "efd7cdf01e1fbbc2b0d2bf883ac6d10b7502a37f07fff31c3d0cf4bbac6dfeea",
+        "gitBlob": "fa308f88b5d2b470f7cb52ab4a3604d1ee6a8d90"
+      },
+      "stdoutFile": "raw/optimized-independent.stdout.txt",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    }
+  ],
+  "resultsPerConfiguration": {
+    "counts": {
+      "changedRecordFreshPin": 37,
+      "differentMode": 6,
+      "malformedField": 39,
+      "newPinRefused": 4793,
+      "noListedDiscrepancy": 1441,
+      "noncanonicalWithNewPin": 105,
+      "ordinaryPrefixes": 2894,
+      "originalPinRefused": 8208,
+      "paddedOrOversize": 9,
+      "streamOrder": 3,
+      "validBindingSubstitution": 45,
+      "verifiedDecodes": 9252,
+      "wrongEncodeType": 7,
+      "wrongInputType": 6,
+      "wrongRecordPin": 9
+    },
+    "layout": {
+      "allEventsAndProbes": {
+        "1": {
+          "bytes": 9178,
+          "framing": 984,
+          "margin": 7206,
+          "sha256": "ad95e9ef285da032cb18d9353e4906dc8b7e10209bdbffd6e2b734a3cea6450c"
+        },
+        "2": {
+          "bytes": 9178,
+          "framing": 984,
+          "margin": 7206,
+          "sha256": "1e0945cb60b7396fe490be3b909717ebaf83ee7fd17dc6111dc929b48f2619c5"
+        },
+        "3": {
+          "bytes": 9270,
+          "framing": 1076,
+          "margin": 7114,
+          "sha256": "606f3b37d58f628ffde7130deb3e9cf990c16a1abafa9ccaf281822f9f0b23e3"
+        }
+      },
+      "emptyNormal": {
+        "1": {
+          "bytes": 934,
+          "sha256": "5e240af5f449ed21329694f6120b25b022ded4627d5dcc41903ccfda008d05b8"
+        },
+        "2": {
+          "bytes": 934,
+          "sha256": "0ccff2acb2fff4fe9900fb5f150c609113c9cf180b7fb199a6f17ec6e1f93f09"
+        },
+        "3": {
+          "bytes": 1026,
+          "sha256": "0ea5d4376c17507b4a81e138a4acb84362c2f0a9df87aa1f8e4d4a7c9da8f0b6"
+        }
+      },
+      "modes": {
+        "1": {
+          "cases": 96,
+          "orderedDigest": "ec721d48574ae9577824b07c9fbec585418d994a1d016b65d423b7721ea1cd78"
+        },
+        "2": {
+          "cases": 96,
+          "orderedDigest": "f0d387d5a70e97ef5fc32bc69a920a1d14fed5b862573214af739c82bdef5bc3"
+        },
+        "3": {
+          "cases": 96,
+          "orderedDigest": "7d32728e55611eb321323cb530ce6479fb02144440d6f92e7a8c3658584d1117"
+        }
+      }
+    },
+    "newPinBySegment": {
+      "channels": {
+        "evidence": 1858,
+        "refused": 1022
+      },
+      "events": {
+        "evidence": 778,
+        "refused": 182
+      },
+      "headerAndContext": {
+        "evidence": 11,
+        "refused": 3557
+      },
+      "lengths": {
+        "evidence": 0,
+        "refused": 32
+      },
+      "observations": {
+        "evidence": 768,
+        "refused": 0
+      }
+    },
+    "postCreationOrders": {
+      "1": {
+        "noOrderIssue": 20,
+        "orderIssue": 100
+      },
+      "2": {
+        "noOrderIssue": 20,
+        "orderIssue": 100
+      },
+      "3": {
+        "noOrderIssue": 42,
+        "orderIssue": 4998
+      }
+    },
+    "unresolved": [
+      "IndependentOriginAndCustody",
+      "ActualLiveWait",
+      "InternalDecisionAndTiming",
+      "FinalRetentionAndClose"
+    ]
+  },
+  "identicalOutput": true,
+  "allDecodedUnadjudicatedEvidenceOnly": true,
+  "actualOperationalEvidence": false
+}

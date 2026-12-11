@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-OUTER-WITNESS-R01",
+  "date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "repository": "night-outlook/hybridclr_demo",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "baseCommit": "f4f1da3ca3334f80d6d19ee4d5b9ff616b00a19d",
+  "baseTree": "7c7de073b3da2a8802e341c8c41fbda55838a83a",
+  "sourceCommit": "baf256cb84de0afc8206cc67eedbbc0a678a05c8",
+  "sourceTree": "34a676b9dff5a156455053787fbd18c91baf2c0a",
+  "evidenceCommit": "da77707cd5dec107a1f6e97b07c2f0dd6affcfda",
+  "evidenceTree": "0f5474db84319051c36bf3c124584fece36e0f69",
+  "reviewedDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_OUTER_WITNESS_R01_2026-12-11",
+  "platform": "Linux x86_64",
+  "python": "3.12.16",
+  "sourceInputs": {
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_OUTER_WITNESS_R01_2026-12-11/reference/check_vectors.py": {
+      "bytes": 3288,
+      "sha256": "909141f812e198cf8cc780e420e59ac902405fbee1f442b43bdf63ef6de2554d",
+      "gitBlob": "fa5ea4ca62227c2e98bd7e9955f30ceffdf4641c"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_OUTER_WITNESS_R01_2026-12-11/reference/outer_witness.py": {
+      "bytes": 10831,
+      "sha256": "d828b7e2486109c997970e0bc9e54be5d444909d77e8d3c16bef9f674456c26c",
+      "gitBlob": "71d1e21ae34424ec42d320cbd2d47f48ed70916e"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_OUTER_WITNESS_R01_2026-12-11/reference/test_outer_witness.py": {
+      "bytes": 11838,
+      "sha256": "fbe3c0ff6f0956875c1874f45e0ca42b47aef2ac050b389eef44807acd8ab700",
+      "gitBlob": "a235b707b1ca06b8bea5336b75f346318545e88a"
+    }
+  },
+  "method": "Fresh temporary directory per process with the three exact P files. Null stdin, separate streams, normal exit checked. Nonempty streams retained verbatim. Time fields are ordered H then independent.",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-c",
+        "import sys,unittest;sys.path.append(\".\");unittest.main(module=\"test_outer_witness\",verbosity=2)"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderr": {
+        "bytes": 1613,
+        "sha256": "667cae94ad7a5e843700fef4339ca3eccda9b3a433c36f809e5bd43d64b6ae31",
+        "gitBlob": "9ad5bbd1b01bb9708ce887de24e4e8f71fe199b7"
+      },
+      "stderrFile": "raw/normal-unit.stderr.txt",
+      "stdoutMatchesH": true,
+      "stderrMatchesH": false,
+      "timeFieldsSeconds": [
+        "0.054",
+        "0.066"
+      ]
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-c",
+        "import sys,runpy;sys.path.append(\".\");runpy.run_module(\"check_vectors\",run_name=\"__main__\")"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 500,
+        "sha256": "123d3ad8364906731ad65b213439f07f8713fbb6b194a5e1e22a75e04edb0514",
+        "gitBlob": "86bfe2f562f5fea7aa8ab6841f6b574c815ee58a"
+      },
+      "stdoutFile": "raw/normal-vectors.stdout.txt",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stdoutMatchesH": true,
+      "stderrMatchesH": true
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "-c",
+        "import sys,unittest;sys.path.append(\".\");unittest.main(module=\"test_outer_witness\",verbosity=2)"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderr": {
+        "bytes": 1613,
+        "sha256": "cebb3bd45476768b0a8655105000be0ed8c8fcc89ad2fd61fdff89576cfed9a5",
+        "gitBlob": "fd90f28391f1f70dced9ea0d58f335f7ad41d15d"
+      },
+      "stderrFile": "raw/optimized-unit.stderr.txt",
+      "stdoutMatchesH": true,
+      "stderrMatchesH": false,
+      "timeFieldsSeconds": [
+        "0.050",
+        "0.054"
+      ]
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "-c",
+        "import sys,runpy;sys.path.append(\".\");runpy.run_module(\"check_vectors\",run_name=\"__main__\")"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 500,
+        "sha256": "123d3ad8364906731ad65b213439f07f8713fbb6b194a5e1e22a75e04edb0514",
+        "gitBlob": "86bfe2f562f5fea7aa8ab6841f6b574c815ee58a"
+      },
+      "stdoutFile": "raw/optimized-vectors.stdout.txt",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stdoutMatchesH": true,
+      "stderrMatchesH": true
+    }
+  ],
+  "unitTestsPerConfiguration": 14,
+  "unitMethodsAndOutcomesMatchH": true,
+  "orderedVectorsMatchH": true,
+  "vectors": {
+    "callVectorSha256": "0ea5d4376c17507b4a81e138a4acb84362c2f0a9df87aa1f8e4d4a7c9da8f0b6",
+    "freshPinEvidenceOnly": 3415,
+    "freshPinRefusals": 4793,
+    "modes": {
+      "1": {
+        "cases": 96,
+        "orderedDigest": "ec721d48574ae9577824b07c9fbec585418d994a1d016b65d423b7721ea1cd78"
+      },
+      "2": {
+        "cases": 96,
+        "orderedDigest": "f0d387d5a70e97ef5fc32bc69a920a1d14fed5b862573214af739c82bdef5bc3"
+      },
+      "3": {
+        "cases": 96,
+        "orderedDigest": "7d32728e55611eb321323cb530ce6479fb02144440d6f92e7a8c3658584d1117"
+      }
+    },
+    "originalPinRefusals": 8208
+  },
+  "actualControllerOrReaderRun": false
+}
