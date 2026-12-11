@@ -1,0 +1,558 @@
+{
+  "sourceCommit": "113d5bda94e447172476ebef5190585395cb4fed",
+  "evidenceCommit": "d71ddb86a026193d86f71704a5dd8763b84c6cd6",
+  "inputs": {
+    "edges.c": {
+      "bytes": 10334,
+      "sha256": "6ce216133447daf7d1daef1a9abbcc7907438a684a099d44ea89b9bf537378c4",
+      "gitBlob": "0fb0199715cfc587e747377f5ad42ff429198b8f"
+    },
+    "store_model.c": {
+      "bytes": 12594,
+      "sha256": "739de9adac8a848c9419c5c69f23f75b3f5beeeef7ed7bbb8c45de705fe9528b",
+      "gitBlob": "edf54c032288f0cb871d6c70159fbccded16d792"
+    },
+    "store.c": {
+      "bytes": 38315,
+      "sha256": "95329462aed8ea7d225f1a60a68d419a3983fe5480114d94b7ad1f533875d4ad",
+      "gitBlob": "c3b77f4996bb11e05fff9646f6f98d8308ec7358"
+    },
+    "store.h": {
+      "bytes": 8980,
+      "sha256": "03e13bb35d53920bfb18d712a7658b5b47bfcf7bacc4749394a61dccd47ce7b5",
+      "gitBlob": "e1d522a0fc164e3815985d55bb76efded8d8d048"
+    },
+    "hash.c": {
+      "bytes": 3299,
+      "sha256": "e1f6618788ef369ae5902b9de442a9d89cbd96ad71efc3e72f87a70565548df5",
+      "gitBlob": "fea88f7c91b268efb36e9af316907736bf67ea01"
+    },
+    "hash.h": {
+      "bytes": 459,
+      "sha256": "97fec9ed07326bfe0eccde72d65ac48f18d8946433ce3a2ca3300e98c30f88f2",
+      "gitBlob": "3adb70e74aba3e46c92b4e1ac24eaf9dfc9a738e"
+    }
+  },
+  "commands": [
+    {
+      "build": "opt",
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I",
+        ".",
+        "-O2",
+        "-Dgetuid=sim_getuid",
+        "-Dopen=sim_open",
+        "-Dopenat=sim_openat",
+        "-Dmkdirat=sim_mkdirat",
+        "-Dfstat=sim_fstat",
+        "-Dfstatat=sim_fstatat",
+        "-Dwrite=sim_write",
+        "-Dfsync=sim_fsync",
+        "-Dclose=sim_close",
+        "-Dnanosleep=sim_nanosleep",
+        "-c",
+        "store.c",
+        "-o",
+        "store.o"
+      ],
+      "timeout": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "build": "opt",
+      "argv": [
+        "nm",
+        "-u",
+        "store.o"
+      ],
+      "timeout": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 476,
+        "sha256": "ec9e1903af99a090346762217057f1cbaec412ff57e6fdfd0156fd4a413ff213",
+        "gitBlob": "d1d1ede7ee45d78c9e07855d36566415513b4eb0"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "build": "opt",
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I",
+        ".",
+        "-O2",
+        "edges.c",
+        "hash.c",
+        "store.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "edges"
+      ],
+      "timeout": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "build": "opt",
+      "argv": [
+        "nm",
+        "-u",
+        "edges"
+      ],
+      "timeout": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 688,
+        "sha256": "4eca6122f7252b19c7495d46a6c9d2dd9bfe4783b040dd6b3b7f999c5ce78c6f",
+        "gitBlob": "16585296cb2aa755bad0690f07548f828c2b3eb6"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "build": "opt",
+      "argv": [
+        "nm",
+        "-g",
+        "--defined-only",
+        "edges"
+      ],
+      "timeout": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 1088,
+        "sha256": "a52be10b2d84626be765025f86c8dd9e5ccf6000aaa6f4f73283630379d5421e",
+        "gitBlob": "b70e492f2a92c618109b74fcd7d879d5e6b21886"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "build": "opt",
+      "argv": [
+        "./edges"
+      ],
+      "timeout": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 8717,
+        "sha256": "3508494218bfdbd5c7fe60d5e51ec515d874f28e8866dd758ece60e36edadc8a",
+        "gitBlob": "66e03aba9ac7a8c8a93a29221ff6664a6877f764"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "build": "opt",
+      "argv": [
+        "./edges"
+      ],
+      "timeout": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 8717,
+        "sha256": "3508494218bfdbd5c7fe60d5e51ec515d874f28e8866dd758ece60e36edadc8a",
+        "gitBlob": "66e03aba9ac7a8c8a93a29221ff6664a6877f764"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "build": "checked",
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I",
+        ".",
+        "-O1",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-no-pie",
+        "-Dgetuid=sim_getuid",
+        "-Dopen=sim_open",
+        "-Dopenat=sim_openat",
+        "-Dmkdirat=sim_mkdirat",
+        "-Dfstat=sim_fstat",
+        "-Dfstatat=sim_fstatat",
+        "-Dwrite=sim_write",
+        "-Dfsync=sim_fsync",
+        "-Dclose=sim_close",
+        "-Dnanosleep=sim_nanosleep",
+        "-c",
+        "store.c",
+        "-o",
+        "store.o"
+      ],
+      "timeout": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "build": "checked",
+      "argv": [
+        "nm",
+        "-u",
+        "store.o"
+      ],
+      "timeout": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 1514,
+        "sha256": "682504b8775b2b0b2338f991056a2c0a67560cc0283f349b9b001dadb40950eb",
+        "gitBlob": "53cf65f8d841685bdccfc75d2956d90088f4bb13"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "build": "checked",
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I",
+        ".",
+        "-O1",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-no-pie",
+        "edges.c",
+        "hash.c",
+        "store.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "edges"
+      ],
+      "timeout": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "build": "checked",
+      "argv": [
+        "nm",
+        "-u",
+        "edges"
+      ],
+      "timeout": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 1634,
+        "sha256": "fb252937cad143ffa9cfc484b1fdf3d32f7368b27a59c54caed1e53c1c5df6f4",
+        "gitBlob": "5007343990efe2120ac83a1ea4f2ca01671af622"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "build": "checked",
+      "argv": [
+        "nm",
+        "-g",
+        "--defined-only",
+        "edges"
+      ],
+      "timeout": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 1342,
+        "sha256": "bc2d376a57c0ed204f96a9af50b7d8cd447cfd33ba7f5864f222c14cf840e6b0",
+        "gitBlob": "dc55f3f0f8617936c9ed6cf674459c2bedc8f98a"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "build": "checked",
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0",
+        "./edges"
+      ],
+      "timeout": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 8717,
+        "sha256": "3508494218bfdbd5c7fe60d5e51ec515d874f28e8866dd758ece60e36edadc8a",
+        "gitBlob": "66e03aba9ac7a8c8a93a29221ff6664a6877f764"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "build": "checked",
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0",
+        "./edges"
+      ],
+      "timeout": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 8717,
+        "sha256": "3508494218bfdbd5c7fe60d5e51ec515d874f28e8866dd758ece60e36edadc8a",
+        "gitBlob": "66e03aba9ac7a8c8a93a29221ff6664a6877f764"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    }
+  ],
+  "symbols": {
+    "opt/store.o": [
+      "__errno_location",
+      "memchr",
+      "memcpy",
+      "memset",
+      "p01_sha256_hex",
+      "sim_close",
+      "sim_fstat",
+      "sim_fstatat",
+      "sim_fsync",
+      "sim_getuid",
+      "sim_mkdirat",
+      "sim_nanosleep",
+      "sim_open",
+      "sim_openat",
+      "sim_write",
+      "vsnprintf"
+    ],
+    "opt/edges": [
+      "_ITM_deregisterTMCloneTable",
+      "_ITM_registerTMCloneTable",
+      "__cxa_finalize",
+      "__errno_location",
+      "__gmon_start__",
+      "__libc_start_main",
+      "exit",
+      "fflush",
+      "fprintf",
+      "memchr",
+      "memcpy",
+      "memset",
+      "printf",
+      "strcmp",
+      "strlen",
+      "strncmp",
+      "vsnprintf"
+    ],
+    "opt/project": [
+      "p01_sha256_final",
+      "p01_sha256_hex",
+      "p01_store_cancel",
+      "p01_store_descriptors",
+      "p01_store_get_finalize",
+      "p01_store_get_prepare",
+      "p01_store_init",
+      "p01_store_submit_finalize",
+      "p01_store_submit_prepare",
+      "p01_store_tighten_deadline",
+      "p01_store_worker"
+    ],
+    "checked/store.o": [
+      "__asan_handle_no_return",
+      "__asan_init",
+      "__asan_option_detect_stack_use_after_return",
+      "__asan_register_globals",
+      "__asan_report_load1",
+      "__asan_report_load4",
+      "__asan_report_load8",
+      "__asan_report_store1",
+      "__asan_report_store4",
+      "__asan_report_store8",
+      "__asan_stack_free_5",
+      "__asan_stack_malloc_0",
+      "__asan_stack_malloc_1",
+      "__asan_stack_malloc_2",
+      "__asan_stack_malloc_3",
+      "__asan_stack_malloc_5",
+      "__asan_unregister_globals",
+      "__asan_version_mismatch_check_v8",
+      "__errno_location",
+      "__ubsan_handle_nonnull_arg_abort",
+      "__ubsan_handle_out_of_bounds_abort",
+      "__ubsan_handle_pointer_overflow_abort",
+      "__ubsan_handle_shift_out_of_bounds_abort",
+      "__ubsan_handle_type_mismatch_v1_abort",
+      "memchr",
+      "memcpy",
+      "memset",
+      "p01_sha256_hex",
+      "sim_close",
+      "sim_fstat",
+      "sim_fstatat",
+      "sim_fsync",
+      "sim_getuid",
+      "sim_mkdirat",
+      "sim_nanosleep",
+      "sim_open",
+      "sim_openat",
+      "sim_write",
+      "vsnprintf"
+    ],
+    "checked/edges": [
+      "__asan_handle_no_return",
+      "__asan_init",
+      "__asan_register_globals",
+      "__asan_report_load1",
+      "__asan_report_load4",
+      "__asan_report_load8",
+      "__asan_report_load_n",
+      "__asan_report_store1",
+      "__asan_report_store4",
+      "__asan_report_store8",
+      "__asan_report_store_n",
+      "__asan_stack_free_5",
+      "__asan_stack_malloc_0",
+      "__asan_stack_malloc_1",
+      "__asan_stack_malloc_2",
+      "__asan_stack_malloc_3",
+      "__asan_stack_malloc_4",
+      "__asan_stack_malloc_5",
+      "__asan_unregister_globals",
+      "__asan_version_mismatch_check_v8",
+      "__errno_location",
+      "__gmon_start__",
+      "__libc_start_main",
+      "__ubsan_handle_add_overflow_abort",
+      "__ubsan_handle_nonnull_arg_abort",
+      "__ubsan_handle_out_of_bounds_abort",
+      "__ubsan_handle_pointer_overflow_abort",
+      "__ubsan_handle_shift_out_of_bounds_abort",
+      "__ubsan_handle_sub_overflow_abort",
+      "__ubsan_handle_type_mismatch_v1_abort",
+      "exit",
+      "fflush",
+      "fprintf",
+      "memchr",
+      "memcpy",
+      "memset",
+      "printf",
+      "strcmp",
+      "strlen",
+      "strncmp",
+      "vsnprintf"
+    ],
+    "checked/project": [
+      "p01_sha256_final",
+      "p01_sha256_hex",
+      "p01_sha256_init",
+      "p01_sha256_update",
+      "p01_store_cancel",
+      "p01_store_descriptors",
+      "p01_store_get_finalize",
+      "p01_store_get_prepare",
+      "p01_store_init",
+      "p01_store_submit_finalize",
+      "p01_store_submit_prepare",
+      "p01_store_tighten_deadline",
+      "p01_store_worker"
+    ]
+  },
+  "measuredDarwin": false,
+  "leakDetection": false,
+  "tableTSV": "split_257\tF\t0\t0\t171\t347\t1\t127\t63\t255\t0\t0\t1\t1\t8\t39\t1221\t4097\t0\t64\t2521\t1788\t9691\tf9b4fea7b13a3dd3056e1dbc5d2f062d1eb7790dda5e1d399aeda4f1c4a4b7ab\t0\t69\t210\t0\t0\t10\t12\t9c8b4d54a53bcc831dcb0d0f625121b96695e985a627c597eaa7f92493abfb38\neintr_mid\tF\t0\t0\t168\t341\t1\t127\t63\t255\t0\t0\t1\t1\t8\t36\t1221\t4097\t0\t64\t2521\t1788\t9691\tf9b4fea7b13a3dd3056e1dbc5d2f062d1eb7790dda5e1d399aeda4f1c4a4b7ab\t0\t68\t210\t0\t0\t10\t12\t9c8b4d54a53bcc831dcb0d0f625121b96695e985a627c597eaa7f92493abfb38\nboth_stages_exact\tF\t0\t0\t131072\t262149\t1\t127\t63\t255\t0\t0\t1\t1\t8\t130940\t1221\t4097\t0\t64\t2521\t1788\t9691\tf9b4fea7b13a3dd3056e1dbc5d2f062d1eb7790dda5e1d399aeda4f1c4a4b7ab\t0\t50065\t210\t0\t0\t10\t12\t9c8b4d54a53bcc831dcb0d0f625121b96695e985a627c597eaa7f92493abfb38\nboth_stages_short\tF\t15\t0\t131072\t262149\t1\t127\t63\t254\t0\t1\t1\t0\t8\t130941\t1221\t4097\t0\t64\t2521\t1788\t9691\tf9b4fea7b13a3dd3056e1dbc5d2f062d1eb7790dda5e1d399aeda4f1c4a4b7ab\t0\t50065\t210\t210\t210\t10\t11\t-\nprep_last_op\tF\t15\t0\t131072\t262148\t1\t127\t1\t0\t0\t255\t1\t0\t8\t131008\t1221\t0\t0\t0\t0\t0\t1221\tf86a9c52614c221aba8d3f7a38d34429c7e506d7dc675430d7703d0a9bdde9a0\t0\t131072\t210\t210\t210\t3\t4\t-\nprep_before_limit\tP\t15\t0\t131072\t262146\t0\t127\t1\t0\t0\t255\t0\t0\t8\t131009\t1221\t0\t0\t0\t0\t0\t1221\tf86a9c52614c221aba8d3f7a38d34429c7e506d7dc675430d7703d0a9bdde9a0\t-1\t131072\t100\t100\t100\t3\t4\t-\nprep_late\tP\t1\t0\t0\t1\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\te3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\t-1\t0\t100\t100\t100\t0\t0\t-\nprep_max\tF\t0\t0\t138\t281\t1\t127\t63\t255\t0\t0\t1\t1\t8\t6\t1221\t4097\t0\t64\t2521\t1788\t9691\tf9b4fea7b13a3dd3056e1dbc5d2f062d1eb7790dda5e1d399aeda4f1c4a4b7ab\t0\t65\t210\t0\t0\t10\t12\t9c8b4d54a53bcc831dcb0d0f625121b96695e985a627c597eaa7f92493abfb38\nzero_enter\tP\t17\t0\t0\t1\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\te3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\t-1\t0\t0\t0\t0\t0\t0\t-\nmax_enter\tP\t17\t0\t0\t1\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\te3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\t-1\t0\t0\t0\t0\t0\t0\t-\nzero_after_close\tF\t17\t0\t138\t280\t1\t127\t63\t255\t0\t0\t1\t0\t8\t6\t1221\t4097\t0\t64\t2521\t1788\t9691\tf9b4fea7b13a3dd3056e1dbc5d2f062d1eb7790dda5e1d399aeda4f1c4a4b7ab\t0\t65\t210\t210\t210\t10\t12\t-\nmax_at_finish\tF\t17\t0\t138\t281\t1\t127\t63\t255\t0\t0\t1\t0\t8\t6\t1221\t4097\t0\t64\t2521\t1788\t9691\tf9b4fea7b13a3dd3056e1dbc5d2f062d1eb7790dda5e1d399aeda4f1c4a4b7ab\t0\t65\t210\t210\t210\t10\t12\t-\nregress_at_finish\tF\t17\t0\t138\t281\t1\t127\t63\t255\t0\t0\t1\t0\t8\t6\t1221\t4097\t0\t64\t2521\t1788\t9691\tf9b4fea7b13a3dd3056e1dbc5d2f062d1eb7790dda5e1d399aeda4f1c4a4b7ab\t0\t65\t210\t210\t210\t10\t12\t-\njust_in_time\tF\t0\t0\t138\t281\t1\t127\t63\t255\t0\t0\t1\t1\t8\t6\t1221\t4097\t0\t64\t2521\t1788\t9691\tf9b4fea7b13a3dd3056e1dbc5d2f062d1eb7790dda5e1d399aeda4f1c4a4b7ab\t0\t65\t999\t0\t0\t10\t12\t9c8b4d54a53bcc831dcb0d0f625121b96695e985a627c597eaa7f92493abfb38\nstrictly_late\tF\t12\t0\t138\t281\t1\t127\t63\t255\t0\t0\t1\t0\t8\t6\t1221\t4097\t0\t64\t2521\t1788\t9691\tf9b4fea7b13a3dd3056e1dbc5d2f062d1eb7790dda5e1d399aeda4f1c4a4b7ab\t0\t65\t1001\t1000\t1001\t10\t12\t-\ntighten_late\tF\t12\t0\t138\t281\t1\t127\t63\t255\t0\t0\t1\t0\t8\t6\t1221\t4097\t0\t64\t2521\t1788\t9691\tf9b4fea7b13a3dd3056e1dbc5d2f062d1eb7790dda5e1d399aeda4f1c4a4b7ab\t0\t65\t215\t211\t215\t10\t12\t-\nfault_after_close\tF\t13\t0\t138\t281\t1\t127\t63\t255\t0\t0\t1\t0\t8\t6\t1221\t4097\t0\t64\t2521\t1788\t9691\tf9b4fea7b13a3dd3056e1dbc5d2f062d1eb7790dda5e1d399aeda4f1c4a4b7ab\t0\t65\t220\t205\t220\t10\t12\t-\ncancel_after_close\tF\t14\t0\t138\t281\t1\t127\t63\t255\t0\t0\t1\t0\t8\t6\t1221\t4097\t0\t64\t2521\t1788\t9691\tf9b4fea7b13a3dd3056e1dbc5d2f062d1eb7790dda5e1d399aeda4f1c4a4b7ab\t0\t65\t220\t220\t220\t10\t12\t-\nprior_close_late\tP\t12\t0\t7\t15\t0\t0\t0\t1\t0\t256\t0\t0\t2\t0\t0\t0\t0\t0\t0\t0\t0\te3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\t-1\t7\t1002\t1000\t1002\t0\t1\t-\nprep_last_guard\tP\t12\t0\t65\t132\t0\t127\t1\t0\t0\t255\t0\t0\t8\t1\t1221\t0\t0\t0\t0\t0\t1221\tf86a9c52614c221aba8d3f7a38d34429c7e506d7dc675430d7703d0a9bdde9a0\t-1\t65\t1001\t1000\t1001\t3\t4\t-\nlate_finalize_entry\tF\t12\t0\t65\t133\t1\t127\t1\t0\t0\t255\t1\t0\t8\t1\t1221\t0\t0\t0\t0\t0\t1221\tf86a9c52614c221aba8d3f7a38d34429c7e506d7dc675430d7703d0a9bdde9a0\t0\t65\t1001\t1000\t1001\t3\t4\t-\ncancel_queued\tF\t14\t0\t65\t133\t1\t127\t1\t0\t0\t255\t1\t0\t8\t1\t1221\t0\t0\t0\t0\t0\t1221\tf86a9c52614c221aba8d3f7a38d34429c7e506d7dc675430d7703d0a9bdde9a0\t0\t65\t210\t210\t210\t3\t4\t-\ncancel_idle\tF\t14\t0\t0\t0\t3\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\te3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\t-1\t0\t0\t0\t0\t0\t0\t-\ncancel_last_sleep\tF\t15\t0\t0\t0\t1048576\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\te3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\t-1\t0\t0\t0\t0\t0\t0\t-\nsubmit_on_last_sleep\tF\t15\t0\t0\t0\t1048576\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\te3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\t-1\t0\t0\t0\t0\t0\t0\t-\nwrong_wait\tF\t14\t0\t65\t132\t1\t127\t1\t0\t0\t255\t1\t0\t8\t1\t1221\t0\t0\t0\t0\t0\t1221\tf86a9c52614c221aba8d3f7a38d34429c7e506d7dc675430d7703d0a9bdde9a0\t1\t65\t100\t100\t100\t3\t4\t-\nwrong_decision\tF\t14\t0\t65\t132\t1\t127\t1\t0\t0\t255\t1\t0\t8\t1\t1221\t0\t0\t0\t0\t0\t1221\tf86a9c52614c221aba8d3f7a38d34429c7e506d7dc675430d7703d0a9bdde9a0\t1\t65\t100\t100\t100\t3\t4\t-\nwrong_gap\tF\t14\t0\t65\t132\t1\t127\t1\t0\t0\t255\t1\t0\t8\t1\t1221\t0\t0\t0\t0\t0\t1221\tf86a9c52614c221aba8d3f7a38d34429c7e506d7dc675430d7703d0a9bdde9a0\t1\t65\t100\t100\t100\t3\t4\t-\nstderr_byte\tF\t14\t0\t65\t132\t1\t127\t1\t0\t0\t255\t1\t0\t8\t1\t1221\t0\t0\t0\t0\t0\t1221\tf86a9c52614c221aba8d3f7a38d34429c7e506d7dc675430d7703d0a9bdde9a0\t1\t65\t100\t100\t100\t3\t4\t-\nmissing_eof\tF\t14\t0\t65\t132\t1\t127\t1\t0\t0\t255\t1\t0\t8\t1\t1221\t0\t0\t0\t0\t0\t1221\tf86a9c52614c221aba8d3f7a38d34429c7e506d7dc675430d7703d0a9bdde9a0\t1\t65\t100\t100\t100\t3\t4\t-\nsequence_gap\tF\t14\t0\t65\t132\t1\t127\t1\t0\t0\t255\t1\t0\t8\t1\t1221\t0\t0\t0\t0\t0\t1221\tf86a9c52614c221aba8d3f7a38d34429c7e506d7dc675430d7703d0a9bdde9a0\t1\t65\t100\t100\t100\t3\t4\t-\nbad_deadline\tF\t14\t0\t65\t132\t1\t127\t1\t0\t0\t255\t1\t0\t8\t1\t1221\t0\t0\t0\t0\t0\t1221\tf86a9c52614c221aba8d3f7a38d34429c7e506d7dc675430d7703d0a9bdde9a0\t1\t65\t100\t100\t100\t3\t4\t-\nmismatch\tF\t14\t0\t65\t132\t1\t127\t1\t0\t0\t255\t1\t0\t8\t1\t1221\t0\t0\t0\t0\t0\t1221\tf86a9c52614c221aba8d3f7a38d34429c7e506d7dc675430d7703d0a9bdde9a0\t1\t65\t100\t100\t100\t3\t4\t-\nshared_changed\tF\t13\t0\t65\t133\t1\t127\t1\t0\t0\t255\t1\t0\t8\t1\t1221\t0\t0\t0\t0\t0\t1221\tf86a9c52614c221aba8d3f7a38d34429c7e506d7dc675430d7703d0a9bdde9a0\t0\t65\t210\t140\t210\t3\t4\t-\nfault_at_max\tF\t0\t0\t138\t281\t1\t127\t63\t255\t0\t0\t1\t1\t8\t6\t1221\t4097\t0\t64\t2403\t1790\t9575\t97764b1ba1e5b371e990678085ff1cc8d66fab8a9ef2b904d1afc3d0e48c1dfd\t0\t65\t210\t0\t0\t10\t12\t3f8866bc7154876bc0a55cf3621ddea9246c14be2288c1901804c0defb16feea\nfault_too_far\tF\t14\t0\t65\t132\t1\t127\t1\t0\t0\t255\t1\t0\t8\t1\t1221\t0\t0\t0\t0\t0\t1221\tf86a9c52614c221aba8d3f7a38d34429c7e506d7dc675430d7703d0a9bdde9a0\t1\t65\t100\t100\t100\t3\t4\t-\nkill_at_max\tF\t0\t0\t138\t281\t1\t127\t63\t255\t0\t0\t1\t1\t8\t6\t1221\t4097\t0\t64\t2404\t1790\t9576\tae71a9ac7ee0e6e65c7179bd71da46684148d2c3778dd22476bbfa94bdb9f2fd\t0\t65\t210\t0\t0\t10\t12\tdcb5bae13e78c31a297e0f73644e1fc8d7b2726dd6267f2d9528aad1bef313b6\nkill_too_far\tF\t14\t0\t65\t132\t1\t127\t1\t0\t0\t255\t1\t0\t8\t1\t1221\t0\t0\t0\t0\t0\t1221\tf86a9c52614c221aba8d3f7a38d34429c7e506d7dc675430d7703d0a9bdde9a0\t1\t65\t100\t100\t100\t3\t4\t-\nactive_at_max\tF\t0\t0\t138\t281\t1\t127\t63\t255\t0\t0\t1\t1\t8\t6\t1221\t4097\t0\t64\t2529\t1788\t9699\t9cd1b9949c23344a20d416deb4bb3ee7891a647ddbaf68c33bb900b739be9398\t0\t65\t210\t0\t0\t10\t12\t88416c3663562089f190ff6ff876ff94ee0c2e4b1d90dd828a5484c069906000\nactive_too_far\tF\t14\t0\t65\t132\t1\t127\t1\t0\t0\t255\t1\t0\t8\t1\t1221\t0\t0\t0\t0\t0\t1221\tf86a9c52614c221aba8d3f7a38d34429c7e506d7dc675430d7703d0a9bdde9a0\t1\t65\t100\t100\t100\t3\t4\t-\nsnapshot_fault\tF\t0\t0\t138\t281\t1\t127\t63\t255\t0\t0\t1\t1\t8\t6\t1221\t4097\t0\t64\t2398\t1790\t9570\te0c21ee5b9f887a8880e0d70b83b8db0dc7cb2dcfed209c6a815f47029cf93f2\t0\t65\t210\t0\t0\t10\t12\tfe38e1699b99d016cb7cad896964e291a14414fa575860653308d545d988e4b0\nchanged_binding\tF\t0\t0\t138\t281\t1\t127\t63\t255\t0\t0\t1\t1\t8\t6\t1221\t4097\t0\t64\t2521\t1788\t9691\tb033c30ca3ea9dbe96252e6a3619b0925fe2750cddfe8dff782c4f0b15b9b3c9\t0\t65\t210\t0\t0\t10\t12\t56ea52a680882fb8ed110a968f8a0b988b30e78d8e18a36018fd0c248bdda5b9\nchanged_event\tF\t0\t0\t138\t281\t1\t127\t63\t255\t0\t0\t1\t1\t8\t6\t1221\t4097\t0\t64\t2521\t1788\t9691\t8d7eb4bd738fa47d2f35df882335102c2847e042a079c4c59a2fec30a11212a1\t0\t65\t210\t0\t0\t10\t12\te8bbd97b782cfe84de89e358be5ab1a68dbfa8f771599ee08310e98ce0f4cd49\nfrozen\tF\t0\t0\t138\t281\t1\t127\t63\t255\t0\t0\t1\t1\t8\t6\t1221\t4097\t0\t64\t2521\t1788\t9691\tf9b4fea7b13a3dd3056e1dbc5d2f062d1eb7790dda5e1d399aeda4f1c4a4b7ab\t0\t65\t210\t0\t0\t10\t12\t9c8b4d54a53bcc831dcb0d0f625121b96695e985a627c597eaa7f92493abfb38\nempty_call\tF\t0\t0\t135\t275\t1\t127\t63\t255\t0\t0\t1\t1\t8\t3\t1221\t0\t0\t0\t2518\t1784\t5523\t271b58465706d9ea6e4bead7bc71efbe166386a7f3d5cf4ecbeb7b01b18cfc44\t0\t65\t210\t0\t0\t10\t12\t133b781f0c80824fe312893749b5a78105f3b8844b5d3426725a7f22c002fbd8\nwidth_clean\tF\t0\t0\t147\t299\t1\t127\t63\t255\t0\t0\t1\t1\t8\t15\t1224\t32768\t0\t16384\t2645\t1809\t54830\t13c3c3a21f0aae73785596ac740f8740b7629f769c1dc690148643fcee36d3bb\t0\t65\t10000000000000000090\t0\t0\t10\t12\tba99980ae5094d0746277727b7f0810d97f2df451e057ee911de59ddb3fb99c8\nwidth_fault\tF\t0\t0\t150\t305\t1\t127\t63\t255\t0\t0\t1\t1\t8\t18\t1224\t32769\t4097\t16384\t2580\t1831\t58885\t7b570d8613d89e0443fa1cd36aaed819f3bd295678be21142714ab214f590ad5\t0\t65\t10000000000000000090\t0\t0\t10\t12\t35363b8c6b588c2c305bad7b419abc2c02da5bf3b5ed8e536788b143f1f20eb0\n"
+}

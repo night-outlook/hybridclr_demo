@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-ATTEMPT-STORE-R01",
+  "date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "repository": "night-outlook/hybridclr_demo",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "baseCommit": "409e4f76633c58cb5c861e2eafede6c8858c08a9",
+  "baseTree": "80f57339540e2d08fd0eb10c1cf8d720d9b54028",
+  "sourceCommit": "113d5bda94e447172476ebef5190585395cb4fed",
+  "sourceTree": "0ded2daad198ed7699bafe160202f31db8020d5d",
+  "evidenceCommit": "d71ddb86a026193d86f71704a5dd8763b84c6cd6",
+  "evidenceTree": "0be8e284e9a7c3f8f9328db146b9e7ee7f0e71f7",
+  "reviewedDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_2026-12-11",
+  "platform": "Linux x86_64",
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "python": "Python 3.12.16",
+  "argv": [
+    "python3",
+    "-I",
+    "-S",
+    "-B",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_2026-12-11/checks/replay.py"
+  ],
+  "timeoutSeconds": 90,
+  "exit": 0,
+  "stdout": {
+    "bytes": 14777,
+    "sha256": "d83b410b556be09d3dc6f60fb3b52cd7c7ba4c2a09ef41cecdba8a0b1ad3d237",
+    "gitBlob": "932a8628293e432b9f75bf29ec20920084b01b74"
+  },
+  "stdoutFile": "raw/run.json",
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  "soleInputsAtP": [
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_2026-12-11/checks/oracle.py",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_2026-12-11/checks/replay.py",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_2026-12-11/checks/store_model.c",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/hash.c",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/hash.h",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/store.c",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/store.h"
+  ],
+  "inputCount": 7,
+  "filesCopiedByRunner": 6,
+  "innerCommands": 18,
+  "commandsIdenticalToH": true,
+  "commandStreamsIdentical": 36,
+  "exactRunJson": true,
+  "table": {
+    "bytes": 65070,
+    "sha256": "fa3febcf4c0b55e64220cf0e6b2e1f9844fc1ebe37eb10f455b4c49ff66bbf72",
+    "gitBlob": "4eccc5690b34dbba5fcc446061c4e63e873a1438"
+  },
+  "tablePath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_2026-12-11/STORE.tsv",
+  "tableStreamIndices": [
+    9,
+    10,
+    16,
+    17
+  ],
+  "zeroBased": true,
+  "oracleCrossChecks": [
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_2026-12-11/checks/oracle.py"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 65070,
+        "sha256": "fa3febcf4c0b55e64220cf0e6b2e1f9844fc1ebe37eb10f455b4c49ff66bbf72",
+        "gitBlob": "4eccc5690b34dbba5fcc446061c4e63e873a1438"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_2026-12-11/checks/oracle.py",
+        "bounds"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 442,
+        "sha256": "ba43f8131560d5cb861910c143a23b265ee416838030daabf94336a9445504ab",
+        "gitBlob": "a97d4f5ef44b8cd93be486ac7042bad19904c8fe"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    }
+  ],
+  "outcomesPerExecution": {
+    "cases": 484,
+    "complete": 39,
+    "prepareFailures": 214,
+    "finalFailures": 231
+  },
+  "fields": 24,
+  "runsPerBuild": 2,
+  "observedDarwinOperations": false,
+  "leakDetection": false
+}
