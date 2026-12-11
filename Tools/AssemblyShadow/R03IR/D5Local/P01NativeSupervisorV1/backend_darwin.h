@@ -153,6 +153,8 @@ struct g1_backend {
     atomic_uint_fast64_t first_fault_ns;
     atomic_uint_fast64_t t0_ns;
     atomic_uint_fast64_t attempt_deadline_ns;
+    /* Independent of winning diagnostics and supplied final caps. */
+    atomic_uint_fast64_t earliest_fault_ns;
     atomic_uint_fast64_t cleanup_deadline_ns;
     atomic_uint_fast64_t kill_started_ns;
 };
@@ -191,6 +193,7 @@ int g1_backend_start(struct g1_backend *b, uint64_t t0_ns,
  * first_fault_ns is the permanent invalidity latch. Its winning writer then
  * release-publishes first_fault; NONE can briefly coexist with a nonzero time.
  * No observer waits for that publication. Returns true only for the winner.
+ * All proposals reduce TERM and final limits using original fault times.
  */
 bool g1_backend_fault(struct g1_backend *b,
                       enum g1_backend_fault reason, uint64_t now_ns);
@@ -200,11 +203,13 @@ bool g1_backend_fault(struct g1_backend *b,
  * zero leaves the previously set deadline unchanged. Supplied deadlines only
  * shorten the first-fault+10s ceiling. TERM lasts at most 5s; KILL plus wait/
  * final drain lasts at most 5s from the first KILL phase, never reset.
+ * phase_ns is the checked dispatch time for TERM or original checked phase
+ * start for KILL. Commands never read time. STOP needs no valid time.
  * STOP prohibits any subsequent new syscall action when next observed.
  */
 void g1_backend_command(struct g1_backend *b,
                          enum g1_backend_command command,
-                         uint64_t cleanup_deadline_ns);
+                         uint64_t cleanup_deadline_ns, uint64_t phase_ns);
 
 /* pthread entry. Exactly one worker; never cancel or join on a deadline. */
 void *g1_backend_worker(void *opaque);

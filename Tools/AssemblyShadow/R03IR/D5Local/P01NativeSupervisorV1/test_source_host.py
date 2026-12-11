@@ -58,8 +58,11 @@ INIT_FORBIDDEN = re.compile(
     r"orchestration_entry|store_entry|prepare_store|observe|retain_snapshot|"
     r"finish_process|initialize_signals|stop_and_exit|p01_(?!control_)\w+)")
 
-def check_init_symbols(symbols: str) -> None:
+def check_init_symbols(symbols: str, *, controller: bool = False) -> None:
     """Require the real initializer and abort code, but no native dependencies."""
+    required = INIT_BACKEND
+    if controller:
+        required = required | {"g1_backend_start", "g1_backend_command", "p01_store_cancel"}
     defined = set()
     for line in symbols.splitlines():
         fields = line.split()
@@ -71,12 +74,14 @@ def check_init_symbols(symbols: str) -> None:
             raise RuntimeError(f"unexpected initialization test import: {name}")
         if len(fields) == 3 and kind == "T":
             defined.add(name)
+            if controller and name == "p01_store_cancel":
+                continue
         # Check defined entries too, including compiler-generated clones.
         base = name.split(".", 1)[0]
-        if INIT_FORBIDDEN.fullmatch(base) or (base.startswith("g1_backend_") and base not in INIT_BACKEND):
+        if INIT_FORBIDDEN.fullmatch(base) or (base.startswith("g1_backend_") and base not in required):
             raise RuntimeError(f"production API remained in initialization test: {name}")
-    if INIT_BACKEND - defined:
-        raise RuntimeError(f"missing initialization test functions: {sorted(INIT_BACKEND - defined)}")
+    if required - defined:
+        raise RuntimeError(f"missing initialization test functions: {sorted(required - defined)}")
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -196,6 +201,34 @@ def main() -> int:
                 run(name, [executable], env=env)
 
             run_worker_sequence("worker_sequence", flags)
+            # Regenerate the exact running loop for every test invocation.
+            driver = (ROOT / "driver.c").read_bytes().splitlines(keepends=True)
+            entry, = [i for i, line in enumerate(driver)
+                      if line.startswith(b"_Noreturn void p01_driver_run(")]
+            begin, = [i for i, line in enumerate(driver) if i > entry and
+                      line == b"    for (polls = 0; polls < P01_DRIVER_POLLS; ++polls) {\n"]
+            end = driver.index(b"    }\n", begin + 1)
+            loop = b"".join(driver[begin:end + 1])
+            if b"process_exit_ready(" not in loop or b"stop_and_exit(d)" not in loop:
+                raise RuntimeError("incomplete controller loop")
+            (build / "controller_loop.inc").write_bytes(loop)
+
+            def run_controller(name: str, options: list[str],
+                               env: dict[str, str] | None = None) -> None:
+                executable = str(build / name)
+                run(name + "_compile", options + sections + declarations +
+                    ["-DP01_DRIVER_SOURCE_HOST_TEST", "-DF_FULLFSYNC=51", "-I", str(build),
+                     "controller_sequence_test.c", "control.c", "store.c", "-Wl,--gc-sections",
+                     "-Wl,--undefined=g1_backend_abort_setup", "-Wl,--undefined=g1_backend_clock_init",
+                     "-Wl,--undefined=g1_backend_start", "-Wl,--undefined=g1_backend_command",
+                     "-o", executable])
+                records[-1]["controllerLoop"] = {"firstLine": begin + 1, "lastLine": end + 1,
+                                                "sha256": hashlib.sha256(loop).hexdigest()}
+                symbols = run(name + "_symbols", ["nm", executable]).stdout.decode()
+                check_init_symbols(symbols, controller=True)
+                run(name, [executable], env=env)
+
+            run_controller("controller_sequence", flags)
             # Declaration-only checks are not compilation against a Darwin SDK.
             for source in ("main.c", "driver.c", "private_io.c", "store.c", "observer.c"):
                 run("declarations_" + source[:-2], flags + declarations + ["-DF_FULLFSYNC=51", "-Dst_mtimespec=st_mtim", "-Dst_ctimespec=st_ctim", "-fsyntax-only", source])
@@ -239,6 +272,7 @@ def main() -> int:
                     run("clock_sanitize_" + case, [str(build / "clock_sequence_asan"), case], env=sanit_env)
                 run_init_sequence("init_sequence_sanitize", sanitize + ["-O2"], sanit_env)
                 run_worker_sequence("worker_sequence_sanitize", sanitize + ["-O2"], sanit_env)
+                run_controller("controller_sequence_sanitize", sanitize + ["-O2"], sanit_env)
         passed = True
     finally:
         sources = {str(p.relative_to(ROOT)): {"bytes": p.stat().st_size, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}

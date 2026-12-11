@@ -5,7 +5,11 @@
 /* Real worker helpers with inert setup, descriptors and 1:1 time conversion.
  * No worker entry or process operations. Check the collected symbols before
  * execution. Each row models one owner after the successful transfer. */
+#define kill worker_record_signal
+#define kevent(...) worker_record_poll(__VA_ARGS__)
 #include "init_backend_test.c"
+#undef kevent
+#undef kill
 #include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -30,6 +34,29 @@ static int *const slots[] = {
 static const char *name;
 static unsigned cases, checks, failures, prior_failures, reads, stop_on;
 static uint64_t ticks[64];
+static unsigned signals, polls;
+static int selected;
+static long span;
+
+int worker_record_signal(pid_t target, int sig)
+{
+    CHECK(target == (b.result.setup_proved ? -FAKE_PID : FAKE_PID));
+    CHECK(sig == SIGTERM || sig == SIGKILL);
+    CHECK(!b.result.signals_closed && !b.result.reaped);
+    ++signals;
+    selected = sig;
+    return 0;
+}
+
+int worker_record_poll(int queue, const struct kevent *changes, int count,
+                       struct kevent *events, int n, const struct timespec *timeout)
+{
+    CHECK(queue == QUEUE_FD && !changes && !count && events && n == 8);
+    CHECK(timeout->tv_sec == 0 && timeout->tv_nsec >= 0);
+    ++polls;
+    span = timeout->tv_nsec;
+    return 0;
+}
 
 uint64_t init_test_clock(void)
 {
@@ -101,17 +128,22 @@ static void check_terminal(unsigned expected_reads, unsigned attempted, bool unc
     check_slots(attempted, uncertain, 0);
 }
 
-static void finish(enum g1_backend_fault reason, uint64_t fault)
+static void finish_case(enum g1_backend_fault reason, uint64_t fault, bool created)
 {
     CHECK(atomic_load(&b.first_fault) == (unsigned)reason);
     CHECK(atomic_load(&b.first_fault_ns) == fault);
-    CHECK(!atomic_load(&b.done) && !b.result.created);
+    CHECK(!atomic_load(&b.done) && b.result.created == created);
     printf("%s reads=%u closes=%u expired=%d uncertain=%d allClosed=%d "
            "finalNs=%" PRIu64 " faultNs=%" PRIu64 " reason=%u failures=%u\n",
            name, reads, init_test_closes(), b.result.cleanup_expired,
            b.result.close_uncertain, b.result.all_parent_pipes_closed,
            b.result.final_close_ns, (uint64_t)atomic_load(&b.first_fault_ns),
            atomic_load(&b.first_fault), failures - prior_failures);
+}
+
+static void finish(enum g1_backend_fault reason, uint64_t fault)
+{
+    finish_case(reason, fault, false);
 }
 
 static void normal_gates(void)
@@ -254,6 +286,128 @@ static void mixed_samples(void)
     finish(G1_BF_EXTERNAL, S(220));
 }
 
+/* Record only the real helpers' decisions for a modeled, unreaped child.
+ * Hold the clock constant through each action, including the return gate. */
+static void phase_setup(const char *label, uint64_t winner, uint64_t earlier,
+                        uint64_t now)
+{
+    setup(label, true, now);
+    signals = polls = 0;
+    selected = 0;
+    span = -1;
+    b.result.created = true;
+    b.result.child_pid = FAKE_PID;
+    state_advance(&b, G1_BS_CHILD_CREATED);
+    for (size_t i = 1; i < COUNT(ticks); ++i) ticks[i] = now;
+    ticks[0] = winner;
+    worker_fault_now(&w, G1_BF_CAPTURE);
+    if (earlier) {
+        CHECK(!g1_backend_fault(&b, G1_BF_EXTERNAL, earlier));
+        CHECK(!g1_backend_fault(&b, G1_BF_SETUP, winner));
+    }
+    uint64_t first = earlier ? earlier : (winner < S(500) ? winner : S(500));
+    CHECK(atomic_load(&b.earliest_fault_ns) == first);
+    CHECK(atomic_load(&b.cleanup_deadline_ns) == first + S(10));
+}
+
+static void phase_finish(uint64_t winner)
+{
+    CHECK(!b.result.reaped && !init_test_closes());
+    printf("%s signals=%u term=%d kill=%d polls=%u spanNs=%ld\n", name,
+           signals, b.result.term_attempted, b.result.kill_attempted, polls, span);
+    if (winner >= S(500)) finish_case(G1_BF_TIMEOUT, S(500), true);
+    else finish_case(G1_BF_CAPTURE, winner, true);
+}
+
+static void phase_boundaries(void)
+{
+    static const struct {
+        const char *label;
+        uint64_t winner, earlier, now;
+        int expected;
+    } tests[] = {
+        {"phase_single", S(225), 0, S(226), SIGTERM},
+        {"phase_before", S(224), S(220), S(225) - 1, SIGTERM},
+        {"phase_exact", S(225), S(220), S(225), SIGKILL},
+        {"phase_late", S(225), S(220), S(226), SIGKILL},
+        {"phase_final", S(225), S(220), S(230), 0},
+        {"phase_attempt_clamp", S(503), 0, S(505), SIGKILL}
+    };
+    for (size_t i = 0; i < COUNT(tests); ++i) {
+        phase_setup(tests[i].label, tests[i].winner, tests[i].earlier, tests[i].now);
+        cleanup_signals(&w);
+        cleanup_signals(&w); /* No duplicate on a second visit. */
+        CHECK(signals == (unsigned)(tests[i].expected != 0) && selected == tests[i].expected);
+        CHECK(b.result.term_attempted == (selected == SIGTERM));
+        CHECK(b.result.kill_attempted == (selected == SIGKILL));
+        CHECK(b.result.signals_closed == (selected == SIGKILL));
+        CHECK(b.result.cleanup_expired == !tests[i].expected);
+        CHECK(atomic_load(&b.kill_started_ns) == (selected == SIGKILL ? tests[i].now : 0));
+        if (tests[i].expected == SIGKILL) {
+            /* A KILL at 226 s must not move the original 230 s stop to 231 s. */
+            uint64_t end = tests[i].earlier ? tests[i].earlier + S(10) : S(510);
+            for (size_t j = reads; j < COUNT(ticks); ++j) ticks[j] = end;
+            poll_events(&w);
+            CHECK(!polls && w.stopped && b.result.cleanup_expired);
+        }
+        phase_finish(tests[i].winner);
+    }
+
+    phase_setup("phase_poll_competing", S(224), S(220), S(225) - 1);
+    b.result.setup_proved = true;
+    cleanup_signals(&w);
+    CHECK(signals == 1 && selected == SIGTERM);
+    poll_events(&w);
+    CHECK(polls == 1 && span == 1 && b.result.poll_calls == 1);
+    for (size_t i = reads; i < COUNT(ticks); ++i) ticks[i] = S(225);
+    poll_events(&w); /* Never sleep through a due escalation. */
+    CHECK(polls == 1 || (polls == 2 && !span));
+    cleanup_signals(&w);
+    CHECK(signals == 2 && selected == SIGKILL && b.result.signals_closed);
+    CHECK(atomic_load(&b.kill_started_ns) == S(225));
+    phase_finish(S(224));
+
+    phase_setup("phase_supplied_cap", S(224), 0, S(226) - 1);
+    atomic_min_nonzero(&b.cleanup_deadline_ns, S(226));
+    cleanup_signals(&w);
+    CHECK(signals == 1 && selected == SIGTERM); /* Final cap is not a fault. */
+    poll_events(&w);
+    CHECK(polls == 1 && span == 1);
+    phase_finish(S(224));
+
+    phase_setup("phase_pending_kill", S(220), 0, S(222));
+    /* KILL time is already visible before the command CAS. */
+    atomic_store(&b.kill_started_ns, S(221));
+    poll_events(&w);
+    CHECK(polls == 1 && !span);
+    cleanup_signals(&w);
+    CHECK(signals == 1 && selected == SIGKILL && b.result.signals_closed);
+    poll_events(&w);
+    CHECK(polls == 2 && span == (long)G1_EVENT_SLICE_NS);
+    phase_finish(S(220));
+
+    phase_setup("phase_origin_published", S(225), 0, S(230));
+    /* Model an earlier proposer preempted before reducing the final cap. */
+    atomic_store(&b.earliest_fault_ns, S(220));
+    cleanup_signals(&w);
+    CHECK(!signals && w.stopped && b.result.cleanup_expired);
+    phase_finish(S(225));
+
+    phase_setup("phase_early_kill", S(220), 0, S(222));
+    atomic_store(&b.kill_started_ns, S(221));
+    atomic_store(&b.command, G1_BC_KILL);
+    cleanup_signals(&w);
+    CHECK(signals == 1 && selected == SIGKILL && b.result.signals_closed);
+    CHECK(atomic_load(&b.kill_started_ns) == S(221));
+    for (size_t i = reads; i < COUNT(ticks); ++i) ticks[i] = S(226) - 1;
+    poll_events(&w);
+    CHECK(polls == 1 && span == 1);
+    for (size_t i = reads; i < COUNT(ticks); ++i) ticks[i] = S(226);
+    poll_events(&w);
+    CHECK(polls == 1 && w.stopped && b.result.cleanup_expired);
+    phase_finish(S(220));
+}
+
 /* Odd numbered reads precede a close. Even reads follow its return. The
  * unmodified script supplies valid in-budget ticks after every denial. */
 static void cleanup_closes(void)
@@ -356,6 +510,7 @@ int main(void)
     preclosed("preclosed_checked", S(223), true);
     preclosed("preclosed_rollback", S(221), false);
     preclosed("preclosed_expiry", S(230), false);
+    phase_boundaries();
     printf("worker: %u cases, %u checks, %u failures\n", cases, checks, failures);
     return failures ? 1 : 0;
 }

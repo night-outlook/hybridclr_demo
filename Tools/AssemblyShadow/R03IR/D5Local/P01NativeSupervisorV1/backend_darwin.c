@@ -129,39 +129,34 @@ g1_backend_fault(struct g1_backend *b, enum g1_backend_fault reason,
         now_ns = deadline;
         reason = G1_BF_TIMEOUT;
     }
-    if (!atomic_compare_exchange_strong_explicit(&b->first_fault_ns, &absent,
-            now_ns, memory_order_acq_rel, memory_order_acquire)) {
-        /* A later claimant may carry an earlier original fault. Keep the
-         * winning metadata but never let that race lengthen cleanup. */
-        if (now_ns < absent)
-            atomic_min_nonzero(&b->cleanup_deadline_ns,
-                               add_saturating(now_ns, G1_CLEANUP_NS));
-        return false;
-    }
-    atomic_store_explicit(&b->first_fault, (unsigned)reason, memory_order_release);
-    atomic_min_nonzero(&b->cleanup_deadline_ns,
-                       add_saturating(now_ns, G1_CLEANUP_NS));
-    return true;
+    bool won = atomic_compare_exchange_strong_explicit(&b->first_fault_ns,
+        &absent, now_ns, memory_order_acq_rel, memory_order_acquire);
+    if (won)
+        atomic_store_explicit(&b->first_fault, (unsigned)reason, memory_order_release);
+    /* Publish the common origin of both phases before reducing final.
+     * A supplied final cap alone never implies an earlier fault. */
+    atomic_min_nonzero(&b->earliest_fault_ns, now_ns);
+    atomic_min_nonzero(&b->cleanup_deadline_ns, add_saturating(now_ns, G1_CLEANUP_NS));
+    return won;
 }
 
 void
 g1_backend_command(struct g1_backend *b, enum g1_backend_command command,
-                   uint64_t cleanup_deadline_ns)
+                   uint64_t cleanup_deadline_ns, uint64_t phase_ns)
 {
     unsigned old;
-    uint64_t now;
-    uint_fast64_t absent = 0;
     if (command < G1_BC_RUN || command > G1_BC_STOP) return;
-    now = g1_backend_clock_ns();
-    if (command != G1_BC_RUN)
-        (void)g1_backend_fault(b, G1_BF_EXTERNAL, now);
+    if (command == G1_BC_TERM || command == G1_BC_KILL) {
+        if (!phase_ns || phase_ns == UINT64_MAX) command = G1_BC_STOP;
+        else (void)g1_backend_fault(b, G1_BF_EXTERNAL, phase_ns);
+    }
+    if (command == G1_BC_STOP &&
+        !atomic_load_explicit(&b->first_fault_ns, memory_order_acquire))
+        (void)g1_backend_fault(b, G1_BF_EXTERNAL, 1);
     atomic_min_nonzero(&b->cleanup_deadline_ns, cleanup_deadline_ns);
     old = atomic_load_explicit(&b->command, memory_order_acquire);
-    if (command == G1_BC_KILL && old < G1_BC_STOP) {
-        if (now == 0) now = 1;
-        (void)atomic_compare_exchange_strong_explicit(&b->kill_started_ns,
-            &absent, now, memory_order_release, memory_order_relaxed);
-    }
+    if (command == G1_BC_KILL && old < G1_BC_STOP)
+        atomic_min_nonzero(&b->kill_started_ns, phase_ns);
     while (old < (unsigned)command &&
            !atomic_compare_exchange_strong_explicit(&b->command, &old,
                (unsigned)command, memory_order_acq_rel, memory_order_acquire)) {
@@ -284,10 +279,12 @@ g1_backend_init(struct g1_backend *b,
     atomic_init(&b->first_fault_ns, 0);
     atomic_init(&b->t0_ns, 0);
     atomic_init(&b->attempt_deadline_ns, 0);
+    atomic_init(&b->earliest_fault_ns, 0);
     atomic_init(&b->cleanup_deadline_ns, 0);
     atomic_init(&b->kill_started_ns, 0);
     if (!atomic_is_lock_free(&b->start) || !atomic_is_lock_free(&b->done) ||
         !atomic_is_lock_free(&b->command) ||
+        !atomic_is_lock_free(&b->earliest_fault_ns) ||
         !atomic_is_lock_free(&b->first_fault_ns)) return ENOTSUP;
     if (config->path == NULL ||
         config->argv == NULL || config->argv[0] == NULL ||
@@ -430,6 +427,7 @@ struct worker_context {
     bool stopped;
     uint64_t last_ns;
     uint64_t limit_ns;
+    uint64_t term_end_ns;
     uint8_t report_bytes[sizeof(struct child_report) * 2u + 1u];
     size_t report_have;
     size_t reports_parsed;
@@ -458,6 +456,18 @@ worker_read_time(struct worker_context *w)
     return now;
 }
 
+/* The winner may still be publishing. Always include its time and the
+ * original armed cutoff. A supplied final cap is not a fault timestamp. */
+static uint64_t
+term_end(const struct g1_backend *b, uint64_t fault)
+{
+    uint64_t attempt = atomic_load_explicit(&b->attempt_deadline_ns, memory_order_acquire);
+    uint64_t earliest = atomic_load_explicit(&b->earliest_fault_ns, memory_order_acquire);
+    if (earliest) fault = minimum(fault, earliest);
+    if (attempt) fault = minimum(fault, attempt);
+    return add_saturating(fault, G1_TERM_NS);
+}
+
 /* Recheck current limits without taking a second sample. An attempt timeout
  * allows only bounded cleanup. Observed cleanup expiry is terminal even if
  * a later operation would have received an earlier time. */
@@ -480,9 +490,10 @@ worker_limits(struct worker_context *w)
     }
     if (fault) {
         state_advance(b, G1_BS_CLEANUP);
-        if (end) fault = minimum(fault, end);
-        end = add_saturating(fault, G1_CLEANUP_NS);
         supplied = atomic_load_explicit(&b->cleanup_deadline_ns, memory_order_acquire);
+        /* Cover a phase publication whose final reduction is still pending. */
+        w->term_end_ns = term_end(b, fault);
+        end = add_saturating(w->term_end_ns, G1_CLEANUP_NS - G1_TERM_NS);
         if (supplied) end = minimum(end, supplied);
         kill_started = atomic_load_explicit(&b->kill_started_ns, memory_order_acquire);
         if (kill_started) end = minimum(end, add_saturating(kill_started, G1_TERM_NS));
@@ -790,7 +801,6 @@ cleanup_signals(struct worker_context *w)
     unsigned command;
     int signal_number, result, signal_error;
     pid_t target;
-    uint_fast64_t absent = 0;
     if (b->result.signals_closed || !b->result.created || b->result.reaped ||
         !action_allowed(w, &now)) return;
     fault = atomic_load_explicit(&b->first_fault_ns, memory_order_acquire);
@@ -800,9 +810,10 @@ cleanup_signals(struct worker_context *w)
         w->stopped = true;
         return;
     }
-    if (command >= G1_BC_KILL || now >= add_saturating(fault, G1_TERM_NS)) {
-        (void)atomic_compare_exchange_strong_explicit(&b->kill_started_ns,
-            &absent, now, memory_order_release, memory_order_relaxed);
+    if (!worker_limits(w)) return;
+    if (command >= G1_BC_KILL || now >= w->term_end_ns ||
+        atomic_load_explicit(&b->kill_started_ns, memory_order_acquire)) {
+        atomic_min_nonzero(&b->kill_started_ns, now);
         if (!action_allowed(w, &now)) return;
         if (b->result.kill_attempted) {
             b->result.signals_closed = true;
@@ -883,17 +894,20 @@ poll_events(struct worker_context *w)
     struct g1_backend *b = w->b;
     struct kevent events[8];
     struct timespec timeout;
-    uint64_t now, end, fault, span;
+    uint64_t now, end, span;
     int n, i;
     if (!action_allowed(w, &now) ||
         !reserve_call(w, &b->result.poll_calls, G1_POLL_CALL_CAP, true)) return;
     /* The reservation rechecked the limit and took no extra tick on success. */
     end = w->limit_ns;
-    fault = atomic_load_explicit(&b->first_fault_ns, memory_order_acquire);
-    if (fault && !atomic_load_explicit(&b->kill_started_ns, memory_order_acquire) &&
-        now < add_saturating(fault, G1_TERM_NS))
-        end = minimum(end, add_saturating(fault, G1_TERM_NS));
-    span = minimum(end - now, G1_EVENT_SLICE_NS);
+    if (w->term_end_ns && !b->result.signals_closed) {
+        if (atomic_load_explicit(&b->kill_started_ns, memory_order_acquire))
+            end = now;
+        else end = minimum(end, w->term_end_ns);
+    }
+    /* When TERM elapses after signal selection, poll without blocking.
+     * Once signal authority closes only the final cap applies. */
+    span = now >= end ? 0 : minimum(end - now, G1_EVENT_SLICE_NS);
     timeout.tv_sec = 0;
     timeout.tv_nsec = (long)span;
     n = kevent(b->kq, NULL, 0, events, 8, &timeout);

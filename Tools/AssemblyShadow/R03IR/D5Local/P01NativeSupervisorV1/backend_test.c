@@ -43,6 +43,7 @@ static void initialize(struct g1_backend *b)
     atomic_init(&b->first_fault_ns, 0);
     atomic_init(&b->t0_ns, 0);
     atomic_init(&b->attempt_deadline_ns, 0);
+    atomic_init(&b->earliest_fault_ns, 0);
     atomic_init(&b->cleanup_deadline_ns, 0);
     atomic_init(&b->kill_started_ns, 0);
 }
@@ -98,18 +99,18 @@ int main(void)
     assert(g1_backend_start(&b, 100, 100 + 300 * billion) == 0);
     assert(g1_backend_fault(&b, G1_BF_CAPTURE, 250));
     fake_ticks = 300;
-    g1_backend_command(&b, G1_BC_TERM, 1000);
+    g1_backend_command(&b, G1_BC_TERM, 1000, fake_ticks);
     assert(atomic_load(&b.cleanup_deadline_ns) == 1000);
     assert(atomic_load(&b.command) == G1_BC_TERM);
-    g1_backend_command(&b, G1_BC_KILL, 2000);
+    g1_backend_command(&b, G1_BC_KILL, 2000, fake_ticks);
     assert(atomic_load(&b.kill_started_ns) == 300);
     assert(atomic_load(&b.cleanup_deadline_ns) == 1000);
     fake_ticks = 400;
-    g1_backend_command(&b, G1_BC_KILL, 3000);
+    g1_backend_command(&b, G1_BC_KILL, 3000, fake_ticks);
     assert(atomic_load(&b.kill_started_ns) == 300);
     assert(atomic_load(&b.cleanup_deadline_ns) == 1000);
-    g1_backend_command(&b, G1_BC_STOP, 900);
-    g1_backend_command(&b, G1_BC_RUN, 0);
+    g1_backend_command(&b, G1_BC_STOP, 900, 0);
+    g1_backend_command(&b, G1_BC_RUN, 0, 0);
     assert(atomic_load(&b.command) == G1_BC_STOP);
     assert(atomic_load(&b.cleanup_deadline_ns) == 900);
     assert(atomic_load(&b.first_fault_ns) == 250);
@@ -132,6 +133,8 @@ int main(void)
     assert(atomic_load(&b.first_fault_ns) == (a.won ? 20u : 21u));
     assert(atomic_load(&b.first_fault) ==
            (unsigned)(a.won ? G1_BF_CAPTURE : G1_BF_INPUT));
+    assert(atomic_load(&b.earliest_fault_ns) == 20);
+    assert(atomic_load(&b.cleanup_deadline_ns) == 20 + 10 * billion);
     puts("PASS: 5 bounded pure backend families; no process/API qualification");
     return 0;
 }

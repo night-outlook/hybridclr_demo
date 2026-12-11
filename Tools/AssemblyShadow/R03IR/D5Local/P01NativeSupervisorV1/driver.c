@@ -206,6 +206,16 @@ static void controller_fault(struct driver *d, enum p01_fault reason,
         (void)g1_backend_fault(&d->backend, G1_BF_EXTERNAL, when);
 }
 
+/* Merge the timing origin, even when the diagnostic winner was later.
+ * Its timestamp is sufficient while the winner is still publishing. */
+static uint64_t backend_fault_time(const struct g1_backend *b)
+{
+    uint64_t first = atomic_load_explicit(&b->first_fault_ns, memory_order_acquire);
+    if (!first) return 0;
+    uint64_t earliest = atomic_load_explicit(&b->earliest_fault_ns, memory_order_acquire);
+    return earliest ? lesser(first, earliest) : first;
+}
+
 static enum p01_fault fault_reason(const struct driver *d, uint64_t when)
 {
     if (atomic_load_explicit(&d->controller_fault_ns, memory_order_acquire) == when)
@@ -741,7 +751,7 @@ static void finish_process(struct driver *d, bool have_backend)
     uint64_t fault, kill;
     if (have_backend) {
         const struct g1_backend_result *r = &d->backend.result;
-        fault = atomic_load_explicit(&d->backend.first_fault_ns, memory_order_acquire);
+        fault = backend_fault_time(&d->backend);
         if (fault) min_nonzero(&d->shared_first_fault_ns, fault);
         kill = atomic_load_explicit(&d->backend.kill_started_ns, memory_order_acquire);
         if (kill) min_nonzero(&d->kill_started_ns, kill);
@@ -985,7 +995,7 @@ static void process_attempt(struct driver *d)
     }
     for (polls = 0; polls < P01_DRIVER_POLLS; ++polls) {
         if (atomic_load_explicit(&d->backend.done, memory_order_acquire)) break;
-        fault = atomic_load_explicit(&d->backend.first_fault_ns, memory_order_acquire);
+        fault = backend_fault_time(&d->backend);
         if (fault) min_nonzero(&d->shared_first_fault_ns, fault);
         if (worker_guard(d, 1)) return;
         (void)nanosleep(&idle_delay, NULL);
@@ -1068,12 +1078,17 @@ static void initialize_atomics(struct driver *d)
 #undef A
 }
 
-static _Noreturn void stop_and_exit(struct driver *d)
+static void publish_stop(struct driver *d)
 {
     atomic_store_explicit(&d->stop, 1, memory_order_release);
     if (atomic_load_explicit(&d->backend_initialized, memory_order_acquire))
-        g1_backend_command(&d->backend, G1_BC_STOP, 0);
+        g1_backend_command(&d->backend, G1_BC_STOP, 0, 0);
     p01_store_cancel(&d->store);
+}
+
+static _Noreturn void stop_and_exit(struct driver *d)
+{
+    publish_stop(d);
     _Exit(70);
 }
 
@@ -1082,6 +1097,37 @@ static bool cleanup_expired(const struct driver *d, uint64_t now)
     uint64_t fault = atomic_load_explicit(&d->shared_first_fault_ns,
                                           memory_order_acquire);
     return fault && now >= cleanup_deadline(d, fault);
+}
+
+/* The main thread owns one watermark from bootstrap through exit. Update
+ * it even when an arm is abandoned or a dispatch must change phase. The
+ * original cutoff used for attribution never replaces the observed time.
+ * A zero result always goes straight to STOP/cancel, without another read. */
+static uint64_t controller_sample(struct driver *d, uint64_t *last)
+{
+    uint64_t now = g1_backend_clock_ns();
+    uint64_t cutoff, fault, kill, limit;
+    if (!now || now == UINT64_MAX || now < *last) {
+        controller_fault(d, P01_FAULT_CLOCK, *last);
+        return 0;
+    }
+    *last = now;
+    if (atomic_load_explicit(&interrupted, memory_order_relaxed))
+        controller_fault(d, P01_FAULT_INTERRUPTED, now);
+    cutoff = active_deadline(d);
+    if (now >= cutoff) controller_fault(d, deadline_reason(d), cutoff);
+    if (atomic_load_explicit(&d->backend_initialized, memory_order_acquire)) {
+        const struct g1_backend *b = &d->backend;
+        limit = atomic_load_explicit(&b->cleanup_deadline_ns, memory_order_acquire);
+        fault = backend_fault_time(b);
+        if (fault) min_nonzero(&d->shared_first_fault_ns, lesser(fault, cutoff));
+        kill = atomic_load_explicit(&b->kill_started_ns, memory_order_acquire);
+        if (kill) min_nonzero(&d->kill_started_ns, kill);
+        if ((limit && now >= limit) ||
+            atomic_load_explicit(&b->command, memory_order_acquire) == G1_BC_STOP)
+            return 0;
+    }
+    return cleanup_expired(d, now) ? 0 : now;
 }
 
 /* Pure integration of immutable worker publications into the controller. */
@@ -1165,7 +1211,10 @@ _Noreturn void p01_driver_run(unsigned mode, const char *request_sha256,
     if (pthread_create(&orchestration_thread, NULL, orchestration_entry, d)) _Exit(70);
     if (sigemptyset(&empty) || pthread_sigmask(SIG_SETMASK, &empty, NULL)) _Exit(70);
     now = g1_backend_clock_ns();
-    if (p01_control_init(&control, now, 120)) _Exit(70);
+    if (p01_control_init(&control, now, 120)) {
+        controller_fault(d, P01_FAULT_CLOCK, 1);
+        stop_and_exit(d);
+    }
     atomic_store_explicit(&d->setup_start_ns, now, memory_order_relaxed);
     atomic_store_explicit(&d->setup_end_ns, control.setup_end_ns, memory_order_release);
     atomic_store_explicit(&d->boot, 1, memory_order_release);
@@ -1174,32 +1223,15 @@ _Noreturn void p01_driver_run(unsigned mode, const char *request_sha256,
     /* Running controller: fixed arithmetic, atomics, clock and nanosleep only. */
     for (polls = 0; polls < P01_DRIVER_POLLS; ++polls) {
         unsigned actions;
-        now = g1_backend_clock_ns();
-        if (!now || now == UINT64_MAX || now < last) {
-            controller_fault(d, P01_FAULT_CLOCK, last);
-            stop_and_exit(d);
-        }
-        last = now;
-        if (atomic_load_explicit(&interrupted, memory_order_relaxed))
-            controller_fault(d, P01_FAULT_INTERRUPTED, now);
-        cutoff = active_deadline(d);
-        if (now >= cutoff) controller_fault(d, deadline_reason(d), cutoff);
-        if (atomic_load_explicit(&d->backend_initialized, memory_order_acquire)) {
-            backend_fault = atomic_load_explicit(&d->backend.first_fault_ns,
-                                                  memory_order_acquire);
-            if (backend_fault) min_nonzero(&d->shared_first_fault_ns, backend_fault);
-            kill = atomic_load_explicit(&d->backend.kill_started_ns, memory_order_acquire);
-            if (kill) min_nonzero(&d->kill_started_ns, kill);
-        }
+        now = controller_sample(d, &last);
+        if (!now) stop_and_exit(d);
         fault = atomic_load_explicit(&d->shared_first_fault_ns, memory_order_acquire);
-        /* COMPLETE in the pure reducer cannot immunize a later live fault. */
-        if (cleanup_expired(d, now)) stop_and_exit(d);
-
         if (mode == P01_MODE_OBSERVE &&
             atomic_load_explicit(&d->observe_go, memory_order_acquire)) {
             if (fault && now >= cleanup_deadline(d, fault)) stop_and_exit(d);
             if (atomic_load_explicit(&d->orchestration_done, memory_order_acquire)) {
-                uint64_t fresh = g1_backend_clock_ns();
+                uint64_t fresh = controller_sample(d, &last);
+                if (!fresh) stop_and_exit(d);
                 if (observation_exit_ready(d, now, fresh)) _Exit(0);
                 stop_and_exit(d);
             }
@@ -1216,72 +1248,71 @@ _Noreturn void p01_driver_run(unsigned mode, const char *request_sha256,
         if (control.first_fault_ns)
             min_nonzero(&d->shared_first_fault_ns, control.first_fault_ns);
         if (actions & P01_ACTION_STOP) stop_and_exit(d);
-        if (actions & P01_ACTION_KILL) {
+        if (actions & P01_ACTION_KILL)
             min_nonzero(&d->kill_started_ns, control.kill_ns);
-            if (atomic_load_explicit(&d->backend_initialized, memory_order_acquire))
-                g1_backend_command(&d->backend, G1_BC_KILL, control.cleanup_end_ns);
-        } else if (actions & P01_ACTION_TERM) {
-            if (atomic_load_explicit(&d->backend_initialized, memory_order_acquire))
-                g1_backend_command(&d->backend, G1_BC_TERM, control.cleanup_end_ns);
+        if ((actions & (P01_ACTION_TERM | P01_ACTION_KILL)) &&
+            atomic_load_explicit(&d->backend_initialized, memory_order_acquire)) {
+            /* A delayed TERM can already be KILL or STOP. Import a fault
+             * that raced the sample, including a pre-initialization fault. */
+            now = controller_sample(d, &last);
+            if (!now) stop_and_exit(d);
+            backend_fault = atomic_load_explicit(&d->shared_first_fault_ns,
+                                                  memory_order_acquire);
+            p01_control_fault(&control, fault_reason(d, backend_fault), backend_fault);
+            kill = atomic_load_explicit(&d->kill_started_ns, memory_order_acquire);
+            if (kill) p01_control_kill_started(&control, kill);
+            if (p01_control_tick(&control, now) & P01_ACTION_STOP) stop_and_exit(d);
+            (void)g1_backend_fault(&d->backend, G1_BF_EXTERNAL, control.first_fault_ns);
+            if (control.kill_issued) {
+                min_nonzero(&d->kill_started_ns, control.kill_ns);
+                g1_backend_command(&d->backend, G1_BC_KILL, control.cleanup_end_ns,
+                                   control.kill_ns);
+            } else {
+                g1_backend_command(&d->backend, G1_BC_TERM, control.cleanup_end_ns, now);
+            }
         }
 
         if (control.phase == P01_SETUP && !control.first_fault_ns &&
-            !atomic_load_explicit(&d->shared_first_fault_ns, memory_order_acquire)) {
-            if (mode == P01_MODE_OBSERVE &&
-                atomic_load_explicit(&d->observe_ready, memory_order_acquire)) {
-                uint64_t arm = g1_backend_clock_ns();
+            !atomic_load_explicit(&d->shared_first_fault_ns, memory_order_acquire) &&
+            (mode == P01_MODE_OBSERVE
+                ? atomic_load_explicit(&d->observe_ready, memory_order_acquire)
+                : atomic_load_explicit(&d->launch_ready, memory_order_acquire))) {
+            now = controller_sample(d, &last);
+            if (!now) stop_and_exit(d);
+            fault = atomic_load_explicit(&d->shared_first_fault_ns, memory_order_acquire);
+            if (fault) {
+                if (now >= cleanup_deadline(d, fault)) stop_and_exit(d);
+                continue;
+            }
+            if (mode == P01_MODE_OBSERVE) {
                 uint64_t duration = atomic_load_explicit(&d->observe_total_ns,
                                                         memory_order_relaxed);
-                cutoff = atomic_load_explicit(&d->setup_end_ns, memory_order_acquire);
-                if (!arm || arm < now) {
-                    controller_fault(d, P01_FAULT_CLOCK, now);
-                    continue;
-                }
-                if (arm >= cutoff) {
-                    controller_fault(d, P01_FAULT_SETUP, cutoff);
-                    continue;
-                }
-                if (atomic_load_explicit(&d->shared_first_fault_ns,
-                                          memory_order_acquire)) continue;
-                now = arm;
-                last = arm;
-                atomic_store_explicit(&d->observe_start_ns, arm, memory_order_relaxed);
-                atomic_store_explicit(&d->observe_end_ns, add(arm, duration),
+                atomic_store_explicit(&d->observe_start_ns, now, memory_order_relaxed);
+                atomic_store_explicit(&d->observe_end_ns, add(now, duration),
                                       memory_order_relaxed);
                 atomic_store_explicit(&d->observe_go, 1, memory_order_release);
                 continue; /* Even an immediately completed observation uses its own branch. */
-            } else if (mode != P01_MODE_OBSERVE &&
-                atomic_load_explicit(&d->launch_ready, memory_order_acquire)) {
-                uint64_t arm = g1_backend_clock_ns();
-                cutoff = atomic_load_explicit(&d->setup_end_ns, memory_order_acquire);
-                if (!arm || arm < now) {
+            }
+            if (p01_control_submit(&control, now,
+                    atomic_load_explicit(&d->prepared, memory_order_acquire) != 0)) {
+                if (control.phase == P01_INVALID) {
                     controller_fault(d, P01_FAULT_CLOCK, now);
-                    continue;
+                    stop_and_exit(d);
                 }
-                if (arm >= cutoff) {
-                    controller_fault(d, P01_FAULT_SETUP, cutoff);
-                    continue;
-                }
-                if (atomic_load_explicit(&d->shared_first_fault_ns,
-                                          memory_order_acquire)) continue;
-                now = arm;
-                last = arm;
-                if (p01_control_submit(&control, arm,
-                        atomic_load_explicit(&d->prepared, memory_order_acquire) != 0)) {
-                    controller_fault(d, P01_FAULT_PROTOCOL, arm);
-                } else {
-                    atomic_store_explicit(&d->attempt_t0_ns, arm, memory_order_relaxed);
-                    atomic_store_explicit(&d->attempt_end_ns, control.attempt_end_ns,
-                                          memory_order_relaxed);
-                    atomic_store_explicit(&d->attempt_armed, 1, memory_order_release);
-                    if (g1_backend_start(&d->backend, arm, control.attempt_end_ns))
-                        controller_fault(d, P01_FAULT_PROTOCOL, arm);
-                }
+                controller_fault(d, P01_FAULT_PROTOCOL, now);
+            } else {
+                atomic_store_explicit(&d->attempt_t0_ns, now, memory_order_relaxed);
+                atomic_store_explicit(&d->attempt_end_ns, control.attempt_end_ns,
+                                      memory_order_relaxed);
+                atomic_store_explicit(&d->attempt_armed, 1, memory_order_release);
+                if (g1_backend_start(&d->backend, now, control.attempt_end_ns))
+                    controller_fault(d, P01_FAULT_PROTOCOL, now);
             }
         }
         note_completion(d, &control, &process_noted, now);
         if (atomic_load_explicit(&d->orchestration_done, memory_order_acquire)) {
-            uint64_t fresh = g1_backend_clock_ns();
+            uint64_t fresh = controller_sample(d, &last);
+            if (!fresh) stop_and_exit(d);
             /* Re-read publications after done: completion may race this loop. */
             note_completion(d, &control, &process_noted, fresh);
             if (process_exit_ready(d, &control, now, fresh)) _Exit(0);
@@ -1289,6 +1320,6 @@ _Noreturn void p01_driver_run(unsigned mode, const char *request_sha256,
         }
         (void)nanosleep(&idle_delay, NULL);
     }
-    controller_fault(d, P01_FAULT_PROTOCOL, g1_backend_clock_ns());
+    controller_fault(d, P01_FAULT_PROTOCOL, last);
     stop_and_exit(d);
 }

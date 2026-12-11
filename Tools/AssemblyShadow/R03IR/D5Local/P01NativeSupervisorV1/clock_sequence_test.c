@@ -156,6 +156,7 @@ static void initialize(const struct clock_case *test)
     atomic_init(&probe.backend.done, true);
     atomic_init(&probe.backend.first_fault, G1_BF_NONE);
     atomic_init(&probe.backend.first_fault_ns, 0);
+    atomic_init(&probe.backend.earliest_fault_ns, 0);
     atomic_init(&probe.backend.kill_started_ns, 0);
     atomic_init(&interrupted, 0);
     probe.mode = probe.request.mode = P01_MODE_QUALIFY;

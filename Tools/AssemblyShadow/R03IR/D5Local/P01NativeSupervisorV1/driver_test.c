@@ -42,6 +42,7 @@ static void reset(unsigned mode)
     initialize_atomics(&test_driver);
     atomic_init(&test_driver.backend.done, false);
     atomic_init(&test_driver.backend.first_fault_ns, 0);
+    atomic_init(&test_driver.backend.earliest_fault_ns, 0);
     atomic_init(&test_driver.backend.first_fault, G1_BF_NONE);
     atomic_init(&test_driver.backend.kill_started_ns, 0);
     atomic_init(&interrupted, 0);
