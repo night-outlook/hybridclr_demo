@@ -1,3 +1,17 @@
+# Outer witness R01 · independent review requested
+
+**D5B-P01-OUTER-WITNESS-R01** · 2026-12-11 · Web reference source only
+
+After [README](../README.md), read the [PE-02 acceptance](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_OUTER_WITNESS_R01_2026-12-11/PE02_ACCEPTANCE.md), [format](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_OUTER_WITNESS_R01_2026-12-11/FORMAT.md), [state](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_OUTER_WITNESS_R01_2026-12-11/STATE.json) and [independent review request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_OUTER_WITNESS_R01_2026-12-11/INDEPENDENT_REVIEW_REQUEST.md). Primary accepted PassPE02CompatibilitySourceOnly from `f4f1da3ca3334f80d6d19ee4d5b9ff616b00a19d`. No corrections are required. The new in-memory codec describes a proposed external parent snapshot. Every record stays Unadjudicated and EvidenceOnly. Actual parent identity, live timing and final persistence remain unresolved.
+
+**Local Validation has no assignment.** No Local setup, commands, synchronization, edits, validation, evidence collection or publication. No provider contact or private inspection. The [Web replay](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_OUTER_WITNESS_R01_2026-12-11/REPLAY.md) is confined to inert reference data. No native build, supervisor or reader run.
+
+See [repository identities and paths](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_OUTER_WITNESS_R01_2026-12-11/REMOTE_STATE.json) and the [publication contract](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_OUTER_WITNESS_R01_2026-12-11/PUBLICATION_CONTRACT.json). All four branches are `codex/assembly-shadow-r01b-h1`. Use the externally verified containing publication H for `night-outlook/hybridclr_demo`, sole parent P `baf256cb84de0afc8206cc67eedbbc0a678a05c8`. The other three heads are unchanged. No operational package, source, build or launch pins changed. Return the independent verdict to Primary and stop.
+
+**Operational G2 remains blocked.** All earlier passes stand. BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. No trust root adopted. All 25 actual RA/CQ rows and F01–F13 remain open. PE-02 independently required. No Local assignment or Mac operation. Earlier assignments below are historical.
+
+---
+
 # PE-02 compatibility R01 · independent review requested
 
 **D5B-P01-PE02-COMPATIBILITY-R01** · 2026-12-11 · Web source-only
