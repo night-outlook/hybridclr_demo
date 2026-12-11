@@ -1,0 +1,268 @@
+{
+  "sourceCommit": "4e5d17ed0f33940a6ed84bc15326a53e4e783134",
+  "sourceTree": "2a0b18aa24172adfb84da1f6a5487f89c7cecbcd",
+  "probe": {
+    "bytes": 6971,
+    "sha256": "6beff41696b83c1bc1d9a15d1d301290497104178e5c9be878abf9af7fc32183",
+    "gitBlob": "8801057ad06fe6a6314d129e902f5a082022fd3f"
+  },
+  "symbolGate": "P test_source_host.py check_init_symbols on complete decoded nm output before each run, with two extra required exports g1_backend_command and g1_backend_start for this probe only",
+  "records": [
+    {
+      "name": "normal_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DP01_DRIVER_SOURCE_HOST_TEST",
+        "-D__APPLE__",
+        "-DF_SETNOSIGPIPE=73",
+        "-Itest_support/darwin_declarations",
+        "-I.",
+        "/workspace/scratch/89d7e731a365/output/baseline_r04/supplement/deadline_gate.c",
+        "-Wl,--gc-sections",
+        "-Wl,--undefined=g1_backend_abort_setup",
+        "control.c",
+        "-Wl,--undefined=g1_backend_clock_init",
+        "-Wl,--undefined=g1_backend_command",
+        "-Wl,--undefined=g1_backend_start",
+        "-o",
+        "/tmp/p01-g1-probes-56nhf3kr/deadline_gate_normal"
+      ],
+      "cwd": "/workspace/scratch/89d7e731a365/R04/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "environmentOverrides": {},
+      "actualExit": 0,
+      "expectedExit": 0,
+      "timeoutSeconds": 45,
+      "elapsedNanoseconds": 877469229,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "file": "normal_compile.stdout.txt"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "file": "normal_compile.stderr.txt"
+      }
+    },
+    {
+      "name": "normal_symbols",
+      "argv": [
+        "nm",
+        "/tmp/p01-g1-probes-56nhf3kr/deadline_gate_normal"
+      ],
+      "cwd": "/workspace/scratch/89d7e731a365/R04/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "environmentOverrides": {},
+      "actualExit": 0,
+      "expectedExit": 0,
+      "timeoutSeconds": 45,
+      "elapsedNanoseconds": 2710102,
+      "stdout": {
+        "bytes": 4131,
+        "sha256": "d4b4b8f68a2ea209d246e8d6b7371054b471091ab984718bf9460b414240ef4b",
+        "gitBlob": "d208c22f6f4d0b8190858996ba7da269338e2a30",
+        "file": "normal_symbols.stdout.txt"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "file": "normal_symbols.stderr.txt"
+      },
+      "symbolGatePassed": true
+    },
+    {
+      "name": "normal_run",
+      "argv": [
+        "/tmp/p01-g1-probes-56nhf3kr/deadline_gate_normal"
+      ],
+      "cwd": "/workspace/scratch/89d7e731a365/R04/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "environmentOverrides": {},
+      "actualExit": 1,
+      "expectedExit": 0,
+      "timeoutSeconds": 45,
+      "elapsedNanoseconds": 3225818,
+      "stdout": {
+        "bytes": 2853,
+        "sha256": "ea21cd2395d9e45389bff4bda40c14a7867d6f9f5c34587a25d91fb05f08e761",
+        "gitBlob": "cbc6a371e6cc593e8234044db2dbf3f42a98d22b",
+        "file": "normal_run.stdout.txt"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "file": "normal_run.stderr.txt"
+      },
+      "casesExpected": 18,
+      "failedCases": [
+        "at_boundary",
+        "after_boundary",
+        "competing_poll",
+        "arm_expiry",
+        "arm_regression",
+        "arm_unavailable",
+        "command_expiry",
+        "command_regression",
+        "command_unavailable"
+      ],
+      "passed": false
+    },
+    {
+      "name": "sanitized_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DP01_DRIVER_SOURCE_HOST_TEST",
+        "-D__APPLE__",
+        "-DF_SETNOSIGPIPE=73",
+        "-Itest_support/darwin_declarations",
+        "-I.",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "/workspace/scratch/89d7e731a365/output/baseline_r04/supplement/deadline_gate.c",
+        "-Wl,--gc-sections",
+        "-Wl,--undefined=g1_backend_abort_setup",
+        "control.c",
+        "-Wl,--undefined=g1_backend_clock_init",
+        "-Wl,--undefined=g1_backend_command",
+        "-Wl,--undefined=g1_backend_start",
+        "-o",
+        "/tmp/p01-g1-probes-56nhf3kr/deadline_gate_sanitized"
+      ],
+      "cwd": "/workspace/scratch/89d7e731a365/R04/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "environmentOverrides": {},
+      "actualExit": 0,
+      "expectedExit": 0,
+      "timeoutSeconds": 45,
+      "elapsedNanoseconds": 1979825880,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "file": "sanitized_compile.stdout.txt"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "file": "sanitized_compile.stderr.txt"
+      }
+    },
+    {
+      "name": "sanitized_symbols",
+      "argv": [
+        "nm",
+        "/tmp/p01-g1-probes-56nhf3kr/deadline_gate_sanitized"
+      ],
+      "cwd": "/workspace/scratch/89d7e731a365/R04/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "environmentOverrides": {},
+      "actualExit": 0,
+      "expectedExit": 0,
+      "timeoutSeconds": 45,
+      "elapsedNanoseconds": 5964779,
+      "stdout": {
+        "bytes": 6101,
+        "sha256": "5cb1d71068c3ea3c1a0c4886a4e26ba5f4a5675f3d807db6c10692a139cd6f59",
+        "gitBlob": "b63382b8fec918df59f713e910f4f3537ae49860",
+        "file": "sanitized_symbols.stdout.txt"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "file": "sanitized_symbols.stderr.txt"
+      },
+      "symbolGatePassed": true
+    },
+    {
+      "name": "sanitized_run",
+      "argv": [
+        "/tmp/p01-g1-probes-56nhf3kr/deadline_gate_sanitized"
+      ],
+      "cwd": "/workspace/scratch/89d7e731a365/R04/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "environmentOverrides": {
+        "ASAN_OPTIONS": "detect_leaks=0",
+        "UBSAN_OPTIONS": "halt_on_error=1"
+      },
+      "actualExit": 1,
+      "expectedExit": 0,
+      "timeoutSeconds": 45,
+      "elapsedNanoseconds": 9158598,
+      "stdout": {
+        "bytes": 2853,
+        "sha256": "ea21cd2395d9e45389bff4bda40c14a7867d6f9f5c34587a25d91fb05f08e761",
+        "gitBlob": "cbc6a371e6cc593e8234044db2dbf3f42a98d22b",
+        "file": "sanitized_run.stdout.txt"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "file": "sanitized_run.stderr.txt"
+      },
+      "casesExpected": 18,
+      "failedCases": [
+        "at_boundary",
+        "after_boundary",
+        "competing_poll",
+        "arm_expiry",
+        "arm_regression",
+        "arm_unavailable",
+        "command_expiry",
+        "command_regression",
+        "command_unavailable"
+      ],
+      "passed": false
+    }
+  ],
+  "streamStorage": "Separate stdout and stderr files per command, including empty streams.",
+  "slice": {
+    "source": "driver.c",
+    "firstLine": 1175,
+    "lastLine": 1291,
+    "pin": {
+      "bytes": 6381,
+      "sha256": "61a43b1abebea10e0035ad3496e14e838de949b023d278a40a7d4b90474c494c",
+      "gitBlob": "7c77770183ee896de746f560f8afcb5f03c03056"
+    },
+    "iterationCap": 2,
+    "clockCallsPerCaseMaximum": 32,
+    "origin": "Contiguous current driver.c loop, including both braces. The original harness comment gives R04 line numbers."
+  },
+  "requiredBackendSymbols": [
+    "g1_backend_abort_setup",
+    "g1_backend_clock_init",
+    "g1_backend_clock_ns",
+    "g1_backend_command",
+    "g1_backend_fault",
+    "g1_backend_init",
+    "g1_backend_start"
+  ],
+  "runStreamsAgree": true,
+  "sourceUnchanged": true,
+  "passed": false
+}

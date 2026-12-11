@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-I",
+    "-B",
+    "/workspace/scratch/89d7e731a365/verified/Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_2026-12-10/replay/replay_probes.py",
+    "--source",
+    "/workspace/scratch/89d7e731a365/R04/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+    "--review",
+    "/workspace/scratch/89d7e731a365/verified/Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R04_INDEPENDENT_REVIEW_2026-12-10",
+    "--out",
+    "/workspace/scratch/89d7e731a365/output/baseline_r04",
+    "--commit",
+    "4e5d17ed0f33940a6ed84bc15326a53e4e783134",
+    "--tree",
+    "2a0b18aa24172adfb84da1f6a5487f89c7cecbcd"
+  ],
+  "cwd": "/workspace/scratch/89d7e731a365/R04/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+  "timeoutSeconds": 240,
+  "elapsedNanoseconds": 4982135801,
+  "actualExit": 1,
+  "expectedExit": 0,
+  "sourceAfterMatchesBefore": true,
+  "stdout": {
+    "file": "baseline.stdout.txt",
+    "bytes": 502,
+    "sha256": "1a1484ac82ef610eb9b372de0c319962a463d3bb4b5fc124c838c59600d7c26d",
+    "gitBlob": "8b88c354f5096bc20bad477fe8e1ce86519d1aa5"
+  },
+  "stderr": {
+    "file": "baseline.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  }
+}

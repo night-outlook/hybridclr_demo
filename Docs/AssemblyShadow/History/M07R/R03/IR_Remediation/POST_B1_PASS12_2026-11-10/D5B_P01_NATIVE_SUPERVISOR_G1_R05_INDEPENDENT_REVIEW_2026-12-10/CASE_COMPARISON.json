@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "repository": "night-outlook/hybridclr_demo",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "sourceCommit": "395c90ccd2144c6c20ff5f603cdfa425458fbcb1",
+  "sourceTree": "1319dbd7b29577f12255e135a931a7f61bd15554",
+  "sourceSoleParent": "47dff8f73d2bea29ca4de2d4547c711f52f91aa2",
+  "sourceSoleParentTree": "297c523fa5f32478aa92fcc0912e150447c73ee9",
+  "evidenceCommit": "8e38bf0537325ec49157a56f8aff126fee7c3611",
+  "evidenceTree": "c723e035a9aa2e54665a1e2fc81321fbb0a0d42b",
+  "evidenceSoleParent": "395c90ccd2144c6c20ff5f603cdfa425458fbcb1",
+  "sourceDirectory": "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+  "sourceSubtree": "81b902e7f0b19690be5b9bcb0369de157712286f",
+  "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_2026-12-10",
+  "reviewedRequest": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_2026-12-10/INDEPENDENT_REVIEW_REQUEST.md",
+  "suite": {
+    "expectedStatusesMatched": 140,
+    "commandsCompared": 140,
+    "streamsIdenticalToH": 280,
+    "normalization": "Substitute source, build and harness roots in commands only. No normalization of run streams.",
+    "earlierCommandsRetained": 134,
+    "priorStreamsCompared": 268,
+    "priorStreamsIdentical": 259,
+    "differencesFromR04": [
+      "backend_symbols.stdout.txt",
+      "clock_sequence_symbols.stdout.txt",
+      "init_sequence_symbols.stdout.txt",
+      "worker_sequence_symbols.stdout.txt",
+      "worker_sequence.stdout.txt",
+      "clock_sequence_sanitize_symbols.stdout.txt",
+      "init_sequence_sanitize_symbols.stdout.txt",
+      "worker_sequence_sanitize_symbols.stdout.txt",
+      "worker_sequence_sanitize.stdout.txt"
+    ],
+    "addedCommands": [
+      "controller_sequence_compile",
+      "controller_sequence_symbols",
+      "controller_sequence",
+      "controller_sequence_sanitize_compile",
+      "controller_sequence_sanitize_symbols",
+      "controller_sequence_sanitize"
+    ],
+    "workerPerBuild": [
+      57,
+      2716
+    ],
+    "controllerPerBuild": [
+      56,
+      686
+    ],
+    "initPerBuild": [
+      26,
+      2,
+      2122
+    ],
+    "completionPerBuild": [
+      34,
+      1310
+    ],
+    "fixtureExit2": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "fixtureSignal15": [
+      9
+    ],
+    "fixturesExcluded": [
+      10,
+      11,
+      12
+    ]
+  },
+  "originalProbe": [
+    "valid ticks=250,251 gate1=1 gate2=1 expectedGate2=1 faultNs=0 checks=pass",
+    "rollback ticks=250,249 gate1=1 gate2=0 expectedGate2=0 faultNs=250000000000 checks=pass",
+    "within ticks=221,222,then223 limit=230 samples=22 closes=11 expectedCloses=11 fd0=-1 fd1=-1 expired=0 allClosed=1 finalNs=223000000000 faultNs=220000000000 checks=pass",
+    "expired ticks=230,230,then230 limit=230 samples=1 closes=0 expectedCloses=0 fd0=3 fd1=4 expired=1 allClosed=0 finalNs=0 faultNs=220000000000 checks=pass",
+    "pre_expiry_then_lower ticks=230,225,then225 limit=230 samples=1 closes=0 expectedCloses=0 fd0=3 fd1=4 expired=1 allClosed=0 finalNs=0 faultNs=220000000000 checks=pass",
+    "post_expiry_then_lower ticks=229,230,then225 limit=230 samples=2 closes=1 expectedCloses=1 fd0=-1 fd1=4 expired=1 allClosed=0 finalNs=0 faultNs=220000000000 checks=pass",
+    "kill_expiry_then_lower ticks=226,224,then224 limit=226 samples=1 closes=0 expectedCloses=0 fd0=3 fd1=4 expired=1 allClosed=0 finalNs=0 faultNs=220000000000 checks=pass"
+  ],
+  "supplement": {
+    "currentSlice": {
+      "source": "driver.c",
+      "firstLine": 1224,
+      "lastLine": 1322,
+      "pin": {
+        "bytes": 5561,
+        "sha256": "c5a5f034fd88c7e11ba4d4640bc61d80bc8bd51d6da6ff79225c08339b26e5a7",
+        "gitBlob": "48055b3b6d4969a3dae24426bd98ac86e109e849"
+      },
+      "iterationCap": 2,
+      "clockCallsPerCaseMaximum": 32,
+      "origin": "Contiguous current driver.c loop, including both braces. The original harness comment gives R04 line numbers."
+    },
+    "baselineSlice": {
+      "source": "driver.c",
+      "firstLine": 1175,
+      "lastLine": 1291,
+      "pin": {
+        "bytes": 6381,
+        "sha256": "61a43b1abebea10e0035ad3496e14e838de949b023d278a40a7d4b90474c494c",
+        "gitBlob": "7c77770183ee896de746f560f8afcb5f03c03056"
+      },
+      "iterationCap": 2,
+      "clockCallsPerCaseMaximum": 32,
+      "origin": "Contiguous current driver.c loop, including both braces. The original harness comment gives R04 line numbers."
+    },
+    "comparisons": [
+      {
+        "name": "single_later",
+        "formerFailure": false,
+        "baseline": "single_later winner=225 earliestNs=225000000000 nowNs=226000000000 endNs=235000000000 selected=TERM expected=TERM pollNs=-1 expectedPollNs=-1 stopped=0 pass",
+        "corrected": "single_later winner=225 earliestNs=225000000000 nowNs=226000000000 endNs=235000000000 selected=TERM expected=TERM pollNs=-1 expectedPollNs=-1 stopped=0 pass"
+      },
+      {
+        "name": "single_earlier",
+        "formerFailure": false,
+        "baseline": "single_earlier winner=220 earliestNs=220000000000 nowNs=226000000000 endNs=230000000000 selected=KILL expected=KILL pollNs=-1 expectedPollNs=-1 stopped=0 pass",
+        "corrected": "single_earlier winner=220 earliestNs=220000000000 nowNs=226000000000 endNs=230000000000 selected=KILL expected=KILL pollNs=-1 expectedPollNs=-1 stopped=0 pass"
+      },
+      {
+        "name": "before_boundary",
+        "formerFailure": false,
+        "baseline": "before_boundary winner=224 earliestNs=220000000000 nowNs=224999999999 endNs=230000000000 selected=TERM expected=TERM pollNs=-1 expectedPollNs=-1 stopped=0 pass",
+        "corrected": "before_boundary winner=224 earliestNs=220000000000 nowNs=224999999999 endNs=230000000000 selected=TERM expected=TERM pollNs=-1 expectedPollNs=-1 stopped=0 pass"
+      },
+      {
+        "name": "at_boundary",
+        "formerFailure": true,
+        "baseline": "at_boundary winner=225 earliestNs=220000000000 nowNs=225000000000 endNs=230000000000 selected=TERM expected=KILL pollNs=-1 expectedPollNs=-1 stopped=0 FAIL",
+        "corrected": "at_boundary winner=225 earliestNs=220000000000 nowNs=225000000000 endNs=230000000000 selected=KILL expected=KILL pollNs=-1 expectedPollNs=-1 stopped=0 pass"
+      },
+      {
+        "name": "after_boundary",
+        "formerFailure": true,
+        "baseline": "after_boundary winner=225 earliestNs=220000000000 nowNs=226000000000 endNs=230000000000 selected=TERM expected=KILL pollNs=-1 expectedPollNs=-1 stopped=0 FAIL",
+        "corrected": "after_boundary winner=225 earliestNs=220000000000 nowNs=226000000000 endNs=230000000000 selected=KILL expected=KILL pollNs=-1 expectedPollNs=-1 stopped=0 pass"
+      },
+      {
+        "name": "at_final",
+        "formerFailure": false,
+        "baseline": "at_final winner=225 earliestNs=220000000000 nowNs=230000000000 endNs=230000000000 selected=none expected=none pollNs=-1 expectedPollNs=-1 stopped=1 pass",
+        "corrected": "at_final winner=225 earliestNs=220000000000 nowNs=230000000000 endNs=230000000000 selected=none expected=none pollNs=-1 expectedPollNs=-1 stopped=1 pass"
+      },
+      {
+        "name": "single_poll",
+        "formerFailure": false,
+        "baseline": "single_poll winner=220 earliestNs=220000000000 nowNs=224999999999 endNs=230000000000 selected=none expected=none pollNs=1 expectedPollNs=1 stopped=0 pass",
+        "corrected": "single_poll winner=220 earliestNs=220000000000 nowNs=224999999999 endNs=230000000000 selected=none expected=none pollNs=1 expectedPollNs=1 stopped=0 pass"
+      },
+      {
+        "name": "competing_poll",
+        "formerFailure": true,
+        "baseline": "competing_poll winner=224 earliestNs=220000000000 nowNs=224999999999 endNs=230000000000 selected=none expected=none pollNs=10000000 expectedPollNs=1 stopped=0 FAIL",
+        "corrected": "competing_poll winner=224 earliestNs=220000000000 nowNs=224999999999 endNs=230000000000 selected=none expected=none pollNs=1 expectedPollNs=1 stopped=0 pass"
+      },
+      {
+        "name": "ordinary_arm",
+        "formerFailure": false,
+        "baseline": "ordinary_arm samples=3 ticksNs=218000000000,219000000000,220000000000 faultNs=0 endNs=0 command=0 stop=0 expectedStop=0 closes=0 pass",
+        "corrected": "ordinary_arm samples=3 ticksNs=218000000000,219000000000,220000000000 faultNs=0 endNs=0 command=0 stop=0 expectedStop=0 closes=0 pass"
+      },
+      {
+        "name": "setup_timeout",
+        "formerFailure": false,
+        "baseline": "setup_timeout samples=4 ticksNs=219000000000,220000000000,221000000000,221000000000 faultNs=220000000000 endNs=230000000000 command=1 stop=0 expectedStop=0 closes=1 pass",
+        "corrected": "setup_timeout samples=4 ticksNs=219000000000,220000000000,221000000000,221000000000 faultNs=220000000000 endNs=230000000000 command=1 stop=0 expectedStop=0 closes=1 pass"
+      },
+      {
+        "name": "loop_rollback",
+        "formerFailure": false,
+        "baseline": "loop_rollback samples=2 ticksNs=219000000000,218000000000 faultNs=219000000000 endNs=229000000000 command=0 stop=1 expectedStop=1 closes=0 pass",
+        "corrected": "loop_rollback samples=2 ticksNs=219000000000,218000000000 faultNs=219000000000 endNs=229000000000 command=0 stop=1 expectedStop=1 closes=0 pass"
+      },
+      {
+        "name": "loop_expiry",
+        "formerFailure": false,
+        "baseline": "loop_expiry samples=3 ticksNs=220000000000,221000000000,230000000000 faultNs=220000000000 endNs=230000000000 command=1 stop=1 expectedStop=1 closes=0 pass",
+        "corrected": "loop_expiry samples=3 ticksNs=220000000000,221000000000,230000000000 faultNs=220000000000 endNs=230000000000 command=1 stop=1 expectedStop=1 closes=0 pass"
+      },
+      {
+        "name": "arm_expiry",
+        "formerFailure": true,
+        "baseline": "arm_expiry samples=4 ticksNs=219000000000,230000000000,221000000000,221000000000 faultNs=220000000000 endNs=230000000000 command=1 stop=0 expectedStop=1 closes=1 FAIL",
+        "corrected": "arm_expiry samples=2 ticksNs=219000000000,230000000000 faultNs=220000000000 endNs=230000000000 command=0 stop=1 expectedStop=1 closes=0 pass"
+      },
+      {
+        "name": "arm_regression",
+        "formerFailure": true,
+        "baseline": "arm_regression samples=4 ticksNs=219000000000,218000000000,219000000000,219000000000 faultNs=219000000000 endNs=229000000000 command=1 stop=0 expectedStop=1 closes=1 FAIL",
+        "corrected": "arm_regression samples=2 ticksNs=219000000000,218000000000 faultNs=219000000000 endNs=229000000000 command=0 stop=1 expectedStop=1 closes=0 pass"
+      },
+      {
+        "name": "arm_unavailable",
+        "formerFailure": true,
+        "baseline": "arm_unavailable samples=4 ticksNs=219000000000,0,219000000000,219000000000 faultNs=219000000000 endNs=229000000000 command=1 stop=0 expectedStop=1 closes=1 FAIL",
+        "corrected": "arm_unavailable samples=2 ticksNs=219000000000,0 faultNs=219000000000 endNs=229000000000 command=0 stop=1 expectedStop=1 closes=0 pass"
+      },
+      {
+        "name": "command_expiry",
+        "formerFailure": true,
+        "baseline": "command_expiry samples=3 ticksNs=220000000000,230000000000,221000000000 faultNs=220000000000 endNs=230000000000 command=1 stop=0 expectedStop=1 closes=1 FAIL",
+        "corrected": "command_expiry samples=2 ticksNs=220000000000,230000000000 faultNs=220000000000 endNs=230000000000 command=0 stop=1 expectedStop=1 closes=0 pass"
+      },
+      {
+        "name": "command_regression",
+        "formerFailure": true,
+        "baseline": "command_regression samples=3 ticksNs=220000000000,222000000000,221000000000 faultNs=220000000000 endNs=230000000000 command=1 stop=0 expectedStop=1 closes=1 FAIL",
+        "corrected": "command_regression samples=3 ticksNs=220000000000,222000000000,221000000000 faultNs=220000000000 endNs=230000000000 command=1 stop=1 expectedStop=1 closes=0 pass"
+      },
+      {
+        "name": "command_unavailable",
+        "formerFailure": true,
+        "baseline": "command_unavailable samples=3 ticksNs=220000000000,0,221000000000 faultNs=220000000000 endNs=10000000001 command=1 stop=0 expectedStop=1 closes=0 FAIL",
+        "corrected": "command_unavailable samples=2 ticksNs=220000000000,0 faultNs=220000000000 endNs=230000000000 command=0 stop=1 expectedStop=1 closes=0 pass"
+      }
+    ],
+    "formerFailuresCorrected": 9,
+    "controlsPreserved": 9
+  },
+  "additionalIndependentCases": [
+    "latch_kill reads=4 termEnd=225000000000 selection=KILL pollNs=-1 expired=0 pass",
+    "latch_end reads=1 termEnd=225000000000 selection=none pollNs=-1 expired=1 pass",
+    "controller_first_poll reads=2 termEnd=225000000000 selection=none pollNs=1 expired=0 pass",
+    "controller_first_kill reads=4 termEnd=225000000000 selection=KILL pollNs=-1 expired=0 pass",
+    "worker_first_poll reads=2 termEnd=225000000000 selection=none pollNs=0 expired=0 pass",
+    "origin_only_poll reads=2 termEnd=225000000000 selection=none pollNs=1 expired=0 pass",
+    "origin_only_kill reads=4 termEnd=225000000000 selection=KILL pollNs=-1 expired=0 pass",
+    "earlier_kill_no_reset reads=1 termEnd=225000000000 selection=none pollNs=-1 expired=1 pass",
+    "supplied_end reads=1 termEnd=225000000000 selection=none pollNs=-1 expired=1 pass",
+    "bootstrap_zero decision=70 reads=1 boot=0 stop=1 cancelled=1 attributed=1 pass",
+    "bootstrap_max decision=70 reads=1 boot=0 stop=1 cancelled=1 attributed=1 pass",
+    "bootstrap_overflow decision=70 reads=1 boot=0 stop=1 cancelled=1 attributed=1 pass",
+    "first_tick_rollback decision=70 reads=2 boot=1 stop=1 cancelled=1 attributed=100000000000 pass",
+    "exhaustion decision=70 reads=2 boot=1 stop=1 cancelled=1 attributed=110000000000 pass",
+    "complete_then_final last=230000000000 reads=1 stop=1 cancelled=1 pass",
+    "observe_final last=250000000000 reads=1 stop=1 cancelled=1 pass"
+  ],
+  "probeStreamComparison": {
+    "current": 24,
+    "identical": 20,
+    "onlyNmAddressesDiffer": [
+      {
+        "path": "probes/normal_symbols.stdout.txt",
+        "primary": {
+          "bytes": 2886,
+          "sha256": "383fab00ea73e213ecee1ea573b503111bfa4938834ca1809c210fb20da84c81",
+          "gitBlob": "71d0491306b36837e28d08eb6bdcfeaef8df8fbb"
+        },
+        "independent": {
+          "bytes": 2886,
+          "sha256": "87cb5aa8b37086c04b0306f2e170c6298d8d1412e9da6c5495762bcbd942c7ce",
+          "gitBlob": "e9072b4a5ce1dc7fc44a50b84a4eb984ed988a02"
+        },
+        "matchedPath": {
+          "bytes": 2886,
+          "sha256": "383fab00ea73e213ecee1ea573b503111bfa4938834ca1809c210fb20da84c81",
+          "gitBlob": "71d0491306b36837e28d08eb6bdcfeaef8df8fbb"
+        }
+      },
+      {
+        "path": "probes/sanitized_symbols.stdout.txt",
+        "primary": {
+          "bytes": 4552,
+          "sha256": "00e88207ab16080260258b1adafd07a6d5a105d96573a2a4f77a26a86ba81aa8",
+          "gitBlob": "ccdc2bd014f30b38415463e1c8e39720d27aacef"
+        },
+        "independent": {
+          "bytes": 4552,
+          "sha256": "b260dcfae1d8647b8e90f9ac285c0a5cfa4fc26dca12ba091e3c3e380b62aba7",
+          "gitBlob": "bc2af442d2d77cfdea1622a6dfa87f6f9c15fe3d"
+        },
+        "matchedPath": {
+          "bytes": 4552,
+          "sha256": "00e88207ab16080260258b1adafd07a6d5a105d96573a2a4f77a26a86ba81aa8",
+          "gitBlob": "ccdc2bd014f30b38415463e1c8e39720d27aacef"
+        }
+      },
+      {
+        "path": "supplement/normal_symbols.stdout.txt",
+        "primary": {
+          "bytes": 4224,
+          "sha256": "e5732e9c043f736ec89414b6d5c112311c855909e65ba88470319ad6e63857f9",
+          "gitBlob": "fa9b8603b420e3ca595c79e273038c8367407512"
+        },
+        "independent": {
+          "bytes": 4224,
+          "sha256": "55c6f3d768b40354d04ac199c72a3228a263d28d0b65039cfc3f3610a3a956c6",
+          "gitBlob": "1830c9fb0318dec471a722af339fb59ba616be97"
+        },
+        "matchedPath": {
+          "bytes": 4224,
+          "sha256": "e5732e9c043f736ec89414b6d5c112311c855909e65ba88470319ad6e63857f9",
+          "gitBlob": "fa9b8603b420e3ca595c79e273038c8367407512"
+        }
+      },
+      {
+        "path": "supplement/sanitized_symbols.stdout.txt",
+        "primary": {
+          "bytes": 6230,
+          "sha256": "ebab590bad03541904f65be66f8bfeb1b1529419ffe61142c82411ad4277eae1",
+          "gitBlob": "d318ad50be3663b24f97247e5d52a9ad07876432"
+        },
+        "independent": {
+          "bytes": 6230,
+          "sha256": "025e9da01946a21a6ea09e38840a4d75cf62042817370bd1602a0d8d4c568b33",
+          "gitBlob": "5da0121e914ca733f4488e88fa40915b5df2be19"
+        },
+        "matchedPath": {
+          "bytes": 6230,
+          "sha256": "ebab590bad03541904f65be66f8bfeb1b1529419ffe61142c82411ad4277eae1",
+          "gitBlob": "d318ad50be3663b24f97247e5d52a9ad07876432"
+        }
+      }
+    ],
+    "matchedOutputPathBytes": 168,
+    "matchedPathIdentical": 24,
+    "baselineIdenticalToH": 24
+  },
+  "sourceUnchanged": true,
+  "normalAndSanitizedRunStreamsAgree": true,
+  "authority": {
+    "binding": "BindingBlocked",
+    "providerAdapter": "Unavailable",
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "trustRootAdopted": false,
+    "actualRAorCQRowsClosed": 0,
+    "allActualRowsOpen": 25,
+    "unknownRows": 20,
+    "unsupportedUnchangedR04RecipeOnly": [
+      "CQ-03",
+      "CQ-05",
+      "CQ-06",
+      "CQ-09",
+      "CQ-10"
+    ],
+    "PE02IndependentlyRequired": true,
+    "actualRuntimeAdmission": "NotEstablished",
+    "actualCallerQualification": "NotEstablished",
+    "readerScopeDecision": "NotReady",
+    "G2": "Blocked_NoG2AssignmentOrAuthorization",
+    "localAssignment": "None",
+    "readerInvocationAuthorized": false
+  }
+}

@@ -1,0 +1,17 @@
+latch_kill reads=4 termEnd=225000000000 selection=KILL pollNs=-1 expired=0 pass
+latch_end reads=1 termEnd=225000000000 selection=none pollNs=-1 expired=1 pass
+controller_first_poll reads=2 termEnd=225000000000 selection=none pollNs=1 expired=0 pass
+controller_first_kill reads=4 termEnd=225000000000 selection=KILL pollNs=-1 expired=0 pass
+worker_first_poll reads=2 termEnd=225000000000 selection=none pollNs=0 expired=0 pass
+origin_only_poll reads=2 termEnd=225000000000 selection=none pollNs=1 expired=0 pass
+origin_only_kill reads=4 termEnd=225000000000 selection=KILL pollNs=-1 expired=0 pass
+earlier_kill_no_reset reads=1 termEnd=225000000000 selection=none pollNs=-1 expired=1 pass
+supplied_end reads=1 termEnd=225000000000 selection=none pollNs=-1 expired=1 pass
+bootstrap_zero decision=70 reads=1 boot=0 stop=1 cancelled=1 attributed=1 pass
+bootstrap_max decision=70 reads=1 boot=0 stop=1 cancelled=1 attributed=1 pass
+bootstrap_overflow decision=70 reads=1 boot=0 stop=1 cancelled=1 attributed=1 pass
+first_tick_rollback decision=70 reads=2 boot=1 stop=1 cancelled=1 attributed=100000000000 pass
+exhaustion decision=70 reads=2 boot=1 stop=1 cancelled=1 attributed=110000000000 pass
+complete_then_final last=230000000000 reads=1 stop=1 cancelled=1 pass
+observe_final last=250000000000 reads=1 stop=1 cancelled=1 pass
+cases=16 failed=0

@@ -1,0 +1,225 @@
+{
+  "sourceCommit": "4e5d17ed0f33940a6ed84bc15326a53e4e783134",
+  "sourceTree": "2a0b18aa24172adfb84da1f6a5487f89c7cecbcd",
+  "probe": {
+    "bytes": 3965,
+    "sha256": "63de8c28da3c188439d462404e52c99ea5c06c25e96b267b8f54fc65f73fa66c",
+    "gitBlob": "3838ebe3eb87423b49c1d746801f304ad715e9b4"
+  },
+  "symbolGate": "P test_source_host.py check_init_symbols on complete decoded nm output before each run",
+  "records": [
+    {
+      "name": "normal_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DP01_DRIVER_SOURCE_HOST_TEST",
+        "-D__APPLE__",
+        "-DF_SETNOSIGPIPE=73",
+        "-Itest_support/darwin_declarations",
+        "-I.",
+        "/workspace/scratch/89d7e731a365/output/baseline_r04/probes/worker_gate.c",
+        "-Wl,--gc-sections",
+        "-Wl,--undefined=g1_backend_abort_setup",
+        "-o",
+        "/tmp/p01-g1-probes-56nhf3kr/worker_gate_normal"
+      ],
+      "cwd": "/workspace/scratch/89d7e731a365/R04/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "environmentOverrides": {},
+      "actualExit": 0,
+      "expectedExit": 0,
+      "timeoutSeconds": 45,
+      "elapsedNanoseconds": 390298380,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "file": "normal_compile.stdout.txt"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "file": "normal_compile.stderr.txt"
+      }
+    },
+    {
+      "name": "normal_symbols",
+      "argv": [
+        "nm",
+        "/tmp/p01-g1-probes-56nhf3kr/worker_gate_normal"
+      ],
+      "cwd": "/workspace/scratch/89d7e731a365/R04/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "environmentOverrides": {},
+      "actualExit": 0,
+      "expectedExit": 0,
+      "timeoutSeconds": 45,
+      "elapsedNanoseconds": 2400862,
+      "stdout": {
+        "bytes": 2886,
+        "sha256": "82c917d238b6364850839c87a6f7f575b544867c0c7b3e291b424ea5c03b2700",
+        "gitBlob": "97b88f10858f9d05570a49f3a7ca96de565c939f",
+        "file": "normal_symbols.stdout.txt"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "file": "normal_symbols.stderr.txt"
+      },
+      "symbolGatePassed": true
+    },
+    {
+      "name": "normal_run",
+      "argv": [
+        "/tmp/p01-g1-probes-56nhf3kr/worker_gate_normal"
+      ],
+      "cwd": "/workspace/scratch/89d7e731a365/R04/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "environmentOverrides": {},
+      "actualExit": 0,
+      "expectedExit": 0,
+      "timeoutSeconds": 45,
+      "elapsedNanoseconds": 1129457,
+      "stdout": {
+        "bytes": 1004,
+        "sha256": "bfb0b00db9fc5536b2f0550a39d88f50f371b944cb7b074ee533476f010f8064",
+        "gitBlob": "09bf223bf5300dbd675847fcf4093f48617ba6d0",
+        "file": "normal_run.stdout.txt"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "file": "normal_run.stderr.txt"
+      },
+      "casesExpected": 7,
+      "failedCases": [],
+      "passed": true
+    },
+    {
+      "name": "sanitized_compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DP01_DRIVER_SOURCE_HOST_TEST",
+        "-D__APPLE__",
+        "-DF_SETNOSIGPIPE=73",
+        "-Itest_support/darwin_declarations",
+        "-I.",
+        "-g",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "/workspace/scratch/89d7e731a365/output/baseline_r04/probes/worker_gate.c",
+        "-Wl,--gc-sections",
+        "-Wl,--undefined=g1_backend_abort_setup",
+        "-o",
+        "/tmp/p01-g1-probes-56nhf3kr/worker_gate_sanitized"
+      ],
+      "cwd": "/workspace/scratch/89d7e731a365/R04/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "environmentOverrides": {},
+      "actualExit": 0,
+      "expectedExit": 0,
+      "timeoutSeconds": 45,
+      "elapsedNanoseconds": 1553980592,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "file": "sanitized_compile.stdout.txt"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "file": "sanitized_compile.stderr.txt"
+      }
+    },
+    {
+      "name": "sanitized_symbols",
+      "argv": [
+        "nm",
+        "/tmp/p01-g1-probes-56nhf3kr/worker_gate_sanitized"
+      ],
+      "cwd": "/workspace/scratch/89d7e731a365/R04/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "environmentOverrides": {},
+      "actualExit": 0,
+      "expectedExit": 0,
+      "timeoutSeconds": 45,
+      "elapsedNanoseconds": 2994200,
+      "stdout": {
+        "bytes": 4552,
+        "sha256": "82c8b0bac1a4485b45384851859ff13e2d469d95963bcfb890b3069d8bd65f6a",
+        "gitBlob": "342fabc396e7f3cc882826bb22e71a7d316b1c39",
+        "file": "sanitized_symbols.stdout.txt"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "file": "sanitized_symbols.stderr.txt"
+      },
+      "symbolGatePassed": true
+    },
+    {
+      "name": "sanitized_run",
+      "argv": [
+        "/tmp/p01-g1-probes-56nhf3kr/worker_gate_sanitized"
+      ],
+      "cwd": "/workspace/scratch/89d7e731a365/R04/Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+      "environmentOverrides": {
+        "ASAN_OPTIONS": "detect_leaks=0",
+        "UBSAN_OPTIONS": "halt_on_error=1"
+      },
+      "actualExit": 0,
+      "expectedExit": 0,
+      "timeoutSeconds": 45,
+      "elapsedNanoseconds": 4735117,
+      "stdout": {
+        "bytes": 1004,
+        "sha256": "bfb0b00db9fc5536b2f0550a39d88f50f371b944cb7b074ee533476f010f8064",
+        "gitBlob": "09bf223bf5300dbd675847fcf4093f48617ba6d0",
+        "file": "sanitized_run.stdout.txt"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "file": "sanitized_run.stderr.txt"
+      },
+      "casesExpected": 7,
+      "failedCases": [],
+      "passed": true
+    }
+  ],
+  "streamStorage": "Separate stdout and stderr files per command, including empty streams.",
+  "requiredBackendSymbols": [
+    "g1_backend_abort_setup",
+    "g1_backend_clock_init",
+    "g1_backend_clock_ns",
+    "g1_backend_fault",
+    "g1_backend_init"
+  ],
+  "runStreamsAgree": true,
+  "sourceUnchanged": true,
+  "passed": true
+}
