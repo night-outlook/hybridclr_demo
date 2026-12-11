@@ -1,3 +1,15 @@
+# Current handoff — G1 R05 awaiting independent source review
+
+**D5B-P01-NATIVE-SUPERVISOR-G1-R05** · 2026-12-10 · **Independently Review only. No Local assignment.**
+
+The R04 independent return at `47dff8f73d2bea29ca4de2d4547c711f52f91aa2` closed G1-IR-02 at source level for worker clock history and terminal cleanup denial. G1-IR-01 remains closed at source level for orchestration. N-01 remains resolved. Primary corrected G1-IR-03 and G1-IR-04. Both await independent judgment.
+
+Read [WEB_TO_LOCAL](Handoff/WEB_TO_LOCAL.md) next. Verify P **395c90ccd2144c6c20ff5f603cdfa425458fbcb1** with tree **1319dbd7b29577f12255e135a931a7f61bd15554** and its sole direct evidence child H on the feature branch. Read the [review request](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_2026-12-10/INDEPENDENT_REVIEW_REQUEST.md), [correction](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_2026-12-10/CORRECTION.md) and [bounded replay](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_2026-12-10/SOURCE_HOST_EVIDENCE.md). All 140 expected suite outcomes matched. Both builds passed 7/7 original worker cases and 18/18 supplemental cases with a regenerated controller loop.
+
+G2 remains blocked pending an independent G1 source pass. BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. No trust root adopted. Runtime admission and caller qualification NotEstablished. Reader decision NotReady. All 25 actual RA/CQ rows remain open, 20 Unknown and CQ-03/05/06/09/10 Unsupported only for the unchanged R04 recipe. PE-02 independently required. This prefix supersedes the R04 assignment below.
+
+---
+
 # Current handoff — G1 R04 worker correction awaiting independent review
 
 2026-12-10 · **D5B-P01-NATIVE-SUPERVISOR-G1-R04** · **Independently Review only. No Local assignment.**

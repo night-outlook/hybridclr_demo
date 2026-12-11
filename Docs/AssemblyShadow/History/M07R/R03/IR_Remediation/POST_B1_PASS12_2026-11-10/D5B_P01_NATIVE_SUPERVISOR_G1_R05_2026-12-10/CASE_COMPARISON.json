@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "395c90ccd2144c6c20ff5f603cdfa425458fbcb1",
+  "sourceTree": "1319dbd7b29577f12255e135a931a7f61bd15554",
+  "priorSource": "4e5d17ed0f33940a6ed84bc15326a53e4e783134",
+  "priorReturn": "47dff8f73d2bea29ca4de2d4547c711f52f91aa2",
+  "runner": {
+    "commands": 140,
+    "expectedStatusesMatched": 140,
+    "streamPinsVerified": 280,
+    "priorExpectedStatusesRetained": 134,
+    "addedCommands": [
+      "controller_sequence_compile",
+      "controller_sequence_symbols",
+      "controller_sequence",
+      "controller_sequence_sanitize_compile",
+      "controller_sequence_sanitize_symbols",
+      "controller_sequence_sanitize"
+    ],
+    "priorStreamsCompared": 268,
+    "identicalToPrior": 259,
+    "differentFromPrior": [
+      "backend_symbols.stdout.txt",
+      "clock_sequence_symbols.stdout.txt",
+      "init_sequence_symbols.stdout.txt",
+      "worker_sequence_symbols.stdout.txt",
+      "worker_sequence.stdout.txt",
+      "clock_sequence_sanitize_symbols.stdout.txt",
+      "init_sequence_sanitize_symbols.stdout.txt",
+      "worker_sequence_sanitize_symbols.stdout.txt",
+      "worker_sequence_sanitize.stdout.txt"
+    ],
+    "priorWorkerCasePrefixIdentical": true,
+    "normalAndSanitizedTracesAgree": [
+      "init_sequence",
+      "worker_sequence",
+      "controller_sequence"
+    ],
+    "workerCases": 57,
+    "workerChecks": 2716,
+    "controllerCases": 56,
+    "controllerChecks": 686
+  },
+  "originalProbe": {
+    "harness": {
+      "bytes": 3965,
+      "sha256": "63de8c28da3c188439d462404e52c99ea5c06c25e96b267b8f54fc65f73fa66c",
+      "gitBlob": "3838ebe3eb87423b49c1d746801f304ad715e9b4"
+    },
+    "casesPerBuild": 7,
+    "priorAndCurrentRunStreamsIdentical": true,
+    "traces": [
+      "valid ticks=250,251 gate1=1 gate2=1 expectedGate2=1 faultNs=0 checks=pass",
+      "rollback ticks=250,249 gate1=1 gate2=0 expectedGate2=0 faultNs=250000000000 checks=pass",
+      "within ticks=221,222,then223 limit=230 samples=22 closes=11 expectedCloses=11 fd0=-1 fd1=-1 expired=0 allClosed=1 finalNs=223000000000 faultNs=220000000000 checks=pass",
+      "expired ticks=230,230,then230 limit=230 samples=1 closes=0 expectedCloses=0 fd0=3 fd1=4 expired=1 allClosed=0 finalNs=0 faultNs=220000000000 checks=pass",
+      "pre_expiry_then_lower ticks=230,225,then225 limit=230 samples=1 closes=0 expectedCloses=0 fd0=3 fd1=4 expired=1 allClosed=0 finalNs=0 faultNs=220000000000 checks=pass",
+      "post_expiry_then_lower ticks=229,230,then225 limit=230 samples=2 closes=1 expectedCloses=1 fd0=-1 fd1=4 expired=1 allClosed=0 finalNs=0 faultNs=220000000000 checks=pass",
+      "kill_expiry_then_lower ticks=226,224,then224 limit=226 samples=1 closes=0 expectedCloses=0 fd0=3 fd1=4 expired=1 allClosed=0 finalNs=0 faultNs=220000000000 checks=pass"
+    ]
+  },
+  "supplement": {
+    "harness": {
+      "bytes": 6971,
+      "sha256": "6beff41696b83c1bc1d9a15d1d301290497104178e5c9be878abf9af7fc32183",
+      "gitBlob": "8801057ad06fe6a6314d129e902f5a082022fd3f"
+    },
+    "slice": {
+      "source": "driver.c",
+      "firstLine": 1224,
+      "lastLine": 1322,
+      "pin": {
+        "bytes": 5561,
+        "sha256": "c5a5f034fd88c7e11ba4d4640bc61d80bc8bd51d6da6ff79225c08339b26e5a7",
+        "gitBlob": "48055b3b6d4969a3dae24426bd98ac86e109e849"
+      },
+      "iterationCap": 2,
+      "clockCallsPerCaseMaximum": 32,
+      "origin": "Contiguous current driver.c loop, including both braces. The original harness comment gives R04 line numbers."
+    },
+    "baselineSlice": {
+      "bytes": 6381,
+      "sha256": "61a43b1abebea10e0035ad3496e14e838de949b023d278a40a7d4b90474c494c",
+      "gitBlob": "7c77770183ee896de746f560f8afcb5f03c03056"
+    },
+    "casesPerBuild": 18,
+    "previousFailuresPerBuild": 9,
+    "currentFailuresPerBuild": 0,
+    "baselineTracesReproduced": true,
+    "normalAndSanitizedRunStreamsIdentical": true,
+    "comparisons": [
+      {
+        "name": "single_later",
+        "previousFailure": false,
+        "r04": "single_later winner=225 earliestNs=225000000000 nowNs=226000000000 endNs=235000000000 selected=TERM expected=TERM pollNs=-1 expectedPollNs=-1 stopped=0 pass",
+        "r05": "single_later winner=225 earliestNs=225000000000 nowNs=226000000000 endNs=235000000000 selected=TERM expected=TERM pollNs=-1 expectedPollNs=-1 stopped=0 pass"
+      },
+      {
+        "name": "single_earlier",
+        "previousFailure": false,
+        "r04": "single_earlier winner=220 earliestNs=220000000000 nowNs=226000000000 endNs=230000000000 selected=KILL expected=KILL pollNs=-1 expectedPollNs=-1 stopped=0 pass",
+        "r05": "single_earlier winner=220 earliestNs=220000000000 nowNs=226000000000 endNs=230000000000 selected=KILL expected=KILL pollNs=-1 expectedPollNs=-1 stopped=0 pass"
+      },
+      {
+        "name": "before_boundary",
+        "previousFailure": false,
+        "r04": "before_boundary winner=224 earliestNs=220000000000 nowNs=224999999999 endNs=230000000000 selected=TERM expected=TERM pollNs=-1 expectedPollNs=-1 stopped=0 pass",
+        "r05": "before_boundary winner=224 earliestNs=220000000000 nowNs=224999999999 endNs=230000000000 selected=TERM expected=TERM pollNs=-1 expectedPollNs=-1 stopped=0 pass"
+      },
+      {
+        "name": "at_boundary",
+        "previousFailure": true,
+        "r04": "at_boundary winner=225 earliestNs=220000000000 nowNs=225000000000 endNs=230000000000 selected=TERM expected=KILL pollNs=-1 expectedPollNs=-1 stopped=0 FAIL",
+        "r05": "at_boundary winner=225 earliestNs=220000000000 nowNs=225000000000 endNs=230000000000 selected=KILL expected=KILL pollNs=-1 expectedPollNs=-1 stopped=0 pass"
+      },
+      {
+        "name": "after_boundary",
+        "previousFailure": true,
+        "r04": "after_boundary winner=225 earliestNs=220000000000 nowNs=226000000000 endNs=230000000000 selected=TERM expected=KILL pollNs=-1 expectedPollNs=-1 stopped=0 FAIL",
+        "r05": "after_boundary winner=225 earliestNs=220000000000 nowNs=226000000000 endNs=230000000000 selected=KILL expected=KILL pollNs=-1 expectedPollNs=-1 stopped=0 pass"
+      },
+      {
+        "name": "at_final",
+        "previousFailure": false,
+        "r04": "at_final winner=225 earliestNs=220000000000 nowNs=230000000000 endNs=230000000000 selected=none expected=none pollNs=-1 expectedPollNs=-1 stopped=1 pass",
+        "r05": "at_final winner=225 earliestNs=220000000000 nowNs=230000000000 endNs=230000000000 selected=none expected=none pollNs=-1 expectedPollNs=-1 stopped=1 pass"
+      },
+      {
+        "name": "single_poll",
+        "previousFailure": false,
+        "r04": "single_poll winner=220 earliestNs=220000000000 nowNs=224999999999 endNs=230000000000 selected=none expected=none pollNs=1 expectedPollNs=1 stopped=0 pass",
+        "r05": "single_poll winner=220 earliestNs=220000000000 nowNs=224999999999 endNs=230000000000 selected=none expected=none pollNs=1 expectedPollNs=1 stopped=0 pass"
+      },
+      {
+        "name": "competing_poll",
+        "previousFailure": true,
+        "r04": "competing_poll winner=224 earliestNs=220000000000 nowNs=224999999999 endNs=230000000000 selected=none expected=none pollNs=10000000 expectedPollNs=1 stopped=0 FAIL",
+        "r05": "competing_poll winner=224 earliestNs=220000000000 nowNs=224999999999 endNs=230000000000 selected=none expected=none pollNs=1 expectedPollNs=1 stopped=0 pass"
+      },
+      {
+        "name": "ordinary_arm",
+        "previousFailure": false,
+        "r04": "ordinary_arm samples=3 ticksNs=218000000000,219000000000,220000000000 faultNs=0 endNs=0 command=0 stop=0 expectedStop=0 closes=0 pass",
+        "r05": "ordinary_arm samples=3 ticksNs=218000000000,219000000000,220000000000 faultNs=0 endNs=0 command=0 stop=0 expectedStop=0 closes=0 pass"
+      },
+      {
+        "name": "setup_timeout",
+        "previousFailure": false,
+        "r04": "setup_timeout samples=4 ticksNs=219000000000,220000000000,221000000000,221000000000 faultNs=220000000000 endNs=230000000000 command=1 stop=0 expectedStop=0 closes=1 pass",
+        "r05": "setup_timeout samples=4 ticksNs=219000000000,220000000000,221000000000,221000000000 faultNs=220000000000 endNs=230000000000 command=1 stop=0 expectedStop=0 closes=1 pass"
+      },
+      {
+        "name": "loop_rollback",
+        "previousFailure": false,
+        "r04": "loop_rollback samples=2 ticksNs=219000000000,218000000000 faultNs=219000000000 endNs=229000000000 command=0 stop=1 expectedStop=1 closes=0 pass",
+        "r05": "loop_rollback samples=2 ticksNs=219000000000,218000000000 faultNs=219000000000 endNs=229000000000 command=0 stop=1 expectedStop=1 closes=0 pass"
+      },
+      {
+        "name": "loop_expiry",
+        "previousFailure": false,
+        "r04": "loop_expiry samples=3 ticksNs=220000000000,221000000000,230000000000 faultNs=220000000000 endNs=230000000000 command=1 stop=1 expectedStop=1 closes=0 pass",
+        "r05": "loop_expiry samples=3 ticksNs=220000000000,221000000000,230000000000 faultNs=220000000000 endNs=230000000000 command=1 stop=1 expectedStop=1 closes=0 pass"
+      },
+      {
+        "name": "arm_expiry",
+        "previousFailure": true,
+        "r04": "arm_expiry samples=4 ticksNs=219000000000,230000000000,221000000000,221000000000 faultNs=220000000000 endNs=230000000000 command=1 stop=0 expectedStop=1 closes=1 FAIL",
+        "r05": "arm_expiry samples=2 ticksNs=219000000000,230000000000 faultNs=220000000000 endNs=230000000000 command=0 stop=1 expectedStop=1 closes=0 pass"
+      },
+      {
+        "name": "arm_regression",
+        "previousFailure": true,
+        "r04": "arm_regression samples=4 ticksNs=219000000000,218000000000,219000000000,219000000000 faultNs=219000000000 endNs=229000000000 command=1 stop=0 expectedStop=1 closes=1 FAIL",
+        "r05": "arm_regression samples=2 ticksNs=219000000000,218000000000 faultNs=219000000000 endNs=229000000000 command=0 stop=1 expectedStop=1 closes=0 pass"
+      },
+      {
+        "name": "arm_unavailable",
+        "previousFailure": true,
+        "r04": "arm_unavailable samples=4 ticksNs=219000000000,0,219000000000,219000000000 faultNs=219000000000 endNs=229000000000 command=1 stop=0 expectedStop=1 closes=1 FAIL",
+        "r05": "arm_unavailable samples=2 ticksNs=219000000000,0 faultNs=219000000000 endNs=229000000000 command=0 stop=1 expectedStop=1 closes=0 pass"
+      },
+      {
+        "name": "command_expiry",
+        "previousFailure": true,
+        "r04": "command_expiry samples=3 ticksNs=220000000000,230000000000,221000000000 faultNs=220000000000 endNs=230000000000 command=1 stop=0 expectedStop=1 closes=1 FAIL",
+        "r05": "command_expiry samples=2 ticksNs=220000000000,230000000000 faultNs=220000000000 endNs=230000000000 command=0 stop=1 expectedStop=1 closes=0 pass"
+      },
+      {
+        "name": "command_regression",
+        "previousFailure": true,
+        "r04": "command_regression samples=3 ticksNs=220000000000,222000000000,221000000000 faultNs=220000000000 endNs=230000000000 command=1 stop=0 expectedStop=1 closes=1 FAIL",
+        "r05": "command_regression samples=3 ticksNs=220000000000,222000000000,221000000000 faultNs=220000000000 endNs=230000000000 command=1 stop=1 expectedStop=1 closes=0 pass"
+      },
+      {
+        "name": "command_unavailable",
+        "previousFailure": true,
+        "r04": "command_unavailable samples=3 ticksNs=220000000000,0,221000000000 faultNs=220000000000 endNs=10000000001 command=1 stop=0 expectedStop=1 closes=0 FAIL",
+        "r05": "command_unavailable samples=2 ticksNs=220000000000,0 faultNs=220000000000 endNs=230000000000 command=0 stop=1 expectedStop=1 closes=0 pass"
+      }
+    ]
+  },
+  "actualDarwinOperation": false,
+  "authority": {
+    "binding": "BindingBlocked",
+    "providerAdapter": "Unavailable",
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "trustRootAdopted": false,
+    "actualRAorCQRowsClosed": 0,
+    "allActualRowsOpen": 25,
+    "unknownRows": 20,
+    "unsupportedUnchangedR04RecipeOnly": [
+      "CQ-03",
+      "CQ-05",
+      "CQ-06",
+      "CQ-09",
+      "CQ-10"
+    ],
+    "PE02IndependentlyRequired": true,
+    "actualRuntimeAdmission": "NotEstablished",
+    "actualCallerQualification": "NotEstablished",
+    "readerScopeDecision": "NotReady",
+    "G2": "Blocked_PendingCorrectedG1IndependentSourcePass",
+    "localAssignment": "None",
+    "readerInvocationAuthorized": false
+  }
+}
