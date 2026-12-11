@@ -1,3 +1,13 @@
+# Effects ledger R01 · independent review requested
+
+**D5B-P01-EFFECTS-LEDGER-R01** · 2026-12-11 · Web source only
+
+Read [WEB_TO_LOCAL](Handoff/WEB_TO_LOCAL.md), then the [attempt store acceptance](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_EFFECTS_LEDGER_R01_2026-12-11/ATTEMPT_STORE_ACCEPTANCE.md), [ledger](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_EFFECTS_LEDGER_R01_2026-12-11/LEDGER.md), [state](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_EFFECTS_LEDGER_R01_2026-12-11/STATE.json) and [independent review request](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_EFFECTS_LEDGER_R01_2026-12-11/INDEPENDENT_REVIEW_REQUEST.md). Primary accepted PassAttemptStoreSourceOnly from `81b28726d311fdc26e3f292027f0ffa8016cce6b` without corrections. The ledger combines proposed reservations and reviewed source counters for part of F07. Actual scope counts, capacity, roster fit and enforcement remain unresolved. The examples confer no authority.
+
+**Operational G2 remains blocked.** All prior passes stand. BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. No trust root adopted. All 25 actual RA/CQ rows and F01–F13 remain open. PE-02 independently required. No Local assignment or Mac operation. Earlier assignments below are historical.
+
+---
+
 # Attempt store R01 · independent review requested
 
 **D5B-P01-ATTEMPT-STORE-R01** · 2026-12-11 · Web source only

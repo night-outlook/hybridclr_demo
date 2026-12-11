@@ -1,0 +1,582 @@
+{
+  "actualAllocationBytes": null,
+  "actualRosterFit": null,
+  "actualSchedule": null,
+  "actualSpaceBytes": null,
+  "authority": {
+    "G2": "Blocked_NoG2AssignmentOrAuthorization",
+    "PE02IndependentlyRequired": true,
+    "actualCallerQualification": "NotEstablished",
+    "actualRAorCQRowsClosed": 0,
+    "actualRuntimeAdmission": "NotEstablished",
+    "allActualRowsOpen": 25,
+    "binding": "BindingBlocked",
+    "localAssignment": "None",
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "providerAdapter": "Unavailable",
+    "readerInvocationAuthorized": false,
+    "readerScopeDecision": "NotReady",
+    "trustRootAdopted": false,
+    "unknownRows": 20,
+    "unsupportedUnchangedR04RecipeOnly": [
+      "CQ-03",
+      "CQ-05",
+      "CQ-06",
+      "CQ-09",
+      "CQ-10"
+    ]
+  },
+  "authorizedModeCounts": {
+    "Call": 0,
+    "Observe": 0,
+    "Qualify": 0
+  },
+  "authorizedTargetEffects": {
+    "builds": 0,
+    "cleanups": 0,
+    "deployments": 0,
+    "fixtures": 0,
+    "localPublications": 0,
+    "macCommands": 0,
+    "macProcesses": 0,
+    "macReads": 0,
+    "observations": 0,
+    "privateInspections": 0,
+    "providerContacts": 0,
+    "readerAttempts": 0,
+    "signals": 0,
+    "synchronizations": 0,
+    "writes": 0
+  },
+  "baseCommit": "81b28726d311fdc26e3f292027f0ffa8016cce6b",
+  "completeEffectsLedger": false,
+  "conditionalRosterPressure": [
+    {
+      "ifAllPriorRegularFilesIndividuallyRequired": {
+        "conflicts": [],
+        "disposition": "Unresolved",
+        "distinctRequired": 63,
+        "minimumShortfall": 0
+      },
+      "priorObserve": 1,
+      "priorQualify": 4
+    },
+    {
+      "ifAllPriorRegularFilesIndividuallyRequired": {
+        "conflicts": [
+          "Exceeds64Identities"
+        ],
+        "disposition": "ConflictUnderAssumptions",
+        "distinctRequired": 70,
+        "minimumShortfall": 6
+      },
+      "priorObserve": 1,
+      "priorQualify": 5
+    },
+    {
+      "ifAllPriorRegularFilesIndividuallyRequired": {
+        "conflicts": [
+          "Exceeds64Identities"
+        ],
+        "disposition": "ConflictUnderAssumptions",
+        "distinctRequired": 119,
+        "minimumShortfall": 55
+      },
+      "priorObserve": 1,
+      "priorQualify": 12
+    }
+  ],
+  "executionPlanComplete": false,
+  "fixedProposal": {
+    "byGroup": {
+      "buildProducts": {
+        "files": 2,
+        "logicalBytes": 2097152
+      },
+      "buildWitnesses": {
+        "files": 2,
+        "logicalBytes": 2097152
+      },
+      "deployment": {
+        "files": 1,
+        "logicalBytes": 1048576
+      },
+      "deploymentWitness": {
+        "files": 1,
+        "logicalBytes": 65536
+      },
+      "stagedSource": {
+        "files": 27,
+        "logicalBytes": 460322
+      }
+    },
+    "directories": 11,
+    "logicalBytes": 5768738,
+    "regularFiles": 33
+  },
+  "g1Tree": "81b902e7f0b19690be5b9bcb0369de157712286f",
+  "historicalRecipeOnlyUnsupported": [
+    "CQ-03",
+    "CQ-05",
+    "CQ-06",
+    "CQ-09",
+    "CQ-10"
+  ],
+  "if88DistinctPriorFilesRequired": {
+    "conflicts": [
+      "Exceeds64Identities"
+    ],
+    "disposition": "ConflictUnderAssumptions",
+    "distinctRequired": 88,
+    "minimumShortfall": 24
+  },
+  "illustrativeOnly": [
+    {
+      "actualPhysicalBytes": null,
+      "authority": "None",
+      "fixedPlusScopeReservations": {
+        "directories": 11,
+        "logicalBytes": 5768738,
+        "regularFiles": 33
+      },
+      "hypotheticalDistinctScopes": {
+        "Call": 0,
+        "Observe": 0,
+        "Qualify": 0
+      },
+      "incrementalEncodingUpperBytes": 0,
+      "incrementalReservationBytes": 0,
+      "scopeSums": {
+        "attemptDirectories": 0,
+        "backendPollCalls": 0,
+        "backendQueues": 0,
+        "backendReadCalls": 0,
+        "backendStartSleeps": 0,
+        "backendWriteCalls": 0,
+        "directChildrenAtMost": 0,
+        "driverLoopSleeps": 0,
+        "fd3TransferWithProbeBytes": 0,
+        "fd4TransferWithProbeBytes": 0,
+        "internalPipes": 0,
+        "nativeEncodingUpperBytes": 0,
+        "nativeFiles": 0,
+        "nativeReservationBytes": 0,
+        "observerFilesystemCalls": 0,
+        "outerDecisionSeconds": 0,
+        "outerPipes": 0,
+        "privateOperations": 0,
+        "storeClockSamples": 0,
+        "storeIdleSleeps": 0,
+        "storeOperations": 0,
+        "supervisorStarts": 0,
+        "witnessEncodingUpperBytes": 0,
+        "witnessFiles": 0,
+        "witnessReservationBytes": 0
+      }
+    },
+    {
+      "actualPhysicalBytes": null,
+      "authority": "None",
+      "fixedPlusScopeReservations": {
+        "directories": 11,
+        "logicalBytes": 5850658,
+        "regularFiles": 35
+      },
+      "hypotheticalDistinctScopes": {
+        "Call": 0,
+        "Observe": 1,
+        "Qualify": 0
+      },
+      "incrementalEncodingUpperBytes": 46302,
+      "incrementalReservationBytes": 81920,
+      "scopeSums": {
+        "attemptDirectories": 0,
+        "backendPollCalls": 0,
+        "backendQueues": 0,
+        "backendReadCalls": 0,
+        "backendStartSleeps": 0,
+        "backendWriteCalls": 0,
+        "directChildrenAtMost": 0,
+        "driverLoopSleeps": 4194304,
+        "fd3TransferWithProbeBytes": 524289,
+        "fd4TransferWithProbeBytes": 0,
+        "internalPipes": 0,
+        "nativeEncodingUpperBytes": 37124,
+        "nativeFiles": 1,
+        "nativeReservationBytes": 65536,
+        "observerFilesystemCalls": 16384,
+        "outerDecisionSeconds": 810,
+        "outerPipes": 4,
+        "privateOperations": 2162929,
+        "storeClockSamples": 0,
+        "storeIdleSleeps": 1048576,
+        "storeOperations": 0,
+        "supervisorStarts": 1,
+        "witnessEncodingUpperBytes": 9178,
+        "witnessFiles": 1,
+        "witnessReservationBytes": 16384
+      }
+    },
+    {
+      "actualPhysicalBytes": null,
+      "authority": "None",
+      "fixedPlusScopeReservations": {
+        "directories": 12,
+        "logicalBytes": 5858852,
+        "regularFiles": 40
+      },
+      "hypotheticalDistinctScopes": {
+        "Call": 0,
+        "Observe": 0,
+        "Qualify": 1
+      },
+      "incrementalEncodingUpperBytes": 53154,
+      "incrementalReservationBytes": 90114,
+      "scopeSums": {
+        "attemptDirectories": 1,
+        "backendPollCalls": 65536,
+        "backendQueues": 1,
+        "backendReadCalls": 262144,
+        "backendStartSleeps": 1048576,
+        "backendWriteCalls": 131072,
+        "directChildrenAtMost": 1,
+        "driverLoopSleeps": 6291456,
+        "fd3TransferWithProbeBytes": 524289,
+        "fd4TransferWithProbeBytes": 0,
+        "internalPipes": 5,
+        "nativeEncodingUpperBytes": 43976,
+        "nativeFiles": 6,
+        "nativeReservationBytes": 73730,
+        "observerFilesystemCalls": 0,
+        "outerDecisionSeconds": 490,
+        "outerPipes": 4,
+        "privateOperations": 3145966,
+        "storeClockSamples": 262149,
+        "storeIdleSleeps": 1048576,
+        "storeOperations": 131072,
+        "supervisorStarts": 1,
+        "witnessEncodingUpperBytes": 9178,
+        "witnessFiles": 1,
+        "witnessReservationBytes": 16384
+      }
+    },
+    {
+      "actualPhysicalBytes": null,
+      "authority": "None",
+      "fixedPlusScopeReservations": {
+        "directories": 12,
+        "logicalBytes": 5858852,
+        "regularFiles": 40
+      },
+      "hypotheticalDistinctScopes": {
+        "Call": 1,
+        "Observe": 0,
+        "Qualify": 0
+      },
+      "incrementalEncodingUpperBytes": 53246,
+      "incrementalReservationBytes": 90114,
+      "scopeSums": {
+        "attemptDirectories": 1,
+        "backendPollCalls": 65536,
+        "backendQueues": 1,
+        "backendReadCalls": 262144,
+        "backendStartSleeps": 1048576,
+        "backendWriteCalls": 131072,
+        "directChildrenAtMost": 1,
+        "driverLoopSleeps": 6291456,
+        "fd3TransferWithProbeBytes": 524289,
+        "fd4TransferWithProbeBytes": 4097,
+        "internalPipes": 5,
+        "nativeEncodingUpperBytes": 43976,
+        "nativeFiles": 6,
+        "nativeReservationBytes": 73730,
+        "observerFilesystemCalls": 0,
+        "outerDecisionSeconds": 490,
+        "outerPipes": 5,
+        "privateOperations": 4194309,
+        "storeClockSamples": 262149,
+        "storeIdleSleeps": 1048576,
+        "storeOperations": 131072,
+        "supervisorStarts": 1,
+        "witnessEncodingUpperBytes": 9270,
+        "witnessFiles": 1,
+        "witnessReservationBytes": 16384
+      }
+    },
+    {
+      "actualPhysicalBytes": null,
+      "authority": "None",
+      "fixedPlusScopeReservations": {
+        "directories": 14,
+        "logicalBytes": 6121000,
+        "regularFiles": 56
+      },
+      "hypotheticalDistinctScopes": {
+        "Call": 1,
+        "Observe": 1,
+        "Qualify": 2
+      },
+      "incrementalEncodingUpperBytes": 205856,
+      "incrementalReservationBytes": 352262,
+      "scopeSums": {
+        "attemptDirectories": 3,
+        "backendPollCalls": 196608,
+        "backendQueues": 3,
+        "backendReadCalls": 786432,
+        "backendStartSleeps": 3145728,
+        "backendWriteCalls": 393216,
+        "directChildrenAtMost": 3,
+        "driverLoopSleeps": 23068672,
+        "fd3TransferWithProbeBytes": 2097156,
+        "fd4TransferWithProbeBytes": 4097,
+        "internalPipes": 15,
+        "nativeEncodingUpperBytes": 169052,
+        "nativeFiles": 19,
+        "nativeReservationBytes": 286726,
+        "observerFilesystemCalls": 16384,
+        "outerDecisionSeconds": 2280,
+        "outerPipes": 17,
+        "privateOperations": 12649170,
+        "storeClockSamples": 786447,
+        "storeIdleSleeps": 4194304,
+        "storeOperations": 393216,
+        "supervisorStarts": 4,
+        "witnessEncodingUpperBytes": 36804,
+        "witnessFiles": 4,
+        "witnessReservationBytes": 65536
+      }
+    },
+    {
+      "actualPhysicalBytes": null,
+      "authority": "None",
+      "fixedPlusScopeReservations": {
+        "directories": 24,
+        "logicalBytes": 7022140,
+        "regularFiles": 126
+      },
+      "hypotheticalDistinctScopes": {
+        "Call": 1,
+        "Observe": 1,
+        "Qualify": 12
+      },
+      "incrementalEncodingUpperBytes": 737396,
+      "incrementalReservationBytes": 1253402,
+      "scopeSums": {
+        "attemptDirectories": 13,
+        "backendPollCalls": 851968,
+        "backendQueues": 13,
+        "backendReadCalls": 3407872,
+        "backendStartSleeps": 13631488,
+        "backendWriteCalls": 1703936,
+        "directChildrenAtMost": 13,
+        "driverLoopSleeps": 85983232,
+        "fd3TransferWithProbeBytes": 7340046,
+        "fd4TransferWithProbeBytes": 4097,
+        "internalPipes": 65,
+        "nativeEncodingUpperBytes": 608812,
+        "nativeFiles": 79,
+        "nativeReservationBytes": 1024026,
+        "observerFilesystemCalls": 16384,
+        "outerDecisionSeconds": 7180,
+        "outerPipes": 57,
+        "privateOperations": 44108830,
+        "storeClockSamples": 3407937,
+        "storeIdleSleeps": 14680064,
+        "storeOperations": 1703936,
+        "supervisorStarts": 14,
+        "witnessEncodingUpperBytes": 128584,
+        "witnessFiles": 14,
+        "witnessReservationBytes": 229376
+      }
+    }
+  ],
+  "kind": "WebEffectsLedgerSourceOnly",
+  "limitations": [
+    "No authorization, evidence collection, cleanup, retry or live decision",
+    "Every unit represents a distinct purpose and key, including incomplete attempts",
+    "Do not sum unlike counters, infer a duration or use encodings to reduce reservations",
+    "Temporary writes and retained logical content do not establish physical space",
+    "Darwin bounds by inspection, witness encoding is a reference snapshot only",
+    "Roster conflicts are conditional, absence of a conflict gives no fit decision"
+  ],
+  "openInputs": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F12",
+    "F13"
+  ],
+  "openRequirements": [
+    "RA-01",
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-05",
+    "RA-06",
+    "RA-07",
+    "RA-08",
+    "RA-09",
+    "CQ-01",
+    "CQ-02",
+    "CQ-03",
+    "CQ-04",
+    "CQ-05",
+    "CQ-06",
+    "CQ-07",
+    "CQ-08",
+    "CQ-09",
+    "CQ-10",
+    "CQ-11",
+    "CQ-12",
+    "CQ-13",
+    "CQ-14",
+    "CQ-15",
+    "CQ-16"
+  ],
+  "perScope": {
+    "Call": {
+      "attemptDirectories": 1,
+      "backendPollCalls": 65536,
+      "backendQueues": 1,
+      "backendReadCalls": 262144,
+      "backendStartSleeps": 1048576,
+      "backendWriteCalls": 131072,
+      "directChildrenAtMost": 1,
+      "driverLoopSleeps": 6291456,
+      "fd3TransferWithProbeBytes": 524289,
+      "fd4TransferWithProbeBytes": 4097,
+      "internalPipes": 5,
+      "nativeEncodingUpperBytes": 43976,
+      "nativeFiles": 6,
+      "nativeReservationBytes": 73730,
+      "observerFilesystemCalls": 0,
+      "outerDecisionSeconds": 490,
+      "outerPipes": 5,
+      "privateOperations": 4194309,
+      "storeClockSamples": 262149,
+      "storeIdleSleeps": 1048576,
+      "storeOperations": 131072,
+      "supervisorStarts": 1,
+      "witnessEncodingUpperBytes": 9270,
+      "witnessFiles": 1,
+      "witnessReservationBytes": 16384
+    },
+    "Observe": {
+      "attemptDirectories": 0,
+      "backendPollCalls": 0,
+      "backendQueues": 0,
+      "backendReadCalls": 0,
+      "backendStartSleeps": 0,
+      "backendWriteCalls": 0,
+      "directChildrenAtMost": 0,
+      "driverLoopSleeps": 4194304,
+      "fd3TransferWithProbeBytes": 524289,
+      "fd4TransferWithProbeBytes": 0,
+      "internalPipes": 0,
+      "nativeEncodingUpperBytes": 37124,
+      "nativeFiles": 1,
+      "nativeReservationBytes": 65536,
+      "observerFilesystemCalls": 16384,
+      "outerDecisionSeconds": 810,
+      "outerPipes": 4,
+      "privateOperations": 2162929,
+      "storeClockSamples": 0,
+      "storeIdleSleeps": 1048576,
+      "storeOperations": 0,
+      "supervisorStarts": 1,
+      "witnessEncodingUpperBytes": 9178,
+      "witnessFiles": 1,
+      "witnessReservationBytes": 16384
+    },
+    "Qualify": {
+      "attemptDirectories": 1,
+      "backendPollCalls": 65536,
+      "backendQueues": 1,
+      "backendReadCalls": 262144,
+      "backendStartSleeps": 1048576,
+      "backendWriteCalls": 131072,
+      "directChildrenAtMost": 1,
+      "driverLoopSleeps": 6291456,
+      "fd3TransferWithProbeBytes": 524289,
+      "fd4TransferWithProbeBytes": 0,
+      "internalPipes": 5,
+      "nativeEncodingUpperBytes": 43976,
+      "nativeFiles": 6,
+      "nativeReservationBytes": 73730,
+      "observerFilesystemCalls": 0,
+      "outerDecisionSeconds": 490,
+      "outerPipes": 4,
+      "privateOperations": 3145966,
+      "storeClockSamples": 262149,
+      "storeIdleSleeps": 1048576,
+      "storeOperations": 131072,
+      "supervisorStarts": 1,
+      "witnessEncodingUpperBytes": 9178,
+      "witnessFiles": 1,
+      "witnessReservationBytes": 16384
+    }
+  },
+  "priorEligibility": null,
+  "remainingBeforeCompleteProposal": [
+    {
+      "binding": null,
+      "id": "F01",
+      "record": "Exact OS build, arm64 host, image/loader and library identities, clock and process semantics, storage class and coverage limits",
+      "role": "Independent platform custodian"
+    },
+    {
+      "binding": null,
+      "id": "F02",
+      "record": "Actual build host, make/shell/utilities, compiler and resources, SDK, linker, helper and signing paths, versions, content pins, transitive inputs, reproducibility and environment",
+      "role": "Build owner and independent reviewer"
+    },
+    {
+      "binding": null,
+      "id": "F03",
+      "record": "Exact independently trusted controller, binary, dependencies and API for delivery, identity checks, channels, cancellation, scheduling, wait, durable records and time",
+      "role": "Operator and independent reviewer"
+    },
+    {
+      "binding": null,
+      "id": "F04",
+      "record": "Bound UID, existing ancestors, policy, disjoint names and identities, receipt parent plan, forbidden roster, prior attempts, ACLs, filesystem, quotas, flush semantics and retention duration",
+      "role": "Storage owner"
+    },
+    {
+      "binding": null,
+      "id": "F05",
+      "record": "Named owner and interval, clock basis, excluded changes, stop/revocation authority, drift evidence and continuity through retrieval",
+      "role": "Change authority"
+    },
+    {
+      "binding": null,
+      "id": "F06",
+      "record": "Existing permitted private handover path, linkage standard, durable attempt eligibility authority and scope derivation rule",
+      "role": "Original evidence custodian"
+    },
+    {
+      "binding": null,
+      "id": "F07",
+      "record": "Final effects ledger including stage, transit, temporary and cache objects, evidence encoding, resource enforcement, failure and custody through retention",
+      "role": "Build and bootstrap owners"
+    }
+  ],
+  "schemaVersion": 1,
+  "separateBuildAllowances": {
+    "cumulativeProcessStarts": 128,
+    "cumulativeTemporaryBytesWritten": 134217728,
+    "cumulativeTemporaryEntries": 256,
+    "sequentialBuilds": 2,
+    "sumOfBuildDecisionSeconds": 600,
+    "threadsPeakPerBuild": 128
+  },
+  "status": "Blocked"
+}

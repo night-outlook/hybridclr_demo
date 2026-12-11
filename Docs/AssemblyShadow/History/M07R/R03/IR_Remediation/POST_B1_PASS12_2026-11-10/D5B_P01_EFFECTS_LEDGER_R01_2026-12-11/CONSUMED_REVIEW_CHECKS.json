@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-EFFECTS-LEDGER-R01",
+  "date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "baseCommit": "81b28726d311fdc26e3f292027f0ffa8016cce6b",
+  "baseTree": "d212e8f837e2398efdc84d77addd0b995c3c1730",
+  "sourceCommit": "cadc4cb7efbcb3ea2a7db0624bd175e2d8a7c058",
+  "sourceTree": "71073cee39c0a635c8196d131ba25dacb76dc14b",
+  "kind": "PrimaryAcceptanceOfAttemptStore",
+  "accepted": {
+    "requestId": "D5B-P01-ATTEMPT-STORE-R01",
+    "status": "Accepted",
+    "verdict": "PassAttemptStoreSourceOnly",
+    "scope": "Web six-file attempt store accounting, synthetic tests and evidence for part of F07 only",
+    "reviewedSource": "113d5bda94e447172476ebef5190585395cb4fed",
+    "reviewedSourceTree": "0ded2daad198ed7699bafe160202f31db8020d5d",
+    "reviewedEvidence": "d71ddb86a026193d86f71704a5dd8763b84c6cd6",
+    "reviewedEvidenceTree": "0be8e284e9a7c3f8f9328db146b9e7ee7f0e71f7",
+    "reviewedPacket": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_2026-12-11",
+    "reviewedPacketTree": "9999ab59b73a8dfbbde03c2aaa4c520250db2be1",
+    "publication": "81b28726d311fdc26e3f292027f0ffa8016cce6b",
+    "publicationTree": "d212e8f837e2398efdc84d77addd0b995c3c1730",
+    "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_INDEPENDENT_REVIEW_2026-12-11",
+    "packetTree": "7c5812eed2be81e0b908156aab84d8ef5fc8720b",
+    "materialFindings": [],
+    "requiredCorrections": [],
+    "requiredSourceCorrections": [],
+    "assessments": [
+      {
+        "topic": "Shared operation budget",
+        "source": "store.c 271\u2013410, 438\u2013480, 623\u2013670",
+        "conclusion": "Prepare and finalize share 131072 operations. The final result already includes prepare. The last manifest write leaves 33 Linux or 34 Darwin operations."
+      },
+      {
+        "topic": "Clock and worker limits",
+        "source": "store.c 152\u2013219, 690\u2013786",
+        "conclusion": "The operation cap admits at most 262149 clock samples. The separate 1048576 worker iteration bound includes successful prepare. Last-sleep submission can miss service."
+      },
+      {
+        "topic": "Descriptor disposition",
+        "source": "store.c 256\u2013324, 623\u2013670, 789\u2013811",
+        "conclusion": "Unattempted close retains an open slot. A failed close is uncertain. Successful close survives guard refusal. All slots can be closed with finalization still unsuccessful."
+      },
+      {
+        "topic": "Partial effects and consumption",
+        "source": "store.c 362\u2013410, 438\u2013480",
+        "conclusion": "136 original rows had creation with consumed clear. Of those, 22 had the attempt sync bit. No retry or reuse follows."
+      },
+      {
+        "topic": "Record layout and driver scope",
+        "source": "store.h 9\u201328, store.c 412\u2013436, 482\u2013620, driver.c 523\u2013684, 924\u2013953, 1017\u20131035",
+        "conclusion": "Both Linux branch bounds are reachable in artificial public-interface fixtures. The driver has a separate 23-event ceiling. Preserve the full reservation."
+      },
+      {
+        "topic": "Conditional authority",
+        "source": "store.c 102\u2013146, 516\u2013620, 703\u2013731, driver.c 703\u2013745, 1133\u20131169",
+        "conclusion": "All three text records remain Unadjudicated and EvidenceOnly. Retained bytes cannot supply timely clean controller acknowledgement or witnessed same-supervisor normal exit 0."
+      }
+    ],
+    "coverageLimits": [
+      "Synthetic in-memory operation responses, selected paths and guard positions only",
+      "No measured Darwin operation, live timing, durability, or leak coverage",
+      "No actual PE-02, eligibility, runtime, controller, supervisor, observation or reader result",
+      "No complete F07 effects ledger or adoption of a smaller limit"
+    ],
+    "passAdoptsTrustRoot": false,
+    "passAuthorizesLocalOperation": false
+  },
+  "indexedArtifactCount": 11,
+  "returnFiles": 12,
+  "originalDelta": 17,
+  "reviewIndexPin": {
+    "bytes": 8144,
+    "sha256": "1004c5aa337030b853e71e1fd0a7395d5508f95f7777d15a4d788a019140da55",
+    "gitBlob": "dc8fe4211a4e7ccb1dbd482676fb304886e1571d"
+  },
+  "checkedCommandRecords": 32,
+  "checkedStreams": 64,
+  "previousReplaySummary": {
+    "builds": [
+      "GCC -O2",
+      "GCC -O1 ASan UBSan, leak detection disabled"
+    ],
+    "originalCommands": 18,
+    "normalExits": 18,
+    "commandStreamsIdentical": 36,
+    "runJsonIdentical": true,
+    "originalExecutionsPerBuild": 2,
+    "rowsPerExecution": 484,
+    "columns": 24,
+    "complete": 39,
+    "prepareFailures": 214,
+    "finalFailures": 231,
+    "supplementCommands": 14,
+    "supplementNormalExits": 14,
+    "additionalExecutionsPerBuild": 2,
+    "additionalRowsPerExecution": 47,
+    "additionalColumns": 32,
+    "additionalComplete": 15,
+    "additionalPrepareFailures": 6,
+    "additionalFinalFailures": 26,
+    "matchedBoundCount": 18,
+    "limits": {
+      "attempt": 1224,
+      "receipt": 2710,
+      "driverEventLimit": 23,
+      "sharedOperations": 131072,
+      "clockSamples": 262149,
+      "idleSleeps": 1048576,
+      "manifestLinux": 1831,
+      "grossLinux": 59015,
+      "faultLinux": 58885,
+      "cleanLinux": 54830,
+      "driverLinux": 43971,
+      "fullChunksLinux": 290,
+      "manifestDarwin": 1836,
+      "grossDarwin": 59020,
+      "faultDarwin": 58890,
+      "cleanDarwin": 54835,
+      "driverDarwin": 43976,
+      "fullChunksDarwin": 296
+    },
+    "payloadReservationBytes": 73730,
+    "linuxInterfaceCleanBytesReached": 54830,
+    "linuxInterfaceFaultBytesReached": 58885,
+    "driverSaturationEstablished": false,
+    "darwinByInspectionOnly": true,
+    "actualRowsClosed": 0,
+    "actualPE02Profiles": 0
+  },
+  "primaryReplay": {
+    "reproduction": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_INDEPENDENT_REVIEW_2026-12-11/REPRODUCTION.md",
+    "matchedCommands": 32,
+    "matchedRawJSON": [
+      "raw/run.json",
+      "raw/supplement.json"
+    ],
+    "matchedCalculations": "CALCULATIONS.json",
+    "originalFailuresMatchingReferenceBytes": 103,
+    "originalFailuresMatchingReferenceBytesAndClosedAndSynced": 2,
+    "operationalCapChanged": false
+  },
+  "earlierFullG1OrPE02SuitesRerun": false,
+  "authority": {
+    "binding": "BindingBlocked",
+    "providerAdapter": "Unavailable",
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "trustRootAdopted": false,
+    "actualRAorCQRowsClosed": 0,
+    "allActualRowsOpen": 25,
+    "unknownRows": 20,
+    "unsupportedUnchangedR04RecipeOnly": [
+      "CQ-03",
+      "CQ-05",
+      "CQ-06",
+      "CQ-09",
+      "CQ-10"
+    ],
+    "PE02IndependentlyRequired": true,
+    "actualRuntimeAdmission": "NotEstablished",
+    "actualCallerQualification": "NotEstablished",
+    "readerScopeDecision": "NotReady",
+    "G2": "Blocked_NoG2AssignmentOrAuthorization",
+    "localAssignment": "None",
+    "readerInvocationAuthorized": false
+  },
+  "actualTargetEffects": {
+    "macReads": 0,
+    "privateInspections": 0,
+    "macCommands": 0,
+    "macProcesses": 0,
+    "signals": 0,
+    "builds": 0,
+    "deployments": 0,
+    "writes": 0,
+    "synchronizations": 0,
+    "observations": 0,
+    "fixtures": 0,
+    "readerAttempts": 0,
+    "cleanups": 0,
+    "providerContacts": 0,
+    "localPublications": 0
+  }
+}
