@@ -1,3 +1,17 @@
+# PE-02 compatibility R01 · independent review requested
+
+**D5B-P01-PE02-COMPATIBILITY-R01** · 2026-12-11 · Web source-only
+
+After [README](../README.md), read the [compatibility assessment](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PE02_COMPATIBILITY_R01_2026-12-11/COMPATIBILITY.md), [replay](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PE02_COMPATIBILITY_R01_2026-12-11/REPLAY.md), [state](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PE02_COMPATIBILITY_R01_2026-12-11/STATE.json) and [review request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PE02_COMPATIBILITY_R01_2026-12-11/INDEPENDENT_REVIEW_REQUEST.md). Primary compared 15 paired synthetic declarations and tested 47 native cases. The generic and G1 formats differ in both directions. Current installation compatibility remains unknown. No current PE-02 evidence was supplied.
+
+Use [repository inputs and paths](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PE02_COMPATIBILITY_R01_2026-12-11/REMOTE_STATE.json) and the [publication contract](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PE02_COMPATIBILITY_R01_2026-12-11/PUBLICATION_CONTRACT.json). All four repositories remain on `codex/assembly-shadow-r01b-h1`. For `night-outlook/hybridclr_demo` the evidence commit is the containing publication H, parent test source `78069e0816c8cea330dde571bdbbd7308379d068`. Resolve H by external Git readback. The other three heads are unchanged. No production, package, native release, build or launch pins changed.
+
+**Local Validation has no assignment.** No Local commands, setup, synchronization, diagnostics, edits, fixes, evidence collection or publication. Only the Web review above is requested. Preserve the existing records and return the independent result to Primary.
+
+**Operational G2 remains blocked.** PassNativeSupervisorSourceOnly and PassG2PreparationOnly stand. BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. No trust root adopted. All 25 actual RA/CQ rows and all 13 inputs remain open. PE-02 is independently required. No Local assignment or Mac operation. Earlier assignments below are historical.
+
+---
+
 # G2 preparation R01 accepted · no active assignment
 
 **PassG2PreparationOnly** · D5B-P01-NATIVE-SUPERVISOR-G2-PREPARATION-R01 · 2026-12-10

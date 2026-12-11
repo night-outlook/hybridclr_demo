@@ -1,3 +1,13 @@
+# PE-02 compatibility R01 · independent review requested
+
+**D5B-P01-PE02-COMPATIBILITY-R01** · 2026-12-11 · Web source-only
+
+Read [WEB_TO_LOCAL](Handoff/WEB_TO_LOCAL.md), then the [compatibility assessment](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PE02_COMPATIBILITY_R01_2026-12-11/COMPATIBILITY.md), [replay](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PE02_COMPATIBILITY_R01_2026-12-11/REPLAY.md), [state](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PE02_COMPATIBILITY_R01_2026-12-11/STATE.json) and [review request](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PE02_COMPATIBILITY_R01_2026-12-11/INDEPENDENT_REVIEW_REQUEST.md). Primary compared 15 paired synthetic declarations and tested 47 native cases. The generic and G1 formats differ in both directions. Current installation compatibility remains unknown. No current PE-02 evidence was supplied.
+
+**Operational G2 remains blocked.** PassNativeSupervisorSourceOnly and PassG2PreparationOnly stand. BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. No trust root adopted. All 25 actual RA/CQ rows and all 13 inputs remain open. PE-02 is independently required. No Local assignment or Mac operation. Earlier assignments below are historical.
+
+---
+
 # G2 preparation R01 accepted · no active assignment
 
 **PassG2PreparationOnly** · D5B-P01-NATIVE-SUPERVISOR-G2-PREPARATION-R01 · 2026-12-10
