@@ -1,3 +1,13 @@
+# G2 preparation R01 · independent review requested
+
+**D5B-P01-NATIVE-SUPERVISOR-G2-PREPARATION-R01** · 2026-12-10 · **Operational G2 remains blocked.**
+
+Read [WEB_TO_LOCAL](Handoff/WEB_TO_LOCAL.md) first, then the [decision package](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/DECISION_PACKAGE.md), [state](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/STATE.json) and [independent review request](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/INDEPENDENT_REVIEW_REQUEST.md). Primary has prepared a Web-only review of the exact G1 project inputs, proposed build and bootstrap, proposed effects, outstanding identities and independent PE-02 feasibility. No executable or host identity is admitted. The earlier report of a multiply linked system launcher merits a compatibility check against the G1 single-link rule. Current applicability is unknown.
+
+The G1 PassNativeSupervisorSourceOnly verdict, all earlier passes and the closed findings stand. BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. No trust root adopted. All 25 actual RA/CQ rows remain open. PE-02 is independently required. No Local assignment or Mac operation. Earlier assignments below are historical.
+
+---
+
 # G1 R05 independent source pass recorded
 
 **D5B-P01-NATIVE-SUPERVISOR-G1-R05** · 2026-12-10 · **PassNativeSupervisorSourceOnly**

@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-NATIVE-SUPERVISOR-G2-PREPARATION-R01",
+  "date": "2026-12-10",
+  "timezone": "America/Los_Angeles",
+  "baseCommit": "730442d0291e6b43db6c00f7b9397a272f951336",
+  "baseTree": "98731607ddeda723c42b37b3c3ac9645983015f7",
+  "kind": "G2UnresolvedEvidence",
+  "status": "Blocked",
+  "nullMeaning": "No applicable binding or decision supplied in this package. No authorization or absence inference.",
+  "items": [
+    {
+      "id": "F01",
+      "scope": "T-01",
+      "neededBy": "Before adoption",
+      "evidenceRole": "Independent platform custodian",
+      "requiredRecord": "Exact OS build, arm64 host, image/loader and library identities, clock and process semantics, storage class and coverage limits",
+      "acceptanceCheck": "Compare authenticated base records to the selected host and dependency manifest. No candidate Python inference.",
+      "verifiedBinding": null,
+      "status": "Open"
+    },
+    {
+      "id": "F02",
+      "scope": "T-02",
+      "neededBy": "Before adoption",
+      "evidenceRole": "Build owner and independent reviewer",
+      "requiredRecord": "Actual build host, make/shell/utilities, compiler and resources, SDK, linker, helper and signing paths, versions, content pins, transitive inputs, reproducibility and environment",
+      "acceptanceCheck": "Account for every compiler and linker input, default search root, build effect, operation, path and tool identity. Resolve aliases.",
+      "verifiedBinding": null,
+      "status": "Open"
+    },
+    {
+      "id": "F03",
+      "scope": "T-03",
+      "neededBy": "Before adoption",
+      "evidenceRole": "Operator and independent reviewer",
+      "requiredRecord": "Exact independently trusted controller, binary, dependencies and API for delivery, identity checks, channels, cancellation, scheduling, wait, durable records and time",
+      "acceptanceCheck": "Identify every service on the path including any opaque intermediary. Evidence of correct startup and actual wait cannot originate solely in the supervised process.",
+      "verifiedBinding": null,
+      "status": "Open"
+    },
+    {
+      "id": "F04",
+      "scope": "T-03 T-04",
+      "neededBy": "Before adoption",
+      "evidenceRole": "Storage owner",
+      "requiredRecord": "Bound UID, existing ancestors, policy, disjoint names and identities, receipt parent plan, forbidden roster, prior attempts, ACLs, filesystem, quotas, flush semantics and retention duration",
+      "acceptanceCheck": "Account for protected roots and collision classes, full physical allocation and lifecycle before any new effects. Recheck when provisioned.",
+      "verifiedBinding": null,
+      "status": "Open"
+    },
+    {
+      "id": "F05",
+      "scope": "T-04",
+      "neededBy": "Before adoption",
+      "evidenceRole": "Change authority",
+      "requiredRecord": "Named owner and interval, clock basis, excluded changes, stop/revocation authority, drift evidence and continuity through retrieval",
+      "acceptanceCheck": "Specify intervention, mount, replacement, relocation, concurrent mutation and rollback treatment. Define guards and exact witness procedure.",
+      "verifiedBinding": null,
+      "status": "Open"
+    },
+    {
+      "id": "F06",
+      "scope": "T-05",
+      "neededBy": "Before adoption",
+      "evidenceRole": "Original evidence custodian",
+      "requiredRecord": "Existing permitted private handover path, linkage standard, durable attempt eligibility authority and scope derivation rule",
+      "acceptanceCheck": "Identify accountable custodian and protected record classes without exposing anchor values. No fresh eligibility inferred.",
+      "verifiedBinding": null,
+      "status": "Open"
+    },
+    {
+      "id": "F07",
+      "scope": "T-01 T-02 T-03 T-04",
+      "neededBy": "Before adoption",
+      "evidenceRole": "Build and bootstrap owners",
+      "requiredRecord": "Final effects ledger including stage, transit, temporary and cache objects, evidence encoding, resource enforcement, failure and custody through retention",
+      "acceptanceCheck": "Replace proposed ceilings with justified maxima and actual named components. No unlisted process, tool, write or unbounded operation.",
+      "verifiedBinding": null,
+      "status": "Open"
+    },
+    {
+      "id": "F08",
+      "scope": "T-01 T-02 T-03 T-04 T-05",
+      "neededBy": "G2 decision",
+      "evidenceRole": "User after separate review",
+      "requiredRecord": "Explicit decision naming the filled root, effects, immutable package, exclusions and permitted interval",
+      "acceptanceCheck": "Adoption and operations are distinct decisions. A review verdict cannot authorize either.",
+      "verifiedBinding": null,
+      "status": "Open"
+    },
+    {
+      "id": "F09",
+      "scope": "T-01 T-02 T-03",
+      "neededBy": "E-03 before any operational use",
+      "evidenceRole": "Separately authorized build owner and independent witness",
+      "requiredRecord": "Actual paired builds, byte comparisons, evaluated command and dependencies, complete load closure, signing and deployment, current directory identities and bootstrap selection",
+      "acceptanceCheck": "Require source and artifact evidence review. Mismatch or an unresolved execution dependency leaves binding blocked.",
+      "verifiedBinding": null,
+      "status": "Open"
+    },
+    {
+      "id": "F10",
+      "scope": "E-04 PE-02",
+      "neededBy": "Before G3 observation",
+      "evidenceRole": "Independent installation or platform authority",
+      "requiredRecord": "Applicable authenticated runtime roster, complete paths, ordered dispatch, expected identities, membership, absence proofs, dependencies and capabilities",
+      "acceptanceCheck": "First test representability including link count and direct image. No assumed current identity, replacement interpreter or self-report.",
+      "verifiedBinding": null,
+      "status": "Open"
+    },
+    {
+      "id": "F11",
+      "scope": "E-05",
+      "neededBy": "G3 only",
+      "evidenceRole": "Plan owner then separately authorized observer",
+      "requiredRecord": "Lossless native profile and exact plan, byte and operation accounting, current binding and accepted comparison under same interval",
+      "acceptanceCheck": "No observed result without reviewed request and actual supervisor outcome. Retain unresolved outcomes.",
+      "verifiedBinding": null,
+      "status": "Open"
+    },
+    {
+      "id": "F12",
+      "scope": "E-06",
+      "neededBy": "G4 only",
+      "evidenceRole": "Qualification owner",
+      "requiredRecord": "Frozen finite real-candidate case set, complete per-case effects and adjudication for CQ-01 through CQ-16",
+      "acceptanceCheck": "Include negative and fault cases, exclude original private data. Twelve fixture IDs do not specify an entire campaign.",
+      "verifiedBinding": null,
+      "status": "Open"
+    },
+    {
+      "id": "F13",
+      "scope": "T-05 E-07 E-08",
+      "neededBy": "E-07 before each reliance including current binding and eligibility. E-08 only at G5",
+      "evidenceRole": "Evidence custodian and user",
+      "requiredRecord": "Exact session continuity, stable scope and unused eligibility, current disjointness, authorized input, final budgets and separate at-most-once decision",
+      "acceptanceCheck": "Prior authority cannot extend to a new session. Preserve all partial or ambiguous attempts and deny retry.",
+      "verifiedBinding": null,
+      "status": "Open"
+    }
+  ],
+  "futureRolesAreAssignments": false,
+  "authorizedCollection": false
+}

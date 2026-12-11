@@ -1,3 +1,30 @@
+# G2 preparation R01 · independent documentation review only
+
+**D5B-P01-NATIVE-SUPERVISOR-G2-PREPARATION-R01** · 2026-12-10, America/Los_Angeles
+
+**Local Validation has no assignment.** This entry supersedes earlier task instructions. After the README and this entry, Independently Review reads the [decision package](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/DECISION_PACKAGE.md), [state](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/STATE.json) and [bounded request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/INDEPENDENT_REVIEW_REQUEST.md). The proposed decision, limits and locations have no operating authority. Return PassG2PreparationOnly or ReturnRequired to Primary and stop. G2 adoption is outside the review.
+
+Primary added only a documentation and evidence packet and these two entry-point prefixes. The G1 source P is 395c90ccd2144c6c20ff5f603cdfa425458fbcb1. Evidence H is 8e38bf0537325ec49157a56f8aff126fee7c3611. The independent return is 19e95b49a210954eabb969136d1a1299c2c9b3bc. [Build inputs](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/BUILD_INPUTS.json) and [source checks](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/SOURCE_CHECKS.json) pin the unchanged native release and reader. G1-IR-01 through G1-IR-04 remain Closed_SourceOnly in their reviewed scopes. N-01 remains resolved. All prior passes stand.
+
+## Inputs on codex/assembly-shadow-r01b-h1
+
+| Repository | Reference Mac path only | Verified input head before this publication |
+| --- | --- | --- |
+| night-outlook/hybridclr_demo | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo | 730442d0291e6b43db6c00f7b9397a272f951336 |
+| night-outlook/hybridclr | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr | c3c232023724cbad565b85e9b2c3beea8ce2789a |
+| night-outlook/hybridclr_unity | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity | 948c0e3b4f8891481301770115e8ba4945eea6de |
+| night-outlook/il2cpp_plus | /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus | 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3 |
+
+The documentation child advances only hybridclr_demo. Its sole parent has tree 98731607ddeda723c42b37b3c3ac9645983015f7. The containing commit and tree are bound by external readback. [Repository inputs](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/REMOTE_STATE.json) give the Web checkout paths. [Publication contract](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/PUBLICATION_CONTRACT.json) defines the exact delta. Neither Mac paths nor host state were inspected.
+
+## Stop conditions
+
+G2 remains blocked. BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. No trust root adopted. All 25 actual RA/CQ rows remain open. PE-02 is independently required. [Unresolved records](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/MISSING_INPUTS.json) include the actual platform, toolchain, controller, custody, capacity, continuity and runtime profile. No build, deployed identity, approval, current binding or qualification is established.
+
+No Local commands, validation, fixes, output paths or evidence requests. No Mac access, sync, private inspection, operational decision, deployment, provider outreach, reader attempt, cleanup, Unity or Player action. All historical assignments below remain inactive.
+
+---
+
 # Primary acceptance of G1 R05 · no active assignment
 
 **D5B-P01-NATIVE-SUPERVISOR-G1-R05** · 2026-12-10, America/Los_Angeles · **PassNativeSupervisorSourceOnly**

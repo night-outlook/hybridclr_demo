@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-NATIVE-SUPERVISOR-G2-PREPARATION-R01",
+  "date": "2026-12-10",
+  "timezone": "America/Los_Angeles",
+  "baseCommit": "730442d0291e6b43db6c00f7b9397a272f951336",
+  "baseTree": "98731607ddeda723c42b37b3c3ac9645983015f7",
+  "kind": "RetainedRequirementMatrix",
+  "dispositionSource": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CANDIDATE_BINDING_DISPOSITION_R01_2026-12-08/REQUIREMENT_DISPOSITION.json",
+  "designSource": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROJECT_OWNED_QUALIFICATION_PROPOSAL_R01_2026-12-09/EVIDENCE_AND_GATES.md",
+  "historicalCounts": {
+    "total": 25,
+    "supportedFullCandidateRequirements": 0,
+    "unknown": 20,
+    "unsupportedUnchangedR04RecipeOnly": 5
+  },
+  "candidateBound": false,
+  "actualClosed": 0,
+  "actualOpen": 25,
+  "requirements": [
+    {
+      "id": "RA-01",
+      "requirement": "Observer identity",
+      "historicalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "designEvidenceRoute": "E-01\u2013E-03: native source/API/build/bootstrap/dependencies, reviewed under the explicit root.",
+      "actualClosed": false
+    },
+    {
+      "id": "RA-02",
+      "requirement": "Installation provenance",
+      "historicalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "designEvidenceRoute": "E-04: independent authenticated origin and exact-build coverage; not local hashes alone.",
+      "actualClosed": false
+    },
+    {
+      "id": "RA-03",
+      "requirement": "Selection chain",
+      "historicalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "designEvidenceRoute": "E-04/E-05: complete dispatch inputs, selection/ancestry/precedence and current comparison.",
+      "actualClosed": false
+    },
+    {
+      "id": "RA-04",
+      "requirement": "Startup/import closure",
+      "historicalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "designEvidenceRoute": "E-04: startup/transitive/conditional/fallback/refusal/finalization coverage.",
+      "actualClosed": false
+    },
+    {
+      "id": "RA-05",
+      "requirement": "Module forms",
+      "historicalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "designEvidenceRoute": "E-04/E-05: source, bytecode, archive, built-in/frozen/native containing objects and earlier candidates.",
+      "actualClosed": false
+    },
+    {
+      "id": "RA-06",
+      "requirement": "Native closure",
+      "historicalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "designEvidenceRoute": "E-04/E-05: transitive native images, loader rules and actual container binding.",
+      "actualClosed": false
+    },
+    {
+      "id": "RA-07",
+      "requirement": "Current binding",
+      "historicalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "designEvidenceRoute": "E-03/E-05/E-07: exact interval/session and drift checks; point checks not continuous custody.",
+      "actualClosed": false
+    },
+    {
+      "id": "RA-08",
+      "requirement": "Capabilities",
+      "historicalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "designEvidenceRoute": "E-02\u2013E-05: exact-build/source/actual API capability coverage, with S/H/A/M kept distinct.",
+      "actualClosed": false
+    },
+    {
+      "id": "RA-09",
+      "requirement": "Finite observations",
+      "historicalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "designEvidenceRoute": "E-04/E-05: roster-derived object/byte/chunk/count/time/cleanup/result bounds, no recursive expansion.",
+      "actualClosed": false
+    },
+    {
+      "id": "CQ-01",
+      "requirement": "Caller identity",
+      "historicalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "designEvidenceRoute": "E-01\u2013E-03/E-06: new caller release and actual execution path, not historical identity rewritten.",
+      "actualClosed": false
+    },
+    {
+      "id": "CQ-02",
+      "requirement": "Exact launch",
+      "historicalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "designEvidenceRoute": "E-02/E-06/E-08: unchanged seven args/literal, exact replacement environment and cwd, actual transport.",
+      "actualClosed": false
+    },
+    {
+      "id": "CQ-03",
+      "requirement": "Private input",
+      "historicalStatus": "Unsupported",
+      "statusScope": "UnchangedHistoricalR04RecipeOnly",
+      "designEvidenceRoute": "E-02/E-06/E-07: bounded once-only bytes, short writes, closure/EOF, private channel and authority.",
+      "actualClosed": false
+    },
+    {
+      "id": "CQ-04",
+      "requirement": "Separate streams",
+      "historicalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "designEvidenceRoute": "E-02/E-06: concurrent raw capture, complete separate EOF and error reporting.",
+      "actualClosed": false
+    },
+    {
+      "id": "CQ-05",
+      "requirement": "Stdout boundary",
+      "historicalStatus": "Unsupported",
+      "statusScope": "UnchangedHistoricalR04RecipeOnly",
+      "designEvidenceRoute": "E-02/E-06: 32,768+1, no discarded uncounted reads, honest incomplete prefixes.",
+      "actualClosed": false
+    },
+    {
+      "id": "CQ-06",
+      "requirement": "Stderr boundary",
+      "historicalStatus": "Unsupported",
+      "statusScope": "UnchangedHistoricalR04RecipeOnly",
+      "designEvidenceRoute": "E-02/E-06: 4,096+1, any stderr invalid, private raw retention.",
+      "actualClosed": false
+    },
+    {
+      "id": "CQ-07",
+      "requirement": "Actual termination",
+      "historicalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "designEvidenceRoute": "E-02/E-06: exact-child wait, exit versus signal and direct-child reap.",
+      "actualClosed": false
+    },
+    {
+      "id": "CQ-08",
+      "requirement": "R05 result tuple",
+      "historicalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "designEvidenceRoute": "E-02/E-06: Partial/2 and mandatory gap; source-consistent refusals and actual wait binding.",
+      "actualClosed": false
+    },
+    {
+      "id": "CQ-09",
+      "requirement": "Creation deadline",
+      "historicalStatus": "Unsupported",
+      "statusScope": "UnchangedHistoricalR04RecipeOnly",
+      "designEvidenceRoute": "E-02/E-06: pre-creation timer, isolated creation, late/uncertain return and permanent invalidity.",
+      "actualClosed": false
+    },
+    {
+      "id": "CQ-10",
+      "requirement": "Final completion deadline",
+      "historicalStatus": "Unsupported",
+      "statusScope": "UnchangedHistoricalR04RecipeOnly",
+      "designEvidenceRoute": "E-02/E-06: one 300-second budget through both EOFs, reap and proposed final persistence.",
+      "actualClosed": false
+    },
+    {
+      "id": "CQ-11",
+      "requirement": "Permanent invalidity",
+      "historicalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "designEvidenceRoute": "E-02/E-06: monotone first-fault latch, including storage/cleanup errors.",
+      "actualClosed": false
+    },
+    {
+      "id": "CQ-12",
+      "requirement": "Owned cleanup",
+      "historicalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "designEvidenceRoute": "E-02/E-06: valid ownership through signalling, no post-reap identifier reuse or inferred target.",
+      "actualClosed": false
+    },
+    {
+      "id": "CQ-13",
+      "requirement": "Cleanup budget",
+      "historicalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "designEvidenceRoute": "E-02/E-06: first-fault 5+5; early KILL has at most its own five seconds.",
+      "actualClosed": false
+    },
+    {
+      "id": "CQ-14",
+      "requirement": "Private receipt",
+      "historicalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "designEvidenceRoute": "E-02/E-03/E-06: separate bounded receipt, raw objects, finite durability and no silent truncation.",
+      "actualClosed": false
+    },
+    {
+      "id": "CQ-15",
+      "requirement": "Attempt accounting",
+      "historicalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "designEvidenceRoute": "E-02/E-06/E-07: durable pre-creation scope consumption, concurrent/restart/crash/lost-record refusal.",
+      "actualClosed": false
+    },
+    {
+      "id": "CQ-16",
+      "requirement": "Evidence level",
+      "historicalStatus": "Unknown",
+      "statusScope": "FullCandidateRequirementNotEstablished",
+      "designEvidenceRoute": "All records label source/host/API/current-Mac coverage, root assumptions and exact limitations.",
+      "actualClosed": false
+    }
+  ]
+}
