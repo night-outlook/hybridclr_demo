@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-ATTEMPT-STORE-R01",
+  "date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "baseCommit": "409e4f76633c58cb5c861e2eafede6c8858c08a9",
+  "baseTree": "80f57339540e2d08fd0eb10c1cf8d720d9b54028",
+  "sourceCommit": "113d5bda94e447172476ebef5190585395cb4fed",
+  "sourceTree": "0ded2daad198ed7699bafe160202f31db8020d5d",
+  "kind": "AttemptStorePublicationInputs",
+  "repositories": [
+    {
+      "repository": "night-outlook/hybridclr_demo",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "connectorPermissions": {
+        "admin": true,
+        "maintain": true,
+        "pull": true,
+        "push": true,
+        "triage": true
+      },
+      "connectorAndGitHeadsMatched": true,
+      "sourceHostCheckout": "/workspace/scratch/5ebcfc6d9ffb/hybridclr_demo",
+      "referenceMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo",
+      "macPathInspected": false,
+      "headAtStart": "409e4f76633c58cb5c861e2eafede6c8858c08a9",
+      "headBeforeEvidence": "113d5bda94e447172476ebef5190585395cb4fed"
+    },
+    {
+      "repository": "night-outlook/hybridclr",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "connectorPermissions": {
+        "admin": true,
+        "maintain": true,
+        "pull": true,
+        "push": true,
+        "triage": true
+      },
+      "connectorAndGitHeadsMatched": true,
+      "sourceHostCheckout": "/workspace/scratch/5ebcfc6d9ffb/hybridclr",
+      "referenceMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr",
+      "macPathInspected": false,
+      "headAtStart": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+      "headBeforeEvidence": "c3c232023724cbad565b85e9b2c3beea8ce2789a"
+    },
+    {
+      "repository": "night-outlook/hybridclr_unity",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "connectorPermissions": {
+        "admin": true,
+        "maintain": true,
+        "pull": true,
+        "push": true,
+        "triage": true
+      },
+      "connectorAndGitHeadsMatched": true,
+      "sourceHostCheckout": "/workspace/scratch/5ebcfc6d9ffb/hybridclr_unity",
+      "referenceMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity",
+      "macPathInspected": false,
+      "headAtStart": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "headBeforeEvidence": "948c0e3b4f8891481301770115e8ba4945eea6de"
+    },
+    {
+      "repository": "night-outlook/il2cpp_plus",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "connectorPermissions": {
+        "admin": true,
+        "maintain": true,
+        "pull": true,
+        "push": true,
+        "triage": true
+      },
+      "connectorAndGitHeadsMatched": true,
+      "sourceHostCheckout": "/workspace/scratch/5ebcfc6d9ffb/il2cpp_plus",
+      "referenceMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus",
+      "macPathInspected": false,
+      "headAtStart": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3",
+      "headBeforeEvidence": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3"
+    }
+  ],
+  "transport": "GitHub Connector, single-parent non-forced update with expected head",
+  "writeProof": {
+    "repository": "night-outlook/hybridclr_demo",
+    "baseBranch": "codex/assembly-shadow-r01b-h1",
+    "baseCommit": "189af31a9da0d72fa0e212cca0ce40198101cb3a",
+    "branch": "codex/primary-proposal-acceptance-r01-smoke-20261209-6a96f608",
+    "commit": "16bca49c2caf41f220443d0fb485bbc28456a13f",
+    "tree": "364c260e6fb83c6a9dd2066a9cf67094a141b70d",
+    "path": "Docs/AssemblyShadow/ConnectorSmoke/D5B_P01_PROPOSAL_ACCEPTANCE_2026-12-09_6a96f608.md",
+    "sameTransport": "GitHubConnector_CreateTree_CreateCommit_UpdateRef_ReadRef",
+    "branchAbsentBeforeCreate": true,
+    "readbackMatched": true,
+    "result": "Passed",
+    "cleanup": "Unavailable_NoConnectorDeleteRefCapability_BranchRetained",
+    "operationalPrerequisiteOnly": true
+  },
+  "retainedWriteProofReverified": true,
+  "freshSmokeMutation": false,
+  "onlyFeatureRepositoryWritten": "night-outlook/hybridclr_demo",
+  "otherThreeReadOnly": true,
+  "sourceReadbackMatched": true,
+  "publicationIdentity": "The containing Git commit is H, the evidence publication. Resolve its identity, tree and latest branch heads by external readback."
+}

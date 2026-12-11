@@ -1,0 +1,608 @@
+{
+  "inputs": {
+    "store.c": {
+      "bytes": 38315,
+      "sha256": "95329462aed8ea7d225f1a60a68d419a3983fe5480114d94b7ad1f533875d4ad"
+    },
+    "store.h": {
+      "bytes": 8980,
+      "sha256": "03e13bb35d53920bfb18d712a7658b5b47bfcf7bacc4749394a61dccd47ce7b5"
+    },
+    "hash.c": {
+      "bytes": 3299,
+      "sha256": "e1f6618788ef369ae5902b9de442a9d89cbd96ad71efc3e72f87a70565548df5"
+    },
+    "hash.h": {
+      "bytes": 459,
+      "sha256": "97fec9ed07326bfe0eccde72d65ac48f18d8946433ce3a2ca3300e98c30f88f2"
+    },
+    "store_model.c": {
+      "bytes": 12594,
+      "sha256": "739de9adac8a848c9419c5c69f23f75b3f5beeeef7ed7bbb8c45de705fe9528b"
+    },
+    "oracle.py": {
+      "bytes": 11483,
+      "sha256": "59b974ab56976e1dde900fa2c567a1f11de1377a306ce080157fa98627108966"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "gcc",
+        "--version"
+      ],
+      "timeout": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 232,
+        "sha256": "4dc9a4e32fd9e06d42fb307688c59d6d889f0ff90ce034cbefed21b0d451fd81"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-V"
+      ],
+      "timeout": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 15,
+        "sha256": "9d0ae83e540febd225949f3df4aba97c7a9f79fcf745d6c835780f52a57b50cf"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "oracle.py"
+      ],
+      "timeout": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 65070,
+        "sha256": "fa3febcf4c0b55e64220cf0e6b2e1f9844fc1ebe37eb10f455b4c49ff66bbf72"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "oracle.py",
+        "bounds"
+      ],
+      "timeout": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 442,
+        "sha256": "ba43f8131560d5cb861910c143a23b265ee416838030daabf94336a9445504ab"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I",
+        ".",
+        "-O2",
+        "-Dgetuid=sim_getuid",
+        "-Dopen=sim_open",
+        "-Dopenat=sim_openat",
+        "-Dmkdirat=sim_mkdirat",
+        "-Dfstat=sim_fstat",
+        "-Dfstatat=sim_fstatat",
+        "-Dwrite=sim_write",
+        "-Dfsync=sim_fsync",
+        "-Dclose=sim_close",
+        "-Dnanosleep=sim_nanosleep",
+        "-c",
+        "store.c",
+        "-o",
+        "opt.o"
+      ],
+      "timeout": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "nm",
+        "-u",
+        "opt.o"
+      ],
+      "timeout": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 476,
+        "sha256": "ec9e1903af99a090346762217057f1cbaec412ff57e6fdfd0156fd4a413ff213"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I",
+        ".",
+        "-O2",
+        "store_model.c",
+        "hash.c",
+        "opt.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "cases_opt"
+      ],
+      "timeout": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "nm",
+        "-u",
+        "cases_opt"
+      ],
+      "timeout": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 728,
+        "sha256": "6eb601d1a79efc2864967637d42932c6d4ae92a2aa4a2df14c78c38c4d0b8fcf"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "nm",
+        "-g",
+        "--defined-only",
+        "cases_opt"
+      ],
+      "timeout": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 1008,
+        "sha256": "55d142828290b87ef5149105f9c00e7ed6ac71c17e4bdd57f7138ddf8d0674cf"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "./cases_opt"
+      ],
+      "timeout": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 65070,
+        "sha256": "fa3febcf4c0b55e64220cf0e6b2e1f9844fc1ebe37eb10f455b4c49ff66bbf72"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "./cases_opt"
+      ],
+      "timeout": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 65070,
+        "sha256": "fa3febcf4c0b55e64220cf0e6b2e1f9844fc1ebe37eb10f455b4c49ff66bbf72"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I",
+        ".",
+        "-O1",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-no-pie",
+        "-Dgetuid=sim_getuid",
+        "-Dopen=sim_open",
+        "-Dopenat=sim_openat",
+        "-Dmkdirat=sim_mkdirat",
+        "-Dfstat=sim_fstat",
+        "-Dfstatat=sim_fstatat",
+        "-Dwrite=sim_write",
+        "-Dfsync=sim_fsync",
+        "-Dclose=sim_close",
+        "-Dnanosleep=sim_nanosleep",
+        "-c",
+        "store.c",
+        "-o",
+        "checked.o"
+      ],
+      "timeout": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "nm",
+        "-u",
+        "checked.o"
+      ],
+      "timeout": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 1514,
+        "sha256": "682504b8775b2b0b2338f991056a2c0a67560cc0283f349b9b001dadb40950eb"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I",
+        ".",
+        "-O1",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-no-pie",
+        "store_model.c",
+        "hash.c",
+        "checked.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "cases_checked"
+      ],
+      "timeout": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "nm",
+        "-u",
+        "cases_checked"
+      ],
+      "timeout": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 1621,
+        "sha256": "5af4ce441063a6aeea6193f475b577bd293ac4e071e7e0b744f4482dfa61b96c"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "nm",
+        "-g",
+        "--defined-only",
+        "cases_checked"
+      ],
+      "timeout": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 1194,
+        "sha256": "2c4e86d6b60f0bd0a5c971eaa42b034580def8bccfc608468eaae6f41f39ee7d"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0",
+        "./cases_checked"
+      ],
+      "timeout": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 65070,
+        "sha256": "fa3febcf4c0b55e64220cf0e6b2e1f9844fc1ebe37eb10f455b4c49ff66bbf72"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0",
+        "./cases_checked"
+      ],
+      "timeout": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 65070,
+        "sha256": "fa3febcf4c0b55e64220cf0e6b2e1f9844fc1ebe37eb10f455b4c49ff66bbf72"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "symbols": {
+    "opt.o": [
+      "__errno_location",
+      "memchr",
+      "memcpy",
+      "memset",
+      "p01_sha256_hex",
+      "sim_close",
+      "sim_fstat",
+      "sim_fstatat",
+      "sim_fsync",
+      "sim_getuid",
+      "sim_mkdirat",
+      "sim_nanosleep",
+      "sim_open",
+      "sim_openat",
+      "sim_write",
+      "vsnprintf"
+    ],
+    "cases_opt": [
+      "_ITM_deregisterTMCloneTable",
+      "_ITM_registerTMCloneTable",
+      "__cxa_finalize",
+      "__errno_location",
+      "__gmon_start__",
+      "__libc_start_main",
+      "exit",
+      "fflush",
+      "fprintf",
+      "memchr",
+      "memcpy",
+      "memset",
+      "printf",
+      "snprintf",
+      "strcmp",
+      "strlen",
+      "strncmp",
+      "vsnprintf"
+    ],
+    "cases_opt.project": [
+      "p01_sha256_final",
+      "p01_sha256_hex",
+      "p01_store_cancel",
+      "p01_store_descriptors",
+      "p01_store_get_finalize",
+      "p01_store_get_prepare",
+      "p01_store_init",
+      "p01_store_submit_finalize",
+      "p01_store_submit_prepare",
+      "p01_store_worker"
+    ],
+    "checked.o": [
+      "__asan_handle_no_return",
+      "__asan_init",
+      "__asan_option_detect_stack_use_after_return",
+      "__asan_register_globals",
+      "__asan_report_load1",
+      "__asan_report_load4",
+      "__asan_report_load8",
+      "__asan_report_store1",
+      "__asan_report_store4",
+      "__asan_report_store8",
+      "__asan_stack_free_5",
+      "__asan_stack_malloc_0",
+      "__asan_stack_malloc_1",
+      "__asan_stack_malloc_2",
+      "__asan_stack_malloc_3",
+      "__asan_stack_malloc_5",
+      "__asan_unregister_globals",
+      "__asan_version_mismatch_check_v8",
+      "__errno_location",
+      "__ubsan_handle_nonnull_arg_abort",
+      "__ubsan_handle_out_of_bounds_abort",
+      "__ubsan_handle_pointer_overflow_abort",
+      "__ubsan_handle_shift_out_of_bounds_abort",
+      "__ubsan_handle_type_mismatch_v1_abort",
+      "memchr",
+      "memcpy",
+      "memset",
+      "p01_sha256_hex",
+      "sim_close",
+      "sim_fstat",
+      "sim_fstatat",
+      "sim_fsync",
+      "sim_getuid",
+      "sim_mkdirat",
+      "sim_nanosleep",
+      "sim_open",
+      "sim_openat",
+      "sim_write",
+      "vsnprintf"
+    ],
+    "cases_checked": [
+      "__asan_handle_no_return",
+      "__asan_init",
+      "__asan_register_globals",
+      "__asan_report_load1",
+      "__asan_report_load4",
+      "__asan_report_load8",
+      "__asan_report_load_n",
+      "__asan_report_store1",
+      "__asan_report_store4",
+      "__asan_report_store8",
+      "__asan_stack_free_5",
+      "__asan_stack_malloc_0",
+      "__asan_stack_malloc_1",
+      "__asan_stack_malloc_2",
+      "__asan_stack_malloc_3",
+      "__asan_stack_malloc_4",
+      "__asan_stack_malloc_5",
+      "__asan_unregister_globals",
+      "__asan_version_mismatch_check_v8",
+      "__errno_location",
+      "__gmon_start__",
+      "__libc_start_main",
+      "__ubsan_handle_add_overflow_abort",
+      "__ubsan_handle_nonnull_arg_abort",
+      "__ubsan_handle_out_of_bounds_abort",
+      "__ubsan_handle_pointer_overflow_abort",
+      "__ubsan_handle_shift_out_of_bounds_abort",
+      "__ubsan_handle_sub_overflow_abort",
+      "__ubsan_handle_type_mismatch_v1_abort",
+      "exit",
+      "fflush",
+      "fprintf",
+      "memchr",
+      "memcpy",
+      "memset",
+      "printf",
+      "snprintf",
+      "strcmp",
+      "strlen",
+      "strncmp",
+      "vsnprintf"
+    ],
+    "cases_checked.project": [
+      "p01_sha256_final",
+      "p01_sha256_hex",
+      "p01_sha256_init",
+      "p01_sha256_update",
+      "p01_store_cancel",
+      "p01_store_descriptors",
+      "p01_store_get_finalize",
+      "p01_store_get_prepare",
+      "p01_store_init",
+      "p01_store_submit_finalize",
+      "p01_store_submit_prepare",
+      "p01_store_worker"
+    ]
+  },
+  "runsPerBuild": 2,
+  "leakDetection": false,
+  "measuredDarwin": false,
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "python": "Python 3.12.16",
+  "bounds": {
+    "attempt": 1224,
+    "receipt": 2710,
+    "manifestLinux": 1831,
+    "manifestDarwin": 1836,
+    "grossLinux": 59015,
+    "grossDarwin": 59020,
+    "faultLinux": 58885,
+    "faultDarwin": 58890,
+    "cleanLinux": 54830,
+    "cleanDarwin": 54835,
+    "driverEventLimit": 23,
+    "driverLinux": 43971,
+    "driverDarwin": 43976,
+    "sharedOperations": 131072,
+    "clockSamples": 262149,
+    "idleSleeps": 1048576,
+    "fullChunksLinux": 290,
+    "fullChunksDarwin": 296
+  },
+  "table": {
+    "bytes": 65070,
+    "sha256": "fa3febcf4c0b55e64220cf0e6b2e1f9844fc1ebe37eb10f455b4c49ff66bbf72"
+  },
+  "cases": 484,
+  "complete": 39,
+  "prepareFailures": 214,
+  "finalFailures": 231
+}

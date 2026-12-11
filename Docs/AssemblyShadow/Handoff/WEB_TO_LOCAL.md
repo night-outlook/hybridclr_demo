@@ -1,3 +1,17 @@
+# Attempt store R01 · independent review requested
+
+**D5B-P01-ATTEMPT-STORE-R01** · 2026-12-11 · Web source only
+
+After [README](../README.md), read the [private I/O acceptance](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_2026-12-11/PRIVATE_IO_ACCEPTANCE.md), [six-file accounting](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_2026-12-11/ACCOUNTING.md), [state](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_2026-12-11/STATE.json) and [independent review request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_2026-12-11/INDEPENDENT_REVIEW_REQUEST.md). Primary accepted PassPrivateIOBudgetSourceOnly from `409e4f76633c58cb5c861e2eafede6c8858c08a9` without corrections. The new tests compare record bytes, shared operation limits and descriptor disposition across prepare and finalize. Even identical files can accompany different live results. G1 source, limits, exclusive ownership and conditional receipt authority are unchanged.
+
+**Local Validation has no assignment.** No Local synchronization, setup, commands, edits, validation, collection or publication. No private access or provider contact. The [Web replay](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_2026-12-11/REPLAY.md) builds only synthetic tests in isolated Linux scratch. No release build, live observation, supervisor or reader execution.
+
+See [all four repositories and paths](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_2026-12-11/REMOTE_STATE.json) and the [publication contract](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_2026-12-11/PUBLICATION_CONTRACT.json). Use `codex/assembly-shadow-r01b-h1` for all four. For `night-outlook/hybridclr_demo` use the externally verified containing publication H with sole parent P `113d5bda94e447172476ebef5190585395cb4fed`. The other three heads remain unchanged. Return the independent verdict to Primary Implementation and stop.
+
+**Operational G2 remains blocked.** All prior passes stand. BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. No trust root adopted. All 25 actual RA/CQ rows and F01–F13 remain open. PE-02 independently required. No Local assignment or Mac operation. Earlier assignments below are historical.
+
+---
+
 # Private I/O budget R01 · independent review requested
 
 **D5B-P01-PRIVATE-IO-BUDGET-R01** · 2026-12-11 · Web source only

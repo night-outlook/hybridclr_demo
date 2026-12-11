@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-ATTEMPT-STORE-R01",
+  "date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "baseCommit": "409e4f76633c58cb5c861e2eafede6c8858c08a9",
+  "baseTree": "80f57339540e2d08fd0eb10c1cf8d720d9b54028",
+  "sourceCommit": "113d5bda94e447172476ebef5190585395cb4fed",
+  "sourceTree": "0ded2daad198ed7699bafe160202f31db8020d5d",
+  "kind": "AttemptStoreWebReplay",
+  "platform": "Linux x86_64",
+  "sourceInputs": {
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_2026-12-11/checks/oracle.py": {
+      "bytes": 11483,
+      "sha256": "59b974ab56976e1dde900fa2c567a1f11de1377a306ce080157fa98627108966",
+      "gitBlob": "61830362d186fefb62f701520350045a1226ef3a"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_2026-12-11/checks/replay.py": {
+      "bytes": 4904,
+      "sha256": "934fc79897584a02a4bf614ca77666b2462b98b01a6acb47c75e17a13ec0f507",
+      "gitBlob": "26b37909c7346783d22e4b95ed48f6761f489009"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_2026-12-11/checks/store_model.c": {
+      "bytes": 12594,
+      "sha256": "739de9adac8a848c9419c5c69f23f75b3f5beeeef7ed7bbb8c45de705fe9528b",
+      "gitBlob": "edf54c032288f0cb871d6c70159fbccded16d792"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/store.c": {
+      "bytes": 38315,
+      "sha256": "95329462aed8ea7d225f1a60a68d419a3983fe5480114d94b7ad1f533875d4ad",
+      "gitBlob": "c3b77f4996bb11e05fff9646f6f98d8308ec7358"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/store.h": {
+      "bytes": 8980,
+      "sha256": "03e13bb35d53920bfb18d712a7658b5b47bfcf7bacc4749394a61dccd47ce7b5",
+      "gitBlob": "e1d522a0fc164e3815985d55bb76efded8d8d048"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/hash.c": {
+      "bytes": 3299,
+      "sha256": "e1f6618788ef369ae5902b9de442a9d89cbd96ad71efc3e72f87a70565548df5",
+      "gitBlob": "fea88f7c91b268efb36e9af316907736bf67ea01"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/hash.h": {
+      "bytes": 459,
+      "sha256": "97fec9ed07326bfe0eccde72d65ac48f18d8946433ce3a2ca3300e98c30f88f2",
+      "gitBlob": "3adb70e74aba3e46c92b4e1ac24eaf9dfc9a738e"
+    }
+  },
+  "sourceSubtree": "5fdd70caa4018398f8c6081fae430c9969a63475",
+  "reviewedG1Subtree": "81b902e7f0b19690be5b9bcb0369de157712286f",
+  "contextInputs": {
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/driver.c": {
+      "bytes": 60528,
+      "sha256": "18bcee9424979ee5c142889d846b1b3fa6adb57fe7a3df67ac80407f0d3950aa",
+      "gitBlob": "57d336f3be3cf7d079aee59adaa4680faf1b3f67"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/EFFECTS.md": {
+      "bytes": 11828,
+      "sha256": "a431c6e5b462ab27d3f2ab611468ce6ff7b2223862477577b7c6296ad59b6e70",
+      "gitBlob": "402df155a7b2f891e0c4b38d0a86316ae0fbed00"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/EFFECTS.json": {
+      "bytes": 5345,
+      "sha256": "28e22449945fbe9eb9907b8588b8d9bf92240036905fefe8c6cc5f126880349d",
+      "gitBlob": "c7481e3635c87dfd3b5b730699b58ac97c04f562"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PRIVATE_IO_BUDGET_R01_2026-12-11/BUDGET.md": {
+      "bytes": 9636,
+      "sha256": "767fd46f7fcf73f5c1039299cf9a408376f8879c0e53eca1877bc78876484383",
+      "gitBlob": "3b32fa4704c3f7f83307fe2570b1dc97e70e71bc"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PRIVATE_IO_BUDGET_R01_INDEPENDENT_REVIEW_2026-12-11/INDEPENDENT_REVIEW.md": {
+      "bytes": 17208,
+      "sha256": "160c0d2a517c6bb12a53d383e6d84520a710557ff2a3cfeea5e198d26706e049",
+      "gitBlob": "51eb6700918b134c54e97552edc5c76054e5d1d5"
+    }
+  },
+  "argv": [
+    "python3",
+    "-I",
+    "-S",
+    "-B",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_2026-12-11/checks/replay.py"
+  ],
+  "timeoutSeconds": 90,
+  "exit": 0,
+  "stdout": {
+    "bytes": 14777,
+    "sha256": "d83b410b556be09d3dc6f60fb3b52cd7c7ba4c2a09ef41cecdba8a0b1ad3d237",
+    "gitBlob": "932a8628293e432b9f75bf29ec20920084b01b74"
+  },
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  "workingDirectory": "Fresh Web Linux scratch with only seven source blobs at their repository paths",
+  "storeTable": {
+    "bytes": 65070,
+    "sha256": "fa3febcf4c0b55e64220cf0e6b2e1f9844fc1ebe37eb10f455b4c49ff66bbf72",
+    "gitBlob": "4eccc5690b34dbba5fcc446061c4e63e873a1438"
+  },
+  "predictionArgv": [
+    "python3",
+    "-I",
+    "-S",
+    "-B",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_2026-12-11/checks/oracle.py"
+  ],
+  "predictionTimeoutSeconds": 20,
+  "expectedOutcomes": {
+    "cases": 484,
+    "complete": 39,
+    "prepareFailures": 214,
+    "finalFailures": 231
+  },
+  "buildConfigurations": 2,
+  "executionsPerBinary": 2,
+  "observedDarwinOperations": false,
+  "actualTargetEffects": {
+    "macReads": 0,
+    "privateInspections": 0,
+    "macCommands": 0,
+    "macProcesses": 0,
+    "signals": 0,
+    "builds": 0,
+    "deployments": 0,
+    "writes": 0,
+    "synchronizations": 0,
+    "observations": 0,
+    "fixtures": 0,
+    "readerAttempts": 0,
+    "cleanups": 0,
+    "providerContacts": 0,
+    "localPublications": 0
+  },
+  "operationalG2Started": false
+}
