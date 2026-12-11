@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-NATIVE-SUPERVISOR-G2-PREPARATION-R01",
+  "reviewDate": "2026-12-10",
+  "timezone": "America/Los_Angeles",
+  "repository": "night-outlook/hybridclr_demo",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "reviewedCommit": "3f36b08d9f600361310ffe56249da632cd688ed4",
+  "reviewedTree": "84fb1d0300c2bdfdf3fa327838cb7260bf31edf7",
+  "reviewedDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10",
+  "verdict": "PassG2PreparationOnly",
+  "method": "Immutable public repository data, static source review, byte comparisons and inert arithmetic",
+  "reviewedDirectoryTree": "494c0099f9fae528023da19ae2149d4050a84191",
+  "reviewedContractPin": {
+    "bytes": 8668,
+    "sha256": "ab8259547c45cba8ac016af9fd92a7fc2b1c4e363c359e30125b2c616ff31644",
+    "gitBlob": "5a72941fb333c87ce7264caea228140ad7555d71"
+  },
+  "publicationDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_INDEPENDENT_REVIEW_2026-12-10",
+  "expectedSoleParent": "3f36b08d9f600361310ffe56249da632cd688ed4",
+  "expectedParentTree": "84fb1d0300c2bdfdf3fa327838cb7260bf31edf7",
+  "expectedAddedPaths": [
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_INDEPENDENT_REVIEW_2026-12-10/BOUNDED_CHALLENGES.md",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_INDEPENDENT_REVIEW_2026-12-10/FINDINGS.json",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_INDEPENDENT_REVIEW_2026-12-10/INDEPENDENT_EVIDENCE.json",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_INDEPENDENT_REVIEW_2026-12-10/INDEPENDENT_REVIEW.md",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_INDEPENDENT_REVIEW_2026-12-10/LIMITS_AND_GATES.json",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_INDEPENDENT_REVIEW_2026-12-10/OBJECT_CHECKS.json",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_INDEPENDENT_REVIEW_2026-12-10/SOURCE_CHECKS.json"
+  ],
+  "expectedModifiedPaths": [],
+  "expectedDeletedPaths": [],
+  "allAdditionsMode": "100644",
+  "artifactPins": {
+    "BOUNDED_CHALLENGES.md": {
+      "bytes": 10994,
+      "sha256": "b2a68edbb67ae5c26e4367d338a61eacd8b55c9e8351d088a352442b63bd2976",
+      "gitBlob": "cb1ac37ce6e3f5ed46bf92ad9ac1bf152784cfb9"
+    },
+    "FINDINGS.json": {
+      "bytes": 3140,
+      "sha256": "b9eee94b4464b35dd5fa206f66fd2fc3ac126c0e344748670e5fa175f372f9f3",
+      "gitBlob": "0e54f326f6b4f569ebd4f464f515691f48c0e2e2"
+    },
+    "INDEPENDENT_REVIEW.md": {
+      "bytes": 7541,
+      "sha256": "f040a8dfbbc3b4a71627dd93558fac4131b23d8bd0265a913b1d7466f7c2f49f",
+      "gitBlob": "9a890548ed9ec526235efdd5de55cc73c0aa4ed9"
+    },
+    "LIMITS_AND_GATES.json": {
+      "bytes": 8385,
+      "sha256": "87b57a0d4a6be27144635f56c28635e9f5549eb1239253c718d00b539d56f1a0",
+      "gitBlob": "c9262b92083a77147a44f6d82ebc975376bc2957"
+    },
+    "OBJECT_CHECKS.json": {
+      "bytes": 10752,
+      "sha256": "74431da8b7eb17cf4424a308203707017b08c352a28848cd4e6fa0d14172d579",
+      "gitBlob": "c3749bc47a0d1877ae9c75666b52ab3a2d84b259"
+    },
+    "SOURCE_CHECKS.json": {
+      "bytes": 5540,
+      "sha256": "e1a02afe4dd0ec5bcf24d62f86c7ca18f2debe1a713860d0bafa63fd03e0bc6c",
+      "gitBlob": "321cde662441d3679d5578f4b8b99ebae3d4b3a0"
+    }
+  },
+  "indexBinding": "The containing Git tree binds this index. The publication commit and tree are reported by external readback.",
+  "targetEffects": {
+    "macReads": 0,
+    "privateInspections": 0,
+    "macCommands": 0,
+    "macProcesses": 0,
+    "signals": 0,
+    "builds": 0,
+    "deployments": 0,
+    "writes": 0,
+    "synchronizations": 0,
+    "observations": 0,
+    "fixtures": 0,
+    "readerAttempts": 0,
+    "cleanups": 0,
+    "providerContacts": 0,
+    "localPublications": 0
+  },
+  "sourceHostTestsRerun": false,
+  "rootAdopted": false,
+  "G2Authorized": false,
+  "localAssignment": null,
+  "returnTo": "Primary Implementation"
+}

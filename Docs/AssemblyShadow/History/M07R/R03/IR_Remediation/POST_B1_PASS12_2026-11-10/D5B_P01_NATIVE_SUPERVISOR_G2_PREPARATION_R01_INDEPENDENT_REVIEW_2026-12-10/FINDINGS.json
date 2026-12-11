@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-NATIVE-SUPERVISOR-G2-PREPARATION-R01",
+  "reviewDate": "2026-12-10",
+  "timezone": "America/Los_Angeles",
+  "repository": "night-outlook/hybridclr_demo",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "reviewedCommit": "3f36b08d9f600361310ffe56249da632cd688ed4",
+  "reviewedTree": "84fb1d0300c2bdfdf3fa327838cb7260bf31edf7",
+  "reviewedDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10",
+  "reviewedSoleParent": "730442d0291e6b43db6c00f7b9397a272f951336",
+  "reviewedParentTree": "98731607ddeda723c42b37b3c3ac9645983015f7",
+  "verdict": "PassG2PreparationOnly",
+  "materialFindings": [],
+  "requiredCorrections": [],
+  "nonBlockingClarifications": [
+    {
+      "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/EFFECTS.md",
+      "line": 43,
+      "topic": "Controller clock scope",
+      "assessment": "Terminal STOP and store cancellation apply on invalid controller samples or observed final expiry. Each worker keeps its own clock history and bounded fault rules. R05 precedence is explicit in BUILD_AND_BOOTSTRAP.md.",
+      "correctionRequired": false
+    }
+  ],
+  "acceptedG1FindingsPreserved": {
+    "G1-IR-01": "Closed_SourceOnly",
+    "G1-IR-02": "Closed_SourceOnly",
+    "N-01": "Resolved_DocumentationOnly_PreservedFromR02",
+    "G1-IR-03": "Closed_SourceOnly",
+    "G1-IR-04": "Closed_SourceOnly"
+  },
+  "implementationCapabilitiesEstablished": [],
+  "assessment": "All five proposed premises remain unauthenticated. The release is identifiable. Actual build, bootstrap, enforceable effects and independent installation evidence remain unbound.",
+  "pe02": {
+    "independentlyRequired": true,
+    "currentFit": "Unknown",
+    "historicalLinkCountReported": 78,
+    "exceptionTransfers": false,
+    "repeatedLayout": "Incompatible",
+    "singleLinkShim": "Incompatible",
+    "singleLinkDirectImage": "Necessary but insufficient",
+    "actualRosterAuthenticated": false
+  },
+  "receiptAuthority": "EvidenceOnly_ConditionalOnLiveTimelyCleanAcknowledgementAndSameSupervisorActualNormalExit0",
+  "operationalG2Approved": false,
+  "adoptionAuthorized": false,
+  "rootAdopted": false,
+  "collectionAuthorized": false,
+  "authority": {
+    "binding": "BindingBlocked",
+    "providerAdapter": "Unavailable",
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "trustRootAdopted": false,
+    "actualRAorCQRowsClosed": 0,
+    "allActualRowsOpen": 25,
+    "unknownRows": 20,
+    "unsupportedUnchangedR04RecipeOnly": [
+      "CQ-03",
+      "CQ-05",
+      "CQ-06",
+      "CQ-09",
+      "CQ-10"
+    ],
+    "PE02IndependentlyRequired": true,
+    "actualRuntimeAdmission": "NotEstablished",
+    "actualCallerQualification": "NotEstablished",
+    "readerScopeDecision": "NotReady",
+    "G2": "Blocked_NoG2AssignmentOrAuthorization",
+    "localAssignment": "None",
+    "readerInvocationAuthorized": false
+  },
+  "localAssignment": null,
+  "returnedTo": "Primary Implementation",
+  "stopAfterReview": true
+}

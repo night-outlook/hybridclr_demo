@@ -1,0 +1,309 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-NATIVE-SUPERVISOR-G2-PREPARATION-R01",
+  "reviewDate": "2026-12-10",
+  "timezone": "America/Los_Angeles",
+  "repository": "night-outlook/hybridclr_demo",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "reviewedCommit": "3f36b08d9f600361310ffe56249da632cd688ed4",
+  "reviewedTree": "84fb1d0300c2bdfdf3fa327838cb7260bf31edf7",
+  "reviewedDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10",
+  "method": "Static comparison of named numeric macros and source logic with the proposed limits. Arithmetic examples are independent paper checks.",
+  "matchedNumericDefines": {
+    "observe": 18,
+    "store": 22,
+    "backend": 11,
+    "privateIO": 3,
+    "requestAndDriver": 4
+  },
+  "comparisonToSourceChecks": [
+    {
+      "case": "project files outside staging set",
+      "calculation": "48 - 27",
+      "independentValue": 21,
+      "matched": true
+    },
+    {
+      "case": "project bytes outside staging set",
+      "calculation": "663568 - 460322",
+      "independentValue": 203246,
+      "matched": true
+    },
+    {
+      "case": "full private store payload",
+      "calculation": "4096 + 32769 + 4097 + 16384 + 8192 + 8192",
+      "independentValue": 73730,
+      "matched": true
+    },
+    {
+      "case": "event count times record width",
+      "calculation": "256 * 64",
+      "independentValue": 16384,
+      "matched": true
+    },
+    {
+      "case": "observer upper encoded raw bytes",
+      "calculation": "312 + 228*64 + 156*128 + 4*(128+128+128)",
+      "independentValue": 36408,
+      "matched": true
+    },
+    {
+      "case": "observer envelope plus raw",
+      "calculation": "36408 + 716",
+      "independentValue": 37124,
+      "matched": true
+    },
+    {
+      "case": "15 maximum objects plus probes",
+      "calculation": "15*(1048576+1)",
+      "independentValue": 15728655,
+      "matched": true
+    },
+    {
+      "case": "15 maximum objects minimum reads at maximum chunk",
+      "calculation": "15*(ceil(1048576/65536)+1)",
+      "independentValue": 255,
+      "matched": true
+    },
+    {
+      "case": "16 maximum objects exceed acquired budget by bytes",
+      "calculation": "16*(1048576+1) - 16777216",
+      "independentValue": 16,
+      "matched": true
+    },
+    {
+      "case": "metadata minimum at maximum counts",
+      "calculation": "5*128 + 7*64 + 2*128",
+      "independentValue": 1344,
+      "matched": true
+    },
+    {
+      "case": "filesystem minimum there with full read allowance",
+      "calculation": "1344 + 2*(128+64) + 8192",
+      "independentValue": 9920,
+      "matched": true
+    },
+    {
+      "case": "fixed regular files",
+      "calculation": "27 + 2 + 1 + 2 + 1",
+      "independentValue": 33,
+      "matched": true
+    },
+    {
+      "case": "fixed payload subtotal",
+      "calculation": "460322 + 5*1048576 + 65536",
+      "independentValue": 5768738,
+      "matched": true
+    },
+    {
+      "case": "outer record capacity",
+      "calculation": "2*4097 + 8190",
+      "independentValue": 16384,
+      "matched": true
+    },
+    {
+      "case": "observation plus outer record",
+      "calculation": "65536 + 16384",
+      "independentValue": 81920,
+      "matched": true
+    },
+    {
+      "case": "attempt plus outer record",
+      "calculation": "73730 + 16384",
+      "independentValue": 90114,
+      "matched": true
+    },
+    {
+      "case": "attempt descriptor accounting at setup",
+      "calculation": "3 + 8 + 2*5 + 1",
+      "independentValue": 22,
+      "matched": true
+    },
+    {
+      "case": "outer observation design seconds",
+      "calculation": "60 + 120 + 600 + 30",
+      "independentValue": 810,
+      "matched": true
+    },
+    {
+      "case": "outer attempt design seconds",
+      "calculation": "60 + 120 + 300 + 10",
+      "independentValue": 490,
+      "matched": true
+    },
+    {
+      "case": "unknown rows",
+      "calculation": "9 + (16 - 5)",
+      "independentValue": 20,
+      "matched": true
+    },
+    {
+      "case": "open rows",
+      "calculation": "20 + 5",
+      "independentValue": 25,
+      "matched": true
+    }
+  ],
+  "additionalBounds": {
+    "directoryCount": 11,
+    "combinedTemporaryEntriesCreatedAcrossTwoBuilds": 256,
+    "combinedTemporaryBytesWrittenAcrossTwoBuilds": 134217728,
+    "conditionalShortfallIf88DistinctForbiddenFiles": 24,
+    "maximumRawPlusWorkingReserve": 37432,
+    "abiDependentAdditionalCheck": "sizeof(struct p01_obs_result) + 1024 must also fit the declared capacity",
+    "campaignIncrementBytes": "81920*O + 90114*(Q+C)",
+    "currentAuthorizedCounts": {
+      "O": 0,
+      "Q": 0,
+      "C": 0
+    },
+    "actualFit": null
+  },
+  "historicalDisposition": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CANDIDATE_BINDING_DISPOSITION_R01_2026-12-08/REQUIREMENT_DISPOSITION.json",
+  "evidenceRoutes": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROJECT_OWNED_QUALIFICATION_PROPOSAL_R01_2026-12-09/EVIDENCE_AND_GATES.md",
+  "matchedByIdNameStatusScopeClosureAndRoute": 25,
+  "unknown": [
+    "RA-01",
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-05",
+    "RA-06",
+    "RA-07",
+    "RA-08",
+    "RA-09",
+    "CQ-01",
+    "CQ-02",
+    "CQ-04",
+    "CQ-07",
+    "CQ-08",
+    "CQ-11",
+    "CQ-12",
+    "CQ-13",
+    "CQ-14",
+    "CQ-15",
+    "CQ-16"
+  ],
+  "unsupportedOnlyForUnchangedHistoricalRecipe": [
+    "CQ-03",
+    "CQ-05",
+    "CQ-06",
+    "CQ-09",
+    "CQ-10"
+  ],
+  "allActualRowsOpen": [
+    "RA-01",
+    "RA-02",
+    "RA-03",
+    "RA-04",
+    "RA-05",
+    "RA-06",
+    "RA-07",
+    "RA-08",
+    "RA-09",
+    "CQ-01",
+    "CQ-02",
+    "CQ-03",
+    "CQ-04",
+    "CQ-05",
+    "CQ-06",
+    "CQ-07",
+    "CQ-08",
+    "CQ-09",
+    "CQ-10",
+    "CQ-11",
+    "CQ-12",
+    "CQ-13",
+    "CQ-14",
+    "CQ-15",
+    "CQ-16"
+  ],
+  "closed": [],
+  "openUnboundInputs": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F12",
+    "F13"
+  ],
+  "rootDecisionsAdopted": [],
+  "priorPasses": {
+    "reader": "b03c3bad8f87c864298b6593f036578da3ed36e7",
+    "methods": "b27158cc414092432cca149c06ea98c8178da33c",
+    "runtimePlan": "49f277a318521cc6d6d403f7fce2ade3c959b961",
+    "invocationData": "92f05cfa29160a15ccd1d4288824e48cfa7a7238",
+    "projectOwnedProposal": "189af31a9da0d72fa0e212cca0ce40198101cb3a"
+  },
+  "g1ReviewCommit": "19e95b49a210954eabb969136d1a1299c2c9b3bc",
+  "g1Verdict": "PassNativeSupervisorSourceOnly",
+  "evidenceStatusPreserved": {
+    "E-01": "Proposed_NotAdopted",
+    "E-02": "PassNativeSupervisorSourceOnly",
+    "E-03": "NotEstablished",
+    "E-04": "Missing_PE02",
+    "E-05": "NotBound",
+    "E-06": "NotRun_ActualCandidate",
+    "E-07": "HistoricalFactsOnly_NewContinuityAndEligibilityUnestablished",
+    "E-08": "NotReady"
+  },
+  "authorityPreserved": {
+    "binding": "BindingBlocked",
+    "providerAdapter": "Unavailable",
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "trustRootAdopted": false,
+    "actualRAorCQRowsClosed": 0,
+    "allActualRowsOpen": 25,
+    "unknownRows": 20,
+    "unsupportedUnchangedR04RecipeOnly": [
+      "CQ-03",
+      "CQ-05",
+      "CQ-06",
+      "CQ-09",
+      "CQ-10"
+    ],
+    "PE02IndependentlyRequired": true,
+    "actualRuntimeAdmission": "NotEstablished",
+    "actualCallerQualification": "NotEstablished",
+    "readerScopeDecision": "NotReady",
+    "G2": "Blocked_NoG2AssignmentOrAuthorization",
+    "localAssignment": "None",
+    "readerInvocationAuthorized": false
+  },
+  "otherGatesPreserved": {
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "D5BLocalExecution": "NotAuthorized",
+    "D5LocalValidation": "NotAuthorized",
+    "independentlyReviewedExecutableAdmission": "Pending",
+    "approvedEnvelopeGitBlob": null,
+    "R03Accepted": false,
+    "H2Passed": false,
+    "ReadyForHumanReviewGate": false,
+    "nativeUnityPlayer": "NotRun",
+    "realPlayerCellsNoCoverage": 18
+  },
+  "authorizedTargetEffects": {
+    "macReads": 0,
+    "privateInspections": 0,
+    "macCommands": 0,
+    "macProcesses": 0,
+    "signals": 0,
+    "builds": 0,
+    "deployments": 0,
+    "writes": 0,
+    "synchronizations": 0,
+    "observations": 0,
+    "fixtures": 0,
+    "readerAttempts": 0,
+    "cleanups": 0,
+    "providerContacts": 0,
+    "localPublications": 0
+  }
+}
