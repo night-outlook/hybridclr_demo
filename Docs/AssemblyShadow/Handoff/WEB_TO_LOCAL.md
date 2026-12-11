@@ -1,3 +1,17 @@
+# Private I/O budget R01 · independent review requested
+
+**D5B-P01-PRIVATE-IO-BUDGET-R01** · 2026-12-11 · Web source only
+
+After [README](../README.md), read the [outer witness acceptance](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PRIVATE_IO_BUDGET_R01_2026-12-11/OUTER_WITNESS_ACCEPTANCE.md), [calculations](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PRIVATE_IO_BUDGET_R01_2026-12-11/BUDGET.md), [state](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PRIVATE_IO_BUDGET_R01_2026-12-11/STATE.json) and [independent review request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PRIVATE_IO_BUDGET_R01_2026-12-11/INDEPENDENT_REVIEW_REQUEST.md). Primary accepted PassOuterWitnessSourceOnly from `404b46a2dbb5fd66725531991f1b8c6b2a45ef1b` without corrections. Every decoded witness remains Unadjudicated and EvidenceOnly. The new tests cover private operation counters and request lengths for part of F07. G1 source, operational limits and conditional receipt authority are unchanged.
+
+**Local Validation has no assignment.** No Local synchronization, setup, commands, edits, validation, collection or publication. No private access or provider contact. The [Web replay](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PRIVATE_IO_BUDGET_R01_2026-12-11/REPLAY.md) builds only synthetic tests in isolated Linux scratch. No release build, live observation, supervisor or reader execution.
+
+See [all four repositories and paths](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PRIVATE_IO_BUDGET_R01_2026-12-11/REMOTE_STATE.json) and the [publication contract](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PRIVATE_IO_BUDGET_R01_2026-12-11/PUBLICATION_CONTRACT.json). Use `codex/assembly-shadow-r01b-h1` for all four. For `night-outlook/hybridclr_demo` use the externally verified containing publication H with sole parent P `e6d1dd4c9ce11ee770f0ee876f8cb22dddb091fe`. The other three heads remain unchanged. Return the independent verdict to Primary Implementation and stop.
+
+**Operational G2 remains blocked.** All prior passes stand. BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. No trust root adopted. All 25 actual RA/CQ rows and F01–F13 remain open. PE-02 independently required. No Local assignment or Mac operation. Earlier assignments below are historical.
+
+---
+
 # Outer witness R01 · independent review requested
 
 **D5B-P01-OUTER-WITNESS-R01** · 2026-12-11 · Web reference source only

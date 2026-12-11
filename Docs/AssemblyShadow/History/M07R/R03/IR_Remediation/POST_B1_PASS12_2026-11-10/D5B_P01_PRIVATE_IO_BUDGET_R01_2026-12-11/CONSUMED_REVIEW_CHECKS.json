@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-PRIVATE-IO-BUDGET-R01",
+  "date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "baseCommit": "404b46a2dbb5fd66725531991f1b8c6b2a45ef1b",
+  "baseTree": "55ae5bc493ada23870d421cd59647433576e6ea3",
+  "sourceCommit": "e6d1dd4c9ce11ee770f0ee876f8cb22dddb091fe",
+  "sourceTree": "248628624750c128f11e7f0af5089c07102e1459",
+  "kind": "PrimaryAcceptanceOfOuterWitness",
+  "accepted": {
+    "requestId": "D5B-P01-OUTER-WITNESS-R01",
+    "status": "Accepted",
+    "verdict": "PassOuterWitnessSourceOnly",
+    "scope": "Reference codec, proposed format, tests and evidence for part of F07 and interpretation of F03 only",
+    "reviewedSource": "baf256cb84de0afc8206cc67eedbbc0a678a05c8",
+    "reviewedSourceTree": "34a676b9dff5a156455053787fbd18c91baf2c0a",
+    "reviewedEvidence": "da77707cd5dec107a1f6e97b07c2f0dd6affcfda",
+    "reviewedEvidenceTree": "0f5474db84319051c36bf3c124584fece36e0f69",
+    "reviewedPacket": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_OUTER_WITNESS_R01_2026-12-11",
+    "reviewedPacketTree": "bb3347bfc2638ec5cb27f2ba0582b15f6ea05a17",
+    "publication": "404b46a2dbb5fd66725531991f1b8c6b2a45ef1b",
+    "publicationTree": "55ae5bc493ada23870d421cd59647433576e6ea3",
+    "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_OUTER_WITNESS_R01_INDEPENDENT_REVIEW_2026-12-11",
+    "packetTree": "357e44ef89a2c44501bb86d4f30b98b0c1e88236",
+    "materialFindings": [],
+    "requiredCorrections": [],
+    "requiredSourceCorrections": [],
+    "assessments": [
+      {
+        "topic": "Representability and byte limits",
+        "source": "outer_witness.py lines 113\u2013175 and 247\u2013277",
+        "independentChecks": "matrix, framing, single_bits",
+        "conclusion": "The maximum encoded size fits the existing proposal. External binding and a separately supplied digest are both required. A fresh digest alone cannot establish origin."
+      },
+      {
+        "topic": "Channel and subject separation",
+        "source": "outer_witness.py lines 178\u2013214",
+        "independentChecks": "transfers, matrix, framing",
+        "conclusion": "Incomplete, uncertain and inconsistent observations survive when representable. The wait concerns the supervisor. Observations cannot prove live identity, remote receipt, custody or exclusive ownership."
+      },
+      {
+        "topic": "Order and timing",
+        "source": "outer_witness.py lines 215\u2013244",
+        "independentChecks": "timing",
+        "conclusion": "Delivery precedes wait. Both output terminals can straddle wait. Known expiry survives regression. The record covers a sparse prefix only."
+      },
+      {
+        "topic": "Disposition",
+        "source": "outer_witness.py lines 91\u201397 and 247\u2013277",
+        "independentChecks": "evidence",
+        "conclusion": "Every successful decode remains Unadjudicated and EvidenceOnly even when no discrepancy is listed. No admission, eligibility or retry authority."
+      }
+    ],
+    "unresolved": [
+      "IndependentOriginAndCustody",
+      "ActualLiveWait",
+      "InternalDecisionAndTiming",
+      "FinalRetentionAndClose"
+    ],
+    "disposition": "Unadjudicated",
+    "evidenceAuthority": "EvidenceOnly",
+    "referenceCodecOnly": true,
+    "passAdoptsTrustRoot": false,
+    "passAuthorizesLocalOperation": false
+  },
+  "indexedArtifactCount": 13,
+  "returnFiles": 14,
+  "originalDelta": 15,
+  "reviewIndexPin": {
+    "bytes": 8822,
+    "sha256": "8b7391cc04ce95cbbe74400701024cae8f307cf82f868f6750d7ad0ff33f4c77",
+    "gitBlob": "acb186e786dfbc1e983faa1b7d7990a8b9e857c0"
+  },
+  "checkedCommandRecords": 6,
+  "checkedStreams": 12,
+  "previousReplaySummary": {
+    "configurations": [
+      "normal",
+      "optimized"
+    ],
+    "submittedCommands": 4,
+    "independentCommands": 2,
+    "normalExits": 6,
+    "submittedStreamsExactVsH": 6,
+    "unitDurationOnlyDifferences": 2,
+    "independentOutputIdentical": true,
+    "perConfiguration": {
+      "unitMethodsPassed": 14,
+      "orderedMatrixRecordsMatched": 288,
+      "properPrefixesRefused": 2894,
+      "callOriginalPinRefused": 8208,
+      "callNewPinRefused": 4793,
+      "callNewPinEvidenceOnly": 3415,
+      "postCreationPermutations": 5280,
+      "orderDiscrepancies": 5198,
+      "independentDecodesChecked": 9252,
+      "withoutListedDiscrepancy": 1441,
+      "authorityChanges": 0
+    },
+    "maximumEncoding": {
+      "Observe": {
+        "channels": 4,
+        "events": 15,
+        "maximumFramingBytes": 984,
+        "maximumTotalBytes": 9178,
+        "marginBytes": 7206
+      },
+      "Qualify": {
+        "channels": 4,
+        "events": 15,
+        "maximumFramingBytes": 984,
+        "maximumTotalBytes": 9178,
+        "marginBytes": 7206
+      },
+      "Call": {
+        "channels": 5,
+        "events": 17,
+        "maximumFramingBytes": 1076,
+        "maximumTotalBytes": 9270,
+        "marginBytes": 7114
+      }
+    },
+    "actualRowsClosed": 0,
+    "actualPE02Profiles": 0
+  },
+  "difference": "Only elapsed unittest times in the two unit stderr streams differed between submission and review. Duration-only substitution in memory reproduced the original pins.",
+  "primaryReplay": {
+    "reproduction": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_OUTER_WITNESS_R01_INDEPENDENT_REVIEW_2026-12-11/REPRODUCTION.md",
+    "matchedCommands": 6,
+    "onlyPermittedVariation": "Elapsed seconds in the two unit stderr streams"
+  },
+  "earlierG1OrPE02SuitesRerun": false,
+  "authority": {
+    "binding": "BindingBlocked",
+    "providerAdapter": "Unavailable",
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "trustRootAdopted": false,
+    "actualRAorCQRowsClosed": 0,
+    "allActualRowsOpen": 25,
+    "unknownRows": 20,
+    "unsupportedUnchangedR04RecipeOnly": [
+      "CQ-03",
+      "CQ-05",
+      "CQ-06",
+      "CQ-09",
+      "CQ-10"
+    ],
+    "PE02IndependentlyRequired": true,
+    "actualRuntimeAdmission": "NotEstablished",
+    "actualCallerQualification": "NotEstablished",
+    "readerScopeDecision": "NotReady",
+    "G2": "Blocked_NoG2AssignmentOrAuthorization",
+    "localAssignment": "None",
+    "readerInvocationAuthorized": false
+  },
+  "actualTargetEffects": {
+    "macReads": 0,
+    "privateInspections": 0,
+    "macCommands": 0,
+    "macProcesses": 0,
+    "signals": 0,
+    "builds": 0,
+    "deployments": 0,
+    "writes": 0,
+    "synchronizations": 0,
+    "observations": 0,
+    "fixtures": 0,
+    "readerAttempts": 0,
+    "cleanups": 0,
+    "providerContacts": 0,
+    "localPublications": 0
+  }
+}
