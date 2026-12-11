@@ -1,3 +1,36 @@
+# Primary acceptance of G1 R05 · no active assignment
+
+**D5B-P01-NATIVE-SUPERVISOR-G1-R05** · 2026-12-10, America/Los_Angeles · **PassNativeSupervisorSourceOnly**
+
+Primary has recorded the returned independent verdict. This closes the pending R05 source review below. No source corrections, further independent review or Local work are assigned. G2 remains blocked and unassigned. BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. No trust root adopted. All 25 actual RA/CQ rows remain open. PE-02 is independently required. No Local assignment or Mac operation.
+
+## Read order and identity
+
+After the README and this prefix, read the [acceptance record](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_PRIMARY_ACCEPTANCE_2026-12-10/PRIMARY_ACCEPTANCE.md), [state](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_PRIMARY_ACCEPTANCE_2026-12-10/STATE.json) and [verification record](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_PRIMARY_ACCEPTANCE_2026-12-10/SOURCE_CHECKS.json). The [independent report](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_INDEPENDENT_REVIEW_2026-12-10/INDEPENDENT_REVIEW.md) and [findings](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_INDEPENDENT_REVIEW_2026-12-10/FINDINGS.json) govern the source verdict. The original source and evidence packet remains unchanged.
+
+- Reviewed source P is `395c90ccd2144c6c20ff5f603cdfa425458fbcb1`, tree `1319dbd7b29577f12255e135a931a7f61bd15554`.
+- Evidence H is `8e38bf0537325ec49157a56f8aff126fee7c3611`, tree `c723e035a9aa2e54665a1e2fc81321fbb0a0d42b`.
+- Independent return is `19e95b49a210954eabb969136d1a1299c2c9b3bc`, tree `967a3cec3da316e538828329678f8edf030a79bf`. It is the sole parent of this documentation receipt.
+
+The table records the verified inputs on `codex/assembly-shadow-r01b-h1`. The containing receipt advances only hybridclr_demo. Its final commit and tree are supplied by the external Git readback. Mac paths are references only.
+
+| Repository | Reference Mac path | Head before receipt |
+| --- | --- | --- |
+| night-outlook/hybridclr_demo | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `19e95b49a210954eabb969136d1a1299c2c9b3bc` |
+| night-outlook/hybridclr | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | `c3c232023724cbad565b85e9b2c3beea8ce2789a` |
+| night-outlook/hybridclr_unity | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | `948c0e3b4f8891481301770115e8ba4945eea6de` |
+| night-outlook/il2cpp_plus | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3` |
+
+## Disposition and stop
+
+G1-IR-01 through G1-IR-04 remain limited to their reviewed source scopes. N-01 remains resolved for documentation. All earlier accepted passes stand. No code, test, package, native build, selected backend or launch pin changed. The independent Linux evidence covers 140 expected command outcomes and 7 original, 18 supplemental and 16 additional cases per build. The two R04 negative controls reproduced all nine prior failures. Primary verified the archived evidence without rerunning the suites.
+
+The source-review prerequisite has been satisfied. G2 still requires a separate concrete root, build, bootstrap and effects package and a separate decision. This receipt neither starts that work nor requests approval. Runtime admission and caller qualification remain NotEstablished. Reader scope remains NotReady. Twenty actual rows remain Unknown. CQ-03/05/06/09/10 remain Unsupported only for the unchanged R04 recipe.
+
+There are no Local commands, fixes, evidence paths or validation requirements for this receipt. Do not initiate synchronization, observation, build, deployment, private access, provider outreach, cleanup, Unity/Player testing or a reader attempt. Local-owned records remain unchanged. Stop here. All earlier assignments below are historical.
+
+---
+
 # Primary handoff — independently review G1 R05
 
 **D5B-P01-NATIVE-SUPERVISOR-G1-R05** · 2026-12-10, America/Los_Angeles. Independent source review only. **No Local assignment.**

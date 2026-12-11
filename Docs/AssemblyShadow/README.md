@@ -1,3 +1,15 @@
+# G1 R05 independent source pass recorded
+
+**D5B-P01-NATIVE-SUPERVISOR-G1-R05** · 2026-12-10 · **PassNativeSupervisorSourceOnly**
+
+Primary accepted the [independent return](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_INDEPENDENT_REVIEW_2026-12-10/INDEPENDENT_REVIEW.md) at `19e95b49a210954eabb969136d1a1299c2c9b3bc`. G1-IR-03 and G1-IR-04 closed at source level. The earlier G1-IR-01 and G1-IR-02 closures and N-01 resolution stand. No material findings or required source corrections remain for the reviewed pair.
+
+Read [WEB_TO_LOCAL](Handoff/WEB_TO_LOCAL.md), [Primary acceptance](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_PRIMARY_ACCEPTANCE_2026-12-10/PRIMARY_ACCEPTANCE.md) and [current state](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_PRIMARY_ACCEPTANCE_2026-12-10/STATE.json). This entry completes the R05 review assignment below. The original packets retain their publication-time status.
+
+**G2 remains blocked and unassigned. BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. No trust root adopted. All 25 actual RA/CQ rows remain open. PE-02 is independently required. No Local assignment or Mac operation.** No further assignment is issued.
+
+---
+
 # Current handoff — G1 R05 awaiting independent source review
 
 **D5B-P01-NATIVE-SUPERVISOR-G1-R05** · 2026-12-10 · **Independently Review only. No Local assignment.**

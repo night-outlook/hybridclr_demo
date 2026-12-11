@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-NATIVE-SUPERVISOR-G1-R05",
+  "receiptId": "D5B-P01-NATIVE-SUPERVISOR-G1-R05-PRIMARY-ACCEPTANCE",
+  "date": "2026-12-10",
+  "timezone": "America/Los_Angeles",
+  "kind": "G1SourceAcceptancePreservation",
+  "incomingCommit": "19e95b49a210954eabb969136d1a1299c2c9b3bc",
+  "incomingTree": "967a3cec3da316e538828329678f8edf030a79bf",
+  "retainedStateSource": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_2026-12-10/STATE.json",
+  "retainedStateDecodedEquality": {
+    "binding": true,
+    "providerAdapter": true,
+    "acceptedReader": true,
+    "acceptedDesign": true,
+    "acceptedRuntimePlanValidator": true,
+    "acceptedInvocationDataValidator": true,
+    "carriedEstablishedEvidence": true,
+    "requirementCounts": true,
+    "unsupportedUnchangedR04RecipeIds": true,
+    "otherFacilityApis": true,
+    "existingProviderEvidenceRoute": true,
+    "gates": true
+  },
+  "entryPointByteChecks": {
+    "Docs/AssemblyShadow/README.md": {
+      "incoming": {
+        "bytes": 541253,
+        "sha256": "1164ff42ae7c7ea44ddc3fbfd70ed8f3f5e5d7cfb7351a1e3d2b5c530698a1dd",
+        "gitBlob": "4faec859ac587268adfd4eac8388465e3bc20902"
+      },
+      "newPrefix": {
+        "bytes": 1320,
+        "sha256": "f34b244b7d327bc38cf995e8f46491a7ed3344c10b0f16e9252894364ed0b14e",
+        "gitBlob": "aca6a528532f1497f0e673d70831bdbbbf682911"
+      },
+      "fullResult": {
+        "bytes": 542573,
+        "sha256": "6b9d7e965b2484a6fd57b71ba3c5694e81fa02cf03d89a1ddb7232ddb80ec4fc",
+        "gitBlob": "6b54b74c95a0fd68aa0914e989695b85ce6034ef"
+      },
+      "completeIncomingSuffixPreserved": true
+    },
+    "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md": {
+      "incoming": {
+        "bytes": 693597,
+        "sha256": "f502a3a22d31b5fe13c1559d302fe018aee08a0c4ff703963a5b4e8d9b6a4051",
+        "gitBlob": "19fe46f936345a3cd68655c117f72c927843ba18"
+      },
+      "newPrefix": {
+        "bytes": 4110,
+        "sha256": "7aa0ce969d78ebf654f65fd8d2f0f601de1a90db66e5d9c6ab4afdd582f08124",
+        "gitBlob": "65802b1f7e470a6d96bcec204b09ee2782c249df"
+      },
+      "fullResult": {
+        "bytes": 697707,
+        "sha256": "fdc2d51664c44db9811b794a718648e282bd7f2fa272064a47abe527270d31b5",
+        "gitBlob": "3d784a066dd4e5226ad076b71ddab694a0c1eed2"
+      },
+      "completeIncomingSuffixPreserved": true
+    }
+  },
+  "requiredUnchangedGitObjects": {
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1": "81b902e7f0b19690be5b9bcb0369de157712286f",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_2026-12-10": "8cdef840d6573a78c5e18c77887dbafc7b03e691",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_INDEPENDENT_REVIEW_2026-12-10": "1b8aa9cc2a76ff4e9385ead44c372e0b4bce8b7a",
+    "Tools": "7101eb4e5832888506224c2cbb17c218b85d9cb6",
+    "Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md": "152930a2e75d6db8a5cb84285ac315056caa610e",
+    "Docs/AssemblyShadow/Handoff/RETURN_TO_WEB.md": "c071b44c9fd6429fafa3bb4707c0a0a5837bdc4a",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/p01_reconcile_v1.py": "fd28e4eacd3aa8548786c9594b7b34e2bb729265",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/LAUNCH_SPEC.json": "c7b576d78162ac99b6f5e8d4da4fbe5984afca68"
+  },
+  "localOwnedRecordPins": [
+    {
+      "path": "LOCAL_VALIDATION.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "152930a2e75d6db8a5cb84285ac315056caa610e",
+      "size": 1328869,
+      "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/152930a2e75d6db8a5cb84285ac315056caa610e"
+    },
+    {
+      "path": "RETURN_TO_WEB.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c071b44c9fd6429fafa3bb4707c0a0a5837bdc4a",
+      "size": 731751,
+      "url": "https://api.github.com/repos/night-outlook/hybridclr_demo/git/blobs/c071b44c9fd6429fafa3bb4707c0a0a5837bdc4a"
+    }
+  ],
+  "acceptedPasses": {
+    "reader": "b03c3bad8f87c864298b6593f036578da3ed36e7",
+    "methods": "b27158cc414092432cca149c06ea98c8178da33c",
+    "runtimePlan": "49f277a318521cc6d6d403f7fce2ade3c959b961",
+    "invocationData": "92f05cfa29160a15ccd1d4288824e48cfa7a7238",
+    "projectOwnedProposal": "189af31a9da0d72fa0e212cca0ce40198101cb3a"
+  },
+  "priorProposalDesignVerdict": "PassProjectOwnedQualificationProposalDesignOnly",
+  "privateEvidenceFactsCarriedUnchanged": true,
+  "privateEvidenceValuesRead": false,
+  "existingPacketsModified": false,
+  "sourceOrTestChanges": false,
+  "localOwnedRecordsModified": false,
+  "retainedTestEvidenceReplayed": false,
+  "authority": {
+    "binding": "BindingBlocked",
+    "providerAdapter": "Unavailable",
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "trustRootAdopted": false,
+    "actualRAorCQRowsClosed": 0,
+    "allActualRowsOpen": 25,
+    "unknownRows": 20,
+    "unsupportedUnchangedR04RecipeOnly": [
+      "CQ-03",
+      "CQ-05",
+      "CQ-06",
+      "CQ-09",
+      "CQ-10"
+    ],
+    "PE02IndependentlyRequired": true,
+    "actualRuntimeAdmission": "NotEstablished",
+    "actualCallerQualification": "NotEstablished",
+    "readerScopeDecision": "NotReady",
+    "G2": "Blocked_NoG2AssignmentOrAuthorization",
+    "localAssignment": "None",
+    "readerInvocationAuthorized": false
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-NATIVE-SUPERVISOR-G1-R05",
+  "receiptId": "D5B-P01-NATIVE-SUPERVISOR-G1-R05-PRIMARY-ACCEPTANCE",
+  "date": "2026-12-10",
+  "timezone": "America/Los_Angeles",
+  "kind": "G1PrimaryAcceptanceSourceChecks",
+  "repository": "night-outlook/hybridclr_demo",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "incomingReviewCommit": "19e95b49a210954eabb969136d1a1299c2c9b3bc",
+  "incomingReviewTree": "967a3cec3da316e538828329678f8edf030a79bf",
+  "verifiedSoleParentChain": [
+    {
+      "commit": "395c90ccd2144c6c20ff5f603cdfa425458fbcb1",
+      "tree": "1319dbd7b29577f12255e135a931a7f61bd15554",
+      "soleParent": "47dff8f73d2bea29ca4de2d4547c711f52f91aa2"
+    },
+    {
+      "commit": "8e38bf0537325ec49157a56f8aff126fee7c3611",
+      "tree": "c723e035a9aa2e54665a1e2fc81321fbb0a0d42b",
+      "soleParent": "395c90ccd2144c6c20ff5f603cdfa425458fbcb1"
+    },
+    {
+      "commit": "19e95b49a210954eabb969136d1a1299c2c9b3bc",
+      "tree": "967a3cec3da316e538828329678f8edf030a79bf",
+      "soleParent": "8e38bf0537325ec49157a56f8aff126fee7c3611"
+    }
+  ],
+  "exactSubject": {
+    "repository": "night-outlook/hybridclr_demo",
+    "branch": "codex/assembly-shadow-r01b-h1",
+    "sourceCommit": "395c90ccd2144c6c20ff5f603cdfa425458fbcb1",
+    "sourceTree": "1319dbd7b29577f12255e135a931a7f61bd15554",
+    "sourceSoleParent": "47dff8f73d2bea29ca4de2d4547c711f52f91aa2",
+    "sourceSoleParentTree": "297c523fa5f32478aa92fcc0912e150447c73ee9",
+    "evidenceCommit": "8e38bf0537325ec49157a56f8aff126fee7c3611",
+    "evidenceTree": "c723e035a9aa2e54665a1e2fc81321fbb0a0d42b",
+    "evidenceSoleParent": "395c90ccd2144c6c20ff5f603cdfa425458fbcb1",
+    "sourceDirectory": "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+    "sourceSubtree": "81b902e7f0b19690be5b9bcb0369de157712286f",
+    "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_2026-12-10",
+    "reviewedRequest": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_2026-12-10/INDEPENDENT_REVIEW_REQUEST.md"
+  },
+  "reviewDelta": {
+    "added": 404,
+    "modified": 0,
+    "deleted": 0,
+    "renamed": 0,
+    "matchedDeclaredPaths": true,
+    "directory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_INDEPENDENT_REVIEW_2026-12-10",
+    "subtree": "1b8aa9cc2a76ff4e9385ead44c372e0b4bce8b7a",
+    "completeFilesChecked": 404,
+    "independentArtifactPinsChecked": 403,
+    "indexBoundByGitTree": true
+  },
+  "reviewedPacket": {
+    "sourceFiles": 48,
+    "packetFiles": 361,
+    "canonicalEntryPoints": 2,
+    "verifiedAtH": 411,
+    "manifestEntries": 54,
+    "contractPins": 355,
+    "sourceSubtreeAtPHandReturnIdentical": true,
+    "packetUnchangedAtReturn": true
+  },
+  "checksPerformedByPrimary": {
+    "archiveVerifierPath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_INDEPENDENT_REVIEW_2026-12-10/verify.py",
+    "verifierIdentity": {
+      "bytes": 19888,
+      "sha256": "4d799b91695b60ce5212c88cd169b5246c987f6151683d04c02ef02c3e6fdd0b",
+      "gitBlob": "706452729e3dfb96963e03fffe7bb93fc30e872a"
+    },
+    "argv": [
+      "python3",
+      "-I",
+      "-B",
+      "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_INDEPENDENT_REVIEW_2026-12-10/verify.py",
+      "/workspace/scratch/5ebcfc6d9ffb/hybridclr_demo"
+    ],
+    "exit": 0,
+    "stdoutLines": [
+      "Verified chain, full deltas, manifests, entry points, R04 return, earlier passes and inert reader/launch binding",
+      "Verified R04 134 commands and 268 streams, R05 140 commands and 280 byte-identical streams, fixture exits and signal",
+      "Verified both probes, current and historical loop slices, R04 negative controls, address-only differences, matched-path replay and 16 extra cases per build",
+      "Verified 403 other independent review files"
+    ],
+    "stderrBytes": 0,
+    "declaredReviewDeltaVerified": true,
+    "reviewIndexAndArtifactBytesVerified": true,
+    "readerLaunchAndLiteralCheckedAsInertData": true,
+    "connectorWriteProofReadbackMatched": true,
+    "projectSuiteRerun": false,
+    "nativeBuilds": 0,
+    "probeReruns": 0,
+    "macOperations": 0
+  },
+  "independentReplay": {
+    "owner": "IndependentlyReview",
+    "suite": {
+      "expectedStatusesMatched": 140,
+      "commandsCompared": 140,
+      "streamsIdenticalToH": 280,
+      "normalization": "Substitute source, build and harness roots in commands only. No normalization of run streams.",
+      "earlierCommandsRetained": 134,
+      "priorStreamsCompared": 268,
+      "priorStreamsIdentical": 259,
+      "differencesFromR04": [
+        "backend_symbols.stdout.txt",
+        "clock_sequence_symbols.stdout.txt",
+        "init_sequence_symbols.stdout.txt",
+        "worker_sequence_symbols.stdout.txt",
+        "worker_sequence.stdout.txt",
+        "clock_sequence_sanitize_symbols.stdout.txt",
+        "init_sequence_sanitize_symbols.stdout.txt",
+        "worker_sequence_sanitize_symbols.stdout.txt",
+        "worker_sequence_sanitize.stdout.txt"
+      ],
+      "addedCommands": [
+        "controller_sequence_compile",
+        "controller_sequence_symbols",
+        "controller_sequence",
+        "controller_sequence_sanitize_compile",
+        "controller_sequence_sanitize_symbols",
+        "controller_sequence_sanitize"
+      ],
+      "workerPerBuild": [
+        57,
+        2716
+      ],
+      "controllerPerBuild": [
+        56,
+        686
+      ],
+      "initPerBuild": [
+        26,
+        2,
+        2122
+      ],
+      "completionPerBuild": [
+        34,
+        1310
+      ],
+      "fixtureExit2": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "fixtureSignal15": [
+        9
+      ],
+      "fixturesExcluded": [
+        10,
+        11,
+        12
+      ]
+    },
+    "originalCasesPassedPerBuild": 7,
+    "supplementalCasesPassedPerBuild": 18,
+    "additionalCasesPassedPerBuild": 16,
+    "negativeControlR04FailuresReproducedPerBuild": [
+      "at_boundary",
+      "after_boundary",
+      "competing_poll",
+      "arm_expiry",
+      "arm_regression",
+      "arm_unavailable",
+      "command_expiry",
+      "command_regression",
+      "command_unavailable"
+    ],
+    "builds": [
+      "normal",
+      "ASan/UBSan"
+    ],
+    "firstProbeStreamsMatched": 20,
+    "onlySymbolAddressColumnsDiffered": 4,
+    "matchedPathStreamsMatched": 24,
+    "probeStreamsComparedPerReplay": 24,
+    "leakDetection": false
+  },
+  "verdict": "PassNativeSupervisorSourceOnly",
+  "materialFindings": [],
+  "requiredSourceCorrections": [],
+  "acceptedPasses": {
+    "reader": "b03c3bad8f87c864298b6593f036578da3ed36e7",
+    "methods": "b27158cc414092432cca149c06ea98c8178da33c",
+    "runtimePlan": "49f277a318521cc6d6d403f7fce2ade3c959b961",
+    "invocationData": "92f05cfa29160a15ccd1d4288824e48cfa7a7238",
+    "projectOwnedProposal": "189af31a9da0d72fa0e212cca0ce40198101cb3a"
+  },
+  "retainedStateFields": [
+    "binding",
+    "providerAdapter",
+    "acceptedReader",
+    "acceptedDesign",
+    "acceptedRuntimePlanValidator",
+    "acceptedInvocationDataValidator",
+    "carriedEstablishedEvidence",
+    "requirementCounts",
+    "unsupportedUnchangedR04RecipeIds",
+    "otherFacilityApis",
+    "existingProviderEvidenceRoute",
+    "gates"
+  ],
+  "authority": {
+    "binding": "BindingBlocked",
+    "providerAdapter": "Unavailable",
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "trustRootAdopted": false,
+    "actualRAorCQRowsClosed": 0,
+    "allActualRowsOpen": 25,
+    "unknownRows": 20,
+    "unsupportedUnchangedR04RecipeOnly": [
+      "CQ-03",
+      "CQ-05",
+      "CQ-06",
+      "CQ-09",
+      "CQ-10"
+    ],
+    "PE02IndependentlyRequired": true,
+    "actualRuntimeAdmission": "NotEstablished",
+    "actualCallerQualification": "NotEstablished",
+    "readerScopeDecision": "NotReady",
+    "G2": "Blocked_NoG2AssignmentOrAuthorization",
+    "localAssignment": "None",
+    "readerInvocationAuthorized": false
+  },
+  "filePins": {
+    "CASE_COMPARISON.json": {
+      "bytes": 17761,
+      "sha256": "1b76f9dd5ff26ddc3a5e0551e9ce412fff9aec0779b9db1c3ff8689440aace92",
+      "gitBlob": "dcc6ca0423e0d67351c6f5df29c22e4e7de5dc65"
+    },
+    "FINDINGS.json": {
+      "bytes": 3816,
+      "sha256": "761e09c1d5e8cf58369823d94d78543b0e83ee360875c3a7cd01a11f5eefc679",
+      "gitBlob": "4d6e5105e06518d41eaf2e305de692188f85ec94"
+    },
+    "INDEPENDENT_EVIDENCE.json": {
+      "bytes": 183876,
+      "sha256": "2b9962ab4b9b8770bfa5c6fc32efeb124ebf0b56ddc3c73f85d5edc9427523b2",
+      "gitBlob": "0776083e71f25afe58bd5e0be1afa446b1ec007a"
+    },
+    "INDEPENDENT_REVIEW.md": {
+      "bytes": 16610,
+      "sha256": "e69def5adb5800dc776e012609b914f419bc6622e0eaafe45526cc8bcad87dc5",
+      "gitBlob": "b41b66b2e1ffc272efbcbf157743cf70e6e0490d"
+    },
+    "INTEGRITY_CHECKS.json": {
+      "bytes": 13208,
+      "sha256": "e466fe02fded3fdb826d0b996fd8643862e7f17b6006e80f0dbc33b1985708ee",
+      "gitBlob": "04bc0b5049001fd485e1749e3b677d33b3fcabd2"
+    },
+    "REPRODUCE.md": {
+      "bytes": 5925,
+      "sha256": "9e882b6e417053809b4ea59616126d4b910e94a7cba72977ccb4f54ca756ed27",
+      "gitBlob": "06c487521f9260a3bdbc55758f6a232a60f3be65"
+    },
+    "baseline_r04/probes/PROBE_RESULTS.json": {
+      "bytes": 7601,
+      "sha256": "b0db3b5de257b08f446e7366ac3a3b54d50faca03f363e392938d5e2c5d77509",
+      "gitBlob": "9d64a7567dbe4276eaeee95073e7d61d4dbe8fb5"
+    },
+    "baseline_r04/supplement/PROBE_RESULTS.json": {
+      "bytes": 9038,
+      "sha256": "03698ffb17802c4334b72c2ac4e2ee20514d1fac2a0d68d954d745c78edd7f02",
+      "gitBlob": "bc3e16b41a5f9a6a0c4fa7a2aa160dd10ac7d24a"
+    },
+    "edges/PROBE_RESULTS.json": {
+      "bytes": 6387,
+      "sha256": "d4de153297ec8775556eb6b5c018ca4fe2118a9aa19934f73c4fa481df23bfe6",
+      "gitBlob": "fe28ae1030c9274c23aea6f689f60e1b7a905615"
+    },
+    "matched_path/probes/PROBE_RESULTS.json": {
+      "bytes": 7823,
+      "sha256": "a53068efa21add00b6b657efde035cf94717c6e86e877559f350ede93f2fecc8",
+      "gitBlob": "db7fab5281ad1d565c37ca9ec082763f11190d58"
+    },
+    "matched_path/supplement/PROBE_RESULTS.json": {
+      "bytes": 8772,
+      "sha256": "a591e49d24915f23d245e70ba7c13c71daa85762c4801e4b76c2c98f3b9c10d1",
+      "gitBlob": "2848f8a508f12bd1fe110ce4766efeeb618eb617"
+    },
+    "probes/PROBE_RESULTS.json": {
+      "bytes": 7563,
+      "sha256": "aaa8c0a80283b8eef2741a0695874b453966f99194e364909b28130d62244773",
+      "gitBlob": "31ac15527b749b99f86d8aa23381fab209731455"
+    },
+    "replay/COMMAND.json": {
+      "bytes": 9928,
+      "sha256": "0a3f5cfafe381cfed02fb809072711de2e8ff80e0b1faff328e09585bceac667",
+      "gitBlob": "bc236002318686a0716e8ac793d886e7ab35dec5"
+    },
+    "replay/baseline.json": {
+      "bytes": 1497,
+      "sha256": "e927ceab70743ec921281c6ddcdd40b6d914711d93c536bd5e06cb98a4d55c5a",
+      "gitBlob": "27c932377380b28f520b6e5bfca3b9cba4ff3c01"
+    },
+    "replay/matched_path.json": {
+      "bytes": 1618,
+      "sha256": "c3da558c5f8f50ecf0f5608762df8a82a035034fce095bbd11579881f564231e",
+      "gitBlob": "3f50a208331fc0a65641ff24494fa4bdefb6f933"
+    },
+    "replay/probes.json": {
+      "bytes": 1476,
+      "sha256": "a9e4db6e0a73de4534e5f7f3af4ab57938c93cfa8cd68c3de946b4c531657e94",
+      "gitBlob": "987d43b85dcc5168deb569baa348b8b0956969de"
+    },
+    "replay/suite.json": {
+      "bytes": 994,
+      "sha256": "0e75fc9e69e5c6a9f7c3476d933184eb1c45d728ce0f82bd3544f65123293a28",
+      "gitBlob": "a1653a10239bd1100a60e05f24a68266d6fe6af6"
+    },
+    "source_host/SUMMARY.json": {
+      "bytes": 108442,
+      "sha256": "059920710f768a5ac2842658095a23b61b01cb0155d814f80935a206c44e8863",
+      "gitBlob": "ce8b5edf0944652bfcebe984e684cf055ca8c441"
+    },
+    "supplement/PROBE_RESULTS.json": {
+      "bytes": 8511,
+      "sha256": "68e146f1ae569e7a5fec852ab5d858ce5bc4bf988612153279f1f36793a1615e",
+      "gitBlob": "f0cdba03296a001128a4be82b4bdb3acb2181c1f"
+    },
+    "verify.py": {
+      "bytes": 19888,
+      "sha256": "4d799b91695b60ce5212c88cd169b5246c987f6151683d04c02ef02c3e6fdd0b",
+      "gitBlob": "706452729e3dfb96963e03fffe7bb93fc30e872a"
+    }
+  }
+}
