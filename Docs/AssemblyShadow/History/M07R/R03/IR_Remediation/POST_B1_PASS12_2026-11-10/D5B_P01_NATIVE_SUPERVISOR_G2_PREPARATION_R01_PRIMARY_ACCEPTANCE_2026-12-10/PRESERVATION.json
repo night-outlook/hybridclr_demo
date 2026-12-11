@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-NATIVE-SUPERVISOR-G2-PREPARATION-R01",
+  "receiptId": "D5B-P01-NATIVE-SUPERVISOR-G2-PREPARATION-R01-PRIMARY-ACCEPTANCE",
+  "date": "2026-12-10",
+  "timezone": "America/Los_Angeles",
+  "incomingCommit": "b4aedd25b5536acdfd20db1b1fade86723359daf",
+  "incomingTree": "2145c57fae1c331c626b9e0fdbe451f28ef7ab00",
+  "kind": "PreparationAcceptancePreservation",
+  "retainedStateSource": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/STATE.json",
+  "retainedStateDecodedEquality": {
+    "binding": true,
+    "providerAdapter": true,
+    "acceptedReader": true,
+    "acceptedDesign": true,
+    "acceptedRuntimePlanValidator": true,
+    "acceptedInvocationDataValidator": true,
+    "carriedEstablishedEvidence": true,
+    "requirementCounts": true,
+    "unsupportedUnchangedR04RecipeIds": true,
+    "otherFacilityApis": true,
+    "existingProviderEvidenceRoute": true,
+    "gates": true,
+    "authority": true,
+    "priorAcceptedPasses": true,
+    "gateSequence": true,
+    "acceptedProjectOwnedProposal": true,
+    "existingImplementationObligations": true,
+    "receiptAuthority": true,
+    "g1Acceptance": true,
+    "acceptedG1Review": true,
+    "operationalG2DecisionReady": true,
+    "operationalG2Assigned": true,
+    "permissionToCollectMissingInputs": true,
+    "root": true,
+    "evidence": true,
+    "actualTargetEffects": true,
+    "localAssignment": true
+  },
+  "requiredUnchangedGitObjects": {
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1": "81b902e7f0b19690be5b9bcb0369de157712286f",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_2026-12-10": "8cdef840d6573a78c5e18c77887dbafc7b03e691",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_INDEPENDENT_REVIEW_2026-12-10": "1b8aa9cc2a76ff4e9385ead44c372e0b4bce8b7a",
+    "Tools": "7101eb4e5832888506224c2cbb17c218b85d9cb6",
+    "Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md": "152930a2e75d6db8a5cb84285ac315056caa610e",
+    "Docs/AssemblyShadow/Handoff/RETURN_TO_WEB.md": "c071b44c9fd6429fafa3bb4707c0a0a5837bdc4a",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/p01_reconcile_v1.py": "fd28e4eacd3aa8548786c9594b7b34e2bb729265",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/LAUNCH_SPEC.json": "c7b576d78162ac99b6f5e8d4da4fbe5984afca68",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_PRIMARY_ACCEPTANCE_2026-12-10": "5a70c21e3f17f80aa97e6e0016a63fef869cbf45",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROJECT_OWNED_QUALIFICATION_PROPOSAL_R01_2026-12-09": "db1c727e5ff5af009403e1807d7ba12761647a83",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CANDIDATE_BINDING_DISPOSITION_R01_2026-12-08": "5ed55da4f7758930c3c1190dccbd1f075918f1dd",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_2026-12-07": "2a25a6a241df19930c94a98146c6834841143153",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R01_SYSTEM_ENTRYPOINTS_2026-12-04": "1ac8ba78a2fd3cb79157561c5fb27e52a85861e2",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROVIDER_EVIDENCE_CONTINUATION_R02_2026-12-08": "395bb167aaba9c92c92043715fb980d6ef71688a",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08": "559506c50f5389165f0f83fe4335de6be30d9f2d",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10": "494c0099f9fae528023da19ae2149d4050a84191",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_INDEPENDENT_REVIEW_2026-12-10": "ef6448b5de882d944d63bc80e3d718650eb76538"
+  },
+  "entryPointByteChecks": {
+    "Docs/AssemblyShadow/README.md": {
+      "incoming": {
+        "bytes": 543976,
+        "sha256": "5c3498e5f27524b9f452a6a3bd1111de270efced0441d7d987834c789846c1c5",
+        "gitBlob": "434c4fbcab1b177e59528603b6b2764586bda328"
+      },
+      "newPrefix": {
+        "bytes": 1314,
+        "sha256": "a3bd30c8ef22188407743b6bd344081091a9915e98988b144b851c9d00380170",
+        "gitBlob": "54c2d46ec4d84d9fe601f80639e4667a189cc610"
+      },
+      "fullResult": {
+        "bytes": 545290,
+        "sha256": "a29d96c8707a9a8a21c150d10608f01587d79d63ed39c7ecad828143d186e672",
+        "gitBlob": "6b0672dcdfa11ec4571034645f197f0b7e7a530c"
+      },
+      "completeIncomingSuffixPreserved": true
+    },
+    "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md": {
+      "incoming": {
+        "bytes": 701537,
+        "sha256": "0bc28324c9a9f53b9771e909696f97c0c5f38992db2367cf35b9b3c084d6ae81",
+        "gitBlob": "cd119e557dca88448348603930981f00c5cd9548"
+      },
+      "newPrefix": {
+        "bytes": 3570,
+        "sha256": "4d2ebdd93822f5cdc2d2a042665b3f10abec78043d1a50366039da2b5df049d1",
+        "gitBlob": "106a12f251e967d4b191e7cac37fb27c538e51a8"
+      },
+      "fullResult": {
+        "bytes": 705107,
+        "sha256": "adfc794144293cb69a091c39cc005e77d8c9cccea437d32a230da4f86d4ee6e6",
+        "gitBlob": "9287d59e3105a4990691d9cf01abd6e9fcc667d7"
+      },
+      "completeIncomingSuffixPreserved": true
+    }
+  },
+  "authority": {
+    "binding": "BindingBlocked",
+    "providerAdapter": "Unavailable",
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "trustRootAdopted": false,
+    "actualRAorCQRowsClosed": 0,
+    "allActualRowsOpen": 25,
+    "unknownRows": 20,
+    "unsupportedUnchangedR04RecipeOnly": [
+      "CQ-03",
+      "CQ-05",
+      "CQ-06",
+      "CQ-09",
+      "CQ-10"
+    ],
+    "PE02IndependentlyRequired": true,
+    "actualRuntimeAdmission": "NotEstablished",
+    "actualCallerQualification": "NotEstablished",
+    "readerScopeDecision": "NotReady",
+    "G2": "Blocked_NoG2AssignmentOrAuthorization",
+    "localAssignment": "None",
+    "readerInvocationAuthorized": false
+  },
+  "priorAcceptedPasses": {
+    "reader": "b03c3bad8f87c864298b6593f036578da3ed36e7",
+    "methods": "b27158cc414092432cca149c06ea98c8178da33c",
+    "runtimePlan": "49f277a318521cc6d6d403f7fce2ade3c959b961",
+    "invocationData": "92f05cfa29160a15ccd1d4288824e48cfa7a7238",
+    "projectOwnedProposal": "189af31a9da0d72fa0e212cca0ce40198101cb3a"
+  },
+  "reviewedSourceModified": false,
+  "existingPacketsModified": false,
+  "localOwnedRecordsModified": false,
+  "privateValuesInspected": false,
+  "operationalG2Started": false,
+  "localAssignment": null
+}

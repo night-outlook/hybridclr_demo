@@ -1,3 +1,28 @@
+# G2 preparation R01 accepted · no active assignment
+
+**PassG2PreparationOnly** · D5B-P01-NATIVE-SUPERVISOR-G2-PREPARATION-R01 · 2026-12-10
+
+Primary accepted the [independent return](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_INDEPENDENT_REVIEW_2026-12-10/INDEPENDENT_REVIEW.md) at `b4aedd25b5536acdfd20db1b1fade86723359daf`. No material findings or required corrections remain. This closes the preparation review below. The G1 source verdict and all earlier accepted scopes stand.
+
+After the README and this entry, read [Primary acceptance](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_PRIMARY_ACCEPTANCE_2026-12-10/PRIMARY_ACCEPTANCE.md), [state](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_PRIMARY_ACCEPTANCE_2026-12-10/STATE.json) and [verification](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_PRIMARY_ACCEPTANCE_2026-12-10/SOURCE_CHECKS.json). Preserve the [reviewed preparation](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/DECISION_PACKAGE.md) and its [open inputs](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/MISSING_INPUTS.json). The controller clarification preserves separate worker clock histories and the existing R05 rules.
+
+## Reviewed inputs on codex/assembly-shadow-r01b-h1
+
+The reviewed subject is `3f36b08d9f600361310ffe56249da632cd688ed4` with tree `84fb1d0300c2bdfdf3fa327838cb7260bf31edf7`. The independent return has tree `2145c57fae1c331c626b9e0fdbe451f28ef7ab00` and is this receipt's sole parent. Only hybridclr_demo advances with this documentation receipt. External readback supplies the containing commit and tree. [Repository inputs](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_PRIMARY_ACCEPTANCE_2026-12-10/REMOTE_STATE.json) include exact Web checkout paths. Mac paths are references only.
+
+| Repository | Reference Mac path | Verified head before receipt |
+| --- | --- | --- |
+| night-outlook/hybridclr_demo | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `b4aedd25b5536acdfd20db1b1fade86723359daf` |
+| night-outlook/hybridclr | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | `c3c232023724cbad565b85e9b2c3beea8ce2789a` |
+| night-outlook/hybridclr_unity | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | `948c0e3b4f8891481301770115e8ba4945eea6de` |
+| night-outlook/il2cpp_plus | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3` |
+
+F01–F07 remain prerequisites to a complete, separately reviewed proposal for the F08 decision. Independent F10 evidence could reveal an incompatible launcher early. The historical link count is not a current observation. No roots or operations are approved. No Local commands, tests, fixes, evidence paths, private access, synchronization, collection, outreach, deployment, reader activity or new assignment. Stop here.
+
+**Operational G2 remains blocked.** BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. No trust root adopted. All 13 inputs and all 25 actual RA/CQ rows remain open. PE-02 is independently required. No Local assignment, Mac operation or further review. Earlier assignments below are historical.
+
+---
+
 # G2 preparation R01 · independent documentation review only
 
 **D5B-P01-NATIVE-SUPERVISOR-G2-PREPARATION-R01** · 2026-12-10, America/Los_Angeles

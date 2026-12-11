@@ -1,3 +1,15 @@
+# G2 preparation R01 accepted · no active assignment
+
+**PassG2PreparationOnly** · D5B-P01-NATIVE-SUPERVISOR-G2-PREPARATION-R01 · 2026-12-10
+
+Primary accepted the [independent return](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_INDEPENDENT_REVIEW_2026-12-10/INDEPENDENT_REVIEW.md) at `b4aedd25b5536acdfd20db1b1fade86723359daf`. No material findings or required corrections remain. This closes the preparation review below. The G1 source verdict and all earlier accepted scopes stand.
+
+Read [WEB_TO_LOCAL](Handoff/WEB_TO_LOCAL.md), the [Primary acceptance](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_PRIMARY_ACCEPTANCE_2026-12-10/PRIMARY_ACCEPTANCE.md) and [current state](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_PRIMARY_ACCEPTANCE_2026-12-10/STATE.json). The earlier submission retains its status at publication.
+
+**Operational G2 remains blocked.** BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. No trust root adopted. All 13 inputs and all 25 actual RA/CQ rows remain open. PE-02 is independently required. No Local assignment, Mac operation or further review. Earlier assignments below are historical.
+
+---
+
 # G2 preparation R01 · independent review requested
 
 **D5B-P01-NATIVE-SUPERVISOR-G2-PREPARATION-R01** · 2026-12-10 · **Operational G2 remains blocked.**
