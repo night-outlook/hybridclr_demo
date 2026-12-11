@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-PE02-COMPATIBILITY-R01",
+  "date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "repository": "night-outlook/hybridclr_demo",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "baseCommit": "85d1a00896410e11f5207be04107e3da88ab8999",
+  "baseTree": "37e05ef2464723e5ff996636ca5da12f4bebc82a",
+  "sourceCommit": "78069e0816c8cea330dde571bdbbd7308379d068",
+  "sourceTree": "4403914feece5ab3485c457c6913e115b7702f1c",
+  "evidenceCommit": "5022c8b3bf8e94800486d8a9343e3302cdfdb6f7",
+  "evidenceTree": "6e18fcdd931e272e3ed99151e5574958a4a664e5",
+  "reviewedDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PE02_COMPATIBILITY_R01_2026-12-11",
+  "method": "Two instrumented variants of the bounded declaration tests. Capture reports derived hashes without retaining serialized requests. Boundaries changes only in-memory synthetic fixture values.",
+  "commands": [
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wl,--gc-sections",
+        "-I",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+        "checks/capture.c",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PE02_COMPATIBILITY_R01_2026-12-11/probe/native.c",
+        "-Wl,--wrap=p01_request_observation_pins",
+        "-Wl,--wrap=p01_request_encode",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/request.c",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/observer.c",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/hash.c",
+        "-O2",
+        "-o",
+        "capture-release"
+      ],
+      "timeoutSeconds": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "argv": [
+        "nm",
+        "-g",
+        "--defined-only",
+        "capture-release"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 763,
+        "sha256": "8d2dc02611a1c3ec067b572e1bff313ef52d14f1a1109627cb191ddef05b2d73",
+        "gitBlob": "3c6a607fdc201899e6782036f0302a98e931f0fa"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stdoutFile": "raw/capture-release-symbols.stdout.txt"
+    },
+    {
+      "argv": [
+        "./capture-release"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 2654,
+        "sha256": "8fd8988deca1c0d9d6d9c9dd2a922fad1553df0bd12b1e9d0440b6b68da31552",
+        "gitBlob": "d30f2415d1c343816aa865bf7b49b8216b243498"
+      },
+      "stderr": {
+        "bytes": 8258,
+        "sha256": "423be30e56b760e7c68f9d7c99357cb37e4bd7b4a7c0260d73a430382229b794",
+        "gitBlob": "4674903baca45c92a2c132e51c1be41ef36c3d43"
+      },
+      "stdoutFile": "raw/capture-release.stdout.txt",
+      "stderrFile": "raw/capture-release.stderr.txt"
+    },
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wl,--gc-sections",
+        "-I",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+        "checks/boundaries.c",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/request.c",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/observer.c",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/hash.c",
+        "-O2",
+        "-o",
+        "boundaries-release"
+      ],
+      "timeoutSeconds": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "argv": [
+        "nm",
+        "-g",
+        "--defined-only",
+        "boundaries-release"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 663,
+        "sha256": "de70cb2a676a9cee62205d5f7a823f7e5c3391abd498888cbd588877aa9c9206",
+        "gitBlob": "bb905c9c3be9055d1bdd8b04474e6480f4404a23"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stdoutFile": "raw/boundaries-release-symbols.stdout.txt"
+    },
+    {
+      "argv": [
+        "./boundaries-release"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 396,
+        "sha256": "67ed7917bb16e56e128bae3c3f0f548a4a376f25224fcbc4b461200f05ebd06f",
+        "gitBlob": "a08423c33e9663bbb736abc1c3e2a30c66356e9e"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stdoutFile": "raw/boundaries-release.stdout.txt"
+    },
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wl,--gc-sections",
+        "-I",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+        "checks/capture.c",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PE02_COMPATIBILITY_R01_2026-12-11/probe/native.c",
+        "-Wl,--wrap=p01_request_observation_pins",
+        "-Wl,--wrap=p01_request_encode",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/request.c",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/observer.c",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/hash.c",
+        "-O1",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-no-pie",
+        "-o",
+        "capture-checked"
+      ],
+      "timeoutSeconds": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "argv": [
+        "nm",
+        "-g",
+        "--defined-only",
+        "capture-checked"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 877,
+        "sha256": "ce002d383afc3203545f5794aa3d001076af86eda92b60a72bb506ebfc66af1d",
+        "gitBlob": "626c7c36b734328bfdc07d77e48280ba94e76b0c"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stdoutFile": "raw/capture-checked-symbols.stdout.txt"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0",
+        "./capture-checked"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 2654,
+        "sha256": "8fd8988deca1c0d9d6d9c9dd2a922fad1553df0bd12b1e9d0440b6b68da31552",
+        "gitBlob": "d30f2415d1c343816aa865bf7b49b8216b243498"
+      },
+      "stderr": {
+        "bytes": 8258,
+        "sha256": "423be30e56b760e7c68f9d7c99357cb37e4bd7b4a7c0260d73a430382229b794",
+        "gitBlob": "4674903baca45c92a2c132e51c1be41ef36c3d43"
+      },
+      "stdoutFile": "raw/capture-checked.stdout.txt",
+      "stderrFile": "raw/capture-checked.stderr.txt"
+    },
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wl,--gc-sections",
+        "-I",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+        "checks/boundaries.c",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/request.c",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/observer.c",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/hash.c",
+        "-O1",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-no-pie",
+        "-o",
+        "boundaries-checked"
+      ],
+      "timeoutSeconds": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "argv": [
+        "nm",
+        "-g",
+        "--defined-only",
+        "boundaries-checked"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 777,
+        "sha256": "720eee9c83c130937ab29525250e842f1be46575a86048222d67a85fef954317",
+        "gitBlob": "4bdc14260c59fb5760e8d9e61e2669f496fd1d76"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stdoutFile": "raw/boundaries-checked-symbols.stdout.txt"
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0",
+        "./boundaries-checked"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 396,
+        "sha256": "67ed7917bb16e56e128bae3c3f0f548a4a376f25224fcbc4b461200f05ebd06f",
+        "gitBlob": "a08423c33e9663bbb736abc1c3e2a30c66356e9e"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stdoutFile": "raw/boundaries-checked.stdout.txt"
+    }
+  ],
+  "projectGlobalsMatched": true,
+  "sameResultsInBothBuilds": true,
+  "extraCasesPerBuild": 15,
+  "leakChecking": false
+}

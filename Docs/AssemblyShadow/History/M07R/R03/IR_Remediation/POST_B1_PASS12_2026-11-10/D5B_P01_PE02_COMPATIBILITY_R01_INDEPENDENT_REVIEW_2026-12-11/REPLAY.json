@@ -1,0 +1,567 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-PE02-COMPATIBILITY-R01",
+  "date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "repository": "night-outlook/hybridclr_demo",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "baseCommit": "85d1a00896410e11f5207be04107e3da88ab8999",
+  "baseTree": "37e05ef2464723e5ff996636ca5da12f4bebc82a",
+  "sourceCommit": "78069e0816c8cea330dde571bdbbd7308379d068",
+  "sourceTree": "4403914feece5ab3485c457c6913e115b7702f1c",
+  "evidenceCommit": "5022c8b3bf8e94800486d8a9343e3302cdfdb6f7",
+  "evidenceTree": "6e18fcdd931e272e3ed99151e5574958a4a664e5",
+  "reviewedDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PE02_COMPATIBILITY_R01_2026-12-11",
+  "platform": "Linux x86_64",
+  "method": "Each argv and deadline agreed with H before execution in a new temporary directory containing the 13 verified inputs from P. Standard input was closed to input via a null device. Nonempty streams are retained under raw. Empty streams are pinned.",
+  "commands": [
+    {
+      "index": 0,
+      "argv": [
+        "gcc",
+        "--version"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 232,
+        "sha256": "4dc9a4e32fd9e06d42fb307688c59d6d889f0ff90ce034cbefed21b0d451fd81",
+        "gitBlob": "7bf40360cf8e908c54e6711eb3906764008d7487"
+      },
+      "stdoutMatchesH": true,
+      "stdoutFile": "raw/00.stdout.txt",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderrMatchesH": true
+    },
+    {
+      "index": 1,
+      "argv": [
+        "python3",
+        "-V"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 15,
+        "sha256": "9d0ae83e540febd225949f3df4aba97c7a9f79fcf745d6c835780f52a57b50cf",
+        "gitBlob": "9882f9fa90a3dd138ea29e145f5ee39290d16f97"
+      },
+      "stdoutMatchesH": true,
+      "stdoutFile": "raw/01.stdout.txt",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderrMatchesH": true
+    },
+    {
+      "index": 2,
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wl,--gc-sections",
+        "-I",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/request_observation_test.c",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/request.c",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/observer.c",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/hash.c",
+        "-O2",
+        "-o",
+        "existing"
+      ],
+      "timeoutSeconds": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stdoutMatchesH": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderrMatchesH": true
+    },
+    {
+      "index": 3,
+      "argv": [
+        "./existing"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 102,
+        "sha256": "27853aff4fc15f8067b9ee83955aff3fad6a490772c9757c69167831561b1d27",
+        "gitBlob": "d11fba6595ff47e4ea9d3a8947f3e9d20e11fea1"
+      },
+      "stdoutMatchesH": true,
+      "stdoutFile": "raw/03.stdout.txt",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderrMatchesH": true
+    },
+    {
+      "index": 4,
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-c",
+        "import sys,unittest; sys.path.append(\"Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1\"); unittest.main(module=\"test_runtime_plan_v1\")"
+      ],
+      "timeoutSeconds": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stdoutMatchesH": true,
+      "stderr": {
+        "bytes": 201,
+        "sha256": "c01590d47da8f706e0c9231883f358ecabfd02043bd9c70e5b9019fd67121a2d",
+        "gitBlob": "572c9a8f676387aa1dcfcca48e53759e4e10993b"
+      },
+      "stderrMatchesH": false,
+      "stderrFile": "raw/04.stderr.txt"
+    },
+    {
+      "index": 5,
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PE02_COMPATIBILITY_R01_2026-12-11/probe/generic.py"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 3448,
+        "sha256": "5f06c55a1977645ca9b1b7e0e8d1734f454bac0329c7bbfc01ad383b4d7dd054",
+        "gitBlob": "f71be937d2a49604b2e8d71d0f1dc44ec6ce2953"
+      },
+      "stdoutMatchesH": true,
+      "stdoutFile": "raw/05.stdout.txt",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderrMatchesH": true
+    },
+    {
+      "index": 6,
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PE02_COMPATIBILITY_R01_2026-12-11/probe/generic.py"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 3448,
+        "sha256": "5f06c55a1977645ca9b1b7e0e8d1734f454bac0329c7bbfc01ad383b4d7dd054",
+        "gitBlob": "f71be937d2a49604b2e8d71d0f1dc44ec6ce2953"
+      },
+      "stdoutMatchesH": true,
+      "stdoutFile": "raw/06.stdout.txt",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderrMatchesH": true
+    },
+    {
+      "index": 7,
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wl,--gc-sections",
+        "-I",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PE02_COMPATIBILITY_R01_2026-12-11/probe/native.c",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/request.c",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/observer.c",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/hash.c",
+        "-O2",
+        "-o",
+        "release"
+      ],
+      "timeoutSeconds": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stdoutMatchesH": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderrMatchesH": true
+    },
+    {
+      "index": 8,
+      "argv": [
+        "nm",
+        "-g",
+        "--defined-only",
+        "release"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 663,
+        "sha256": "0c2415f990875ca1c9323a6014f4948f0651ef1c42e8daf9f624436482d1270c",
+        "gitBlob": "c6728fe3440ebf73fa68749215a391954daa4745"
+      },
+      "stdoutMatchesH": true,
+      "stdoutFile": "raw/08.stdout.txt",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderrMatchesH": true
+    },
+    {
+      "index": 9,
+      "argv": [
+        "nm",
+        "-u",
+        "release"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 716,
+        "sha256": "47e60a76c55f74eb1fea1face5d7c87168be2aa33a0e82f053fa4931da656a45",
+        "gitBlob": "fed851af7cf22add1335418b4aefb8a1ccf57efb"
+      },
+      "stdoutMatchesH": true,
+      "stdoutFile": "raw/09.stdout.txt",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderrMatchesH": true
+    },
+    {
+      "index": 10,
+      "argv": [
+        "./release"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 2654,
+        "sha256": "8fd8988deca1c0d9d6d9c9dd2a922fad1553df0bd12b1e9d0440b6b68da31552",
+        "gitBlob": "d30f2415d1c343816aa865bf7b49b8216b243498"
+      },
+      "stdoutMatchesH": true,
+      "stdoutFile": "raw/10.stdout.txt",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderrMatchesH": true
+    },
+    {
+      "index": 11,
+      "argv": [
+        "./release"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 2654,
+        "sha256": "8fd8988deca1c0d9d6d9c9dd2a922fad1553df0bd12b1e9d0440b6b68da31552",
+        "gitBlob": "d30f2415d1c343816aa865bf7b49b8216b243498"
+      },
+      "stdoutMatchesH": true,
+      "stdoutFile": "raw/11.stdout.txt",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderrMatchesH": true
+    },
+    {
+      "index": 12,
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wl,--gc-sections",
+        "-I",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PE02_COMPATIBILITY_R01_2026-12-11/probe/native.c",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/request.c",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/observer.c",
+        "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/hash.c",
+        "-O1",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-no-pie",
+        "-o",
+        "checked"
+      ],
+      "timeoutSeconds": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stdoutMatchesH": true,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderrMatchesH": true
+    },
+    {
+      "index": 13,
+      "argv": [
+        "nm",
+        "-g",
+        "--defined-only",
+        "checked"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 777,
+        "sha256": "2ba379fd80bc1b28ef9fe16629e0413011146e328ac814ef208c3792107d734d",
+        "gitBlob": "b4271b29f2bd488a77e3be1fc8b6bd0455c1b62a"
+      },
+      "stdoutMatchesH": true,
+      "stdoutFile": "raw/13.stdout.txt",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderrMatchesH": true
+    },
+    {
+      "index": 14,
+      "argv": [
+        "nm",
+        "-u",
+        "checked"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 1718,
+        "sha256": "02c2f8408004c6defcc726cdd05645ff23550a17d4dbf074fffd13aefa2c7a07",
+        "gitBlob": "3f7ce4f94009ea12f10a5141a50c77ae682df9f8"
+      },
+      "stdoutMatchesH": true,
+      "stdoutFile": "raw/14.stdout.txt",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderrMatchesH": true
+    },
+    {
+      "index": 15,
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0",
+        "./checked"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 2654,
+        "sha256": "8fd8988deca1c0d9d6d9c9dd2a922fad1553df0bd12b1e9d0440b6b68da31552",
+        "gitBlob": "d30f2415d1c343816aa865bf7b49b8216b243498"
+      },
+      "stdoutMatchesH": true,
+      "stdoutFile": "raw/15.stdout.txt",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderrMatchesH": true
+    },
+    {
+      "index": 16,
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0",
+        "./checked"
+      ],
+      "timeoutSeconds": 20,
+      "exit": 0,
+      "stdout": {
+        "bytes": 2654,
+        "sha256": "8fd8988deca1c0d9d6d9c9dd2a922fad1553df0bd12b1e9d0440b6b68da31552",
+        "gitBlob": "d30f2415d1c343816aa865bf7b49b8216b243498"
+      },
+      "stdoutMatchesH": true,
+      "stdoutFile": "raw/16.stdout.txt",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stderrMatchesH": true
+    }
+  ],
+  "exactStreamPinsAgainstH": 33,
+  "symbolMatches": {
+    "release": {
+      "projectGlobals": [
+        "p01_digest_valid",
+        "p01_observer_validate",
+        "p01_request_decode",
+        "p01_request_encode",
+        "p01_request_observation_pins",
+        "p01_sha256_final",
+        "p01_sha256_hex",
+        "p01_sha256_init",
+        "p01_sha256_update"
+      ],
+      "undefined": [
+        "_ITM_deregisterTMCloneTable",
+        "_ITM_registerTMCloneTable",
+        "__cxa_finalize@GLIBC_2.2.5",
+        "__gmon_start__",
+        "__libc_start_main@GLIBC_2.34",
+        "exit@GLIBC_2.2.5",
+        "fflush@GLIBC_2.2.5",
+        "fprintf@GLIBC_2.2.5",
+        "memcmp@GLIBC_2.2.5",
+        "memcpy@GLIBC_2.14",
+        "memset@GLIBC_2.2.5",
+        "printf@GLIBC_2.2.5",
+        "snprintf@GLIBC_2.2.5",
+        "strcmp@GLIBC_2.2.5",
+        "strcpy@GLIBC_2.2.5",
+        "strlen@GLIBC_2.2.5",
+        "strnlen@GLIBC_2.2.5",
+        "strrchr@GLIBC_2.2.5"
+      ]
+    },
+    "checked": {
+      "projectGlobals": [
+        "p01_digest_valid",
+        "p01_observer_validate",
+        "p01_request_decode",
+        "p01_request_encode",
+        "p01_request_observation_pins",
+        "p01_sha256_final",
+        "p01_sha256_hex",
+        "p01_sha256_init",
+        "p01_sha256_update"
+      ],
+      "undefined": [
+        "__asan_handle_no_return",
+        "__asan_init",
+        "__asan_register_globals",
+        "__asan_report_load1",
+        "__asan_report_load2",
+        "__asan_report_load4",
+        "__asan_report_load8",
+        "__asan_report_load_n",
+        "__asan_report_store1",
+        "__asan_report_store2",
+        "__asan_report_store4",
+        "__asan_report_store8",
+        "__asan_report_store_n",
+        "__asan_stack_free_5",
+        "__asan_stack_free_7",
+        "__asan_stack_malloc_1",
+        "__asan_stack_malloc_2",
+        "__asan_stack_malloc_3",
+        "__asan_stack_malloc_5",
+        "__asan_stack_malloc_7",
+        "__asan_unregister_globals",
+        "__asan_version_mismatch_check_v8",
+        "__gmon_start__",
+        "__libc_start_main@GLIBC_2.34",
+        "__ubsan_handle_add_overflow_abort",
+        "__ubsan_handle_divrem_overflow_abort",
+        "__ubsan_handle_nonnull_arg_abort",
+        "__ubsan_handle_out_of_bounds_abort",
+        "__ubsan_handle_pointer_overflow_abort",
+        "__ubsan_handle_shift_out_of_bounds_abort",
+        "__ubsan_handle_type_mismatch_v1_abort",
+        "exit@GLIBC_2.2.5",
+        "fflush",
+        "fprintf",
+        "memcmp",
+        "memcpy",
+        "memset",
+        "printf",
+        "snprintf",
+        "strcmp",
+        "strcpy",
+        "strlen",
+        "strnlen",
+        "strrchr"
+      ]
+    }
+  },
+  "existingGenericMethods": 101,
+  "existingRequestChecks": 21,
+  "pairedRuns": 2,
+  "optimizedRuns": 2,
+  "asanUbsanRuns": 2,
+  "leakDetectionEnabled": false,
+  "preliminaryLeakSanitizerAttempt": "Reported by Primary only. Excluded from successful runs. No leak coverage inferred.",
+  "actualObservation": false,
+  "readerExecution": false
+}
