@@ -1,0 +1,89 @@
+{
+  "sourceCommit": "e6d1dd4c9ce11ee770f0ee876f8cb22dddb091fe",
+  "evidenceCommit": "a8e373db5dd8674815e1c76858bd533635ea81f8",
+  "checks": {
+    "operations": {
+      "rows": 136,
+      "columns": 18,
+      "bytes": 8375,
+      "sha256": "0e468a870af6e518185dac943d5c2cc7567d9e106503fc9d0483622c6b367a8a",
+      "success": 82,
+      "expectedFailure": 54,
+      "matchingStdoutIndices": [
+        2,
+        12,
+        14,
+        24,
+        26
+      ]
+    },
+    "wire": {
+      "rows": 6,
+      "columns": 2,
+      "bytes": 125,
+      "sha256": "0fa5ca4224f12b67e34983fc22004cff7ef1c8f36a475ff62b72bebb52997347",
+      "matchingStdoutIndices": [
+        13,
+        15,
+        25,
+        27
+      ]
+    },
+    "guardAndTransfer": {
+      "rows": 120,
+      "columns": 19,
+      "bytes": 7249,
+      "sha256": "3b0210e195d3e7462844e197d2205246a9b54f825f357822a1a7e486120c7ee9",
+      "success": 4,
+      "expectedFailure": 116,
+      "matchingStdoutIndices": [
+        8,
+        18
+      ]
+    },
+    "representation": {
+      "rows": 17,
+      "columns": 2,
+      "bytes": 434,
+      "sha256": "062658326dbc1e5c2e4bc2abb3376c2cc9db1f52b84134accb271ac5f0aa8ba3",
+      "matchingStdoutIndices": [
+        9,
+        19
+      ]
+    }
+  },
+  "matchedBounds": {
+    "outerMax": 10404,
+    "callMax": 6245,
+    "observeCommonMax": 6181,
+    "profileFixed": 974,
+    "profileMax": 403150,
+    "observeMax": 409331,
+    "shapeOnlyMax": 422770,
+    "fifoMax": 2097155,
+    "privateMargin": 125,
+    "nonemptyFifoMax": 2097154,
+    "selfMax": 1048812,
+    "linuxResultMax": 65774,
+    "darwinResultMax": 65775,
+    "observePrivateDarwin": 2162929,
+    "qualifyPrivate": 3145966,
+    "callPrivate": 4194309
+  },
+  "additionalCalculations": {
+    "commonFixed": 102,
+    "seedBytes": 51,
+    "fixtureComponentNames": 77,
+    "builtinExtra": 819,
+    "fixtureCommon": 888,
+    "fixtureSuffix": 3531,
+    "validatedWidthLessMandatoryGaps": 403907,
+    "bothPositiveCall": 4194308,
+    "guards": {
+      "pipe": 4194310,
+      "self": 2097626,
+      "linuxResult": 131548,
+      "darwinResult": 131550
+    }
+  }
+}
