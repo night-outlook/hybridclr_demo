@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-BUILD-COMPARISON-R01",
+  "date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "repository": "night-outlook/hybridclr_demo",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "baseCommit": "8ac111e40b26ca069441dadecee37ff3b4f93315",
+  "baseTree": "86cc6dd9f23673de276b89e2c66a7935aa4826a0",
+  "sourceCommit": "ecd37c18281b2e680f98bf95a6aedcd146a49823",
+  "sourceTree": "5c26b55ae56a511b6e48ef8e8abcad67a78c6242",
+  "evidenceCommit": "643af1aaab4957583a5d9973ec9c9ecf1d5a909d",
+  "evidenceTree": "635b5afbaef75304f216cd87ef247e27f4c3a2e2",
+  "reviewedDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_2026-12-11",
+  "verdict": "ReturnRequired",
+  "expectedSoleParent": "643af1aaab4957583a5d9973ec9c9ecf1d5a909d",
+  "expectedParentTree": "635b5afbaef75304f216cd87ef247e27f4c3a2e2",
+  "reviewedDirectoryTree": "b681c8c26f1dbb2bf5854abdd518f16eff32d8a4",
+  "reviewedContractPin": {
+    "bytes": 8359,
+    "gitBlob": "6fb942609561b623f47ff4022cd2a90d9fedd2be",
+    "sha256": "aee78916f0d1891fb37b96a07ebb075d9a42d5610a752cc6ae8709a6cbc2f955"
+  },
+  "publicationDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_INDEPENDENT_REVIEW_2026-12-11",
+  "expectedAddedPaths": [
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_INDEPENDENT_REVIEW_2026-12-11/FINDINGS.json",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_INDEPENDENT_REVIEW_2026-12-11/IDENTITIES.json",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_INDEPENDENT_REVIEW_2026-12-11/INDEPENDENT_EVIDENCE.json",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_INDEPENDENT_REVIEW_2026-12-11/INDEPENDENT_REVIEW.md",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_INDEPENDENT_REVIEW_2026-12-11/REPRODUCTION.md",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_INDEPENDENT_REVIEW_2026-12-11/checks/challenge.py",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_INDEPENDENT_REVIEW_2026-12-11/checks/identities.py",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_INDEPENDENT_REVIEW_2026-12-11/checks/replay.py",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_INDEPENDENT_REVIEW_2026-12-11/raw/comparison.json",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_INDEPENDENT_REVIEW_2026-12-11/raw/replay.json",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_INDEPENDENT_REVIEW_2026-12-11/raw/vectors.json"
+  ],
+  "expectedModifiedPaths": [],
+  "expectedDeletedPaths": [],
+  "allAdditionsMode": "100644",
+  "artifactPins": {
+    "FINDINGS.json": {
+      "bytes": 35455,
+      "sha256": "bcdac54ca1cc9a97de609fc9747dfa34a4b51e20d4897c95368afc0d68f98d2d",
+      "gitBlob": "ee33996b6731b23442cf6fc4bd403c910105b650"
+    },
+    "IDENTITIES.json": {
+      "bytes": 45280,
+      "sha256": "968cfbeb956ce71f2629c8b2bdf227f3bebcd5a52e4c9c0f0e5737e7e28b6b3a",
+      "gitBlob": "deaf8d10351adfb5fa139c3389b4153d3abfef6f"
+    },
+    "INDEPENDENT_REVIEW.md": {
+      "bytes": 13290,
+      "sha256": "309979c0cdcfb217ad0b6c9ae921f34ec6a6356c2552780ea1218835cb9550fe",
+      "gitBlob": "cb94dc3be941177482eed7446d267dbe8b5884e2"
+    },
+    "REPRODUCTION.md": {
+      "bytes": 4299,
+      "sha256": "3ac261c591ec6db4d34bb0eb789ea1ff95edc7467f5d8c45866d1884db0195db",
+      "gitBlob": "58a898c6cdee97c40ad8a8a5de4bfa5b08aec30b"
+    },
+    "checks/challenge.py": {
+      "bytes": 16888,
+      "sha256": "89dbedd765fc3918e0c9b8e5d83da70118fc20ed7aebcc0ed40492a5726b14a9",
+      "gitBlob": "48f7cfd5ac5e5382c9ec64f88f6df25baaf6fd02"
+    },
+    "checks/identities.py": {
+      "bytes": 23744,
+      "sha256": "5aa2a406b0db1ccf85cf7a3b62935280406cbca3933dae4a9b34bb2a2b41a2bc",
+      "gitBlob": "cbc984ff7c0c6c56cebd9e3ce2a9a3b8b48226f0"
+    },
+    "checks/replay.py": {
+      "bytes": 7215,
+      "sha256": "bee8571741812e8b1653c66d5d4123089a61568e6df65cbafb1e8920463a3974",
+      "gitBlob": "ba0d46d60135a75fb9331a199db30790c21926c7"
+    },
+    "raw/comparison.json": {
+      "bytes": 42634,
+      "sha256": "e6fbb8d4a98045dd49cd2ec95f57c71279f6f5aaec12c2b8916adcebb800ff68",
+      "gitBlob": "129fdc1f755a4203dcd3b3511b460f7b14700558"
+    },
+    "raw/replay.json": {
+      "bytes": 16098,
+      "sha256": "0403de3b062c8e543bcbc7c05d7c0c9644c3f09a0a05b827b065a3168368410d",
+      "gitBlob": "f51c34d2e67062f861345e8198d7e07f3513dd47"
+    },
+    "raw/vectors.json": {
+      "bytes": 15432,
+      "sha256": "88c0022c5bbc5fcbfe71873900ea9d89e0b6af80aa75b31759f0527e6054527a",
+      "gitBlob": "f77ec04a275c8ef39b26d856dc76fc0a7fc2fff4"
+    }
+  },
+  "indexBinding": "The containing Git tree binds this index. The publication commit and tree are established by external readback.",
+  "verifiedControllingInputs": "IDENTITIES.json",
+  "commands": [
+    "raw/replay.json",
+    "raw/vectors.json",
+    "raw/comparison.json"
+  ],
+  "calculations": "raw/comparison.json",
+  "calculationsKey": "independent",
+  "report": "INDEPENDENT_REVIEW.md",
+  "findings": "FINDINGS.json",
+  "reproduction": "REPRODUCTION.md",
+  "summary": {
+    "distinctCases": 708,
+    "refusals": 701,
+    "unadjudicated": 7,
+    "stagedCheckpoints": 5,
+    "stageByteMutationCases": 135,
+    "stagePairMutationCases": 135,
+    "logicalReservation": 5768738,
+    "targetBuilds": 0,
+    "targetDeployments": 0,
+    "actualBuild": null,
+    "actualDeployment": null,
+    "actualToolchain": null,
+    "authority": "None",
+    "identicalOptimizedReplay": true,
+    "replayInputs": 32,
+    "inspectionInputs": 8,
+    "protectedObjects": 34,
+    "retainedFields": 58,
+    "configurations": [
+      "normal",
+      "optimized"
+    ],
+    "submittedCommands": 4,
+    "vectorCommands": 2,
+    "independentCommands": 2,
+    "successfulCommands": 8,
+    "streamRecords": 16,
+    "submittedOutputsMatched": 4,
+    "independentlyReconstructed": {
+      "COMPARISON.json": {
+        "bytes": 3309,
+        "gitBlob": "c0f81f9c0c3af29f9e77e859159c273aec52399e",
+        "sha256": "b794025a89fd9e1d04463d74e6cddb71455562e54fd86ce265ea0c5fb46ba82e"
+      },
+      "MATRIX.tsv": {
+        "bytes": 28298,
+        "gitBlob": "ed594545346ebef80fcfcd285f0bf30b8c4be10b",
+        "sha256": "e9a51c40ae70a3b793ff0c9cfef7729e9b40ac1d06fa0db5ae2438a67a4459e2"
+      }
+    },
+    "releaseFiles": 48,
+    "releaseBytes": 663568,
+    "stagedFiles": 27,
+    "stagedBytes": 460322,
+    "excludedFiles": 21,
+    "directSystemSpellings": 23,
+    "literalRecipeTokens": 18,
+    "documentedTokens": 33,
+    "actualTokensByRole": [
+      30,
+      30
+    ],
+    "differentPositions": [
+      29
+    ],
+    "extendedVectorRefusalsPerConfiguration": 3,
+    "argumentMutationSlotsByRole": [
+      30,
+      30
+    ],
+    "sharedArgumentRefusals": 6,
+    "fixedFileCount": 33,
+    "directories": 11,
+    "controlLogicalBytes": 461198,
+    "fullWitnessBoundaryLogicalBytes": [
+      2623013,
+      5768738
+    ],
+    "supplementalCasesPerConfiguration": 674,
+    "supplementalRefusals": 662,
+    "supplementalUnadjudicated": 12,
+    "supplementalGroups": {
+      "control": 1,
+      "delivery": 7,
+      "dirs": 55,
+      "identity": 8,
+      "image": 22,
+      "paired": 72,
+      "path": 8,
+      "source": 81,
+      "stage": 420
+    },
+    "supplementalMatrix": {
+      "bytes": 27734,
+      "gitBlob": "77f3a8e44d0bbac8ea5b55d526668d6f5f6d7029",
+      "sha256": "a1ddb6ec2f54add8e33561e9014e649266d44ab3b14d9357c85ee697b9d06793"
+    },
+    "actualRowsClosed": 0
+  },
+  "retainedWriteProof": "16bca49c2caf41f220443d0fb485bbc28456a13f",
+  "newSmokeMutation": false,
+  "transport": "GitHub connector tree and single-parent commit, non-forced update with H as expected head",
+  "targetEffects": {
+    "macReads": 0,
+    "privateInspections": 0,
+    "macCommands": 0,
+    "macProcesses": 0,
+    "signals": 0,
+    "builds": 0,
+    "deployments": 0,
+    "writes": 0,
+    "synchronizations": 0,
+    "observations": 0,
+    "fixtures": 0,
+    "readerAttempts": 0,
+    "cleanups": 0,
+    "providerContacts": 0,
+    "localPublications": 0
+  },
+  "rootAdopted": false,
+  "G2Authorized": false,
+  "localAssignment": null,
+  "returnTo": "Primary Implementation"
+}

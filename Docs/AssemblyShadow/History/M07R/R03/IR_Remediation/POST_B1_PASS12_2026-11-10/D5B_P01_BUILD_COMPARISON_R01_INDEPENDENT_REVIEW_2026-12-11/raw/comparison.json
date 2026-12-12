@@ -1,0 +1,347 @@
+{
+  "bothReconstructedPinsMatched": true,
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_2026-12-11/checks/challenge.py"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 32184,
+        "gitBlob": "17b4e233444b3fdf1b8ea10f6482e1f3c1931e0c",
+        "sha256": "8fc9c217dd5dedba574f987e6e20cf892431a02ae6f6c9b306aae7e8d2efae38"
+      },
+      "stdoutFile": "independent.json",
+      "timeoutSeconds": 30
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_2026-12-11/checks/challenge.py"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 32184,
+        "gitBlob": "17b4e233444b3fdf1b8ea10f6482e1f3c1931e0c",
+        "sha256": "8fc9c217dd5dedba574f987e6e20cf892431a02ae6f6c9b306aae7e8d2efae38"
+      },
+      "stdoutFile": "independent.json",
+      "timeoutSeconds": 30
+    }
+  ],
+  "evidenceCommit": "643af1aaab4957583a5d9973ec9c9ecf1d5a909d",
+  "freshDirectoryPerCommand": true,
+  "independent": {
+    "additional": {
+      "byGroup": {
+        "control": 1,
+        "delivery": 7,
+        "dirs": 55,
+        "identity": 8,
+        "image": 22,
+        "paired": 72,
+        "path": 8,
+        "source": 81,
+        "stage": 420
+      },
+      "byReason": {
+        "Git mode": 27,
+        "Unadjudicated": 12,
+        "argument": 31,
+        "argument count": 30,
+        "basis changed": 3,
+        "build bytes": 4,
+        "checkpoint order": 5,
+        "declared digest": 1,
+        "deployment bytes": 8,
+        "deployment reference": 4,
+        "deployment source": 2,
+        "device": 2,
+        "file size": 1,
+        "fresh root": 2,
+        "identity": 1,
+        "identity changed": 139,
+        "identity reused": 4,
+        "inode": 13,
+        "inventory membership": 11,
+        "inventory size": 5,
+        "kind": 11,
+        "link count": 11,
+        "name": 1,
+        "origin bytes": 27,
+        "origin name": 27,
+        "owner": 11,
+        "permissions": 135,
+        "process count": 1,
+        "retention order": 1,
+        "source bytes": 135,
+        "temporary entries": 1,
+        "temporary writes": 1,
+        "thread peak": 1,
+        "time ceiling": 1,
+        "time order": 1,
+        "tool role": 2,
+        "tool spelling": 2
+      },
+      "cases": 674,
+      "control": {
+        "actualBuild": null,
+        "actualDeployment": null,
+        "actualToolchain": null,
+        "authority": "None",
+        "comparison": "MatchedUnderAssumptions",
+        "directories": 11,
+        "equalImageBytes": 3,
+        "fixedLogicalBytes": 460340,
+        "fixedReservation": 5768738,
+        "peakThreadsByBuild": [
+          128,
+          1
+        ],
+        "processStarts": 65,
+        "regularFiles": 33,
+        "sourceBytes": 460322,
+        "sourceFiles": 27,
+        "stagedCheckpoints": 5,
+        "temporaryBytesWritten": 67108864,
+        "temporaryEntries": 128,
+        "trustRootAdopted": false
+      },
+      "matches": [
+        "control/adjacentAtMax",
+        "identity/max",
+        "identity/differentDevice",
+        "path/lexical/0",
+        "path/lexical/1",
+        "paired/zeroInterval",
+        "delivery/sameInode",
+        "delivery/witnessOpaque",
+        "image/0/allConsistent",
+        "image/1/allConsistent",
+        "image/2/allConsistent",
+        "image/3/allConsistent"
+      ],
+      "refusals": 662,
+      "tablePin": {
+        "bytes": 27734,
+        "gitBlob": "77f3a8e44d0bbac8ea5b55d526668d6f5f6d7029",
+        "sha256": "a1ddb6ec2f54add8e33561e9014e649266d44ab3b14d9357c85ee697b9d06793"
+      },
+      "tableTSV": "control/adjacentAtMax\tUnadjudicated\ndelivery/destinationAlias\tidentity reused\ndelivery/sameInode\tUnadjudicated\ndelivery/witnessAlias\tidentity reused\ndelivery/witnessOpaque\tUnadjudicated\ndelivery/witnessRole\tname\ndelivery/witnessSize\tfile size\ndelivery/wrongDevice\tdeployment source\ndirs/0/kind\tkind\ndirs/0/links\tlink count\ndirs/0/pair\tinode\ndirs/0/relative\tinventory membership\ndirs/0/uid\towner\ndirs/1/kind\tkind\ndirs/1/links\tlink count\ndirs/1/pair\tinode\ndirs/1/relative\tinventory membership\ndirs/1/uid\towner\ndirs/10/kind\tkind\ndirs/10/links\tlink count\ndirs/10/pair\tinode\ndirs/10/relative\tinventory membership\ndirs/10/uid\towner\ndirs/2/kind\tkind\ndirs/2/links\tlink count\ndirs/2/pair\tinode\ndirs/2/relative\tinventory membership\ndirs/2/uid\towner\ndirs/3/kind\tkind\ndirs/3/links\tlink count\ndirs/3/pair\tinode\ndirs/3/relative\tinventory membership\ndirs/3/uid\towner\ndirs/4/kind\tkind\ndirs/4/links\tlink count\ndirs/4/pair\tinode\ndirs/4/relative\tinventory membership\ndirs/4/uid\towner\ndirs/5/kind\tkind\ndirs/5/links\tlink count\ndirs/5/pair\tinode\ndirs/5/relative\tinventory membership\ndirs/5/uid\towner\ndirs/6/kind\tkind\ndirs/6/links\tlink count\ndirs/6/pair\tinode\ndirs/6/relative\tinventory membership\ndirs/6/uid\towner\ndirs/7/kind\tkind\ndirs/7/links\tlink count\ndirs/7/pair\tinode\ndirs/7/relative\tinventory membership\ndirs/7/uid\towner\ndirs/8/kind\tkind\ndirs/8/links\tlink count\ndirs/8/pair\tinode\ndirs/8/relative\tinventory membership\ndirs/8/uid\towner\ndirs/9/kind\tkind\ndirs/9/links\tlink count\ndirs/9/pair\tinode\ndirs/9/relative\tinventory membership\ndirs/9/uid\towner\nidentity/bad/0\tdevice\nidentity/bad/1\tinode\nidentity/bad/2\tdevice\nidentity/bad/3\tinode\nidentity/bad/4\tidentity\nidentity/bad/5\tidentity reused\nidentity/differentDevice\tUnadjudicated\nidentity/max\tUnadjudicated\nimage/0/BOnly\tbuild bytes\nimage/0/allConsistent\tUnadjudicated\nimage/0/changedDestination\tdeployment bytes\nimage/0/oldDestination\tdeployment bytes\nimage/0/oldReference\tdeployment reference\nimage/1/BOnly\tbuild bytes\nimage/1/allConsistent\tUnadjudicated\nimage/1/changedDestination\tdeployment bytes\nimage/1/oldDestination\tdeployment bytes\nimage/1/oldReference\tdeployment reference\nimage/2/BOnly\tbuild bytes\nimage/2/allConsistent\tUnadjudicated\nimage/2/changedDestination\tdeployment bytes\nimage/2/oldDestination\tdeployment bytes\nimage/2/oldReference\tdeployment reference\nimage/3/BOnly\tbuild bytes\nimage/3/allConsistent\tUnadjudicated\nimage/3/changedDestination\tdeployment bytes\nimage/3/oldDestination\tdeployment bytes\nimage/3/oldReference\tdeployment reference\nimage/staleFinalByte\tdeclared digest\nimage/wrongSourceFirst\tdeployment source\npaired/drop/0\targument count\npaired/drop/1\targument count\npaired/drop/10\targument count\npaired/drop/11\targument count\npaired/drop/12\targument count\npaired/drop/13\targument count\npaired/drop/14\targument count\npaired/drop/15\targument count\npaired/drop/16\targument count\npaired/drop/17\targument count\npaired/drop/18\targument count\npaired/drop/19\targument count\npaired/drop/2\targument count\npaired/drop/20\targument count\npaired/drop/21\targument count\npaired/drop/22\targument count\npaired/drop/23\targument count\npaired/drop/24\targument count\npaired/drop/25\targument count\npaired/drop/26\targument count\npaired/drop/27\targument count\npaired/drop/28\targument count\npaired/drop/29\targument count\npaired/drop/3\targument count\npaired/drop/4\targument count\npaired/drop/5\targument count\npaired/drop/6\targument count\npaired/drop/7\targument count\npaired/drop/8\targument count\npaired/drop/9\targument count\npaired/overlap\ttime order\npaired/platform_pin\tbasis changed\npaired/processes\tprocess count\npaired/replace/0\targument\npaired/replace/1\targument\npaired/replace/10\targument\npaired/replace/11\targument\npaired/replace/12\targument\npaired/replace/13\targument\npaired/replace/14\targument\npaired/replace/15\targument\npaired/replace/16\targument\npaired/replace/17\targument\npaired/replace/18\targument\npaired/replace/19\targument\npaired/replace/2\targument\npaired/replace/20\targument\npaired/replace/21\targument\npaired/replace/22\targument\npaired/replace/23\targument\npaired/replace/24\targument\npaired/replace/25\targument\npaired/replace/26\targument\npaired/replace/27\targument\npaired/replace/28\targument\npaired/replace/29\targument\npaired/replace/3\targument\npaired/replace/4\targument\npaired/replace/5\targument\npaired/replace/6\targument\npaired/replace/7\targument\npaired/replace/8\targument\npaired/replace/9\targument\npaired/sameOutput\targument\npaired/settings_pin\tbasis changed\npaired/temp_bytes\ttemporary writes\npaired/temp_entries\ttemporary entries\npaired/threads\tthread peak\npaired/timeOver\ttime ceiling\npaired/toolchain_pin\tbasis changed\npaired/unsignedMax\tretention order\npaired/zeroInterval\tUnadjudicated\npath/bad/0\tfresh root\npath/bad/1\tfresh root\npath/bad/2\ttool role\npath/bad/3\ttool role\npath/bad/4\ttool spelling\npath/bad/5\ttool spelling\npath/lexical/0\tUnadjudicated\npath/lexical/1\tUnadjudicated\nsource/mode/Makefile\tGit mode\nsource/mode/backend_darwin.c\tGit mode\nsource/mode/backend_darwin.h\tGit mode\nsource/mode/control.c\tGit mode\nsource/mode/control.h\tGit mode\nsource/mode/driver.c\tGit mode\nsource/mode/driver.h\tGit mode\nsource/mode/fixture.c\tGit mode\nsource/mode/fixture.h\tGit mode\nsource/mode/hash.c\tGit mode\nsource/mode/hash.h\tGit mode\nsource/mode/json.c\tGit mode\nsource/mode/json.h\tGit mode\nsource/mode/launch.c\tGit mode\nsource/mode/launch.h\tGit mode\nsource/mode/main.c\tGit mode\nsource/mode/observer.c\tGit mode\nsource/mode/observer.h\tGit mode\nsource/mode/packet.c\tGit mode\nsource/mode/packet.h\tGit mode\nsource/mode/private_io.c\tGit mode\nsource/mode/private_io.h\tGit mode\nsource/mode/r05_literal.inc\tGit mode\nsource/mode/request.c\tGit mode\nsource/mode/request.h\tGit mode\nsource/mode/store.c\tGit mode\nsource/mode/store.h\tGit mode\nsource/mutable/Makefile\torigin bytes\nsource/mutable/backend_darwin.c\torigin bytes\nsource/mutable/backend_darwin.h\torigin bytes\nsource/mutable/control.c\torigin bytes\nsource/mutable/control.h\torigin bytes\nsource/mutable/driver.c\torigin bytes\nsource/mutable/driver.h\torigin bytes\nsource/mutable/fixture.c\torigin bytes\nsource/mutable/fixture.h\torigin bytes\nsource/mutable/hash.c\torigin bytes\nsource/mutable/hash.h\torigin bytes\nsource/mutable/json.c\torigin bytes\nsource/mutable/json.h\torigin bytes\nsource/mutable/launch.c\torigin bytes\nsource/mutable/launch.h\torigin bytes\nsource/mutable/main.c\torigin bytes\nsource/mutable/observer.c\torigin bytes\nsource/mutable/observer.h\torigin bytes\nsource/mutable/packet.c\torigin bytes\nsource/mutable/packet.h\torigin bytes\nsource/mutable/private_io.c\torigin bytes\nsource/mutable/private_io.h\torigin bytes\nsource/mutable/r05_literal.inc\torigin bytes\nsource/mutable/request.c\torigin bytes\nsource/mutable/request.h\torigin bytes\nsource/mutable/store.c\torigin bytes\nsource/mutable/store.h\torigin bytes\nsource/path/Makefile\torigin name\nsource/path/backend_darwin.c\torigin name\nsource/path/backend_darwin.h\torigin name\nsource/path/control.c\torigin name\nsource/path/control.h\torigin name\nsource/path/driver.c\torigin name\nsource/path/driver.h\torigin name\nsource/path/fixture.c\torigin name\nsource/path/fixture.h\torigin name\nsource/path/hash.c\torigin name\nsource/path/hash.h\torigin name\nsource/path/json.c\torigin name\nsource/path/json.h\torigin name\nsource/path/launch.c\torigin name\nsource/path/launch.h\torigin name\nsource/path/main.c\torigin name\nsource/path/observer.c\torigin name\nsource/path/observer.h\torigin name\nsource/path/packet.c\torigin name\nsource/path/packet.h\torigin name\nsource/path/private_io.c\torigin name\nsource/path/private_io.h\torigin name\nsource/path/r05_literal.inc\torigin name\nsource/path/request.c\torigin name\nsource/path/request.h\torigin name\nsource/path/store.c\torigin name\nsource/path/store.h\torigin name\nstage/alias/afterA\tidentity changed\nstage/alias/afterB\tidentity changed\nstage/alias/arrival\tidentity reused\nstage/alias/beforeA\tidentity changed\nstage/alias/beforeB\tidentity changed\nstage/inode/afterA/src/Makefile\tidentity changed\nstage/inode/afterA/src/backend_darwin.c\tidentity changed\nstage/inode/afterA/src/backend_darwin.h\tidentity changed\nstage/inode/afterA/src/control.c\tidentity changed\nstage/inode/afterA/src/control.h\tidentity changed\nstage/inode/afterA/src/driver.c\tidentity changed\nstage/inode/afterA/src/driver.h\tidentity changed\nstage/inode/afterA/src/fixture.c\tidentity changed\nstage/inode/afterA/src/fixture.h\tidentity changed\nstage/inode/afterA/src/hash.c\tidentity changed\nstage/inode/afterA/src/hash.h\tidentity changed\nstage/inode/afterA/src/json.c\tidentity changed\nstage/inode/afterA/src/json.h\tidentity changed\nstage/inode/afterA/src/launch.c\tidentity changed\nstage/inode/afterA/src/launch.h\tidentity changed\nstage/inode/afterA/src/main.c\tidentity changed\nstage/inode/afterA/src/observer.c\tidentity changed\nstage/inode/afterA/src/observer.h\tidentity changed\nstage/inode/afterA/src/packet.c\tidentity changed\nstage/inode/afterA/src/packet.h\tidentity changed\nstage/inode/afterA/src/private_io.c\tidentity changed\nstage/inode/afterA/src/private_io.h\tidentity changed\nstage/inode/afterA/src/r05_literal.inc\tidentity changed\nstage/inode/afterA/src/request.c\tidentity changed\nstage/inode/afterA/src/request.h\tidentity changed\nstage/inode/afterA/src/store.c\tidentity changed\nstage/inode/afterA/src/store.h\tidentity changed\nstage/inode/afterB/src/Makefile\tidentity changed\nstage/inode/afterB/src/backend_darwin.c\tidentity changed\nstage/inode/afterB/src/backend_darwin.h\tidentity changed\nstage/inode/afterB/src/control.c\tidentity changed\nstage/inode/afterB/src/control.h\tidentity changed\nstage/inode/afterB/src/driver.c\tidentity changed\nstage/inode/afterB/src/driver.h\tidentity changed\nstage/inode/afterB/src/fixture.c\tidentity changed\nstage/inode/afterB/src/fixture.h\tidentity changed\nstage/inode/afterB/src/hash.c\tidentity changed\nstage/inode/afterB/src/hash.h\tidentity changed\nstage/inode/afterB/src/json.c\tidentity changed\nstage/inode/afterB/src/json.h\tidentity changed\nstage/inode/afterB/src/launch.c\tidentity changed\nstage/inode/afterB/src/launch.h\tidentity changed\nstage/inode/afterB/src/main.c\tidentity changed\nstage/inode/afterB/src/observer.c\tidentity changed\nstage/inode/afterB/src/observer.h\tidentity changed\nstage/inode/afterB/src/packet.c\tidentity changed\nstage/inode/afterB/src/packet.h\tidentity changed\nstage/inode/afterB/src/private_io.c\tidentity changed\nstage/inode/afterB/src/private_io.h\tidentity changed\nstage/inode/afterB/src/r05_literal.inc\tidentity changed\nstage/inode/afterB/src/request.c\tidentity changed\nstage/inode/afterB/src/request.h\tidentity changed\nstage/inode/afterB/src/store.c\tidentity changed\nstage/inode/afterB/src/store.h\tidentity changed\nstage/inode/arrival/src/Makefile\tidentity changed\nstage/inode/arrival/src/backend_darwin.c\tidentity changed\nstage/inode/arrival/src/backend_darwin.h\tidentity changed\nstage/inode/arrival/src/control.c\tidentity changed\nstage/inode/arrival/src/control.h\tidentity changed\nstage/inode/arrival/src/driver.c\tidentity changed\nstage/inode/arrival/src/driver.h\tidentity changed\nstage/inode/arrival/src/fixture.c\tidentity changed\nstage/inode/arrival/src/fixture.h\tidentity changed\nstage/inode/arrival/src/hash.c\tidentity changed\nstage/inode/arrival/src/hash.h\tidentity changed\nstage/inode/arrival/src/json.c\tidentity changed\nstage/inode/arrival/src/json.h\tidentity changed\nstage/inode/arrival/src/launch.c\tidentity changed\nstage/inode/arrival/src/launch.h\tidentity changed\nstage/inode/arrival/src/main.c\tidentity changed\nstage/inode/arrival/src/observer.c\tidentity changed\nstage/inode/arrival/src/observer.h\tidentity changed\nstage/inode/arrival/src/packet.c\tidentity changed\nstage/inode/arrival/src/packet.h\tidentity changed\nstage/inode/arrival/src/private_io.c\tidentity changed\nstage/inode/arrival/src/private_io.h\tidentity changed\nstage/inode/arrival/src/r05_literal.inc\tidentity changed\nstage/inode/arrival/src/request.c\tidentity changed\nstage/inode/arrival/src/request.h\tidentity changed\nstage/inode/arrival/src/store.c\tidentity changed\nstage/inode/arrival/src/store.h\tidentity changed\nstage/inode/beforeA/src/Makefile\tidentity changed\nstage/inode/beforeA/src/backend_darwin.c\tidentity changed\nstage/inode/beforeA/src/backend_darwin.h\tidentity changed\nstage/inode/beforeA/src/control.c\tidentity changed\nstage/inode/beforeA/src/control.h\tidentity changed\nstage/inode/beforeA/src/driver.c\tidentity changed\nstage/inode/beforeA/src/driver.h\tidentity changed\nstage/inode/beforeA/src/fixture.c\tidentity changed\nstage/inode/beforeA/src/fixture.h\tidentity changed\nstage/inode/beforeA/src/hash.c\tidentity changed\nstage/inode/beforeA/src/hash.h\tidentity changed\nstage/inode/beforeA/src/json.c\tidentity changed\nstage/inode/beforeA/src/json.h\tidentity changed\nstage/inode/beforeA/src/launch.c\tidentity changed\nstage/inode/beforeA/src/launch.h\tidentity changed\nstage/inode/beforeA/src/main.c\tidentity changed\nstage/inode/beforeA/src/observer.c\tidentity changed\nstage/inode/beforeA/src/observer.h\tidentity changed\nstage/inode/beforeA/src/packet.c\tidentity changed\nstage/inode/beforeA/src/packet.h\tidentity changed\nstage/inode/beforeA/src/private_io.c\tidentity changed\nstage/inode/beforeA/src/private_io.h\tidentity changed\nstage/inode/beforeA/src/r05_literal.inc\tidentity changed\nstage/inode/beforeA/src/request.c\tidentity changed\nstage/inode/beforeA/src/request.h\tidentity changed\nstage/inode/beforeA/src/store.c\tidentity changed\nstage/inode/beforeA/src/store.h\tidentity changed\nstage/inode/beforeB/src/Makefile\tidentity changed\nstage/inode/beforeB/src/backend_darwin.c\tidentity changed\nstage/inode/beforeB/src/backend_darwin.h\tidentity changed\nstage/inode/beforeB/src/control.c\tidentity changed\nstage/inode/beforeB/src/control.h\tidentity changed\nstage/inode/beforeB/src/driver.c\tidentity changed\nstage/inode/beforeB/src/driver.h\tidentity changed\nstage/inode/beforeB/src/fixture.c\tidentity changed\nstage/inode/beforeB/src/fixture.h\tidentity changed\nstage/inode/beforeB/src/hash.c\tidentity changed\nstage/inode/beforeB/src/hash.h\tidentity changed\nstage/inode/beforeB/src/json.c\tidentity changed\nstage/inode/beforeB/src/json.h\tidentity changed\nstage/inode/beforeB/src/launch.c\tidentity changed\nstage/inode/beforeB/src/launch.h\tidentity changed\nstage/inode/beforeB/src/main.c\tidentity changed\nstage/inode/beforeB/src/observer.c\tidentity changed\nstage/inode/beforeB/src/observer.h\tidentity changed\nstage/inode/beforeB/src/packet.c\tidentity changed\nstage/inode/beforeB/src/packet.h\tidentity changed\nstage/inode/beforeB/src/private_io.c\tidentity changed\nstage/inode/beforeB/src/private_io.h\tidentity changed\nstage/inode/beforeB/src/r05_literal.inc\tidentity changed\nstage/inode/beforeB/src/request.c\tidentity changed\nstage/inode/beforeB/src/request.h\tidentity changed\nstage/inode/beforeB/src/store.c\tidentity changed\nstage/inode/beforeB/src/store.h\tidentity changed\nstage/list/afterA\tinventory size\nstage/list/afterB\tinventory size\nstage/list/arrival\tinventory size\nstage/list/beforeA\tinventory size\nstage/list/beforeB\tinventory size\nstage/lostByte/afterA/src/Makefile\tsource bytes\nstage/lostByte/afterA/src/backend_darwin.c\tsource bytes\nstage/lostByte/afterA/src/backend_darwin.h\tsource bytes\nstage/lostByte/afterA/src/control.c\tsource bytes\nstage/lostByte/afterA/src/control.h\tsource bytes\nstage/lostByte/afterA/src/driver.c\tsource bytes\nstage/lostByte/afterA/src/driver.h\tsource bytes\nstage/lostByte/afterA/src/fixture.c\tsource bytes\nstage/lostByte/afterA/src/fixture.h\tsource bytes\nstage/lostByte/afterA/src/hash.c\tsource bytes\nstage/lostByte/afterA/src/hash.h\tsource bytes\nstage/lostByte/afterA/src/json.c\tsource bytes\nstage/lostByte/afterA/src/json.h\tsource bytes\nstage/lostByte/afterA/src/launch.c\tsource bytes\nstage/lostByte/afterA/src/launch.h\tsource bytes\nstage/lostByte/afterA/src/main.c\tsource bytes\nstage/lostByte/afterA/src/observer.c\tsource bytes\nstage/lostByte/afterA/src/observer.h\tsource bytes\nstage/lostByte/afterA/src/packet.c\tsource bytes\nstage/lostByte/afterA/src/packet.h\tsource bytes\nstage/lostByte/afterA/src/private_io.c\tsource bytes\nstage/lostByte/afterA/src/private_io.h\tsource bytes\nstage/lostByte/afterA/src/r05_literal.inc\tsource bytes\nstage/lostByte/afterA/src/request.c\tsource bytes\nstage/lostByte/afterA/src/request.h\tsource bytes\nstage/lostByte/afterA/src/store.c\tsource bytes\nstage/lostByte/afterA/src/store.h\tsource bytes\nstage/lostByte/afterB/src/Makefile\tsource bytes\nstage/lostByte/afterB/src/backend_darwin.c\tsource bytes\nstage/lostByte/afterB/src/backend_darwin.h\tsource bytes\nstage/lostByte/afterB/src/control.c\tsource bytes\nstage/lostByte/afterB/src/control.h\tsource bytes\nstage/lostByte/afterB/src/driver.c\tsource bytes\nstage/lostByte/afterB/src/driver.h\tsource bytes\nstage/lostByte/afterB/src/fixture.c\tsource bytes\nstage/lostByte/afterB/src/fixture.h\tsource bytes\nstage/lostByte/afterB/src/hash.c\tsource bytes\nstage/lostByte/afterB/src/hash.h\tsource bytes\nstage/lostByte/afterB/src/json.c\tsource bytes\nstage/lostByte/afterB/src/json.h\tsource bytes\nstage/lostByte/afterB/src/launch.c\tsource bytes\nstage/lostByte/afterB/src/launch.h\tsource bytes\nstage/lostByte/afterB/src/main.c\tsource bytes\nstage/lostByte/afterB/src/observer.c\tsource bytes\nstage/lostByte/afterB/src/observer.h\tsource bytes\nstage/lostByte/afterB/src/packet.c\tsource bytes\nstage/lostByte/afterB/src/packet.h\tsource bytes\nstage/lostByte/afterB/src/private_io.c\tsource bytes\nstage/lostByte/afterB/src/private_io.h\tsource bytes\nstage/lostByte/afterB/src/r05_literal.inc\tsource bytes\nstage/lostByte/afterB/src/request.c\tsource bytes\nstage/lostByte/afterB/src/request.h\tsource bytes\nstage/lostByte/afterB/src/store.c\tsource bytes\nstage/lostByte/afterB/src/store.h\tsource bytes\nstage/lostByte/arrival/src/Makefile\tsource bytes\nstage/lostByte/arrival/src/backend_darwin.c\tsource bytes\nstage/lostByte/arrival/src/backend_darwin.h\tsource bytes\nstage/lostByte/arrival/src/control.c\tsource bytes\nstage/lostByte/arrival/src/control.h\tsource bytes\nstage/lostByte/arrival/src/driver.c\tsource bytes\nstage/lostByte/arrival/src/driver.h\tsource bytes\nstage/lostByte/arrival/src/fixture.c\tsource bytes\nstage/lostByte/arrival/src/fixture.h\tsource bytes\nstage/lostByte/arrival/src/hash.c\tsource bytes\nstage/lostByte/arrival/src/hash.h\tsource bytes\nstage/lostByte/arrival/src/json.c\tsource bytes\nstage/lostByte/arrival/src/json.h\tsource bytes\nstage/lostByte/arrival/src/launch.c\tsource bytes\nstage/lostByte/arrival/src/launch.h\tsource bytes\nstage/lostByte/arrival/src/main.c\tsource bytes\nstage/lostByte/arrival/src/observer.c\tsource bytes\nstage/lostByte/arrival/src/observer.h\tsource bytes\nstage/lostByte/arrival/src/packet.c\tsource bytes\nstage/lostByte/arrival/src/packet.h\tsource bytes\nstage/lostByte/arrival/src/private_io.c\tsource bytes\nstage/lostByte/arrival/src/private_io.h\tsource bytes\nstage/lostByte/arrival/src/r05_literal.inc\tsource bytes\nstage/lostByte/arrival/src/request.c\tsource bytes\nstage/lostByte/arrival/src/request.h\tsource bytes\nstage/lostByte/arrival/src/store.c\tsource bytes\nstage/lostByte/arrival/src/store.h\tsource bytes\nstage/lostByte/beforeA/src/Makefile\tsource bytes\nstage/lostByte/beforeA/src/backend_darwin.c\tsource bytes\nstage/lostByte/beforeA/src/backend_darwin.h\tsource bytes\nstage/lostByte/beforeA/src/control.c\tsource bytes\nstage/lostByte/beforeA/src/control.h\tsource bytes\nstage/lostByte/beforeA/src/driver.c\tsource bytes\nstage/lostByte/beforeA/src/driver.h\tsource bytes\nstage/lostByte/beforeA/src/fixture.c\tsource bytes\nstage/lostByte/beforeA/src/fixture.h\tsource bytes\nstage/lostByte/beforeA/src/hash.c\tsource bytes\nstage/lostByte/beforeA/src/hash.h\tsource bytes\nstage/lostByte/beforeA/src/json.c\tsource bytes\nstage/lostByte/beforeA/src/json.h\tsource bytes\nstage/lostByte/beforeA/src/launch.c\tsource bytes\nstage/lostByte/beforeA/src/launch.h\tsource bytes\nstage/lostByte/beforeA/src/main.c\tsource bytes\nstage/lostByte/beforeA/src/observer.c\tsource bytes\nstage/lostByte/beforeA/src/observer.h\tsource bytes\nstage/lostByte/beforeA/src/packet.c\tsource bytes\nstage/lostByte/beforeA/src/packet.h\tsource bytes\nstage/lostByte/beforeA/src/private_io.c\tsource bytes\nstage/lostByte/beforeA/src/private_io.h\tsource bytes\nstage/lostByte/beforeA/src/r05_literal.inc\tsource bytes\nstage/lostByte/beforeA/src/request.c\tsource bytes\nstage/lostByte/beforeA/src/request.h\tsource bytes\nstage/lostByte/beforeA/src/store.c\tsource bytes\nstage/lostByte/beforeA/src/store.h\tsource bytes\nstage/lostByte/beforeB/src/Makefile\tsource bytes\nstage/lostByte/beforeB/src/backend_darwin.c\tsource bytes\nstage/lostByte/beforeB/src/backend_darwin.h\tsource bytes\nstage/lostByte/beforeB/src/control.c\tsource bytes\nstage/lostByte/beforeB/src/control.h\tsource bytes\nstage/lostByte/beforeB/src/driver.c\tsource bytes\nstage/lostByte/beforeB/src/driver.h\tsource bytes\nstage/lostByte/beforeB/src/fixture.c\tsource bytes\nstage/lostByte/beforeB/src/fixture.h\tsource bytes\nstage/lostByte/beforeB/src/hash.c\tsource bytes\nstage/lostByte/beforeB/src/hash.h\tsource bytes\nstage/lostByte/beforeB/src/json.c\tsource bytes\nstage/lostByte/beforeB/src/json.h\tsource bytes\nstage/lostByte/beforeB/src/launch.c\tsource bytes\nstage/lostByte/beforeB/src/launch.h\tsource bytes\nstage/lostByte/beforeB/src/main.c\tsource bytes\nstage/lostByte/beforeB/src/observer.c\tsource bytes\nstage/lostByte/beforeB/src/observer.h\tsource bytes\nstage/lostByte/beforeB/src/packet.c\tsource bytes\nstage/lostByte/beforeB/src/packet.h\tsource bytes\nstage/lostByte/beforeB/src/private_io.c\tsource bytes\nstage/lostByte/beforeB/src/private_io.h\tsource bytes\nstage/lostByte/beforeB/src/r05_literal.inc\tsource bytes\nstage/lostByte/beforeB/src/request.c\tsource bytes\nstage/lostByte/beforeB/src/request.h\tsource bytes\nstage/lostByte/beforeB/src/store.c\tsource bytes\nstage/lostByte/beforeB/src/store.h\tsource bytes\nstage/order/afterA\tcheckpoint order\nstage/order/afterB\tcheckpoint order\nstage/order/arrival\tcheckpoint order\nstage/order/beforeA\tcheckpoint order\nstage/order/beforeB\tcheckpoint order\nstage/perm/afterA/src/Makefile\tpermissions\nstage/perm/afterA/src/backend_darwin.c\tpermissions\nstage/perm/afterA/src/backend_darwin.h\tpermissions\nstage/perm/afterA/src/control.c\tpermissions\nstage/perm/afterA/src/control.h\tpermissions\nstage/perm/afterA/src/driver.c\tpermissions\nstage/perm/afterA/src/driver.h\tpermissions\nstage/perm/afterA/src/fixture.c\tpermissions\nstage/perm/afterA/src/fixture.h\tpermissions\nstage/perm/afterA/src/hash.c\tpermissions\nstage/perm/afterA/src/hash.h\tpermissions\nstage/perm/afterA/src/json.c\tpermissions\nstage/perm/afterA/src/json.h\tpermissions\nstage/perm/afterA/src/launch.c\tpermissions\nstage/perm/afterA/src/launch.h\tpermissions\nstage/perm/afterA/src/main.c\tpermissions\nstage/perm/afterA/src/observer.c\tpermissions\nstage/perm/afterA/src/observer.h\tpermissions\nstage/perm/afterA/src/packet.c\tpermissions\nstage/perm/afterA/src/packet.h\tpermissions\nstage/perm/afterA/src/private_io.c\tpermissions\nstage/perm/afterA/src/private_io.h\tpermissions\nstage/perm/afterA/src/r05_literal.inc\tpermissions\nstage/perm/afterA/src/request.c\tpermissions\nstage/perm/afterA/src/request.h\tpermissions\nstage/perm/afterA/src/store.c\tpermissions\nstage/perm/afterA/src/store.h\tpermissions\nstage/perm/afterB/src/Makefile\tpermissions\nstage/perm/afterB/src/backend_darwin.c\tpermissions\nstage/perm/afterB/src/backend_darwin.h\tpermissions\nstage/perm/afterB/src/control.c\tpermissions\nstage/perm/afterB/src/control.h\tpermissions\nstage/perm/afterB/src/driver.c\tpermissions\nstage/perm/afterB/src/driver.h\tpermissions\nstage/perm/afterB/src/fixture.c\tpermissions\nstage/perm/afterB/src/fixture.h\tpermissions\nstage/perm/afterB/src/hash.c\tpermissions\nstage/perm/afterB/src/hash.h\tpermissions\nstage/perm/afterB/src/json.c\tpermissions\nstage/perm/afterB/src/json.h\tpermissions\nstage/perm/afterB/src/launch.c\tpermissions\nstage/perm/afterB/src/launch.h\tpermissions\nstage/perm/afterB/src/main.c\tpermissions\nstage/perm/afterB/src/observer.c\tpermissions\nstage/perm/afterB/src/observer.h\tpermissions\nstage/perm/afterB/src/packet.c\tpermissions\nstage/perm/afterB/src/packet.h\tpermissions\nstage/perm/afterB/src/private_io.c\tpermissions\nstage/perm/afterB/src/private_io.h\tpermissions\nstage/perm/afterB/src/r05_literal.inc\tpermissions\nstage/perm/afterB/src/request.c\tpermissions\nstage/perm/afterB/src/request.h\tpermissions\nstage/perm/afterB/src/store.c\tpermissions\nstage/perm/afterB/src/store.h\tpermissions\nstage/perm/arrival/src/Makefile\tpermissions\nstage/perm/arrival/src/backend_darwin.c\tpermissions\nstage/perm/arrival/src/backend_darwin.h\tpermissions\nstage/perm/arrival/src/control.c\tpermissions\nstage/perm/arrival/src/control.h\tpermissions\nstage/perm/arrival/src/driver.c\tpermissions\nstage/perm/arrival/src/driver.h\tpermissions\nstage/perm/arrival/src/fixture.c\tpermissions\nstage/perm/arrival/src/fixture.h\tpermissions\nstage/perm/arrival/src/hash.c\tpermissions\nstage/perm/arrival/src/hash.h\tpermissions\nstage/perm/arrival/src/json.c\tpermissions\nstage/perm/arrival/src/json.h\tpermissions\nstage/perm/arrival/src/launch.c\tpermissions\nstage/perm/arrival/src/launch.h\tpermissions\nstage/perm/arrival/src/main.c\tpermissions\nstage/perm/arrival/src/observer.c\tpermissions\nstage/perm/arrival/src/observer.h\tpermissions\nstage/perm/arrival/src/packet.c\tpermissions\nstage/perm/arrival/src/packet.h\tpermissions\nstage/perm/arrival/src/private_io.c\tpermissions\nstage/perm/arrival/src/private_io.h\tpermissions\nstage/perm/arrival/src/r05_literal.inc\tpermissions\nstage/perm/arrival/src/request.c\tpermissions\nstage/perm/arrival/src/request.h\tpermissions\nstage/perm/arrival/src/store.c\tpermissions\nstage/perm/arrival/src/store.h\tpermissions\nstage/perm/beforeA/src/Makefile\tpermissions\nstage/perm/beforeA/src/backend_darwin.c\tpermissions\nstage/perm/beforeA/src/backend_darwin.h\tpermissions\nstage/perm/beforeA/src/control.c\tpermissions\nstage/perm/beforeA/src/control.h\tpermissions\nstage/perm/beforeA/src/driver.c\tpermissions\nstage/perm/beforeA/src/driver.h\tpermissions\nstage/perm/beforeA/src/fixture.c\tpermissions\nstage/perm/beforeA/src/fixture.h\tpermissions\nstage/perm/beforeA/src/hash.c\tpermissions\nstage/perm/beforeA/src/hash.h\tpermissions\nstage/perm/beforeA/src/json.c\tpermissions\nstage/perm/beforeA/src/json.h\tpermissions\nstage/perm/beforeA/src/launch.c\tpermissions\nstage/perm/beforeA/src/launch.h\tpermissions\nstage/perm/beforeA/src/main.c\tpermissions\nstage/perm/beforeA/src/observer.c\tpermissions\nstage/perm/beforeA/src/observer.h\tpermissions\nstage/perm/beforeA/src/packet.c\tpermissions\nstage/perm/beforeA/src/packet.h\tpermissions\nstage/perm/beforeA/src/private_io.c\tpermissions\nstage/perm/beforeA/src/private_io.h\tpermissions\nstage/perm/beforeA/src/r05_literal.inc\tpermissions\nstage/perm/beforeA/src/request.c\tpermissions\nstage/perm/beforeA/src/request.h\tpermissions\nstage/perm/beforeA/src/store.c\tpermissions\nstage/perm/beforeA/src/store.h\tpermissions\nstage/perm/beforeB/src/Makefile\tpermissions\nstage/perm/beforeB/src/backend_darwin.c\tpermissions\nstage/perm/beforeB/src/backend_darwin.h\tpermissions\nstage/perm/beforeB/src/control.c\tpermissions\nstage/perm/beforeB/src/control.h\tpermissions\nstage/perm/beforeB/src/driver.c\tpermissions\nstage/perm/beforeB/src/driver.h\tpermissions\nstage/perm/beforeB/src/fixture.c\tpermissions\nstage/perm/beforeB/src/fixture.h\tpermissions\nstage/perm/beforeB/src/hash.c\tpermissions\nstage/perm/beforeB/src/hash.h\tpermissions\nstage/perm/beforeB/src/json.c\tpermissions\nstage/perm/beforeB/src/json.h\tpermissions\nstage/perm/beforeB/src/launch.c\tpermissions\nstage/perm/beforeB/src/launch.h\tpermissions\nstage/perm/beforeB/src/main.c\tpermissions\nstage/perm/beforeB/src/observer.c\tpermissions\nstage/perm/beforeB/src/observer.h\tpermissions\nstage/perm/beforeB/src/packet.c\tpermissions\nstage/perm/beforeB/src/packet.h\tpermissions\nstage/perm/beforeB/src/private_io.c\tpermissions\nstage/perm/beforeB/src/private_io.h\tpermissions\nstage/perm/beforeB/src/r05_literal.inc\tpermissions\nstage/perm/beforeB/src/request.c\tpermissions\nstage/perm/beforeB/src/request.h\tpermissions\nstage/perm/beforeB/src/store.c\tpermissions\nstage/perm/beforeB/src/store.h\tpermissions\n"
+    },
+    "groups": {
+      "baseline": 1,
+      "basis": 13,
+      "build": 148,
+      "delivery": 3,
+      "directory": 25,
+      "excluded": 21,
+      "joint": 14,
+      "limit": 2,
+      "output": 57,
+      "pair": 6,
+      "point": 7,
+      "record": 8,
+      "source": 88,
+      "stage": 315
+    },
+    "reconstructed": {
+      "COMPARISON.json": {
+        "bytes": 3309,
+        "gitBlob": "c0f81f9c0c3af29f9e77e859159c273aec52399e",
+        "sha256": "b794025a89fd9e1d04463d74e6cddb71455562e54fd86ce265ea0c5fb46ba82e"
+      },
+      "MATRIX.tsv": {
+        "bytes": 28298,
+        "gitBlob": "ed594545346ebef80fcfcd285f0bf30b8c4be10b",
+        "sha256": "e9a51c40ae70a3b793ff0c9cfef7729e9b40ac1d06fa0db5ae2438a67a4459e2"
+      }
+    }
+  },
+  "inputs": {
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_2026-12-11/checks/build_comparison.py": {
+      "bytes": 8867,
+      "gitBlob": "e5d8b72a6e27c2f0728d778f2df431733e2f334e",
+      "sha256": "f12feaf494117a01e122b4933cd5d90e38e9a4cd1c5f9a1d68d1850258501769"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_2026-12-11/checks/challenge.py": {
+      "bytes": 16888,
+      "gitBlob": "48f7cfd5ac5e5382c9ec64f88f6df25baaf6fd02",
+      "sha256": "89dbedd765fc3918e0c9b8e5d83da70118fc20ed7aebcc0ed40492a5726b14a9"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_2026-12-11/checks/source_set.py": {
+      "bytes": 4237,
+      "gitBlob": "00d5685b00585b0513d0cf037097b3f0a66d7d30",
+      "sha256": "e1409dd3980bf193a766d10e196d6fd1438716ed7fbb1d333d6e05e7a7b62037"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/BUILD_INPUTS.json": {
+      "bytes": 9467,
+      "gitBlob": "f20cd797c485fe6939a51f85a0736779297b5029",
+      "sha256": "57c95272325df24078d528b6d6ddcc386a03ac813ad3f61058fde7d6fc97af37"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/EFFECTS.json": {
+      "bytes": 5345,
+      "gitBlob": "c7481e3635c87dfd3b5b730699b58ac97c04f562",
+      "sha256": "28e22449945fbe9eb9907b8588b8d9bf92240036905fefe8c6cc5f126880349d"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/Makefile": {
+      "bytes": 804,
+      "gitBlob": "b2aeee8e2dd4048c3e496845cbee347a171cdf83",
+      "sha256": "bbb85cbc7c190550d14324a084c40cc995a895853683305b696975187406122a"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/backend_darwin.c": {
+      "bytes": 40186,
+      "gitBlob": "29aace60764475fc3294c04645825c6a9bd7ca64",
+      "sha256": "2f2145a0c8d2c58ef2f1bcaea75e4964f34759e310c2b8e8c35d7651205c5fd8"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/backend_darwin.h": {
+      "bytes": 6973,
+      "gitBlob": "50242571592ebbd460bee2e01925e18a50d2c1cc",
+      "sha256": "525abe1fc89c962824f281166ed70b92f52f3e303272caa20f030873107317e7"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/control.c": {
+      "bytes": 3528,
+      "gitBlob": "02c0046721d46e056e99736884c8f5f8de8d2782",
+      "sha256": "d23054bc3fa673875ebd20a33e579a8902f1a3b68dadeb082e89dc05cbb2efd3"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/control.h": {
+      "bytes": 1338,
+      "gitBlob": "883e8713978a638c750100c19283fabb92e82381",
+      "sha256": "48a3d5e0ba562e81af4e7029e4f43a05fc3bbd83e8e53025422ca183fa3ae274"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/driver.c": {
+      "bytes": 60528,
+      "gitBlob": "57d336f3be3cf7d079aee59adaa4680faf1b3f67",
+      "sha256": "18bcee9424979ee5c142889d846b1b3fa6adb57fe7a3df67ac80407f0d3950aa"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/driver.h": {
+      "bytes": 484,
+      "gitBlob": "9c02f7733c4d562ccbc3569d9892c565926804a9",
+      "sha256": "1cf4591de8cca60eb02ca4d8d3860b4b2d596e7e64cec11ddced3fc7cbe68ed0"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/fixture.c": {
+      "bytes": 3390,
+      "gitBlob": "bb85ec58cff1b2edd8978f099e4f7aad24ef9586",
+      "sha256": "f9daf9d8d53edaa68afe8845647824f1a665e39be2c579eb88cac40e709487c2"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/fixture.h": {
+      "bytes": 417,
+      "gitBlob": "10d20180141e0ea40f8dda131d7b7117a864ca0e",
+      "sha256": "4687655e8baba08dcb898791607e0dbd99f9e3400693c18f5746fcc376738df2"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/hash.c": {
+      "bytes": 3299,
+      "gitBlob": "fea88f7c91b268efb36e9af316907736bf67ea01",
+      "sha256": "e1f6618788ef369ae5902b9de442a9d89cbd96ad71efc3e72f87a70565548df5"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/hash.h": {
+      "bytes": 459,
+      "gitBlob": "3adb70e74aba3e46c92b4e1ac24eaf9dfc9a738e",
+      "sha256": "97fec9ed07326bfe0eccde72d65ac48f18d8946433ce3a2ca3300e98c30f88f2"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/json.c": {
+      "bytes": 6136,
+      "gitBlob": "0369447ed41d58287247959103206caa063ac101",
+      "sha256": "2ca239c8561b35b1e3ade75adff70ff0164306021f18cc67184048f3dfa36b58"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/json.h": {
+      "bytes": 853,
+      "gitBlob": "32eae88ba43b79a9e45708309d28558fb5c4e903",
+      "sha256": "5e5477f191ef942cd665b1dd6143fa87cb8098db43e32cf11f91789547a8b9d6"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/launch.c": {
+      "bytes": 905,
+      "gitBlob": "f94944429d473d5da7cdb20be2da8e26c8d13459",
+      "sha256": "29738a4bc5bc34ae2dae3636ae99c2eade959d1a71114ea6d76ee89dc5dfda1b"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/launch.h": {
+      "bytes": 649,
+      "gitBlob": "09a692febe5f8efe48402634355f2547b1ff93e5",
+      "sha256": "420e0f139f1f216c41c5d3703e3725a478d5ad52b47c07248a3ffea4c3f9ac3e"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/main.c": {
+      "bytes": 846,
+      "gitBlob": "2e68f422353958d6deac6becfae4cf83280d2c9e",
+      "sha256": "0cb9e25d17fe296f0dbda1b1b419fab923d92ae7c81d678ee7b20534b38cdb26"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/observer.c": {
+      "bytes": 36294,
+      "gitBlob": "d606ea4e11010846f3937710763491417687762f",
+      "sha256": "b396977c06880d01a3bd0eb9493d2b4238d1b9c8f0a83b22c7adc01eaf79d9a7"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/observer.h": {
+      "bytes": 8224,
+      "gitBlob": "92bb5f6ee35ebfa8cf046ea5435eed6bfe2129a2",
+      "sha256": "b4d86571e570c0a9348a08a132a23bbc982e30b36fda867242d1ecbd5a90ccd0"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/packet.c": {
+      "bytes": 19773,
+      "gitBlob": "ba7531c9dc1b80118ea91abee520b169288c81dc",
+      "sha256": "1986c26eebcd1face80501157875a9cf01a08995cb9681a45241192b0e3a9fd8"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/packet.h": {
+      "bytes": 450,
+      "gitBlob": "9816d4017d7a49a3accf8071a8db6c31a5402880",
+      "sha256": "d0e9f4d0092c90291bd71a7f98dbe66578fc8fab883997384c4e4c54d7e95d48"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/private_io.c": {
+      "bytes": 20526,
+      "gitBlob": "2c2b370e09c038528b26666b7ea15cf78f62cdf8",
+      "sha256": "37352ecd2f5f069b03f5283a25315d35d9c4d414d794eac0f389e17e73f72b71"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/private_io.h": {
+      "bytes": 2091,
+      "gitBlob": "3f125093d9e72ed6d2120907292b35ad27c829ad",
+      "sha256": "cce78e0dc95b5590dce5090625cb4e9c13f02a2ac52d0cee44ad119ea7f9d2e4"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/r05_literal.inc": {
+      "bytes": 183800,
+      "gitBlob": "3428b21c1abc3fc27164d2c4f7f0e80d78584025",
+      "sha256": "cc3b02590f7b4df7b8ee667f05aed1885192f710e51f4bbd78745dcc6374fa67"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/request.c": {
+      "bytes": 9528,
+      "gitBlob": "35cf1a95ed7e5558d1b4c138730b16a75efbcb4e",
+      "sha256": "529a393ba81e100e2a521b24f7874db8cdda80486f3d5add6ae146c0b29d2278"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/request.h": {
+      "bytes": 1546,
+      "gitBlob": "e7b39ec7e25b11a8debbb137bdeef273adcad58c",
+      "sha256": "dc2933770acde711be773946d410a0753582c66a30fd87e6d859fad6df7e4142"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/store.c": {
+      "bytes": 38315,
+      "gitBlob": "c3b77f4996bb11e05fff9646f6f98d8308ec7358",
+      "sha256": "95329462aed8ea7d225f1a60a68d419a3983fe5480114d94b7ad1f533875d4ad"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/store.h": {
+      "bytes": 8980,
+      "gitBlob": "e1d522a0fc164e3815985d55bb76efded8d8d048",
+      "sha256": "03e13bb35d53920bfb18d712a7658b5b47bfcf7bacc4749394a61dccd47ce7b5"
+    }
+  },
+  "inputsUnchanged": true,
+  "normalOptimizedIdentical": true,
+  "operationalExecution": false,
+  "platform": "Linux x86_64",
+  "python": "3.12.16",
+  "sourceCommit": "ecd37c18281b2e680f98bf95a6aedcd146a49823"
+}
