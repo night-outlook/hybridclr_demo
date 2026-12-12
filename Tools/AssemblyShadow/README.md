@@ -5,6 +5,16 @@ IL2CPP support. Run from the demo root. Do not run a second Editor for an open
 project. The original demo may stay open while the separate shadow worktree is
 built through the shared Unity debugging scripts.
 
+## Local candidate source pins
+
+For a planned isolated Unity 2022.3.62f2 Mac project, run from the clean demo mainline under the shared workspace lock. Use an absolute project path and the frozen four-repository workspace snapshot supplied with the task.
+
+```sh
+python3 -B Tools/AssemblyShadow/shadow_tools.py local-pins --workspace "$SNAPSHOT" --project "$ISOLATED_PROJECT"
+```
+
+The command writes only installer JSON to stdout. Its local paths are relative to the proposed project root. Preserve the reviewed snapshot with the task and compare it again before installation. Do not redirect output into the shared project or historical runner manifests. No remote check, project creation, Unity execution or approval occurs. Actual generated files, package resolution, installed content, compilation, linking and the running image require separate observations.
+
 ## M00 reproduction
 
 1. Check out the milestone pairing in all four repositories. Keep their sibling

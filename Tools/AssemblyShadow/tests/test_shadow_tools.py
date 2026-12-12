@@ -88,6 +88,72 @@ class VerificationTests(unittest.TestCase):
     def verify(self):
         return tools.verify(self.project, self.installed)
 
+    def local_fixture(self):
+        target = self.root / "preview" / "candidate-release"
+        repos = {}
+        for key, name in tools.LOCAL_REPOS.items():
+            self.repos[key] = self.repos[key].rename(self.root / name) if key != name else self.repos[key]
+        self.project = self.repos["demo"]
+        self.write_json(self.project / "Packages/manifest.json",
+                        {"dependencies": {tools.PACKAGE: "file:../../hybridclr_unity"}})
+        self.git(self.project, "add", ".")
+        self.git(self.project, "commit", "-qm", "local manifest")
+        for key, name in tools.LOCAL_REPOS.items():
+            root = self.repos[key]
+            branch = "codex/assembly-shadow-mainline"
+            self.git(root, "branch", "-M", branch)
+            self.git(root, "remote", "add", "origin", f"git@github.com:night-outlook/{name}.git")
+            repos[name] = {"path": str(root), "sha": self.git(root, "rev-parse", "HEAD").strip(),
+                           "branch": branch}
+        snapshot = self.root / "WORKSPACE.json"
+        self.write_json(snapshot, {"workspaceRoot": str(self.root), "repositories": repos})
+        return snapshot, target
+
+    def test_local_pins_render_isolated_paths_without_writing(self):
+        snapshot, target = self.local_fixture()
+        before = (self.project / tools.PINS).read_bytes()
+        pins = tools.local_pins(snapshot, target)
+        for key, name in tools.LOCAL_REPOS.items():
+            self.assertEqual((target / pins[key]["localPath"]).resolve(), self.repos[key])
+            self.assertEqual(pins[key]["revision"], self.git(self.repos[key], "rev-parse", "HEAD").strip())
+            self.assertEqual(pins[key]["url"], f"https://github.com/night-outlook/{name}.git")
+        self.assertFalse(target.exists())
+        self.assertEqual(before, (self.project / tools.PINS).read_bytes())
+
+    def test_local_pins_reject_snapshot_drift(self):
+        snapshot, target = self.local_fixture()
+        original = tools.read_json(snapshot)
+        for key, value in (("sha", "d" * 40), ("path", str(self.root)), ("branch", "old")):
+            data = tools.read_json(snapshot)
+            data["repositories"]["hybridclr"][key] = value
+            self.write_json(snapshot, data)
+            with self.subTest(key=key), self.assertRaises(tools.VerificationError):
+                tools.local_pins(snapshot, target)
+            self.write_json(snapshot, original)
+        with self.assertRaisesRegex(tools.VerificationError, "isolated"):
+            tools.local_pins(snapshot, self.project)
+
+    def test_local_pins_reject_ignored_and_hidden_sources(self):
+        snapshot, target = self.local_fixture()
+        self.write(self.project / "Assets/ignored.cs", "// ignored")
+        with self.assertRaisesRegex(tools.VerificationError, "Ignored Unity code"):
+            tools.local_pins(snapshot, target)
+        (self.project / "Assets/ignored.cs").unlink()
+        self.git(self.project, "update-index", "--assume-unchanged", "Assets/Source.cs")
+        self.write(self.project / "Assets/Source.cs", "// drift")
+        with self.assertRaisesRegex(tools.VerificationError, "Working bytes"):
+            tools.local_pins(snapshot, target)
+
+    def test_local_pins_reject_dirty_and_wrong_origin(self):
+        snapshot, target = self.local_fixture()
+        self.write(self.project / "unknown", "untracked")
+        with self.assertRaisesRegex(tools.VerificationError, "Dirty"):
+            tools.local_pins(snapshot, target)
+        (self.project / "unknown").unlink()
+        self.git(self.project, "remote", "set-url", "origin", "https://example.invalid/demo.git")
+        with self.assertRaisesRegex(tools.VerificationError, "Wrong origin"):
+            tools.local_pins(snapshot, target)
+
     def test_clean_pairing_and_complete_inventory_pass(self):
         result = self.verify()
         self.assertTrue(result["demoSourceVerified"])

@@ -113,9 +113,9 @@ def files_under(root):
     return result
 
 
-def tree(root, revision):
+def tree(root, revision, *paths):
     result = {}
-    for record in git(root, "ls-tree", "-r", "-z", revision).split(b"\0"):
+    for record in git(root, "ls-tree", "-r", "-z", revision, "--", *paths).split(b"\0"):
         if not record:
             continue
         header, path = record.split(b"\t", 1)
@@ -276,6 +276,66 @@ def verify(project, installed=None, demo_source=True, expected_shadow="off"):
             "receiptSha256": hashlib.sha256((installed / RECEIPT).read_bytes()).hexdigest()}
 
 
+LOCAL_REPOS = {"demo": "hybridclr_demo", "hybridclr": "hybridclr",
+               "hybridclrUnity": "hybridclr_unity", "il2cppPlus": "il2cpp_plus"}
+
+
+def local_pins(snapshot, project):
+    """Render installer input for an isolated candidate. Never install or launch."""
+    workspace = read_json(snapshot)
+    base = Path(workspace["workspaceRoot"])
+    repos = workspace["repositories"]
+    require(base.is_absolute() and base.resolve(strict=True) == base, "Noncanonical workspace")
+    require(project.is_absolute() and project.resolve() == project, "Noncanonical project")
+    require(set(repos) == set(LOCAL_REPOS.values()), "Expected exactly the four local repositories")
+    paths = {key: base / name for key, name in LOCAL_REPOS.items()}
+    pins = {"schemaVersion": 1, "unityVersion": "2022.3.62f2", "target": "StandaloneOSX"}
+
+    def check_heads():
+        for key, name in LOCAL_REPOS.items():
+            root, item = paths[key], repos[name]
+            require(item["path"] == str(root) and root.resolve(strict=True) == root and
+                    git(root, "rev-parse", "--show-toplevel").decode().strip() == str(root),
+                    f"Wrong checkout: {name}")
+            require(not project.is_relative_to(root) and not root.is_relative_to(project),
+                    "Use an isolated project outside the source checkouts")
+            require(item["branch"] == "codex/assembly-shadow-mainline" and
+                    git(root, "branch", "--show-current").decode().strip() == item["branch"],
+                    f"Wrong local branch: {name}")
+            require(re.fullmatch("[0-9a-f]{40}", item["sha"]) and
+                    git(root, "rev-parse", "HEAD").decode().strip() == item["sha"],
+                    f"Snapshot differs from HEAD: {name}")
+            require(not git(root, "status", "--porcelain=v1", "--untracked-files=all"),
+                    f"Dirty checkout: {name}")
+            url = f"https://github.com/night-outlook/{name}.git"
+            require(git(root, "remote", "get-url", "origin").decode().strip() in
+                    (url, f"git@github.com:night-outlook/{name}.git"), f"Wrong origin: {name}")
+            pins[key] = {"url": url, "revision": item["sha"],
+                         "localPath": os.path.relpath(root, project)}
+
+    check_heads()
+    source_inventory(pins, paths)
+    # Historical evidence may be sparse. Check the materialized build inputs only.
+    demo = paths["demo"]
+    files = tree(demo, pins["demo"]["revision"], "Assets", "Packages",
+                 "ProjectSettings", "Tools/AssemblyShadow")
+    for name, oid in files.items():
+        verify_blob(demo / name, oid)
+    for root in (demo / "Assets", demo / "Packages", paths["hybridclrUnity"]):
+        extras = git(root, "ls-files", "--others", "--ignored", "--exclude-standard", "-z", "--", ".")
+        require(not any(p.lower().endswith((b".cs", b".asmdef", b".asmref", b".dll"))
+                        for p in extras.split(b"\0")), f"Ignored Unity code in {root}")
+    version = (demo / "ProjectSettings/ProjectVersion.txt").read_text().splitlines()[0]
+    require(version == "m_EditorVersion: " + pins["unityVersion"], "Unexpected Unity version")
+    package = read_json(paths["hybridclrUnity"] / "package.json")
+    dependency = read_json(demo / "Packages/manifest.json")["dependencies"][PACKAGE]
+    require(package["name"] == PACKAGE and dependency.startswith("file:") and
+            (demo / "Packages" / dependency[5:]).resolve() == paths["hybridclrUnity"],
+            "Unexpected local package binding")
+    check_heads()
+    return pins
+
+
 def print_pins(project):
     pins = read_json(project / PINS)
     entries, paths = repository_paths(project, pins)
@@ -338,7 +398,7 @@ def clean_cache(project, apply=False):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=("verify", "pins", "cache"))
+    parser.add_argument("operation", choices=("verify", "pins", "cache", "local-pins"))
     parser.add_argument("--project", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--installed-root", type=Path)
     parser.add_argument("--skip-demo-source", action="store_true", help="Development inspection only; not M00 acceptance")
@@ -346,10 +406,15 @@ def main(argv=None):
     parser.add_argument("--expect-shadow", choices=("off", "on"), default="off")
     parser.add_argument("--apply", action="store_true", help="Move only the two whitelisted caches; default is dry-run")
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--workspace", type=Path, help="Frozen local WORKSPACE.json for local-pins")
     args = parser.parse_args(argv)
+    if (args.operation == "local-pins") != (args.workspace is not None):
+        parser.error("Only local-pins requires --workspace")
     try:
         require(not (args.skip_demo_source and args.verify_demo_source), "Conflicting demo verification options")
-        if args.operation == "pins":
+        if args.operation == "local-pins":
+            result = local_pins(args.workspace, args.project)
+        elif args.operation == "pins":
             result = print_pins(args.project.resolve())
         elif args.operation == "cache":
             result = clean_cache(args.project, args.apply)
