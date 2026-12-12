@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-ATTEMPT-ELIGIBILITY-R01",
+  "date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "repository": "night-outlook/hybridclr_demo",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "baseCommit": "c2f63200b000363ae52c4d4dae75c5ba014f3c00",
+  "baseTree": "33b738c714a5b910fd6f6174fc5b7cfb62255fd9",
+  "sourceCommit": "82d9f51723461628d1595d58745e8358675ba2fe",
+  "sourceTree": "55d49782f9cc424f410b15ed9e7f7f4a1402ca15",
+  "evidenceCommit": "f44a631e0a78819c5077ca37ab39dc93114292e8",
+  "evidenceTree": "aeae134dcb4e84a889967abf00d5ce8b60eb2501",
+  "reviewedDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_ELIGIBILITY_R01_2026-12-11",
+  "platform": "Linux x86_64",
+  "python": "3.12.16",
+  "sourceInputs": 4,
+  "inputManifest": {
+    "bytes": 13037,
+    "sha256": "ccceef470feafee81cd12fd599e5248ae5950226b727786b26a580f49db740e7",
+    "gitBlob": "112ab06ffcaf9788fa491354fcaa4bcecd384803"
+  },
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "challenge.py"
+      ],
+      "timeoutSeconds": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 6280,
+        "sha256": "aee3407e842047bebc8b445ff795d984ffa97de42cd67e3c92e1a9e87a54864b",
+        "gitBlob": "502247068c0ac407a877fccd868ef444c4f20572"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "challenge.py",
+        "matrix"
+      ],
+      "timeoutSeconds": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 90395,
+        "sha256": "d31990d0fdef7264af636c5424020f21192fabff88151b009914134e83fd55a9",
+        "gitBlob": "b48c0c7c7a101207e76c663a2dacf5c7ee5d720e"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "challenge.py"
+      ],
+      "timeoutSeconds": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 6280,
+        "sha256": "aee3407e842047bebc8b445ff795d984ffa97de42cd67e3c92e1a9e87a54864b",
+        "gitBlob": "502247068c0ac407a877fccd868ef444c4f20572"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "challenge.py",
+        "matrix"
+      ],
+      "timeoutSeconds": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 90395,
+        "sha256": "d31990d0fdef7264af636c5424020f21192fabff88151b009914134e83fd55a9",
+        "gitBlob": "b48c0c7c7a101207e76c663a2dacf5c7ee5d720e"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    }
+  ],
+  "freshDirectories": 4,
+  "stdin": "EOF",
+  "extraFiles": 0,
+  "changedInputs": 0,
+  "optimizedIdentical": true,
+  "operationalExecution": false,
+  "probe": {
+    "bytes": 19887,
+    "sha256": "bafca756ecf3dbb2c45ed553f6f4287603b1723e4d693358f57333a1840e4db2",
+    "gitBlob": "56fa98fde9217a636eff9bcb1e1e4c2a6fabfde2"
+  },
+  "observed": {
+    "additional": {
+      "bytes": 90395,
+      "counts": {
+        "Discrepancy": 794,
+        "Refused": 266,
+        "Unadjudicated": 19
+      },
+      "examples": {
+        "combined/drift": {
+          "attempts": 2,
+          "authorized": false,
+          "consumed": 1,
+          "disposition": "Discrepancy",
+          "eligibility": null,
+          "first_stop": 0,
+          "issues": [
+            "AttemptAfterStop",
+            "Consumed",
+            "CrossModeKey",
+            "CurrentContext",
+            "LatestHead",
+            "LostReply",
+            "MissingHandover",
+            "MultipleAttempts",
+            "OriginDrift",
+            "Partial",
+            "Predecessor",
+            "PrepareUnconfirmed",
+            "Rekey",
+            "RepeatedPurpose",
+            "ResetClaim",
+            "RetainedPrefix",
+            "SessionChain",
+            "SharedOtherKey",
+            "UncertainHistory"
+          ],
+          "resets": 2,
+          "retry": false
+        },
+        "concurrent/001": {
+          "attempts": 0,
+          "authorized": false,
+          "consumed": 0,
+          "disposition": "Discrepancy",
+          "eligibility": null,
+          "first_stop": 0,
+          "issues": [
+            "ResetClaim",
+            "UncertainHistory"
+          ],
+          "resets": 255,
+          "retry": false
+        },
+        "concurrent/256": {
+          "attempts": 0,
+          "authorized": false,
+          "consumed": 0,
+          "disposition": "Discrepancy",
+          "eligibility": null,
+          "first_stop": 255,
+          "issues": [
+            "NoCurrentUnusedClaim",
+            "UncertainHistory"
+          ],
+          "resets": 0,
+          "retry": false
+        },
+        "limit/all-used": {
+          "attempts": 256,
+          "authorized": false,
+          "consumed": 256,
+          "disposition": "Discrepancy",
+          "eligibility": null,
+          "first_stop": 0,
+          "issues": [
+            "AttemptAfterStop",
+            "Consumed",
+            "MultipleAttempts",
+            "NoCurrentUnusedClaim"
+          ],
+          "resets": 0,
+          "retry": false
+        },
+        "ordered/Concurrent/Consumed": {
+          "attempts": 1,
+          "authorized": false,
+          "consumed": 1,
+          "disposition": "Discrepancy",
+          "eligibility": null,
+          "first_stop": 2,
+          "issues": [
+            "AttemptAfterStop",
+            "Consumed",
+            "ResetClaim",
+            "UncertainHistory"
+          ],
+          "resets": 3,
+          "retry": false
+        },
+        "references/kept-both": {
+          "attempts": 0,
+          "authorized": false,
+          "consumed": 0,
+          "disposition": "Discrepancy",
+          "eligibility": null,
+          "first_stop": null,
+          "issues": [
+            "LatestHead",
+            "RetainedPrefix"
+          ],
+          "resets": 0,
+          "retry": false
+        },
+        "references/replaced-both": {
+          "attempts": 0,
+          "authorized": false,
+          "consumed": 0,
+          "disposition": "Unadjudicated",
+          "eligibility": null,
+          "first_stop": null,
+          "issues": [],
+          "resets": 0,
+          "retry": false
+        },
+        "shape/count/latest/1": {
+          "attempts": 0,
+          "authorized": false,
+          "consumed": 0,
+          "disposition": "Refused",
+          "eligibility": null,
+          "first_stop": null,
+          "issues": [
+            "RecordShape"
+          ],
+          "resets": 0,
+          "retry": false
+        }
+      },
+      "fullResultsSHA256": "448e4c0f7fd62b4385c5f62181c1a9eff831814af6e3894064fcb46169cd2ae5",
+      "groups": {
+        "combined": 1,
+        "concurrent": 256,
+        "index": 3,
+        "limit": 4,
+        "linked": 12,
+        "ordered": 441,
+        "origin": 18,
+        "purpose": 6,
+        "references": 13,
+        "replace": 18,
+        "session": 5,
+        "shape": 266,
+        "stale": 12,
+        "stop": 12,
+        "unlinked": 12
+      },
+      "rows": 1079,
+      "sha256": "d31990d0fdef7264af636c5424020f21192fabff88151b009914134e83fd55a9"
+    },
+    "authorized": false,
+    "eligibility": null,
+    "histories": {
+      "alphabet": [
+        "UnusedClaim",
+        "Link",
+        "Lost",
+        "Consumed",
+        "PrepareFailed",
+        "SubmissionUnknown"
+      ],
+      "byLength": [
+        {
+          "histories": 6,
+          "length": 1,
+          "unadjudicated": 1,
+          "with_reset_claim": 0,
+          "with_stop": 4
+        },
+        {
+          "histories": 36,
+          "length": 2,
+          "unadjudicated": 2,
+          "with_reset_claim": 4,
+          "with_stop": 32
+        },
+        {
+          "histories": 216,
+          "length": 3,
+          "unadjudicated": 4,
+          "with_reset_claim": 52,
+          "with_stop": 208
+        },
+        {
+          "histories": 1296,
+          "length": 4,
+          "unadjudicated": 8,
+          "with_reset_claim": 468,
+          "with_stop": 1280
+        },
+        {
+          "histories": 7776,
+          "length": 5,
+          "unadjudicated": 16,
+          "with_reset_claim": 3620,
+          "with_stop": 7744
+        }
+      ],
+      "counts": {
+        "histories": 9330,
+        "with_reset_claim": 4144,
+        "with_stop": 9268
+      },
+      "fullResultsSHA256": "68d45ee90d620c1180604cfdb85ab80b46e94924be8ef130099bb6ed09fd29c2"
+    },
+    "original": {
+      "nonStore": 199,
+      "store": {
+        "anyCreated": 136,
+        "callPrepareOrLater": 481,
+        "categories": {
+          "Collision": 2,
+          "CompleteStore": 37,
+          "Consumed": 230,
+          "Idle": 1,
+          "Partial": 113,
+          "PrepareFailed": 77,
+          "SeparateQualify": 2,
+          "SyncedOnly": 22
+        },
+        "consumed": 267,
+        "fileZeroDurableBit": 22,
+        "noCreation": 78,
+        "simulatedSuccessfulSyncInUnconsumedFaultSeries": 29,
+        "successfulReturnWithoutBit": [
+          "guard_113",
+          "guard_114",
+          "guard_115",
+          "guard_116",
+          "guard_117",
+          "operation_57",
+          "operation_58"
+        ],
+        "table": {
+          "bytes": 65070,
+          "sha256": "fa3febcf4c0b55e64220cf0e6b2e1f9844fc1ebe37eb10f455b4c49ff66bbf72"
+        },
+        "unconsumed": 214
+      },
+      "summary": {
+        "bytes": 674,
+        "sha256": "1d94cc1516b707ad3ef7c85913cc88952b14f4f08216346c8be21ab912aa8160"
+      },
+      "table": {
+        "bytes": 43116,
+        "counts": {
+          "Discrepancy": 608,
+          "Refused": 57,
+          "Unadjudicated": 18
+        },
+        "rows": 683,
+        "sha256": "1593c8b538b79c1a3d06ce2c2fc88b508c26fb35cf3df0a9f803bd5b4adc1db2"
+      }
+    },
+    "retry": false
+  },
+  "originalOutputsReconstructed": true
+}

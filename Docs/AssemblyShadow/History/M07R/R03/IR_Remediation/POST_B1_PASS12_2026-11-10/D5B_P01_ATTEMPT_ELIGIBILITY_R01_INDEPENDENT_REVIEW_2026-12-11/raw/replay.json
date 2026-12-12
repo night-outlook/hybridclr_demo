@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-ATTEMPT-ELIGIBILITY-R01",
+  "date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "repository": "night-outlook/hybridclr_demo",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "baseCommit": "c2f63200b000363ae52c4d4dae75c5ba014f3c00",
+  "baseTree": "33b738c714a5b910fd6f6174fc5b7cfb62255fd9",
+  "sourceCommit": "82d9f51723461628d1595d58745e8358675ba2fe",
+  "sourceTree": "55d49782f9cc424f410b15ed9e7f7f4a1402ca15",
+  "evidenceCommit": "f44a631e0a78819c5077ca37ab39dc93114292e8",
+  "evidenceTree": "aeae134dcb4e84a889967abf00d5ce8b60eb2501",
+  "reviewedDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_ELIGIBILITY_R01_2026-12-11",
+  "platform": "Linux x86_64",
+  "python": "3.12.16",
+  "sourceInputs": 4,
+  "inputManifest": {
+    "bytes": 13037,
+    "sha256": "ccceef470feafee81cd12fd599e5248ae5950226b727786b26a580f49db740e7",
+    "gitBlob": "112ab06ffcaf9788fa491354fcaa4bcecd384803"
+  },
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_ELIGIBILITY_R01_2026-12-11/checks/check_eligibility.py"
+      ],
+      "timeoutSeconds": 30,
+      "exit": 0,
+      "stdout": {
+        "bytes": 674,
+        "sha256": "1d94cc1516b707ad3ef7c85913cc88952b14f4f08216346c8be21ab912aa8160",
+        "gitBlob": "b8c2b2e39a2910fbb3779b080556464434992eb6"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stdoutFile": "ELIGIBILITY.json"
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_ELIGIBILITY_R01_2026-12-11/checks/check_eligibility.py",
+        "matrix"
+      ],
+      "timeoutSeconds": 30,
+      "exit": 0,
+      "stdout": {
+        "bytes": 43116,
+        "sha256": "1593c8b538b79c1a3d06ce2c2fc88b508c26fb35cf3df0a9f803bd5b4adc1db2",
+        "gitBlob": "13ca4e5ca5540da4eab24224f783242295a6e285"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stdoutFile": "MATRIX.tsv"
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_ELIGIBILITY_R01_2026-12-11/checks/check_eligibility.py"
+      ],
+      "timeoutSeconds": 30,
+      "exit": 0,
+      "stdout": {
+        "bytes": 674,
+        "sha256": "1d94cc1516b707ad3ef7c85913cc88952b14f4f08216346c8be21ab912aa8160",
+        "gitBlob": "b8c2b2e39a2910fbb3779b080556464434992eb6"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stdoutFile": "ELIGIBILITY.json"
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_ELIGIBILITY_R01_2026-12-11/checks/check_eligibility.py",
+        "matrix"
+      ],
+      "timeoutSeconds": 30,
+      "exit": 0,
+      "stdout": {
+        "bytes": 43116,
+        "sha256": "1593c8b538b79c1a3d06ce2c2fc88b508c26fb35cf3df0a9f803bd5b4adc1db2",
+        "gitBlob": "13ca4e5ca5540da4eab24224f783242295a6e285"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stdoutFile": "MATRIX.tsv"
+    }
+  ],
+  "freshDirectories": 4,
+  "stdin": "EOF",
+  "extraFiles": 0,
+  "changedInputs": 0,
+  "optimizedIdentical": true,
+  "operationalExecution": false,
+  "allStreamsMatched": true,
+  "tableRows": 683,
+  "counts": {
+    "Unadjudicated": 18,
+    "Discrepancy": 608,
+    "Refused": 57
+  },
+  "shortHistories": {
+    "histories": 9330,
+    "with_reset_claim": 4144,
+    "with_stop": 9268
+  },
+  "storeProjections": {
+    "Collision": 2,
+    "CompleteStore": 37,
+    "Consumed": 230,
+    "Idle": 1,
+    "Partial": 113,
+    "PrepareFailed": 77,
+    "SeparateQualify": 2,
+    "SyncedOnly": 22
+  }
+}
