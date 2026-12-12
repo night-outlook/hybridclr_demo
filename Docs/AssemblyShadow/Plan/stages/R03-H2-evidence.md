@@ -83,3 +83,9 @@ At b9d55bc22 IR task 4b3e6b58-7a48-46af-ab5c-8918cc7cc38f replayed both packages
 LV 1413305c-0b72-45db-80bf-d7acfbfc9564 passed 10 of 11 host commands. The graph host reconciled 14 cases, including P03 with explicit roots. Native prerequisites passed 90 cases with no SDK translation units. R02 passed 35 tests and 70 revision tests. Transport passed 28 component tests. The observer mock failed to compile because it lacked the void type tag. No observer runtime result follows from this attempt. Interrupted diagnostic writes do not cover interrupted VM publication.
 
 PI retired 5,030 additional byte-identical temporary files after IR replay. The pool fell from 12,056 to 11,540 MiB. Each focused generation retains its own inventory and the original copies remain available.
+
+## Current Editor tests
+
+LV 86b9930b-fb9c-432f-beaf-a2961f514840 used demo b469566b5 and il2cpp_plus e8cf62aab9ccac7f65783c2a89cd40e0efd4cc44. Only the engine observer host fixture changed in il2cpp_plus. Its five sanitizer cases passed with mocked VM state and completion. Unity ran 755 of 755 EditMode cases with zero skips, including FrozenDemoResourcesUseActualScriptGuidsAndOnlyAffectedBundles. PI reran the exact catalog verifier on XML SHA-256 1e214af441cb84c33705b513225cf7ccb35564c54c7084cfd95ae80b29ae3303. Verification SHA-256 was 0fe957d0e93eacc9ab5f0cf0966affc19589c747310a54e2b83274b32f6eda37. This closes the current Editor fixture check only.
+
+After independent package review, PI retired 28,220 files from five private Mono staging copies. Every file matched the retained Release copy by path, mode and SHA-256. Generation and supervised inventories had no references to these copies. The pool fell from 13,220 to 9,454 MiB. All five post-cleanup rechecks passed with 1,031 installed files per generation. See retired-mono-copies.json at each generation root.
