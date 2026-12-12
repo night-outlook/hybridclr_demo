@@ -43,11 +43,11 @@ def identity(path):
     return dict(resolved=str(real), sha256=sha(file(real)), device=st.st_dev, inode=st.st_ino)
 
 
-def invoke(root, name, argv, cwd, *, epoch=None):
+def invoke(root, name, argv, cwd, *, epoch=None, environment=None):
     require(shutil.disk_usage(root).free >= 50 * 1024**3, 'Low disk capacity')
-    write(root / (name + '.command.json'), dict(argv=argv, cwd=str(cwd), start=time.time_ns(), sourceDateEpoch=epoch))
+    write(root / (name + '.command.json'), dict(argv=argv, cwd=str(cwd), start=time.time_ns(), sourceDateEpoch=epoch, environment=environment))
     with (root / (name + '.log')).open('xb') as out:
-        env = dict(os.environ)
+        env = dict(os.environ if environment is None else environment)
         env.pop('SOURCE_DATE_EPOCH', None)
         if epoch is not None:
             env['SOURCE_DATE_EPOCH'] = str(epoch)
