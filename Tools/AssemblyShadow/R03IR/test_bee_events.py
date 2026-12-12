@@ -180,3 +180,21 @@ class BeeTests(TestCase):
         with patch('install_checkpoints.serve'), self.assertRaisesRegex(RuntimeError, 'Timed out'):
             observe_build(self.capture, None, timeout=0)
         self.assertEqual(self.capture.state, 'failed')
+
+    def test_consumer_lists_pch_dependencies_first(self):
+        put(self.dep, 'Library/Bee/source.o: prefix.h source.cpp\n')
+        self.save()
+        self.capture.collect_bee()
+        self.assertEqual(len(self.capture.bee_outputs), 3)
+
+    def test_unknown_pch_prefix_rejected(self):
+        put(self.dep, 'Library/Bee/source.o: prefix.h unexpected.h source.cpp\n')
+        self.reject('Unexpected dependency prefix')
+
+    def test_duplicate_translation_unit_rejected(self):
+        put(self.dep, 'Library/Bee/source.o: prefix.h source.cpp source.cpp\n')
+        self.reject('Wrong dependency source')
+
+    def test_non_pch_rule_requires_source_first(self):
+        put(self.bee / 'prefix.d', 'Library/Bee/prefix.pch: unexpected.h prefix.h\n')
+        self.reject('Unexpected dependency prefix')

@@ -1,5 +1,9 @@
 """One supervised isolated Release build. No Player dispatch or acceptance route."""
 import argparse
+from collections import Counter
+import json
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import subprocess
@@ -10,6 +14,8 @@ import time
 from prepare_build_only import HERE, stage
 from build_capture import Capture, read, inventory, require, sha
 from install_checkpoints import serve
+from build_capture import bee_events, file
+from build_provenance import NATIVE_RELATIVE, inventory_entries, verify_installation, verify_inventory
 from batch_evidence import write
 from command_lifetime import run_owned_command
 from unity_command import unity_command
@@ -115,10 +121,75 @@ def trial(snapshot, root):
             and result['storage']['state'] == 'Passed', 'Partial trial, inspect trial.json and originals')
 
 
+def recheck(root):
+    """Re-read a completed Editor trial. Never append to or upgrade the original journal."""
+    require(root.parent == POOL and root.resolve(strict=True) == root, 'Expected canonical trial directory')
+    trial_path = root / 'trial.json'
+    result = read(trial_path)
+    require(result['editor'] == 'ExitedCleanly' and result['completion']['clean'] is True and
+            result['checkpoints'] == ['beforeInstall', 'installed', 'generated'], 'Incomplete Editor trial')
+    for name, expected in result['retained'].items():
+        path = file(root / name)
+        require(path.is_relative_to(root) and sha(path) == expected, 'Changed artifact: ' + name)
+    prepared = read(root / 'prepared.json')
+    require(sha(root / 'prepared.json') == result['preparedSha256'], 'Changed preparation')
+    project = root / 'projects' / ROLE
+    build = root / 'builds' / ROLE
+    config = read(build / 'config.json')
+    receipt = read(build / 'build-receipt.json')
+    require(sha(build / 'config.json') == prepared['configSha256'] and
+            config['projectPath'] == str(project) and receipt['result'] == 'Passed' and
+            receipt['sourceManifestSha256'] == config['sourceManifestSha256'] == sha(file(project / 'source-inputs.json'))
+            and receipt['outputPath'] == config['outputPath'] == str(build / 'R03Isolated.app'),
+            'Build identity changed')
+    previous, snapshots = None, {}
+    for i, path in enumerate(sorted((root / 'capture').glob('*.json')), 1):
+        row = read(path)
+        require(path.name == f'{i:06d}.json' and row['previousSha256'] == previous and
+                row['binding'] == dict(role=ROLE, root=str(root), preparedSha256=result['preparedSha256']),
+                'Changed journal')
+        previous = sha(path)
+        if row['event'] in ('installed', 'generated', 'beeBefore'):
+            require(row['event'] not in snapshots, 'Ambiguous snapshot')
+            snapshots[row['event']] = row
+    require(previous == result['journalTail'], 'Wrong journal tail')
+    native = project / NATIVE_RELATIVE
+    binding = verify_installation(receipt, project, root, prepared['repositories'])
+    before = inventory_entries(receipt['installedBefore'])
+    require(snapshots['installed']['files'] == {k: v['sha256'] for k, v in before.items()} and
+            snapshots['generated']['files'] == inventory(native), 'Installation snapshot mismatch')
+    app_count = verify_inventory(build / 'R03Isolated.app', receipt['playerFiles'])
+    counts = Counter()
+    def record(event, **fields):
+        if event == 'beeAction':
+            counts[fields['action']] += 1
+            counts['dependencyFiles'] += int('depSha256' in fields)
+        elif event == 'beeDependencies':
+            counts['dependencyPaths'] = len(fields['files'])
+    with TemporaryDirectory() as tmp:
+        start = snapshots['beeBefore']
+        view = SimpleNamespace(project=project, build=build, native=native, config=config,
+                               generated_files=snapshots['generated']['files'], directory=Path(tmp).resolve(),
+                               record=record, action_inputs={}, old_deps=set(start['existingDependencies']),
+                               bee_before=start['files'])
+        bee_events.collect(view, receipt)
+    return dict(kind='R03PostBuildReanalysis', trialSha256=sha(trial_path), journalTail=previous,
+                originalCollector=result['collector'], counts=dict(counts), repositories=prepared['repositories'],
+                nativeFiles=binding['verifiedNativeFiles'], appFiles=app_count,
+                buildAccepted=False, runtimeAcceptance=False)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--workspace', type=Path, required=True)
+    parser.add_argument('--workspace', type=Path)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--execute-build-only', action='store_true', required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--execute-build-only', action='store_true')
+    mode.add_argument('--recheck', action='store_true')
     args = parser.parse_args()
-    trial(args.workspace, args.output)
+    if args.recheck:
+        print(json.dumps(recheck(args.output), indent=2))
+    elif args.workspace is None:
+        parser.error('--workspace is required for a new build')
+    else:
+        trial(args.workspace, args.output)

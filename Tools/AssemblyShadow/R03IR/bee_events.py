@@ -88,13 +88,18 @@ def make_words(text):
     return words
 
 
-def dependencies(data, project, output, source):
+def dependencies(data, project, output, source, *, prefix=None):
     text = data.decode().replace('\r\n', '\n').replace('\\\n', ' ').rstrip('\n')
     target, colon, inputs = text.partition(':')
     names = make_words(target)
     require(colon and len(names) == 1 and location(project, names[0]) == output, 'Wrong dependency target')
     paths = [location(project, name) for name in make_words(inputs)]
-    require(paths and paths[0] == source and len(paths) <= 32768, 'Wrong dependency source')
+    require(paths.count(source) == 1 and len(paths) <= 32768, 'Wrong dependency source')
+    # Clang emits the loaded PCH inputs before the main file. Preserve every
+    # dependency and validate that the prefix belongs to this exact producer.
+    if paths[0] != source:
+        require(prefix is not None and paths[0] == prefix[0] and
+                set(paths[:paths.index(source)]) <= prefix[1], 'Unexpected dependency prefix')
     return paths
 
 
@@ -143,6 +148,7 @@ def collect(capture, receipt):
             messages[index] = row
     require(messages.keys() == actual, 'Driver completion coverage differs')
     seen, files, sidecars, outputs = {}, {}, set(), {}
+    producers = {}
     for index in sorted(actual, key=lambda i: completed[i]['endLine']):
         event, node, msg, kind = completed[index], nodes[index], messages[index], plan[index]
         require(type(msg['exitCode']) is int and msg['annotation'] == node['Annotation'] == event['annotation'] and
@@ -194,12 +200,21 @@ def collect(capture, receipt):
             sidecars.add(dep)
             content = raw(dep, compiler.MAX_RESPONSE_BYTES)
             entry.update(depfile=str(dep), depSha256=retain(capture, content))
-            deps = dependencies(content, project, out, source)
+            prefix = None
             if parsed['pch']:
                 producer = Path(parsed['pch'])
                 require(producer in seen and plan[seen[producer]] == 'pch' and
                         completed[seen[producer]]['endLine'] < event['startLine'], 'Missing PCH completion')
                 entry['pch'] = pch.dependency(nodes, index, seen[producer], str(producer), project)
+                prefix = producers[producer]
+            deps = dependencies(content, project, out, source, prefix=prefix)
+            if kind == 'pch':
+                sdk = location(project, compiler.option(args, '-isysroot')) if '-isysroot' in args else None
+                allowed = set(deps)
+                if sdk:
+                    allowed.add(sdk / 'SDKSettings.json')
+                producers[out] = (source, allowed)
+            if prefix:
                 deps.append(producer)
             if out in capture.action_inputs:
                 before = capture.action_inputs[out][1]
