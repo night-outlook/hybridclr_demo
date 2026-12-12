@@ -34,3 +34,16 @@ class ControlTests(unittest.TestCase):
             (source/'supervised.json').write_text('{}')
             with self.assertRaisesRegex(ContractError, 'Control receipt mismatch'):
                 player.supervised(source, 'bad', 'candidate-debug')
+
+    def test_variants_cannot_replace_ordinary_controls(self):
+        with TemporaryDirectory() as tmp, patch.object(player, 'POOL', Path(tmp).resolve()):
+            for role, cases in [('candidate-variants', list(player.CASES)),
+                                ('candidate-release', list(player.VARIANTS)),
+                                ('candidate-variants', list(reversed(player.VARIANTS)))]:
+                with self.assertRaisesRegex(ContractError, 'Wrong control sequence'):
+                    player.run(player.POOL/'task', cases, (player.POOL/'source', 'bad', role))
+
+    def test_different_terminal_inputs(self):
+        self.assertEqual(len({build.sha(player.target(name)) for name in player.VARIANTS}), 3)
+        with self.assertRaises(ContractError):
+            player.target('baseline-owner')

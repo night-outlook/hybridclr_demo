@@ -57,12 +57,12 @@ def check_role(role, config):
             config['diagnosticsLevel'] == (2 if enabled else 0), 'Wrong build scope')
 
 
-def trial(snapshot, root, role=ROLE):
+def trial(snapshot, root, role=ROLE, *, variants=False):
     require(role in ROLES, 'Unknown terminal role')
     require(root.parent == POOL and not root.exists() and root.resolve() == root, 'Unused task root required')
     require(UNITY.is_file() and UNITY.resolve() == UNITY, 'Pinned Editor missing')
     budget()
-    prepared = stage(snapshot, root, role)
+    prepared = stage(snapshot, root, role, variants=variants)
     c = Capture(root, role, sha(prepared))
     config = read(c.build / 'config.json')
     require(config['outputPath'] == str(c.app) and config['receiptPath'] == str(c.build / 'build-receipt.json'), 'Wrong build destination')
@@ -195,15 +195,16 @@ if __name__ == '__main__':
     parser.add_argument('--workspace', type=Path)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--role', choices=ROLES)
+    parser.add_argument('--variants', action='store_true')
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--execute-build-only', action='store_true')
     mode.add_argument('--recheck', action='store_true')
     args = parser.parse_args()
     if args.recheck:
-        if args.role:
+        if args.role or args.variants:
             parser.error('Recheck derives role from trial')
         print(json.dumps(recheck(args.output), indent=2))
     elif args.workspace is None:
         parser.error('--workspace is required for a new build')
     else:
-        trial(args.workspace, args.output, args.role or ROLE)
+        trial(args.workspace, args.output, args.role or ROLE, variants=args.variants)

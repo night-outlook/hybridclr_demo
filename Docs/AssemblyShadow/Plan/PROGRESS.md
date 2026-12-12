@@ -4,7 +4,9 @@
 
 **[Release replay and controlled Player results](stages/R03-local-validation-decision.md#independent-replay-and-controlled-player-observations)** · The controlled replay matched 283 objects and all 22 packaged files. It used a declared clock input, original object paths and one retained preferences file. Three fresh processes of the original macOS arm64 app passed the baseline-owner, type-resolution and engine-unhandled diagnostics. The build used C++ Release with Unity Development and the feature enabled.
 
-**Next** · Primary Implementation (PI) will capture inputs at action time in the next Debug and feature-off builds and extend the Player fixtures to captured generics and initializer failure. Independent Review (IR) will check the evidence before either finding closes.
+**[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
+
+**Next** · Run the Release controls on a newly supervised package, then check initializer and captured-generic behavior on a separate fixture build.
 
 ## What blocks H2
 

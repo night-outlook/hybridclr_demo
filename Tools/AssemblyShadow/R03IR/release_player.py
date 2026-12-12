@@ -14,6 +14,7 @@ from reproduce_release import original, TRIAL, POOL, BUILD, MAIN, UNITY, GAME, H
 from build_capture import read, file, sha, require, write
 from run_terminal_local import IR_TARGET_SHA256, IR_TARGET_MVID, verify_ir, verify_engine
 from command_lifetime import group_exists
+from terminal_variants import VARIANTS, GENERIC, target, verify_variant
 sys.path.insert(0, str(HERE.parent / 'R02'))
 from process_identity import kernel_identity, same_birth
 
@@ -166,18 +167,25 @@ def closed_outputs(root):
     return result
 
 
-CONTROLS = {'candidate-debug': ('baseline-owner', 'IR-R03-02-debug-baseline'),
-            'candidate-off': ('off', 'IR-R03-02-off')}
+CONTROLS = {
+    'candidate-debug': {'baseline-owner': 'IR-R03-02-debug-baseline'},
+    'candidate-off': {'off': 'IR-R03-02-off'},
+    'candidate-release': CASES,
+    'candidate-variants': {name: 'IR-R03-02-' + name for name in VARIANTS},
+}
 
 
 def supervised(root, digest, role):
-    from supervised_build import inventory, verify
+    from supervised_build import inventory, verify, PINS
     require(root.parent == POOL and root.resolve(strict=True) == root, 'Foreign control')
     receipt = file(root/'supervised.json')
     require(sha(receipt) == digest, 'Control receipt mismatch')
     record = read(receipt)
     require(record['role'] == role and role in CONTROLS and record['buildAccepted'] is False and
             record['runtimeAcceptance'] is False, 'Wrong terminal control')
+    generation = read(root/'generation.json')
+    require(record['trialSha256'] == PINS[role][0] and
+            all(generation[k] == record[k] for k in ('role', 'trial', 'trialSha256')), 'Generation drift')
     app = root/'R03Isolated.app'
     require(inventory(app) == record['files'] and
             {p: (app/p).stat().st_mode for p in record['files']} == record['modes'], 'Control app drift')
@@ -201,8 +209,7 @@ def run_case(root, stimulus, control=None):
             inspect = original
         else:
             folder, receipt_sha, role = control
-            expected, case = CONTROLS[role]
-            require(stimulus == expected, 'Unexpected control stimulus')
+            case = CONTROLS[role][stimulus]
             receipt = folder/'supervised.json'
             app = folder/'R03Isolated.app'
             images = tuple(app/p.relative_to(BUILD/'R03Isolated.app') for p in IMAGES)
@@ -211,16 +218,30 @@ def run_case(root, stimulus, control=None):
         baseline = inspect()
         if control:
             digests = tuple(baseline['files'][str(p.relative_to(app))] for p in images)
-        dll = fixture(root)
+        prefix = '-r03Ir'
+        baseline_id = 'R03IR-Isolated-' + role
+        if stimulus in VARIANTS:
+            import shutil
+            dll = root/'Methods.dll'
+            shutil.copyfile(target(stimulus), dll)
+            dll.chmod(0o400)
+            sync(dll)
+            digest = sha(target(stimulus))
+            save(root/'ir-target.json', dict(mode=stimulus, sha256=digest))
+            prefix += 'Captured' if stimulus == GENERIC else 'Initializer'
+            baseline_id = ('R03CapturedGeneric-' if stimulus == GENERIC else 'R03Initializer-') + 'candidate-release'
+        else:
+            dll = fixture(root)
+            digest = IR_TARGET_SHA256
         nonce = uuid.uuid4().hex
         request = dict(schemaVersion=1, runId=nonce, caseId=case,
-                       baselineId='R03IR-Isolated-' + role, dllPath='' if stimulus == 'off' else str(dll),
-                       dllSha256='' if stimulus == 'off' else IR_TARGET_SHA256, stimulus=stimulus)
+                       baselineId=baseline_id, dllPath='' if stimulus == 'off' else str(dll),
+                       dllSha256='' if stimulus == 'off' else digest, stimulus=stimulus)
         req, raw, log = root/'request.json', root/'raw.json', root/'Player.log'
         save(req, request)
         req.chmod(0o400)
-        argv = [str(images[0]), '-batchmode', '-nographics', '-r03IrRequest', str(req),
-                '-r03IrOutput', str(raw), '-r03IrRunId', nonce, '-logFile', str(log)]
+        argv = [str(images[0]), '-batchmode', '-nographics', prefix + 'Request', str(req),
+                prefix + 'Output', str(raw), prefix + 'RunId', nonce, '-logFile', str(log)]
         with ExitStack() as stack:
             streams = {str(p): stack.enter_context(file(p).open('rb'))
                        for p in (*images, receipt, dll, root/'ir-target.json', req)}
@@ -230,7 +251,7 @@ def run_case(root, stimulus, control=None):
                 sig = subprocess.run(['/usr/bin/codesign', '-dvv', path], capture_output=True, text=True,
                                      timeout=10, check=True)
                 require('Signature=adhoc' in sig.stderr.splitlines(), 'Unexpected signing identity')
-            require(read(req) == request and pinned[str(dll)]['sha256'] == IR_TARGET_SHA256 and
+            require(read(req) == request and pinned[str(dll)]['sha256'] == digest and
                     pinned[str(receipt)]['sha256'] == receipt_sha,
                     'Wrong launch input')
             save(root/'inputs.json', dict(pinned=pinned, build=baseline))
@@ -240,9 +261,12 @@ def run_case(root, stimulus, control=None):
             require({k: binding(v) for k, v in streams.items()} == pinned, 'Changed launch input')
         hashes = closed_outputs(root)
         report = read(raw)
-        require(report['requestSha256'] == hashes[req.name] == pinned[str(req)]['sha256'],
-                'Raw request digest mismatch')
-        if stimulus == 'engine-unhandled':
+        require(hashes[req.name] == pinned[str(req)]['sha256'], 'Request digest mismatch')
+        if stimulus not in VARIANTS:
+            require(report['requestSha256'] == hashes[req.name], 'Raw request digest mismatch')
+        if stimulus in VARIANTS:
+            semantic = verify_variant(root, request, observed)
+        elif stimulus == 'engine-unhandled':
             semantic = verify_engine(report, request, observed, file(log).read_text())
         else:
             semantic = verify_ir(report, request, observed, pinned[str(receipt)]['sha256'], raw_path=raw)
@@ -263,7 +287,7 @@ def run(root, stimuli, control=None):
     if control is None:
         require(stimuli in (list(CASES), ['baseline-owner']), 'Out-of-order or duplicate cases')
     else:
-        require(control[2] in CONTROLS and stimuli == [CONTROLS[control[2]][0]], 'Wrong control sequence')
+        require(control[2] in CONTROLS and stimuli == list(CONTROLS[control[2]]), 'Wrong control sequence')
     require(sys.platform == 'darwin', 'Darwin observations required')
     root.mkdir(mode=0o700)
     sync(root.parent)
@@ -277,7 +301,7 @@ def run(root, stimuli, control=None):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--cases', required=True, nargs='+', choices=[*CASES, 'off'])
+    parser.add_argument('--cases', required=True, nargs='+', choices=[*CASES, 'off', *VARIANTS])
     parser.add_argument('--control', type=Path)
     parser.add_argument('--sha256')
     parser.add_argument('--role', choices=CONTROLS)

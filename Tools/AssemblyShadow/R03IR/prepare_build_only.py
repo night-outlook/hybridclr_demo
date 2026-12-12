@@ -37,8 +37,9 @@ def stage_editor_version(demo, project):
     (project / relative).write_bytes(data)
 
 
-def stage(snapshot, root, name):
+def stage(snapshot, root, name, *, variants=False):
     require(name in ROLES, 'Unknown terminal build role')
+    require(not variants or name == 'candidate-release', 'Variants require Release ON')
     workspace = HERE.parents[3]
     pool = workspace.parent / '.assembly-shadow-outputs'
     require(root.parent == pool and root.resolve() == root and not root.exists(),
@@ -57,6 +58,9 @@ def stage(snapshot, root, name):
     prepared = prepare_ir(batch, role)
     stage_editor_version(workspace / 'hybridclr_demo', project)
     config = Path(prepared['configuration'])
+    if variants:
+        from terminal_variants import stage_variants
+        stage_variants(project, config, root)
     instrument(project, config)
     actual = loads(config.read_text())
     require(loads((project / sources.PINS).read_text()) == pins and
@@ -72,7 +76,7 @@ def stage(snapshot, root, name):
     require(inputs['repositories'] == batch.pins and all(
         sha(project / row['path']) == row['sha256'] for row in inputs['files']), 'Staged inputs changed')
     receipt = root / 'prepared.json'
-    write(receipt, dict(kind='R03BuildInputs', schemaVersion=1, role=role, repositories=batch.pins,
+    write(receipt, dict(kind='R03BuildInputs', schemaVersion=1, role=role, variants=variants, repositories=batch.pins,
                         fixtureAuthoritySha256=fixtures['authoritySha256'], configSha256=sha(config),
                         projectFiles={str(p.relative_to(project)): sha(p)
                                       for p in sorted(project.rglob('*')) if p.is_file()},

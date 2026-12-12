@@ -17,6 +17,8 @@ TRACE_SHA = 'd3c0d0f9c890b500e6a7b6d2ef8c3322d6185c4a59782b68f836974ca058e7de'
 
 
 PINS = {
+    'candidate-release': ('b67fdb12b043dde1386b0bfae098e07ffeaf3ddc38067c7a25197f9e8d1a5502',
+                          '4bef7db1aef6641ce86646153e6eb65f731e2d61e48586a585854dbb489cea1f'),
     'candidate-debug': ('b2f08ed53218cde622cf110dee5a5ee984dbb0f8ade111fed7ad2b1ae063008e',
                         '91ccc4543c218cef37165376710e83617281c5abc31947f856496dcdb5be4724'),
     'candidate-off': ('d10161d730050960129f69248d18372a6d54eb5fa4a6ac712e4889836f603105',
@@ -227,13 +229,27 @@ def build(root, trial, digest, role):
     require(trial.parent == POOL and trial.resolve() == trial and sha(file(trial/'trial.json')) == digest,
             'Unpinned generation')
     report = read(trial/'trial.json')
-    require(report['role'] == role and report['collector'] == 'CapturedForAnalysis' and
+    generation_role = 'candidate-release' if role == 'candidate-variants' else role
+    # The original Release had a dependency-order parser failure. Only that
+    # precise retained trial can use the corrected offline recheck below.
+    collector = 'Incomplete' if role == 'candidate-release' else 'CapturedForAnalysis'
+    require(report['role'] == generation_role and report['collector'] == collector and
             report['storage']['state'] == 'Passed', 'Incomplete generation')
     baseline = recheck(trial)
-    project = trial/'projects'/role
-    old = trial/'builds'/role/'R03Isolated.app'
+    require(read(trial/'prepared.json').get('variants', False) is (role == 'candidate-variants'),
+            'Wrong variant source roster')
+    project = trial/'projects'/generation_role
+    old = trial/'builds'/generation_role/'R03Isolated.app'
     receipt = read(old.parent/'build-receipt.json')
-    check_role(role, receipt)
+    check_role(generation_role, receipt)
+    if role == 'candidate-variants':
+        from terminal_variants import target
+        require(receipt['initializerBridgeSignature'] == 'Bi4' and
+                receipt['initializerBridgeImportModule'] == '__InternalDynamic' and
+                receipt['initializerBridgeGeneratedSha256'] == receipt['initializerBridgePostBuildSha256'] and
+                receipt['initializerBridgeControlSha256'] == sha(target('initializer-control')) and
+                receipt['initializerBridgeFailureSha256'] == sha(target('initializer-failure')),
+                'Unbound initializer bridge')
     verify(old)
     links = project/'Library/Bee/artifacts/MacStandalonePlayerBuildProgram/ManagedStripped'
     require(receipt['linkedDlls'] and all(sha(file(links/p['path'])) == p['sha256']
@@ -261,7 +277,7 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--trial', type=Path, required=True)
     parser.add_argument('--sha256', required=True)
-    parser.add_argument('--role', required=True, choices=['candidate-debug', 'candidate-off'])
+    parser.add_argument('--role', required=True, choices=PINS)
     args = parser.parse_args()
     subprocess.run([sys.executable, '-B', str(HERE.parent/'Maintenance/space_policy.py'), 'plan',
                     str(POOL), '--peak-mib', '6144', '--growth-mib', '2048'], check=True)
