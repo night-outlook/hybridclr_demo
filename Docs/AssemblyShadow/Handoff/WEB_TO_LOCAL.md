@@ -1,3 +1,17 @@
+# Storage roster coverage R01 · independent review requested
+
+**D5B-P01-ROSTER-COVERAGE-R01** · 2026-12-11 · Web source only
+
+After [README](../README.md), read the [ledger acceptance](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ROSTER_COVERAGE_R01_2026-12-11/LEDGER_ACCEPTANCE.md), [storage analysis](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ROSTER_COVERAGE_R01_2026-12-11/COVERAGE.md), [state](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ROSTER_COVERAGE_R01_2026-12-11/STATE.json) and [independent review request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ROSTER_COVERAGE_R01_2026-12-11/INDEPENDENT_REVIEW_REQUEST.md). Primary accepted PassEffectsLedgerSourceOnly from `ef7e9ae548616a1d61511ca70153bf101ce73076` without corrections. The new checks separate required identity coverage from supplied roster entries. In 135 synthetic conflicts, creation preceded refusal even though zero payload bytes were written. Actual fit and custody remain unknown. All reservations stand.
+
+**Local Validation has no assignment.** No Local synchronization, commands, edits, validation, collection or publication. No provider contact, private access or Mac work. [Replay](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ROSTER_COVERAGE_R01_2026-12-11/REPLAY.md) is limited to isolated synthetic tests on Web Linux. No release build, live observation, supervisor or reader execution.
+
+Use `codex/assembly-shadow-r01b-h1` for all [four repositories](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ROSTER_COVERAGE_R01_2026-12-11/REMOTE_STATE.json). Verify the containing demo publication H and its tree externally. H has sole parent P `094c4165055c2173d8ebc896ef9085e92449acbb`. The other three heads are unchanged. Check the [publication contract](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ROSTER_COVERAGE_R01_2026-12-11/PUBLICATION_CONTRACT.json). Publish the independent verdict, return to Primary Implementation and stop.
+
+**Operational G2 remains blocked.** All earlier passes stand. BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. No trust root adopted. All 25 actual RA/CQ rows and F01–F13 remain open. PE-02 independently required. No Local assignment or Mac operation. Earlier assignments below are historical.
+
+---
+
 # Effects ledger R01 · independent review requested
 
 **D5B-P01-EFFECTS-LEDGER-R01** · 2026-12-11 · Web source only

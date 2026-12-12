@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-ROSTER-COVERAGE-R01",
+  "date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "baseCommit": "ef7e9ae548616a1d61511ca70153bf101ce73076",
+  "baseTree": "a46f7a48d0f3265ade17abfd65a6d7336d23cc3c",
+  "sourceCommit": "094c4165055c2173d8ebc896ef9085e92449acbb",
+  "sourceTree": "606b4277bd7e410cf931015c2558500245d5eca6",
+  "kind": "PrimaryAcceptanceOfEffectsLedger",
+  "accepted": {
+    "requestId": "D5B-P01-EFFECTS-LEDGER-R01",
+    "status": "Accepted",
+    "verdict": "PassEffectsLedgerSourceOnly",
+    "scope": "Web effects ledger composition, assumptions and arithmetic for part of F07 only",
+    "reviewedSource": "cadc4cb7efbcb3ea2a7db0624bd175e2d8a7c058",
+    "reviewedSourceTree": "71073cee39c0a635c8196d131ba25dacb76dc14b",
+    "reviewedEvidence": "8a9f4ead7b8e77f426a67e21d4297084cffb2714",
+    "reviewedEvidenceTree": "0236581d51d8bb4c7a55a0f89d6347f804639783",
+    "reviewedPacket": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_EFFECTS_LEDGER_R01_2026-12-11",
+    "reviewedPacketTree": "64bcf8a5c2329a06e76501b69ebbf97671366606",
+    "publication": "ef7e9ae548616a1d61511ca70153bf101ce73076",
+    "publicationTree": "a46f7a48d0f3265ade17abfd65a6d7336d23cc3c",
+    "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_EFFECTS_LEDGER_R01_INDEPENDENT_REVIEW_2026-12-11",
+    "packetTree": "9e29fa15e2717c9ca8dc22cf4bca38aaafcc5d17",
+    "materialFindings": [],
+    "requiredCorrections": [],
+    "requiredSourceCorrections": [],
+    "assessments": [
+      {
+        "topic": "Source and inventory",
+        "source": "ledger.py 8\u201358, 75\u2013108, 190\u2013220",
+        "conclusion": "All eight record pins and the 27 staged identities matched. The shared fixed proposal has 33 regular files, 11 directories and 5768738 logical bytes. Temporary activity and process starts remain separate from physical space."
+      },
+      {
+        "topic": "Accumulation and width",
+        "source": "ledger.py 111\u2013154, 170\u2013187, observer.c 692\u2013742, driver.c 463\u2013519, 523\u2013684",
+        "conclusion": "Every distinct or uncertain scope retains its full allowance. Observe reserves 81920 bytes. Qualify and Call each reserve 90114 bytes. Snapshot widths do not reduce these allowances."
+      },
+      {
+        "topic": "Counters and timing",
+        "source": "driver.c 323\u2013370, 717\u2013743, 808\u2013813, 983\u20131038, 1208\u20131322, store.c 748\u2013786, backend_darwin.c 970\u2013980",
+        "conclusion": "Observe starts a storage worker without submitting a six-file job. Driver, store and backend sleeps are separate. Nested counters and probes were counted once. External decision allowances do not extend internal deadlines."
+      },
+      {
+        "topic": "Integer boundaries and entitlement",
+        "source": "ledger.py 37\u201339, 170\u2013187, 251\u2013254",
+        "conclusion": "Both tested mixed-scope exchanges reached the first refused aggregate of 2^53. Call count above one was refused. The calculation cannot establish key uniqueness or past eligibility."
+      },
+      {
+        "topic": "Roster",
+        "source": "ledger.py 61\u201372, 224\u2013242, store.c 285\u2013324",
+        "conclusion": "64 distinct required identities leave fit unresolved without another conflict. 65 imply a one-slot shortage. A required forbidden traversal independently conflicts at either count."
+      },
+      {
+        "topic": "Authority",
+        "source": "ledger.py 190\u2013248",
+        "conclusion": "No actual scope or authority is supplied. All prior passes, conditional live acknowledgement and independent same-supervisor exit requirements remain unchanged."
+      }
+    ],
+    "coverageLimits": [
+      "Web Python arithmetic and historical source records only",
+      "Darwin by source inspection. No operational timing, build, deployment, capacity, custody or enforcement evidence",
+      "No actual scope count, roster fit, entitlement, retry, receipt acceptance or authority for collection",
+      "No real PE-02 profiles or completed F07 effects ledger"
+    ],
+    "passAdoptsTrustRoot": false,
+    "passAuthorizesLocalOperation": false
+  },
+  "indexedArtifactCount": 9,
+  "returnFiles": 10,
+  "originalDelta": 17,
+  "reviewIndexPin": {
+    "bytes": 11098,
+    "sha256": "e4aaa90bfdd85f254fe40f92c816a17059e2e145f10c3b7fa5812a5e07bb3348",
+    "gitBlob": "390ecd82828f47d103fb7e11798b874ed73edfa4"
+  },
+  "checkedCommandRecords": 8,
+  "checkedStreams": 16,
+  "previousReplaySummary": {
+    "configurations": [
+      "normal",
+      "optimized"
+    ],
+    "submittedCommands": 6,
+    "independentCommands": 2,
+    "normalExits": 8,
+    "submittedStreamsExactVsH": 12,
+    "independentOutputIdentical": true,
+    "replayInputs": 10,
+    "inspectionInputs": 8,
+    "stagedInputs": 27,
+    "stagedSourceBytes": 460322,
+    "sourceHeaderValuesChecked": 54,
+    "columns": 33,
+    "conditionalRosterCases": 16,
+    "countRefusals": 28,
+    "inputRefusals": 42,
+    "matrixBytes": 30727,
+    "matrixRows": 170,
+    "matrixSHA256": "4ec3a73875dcc2a9159f2c01570706def1baa7004f8654bce7e19bfd4796c606",
+    "nearIntegerLimitCases": 2,
+    "reportSHA256": "ec6c9f078ae2da13131d63f59b724eed573cb101a65204ea72795d13fb8bb27a",
+    "rosterRefusals": 6,
+    "matchedFieldsPerConfiguration": 5610,
+    "expectedRefusalsPerConfiguration": 76,
+    "additionalRefusalsPerConfiguration": 149,
+    "additionalRefusalsByType": {
+      "counts": 57,
+      "inputs": 86,
+      "roster": 6
+    },
+    "additionalRosterEvaluations": 30,
+    "additionalIllustrativeCases": 10,
+    "additionalHighLowPairs": 24,
+    "mixedEqualScopeTransitions": 2,
+    "fixedProposal": {
+      "byGroup": {
+        "buildProducts": {
+          "files": 2,
+          "logicalBytes": 2097152
+        },
+        "buildWitnesses": {
+          "files": 2,
+          "logicalBytes": 2097152
+        },
+        "deployment": {
+          "files": 1,
+          "logicalBytes": 1048576
+        },
+        "deploymentWitness": {
+          "files": 1,
+          "logicalBytes": 65536
+        },
+        "stagedSource": {
+          "files": 27,
+          "logicalBytes": 460322
+        }
+      },
+      "directories": 11,
+      "logicalBytes": 5768738,
+      "regularFiles": 33
+    },
+    "separateBuildAllowances": {
+      "cumulativeProcessStarts": 128,
+      "cumulativeTemporaryBytesWritten": 134217728,
+      "cumulativeTemporaryEntries": 256,
+      "sequentialBuilds": 2,
+      "sumOfBuildDecisionSeconds": 600,
+      "threadsPeakPerBuild": 128
+    },
+    "perScope": {
+      "Call": {
+        "attemptDirectories": 1,
+        "backendPollCalls": 65536,
+        "backendQueues": 1,
+        "backendReadCalls": 262144,
+        "backendStartSleeps": 1048576,
+        "backendWriteCalls": 131072,
+        "directChildrenAtMost": 1,
+        "driverLoopSleeps": 6291456,
+        "fd3TransferWithProbeBytes": 524289,
+        "fd4TransferWithProbeBytes": 4097,
+        "internalPipes": 5,
+        "nativeEncodingUpperBytes": 43976,
+        "nativeFiles": 6,
+        "nativeReservationBytes": 73730,
+        "observerFilesystemCalls": 0,
+        "outerDecisionSeconds": 490,
+        "outerPipes": 5,
+        "privateOperations": 4194309,
+        "storeClockSamples": 262149,
+        "storeIdleSleeps": 1048576,
+        "storeOperations": 131072,
+        "supervisorStarts": 1,
+        "witnessEncodingUpperBytes": 9270,
+        "witnessFiles": 1,
+        "witnessReservationBytes": 16384
+      },
+      "Observe": {
+        "attemptDirectories": 0,
+        "backendPollCalls": 0,
+        "backendQueues": 0,
+        "backendReadCalls": 0,
+        "backendStartSleeps": 0,
+        "backendWriteCalls": 0,
+        "directChildrenAtMost": 0,
+        "driverLoopSleeps": 4194304,
+        "fd3TransferWithProbeBytes": 524289,
+        "fd4TransferWithProbeBytes": 0,
+        "internalPipes": 0,
+        "nativeEncodingUpperBytes": 37124,
+        "nativeFiles": 1,
+        "nativeReservationBytes": 65536,
+        "observerFilesystemCalls": 16384,
+        "outerDecisionSeconds": 810,
+        "outerPipes": 4,
+        "privateOperations": 2162929,
+        "storeClockSamples": 0,
+        "storeIdleSleeps": 1048576,
+        "storeOperations": 0,
+        "supervisorStarts": 1,
+        "witnessEncodingUpperBytes": 9178,
+        "witnessFiles": 1,
+        "witnessReservationBytes": 16384
+      },
+      "Qualify": {
+        "attemptDirectories": 1,
+        "backendPollCalls": 65536,
+        "backendQueues": 1,
+        "backendReadCalls": 262144,
+        "backendStartSleeps": 1048576,
+        "backendWriteCalls": 131072,
+        "directChildrenAtMost": 1,
+        "driverLoopSleeps": 6291456,
+        "fd3TransferWithProbeBytes": 524289,
+        "fd4TransferWithProbeBytes": 0,
+        "internalPipes": 5,
+        "nativeEncodingUpperBytes": 43976,
+        "nativeFiles": 6,
+        "nativeReservationBytes": 73730,
+        "observerFilesystemCalls": 0,
+        "outerDecisionSeconds": 490,
+        "outerPipes": 4,
+        "privateOperations": 3145966,
+        "storeClockSamples": 262149,
+        "storeIdleSleeps": 1048576,
+        "storeOperations": 131072,
+        "supervisorStarts": 1,
+        "witnessEncodingUpperBytes": 9178,
+        "witnessFiles": 1,
+        "witnessReservationBytes": 16384
+      }
+    },
+    "payloadReservationByMode": {
+      "Observe": 81920,
+      "Qualify": 90114,
+      "Call": 90114
+    },
+    "encodingBoundByMode": {
+      "Observe": 46302,
+      "Qualify": 53154,
+      "Call": 53246
+    },
+    "darwinByInspectionOnly": true,
+    "actualRowsClosed": 0,
+    "actualPE02Profiles": 0
+  },
+  "primaryReplay": [
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_EFFECTS_LEDGER_R01_INDEPENDENT_REVIEW_2026-12-11/checks/identities.py"
+      ],
+      "timeoutSeconds": 90,
+      "exit": 0,
+      "stdout": {
+        "bytes": 27957,
+        "sha256": "9960a65ad1e6c838f0544ca3b961957eafa0fdb9407fed1e745b3b08a28a2444",
+        "gitBlob": "ab3790393abbb0c1616e8bd25f22b59c38d195e9"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "matched": "IDENTITIES.json"
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_EFFECTS_LEDGER_R01_INDEPENDENT_REVIEW_2026-12-11/checks/replay.py"
+      ],
+      "timeoutSeconds": 150,
+      "exit": 0,
+      "stdout": {
+        "bytes": 8379,
+        "sha256": "3fa3286947c2a3954265cbcf3f3b3237a4ec42fc05af9e7de383f731b258e382",
+        "gitBlob": "b3c981c8555c34e81cc88637a8f03ffbb309a232"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "matched": "raw/replay.json"
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_EFFECTS_LEDGER_R01_INDEPENDENT_REVIEW_2026-12-11/checks/replay.py",
+        "independent"
+      ],
+      "timeoutSeconds": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 13453,
+        "sha256": "9e70745ba29656971113e20930e1a3ff13249ff4e21cd35cb4306fe2987bebb8",
+        "gitBlob": "f28d78af071afe1521b3dd6c7afbdb2a3acd9e59"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "matched": "raw/comparison.json"
+    }
+  ],
+  "reviewedInputs": 10,
+  "contextInputs": 8,
+  "protectedObjects": 30,
+  "retainedFields": 48,
+  "authority": {
+    "binding": "BindingBlocked",
+    "providerAdapter": "Unavailable",
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "trustRootAdopted": false,
+    "actualRAorCQRowsClosed": 0,
+    "allActualRowsOpen": 25,
+    "unknownRows": 20,
+    "unsupportedUnchangedR04RecipeOnly": [
+      "CQ-03",
+      "CQ-05",
+      "CQ-06",
+      "CQ-09",
+      "CQ-10"
+    ],
+    "PE02IndependentlyRequired": true,
+    "actualRuntimeAdmission": "NotEstablished",
+    "actualCallerQualification": "NotEstablished",
+    "readerScopeDecision": "NotReady",
+    "G2": "Blocked_NoG2AssignmentOrAuthorization",
+    "localAssignment": "None",
+    "readerInvocationAuthorized": false
+  },
+  "actualTargetEffects": {
+    "macReads": 0,
+    "privateInspections": 0,
+    "macCommands": 0,
+    "macProcesses": 0,
+    "signals": 0,
+    "builds": 0,
+    "deployments": 0,
+    "writes": 0,
+    "synchronizations": 0,
+    "observations": 0,
+    "fixtures": 0,
+    "readerAttempts": 0,
+    "cleanups": 0,
+    "providerContacts": 0,
+    "localPublications": 0
+  }
+}

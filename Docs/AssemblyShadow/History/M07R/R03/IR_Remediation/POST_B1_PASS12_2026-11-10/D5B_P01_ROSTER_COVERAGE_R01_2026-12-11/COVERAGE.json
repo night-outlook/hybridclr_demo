@@ -1,0 +1,491 @@
+{
+  "actualRosterFit": null,
+  "authority": "None",
+  "examples": {
+    "beforePayload": {
+      "actualFit": null,
+      "aliasedLabels": [],
+      "authority": "None",
+      "conflicts": [
+        "RequiredAtCreation",
+        "SuppliedAtCreation"
+      ],
+      "creationsThroughCheck": 7,
+      "disposition": "ConflictUnderAssumptions",
+      "duplicateSlots": 0,
+      "extraSlots": [],
+      "firstSuppliedMatch": "Created",
+      "inconsistentLabels": [],
+      "missingPairs": 0,
+      "missingReferences": [],
+      "mode": "Call",
+      "objectShortfall": 0,
+      "pairShortfall": 0,
+      "repeatedReferences": [],
+      "repeatedWalkPositions": [],
+      "requiredCreated": [
+        6
+      ],
+      "requiredObjects": 1,
+      "requiredPairs": 1,
+      "requiredReferences": 1,
+      "requiredWalk": [],
+      "rosterFieldBytes": 20,
+      "suppliedCreated": [
+        6
+      ],
+      "suppliedPairs": 1,
+      "suppliedRows": 1,
+      "suppliedWalk": []
+    },
+    "countOver": {
+      "actualFit": null,
+      "aliasedLabels": [],
+      "authority": "None",
+      "conflicts": [
+        "SuppliedRowsExceedSlots"
+      ],
+      "creationsThroughCheck": null,
+      "disposition": "ConflictUnderAssumptions",
+      "duplicateSlots": 0,
+      "extraSlots": [
+        64
+      ],
+      "firstSuppliedMatch": "CountRefusal",
+      "inconsistentLabels": [],
+      "missingPairs": 0,
+      "missingReferences": [],
+      "mode": "Call",
+      "objectShortfall": 0,
+      "pairShortfall": 0,
+      "repeatedReferences": [],
+      "repeatedWalkPositions": [],
+      "requiredCreated": [],
+      "requiredObjects": 64,
+      "requiredPairs": 64,
+      "requiredReferences": 64,
+      "requiredWalk": [],
+      "rosterFieldBytes": null,
+      "suppliedCreated": [],
+      "suppliedPairs": 65,
+      "suppliedRows": 65,
+      "suppliedWalk": []
+    },
+    "distinctLabelsAlias": {
+      "actualFit": null,
+      "aliasedLabels": [
+        0,
+        64
+      ],
+      "authority": "None",
+      "conflicts": [
+        "DistinctObjectsSharePair",
+        "RequiredObjectsExceedSlots"
+      ],
+      "creationsThroughCheck": 7,
+      "disposition": "ConflictUnderAssumptions",
+      "duplicateSlots": 0,
+      "extraSlots": [],
+      "firstSuppliedMatch": "NoMatch",
+      "inconsistentLabels": [],
+      "missingPairs": 0,
+      "missingReferences": [],
+      "mode": "Call",
+      "objectShortfall": 1,
+      "pairShortfall": 0,
+      "repeatedReferences": [],
+      "repeatedWalkPositions": [],
+      "requiredCreated": [],
+      "requiredObjects": 65,
+      "requiredPairs": 64,
+      "requiredReferences": 65,
+      "requiredWalk": [],
+      "rosterFieldBytes": 1028,
+      "suppliedCreated": [],
+      "suppliedPairs": 64,
+      "suppliedRows": 64,
+      "suppliedWalk": []
+    },
+    "duplicateDisplacesOne": {
+      "actualFit": null,
+      "aliasedLabels": [],
+      "authority": "None",
+      "conflicts": [
+        "RequiredPairMissing"
+      ],
+      "creationsThroughCheck": 7,
+      "disposition": "ConflictUnderAssumptions",
+      "duplicateSlots": 1,
+      "extraSlots": [],
+      "firstSuppliedMatch": "NoMatch",
+      "inconsistentLabels": [],
+      "missingPairs": 1,
+      "missingReferences": [
+        63
+      ],
+      "mode": "Call",
+      "objectShortfall": 0,
+      "pairShortfall": 0,
+      "repeatedReferences": [],
+      "repeatedWalkPositions": [],
+      "requiredCreated": [],
+      "requiredObjects": 64,
+      "requiredPairs": 64,
+      "requiredReferences": 64,
+      "requiredWalk": [],
+      "rosterFieldBytes": 1028,
+      "suppliedCreated": [],
+      "suppliedPairs": 63,
+      "suppliedRows": 64,
+      "suppliedWalk": []
+    },
+    "extraParent": {
+      "actualFit": null,
+      "aliasedLabels": [],
+      "authority": "None",
+      "conflicts": [
+        "SuppliedOnWalk"
+      ],
+      "creationsThroughCheck": 0,
+      "disposition": "ConflictUnderAssumptions",
+      "duplicateSlots": 0,
+      "extraSlots": [
+        0
+      ],
+      "firstSuppliedMatch": "Walk",
+      "inconsistentLabels": [],
+      "missingPairs": 0,
+      "missingReferences": [],
+      "mode": "Call",
+      "objectShortfall": 0,
+      "pairShortfall": 0,
+      "repeatedReferences": [],
+      "repeatedWalkPositions": [],
+      "requiredCreated": [],
+      "requiredObjects": 0,
+      "requiredPairs": 0,
+      "requiredReferences": 0,
+      "requiredWalk": [],
+      "rosterFieldBytes": 20,
+      "suppliedCreated": [],
+      "suppliedPairs": 1,
+      "suppliedRows": 1,
+      "suppliedWalk": [
+        2
+      ]
+    },
+    "multipleHits": {
+      "actualFit": null,
+      "aliasedLabels": [],
+      "authority": "None",
+      "conflicts": [
+        "SuppliedOnWalk",
+        "RequiredAtCreation",
+        "SuppliedAtCreation"
+      ],
+      "creationsThroughCheck": 0,
+      "disposition": "ConflictUnderAssumptions",
+      "duplicateSlots": 0,
+      "extraSlots": [
+        1,
+        2
+      ],
+      "firstSuppliedMatch": "Walk",
+      "inconsistentLabels": [],
+      "missingPairs": 0,
+      "missingReferences": [],
+      "mode": "Call",
+      "objectShortfall": 0,
+      "pairShortfall": 0,
+      "repeatedReferences": [],
+      "repeatedWalkPositions": [],
+      "requiredCreated": [
+        4
+      ],
+      "requiredObjects": 1,
+      "requiredPairs": 1,
+      "requiredReferences": 1,
+      "requiredWalk": [],
+      "rosterFieldBytes": 52,
+      "suppliedCreated": [
+        0,
+        4
+      ],
+      "suppliedPairs": 3,
+      "suppliedRows": 3,
+      "suppliedWalk": [
+        1
+      ]
+    },
+    "newAliases": {
+      "actualFit": null,
+      "aliasedLabels": [],
+      "authority": "None",
+      "conflicts": [
+        "CreationReusesDirectory",
+        "CreationReusesObject"
+      ],
+      "creationsThroughCheck": 7,
+      "disposition": "ConflictUnderAssumptions",
+      "duplicateSlots": 0,
+      "extraSlots": [],
+      "firstSuppliedMatch": "NoMatch",
+      "inconsistentLabels": [],
+      "missingPairs": 0,
+      "missingReferences": [],
+      "mode": "Call",
+      "objectShortfall": 0,
+      "pairShortfall": 0,
+      "repeatedReferences": [],
+      "repeatedWalkPositions": [],
+      "requiredCreated": [],
+      "requiredObjects": 0,
+      "requiredPairs": 0,
+      "requiredReferences": 0,
+      "requiredWalk": [],
+      "rosterFieldBytes": 4,
+      "suppliedCreated": [],
+      "suppliedPairs": 0,
+      "suppliedRows": 0,
+      "suppliedWalk": []
+    },
+    "omittedRootAndOverflow": {
+      "actualFit": null,
+      "aliasedLabels": [],
+      "authority": "None",
+      "conflicts": [
+        "RequiredObjectsExceedSlots",
+        "RequiredPairsExceedSlots",
+        "RequiredPairMissing",
+        "RequiredOnWalk"
+      ],
+      "creationsThroughCheck": 7,
+      "disposition": "ConflictUnderAssumptions",
+      "duplicateSlots": 0,
+      "extraSlots": [],
+      "firstSuppliedMatch": "NoMatch",
+      "inconsistentLabels": [],
+      "missingPairs": 1,
+      "missingReferences": [
+        64
+      ],
+      "mode": "Call",
+      "objectShortfall": 1,
+      "pairShortfall": 1,
+      "repeatedReferences": [],
+      "repeatedWalkPositions": [],
+      "requiredCreated": [],
+      "requiredObjects": 65,
+      "requiredPairs": 65,
+      "requiredReferences": 65,
+      "requiredWalk": [
+        0
+      ],
+      "rosterFieldBytes": 1028,
+      "suppliedCreated": [],
+      "suppliedPairs": 64,
+      "suppliedRows": 64,
+      "suppliedWalk": []
+    },
+    "oneLabelTwoPairs": {
+      "actualFit": null,
+      "aliasedLabels": [],
+      "authority": "None",
+      "conflicts": [
+        "ObjectHasMultiplePairs"
+      ],
+      "creationsThroughCheck": 7,
+      "disposition": "ConflictUnderAssumptions",
+      "duplicateSlots": 0,
+      "extraSlots": [],
+      "firstSuppliedMatch": "NoMatch",
+      "inconsistentLabels": [
+        0
+      ],
+      "missingPairs": 0,
+      "missingReferences": [],
+      "mode": "Call",
+      "objectShortfall": 0,
+      "pairShortfall": 0,
+      "repeatedReferences": [],
+      "repeatedWalkPositions": [],
+      "requiredCreated": [],
+      "requiredObjects": 1,
+      "requiredPairs": 2,
+      "requiredReferences": 2,
+      "requiredWalk": [],
+      "rosterFieldBytes": 36,
+      "suppliedCreated": [],
+      "suppliedPairs": 2,
+      "suppliedRows": 2,
+      "suppliedWalk": []
+    },
+    "repeatedReference": {
+      "actualFit": null,
+      "aliasedLabels": [],
+      "authority": "None",
+      "conflicts": [],
+      "creationsThroughCheck": 7,
+      "disposition": "Unresolved",
+      "duplicateSlots": 0,
+      "extraSlots": [],
+      "firstSuppliedMatch": "NoMatch",
+      "inconsistentLabels": [],
+      "missingPairs": 0,
+      "missingReferences": [],
+      "mode": "Call",
+      "objectShortfall": 0,
+      "pairShortfall": 0,
+      "repeatedReferences": [
+        64
+      ],
+      "repeatedWalkPositions": [],
+      "requiredCreated": [],
+      "requiredObjects": 64,
+      "requiredPairs": 64,
+      "requiredReferences": 65,
+      "requiredWalk": [],
+      "rosterFieldBytes": 1028,
+      "suppliedCreated": [],
+      "suppliedPairs": 64,
+      "suppliedRows": 64,
+      "suppliedWalk": []
+    },
+    "repeatedWalk": {
+      "actualFit": null,
+      "aliasedLabels": [],
+      "authority": "None",
+      "conflicts": [],
+      "creationsThroughCheck": 1,
+      "disposition": "Unresolved",
+      "duplicateSlots": 0,
+      "extraSlots": [],
+      "firstSuppliedMatch": "NoMatch",
+      "inconsistentLabels": [],
+      "missingPairs": 0,
+      "missingReferences": [],
+      "mode": "Observe",
+      "objectShortfall": 0,
+      "pairShortfall": 0,
+      "repeatedReferences": [],
+      "repeatedWalkPositions": [
+        3
+      ],
+      "requiredCreated": [],
+      "requiredObjects": 0,
+      "requiredPairs": 0,
+      "requiredReferences": 0,
+      "requiredWalk": [],
+      "rosterFieldBytes": 4,
+      "suppliedCreated": [],
+      "suppliedPairs": 0,
+      "suppliedRows": 0,
+      "suppliedWalk": []
+    },
+    "sixtyFour": {
+      "actualFit": null,
+      "aliasedLabels": [],
+      "authority": "None",
+      "conflicts": [],
+      "creationsThroughCheck": 7,
+      "disposition": "Unresolved",
+      "duplicateSlots": 0,
+      "extraSlots": [],
+      "firstSuppliedMatch": "NoMatch",
+      "inconsistentLabels": [],
+      "missingPairs": 0,
+      "missingReferences": [],
+      "mode": "Call",
+      "objectShortfall": 0,
+      "pairShortfall": 0,
+      "repeatedReferences": [],
+      "repeatedWalkPositions": [],
+      "requiredCreated": [],
+      "requiredObjects": 64,
+      "requiredPairs": 64,
+      "requiredReferences": 64,
+      "requiredWalk": [],
+      "rosterFieldBytes": 1028,
+      "suppliedCreated": [],
+      "suppliedPairs": 64,
+      "suppliedRows": 64,
+      "suppliedWalk": []
+    },
+    "uint64Pairs": {
+      "actualFit": null,
+      "aliasedLabels": [],
+      "authority": "None",
+      "conflicts": [],
+      "creationsThroughCheck": 7,
+      "disposition": "Unresolved",
+      "duplicateSlots": 0,
+      "extraSlots": [],
+      "firstSuppliedMatch": "NoMatch",
+      "inconsistentLabels": [],
+      "missingPairs": 0,
+      "missingReferences": [],
+      "mode": "Call",
+      "objectShortfall": 0,
+      "pairShortfall": 0,
+      "repeatedReferences": [],
+      "repeatedWalkPositions": [],
+      "requiredCreated": [],
+      "requiredObjects": 4,
+      "requiredPairs": 4,
+      "requiredReferences": 4,
+      "requiredWalk": [],
+      "rosterFieldBytes": 68,
+      "suppliedCreated": [],
+      "suppliedPairs": 4,
+      "suppliedRows": 4,
+      "suppliedWalk": []
+    }
+  },
+  "historicalOnly": {
+    "actualFit": null,
+    "authority": "None",
+    "disposition": "ConflictUnderAssumptions",
+    "requiredRange": [
+      88,
+      88
+    ],
+    "shortageRange": [
+      24,
+      24
+    ]
+  },
+  "invalidInputsRefused": 121,
+  "populationTests": {
+    "explicitOverlap": 3033,
+    "highOverlap": 1,
+    "unknownOverlap": 100
+  },
+  "smallSetCases": 4080,
+  "syntheticOnly": true,
+  "twoDistinctDirectories": {
+    "actualFit": null,
+    "authority": "None",
+    "disposition": "ConflictUnderAssumptions",
+    "requiredRange": [
+      65,
+      65
+    ],
+    "shortageRange": [
+      1,
+      1
+    ]
+  },
+  "twoMoreFilesUnspecifiedOverlap": {
+    "actualFit": null,
+    "authority": "None",
+    "disposition": "Unresolved",
+    "requiredRange": [
+      63,
+      65
+    ],
+    "shortageRange": [
+      0,
+      1
+    ]
+  }
+}

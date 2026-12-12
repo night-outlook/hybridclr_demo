@@ -1,3 +1,13 @@
+# Storage roster coverage R01 · independent review requested
+
+**D5B-P01-ROSTER-COVERAGE-R01** · 2026-12-11 · Web source only
+
+Read [WEB_TO_LOCAL](Handoff/WEB_TO_LOCAL.md), then the [ledger acceptance](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ROSTER_COVERAGE_R01_2026-12-11/LEDGER_ACCEPTANCE.md), [storage analysis](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ROSTER_COVERAGE_R01_2026-12-11/COVERAGE.md), [state](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ROSTER_COVERAGE_R01_2026-12-11/STATE.json) and [independent review request](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ROSTER_COVERAGE_R01_2026-12-11/INDEPENDENT_REVIEW_REQUEST.md). Primary accepted PassEffectsLedgerSourceOnly from `ef7e9ae548616a1d61511ca70153bf101ce73076` without corrections. The new checks separate required identity coverage from supplied roster entries. In 135 synthetic conflicts, creation preceded refusal even though zero payload bytes were written. Actual fit and custody remain unknown. All reservations stand.
+
+**Operational G2 remains blocked.** All earlier passes stand. BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. No trust root adopted. All 25 actual RA/CQ rows and F01–F13 remain open. PE-02 independently required. No Local assignment or Mac operation. Earlier assignments below are historical.
+
+---
+
 # Effects ledger R01 · independent review requested
 
 **D5B-P01-EFFECTS-LEDGER-R01** · 2026-12-11 · Web source only
