@@ -1,0 +1,135 @@
+# R03 local validation decision record · 2026-12-12
+
+PI source and archive review at demo `9f07e74dfe550f46820da232c811796da2da0634`, hybridclr `c3c232023724cbad565b85e9b2c3beea8ce2789a`, hybridclr_unity `948c0e3b4f8891481301770115e8ba4945eea6de`, il2cpp_plus `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3`. The following plan does not authorize execution. Both High findings remain open.
+
+## Original S · IR-R03-01
+
+The [committed batch](../../History/M07R/R03/local-validation-20261007-batch-s-evidence-ready/batch) belongs to checkpoint tree `2acdcc0ec3c0f15dea11f99bc9c5d6d0f431de79`, unchanged from `fc55d8b8ce1738fda465c06cd97dc2a8f95ce34b`. The nine ordered archive parts hash to the seal's `23aedcaf54e67a07a93853dcca299ddbc69cc0c1a91b7149e21fd254ea6ae9f6`. Exclude the earlier five-part family.
+
+To reproduce, hash the concatenated part bytes in numeric order. Match the index to the seal, BATCH_EXECUTION to the index and LOCAL_BATCH_RESULT to FILE_TRANSPORT. Compare both cells arrays and every indexed cells/<id>.json by parsed content and indexed file hash. All 90 unique entries agree and record Passed. These are historical outcomes.
+
+For 19 direct cases and four nested producer controls, match build receipt, request and raw hashes, run and case IDs, process ID, command arguments and build role. For 14 resource, ten early and twelve measurement cases, match command hash, PID and declared result path. All 59 distinct PIDs have exactly one archived command each. For every launch the output selected by that command matches the cell and indexed SHA-256. These joins establish consistency of archived records. They cannot independently attest which image ran or which object files contributed to it.
+
+### Independent static review
+
+IR task `63c402a5-e12e-47ef-87cb-293162870f41` narrowed the [November review gap](../../History/M07R/R03/S_Reconciliation/R03_RE_REVIEW_2026-11-04/REPORT.md). For both resource-complete NativeOn and NativeOff GameAssembly.dylib files, IR checked the [two generated sources](../../History/M07R/R03/IR_Remediation/ORIGINAL_S_CAPTURE_OMISSIONS_2026-10-08.md), registration addresses and counts, then compared every table slot to the archived image. Per image, 48,232 generic method pointers, 10,198 invokers and 48,332 four-integer generic mappings agreed. The 101 mappings to null slot zero do not establish callability or a defect.
+
+This resolves the narrow static correspondence question for those images. The original compiler inputs, object-to-link records, capture omissions and actual loaded-image identities still need independent reconciliation. Seek contemporaneous records first. If missing, retain the uncertainty and request an explicit decision on retiring that historical claim. A new build cannot repair its provenance.
+
+## Current source · IR-R03-02 and stage coverage
+
+| Claim | Role and observation | Reject or keep open when |
+|---|---|---|
+| RC1 layout | Compare candidate Release, Debug and reference on incompatible private reference and bounded primitive changes. Inspect pre-publication admission and actual layout. | Incompatible layout reaches publication, or the accepted control fails. |
+| RC2 Unity ABI | Resource ON/OFF, Prefab, Scene, bundle, P04 and P05. Compare script identity, lifecycle, settings restoration and rebuilt assets. | Missing reference, stale caches, unexpected mutation or incomplete restoration. |
+| RC3 terminal calls | Release and Debug baseline-owner, Release type-resolution and engine-unhandled, OFF ordinary calls. Observe healthy reflection/delegate and AOT side effects before poison. Check first error 21 or 13 as applicable, state 9, rejected calls, unchanged shadow field and canary, engine sentinel and complete diagnostics. | Missing actual attempt, changed first failure, any business side effect, or incomplete external receipt. OFF must retain ordinary call behavior. |
+| RC3 variants | Separate Release fixtures for captured generic and initializer control/failure. Observe physical target, native recovery, restart disposition and interrupted writes. Keep D5 C10 ON/OFF window evidence separate. | Generic target unproven, recovery lost, torn output accepted or a probe substituted for the ordinary path. |
+| RC4 graph | Reconcile P01–P05, reversed edges, real cycles and restored baseline against both safety closure and target load order. | A target cycle is admitted or baseline restoration leaves roots. |
+| RC5 regression | Reuse only impact-reviewed evidence. Rerun affected roles with fresh processes and isolated outputs. Record performance as observational. | Receipt belongs to a different input or an affected path lacks coverage. |
+| RC6 provenance | IR checks original S separately and independently reviews the new source → installed inputs → compilation → link → Player → process chain. | Any missing link, replay or uncertain terminal outcome. H2 remains a human decision. |
+
+### Execution order and limits
+
+1. Freeze a clean four-commit snapshot locally, including actual generated inputs, compiler settings and installed content hashes. Replace repeated Web transfer and remote queries only in new work. Preserve historical runners. The old terminal candidate pins hybridclr 4b2774b and il2cpp_plus 8aa8d09. Changing its branch alone is unsound.
+2. Reuse the D5Probe/d5c10_link_source_pinset_v1.json inventory for its own scope. All 13 native and three overlay Git blob IDs match. The demo placeholder still requires an independently bound commit. Verify SDK and tool selection, storage peak and workspace exclusivity before a build. D5 requires an isolated project. Never install its overlay into the shared production tree.
+3. Keep [P01](../../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PARENT_DECISION_R01_INDEPENDENT_REVIEW_2026-12-11/INDEPENDENT_REVIEW.md) deferred unless the independent observer can attest launch, exact wait, continuity, durable finalization, deadlines and cleanup. F01–07 and review precede F08. F09 and execution permission are separate. Preserve partial evidence on uncertainty and forbid automatic retries. Direct local runs are not approved substitutes.
+4. After explicit scope approval, group compatible roles once. Start with the three terminal build roles and five cases above. Add distinct fixtures where inputs differ. Stop dependent launches on build or identity failure. Require independent re-review before H2.
+
+PI ran 268 synthetic/source tests with Python -B. From Tools/AssemblyShadow/R03IR use unittest modules test_terminal_contract, test_terminal_stimulus_scope, test_initializer_recovery and D5Probe.test_d5_c10_native_receipt (127). From D5Probe run test_d5_link_materials and test_d5_window_source_contract with R03_D5C10_DEMO_ROOT and R03_D5C10_NATIVE_ROOT pointing to the demo and il2cpp_plus checkouts (107). The R03IR modules test_audit_s_process_joins, test_s_binary_linkage and test_s_generated_material_audit add 34 host tests. No Unity, installation, native build or Player was run.
+
+## Per-cell review index
+
+Every row includes the cell checks above. The last column is the remaining independent review scope.
+
+| Cell | Archived match | Independent review |
+|---|---|---|
+| entry-authority | cell | Inputs and outcome |
+| completion-tool-contracts | cell | Inputs and outcome |
+| qualification | cell | Inputs and outcome |
+| verifier-contracts | cell | Inputs and outcome |
+| reference-sources | cell | Inputs and outcome |
+| host-baseline-graph | cell | Inputs and outcome |
+| host-candidate-graph | cell | Inputs and outcome |
+| host-admission | cell | Inputs and outcome |
+| player-fixtures | cell | Inputs and outcome |
+| prepare-candidate-release | cell | Inputs and outcome |
+| build-candidate-release | cell | Generated code, install and link |
+| prepare-reference-release | cell | Inputs and outcome |
+| build-reference-release | cell | Generated code, install and link |
+| prepare-candidate-debug | cell | Inputs and outcome |
+| build-candidate-debug | cell | Generated code, install and link |
+| prepare-candidate-off | cell | Inputs and outcome |
+| build-candidate-off | cell | Generated code, install and link |
+| editor-tests | cell | Inputs and outcome |
+| C01-baseline | build + request + raw + PID | Loaded image and behavior |
+| C02-private-reference | build + request + raw + PID | Loaded image and behavior |
+| C03-moved-slot | build + request + raw + PID | Loaded image and behavior |
+| C04-old-AOT-guard | build + request + raw + PID | Loaded image and behavior |
+| C05-direction-reversal | build + request + raw + PID | Loaded image and behavior |
+| C06-actual-target-cycle | build + request + raw + PID | Loaded image and behavior |
+| C07-private-primitive-append | build + request + raw + PID | Loaded image and behavior |
+| C08-interface-change | build + request + raw + PID | Loaded image and behavior |
+| C09-reference-to-value-kind | build + request + raw + PID | Loaded image and behavior |
+| C10-field-removal | build + request + raw + PID | Loaded image and behavior |
+| R01-baseline | build + request + raw + PID | Loaded image and behavior |
+| R02-original-late-layout | build + request + raw + PID | Loaded image and behavior |
+| R03-original-slot-lookup | build + request + raw + PID | Loaded image and behavior |
+| R04-direction-reversal | build + request + raw + PID | Loaded image and behavior |
+| R05-actual-target-cycle | build + request + raw + PID | Loaded image and behavior |
+| D01-private-reference | build + request + raw + PID | Loaded image and behavior |
+| D02-moved-slot | build + request + raw + PID | Loaded image and behavior |
+| D03-old-AOT-guard | build + request + raw + PID | Loaded image and behavior |
+| O01-feature-OFF-baseline | build + request + raw + PID | Loaded image and behavior |
+| producer-controls | 4 nested build + request + raw + PID | Producer vs loop behavior |
+| resource-prepare | cell | Inputs and outcome |
+| resource-install | cell | Inputs and outcome |
+| resource-compiler | cell | Inputs and outcome |
+| resource-bundles | cell | Inputs and outcome |
+| resource-player-on | cell | Generated code, install and link |
+| resource-player-off | cell | Generated code, install and link |
+| resource-p05-prepare | cell | Inputs and outcome |
+| resource-p05-compile | cell | Inputs and outcome |
+| resource-p05-restore | cell | Inputs and outcome |
+| resource-p05-finalize | cell | Inputs and outcome |
+| resource-editor | cell | Inputs and outcome |
+| resource-input-binding | cell | Inputs and outcome |
+| production-entry-integration | cell | Inputs and outcome |
+| resource-T07-01-Prefab-P01 | command + PID + raw | Player, raw output and behavior |
+| resource-T07-02-Nested-P02 | command + PID + raw | Player, raw output and behavior |
+| resource-T07-03-FullClosure-P03 | command + PID + raw | Player, raw output and behavior |
+| resource-T07-04-UnityApis-P01 | command + PID + raw | Player, raw output and behavior |
+| resource-T07-05-Scriptable-P03 | command + PID + raw | Player, raw output and behavior |
+| resource-T07-06-SceneSingle-P01 | command + PID + raw | Player, raw output and behavior |
+| resource-T07-07-SceneAdditive-P03 | command + PID + raw | Player, raw output and behavior |
+| resource-T07-08-SerializeReference-P03 | command + PID + raw | Player, raw output and behavior |
+| resource-T07-09-Messages-P01 | command + PID + raw | Player, raw output and behavior |
+| resource-T07-10-Cache-P03 | command + PID + raw | Player, raw output and behavior |
+| resource-T07-11-DelayedCatalog-P03 | command + PID + raw | Player, raw output and behavior |
+| resource-T07-12-P04-NonSerialized | command + PID + raw | Player, raw output and behavior |
+| resource-T07-13-P05-Rebuilt | command + PID + raw | Player, raw output and behavior |
+| resource-T07-14-FeatureOff | command + PID + raw | Player, raw output and behavior |
+| resource-contracts | cell | Inputs and outcome |
+| measure-R00-ON-NoPatch-0 | command + PID + raw | Player, raw output and behavior |
+| measure-R00-ON-NoPatch-1 | command + PID + raw | Player, raw output and behavior |
+| measure-R00-ON-NoPatch-2 | command + PID + raw | Player, raw output and behavior |
+| measure-R00-ON-P01-0 | command + PID + raw | Player, raw output and behavior |
+| measure-R00-ON-P01-1 | command + PID + raw | Player, raw output and behavior |
+| measure-R00-ON-P01-2 | command + PID + raw | Player, raw output and behavior |
+| measure-R00-ON-P03-0 | command + PID + raw | Player, raw output and behavior |
+| measure-R00-ON-P03-1 | command + PID + raw | Player, raw output and behavior |
+| measure-R00-ON-P03-2 | command + PID + raw | Player, raw output and behavior |
+| measure-R00-OFF-NoPatch-0 | command + PID + raw | Player, raw output and behavior |
+| measure-R00-OFF-NoPatch-1 | command + PID + raw | Player, raw output and behavior |
+| measure-R00-OFF-NoPatch-2 | command + PID + raw | Player, raw output and behavior |
+| measurement-summary | cell | Inputs and outcome |
+| early-Control-P03 | command + PID + raw | Player, raw output and behavior |
+| early-Control-P01 | command + PID + raw | Player, raw output and behavior |
+| early-OrdinaryFirst | command + PID + raw | Player, raw output and behavior |
+| early-OrdinaryAfterReserve | command + PID + raw | Player, raw output and behavior |
+| early-Oversize | command + PID + raw | Player, raw output and behavior |
+| early-Mismatch | command + PID + raw | Player, raw output and behavior |
+| early-Type | command + PID + raw | Player, raw output and behavior |
+| early-Object | command + PID + raw | Player, raw output and behavior |
+| early-Cctor | command + PID + raw | Player, raw output and behavior |
+| early-NativeScript | command + PID + raw | Player, raw output and behavior |
+| final-authority | cell | Inputs and outcome |
