@@ -1,4 +1,4 @@
-"""One supervised isolated Release build. No Player dispatch or acceptance route."""
+"""One supervised isolated terminal build. No Player dispatch or acceptance route."""
 import argparse
 from collections import Counter
 import json
@@ -11,7 +11,7 @@ import sys
 import threading
 import time
 
-from prepare_build_only import HERE, stage
+from prepare_build_only import HERE, stage, ROLES
 from build_capture import Capture, read, inventory, require, sha
 from install_checkpoints import serve
 from build_capture import bee_events, file
@@ -47,19 +47,26 @@ def editor_command(c):
 
 def budget():
     subprocess.run([sys.executable, '-B', str(HERE.parent / 'Maintenance/space_policy.py'), 'plan',
-                    str(POOL), '--peak-mib', '24576', '--growth-mib', '14336'], check=True)
+                    str(POOL), '--peak-mib', '24576', '--growth-mib', '6144'], check=True)
 
 
-def trial(snapshot, root):
+def check_role(role, config):
+    require(role in ROLES, 'Unknown terminal role')
+    cpp, enabled = ROLES[role]
+    require(config['cppConfiguration'] == cpp and config['featureEnabled'] is enabled and
+            config['diagnosticsLevel'] == (2 if enabled else 0), 'Wrong build scope')
+
+
+def trial(snapshot, root, role=ROLE):
+    require(role in ROLES, 'Unknown terminal role')
     require(root.parent == POOL and not root.exists() and root.resolve() == root, 'Unused task root required')
     require(UNITY.is_file() and UNITY.resolve() == UNITY, 'Pinned Editor missing')
     budget()
-    prepared = stage(snapshot, root, ROLE)
-    c = Capture(root, ROLE, sha(prepared))
+    prepared = stage(snapshot, root, role)
+    c = Capture(root, role, sha(prepared))
     config = read(c.build / 'config.json')
-    require(config['outputPath'] == str(c.app) and config['receiptPath'] == str(c.build / 'build-receipt.json')
-            and config['cppConfiguration'] == 'Release' and config['featureEnabled'] is True
-            and config['diagnosticsLevel'] == 2, 'Wrong build scope')
+    require(config['outputPath'] == str(c.app) and config['receiptPath'] == str(c.build / 'build-receipt.json'), 'Wrong build destination')
+    check_role(role, config)
     require(inventory(c.project) == read(prepared)['projectFiles'], 'Staged project changed')
     builder = (c.project / 'Assets/Editor/R03Build.cs').read_text()
     require(builder.count('BuildPipeline.BuildPlayer(') == 1 and 'AutoRunPlayer' not in builder and
@@ -67,7 +74,7 @@ def trial(snapshot, root):
     budget()
     paths = {'output': root, 'temporary': Path('/private/tmp'), 'workspace': HERE.parents[3]}
     space = storage.StorageSession(root / 'storage', paths)
-    result = dict(role=ROLE, editor='NotStarted', collector='NotStarted', buildAccepted=False,
+    result = dict(role=role, editor='NotStarted', collector='NotStarted', buildAccepted=False,
                   runtimeAcceptance=False, preparedSha256=sha(prepared), editorSha256=sha(UNITY))
     stopped = threading.Event()
     batch = Release(root)
@@ -133,10 +140,14 @@ def recheck(root):
         require(path.is_relative_to(root) and sha(path) == expected, 'Changed artifact: ' + name)
     prepared = read(root / 'prepared.json')
     require(sha(root / 'prepared.json') == result['preparedSha256'], 'Changed preparation')
-    project = root / 'projects' / ROLE
-    build = root / 'builds' / ROLE
+    role = result['role']
+    require(role in ROLES and prepared['role']['id'] == role, 'Unexpected role')
+    project = root / 'projects' / role
+    build = root / 'builds' / role
     config = read(build / 'config.json')
     receipt = read(build / 'build-receipt.json')
+    check_role(role, config)
+    check_role(role, receipt)
     require(sha(build / 'config.json') == prepared['configSha256'] and
             config['projectPath'] == str(project) and receipt['result'] == 'Passed' and
             receipt['sourceManifestSha256'] == config['sourceManifestSha256'] == sha(file(project / 'source-inputs.json'))
@@ -146,7 +157,7 @@ def recheck(root):
     for i, path in enumerate(sorted((root / 'capture').glob('*.json')), 1):
         row = read(path)
         require(path.name == f'{i:06d}.json' and row['previousSha256'] == previous and
-                row['binding'] == dict(role=ROLE, root=str(root), preparedSha256=result['preparedSha256']),
+                row['binding'] == dict(role=role, root=str(root), preparedSha256=result['preparedSha256']),
                 'Changed journal')
         previous = sha(path)
         if row['event'] in ('installed', 'generated', 'beeBefore'):
@@ -183,13 +194,16 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--workspace', type=Path)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--role', choices=ROLES)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--execute-build-only', action='store_true')
     mode.add_argument('--recheck', action='store_true')
     args = parser.parse_args()
     if args.recheck:
+        if args.role:
+            parser.error('Recheck derives role from trial')
         print(json.dumps(recheck(args.output), indent=2))
     elif args.workspace is None:
         parser.error('--workspace is required for a new build')
     else:
-        trial(args.workspace, args.output)
+        trial(args.workspace, args.output, args.role or ROLE)

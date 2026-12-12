@@ -38,3 +38,19 @@ class TrialTests(unittest.TestCase):
     def test_foreign_root(self):
         with self.assertRaises(ContractError):
             trial.trial(None, Path('/wrong'))
+
+    def test_matrix_and_role_substitution(self):
+        for name, (cpp, enabled) in trial.ROLES.items():
+            config = dict(cppConfiguration=cpp, featureEnabled=enabled, diagnosticsLevel=2 if enabled else 0)
+            trial.check_role(name, config)
+            for other in set(trial.ROLES) - {name}:
+                with self.assertRaises(ContractError):
+                    trial.check_role(other, config)
+            with self.assertRaises(ContractError):
+                trial.check_role(name, dict(config, diagnosticsLevel=1))
+
+    def test_unknown_role_before_staging(self):
+        with patch.object(trial, 'stage') as stage:
+            with self.assertRaises(ContractError):
+                trial.trial(None, Path('/unused'), 'reference-release')
+            stage.assert_not_called()
