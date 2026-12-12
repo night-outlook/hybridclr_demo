@@ -1,6 +1,6 @@
 # M07R / R03 · Mac local handoff · 2026-12-12
 
-**[Local Validation request](../Handoff/WEB_TO_LOCAL.md)** · Web Primary resumed from [the migration checkpoint](../Handoff/R03-MIGRATION.md). [Source a7adda91](stages/R03-H2-evidence.md#retained-method-and-inventory-validation-request) passed 121 focused tests in both Python modes. Original graph replay and eight fresh Mac Player observations are pending.
+**[Local Validation request](../Handoff/WEB_TO_LOCAL.md)** · [Mac results](https://github.com/night-outlook/hybridclr_demo/blob/0f2369c398bcb6b5ecb2ae6bf296c69ebb9fd4b6/Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md) matched 14 graph observations and all eight H/B processes. PI completed routine review. [Dispatch source f5dbec97](stages/R03-H2-evidence.md#dispatch-and-exception-validation) passed 138 focused tests in both Python modes. Next on the Mac is one supervised diagnostic build for six fresh processes J00–J05.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 

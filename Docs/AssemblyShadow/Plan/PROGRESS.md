@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[Local Validation request](../Handoff/WEB_TO_LOCAL.md)** · Web Primary resumed from [the migration checkpoint](../Handoff/R03-MIGRATION.md). [Source a7adda91](stages/R03-H2-evidence.md#retained-method-and-inventory-validation-request) passed 121 focused tests in both Python modes. Original graph replay and eight fresh Mac Player observations are pending.
+**[Local Validation request](../Handoff/WEB_TO_LOCAL.md)** · [Mac results](https://github.com/night-outlook/hybridclr_demo/blob/0f2369c398bcb6b5ecb2ae6bf296c69ebb9fd4b6/Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md) matched 14 graph observations and all eight H/B processes. PI completed routine review. [Dispatch source f5dbec97](stages/R03-H2-evidence.md#dispatch-and-exception-validation) passed 138 focused tests in both Python modes. Next on the Mac is one supervised diagnostic build for six fresh processes J00–J05.
 
 **12 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · Mac LV replays nine graph controls and five resource patches, then builds the retained-method and boundary packages separately. Web PI checks the returned action records, five handle cases and three class inventories. No critical design decision is pending.
+**Next** · LV verifies the retained Release ON generation and runs the dispatch matrix. PI will check the original matrix digest, case results, recovery and reported action and process joins. Escalate a critical change or design decision to IR.
 
 ## What blocks H2
 
@@ -26,7 +26,7 @@
 ## Next checkpoints
 
 1. **LV** rechecks the [space budget](STORAGE_POLICY.md) under lock before each build. **PI** reconciles compiler, linker, signing and live process observations by role.
-2. **PI** reviews routine results and prepares missing constructed generic, interface, stale delegate, stack and remaining runtime controls. Escalate critical changes and decisions to IR.
+2. **PI** checks the generic, interface, delegate and exception evidence against the scoped expectations. Keep surviving stale delegates, logical signature coverage and unresolved runtime cases distinct.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
 ## Evidence so far
