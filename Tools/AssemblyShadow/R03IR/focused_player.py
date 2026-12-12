@@ -1,0 +1,118 @@
+"""Current candidate R03 matrix on fresh supervised packages, one process per case."""
+import argparse
+from contextlib import ExitStack
+from pathlib import Path
+import subprocess
+import sys
+import uuid
+
+from release_player import (POOL, HERE, file, sha, read, save, sync, supervised, binding,
+                            closed_outputs, launch, require)
+from batch_contract import verify_raw
+from ir_original_fixtures import validate_inventory
+
+INVENTORY = 'bcb4fba174fdcf1368a66357d1220b83e8bcc7ba0825431be704bafd4b57071b'
+ROLES = {'candidate-release': 10, 'candidate-debug': 3, 'candidate-off': 1}
+
+
+def cases(role, controls=False):
+    require(role in ROLES, 'Candidate package required')
+    rows = [r for r in read(HERE.parent/'R03/player-cases.json')['cases'] if r['role'] == role]
+    require(len(rows) == ROLES[role] == len({r['id'] for r in rows}), 'Changed matrix')
+    if controls:
+        require(role == 'candidate-release', 'Natural producer controls require Release ON')
+        names = ['C03-moved-slot', 'C04-old-AOT-guard', 'C05-direction-reversal', 'C07-private-primitive-append']
+        by_name = {r['id']: r for r in rows}
+        rows = [dict(by_name[n], id='PC-' + n, producerControl=True) for n in names]
+    return rows
+
+
+def request_for(case, fixtures):
+    index = file(fixtures/'inventory.json')
+    require(sha(index) == INVENTORY, 'Wrong S inventory')
+    rows = validate_inventory(read(index))
+    dlls = []
+    for name in case['dlls']:
+        row = rows[name]
+        path = file(fixtures/name)
+        require(sha(path) == row['sha256'], 'Fixture changed')
+        dlls.append(dict(name=row['assembly'], path=str(path), sha256=row['sha256']))
+    return dict(schemaVersion=1, runId=uuid.uuid4().hex, caseId=case['id'],
+                baselineId='R03-Isolated-' + case['role'], candidates=['A','B','Layout','Methods','R03Contract'],
+                stable=['mscorlib'], roots=[d['name'] for d in dlls], dlls=dlls, invokeAssembly=case['invoke'],
+                **{k: case.get(k, False) for k in ('observeMethod','oldExecutionGuard','noPatch','producerControl')})
+
+
+def observe(root, case, control, digest):
+    root.mkdir(mode=0o700)
+    verdict = dict(result='Incomplete', case=case['id'], role=case['role'], runtimeAcceptance=False)
+    try:
+        before = supervised(control, digest, case['role'])
+        seal = control/'supervised.json'
+        trial = Path(read(seal)['trial'])
+        require(trial.parent == POOL and sha(file(trial/'trial.json')) == before['trial'], 'Wrong trial')
+        request = request_for(case, trial/'host/player-fixtures')
+        req, raw, log = root/'request.json', root/'raw.json', root/'Player.log'
+        save(req, request)
+        req.chmod(0o400)
+        app = control/'R03Isolated.app'
+        images = [app/'Contents'/s for s in ('MacOS/R03Isolated','Frameworks/UnityPlayer.dylib',
+                                             'Frameworks/GameAssembly.dylib')]
+        argv = [str(images[0]), '-batchmode', '-nographics', '-r03Request', str(req), '-r03Output',
+                str(raw), '-r03RunId', request['runId'], '-logFile', str(log)]
+        with ExitStack() as stack:
+            pins = {str(p): before['files'][str(p.relative_to(app))] for p in images}
+            pins.update({d['path']: d['sha256'] for d in request['dlls']})
+            pins.update({str(seal): digest, str(req): sha(req)})
+            streams = {p: stack.enter_context(file(p).open('rb')) for p in pins}
+            held = {p: binding(f) for p, f in streams.items()}
+            require(read(req) == request and all(held[p]['sha256'] == h for p,h in pins.items()),
+                    'Unbound launch input')
+            save(root/'inputs.json', held)
+            require({p.name for p in root.iterdir()} == {'inputs.json','request.json'}, 'Stale case')
+            exit_record = launch(root, argv, {str(p): held[str(p)] for p in images})
+            require(held == {p: binding(f) for p, f in streams.items()}, 'Changed launch input')
+        hashes = closed_outputs(root)
+        require(hashes[req.name] == pins[str(req)] and file(log).stat().st_size, 'Request or log mismatch')
+        result = verify_raw(request, read(raw), case, hashes[req.name], exit_record['pid'])
+        require(supervised(control, digest, case['role']) == before and closed_outputs(root) == hashes,
+                'Changed package or output')
+        verdict.update(result='Observed', pid=exit_record['pid'], hashes=hashes, semantic=result,
+                       receipt=digest, runId=request['runId'])
+    except BaseException as exc:
+        verdict['error'] = repr(exc)
+        raise
+    finally:
+        save(root/'diagnostic.json', verdict)
+    require(read(root/'diagnostic.json') == verdict, 'Receipt readback mismatch')
+    return verdict
+
+
+def run(root, control, digest, role, controls=False):
+    require(root.parent == POOL and root.resolve() == root and not root.exists() and
+            sys.platform == 'darwin', 'New Darwin task required')
+    rows = cases(role, controls)
+    root.mkdir(mode=0o700)
+    sync(root.parent)
+    outcomes = []
+    for case in rows:
+        subprocess.run([sys.executable, '-B', str(HERE.parent/'Maintenance/space_policy.py'), 'plan',
+                        str(POOL), '--peak-mib', '1024', '--growth-mib', '512'], check=True)
+        result = observe(root/case['id'], case, control, digest)
+        outcomes.append(result)
+        sync(root)
+    if controls:
+        require(sum(r['semantic']['warmWindow']['identifiedLoopAdmissions'] for r in outcomes) > 0,
+                'No natural producer coverage')
+    save(root/'matrix.json', dict(cases=outcomes, role=role, runtimeAcceptance=False))
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--control', type=Path, required=True)
+    parser.add_argument('--sha256', required=True)
+    parser.add_argument('--role', choices=ROLES, required=True)
+    parser.add_argument('--producer-controls', action='store_true')
+    args = parser.parse_args()
+    run(args.output, args.control, args.sha256, args.role, args.producer_controls)

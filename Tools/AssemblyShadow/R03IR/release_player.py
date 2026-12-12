@@ -289,6 +289,9 @@ def run(root, stimuli, control=None):
     else:
         require(control[2] in CONTROLS and stimuli == list(CONTROLS[control[2]]), 'Wrong control sequence')
     require(sys.platform == 'darwin', 'Darwin observations required')
+    if control and control[2] == 'candidate-variants':
+        for name in VARIANTS:
+            target(name)
     root.mkdir(mode=0o700)
     sync(root.parent)
     for stimulus in stimuli:

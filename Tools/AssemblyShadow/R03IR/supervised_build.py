@@ -17,6 +17,8 @@ TRACE_SHA = 'd3c0d0f9c890b500e6a7b6d2ef8c3322d6185c4a59782b68f836974ca058e7de'
 
 
 PINS = {
+    'candidate-variants': ('0fbe067c67e766f43fec0f30f71435b175c748e84525c48d8c837b6f4b5bc8e8',
+                           'def4c9557fb63762565236d96ccfea039d82c7c07ccd7267aa44b1850838b520'),
     'candidate-release': ('b67fdb12b043dde1386b0bfae098e07ffeaf3ddc38067c7a25197f9e8d1a5502',
                           '4bef7db1aef6641ce86646153e6eb65f731e2d61e48586a585854dbb489cea1f'),
     'candidate-debug': ('b2f08ed53218cde622cf110dee5a5ee984dbb0f8ade111fed7ad2b1ae063008e',
