@@ -38,6 +38,10 @@ PINS = {
 }
 
 
+for roster in (TAIL_INPUTS, PINS):
+    roster['candidate-boundary'] = roster['candidate-tailrelease']
+
+
 def invoke(root, name, args, cwd):
     env = {k: os.environ[k] for k in ('HOME', 'TMPDIR', 'USER', 'LANG') if k in os.environ}
     env['PATH'] = '/usr/bin:/bin:/usr/sbin:/sbin'
@@ -70,7 +74,7 @@ def trace_files(lines):
 
 
 def native(root, project, nodes, role):
-    plan, sources = {}, set()
+    plan, sources, derived = {}, set(), {}
     for i, node in enumerate(nodes):
         kind = bee_events.KINDS.get(node['Annotation'].split()[0])
         if not kind:
@@ -90,7 +94,14 @@ def native(root, project, nodes, role):
                          ('0' if role == 'candidate-off' else '2')) in args
                     and '-DHYBRIDCLR_R03_RUNTIME_PROBE=1' in args, 'Wrong native controls')
             sources.update(paths)
+            if role == 'candidate-boundary' and i in (276, 279):
+                from publication_boundary import derive
+                args, paths, derived[str(i)] = derive(root, project, i, args, paths)
+                sources.update(paths)
         plan[i] = kind, args, rel, paths
+    if role == 'candidate-boundary':
+        require(set(derived) == {'276', '279'}, 'Missing boundary translation units')
+        write(root/'derivation.json', derived)
     (link_id,) = [i for i in plan if plan[i][0] == 'link']
     _, link, image, _ = plan[link_id]
     sdk = Path(compiler.option(link, '-isysroot'))
@@ -242,7 +253,7 @@ def build(root, trial, digest, role):
             'Unpinned generation')
     report = read(trial/'trial.json')
     generation_role = {'candidate-variants': 'candidate-release', 'candidate-tailrelease': 'candidate-release',
-                       'candidate-taildebug': 'candidate-debug'}.get(role, role)
+                       'candidate-boundary': 'candidate-release', 'candidate-taildebug': 'candidate-debug'}.get(role, role)
     require(read(trial/'prepared.json').get('focused', False) is (role in TAIL_INPUTS), 'Wrong focused mode')
     if role in TAIL_INPUTS:
         require((sha(file(trial/'prepared.json')), sha(file(trial/'focused.cpp'))) == TAIL_INPUTS[role],
@@ -280,7 +291,7 @@ def build(root, trial, digest, role):
     inputs = snapshot([path, graph['PayloadsFile'], old.parent/'build-receipt.json',
                        '/usr/bin/codesign', *[links/p['path'] for p in receipt['linkedDlls']]])
     write(root/'generation.json', dict(inputs=inputs, trial=str(trial), trialSha256=digest, role=role))
-    link = native(root, project, graph['Nodes'], generation_role)
+    link = native(root, project, graph['Nodes'], role if role == 'candidate-boundary' else generation_role)
     bundle = package(root, project, old, graph, link)
     require(snapshot(inputs) == inputs and recheck(trial) == baseline, 'Generation drift')
     records = {p.name: sha(file(p)) for p in root.iterdir() if p.is_file()}
@@ -297,5 +308,5 @@ if __name__ == '__main__':
     parser.add_argument('--role', required=True, choices=PINS)
     args = parser.parse_args()
     subprocess.run([sys.executable, '-B', str(HERE.parent/'Maintenance/space_policy.py'), 'plan',
-                    str(POOL), '--peak-mib', '6144', '--growth-mib', '2048'], check=True)
+                    str(POOL), '--peak-mib', '6144', '--growth-mib', '1024' if args.role == 'candidate-boundary' else '2048'], check=True)
     build(args.output, args.trial, args.sha256, args.role)

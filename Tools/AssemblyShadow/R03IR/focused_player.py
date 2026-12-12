@@ -10,6 +10,7 @@ from release_player import (POOL, HERE, file, sha, read, save, sync, supervised,
                             closed_outputs, launch, require)
 from batch_contract import verify_raw
 from focused_tail import project_tail
+import publication_boundary as boundary
 from ir_original_fixtures import validate_inventory
 
 INVENTORY = 'bcb4fba174fdcf1368a66357d1220b83e8bcc7ba0825431be704bafd4b57071b'
@@ -17,6 +18,10 @@ ROLES = {'candidate-release': 10, 'candidate-debug': 3, 'candidate-off': 1}
 
 
 def cases(role, controls=False):
+    if role == boundary.ROLE:
+        require(not controls, 'No producer control on instrumented package')
+        template, = [r for r in cases('candidate-release') if r['id'] == 'C03-moved-slot']
+        return [dict(template, id=label, boundary=True) for label in boundary.CASES]
     require(role in ROLES, 'Candidate package required')
     rows = [r for r in read(HERE.parent/'R03/player-cases.json')['cases'] if r['role'] == role]
     require(len(rows) == ROLES[role] == len({r['id'] for r in rows}), 'Changed matrix')
@@ -45,6 +50,8 @@ def request_for(case, fixtures):
 
 
 def tail_mode(case):
+    if case.get('boundary'):
+        return 'reject'
     if case['outcome'] == 'admission-reject':
         return 'reject'
     if case.get('oldExecutionGuard'):
@@ -61,6 +68,8 @@ def observe(root, case, control, digest):
         role = {'candidate-release': 'candidate-tailrelease', 'candidate-debug': 'candidate-taildebug',
                 'candidate-off': 'candidate-off'}[case['role']]
         mode = tail_mode(case)
+        if case.get('boundary'):
+            role = boundary.ROLE
         verdict.update(profile=role, nativeTail=mode)
         before = supervised(control, digest, role)
         seal = control/'supervised.json'
@@ -92,9 +101,12 @@ def observe(root, case, control, digest):
         hashes = closed_outputs(root)
         require(hashes[req.name] == pins[str(req)] and file(log).stat().st_size, 'Request or log mismatch')
         data = read(raw)
-        if mode:
-            data = project_tail(data, case, exit_record['pid'])
-        result = verify_raw(request, data, case, hashes[req.name], exit_record['pid'])
+        if case.get('boundary'):
+            result = boundary.verify(request, data, hashes[req.name], exit_record['pid'])
+        else:
+            if mode:
+                data = project_tail(data, case, exit_record['pid'])
+            result = verify_raw(request, data, case, hashes[req.name], exit_record['pid'])
         require(supervised(control, digest, role) == before and closed_outputs(root) == hashes,
                 'Changed package or output')
         verdict.update(result='Observed', pid=exit_record['pid'], hashes=hashes, semantic=result,
@@ -132,7 +144,7 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--control', type=Path, required=True)
     parser.add_argument('--sha256', required=True)
-    parser.add_argument('--role', choices=ROLES, required=True)
+    parser.add_argument('--role', choices=[*ROLES, boundary.ROLE], required=True)
     parser.add_argument('--producer-controls', action='store_true')
     args = parser.parse_args()
     run(args.output, args.control, args.sha256, args.role, args.producer_controls)

@@ -3,6 +3,7 @@ import argparse
 from pathlib import Path
 from focused_player import (POOL, cases, tail_mode, request_for, project_tail, verify_raw,
                             read, sha, file, require, supervised)
+import publication_boundary as boundary
 from release_player import same_birth, check_exit, binding
 
 
@@ -41,7 +42,7 @@ def replay(root, matrix_sha, control, package_sha, role, producer=False):
     require(root.parent == POOL and sha(index) == matrix_sha, 'Wrong matrix')
     matrix = read(index)
     profile = {'candidate-release':'candidate-tailrelease', 'candidate-debug':'candidate-taildebug',
-               'candidate-off':'candidate-off'}[role]
+               'candidate-off':'candidate-off', boundary.ROLE:boundary.ROLE}[role]
     package = supervised(control, package_sha, profile)
     trial = Path(read(control/'supervised.json')['trial'])
     require(trial.parent == POOL and sha(file(trial/'trial.json')) == package['trial'], 'Generation changed')
@@ -66,10 +67,13 @@ def replay(root, matrix_sha, control, package_sha, role, producer=False):
         require(last < end['startNs'] and end['pid'] == verdict['pid'], 'Overlap or PID mismatch')
         last = end['waitedNs']
         raw = read(path/'raw.json')
-        if tail_mode(case):
-            raw = project_tail(raw, case, end['pid'])
-        require(verify_raw(req, raw, case, hashes['request.json'], end['pid']) == verdict['semantic'],
-                'Changed semantic result')
+        if case.get('boundary'):
+            result = boundary.verify(req, raw, hashes['request.json'], end['pid'])
+        else:
+            if tail_mode(case):
+                raw = project_tail(raw, case, end['pid'])
+            result = verify_raw(req, raw, case, hashes['request.json'], end['pid'])
+        require(result == verdict['semantic'], 'Changed semantic result')
     if producer:
         require(sum(v['semantic']['warmWindow']['identifiedLoopAdmissions'] for v in matrix['cases']) > 0,
                 'Missing producer')
