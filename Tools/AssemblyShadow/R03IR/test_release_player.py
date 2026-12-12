@@ -78,3 +78,27 @@ class ObserverTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 rp.run(self.root/'attempt', list(rp.CASES))
             case.assert_called_once()
+
+    def test_expired_during_launch_sync(self):
+        with patch.object(rp.time, 'monotonic_ns', return_value=0), patch.object(rp.time, 'monotonic', return_value=180), patch.object(rp.subprocess, 'Popen') as start:
+            with self.assertRaisesRegex(ContractError, 'Launch expired'):
+                rp.launch(self.root, ['unused'], self.images)
+            start.assert_not_called()
+
+    def test_late_observation(self):
+        birth = dict(source='DarwinProcBsdInfo', birth=[1, 2], pid=32, parent=os.getpid(), uid=os.getuid(),
+                     group=32, zombie=False, exiting=False)
+        with patch.object(rp, 'kernel_identity', return_value=birth), \
+             patch.object(rp.time, 'monotonic', side_effect=[9, 9.5, 10]), \
+             patch.object(rp.subprocess, 'run', return_value=Mock(stdout=self.rows, returncode=0)) as sample:
+            with self.assertRaisesRegex(ContractError, 'Late mapping sample'):
+                rp.witness(Mock(pid=32), self.images, 10)
+            self.assertEqual(sample.call_args.kwargs['timeout'], .5)
+
+    def test_failed_directory_sync_stops_sequence(self):
+        with patch.object(rp, 'POOL', self.root), patch.object(rp.sys, 'platform', 'darwin'), \
+             patch.object(rp.subprocess, 'run'), patch.object(rp, 'run_case') as case, \
+             patch.object(rp, 'sync', side_effect=[None, OSError]):
+            with self.assertRaises(OSError):
+                rp.run(self.root/'attempt', list(rp.CASES))
+            case.assert_called_once()

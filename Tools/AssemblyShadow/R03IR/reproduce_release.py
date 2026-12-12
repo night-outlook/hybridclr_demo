@@ -145,9 +145,73 @@ def replay(root, *, reproduce_clock=False):
             manifest['signed'] == GAME_SHA, 'Native replay differs, retain diagnostics')
 
 
+def relink(root, replay_root):
+    """Keep the original object paths and mtimes for Mach-O debug records.
+
+    Every retained link input must first match its independently recompiled
+    counterpart. Never replace an original object, library, or signature.
+    """
+    require(root.parent == POOL and root.resolve() == root and not root.exists(), 'Fresh output required')
+    require(replay_root.parent == POOL and replay_root.resolve(strict=True) == replay_root,
+            'Canonical replay required')
+    original()
+    nodes = read(GRAPH)['Nodes']
+    args = compiler.split(nodes[458]['Action'])
+    output = compiler.option(args, '-o')
+    require(args[0] == CLANG and output == nodes[458]['Outputs'][0], 'Unexpected linker')
+    require(sha(file(replay_root / 'before.json')) == '205b4ed5fbd0adfe4fb02427892cc47524d14eeb68ef1a45963d9a91815fd362' and
+            sha(file(replay_root / 'objects.json')) == '7e7e88c1edad2b2afca262b13793317f8a17f07b649a21e6cb18cb9117b2469c',
+            'Wrong controlled replay inventory')
+    rows = read(replay_root / 'objects.json')
+    pairs = {r['path']: r for r in rows if r['kind'] == 'compile'}
+    objects = [s for s in args if s.endswith('.o')]
+    require(len(pairs) == len(objects) == 283 and set(objects) == pairs.keys(), 'Incomplete object set')
+    def inputs():
+        observed = {}
+        for name in objects:
+            row = pairs[name]
+            current = identity(file(PROJECT / name))
+            require(current['sha256'] == row['original'] == row['replay'] ==
+                    sha(file(replay_root / name)), 'Unreproduced object ' + name)
+            current['mtimeNs'] = (PROJECT / name).stat().st_mtime_ns
+            observed[name] = current
+        for name, info in read(replay_root / 'before.json').items():
+            if name.endswith(('.a', '.tbd', '/ld', '/clang++', '/codesign', '/SDKSettings.json')):
+                require(identity(name) == info, 'Tool or library drift')
+                observed[name] = info
+        return observed
+    before = inputs()
+    root.mkdir(mode=0o700)
+    write(root / 'link-inputs.json', before)
+    dest = root / 'GameAssembly.dylib'
+    args[args.index('-o') + 1] = str(dest)
+    args += ['-install_name', output, '-Wl,-map,' + str(root/'link.map') + ',-t']
+    invoke(root, 'link', args, PROJECT)
+    linked = sha(file(dest))
+    require(inputs() == before, 'Link input changed')
+    # Keep the unsigned-by-Unity stage for a separate byte comparison.
+    signed = root / 'signed/GameAssembly.dylib'
+    signed.parent.mkdir()
+    shutil.copyfile(dest, signed)
+    invoke(root, 'sign', ['/usr/bin/codesign', '--force', '--sign', '-', '--pagesize', '4096', str(signed)], root)
+    invoke(root, 'verify', ['/usr/bin/codesign', '--verify', '--strict', str(signed)], root)
+    report = dict(linked=linked, originalLinked=sha(file(PROJECT/output)), signed=sha(signed),
+                  originalSigned=GAME_SHA, replayRoot=str(replay_root), objectsMatched=len(pairs),
+                  linkMap=sha(root/'link.map'), trace=sha(root/'link.log'), buildAccepted=False,
+                  runtimeAcceptance=False)
+    write(root/'comparison.json', report)
+    print(json.dumps(report, indent=2))
+    require(linked == report['originalLinked'] and report['signed'] == GAME_SHA, 'Image comparison differs')
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--reproduce-clock', action='store_true')
+    parser.add_argument('--relink-matched', type=Path)
     args = parser.parse_args()
-    replay(args.output, reproduce_clock=args.reproduce_clock)
+    if args.relink_matched:
+        require(not args.reproduce_clock, 'Clock control only applies to compilation')
+        relink(args.output, args.relink_matched)
+    else:
+        replay(args.output, reproduce_clock=args.reproduce_clock)

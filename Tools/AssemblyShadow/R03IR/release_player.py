@@ -100,13 +100,16 @@ def witness(proc, images, deadline):
         before = kernel_identity(pid)
         live(before, pid)
         require(same_birth(first, before), 'Changed birth')
+        remaining = deadline - time.monotonic()
+        require(remaining > 0, "Observation expired")
         sample = subprocess.run(['/usr/sbin/lsof', '-nP', '-a', '-p', str(pid), '-d', 'txt', '-FpfiDn'],
-                                capture_output=True, text=True, timeout=3)
+                                capture_output=True, text=True, timeout=min(3, remaining))
         after = kernel_identity(pid)
         live(after, pid)
         require(same_birth(before, after) and sample.returncode == 0, 'Incomplete mapping sample')
         matches = mapped(sample.stdout, pid, images)
         if matches.keys() == images.keys():
+            require(time.monotonic() < deadline, "Late mapping sample")
             return dict(before=before, after=after, mappings=matches, observedNs=time.monotonic_ns())
         time.sleep(.01)
     raise RuntimeError('No complete live image observation')
@@ -125,6 +128,7 @@ def launch(root, argv, images):
                   deadlineNs=start+180_000_000_000, runtimeAcceptance=False)
     save(root / 'launch.json', result)
     with (root / 'stdout.log').open('xb') as stdout, (root / 'stderr.log').open('xb') as stderr:
+        require(time.monotonic() < deadline, "Launch expired")
         proc = subprocess.Popen(argv, env=env, cwd=root, start_new_session=True, stdin=subprocess.DEVNULL,
                                 stdout=stdout, stderr=stderr, close_fds=True)
         result['pid'] = proc.pid
