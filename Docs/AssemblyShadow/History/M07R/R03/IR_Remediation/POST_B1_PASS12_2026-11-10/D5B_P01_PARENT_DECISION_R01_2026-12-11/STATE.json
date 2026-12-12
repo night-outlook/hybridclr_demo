@@ -1,0 +1,1198 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-PARENT-DECISION-R01",
+  "date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "baseCommit": "ddc45967f979e5e2e7b5014d8f0aeb67188d059f",
+  "baseTree": "f22f4b833bad5778082cfe8230046660509a1382",
+  "sourceCommit": "c244edb68477973bba2ba07bfebb0750cc7f5591",
+  "sourceTree": "db1cab9399179d0894da0242b7fb1df999bd8474",
+  "kind": "ParentDecision",
+  "binding": {
+    "previousState": "NotBound_AwaitingStage1Evidence",
+    "currentState": "BindingBlocked",
+    "candidateBound": false,
+    "actualRuntimeAdmission": "NotEstablished",
+    "actualCallerQualification": "NotEstablished",
+    "readerScopeDecision": "NotReady",
+    "readerInvocationAuthorized": false
+  },
+  "providerAdapter": "Unavailable",
+  "acceptedReader": {
+    "version": "1.0.3",
+    "requestId": "D5B-P01-RECONCILIATION-READER-R05",
+    "sourceCommit": "a9e0901e4675157a6bb5e19668aff215a9b8f31b",
+    "sourceTree": "a02649b158112e78877a3b04849df0e6757ece5a",
+    "independentVerdictCommit": "b03c3bad8f87c864298b6593f036578da3ed36e7",
+    "verdict": "PassPreservedRecordReaderSourceOnly",
+    "INV05": "Closed_SourceOnly",
+    "OUT01": "Closed_PreservedWithinExistingFiniteBoundary",
+    "sourcePath": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/p01_reconcile_v1.py",
+    "sourcePin": {
+      "bytes": 156028,
+      "sha256": "921d61a49f3a9636d0d46e70760e0e130b865982a399401aa009620778f30ba8",
+      "gitBlob": "fd28e4eacd3aa8548786c9594b7b34e2bb729265"
+    },
+    "launchPath": "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/LAUNCH_SPEC.json",
+    "launchPin": {
+      "bytes": 54191,
+      "sha256": "fa57315150a7165b79d3773df0f16ec3c0b73d12c6887ec3b9e5a8be0a55e076",
+      "gitBlob": "c7b576d78162ac99b6f5e8d4da4fbe5984afca68"
+    },
+    "literalArgumentPin": {
+      "bytes": 51953,
+      "sha256": "bc3aae9dd09389f7eb3a151a98c7903dce9d4076ffd15eb19aaed18912bf3ddc",
+      "gitBlob": "514be1301e5dcd8bee5401401ff78fcdf795e466"
+    },
+    "canonicalArgvPin": {
+      "bytes": 52168,
+      "sha256": "7250ef9c11a1afe36042e5f474d757fba9a14565c8e109838571ecc49e69bde2",
+      "gitBlob": "f57572723bdf0dfbb53f1432cd3f2e1c01ee3790"
+    },
+    "canonicalArgvEncoding": "JSON ensure_ascii=true sort_keys=true separators=(comma,colon) followed by LF; UTF-8/ASCII",
+    "argumentCount": 7,
+    "prefixArguments": [
+      "/usr/bin/python3",
+      "-I",
+      "-S",
+      "-B",
+      "-c"
+    ],
+    "finalArgument": "--anchors-stdin",
+    "literalArgumentSource": "Unchanged launchPath argv[5]; never reconstruct as a shell command",
+    "environment": {
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/usr/bin:/bin:/usr/sbin:/sbin"
+    },
+    "cwd": "/",
+    "sourceEffects": {
+      "applicationWrites": 0,
+      "captureReplay": false,
+      "childProcesses": 0,
+      "deploymentChanges": false,
+      "network": false,
+      "newPythonProcess": 1,
+      "optionalSelfcheckRead": false,
+      "repositorySync": false
+    }
+  },
+  "acceptedDesign": {
+    "publication": "9ec18ac9503249047291d1e5248dc9d94769aaa7",
+    "independentVerdictCommit": "b27158cc414092432cca149c06ea98c8178da33c",
+    "verdict": "PassRuntimeCallerQualificationDesignOnly",
+    "materialMethodCorrectionsRequired": false
+  },
+  "acceptedRuntimePlanValidator": {
+    "requestId": "D5B-P01-RUNTIME-PLAN-VALIDATOR-R01",
+    "verdict": "PassRuntimePlanValidatorSourceOnly",
+    "independentPublication": "49f277a318521cc6d6d403f7fce2ade3c959b961",
+    "reviewedSource": "b9296a3866ab42afdde55047d1f64278866dc161",
+    "reviewedSourceTree": "2dabc16de58a756d0fb56c56d220a8813b31af3d",
+    "materialFindings": [],
+    "sourceCorrectionRequired": false,
+    "sourcePins": [
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1/runtime_plan_v1.py",
+        "bytes": 23528,
+        "sha256": "7debe43437098df97fb9b4bee5f8d7cad136090bae34931e1e2ade02dd0ce0b5",
+        "gitBlob": "bad94c52144ca0f1cbbc04966141ae56488d0c08"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1/test_runtime_plan_v1.py",
+        "bytes": 72962,
+        "sha256": "c3e6d5c207f17eee320cdf92983f3c82f154231f1ee67491a286664cc6618775",
+        "gitBlob": "6f7aaaeed4eea587f07e70137a3b4412bb58909c"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08/DESIGN.md",
+        "bytes": 17379,
+        "sha256": "0fa6564602cb9f9125a0feb2f7b3f79a788048e2330e52b4ae965d327e70f3a6",
+        "gitBlob": "a616f1b3694492a42037e48715c20b4c6e407b75"
+      }
+    ],
+    "reportedIndependentTestMethods": 101,
+    "distinctNormalizedMethodBodies": 100,
+    "reportedIndependentResult": "Passed_NormalExit0_NoFailuresErrorsSkips",
+    "evidenceUse": "RetainedIndependentSourceHostEvidence_NotRerunByThisContinuation",
+    "actualQualificationRowsClosed": 0
+  },
+  "acceptedInvocationDataValidator": {
+    "requestId": "D5B-P01-INVOCATION-DATA-VALIDATOR-R01",
+    "verdict": "PassInvocationDataValidatorSourceOnly",
+    "independentPublication": "92f05cfa29160a15ccd1d4288824e48cfa7a7238",
+    "reviewedSource": "8894cb8c464bc8629671d227c789f9fd0d227460",
+    "reviewedSourceTree": "dec82eb2e8ed5c48edf8fc76fa3ce8c40a0a1bc4",
+    "materialFindings": [],
+    "requiredSourceCorrections": [],
+    "sourcePins": [
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/P01InvocationDataV1/invocation_data_v1.py",
+        "bytes": 13153,
+        "sha256": "3b7801e6409e86969f5b31048889ff75d76fd6b738cdcb892cea9432a460d8e9",
+        "gitBlob": "28d27843da31b7e1ab64768ca6de30a678583cd6"
+      },
+      {
+        "path": "Tools/AssemblyShadow/R03IR/D5Local/P01InvocationDataV1/test_invocation_data_v1.py",
+        "bytes": 46960,
+        "sha256": "c7ac8cc32de41dd37b75a9f43d3d33be379356b1e9e64747d82103b0c53eb145",
+        "gitBlob": "ecdbce6d6ab28ce470a798ebeacd00a2fbc1e36e"
+      },
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_INVOCATION_DATA_VALIDATOR_R01_2026-12-08/DESIGN.md",
+        "bytes": 15761,
+        "sha256": "ce05b0157b4ac99664083ae9263e040cb8ebef6436777ed6381c170eb419f5fe",
+        "gitBlob": "9f2c363b6623db145fa333a498adefc912e374f3"
+      }
+    ],
+    "reportedIndependentReplayMethods": 62,
+    "reportedIndependentReplayNormalExit": 0,
+    "reportedIndependentReplayCompleteSeparateStreams": true,
+    "reportedIndependentProbeCases": 38,
+    "reportedIndependentProbeFailures": 0,
+    "probeCaptureScope": "RetainedResultJSONAndReviewerReportedToolExit_SeparateProbeStreamsNotArchived",
+    "evidenceUse": "RetainedIndependentEvidence_CheckedAsData_NotRerunByThisContinuation",
+    "actualQualificationRowsClosed": 0,
+    "nonblockingObservations": [
+      {
+        "id": "N-01",
+        "category": "RegressionPrecision",
+        "location": "Tools/AssemblyShadow/R03IR/D5Local/P01InvocationDataV1/test_invocation_data_v1.py:817-825",
+        "summary": "Submitted boolean byteLength cases use length three and do not isolate zero/one equality aliases. Current implementation is correct.",
+        "cases": [
+          {
+            "id": "empty_length_false_refuses",
+            "input": "Synthetic empty bytes, correct digest, byteLength=false",
+            "expected": "StdinBindingMismatch",
+            "observed": "StdinBindingMismatch"
+          },
+          {
+            "id": "one_byte_length_true_refuses",
+            "input": "Synthetic one NUL byte, correct digest, byteLength=true",
+            "expected": "StdinBindingMismatch",
+            "observed": "StdinBindingMismatch"
+          }
+        ],
+        "blocking": false,
+        "sourceCorrectionRequired": false,
+        "recommendation": "Retain these precise cases at future ordinary test maintenance; no new implementation scope is assigned."
+      }
+    ],
+    "N01Disposition": "AcknowledgedOptionalFutureRegressionMaintenance_NoCurrentSourceChangeOrReviewCondition"
+  },
+  "carriedEstablishedEvidence": {
+    "sourceAndLaunch": "Matched_LocalReportAndPrimaryImmutableSourceCheck",
+    "sameSessionExistingObjects": "EstablishedByLocalPrivateEvidenceReport",
+    "mandatoryPriorAnchors": {
+      "indexSha256": "EstablishedByLocalPrivateEvidenceReport",
+      "admissionSha256": "EstablishedByLocalPrivateEvidenceReport",
+      "approvalSha256": "EstablishedByLocalPrivateEvidenceReport",
+      "originalCount": "EstablishedByLocalPrivateEvidenceReport",
+      "archiveTotalBytes": "EstablishedByLocalPrivateEvidenceReport"
+    },
+    "privateAnchorValuesIncluded": false,
+    "separatePriorByteLengths": {
+      "index": "Unavailable_NullPermitted",
+      "admission": "EstablishedByLocalPrivateEvidenceReport",
+      "approval": "EstablishedByLocalPrivateEvidenceReport"
+    },
+    "privateValuesIndependentlyInspectedByPrimary": false,
+    "freshMacObservationClaimed": false
+  },
+  "requirementCounts": {
+    "total": 25,
+    "supportedFullCandidateRequirements": 0,
+    "unknown": 20,
+    "unsupportedUnchangedR04RecipeOnly": 5
+  },
+  "unsupportedUnchangedR04RecipeIds": [
+    "CQ-03",
+    "CQ-05",
+    "CQ-06",
+    "CQ-09",
+    "CQ-10"
+  ],
+  "otherFacilityApis": "Unknown_NotProvedUnsupported",
+  "existingProviderEvidenceRoute": {
+    "proposalId": "D5B-P01-PROVIDER-EVIDENCE-RESOLUTION-PROPOSAL-R01",
+    "proposal": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CANDIDATE_BINDING_DISPOSITION_R01_2026-12-08/PROVIDER_EVIDENCE_PROPOSAL.md",
+    "groups": {
+      "PE-01": "AuthenticatedActualFacilityContracts",
+      "PE-02": "AuthenticatedFiniteInstallationSelectionDependencyProfile",
+      "PE-03": "ExactCallerSupervisionCaptureAndRetentionEvidence"
+    },
+    "oldRequestAndTemplateUnchanged": true,
+    "privateIndexAsciiMaximum": 16384,
+    "existingRecordReferencesMaximum": 6,
+    "availabilityStatus": "NoAuthenticatedSupplierAvailabilityResponse_NewUserAccessStatementOnly",
+    "newCandidateRecordsAreSeparateEffectsScope": true
+  },
+  "gates": {
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "D5BLocalExecution": "NotAuthorized",
+    "D5LocalValidation": "NotAuthorized",
+    "independentlyReviewedExecutableAdmission": "Pending",
+    "approvedEnvelopeGitBlob": null,
+    "R03Accepted": false,
+    "H2Passed": false,
+    "ReadyForHumanReviewGate": false,
+    "nativeUnityPlayer": "NotRun",
+    "realPlayerCellsNoCoverage": 18
+  },
+  "authority": {
+    "binding": "BindingBlocked",
+    "providerAdapter": "Unavailable",
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "trustRootAdopted": false,
+    "actualRAorCQRowsClosed": 0,
+    "allActualRowsOpen": 25,
+    "unknownRows": 20,
+    "unsupportedUnchangedR04RecipeOnly": [
+      "CQ-03",
+      "CQ-05",
+      "CQ-06",
+      "CQ-09",
+      "CQ-10"
+    ],
+    "PE02IndependentlyRequired": true,
+    "actualRuntimeAdmission": "NotEstablished",
+    "actualCallerQualification": "NotEstablished",
+    "readerScopeDecision": "NotReady",
+    "G2": "Blocked_NoG2AssignmentOrAuthorization",
+    "localAssignment": "None",
+    "readerInvocationAuthorized": false
+  },
+  "priorAcceptedPasses": {
+    "reader": "b03c3bad8f87c864298b6593f036578da3ed36e7",
+    "methods": "b27158cc414092432cca149c06ea98c8178da33c",
+    "runtimePlan": "49f277a318521cc6d6d403f7fce2ade3c959b961",
+    "invocationData": "92f05cfa29160a15ccd1d4288824e48cfa7a7238",
+    "projectOwnedProposal": "189af31a9da0d72fa0e212cca0ce40198101cb3a"
+  },
+  "gateSequence": [
+    {
+      "id": "G0",
+      "status": "PassProjectOwnedQualificationProposalDesignOnly",
+      "authorityGranted": "None"
+    },
+    {
+      "id": "G1",
+      "status": "PassNativeSupervisorSourceOnly",
+      "deliverable": "One native supervisor source release, selected backend, finite observer, state/concurrency rules, retention and consumption protocol, build/dependencies, focused source-host cases and independent source review",
+      "automaticLocalAssignment": false,
+      "authorityGranted": "None",
+      "requiredSourceCorrections": [],
+      "reviewCommit": "19e95b49a210954eabb969136d1a1299c2c9b3bc"
+    },
+    {
+      "id": "G2",
+      "status": "Blocked_NoG2AssignmentOrAuthorization",
+      "requiresLaterRootAdoptionDecision": true,
+      "started": false,
+      "assigned": false,
+      "authorized": false,
+      "authorityGranted": "None",
+      "remainingBasis": "Separate concrete trust root, build, bootstrap and effects package followed by a separate user decision"
+    },
+    {
+      "id": "G3",
+      "status": "Blocked_ActualBindingAndRuntimeAdmissionIncludingIndependentPE02"
+    },
+    {
+      "id": "G4",
+      "status": "NotRun_ActualCandidateSyntheticQualificationAfterApplicableRuntimeGate"
+    },
+    {
+      "id": "G5",
+      "status": "NotReady_SeparateAtMostOnceR05Decision"
+    }
+  ],
+  "acceptedProjectOwnedProposal": {
+    "verdict": "PassProjectOwnedQualificationProposalDesignOnly",
+    "reviewedProposalCommit": "e69f1970450ed1da80337c87d74cad063815587c",
+    "reviewedProposalTree": "cd2a3e21712427b2196332ecbb52cb4e1d897a74",
+    "publication": "189af31a9da0d72fa0e212cca0ce40198101cb3a",
+    "publicationTree": "273017d0fa0fefd3efca875590437d5fe674a1c3",
+    "materialFindings": [],
+    "requiredCorrections": [],
+    "primaryDisposition": "Accepted_DesignOnly",
+    "passAdoptsTrustRoot": false,
+    "passAuthorizesLocalOperation": false,
+    "retainedPaperCounterexamples": 20,
+    "executedCounterexamples": 0
+  },
+  "existingImplementationObligations": [
+    {
+      "id": "I-01",
+      "obligation": "Select and prove actual creation, safe pre-exec/threading, handover and shutdown mechanism; pending creation cannot block the sole controller or resurrect an invalid attempt.",
+      "existingGates": [
+        "G1",
+        "G4"
+      ],
+      "capabilityEstablished": false,
+      "G1SourceImplementation": "PassNativeSupervisorSourceOnly"
+    },
+    {
+      "id": "I-02",
+      "obligation": "Keep ownership valid through every signalling decision; exact-child wait/reap; no signal to a reused identifier after reap or uncertain creation.",
+      "existingGates": [
+        "G1",
+        "G4"
+      ],
+      "capabilityEstablished": false,
+      "G1SourceImplementation": "PassNativeSupervisorSourceOnly"
+    },
+    {
+      "id": "I-03",
+      "obligation": "Implement monotone first-fault 300+5+5 accounting and an early-KILL limit, with clock/suspend applicability and honest decision/completion distinctions.",
+      "existingGates": [
+        "G1",
+        "G4"
+      ],
+      "capabilityEstablished": false,
+      "G1SourceImplementation": "PassNativeSupervisorSourceOnly"
+    },
+    {
+      "id": "I-04",
+      "obligation": "Prove complete separate bounded capture and persistence deadlines, including terminal-state readers rejecting stale or late success-looking bytes.",
+      "existingGates": [
+        "G1",
+        "G4"
+      ],
+      "capabilityEstablished": false,
+      "G1SourceImplementation": "PassNativeSupervisorSourceOnly"
+    },
+    {
+      "id": "I-05",
+      "obligation": "Define durable stable-scope pre-creation consumption, disjoint exclusive retention and refusal under crash, concurrency, lost/ambiguous records or regenerated tokens.",
+      "existingGates": [
+        "G1",
+        "G2",
+        "G4",
+        "G5"
+      ],
+      "capabilityEstablished": false,
+      "G1SourceImplementation": "PassNativeSupervisorSourceOnly"
+    }
+  ],
+  "receiptAuthority": "EvidenceOnly_ConditionalOnLiveTimelyCleanAcknowledgementAndSameSupervisorActualNormalExit0",
+  "g1Acceptance": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_PRIMARY_ACCEPTANCE_2026-12-10/STATE.json",
+  "acceptedG1Review": {
+    "verdict": "PassNativeSupervisorSourceOnly",
+    "reviewedSourceCommit": "395c90ccd2144c6c20ff5f603cdfa425458fbcb1",
+    "reviewedSourceTree": "1319dbd7b29577f12255e135a931a7f61bd15554",
+    "reviewedHandoffCommit": "8e38bf0537325ec49157a56f8aff126fee7c3611",
+    "reviewedHandoffTree": "c723e035a9aa2e54665a1e2fc81321fbb0a0d42b",
+    "sourceSubtree": "81b902e7f0b19690be5b9bcb0369de157712286f",
+    "publication": "19e95b49a210954eabb969136d1a1299c2c9b3bc",
+    "publicationTree": "967a3cec3da316e538828329678f8edf030a79bf",
+    "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_INDEPENDENT_REVIEW_2026-12-10",
+    "materialFindings": [],
+    "requiredSourceCorrections": [],
+    "closedFindings": [
+      {
+        "id": "G1-IR-01",
+        "disposition": "Closed_SourceOnly",
+        "scope": "Orchestration including synchronous initialization and setup abort"
+      },
+      {
+        "id": "G1-IR-02",
+        "disposition": "Closed_SourceOnly",
+        "scope": "Original worker rollback and terminal cleanup refusal",
+        "probe": "probes/worker_gate.c",
+        "evidence": "CASE_COMPARISON.json",
+        "passedPerBuild": 7,
+        "formerFailuresCorrectedPerBuild": 4
+      },
+      {
+        "id": "N-01",
+        "disposition": "Resolved_DocumentationOnly_PreservedFromR02"
+      },
+      {
+        "id": "G1-IR-03",
+        "disposition": "Closed_SourceOnly",
+        "scope": "Earliest published original fault, TERM and final bounds, signal selection and poll accounting",
+        "previousPriority": "P2",
+        "source": [
+          "backend_darwin.c:119-165,459-513,797-854,891-945",
+          "driver.c:209-236,747-758,996-1007,1106-1130"
+        ],
+        "formerFailures": [
+          "at_boundary",
+          "after_boundary",
+          "competing_poll"
+        ],
+        "additionalEvidence": "edges/PROBE_RESULTS.json"
+      },
+      {
+        "id": "G1-IR-04",
+        "disposition": "Closed_SourceOnly",
+        "scope": "Controller sample history across both arms, dispatch, live completion and terminal STOP/cancel",
+        "previousPriority": "P2",
+        "source": [
+          "driver.c:1081-1131,1153-1182,1213-1325",
+          "backend_darwin.c:143-165",
+          "store.c:744-746"
+        ],
+        "formerFailures": [
+          "arm_expiry",
+          "arm_regression",
+          "arm_unavailable",
+          "command_expiry",
+          "command_regression",
+          "command_unavailable"
+        ],
+        "additionalEvidence": "edges/PROBE_RESULTS.json"
+      }
+    ],
+    "nonBlockingObservations": [
+      "Four initial probe nm streams differed in address columns only. The matched-path control reproduced all 24 probe streams byte for byte."
+    ],
+    "primaryDisposition": "Accepted_SourceOnly",
+    "passAdoptsTrustRoot": false,
+    "passAuthorizesLocalOperation": false
+  },
+  "operationalG2DecisionReady": false,
+  "operationalG2Assigned": false,
+  "permissionToCollectMissingInputs": false,
+  "root": {
+    "T-01": {
+      "adopted": false,
+      "actualIdentity": null
+    },
+    "T-02": {
+      "adopted": false,
+      "actualIdentity": null
+    },
+    "T-03": {
+      "adopted": false,
+      "actualIdentity": null
+    },
+    "T-04": {
+      "adopted": false,
+      "actualIdentity": null
+    },
+    "T-05": {
+      "adopted": false,
+      "actualIdentity": null
+    }
+  },
+  "evidence": {
+    "E-01": "Proposed_NotAdopted",
+    "E-02": "PassNativeSupervisorSourceOnly",
+    "E-03": "NotEstablished",
+    "E-04": "Missing_PE02",
+    "E-05": "NotBound",
+    "E-06": "NotRun_ActualCandidate",
+    "E-07": "HistoricalFactsOnly_NewContinuityAndEligibilityUnestablished",
+    "E-08": "NotReady"
+  },
+  "actualTargetEffects": {
+    "macReads": 0,
+    "privateInspections": 0,
+    "macCommands": 0,
+    "macProcesses": 0,
+    "signals": 0,
+    "builds": 0,
+    "deployments": 0,
+    "writes": 0,
+    "synchronizations": 0,
+    "observations": 0,
+    "fixtures": 0,
+    "readerAttempts": 0,
+    "cleanups": 0,
+    "providerContacts": 0,
+    "localPublications": 0
+  },
+  "localAssignment": null,
+  "preparation": "Accepted_PreparationOnly",
+  "openUnboundInputs": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F12",
+    "F13"
+  ],
+  "inputRegister": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/MISSING_INPUTS.json",
+  "requirements": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/REQUIREMENTS.json",
+  "currentPE02Fit": {
+    "independentlyRequired": true,
+    "currentFit": "Unknown",
+    "historicalLinkCountReported": 78,
+    "exceptionTransfers": false,
+    "repeatedLayout": "Incompatible",
+    "singleLinkShim": "Incompatible",
+    "singleLinkDirectImage": "Necessary but insufficient",
+    "actualRosterAuthenticated": false
+  },
+  "nextDecision": {
+    "status": "Blocked",
+    "requiredBeforeCompleteProposal": [
+      "F01",
+      "F02",
+      "F03",
+      "F04",
+      "F05",
+      "F06",
+      "F07"
+    ],
+    "proposedAdoption": "F08_SeparateUserDecisionNotRequested",
+    "earlyCompatibilityScreen": "Optional_ExistingAuthoritativeRecordsOnly",
+    "independentPE02RequiredAt": "G3",
+    "assignment": null,
+    "permissionToCollect": false
+  },
+  "acceptedG2Preparation": {
+    "status": "Accepted",
+    "verdict": "PassG2PreparationOnly",
+    "scope": "Completeness and consistency of Web preparation and explicit gaps only",
+    "reviewedCommit": "3f36b08d9f600361310ffe56249da632cd688ed4",
+    "reviewedTree": "84fb1d0300c2bdfdf3fa327838cb7260bf31edf7",
+    "reviewedPacket": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10",
+    "reviewedPacketTree": "494c0099f9fae528023da19ae2149d4050a84191",
+    "publication": "b4aedd25b5536acdfd20db1b1fade86723359daf",
+    "publicationTree": "2145c57fae1c331c626b9e0fdbe451f28ef7ab00",
+    "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_INDEPENDENT_REVIEW_2026-12-10",
+    "packetTree": "ef6448b5de882d944d63bc80e3d718650eb76538",
+    "materialFindings": [],
+    "requiredCorrections": [],
+    "nonBlockingClarifications": [
+      {
+        "path": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/EFFECTS.md",
+        "line": 43,
+        "topic": "Controller clock scope",
+        "assessment": "Terminal STOP and store cancellation apply on invalid controller samples or observed final expiry. Each worker keeps its own clock history and bounded fault rules. R05 precedence is explicit in BUILD_AND_BOOTSTRAP.md.",
+        "correctionRequired": false
+      }
+    ],
+    "passAdoptsTrustRoot": false,
+    "passAuthorizesLocalOperation": false
+  },
+  "acceptedG2PreparationState": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_PRIMARY_ACCEPTANCE_2026-12-10/STATE.json",
+  "eligibilityChange": false,
+  "operationalGateAdded": false,
+  "actualProfilesSupplied": 0,
+  "actualCompatibilityAssessmentPerformed": false,
+  "acceptedPE02Compatibility": {
+    "requestId": "D5B-P01-PE02-COMPATIBILITY-R01",
+    "status": "Accepted",
+    "verdict": "PassPE02CompatibilitySourceOnly",
+    "scope": "Paired Web source tests and interpretation only",
+    "reviewedTestSource": "78069e0816c8cea330dde571bdbbd7308379d068",
+    "reviewedTestSourceTree": "4403914feece5ab3485c457c6913e115b7702f1c",
+    "reviewedEvidence": "5022c8b3bf8e94800486d8a9343e3302cdfdb6f7",
+    "reviewedEvidenceTree": "6e18fcdd931e272e3ed99151e5574958a4a664e5",
+    "reviewedPacket": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PE02_COMPATIBILITY_R01_2026-12-11",
+    "reviewedPacketTree": "1f000b228ce53fe86bec5239e26be26653dc563c",
+    "publication": "f4f1da3ca3334f80d6d19ee4d5b9ff616b00a19d",
+    "publicationTree": "7c7de073b3da2a8802e341c8c41fbda55838a83a",
+    "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PE02_COMPATIBILITY_R01_INDEPENDENT_REVIEW_2026-12-11",
+    "packetTree": "169ace507ca6930e099d1b86672ef01f402d0f94",
+    "materialFindings": [],
+    "requiredCorrections": [],
+    "interpretationLimits": [
+      "A shared digest covers the paired projection alone. Candidate ordering, explicit policy, dispatch, evidence and limits remain separate.",
+      "startup_other selects a different declared path and index with the same label digest. A changed startup digest also succeeded in a separate synthetic check.",
+      "The two raw-only successes are excluded from the ten request round trips. The ABI measurements apply to the Linux test build.",
+      "The preliminary LeakSanitizer failure is reported history. The retained ASan and UBSan checks exclude leak detection.",
+      "No current installation or authenticated PE-02 record was examined."
+    ],
+    "passAdoptsTrustRoot": false,
+    "passAuthorizesLocalOperation": false
+  },
+  "externalParentIdentified": false,
+  "controllerImplemented": false,
+  "operationalRecordSupplied": false,
+  "acceptedOuterWitness": {
+    "requestId": "D5B-P01-OUTER-WITNESS-R01",
+    "status": "Accepted",
+    "verdict": "PassOuterWitnessSourceOnly",
+    "scope": "Reference codec, proposed format, tests and evidence for part of F07 and interpretation of F03 only",
+    "reviewedSource": "baf256cb84de0afc8206cc67eedbbc0a678a05c8",
+    "reviewedSourceTree": "34a676b9dff5a156455053787fbd18c91baf2c0a",
+    "reviewedEvidence": "da77707cd5dec107a1f6e97b07c2f0dd6affcfda",
+    "reviewedEvidenceTree": "0f5474db84319051c36bf3c124584fece36e0f69",
+    "reviewedPacket": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_OUTER_WITNESS_R01_2026-12-11",
+    "reviewedPacketTree": "bb3347bfc2638ec5cb27f2ba0582b15f6ea05a17",
+    "publication": "404b46a2dbb5fd66725531991f1b8c6b2a45ef1b",
+    "publicationTree": "55ae5bc493ada23870d421cd59647433576e6ea3",
+    "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_OUTER_WITNESS_R01_INDEPENDENT_REVIEW_2026-12-11",
+    "packetTree": "357e44ef89a2c44501bb86d4f30b98b0c1e88236",
+    "materialFindings": [],
+    "requiredCorrections": [],
+    "requiredSourceCorrections": [],
+    "assessments": [
+      {
+        "topic": "Representability and byte limits",
+        "source": "outer_witness.py lines 113\u2013175 and 247\u2013277",
+        "independentChecks": "matrix, framing, single_bits",
+        "conclusion": "The maximum encoded size fits the existing proposal. External binding and a separately supplied digest are both required. A fresh digest alone cannot establish origin."
+      },
+      {
+        "topic": "Channel and subject separation",
+        "source": "outer_witness.py lines 178\u2013214",
+        "independentChecks": "transfers, matrix, framing",
+        "conclusion": "Incomplete, uncertain and inconsistent observations survive when representable. The wait concerns the supervisor. Observations cannot prove live identity, remote receipt, custody or exclusive ownership."
+      },
+      {
+        "topic": "Order and timing",
+        "source": "outer_witness.py lines 215\u2013244",
+        "independentChecks": "timing",
+        "conclusion": "Delivery precedes wait. Both output terminals can straddle wait. Known expiry survives regression. The record covers a sparse prefix only."
+      },
+      {
+        "topic": "Disposition",
+        "source": "outer_witness.py lines 91\u201397 and 247\u2013277",
+        "independentChecks": "evidence",
+        "conclusion": "Every successful decode remains Unadjudicated and EvidenceOnly even when no discrepancy is listed. No admission, eligibility or retry authority."
+      }
+    ],
+    "unresolved": [
+      "IndependentOriginAndCustody",
+      "ActualLiveWait",
+      "InternalDecisionAndTiming",
+      "FinalRetentionAndClose"
+    ],
+    "disposition": "Unadjudicated",
+    "evidenceAuthority": "EvidenceOnly",
+    "referenceCodecOnly": true,
+    "passAdoptsTrustRoot": false,
+    "passAuthorizesLocalOperation": false
+  },
+  "changedOperationalLimits": false,
+  "measuredDarwinOperations": false,
+  "completeEffectsLedger": false,
+  "acceptedPrivateIOBudget": {
+    "requestId": "D5B-P01-PRIVATE-IO-BUDGET-R01",
+    "status": "Accepted",
+    "verdict": "PassPrivateIOBudgetSourceOnly",
+    "scope": "Web private I/O counter and request length calculations, synthetic tests and evidence for part of F07 only",
+    "reviewedSource": "e6d1dd4c9ce11ee770f0ee876f8cb22dddb091fe",
+    "reviewedSourceTree": "248628624750c128f11e7f0af5089c07102e1459",
+    "reviewedEvidence": "a8e373db5dd8674815e1c76858bd533635ea81f8",
+    "reviewedEvidenceTree": "8acc0e5743d1e15083875a1754c545628c75a25f",
+    "reviewedPacket": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PRIVATE_IO_BUDGET_R01_2026-12-11",
+    "reviewedPacketTree": "4c1286d20443dd1826158472e16c41abefa173ad",
+    "publication": "409e4f76633c58cb5c861e2eafede6c8858c08a9",
+    "publicationTree": "80f57339540e2d08fd0eb10c1cf8d720d9b54028",
+    "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PRIVATE_IO_BUDGET_R01_INDEPENDENT_REVIEW_2026-12-11",
+    "packetTree": "17734ee46bc1a02708470b71aa118a9c18b3fc05",
+    "materialFindings": [],
+    "requiredCorrections": [],
+    "requiredSourceCorrections": [],
+    "assessments": [
+      {
+        "topic": "Counters and callbacks",
+        "source": "private_io.c 31\u201381, 266\u2013315, 395\u2013476",
+        "conclusion": "125 attempts remain below the context limit. Guard callbacks, self hashing and the extra driver sample have separate accounting."
+      },
+      {
+        "topic": "Disposition and partial transfers",
+        "source": "private_io.c 127\u2013169, 266\u2013315, 361\u2013393",
+        "conclusion": "A refused close remains open, a failed close remains uncertain and a completed close survives subsequent guard denial. The first reason and first native error are independent."
+      },
+      {
+        "topic": "Per-mode upper bounds",
+        "source": "driver.c 247\u2013270, 817\u2013856, 924\u2013950, 1017\u20131035",
+        "conclusion": "One FD3 context, then at most one additional private helper. The sums exclude other subsystems and live timing."
+      },
+      {
+        "topic": "Platform distinction",
+        "source": "private_io.c 182\u2013193, 377\u2013393",
+        "conclusion": "Darwin adds an ordinary-file full sync by source inspection. No measured Darwin result or durability inference."
+      },
+      {
+        "topic": "Request representation",
+        "source": "request.c 13\u2013124, observer.c 126\u2013331",
+        "conclusion": "All six lengths and both aggregate limits matched. The 422770-byte internal walk was refused by public decode. Mandatory fields prevent saturation of the 409331-byte validated upper bound."
+      }
+    ],
+    "coverageLimits": [
+      "Synthetic in-memory operation responses, selected paths and guard positions only",
+      "No measured Darwin operation, live timing, durability, or leak coverage",
+      "No actual PE-02, eligibility, runtime, controller, supervisor, observation or reader result",
+      "No complete F07 effects ledger or adoption of a smaller limit"
+    ],
+    "passAdoptsTrustRoot": false,
+    "passAuthorizesLocalOperation": false
+  },
+  "acceptedAttemptStore": {
+    "requestId": "D5B-P01-ATTEMPT-STORE-R01",
+    "status": "Accepted",
+    "verdict": "PassAttemptStoreSourceOnly",
+    "scope": "Web six-file attempt store accounting, synthetic tests and evidence for part of F07 only",
+    "reviewedSource": "113d5bda94e447172476ebef5190585395cb4fed",
+    "reviewedSourceTree": "0ded2daad198ed7699bafe160202f31db8020d5d",
+    "reviewedEvidence": "d71ddb86a026193d86f71704a5dd8763b84c6cd6",
+    "reviewedEvidenceTree": "0be8e284e9a7c3f8f9328db146b9e7ee7f0e71f7",
+    "reviewedPacket": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_2026-12-11",
+    "reviewedPacketTree": "9999ab59b73a8dfbbde03c2aaa4c520250db2be1",
+    "publication": "81b28726d311fdc26e3f292027f0ffa8016cce6b",
+    "publicationTree": "d212e8f837e2398efdc84d77addd0b995c3c1730",
+    "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_INDEPENDENT_REVIEW_2026-12-11",
+    "packetTree": "7c5812eed2be81e0b908156aab84d8ef5fc8720b",
+    "materialFindings": [],
+    "requiredCorrections": [],
+    "requiredSourceCorrections": [],
+    "assessments": [
+      {
+        "topic": "Shared operation budget",
+        "source": "store.c 271\u2013410, 438\u2013480, 623\u2013670",
+        "conclusion": "Prepare and finalize share 131072 operations. The final result already includes prepare. The last manifest write leaves 33 Linux or 34 Darwin operations."
+      },
+      {
+        "topic": "Clock and worker limits",
+        "source": "store.c 152\u2013219, 690\u2013786",
+        "conclusion": "The operation cap admits at most 262149 clock samples. The separate 1048576 worker iteration bound includes successful prepare. Last-sleep submission can miss service."
+      },
+      {
+        "topic": "Descriptor disposition",
+        "source": "store.c 256\u2013324, 623\u2013670, 789\u2013811",
+        "conclusion": "Unattempted close retains an open slot. A failed close is uncertain. Successful close survives guard refusal. All slots can be closed with finalization still unsuccessful."
+      },
+      {
+        "topic": "Partial effects and consumption",
+        "source": "store.c 362\u2013410, 438\u2013480",
+        "conclusion": "136 original rows had creation with consumed clear. Of those, 22 had the attempt sync bit. No retry or reuse follows."
+      },
+      {
+        "topic": "Record layout and driver scope",
+        "source": "store.h 9\u201328, store.c 412\u2013436, 482\u2013620, driver.c 523\u2013684, 924\u2013953, 1017\u20131035",
+        "conclusion": "Both Linux branch bounds are reachable in artificial public-interface fixtures. The driver has a separate 23-event ceiling. Preserve the full reservation."
+      },
+      {
+        "topic": "Conditional authority",
+        "source": "store.c 102\u2013146, 516\u2013620, 703\u2013731, driver.c 703\u2013745, 1133\u20131169",
+        "conclusion": "All three text records remain Unadjudicated and EvidenceOnly. Retained bytes cannot supply timely clean controller acknowledgement or witnessed same-supervisor normal exit 0."
+      }
+    ],
+    "coverageLimits": [
+      "Synthetic in-memory operation responses, selected paths and guard positions only",
+      "No measured Darwin operation, live timing, durability, or leak coverage",
+      "No actual PE-02, eligibility, runtime, controller, supervisor, observation or reader result",
+      "No complete F07 effects ledger or adoption of a smaller limit"
+    ],
+    "passAdoptsTrustRoot": false,
+    "passAuthorizesLocalOperation": false
+  },
+  "actualSchedule": null,
+  "authorizedModeCounts": {
+    "Observe": 0,
+    "Qualify": 0,
+    "Call": 0
+  },
+  "actualAllocationBytes": null,
+  "actualRosterFit": null,
+  "acceptedEffectsLedger": {
+    "requestId": "D5B-P01-EFFECTS-LEDGER-R01",
+    "status": "Accepted",
+    "verdict": "PassEffectsLedgerSourceOnly",
+    "scope": "Web effects ledger composition, assumptions and arithmetic for part of F07 only",
+    "reviewedSource": "cadc4cb7efbcb3ea2a7db0624bd175e2d8a7c058",
+    "reviewedSourceTree": "71073cee39c0a635c8196d131ba25dacb76dc14b",
+    "reviewedEvidence": "8a9f4ead7b8e77f426a67e21d4297084cffb2714",
+    "reviewedEvidenceTree": "0236581d51d8bb4c7a55a0f89d6347f804639783",
+    "reviewedPacket": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_EFFECTS_LEDGER_R01_2026-12-11",
+    "reviewedPacketTree": "64bcf8a5c2329a06e76501b69ebbf97671366606",
+    "publication": "ef7e9ae548616a1d61511ca70153bf101ce73076",
+    "publicationTree": "a46f7a48d0f3265ade17abfd65a6d7336d23cc3c",
+    "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_EFFECTS_LEDGER_R01_INDEPENDENT_REVIEW_2026-12-11",
+    "packetTree": "9e29fa15e2717c9ca8dc22cf4bca38aaafcc5d17",
+    "materialFindings": [],
+    "requiredCorrections": [],
+    "requiredSourceCorrections": [],
+    "assessments": [
+      {
+        "topic": "Source and inventory",
+        "source": "ledger.py 8\u201358, 75\u2013108, 190\u2013220",
+        "conclusion": "All eight record pins and the 27 staged identities matched. The shared fixed proposal has 33 regular files, 11 directories and 5768738 logical bytes. Temporary activity and process starts remain separate from physical space."
+      },
+      {
+        "topic": "Accumulation and width",
+        "source": "ledger.py 111\u2013154, 170\u2013187, observer.c 692\u2013742, driver.c 463\u2013519, 523\u2013684",
+        "conclusion": "Every distinct or uncertain scope retains its full allowance. Observe reserves 81920 bytes. Qualify and Call each reserve 90114 bytes. Snapshot widths do not reduce these allowances."
+      },
+      {
+        "topic": "Counters and timing",
+        "source": "driver.c 323\u2013370, 717\u2013743, 808\u2013813, 983\u20131038, 1208\u20131322, store.c 748\u2013786, backend_darwin.c 970\u2013980",
+        "conclusion": "Observe starts a storage worker without submitting a six-file job. Driver, store and backend sleeps are separate. Nested counters and probes were counted once. External decision allowances do not extend internal deadlines."
+      },
+      {
+        "topic": "Integer boundaries and entitlement",
+        "source": "ledger.py 37\u201339, 170\u2013187, 251\u2013254",
+        "conclusion": "Both tested mixed-scope exchanges reached the first refused aggregate of 2^53. Call count above one was refused. The calculation cannot establish key uniqueness or past eligibility."
+      },
+      {
+        "topic": "Roster",
+        "source": "ledger.py 61\u201372, 224\u2013242, store.c 285\u2013324",
+        "conclusion": "64 distinct required identities leave fit unresolved without another conflict. 65 imply a one-slot shortage. A required forbidden traversal independently conflicts at either count."
+      },
+      {
+        "topic": "Authority",
+        "source": "ledger.py 190\u2013248",
+        "conclusion": "No actual scope or authority is supplied. All prior passes, conditional live acknowledgement and independent same-supervisor exit requirements remain unchanged."
+      }
+    ],
+    "coverageLimits": [
+      "Web Python arithmetic and historical source records only",
+      "Darwin by source inspection. No operational timing, build, deployment, capacity, custody or enforcement evidence",
+      "No actual scope count, roster fit, entitlement, retry, receipt acceptance or authority for collection",
+      "No real PE-02 profiles or completed F07 effects ledger"
+    ],
+    "passAdoptsTrustRoot": false,
+    "passAuthorizesLocalOperation": false
+  },
+  "actualPopulation": null,
+  "actualExclusions": null,
+  "actualDisjointness": null,
+  "rosterGenerated": false,
+  "acceptedRosterCoverage": {
+    "requestId": "D5B-P01-ROSTER-COVERAGE-R01",
+    "status": "Accepted",
+    "verdict": "PassRosterCoverageSourceOnly",
+    "scope": "Web storage roster coverage, synthetic request and output storage fixtures for part of F04 only",
+    "reviewedSource": "094c4165055c2173d8ebc896ef9085e92449acbb",
+    "reviewedSourceTree": "606b4277bd7e410cf931015c2558500245d5eca6",
+    "reviewedEvidence": "7ccbbd324515fc7572aae1720d1265af5464ca55",
+    "reviewedEvidenceTree": "a3e8ba85ea498608b70b7fdf00c2c4ce1622ff3e",
+    "reviewedPacket": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ROSTER_COVERAGE_R01_2026-12-11",
+    "reviewedPacketTree": "5e1644e8e6ffa1921005f7387a916a865d3b05a0",
+    "publication": "8ac111e40b26ca069441dadecee37ff3b4f93315",
+    "publicationTree": "86cc6dd9f23673de276b89e2c66a7935aa4826a0",
+    "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ROSTER_COVERAGE_R01_INDEPENDENT_REVIEW_2026-12-11",
+    "packetTree": "3f18e94c3782ecb9ac3ca455762311469ffb0532",
+    "materialFindings": [],
+    "requiredCorrections": [],
+    "requiredSourceCorrections": [],
+    "assessments": [
+      {
+        "topic": "Previous ledger",
+        "source": "LEDGER_ACCEPTANCE.md and CONSUMED_REVIEW_CHECKS.json at H, FINDINGS.json at B",
+        "conclusion": "PassEffectsLedgerSourceOnly matches the independent return. Count uncertain scopes at the full reservation. No campaign or real capacity was established."
+      },
+      {
+        "topic": "Coverage",
+        "source": "roster.py 15\u2013128 and check_roster.py 26\u2013247",
+        "conclusion": "Claims, labels, ordered pairs, supplied slots and repeated positions are distinct. Missing an ancestor can avoid a supplied match while leaving both coverage and walk conflicts. All twelve diagnostics survive together under count refusal."
+      },
+      {
+        "topic": "Overlap",
+        "source": "roster.py 29\u201346",
+        "conclusion": "63 and 2 with unknown overlap require 63\u201365 entries. Two distinct additional directories require 65. The separate 88-identity example has shortage 24. No actual roster was inferred."
+      },
+      {
+        "topic": "Wire",
+        "source": "store.h 22\u201323 and 36\u201368, request.c 13\u2013115, wire_roster.c",
+        "conclusion": "A u32 count and ordered u64 device and inode pairs occupy 1028 bytes at 64 rows. A complete attempted field of 1044 bytes was refused on encode and decode in all modes. Original pins refused reordered bytes."
+      },
+      {
+        "topic": "Output",
+        "source": "private_io.c 110\u2013125, 196\u2013263 and 317\u2013392, store.c 271\u2013358, 438\u2013478 and 623\u2013649",
+        "conclusion": "All 216 submitted conflicts wrote no payload. 81 occurred on the walk and 135 after creation. 126 post-creation attempt hits left consumption clear. Observe consumption is inapplicable. No absence or retry inference follows."
+      },
+      {
+        "topic": "Supplemental checks",
+        "source": "checks/challenge.py, checks/extra.c, checks/replay.py",
+        "conclusion": "The independent field calculations and supplemental inputs matched across configurations. The first storage position prevailed over supplied slot order. Cancellation retained consumption and open descriptor state."
+      },
+      {
+        "topic": "Scope",
+        "source": "driver.c 817\u2013847 and 924\u2013989, private_io.c 395\u2013476, G2 MISSING_INPUTS.json F04 and F05",
+        "conclusion": "Input observation, Qualify self comparison, Call input and external witness evidence are separate. Actual applicability, storage and change authority through retrieval remain unresolved."
+      }
+    ],
+    "coverageLimits": [
+      "Web Linux synthetic fixtures only. Darwin by source inspection",
+      "No actual aliases, concurrency, timing, leakage, physical allocation or private custody observed",
+      "No finalization job, live witness, controller, supervisor, reader, retry, cleanup or operational authority",
+      "F04 and F05 remain open. Unknown membership or overlap cannot prove actual coverage"
+    ],
+    "passAdoptsTrustRoot": false,
+    "passAuthorizesLocalOperation": false
+  },
+  "actualBuild": null,
+  "actualDeployment": null,
+  "actualToolchain": null,
+  "acceptedBuildComparison": {
+    "requestId": "D5B-P01-BUILD-COMPARISON-R02",
+    "status": "Accepted",
+    "verdict": "PassBuildComparisonSourceOnly",
+    "scope": "Web comparison of staged G1 inputs, paired synthetic build records and delivery for parts of F02 and F07 only",
+    "publication": "6bb7ce1e65a25581c5635627d070aa7f1d5b6fe0",
+    "publicationTree": "e0adf0f790a82289cf672159d435da0f2dece077",
+    "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R02_INDEPENDENT_REVIEW_2026-12-11",
+    "packetTree": "eb8f821c5d97c0cd77c2c187edc412d1b0470a09",
+    "sourceCommit": "ecd37c18281b2e680f98bf95a6aedcd146a49823",
+    "sourceTree": "5c26b55ae56a511b6e48ef8e8abcad67a78c6242",
+    "evidenceCommit": "643af1aaab4957583a5d9973ec9c9ecf1d5a909d",
+    "evidenceTree": "635b5afbaef75304f216cd87ef247e27f4c3a2e2",
+    "baseCommit": "4cafefd1d11d19eb3030d0961d055928fce1b3c4",
+    "baseTree": "3c510d01ac929e52b46c050d6e6f214699644904",
+    "correctionCommit": "a02b5c45cef4e29458eb5cf75315ab2dcf6aaf4c",
+    "correctionTree": "bae19f52e2afa7afa8fcc4b3ad366e4e5d1bb862",
+    "originalRequestId": "D5B-P01-BUILD-COMPARISON-R01",
+    "reviewedDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R02_2026-12-11",
+    "reviewedDirectoryTree": "6047901a026571fe48afc9aeb484268a9ec8b2e8",
+    "originalDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_2026-12-11",
+    "originalDirectoryTree": "b681c8c26f1dbb2bf5854abdd518f16eff32d8a4",
+    "priorIndependentDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_INDEPENDENT_REVIEW_2026-12-11",
+    "priorIndependentTree": "633c159129a22557852d22142d48de1e85064f2e",
+    "priorVerdict": "ReturnRequired",
+    "closedFindings": [
+      {
+        "id": "BC-IR-01",
+        "classification": "DocumentationOnly",
+        "disposition": "Closed_DocumentationOnly",
+        "priorVerdict": "ReturnRequired",
+        "priorVerdictPreserved": true,
+        "priorReview": "4cafefd1d11d19eb3030d0961d055928fce1b3c4",
+        "originalDocument": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_2026-12-11/COMPARISON.md",
+        "originalPin": {
+          "bytes": 6459,
+          "gitBlob": "e7389fbd007c5b08e5e46b1bbb38c2ed3581d9fb",
+          "sha256": "2a4148547410f6ab3a37f8ebc1366ec4b9b1aa4820f63cf44c879a0dc5e4b9e2"
+        },
+        "correctedDocument": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R02_2026-12-11/COMPARISON.md",
+        "correctedPin": {
+          "bytes": 6766,
+          "sha256": "0b5a9c9598da3cba4494d3a536ab5b5e52b04e7e6242dcb88e8ec4caea8ffa68",
+          "gitBlob": "680350464343e94f7e16c2433ec16eee6134272e"
+        },
+        "correctedLine": 13,
+        "correctedText": "Each argument vector has 30 tokens including the compiler. Only the output path at index 29 differs.",
+        "exactReversal": true,
+        "sourceChanged": false,
+        "testsChanged": false,
+        "reason": "The literal recipe expands to 30 positions per role. Only index 29 differs. The independent fixed inventory still contains 33 regular files.",
+        "evidence": [
+          "IDENTITIES.json",
+          "raw/replay.json"
+        ]
+      }
+    ],
+    "materialFindings": [],
+    "requiredCorrections": [],
+    "requiredSourceCorrections": [],
+    "coverageLimits": [
+      "Web Linux synthetic records only",
+      "No actual toolchain, compiler execution, build, deployment, witness authentication, custody or effects enforcement established"
+    ],
+    "passAdoptsTrustRoot": false,
+    "passAuthorizesLocalOperation": false
+  },
+  "actualCustody": null,
+  "actualChangeAuthority": null,
+  "actualControlInterval": null,
+  "acceptedBuildCustody": {
+    "requestId": "D5B-P01-BUILD-CUSTODY-R02",
+    "status": "Accepted",
+    "verdict": "PassBuildCustodySourceOnly",
+    "scope": "Web continuity of supplied custody claims for a synthetic G1 build pair through retrieval, part of F05 only",
+    "publication": "c2f63200b000363ae52c4d4dae75c5ba014f3c00",
+    "publicationTree": "33b738c714a5b910fd6f6174fc5b7cfb62255fd9",
+    "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R02_INDEPENDENT_REVIEW_2026-12-11",
+    "packetTree": "b69e372688d842174741aa71faf9dbf96d9fe880",
+    "sourceCommit": "e12b8335fa3c83114f58f8c66b4680018bd301e3",
+    "sourceTree": "17793f52b6266eb47acdaea70ce340886bba8370",
+    "evidenceCommit": "2839d9eddf2ca0c7001dc64e7ec07583fa67b23a",
+    "evidenceTree": "f0669351c3bd69a4927809d02e59e9bc0c57aae5",
+    "baseCommit": "661fca5e3bfa5a77b926d889ad37e62ae62e275e",
+    "baseTree": "1b8e1b7c9566e156cbe63ad1a0039005ddb4c582",
+    "correctionCommit": "cd482d627e98137892f26063b58f830c7f0e8f14",
+    "correctionTree": "6674e7e960970c229d8442532e243046cf9228ad",
+    "originalBaseCommit": "6bb7ce1e65a25581c5635627d070aa7f1d5b6fe0",
+    "originalBaseTree": "e0adf0f790a82289cf672159d435da0f2dece077",
+    "originalRequestId": "D5B-P01-BUILD-CUSTODY-R01",
+    "reviewedDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R02_2026-12-11",
+    "reviewedDirectoryTree": "8ab7c0f03a742cac274483a698d0b614025e9ea4",
+    "originalDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_2026-12-11",
+    "originalDirectoryTree": "7fe220296298016e0cc60d6da2307c5c1e30302d",
+    "priorIndependentDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_INDEPENDENT_REVIEW_2026-12-11",
+    "priorIndependentTree": "e9ba152febc767cf8654a361e3b4a759e5d58955",
+    "priorVerdict": "ReturnRequired",
+    "closedFindings": [
+      {
+        "id": "CUST-IR-01",
+        "classification": "PublicationMetadataOnly",
+        "disposition": "Closed_PublicationMetadataOnly",
+        "priorVerdict": "ReturnRequired",
+        "priorVerdictPreserved": true,
+        "priorReview": "661fca5e3bfa5a77b926d889ad37e62ae62e275e",
+        "priorReviewTree": "1b8e1b7c9566e156cbe63ad1a0039005ddb4c582",
+        "originalDocument": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_2026-12-11/REMOTE_STATE.json",
+        "originalPin": {
+          "bytes": 4203,
+          "gitBlob": "77497d73a64928c508676c07d368a24d9e1d5c29",
+          "sha256": "2d1d0682deae2b962b4db88062b02c4f3486453d071448b387e2ff5a20b32760"
+        },
+        "originalText": "External readback identifies correction C, its tree and the latest heads. C has sole parent B.",
+        "correctedDocument": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R02_2026-12-11/R01_REMOTE_STATE.corrected.json",
+        "correctedPin": {
+          "bytes": 4230,
+          "gitBlob": "4e9235a1e19673e0e2608b481dc136ee0504a8a7",
+          "sha256": "fc4e034b59014b53be91e1f857453c18ea785bd959a842fb908b984f85ba472b"
+        },
+        "correctedText": "External readback identifies custody evidence H, its tree and the latest heads. H has sole parent P. P has sole parent B.",
+        "field": "publicationIdentity",
+        "correctedLine": 102,
+        "exactReversal": true,
+        "correctionPublicationIdentity": "External readback identifies the R02 metadata correction M, its tree and the latest heads. M has sole parent R. R has sole parent H.",
+        "sourceChanged": false,
+        "testsChanged": false,
+        "testOutcomesChanged": false,
+        "operationalChange": false,
+        "reason": "The corrected R01 copy matches the requested text and changes only line 102. Raw Git confirms H has sole parent P, P has sole parent B, M has sole parent R and R has sole parent H.",
+        "evidence": [
+          "IDENTITIES.json",
+          "raw/replay.json"
+        ]
+      }
+    ],
+    "materialFindings": [],
+    "requiredCorrections": [],
+    "requiredSourceCorrections": [],
+    "coverageLimits": [
+      "Web Linux synthetic records only",
+      "No actual build, delivery, clock, role authentication, observation, continuity or enforcement established",
+      "F05 remains open"
+    ],
+    "passAdoptsTrustRoot": false,
+    "passAuthorizesLocalOperation": false
+  },
+  "actualEligibility": null,
+  "actualStableKey": null,
+  "actualCustodian": null,
+  "actualHandover": null,
+  "retryAuthorized": false,
+  "acceptedAttemptEligibility": {
+    "requestId": "D5B-P01-ATTEMPT-ELIGIBILITY-R01",
+    "status": "Accepted",
+    "verdict": "PassAttemptEligibilitySourceOnly",
+    "scope": "Web comparison of synthetic handover and attempt claims for one original R05 Call, part of F06 only",
+    "publication": "528bfe6e1ece7629931275db7092d8c20e66cf93",
+    "publicationTree": "94107d38d521e579eb1fd777682e93ac73b2f3b9",
+    "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_ELIGIBILITY_R01_INDEPENDENT_REVIEW_2026-12-11",
+    "packetTree": "7e85c72ddbc030cd276408de2a891af7b5e4fbc8",
+    "sourceCommit": "82d9f51723461628d1595d58745e8358675ba2fe",
+    "sourceTree": "55d49782f9cc424f410b15ed9e7f7f4a1402ca15",
+    "evidenceCommit": "f44a631e0a78819c5077ca37ab39dc93114292e8",
+    "evidenceTree": "aeae134dcb4e84a889967abf00d5ce8b60eb2501",
+    "baseCommit": "c2f63200b000363ae52c4d4dae75c5ba014f3c00",
+    "baseTree": "33b738c714a5b910fd6f6174fc5b7cfb62255fd9",
+    "reviewedDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_ELIGIBILITY_R01_2026-12-11",
+    "reviewedDirectoryTree": "032acff358a934c4268d3b5b68466f330e6f1823",
+    "materialFindings": [],
+    "requiredCorrections": [],
+    "requiredSourceCorrections": [],
+    "openFindings": [],
+    "nonBlockingObservations": [
+      {
+        "topic": "File-zero sync accounting",
+        "source": "ELIGIBILITY.md, store.c 362\u2013409, store_model.c 41\u201348, 142\u2013145 and 299\u2013306",
+        "conclusion": "The 22 SyncedOnly rows reflect the recorded durability bit. Seven further simulated sync calls returned success before a guard or postcheck failed. These rows correctly remain Partial without confirmed consumption.",
+        "affectedRows": [
+          "guard_113",
+          "guard_114",
+          "guard_115",
+          "guard_116",
+          "guard_117",
+          "operation_57",
+          "operation_58"
+        ],
+        "durabilityBit": 22,
+        "inferredSimulatedSuccessfulSyncReturnsInUnconsumedFaultSeries": 29,
+        "correctionRequired": false
+      }
+    ],
+    "coverageLimits": [
+      "Web synthetic comparison for part of F06 only",
+      "Exhaustive only over six symbols for lengths one through five",
+      "One report per claimed attempt. No authenticated provenance, complete history, global uniqueness, custody, atomic reservation, actual handover or eligibility established.",
+      "Frozen Web store rows and static G1 source only. No Darwin durability, live acknowledgement, process launch, receipt acceptance or retry authority."
+    ],
+    "passAdoptsTrustRoot": false,
+    "passAuthorizesLocalOperation": false
+  },
+  "reviewPractice": {
+    "routineOwner": "Primary Implementation",
+    "independent": "CriticalConsequencesOnly",
+    "preserveHumanGates": true,
+    "preserveSeparateUserDecisions": true,
+    "details": "PRIMARY_REVIEW.md"
+  },
+  "previousPrimaryReview": {
+    "publication": "ddc45967f979e5e2e7b5014d8f0aeb67188d059f",
+    "publicationTree": "f22f4b833bad5778082cfe8230046660509a1382",
+    "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_G2_PRIMARY_REVIEW_R01_2026-12-11",
+    "packetTree": "0ea2fc6ae1b7179f9f2a34348b64b263c4585382",
+    "sourceCommit": "d5e360b24a7febc27a5e253e450092be66c69dca",
+    "sourceTree": "fd9ac8fefc5c85cdb170aea4a0acc0d3ec70dbe3",
+    "scope": "Routine Primary review of the retained P01 Web evidence and regression tooling",
+    "review": {
+      "status": "Completed",
+      "role": "Primary Implementation",
+      "result": "RetainedBaselineMatched",
+      "scope": "Routine Primary review of the retained P01 Web evidence and regression tooling",
+      "automatedChecks": "RESULTS.json",
+      "negativeControls": 72,
+      "replaySuites": 6,
+      "matchedOutputs": 11,
+      "independentVerdictIssued": false,
+      "localAssignment": null,
+      "acceptedPassesReopened": false
+    },
+    "independentReview": {
+      "status": "NotRequested_RoutinePrimaryReview",
+      "verdict": null
+    }
+  },
+  "reviewPracticeSource": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_G2_PRIMARY_REVIEW_R01_2026-12-11/PRIMARY_REVIEW.md",
+  "scope": "Conditional T-03 parent and journal proposal with Web synthetic checks for F03 and F07",
+  "review": {
+    "status": "Pending",
+    "role": "Independently Review",
+    "verdict": null,
+    "reason": "New direct parent, split of trust, private journal and additional effects",
+    "request": "INDEPENDENT_REVIEW_REQUEST.md",
+    "allowedVerdicts": [
+      "PassParentDecisionDesignOnly",
+      "ReturnRequired"
+    ],
+    "independentVerdictIssued": false,
+    "localAssignment": null,
+    "acceptedPassesReopened": false
+  },
+  "independentReview": {
+    "status": "Pending",
+    "role": "Independently Review",
+    "verdict": null,
+    "reason": "New direct parent, split of trust, private journal and additional effects",
+    "request": "INDEPENDENT_REVIEW_REQUEST.md",
+    "allowedVerdicts": [
+      "PassParentDecisionDesignOnly",
+      "ReturnRequired"
+    ],
+    "independentVerdictIssued": false,
+    "localAssignment": null,
+    "acceptedPassesReopened": false
+  },
+  "proposalAdopted": false,
+  "alternateParentImplemented": false,
+  "custodianEstablished": false,
+  "nativeSourceChanged": false,
+  "newOperationalAuthority": false,
+  "primaryChecks": {
+    "retained": "PRIMARY_RESULTS.json",
+    "synthetic": "CLOSEOUT.json",
+    "effects": "PROPOSED_EFFECTS.json"
+  },
+  "stoppingPoint": "Awaiting a critical independent design verdict. No route selected, no adoption, no operational activity or Local assignment."
+}

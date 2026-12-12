@@ -1,3 +1,21 @@
+# G2 preparation · Critical decision on the supervisor’s parent
+
+**D5B-P01-PARENT-DECISION-R01** · 2026-12-11 · Awaiting Independent Review
+
+After [README](../README.md), read the [independent review request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PARENT_DECISION_R01_2026-12-11/INDEPENDENT_REVIEW_REQUEST.md), [decision](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PARENT_DECISION_R01_2026-12-11/DECISION.md), [protocol](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PARENT_DECISION_R01_2026-12-11/PROTOCOL.md), [replay](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PARENT_DECISION_R01_2026-12-11/REPLAY.md) and [state](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PARENT_DECISION_R01_2026-12-11/STATE.json).
+
+**Review the proposed change to T-03 and F07.** A project-owned direct parent would handle the supervisor. An existing independent custodian would witness completion and hold a one-use journal. The proposal adds a second executable and storage effects. Neither is implemented or approved. Retain the existing single-parent proposal pending evidence. All previous passes retain their scope.
+
+**Primary review completed for the Web checks.** All 4,062 synthetic cases matched expectations. A consistent record remains unadjudicated. Routine review stays with Primary. Preserve the 5+1 human gates and separate user decisions.
+
+**No Local Validation assignment.** No Local synchronization, edits, collection, publication, private inspection, Mac operations, provider contact, Make invocation, target build, deployment, live observation, supervisor or reader execution. Keep Local records unchanged. No validation commands, fixes or new evidence paths are assigned to Local.
+
+[Repository identities](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PARENT_DECISION_R01_2026-12-11/REMOTE_STATE.json) use `codex/assembly-shadow-r01b-h1`. The containing evidence publication H has sole parent P `c244edb68477973bba2ba07bfebb0750cc7f5591`. P has sole parent B `ddc45967f979e5e2e7b5014d8f0aeb67188d059f`. Verify H and its tree externally with the [contract](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PARENT_DECISION_R01_2026-12-11/PUBLICATION_CONTRACT.json). Only demo changed. The new directory contains the two Web comparison sources and the design and evidence packet. Both entry points retain earlier content byte for byte.
+
+Operational G2 remains blocked. BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. All 25 actual RA/CQ rows and F01–F13 remain open. PE-02 remains independently required before G3 observation. No Local assignment. Earlier requests below are historical.
+
+---
+
 # G2 preparation · Primary owns the next assessment
 
 **D5B-P01-G2-PRIMARY-REVIEW-R01** · 2026-12-11 · No Independent Review pending
