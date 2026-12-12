@@ -1,3 +1,15 @@
+# Build comparison R02 · independent review of BC-IR-01 requested
+
+**D5B-P01-BUILD-COMPARISON-R02** · 2026-12-11 · Web documentation correction only
+
+Each argument vector has 30 tokens including the compiler. Only the output path at index 29 differs. The fixed inventory has 33 regular files. The R01 verdict was ReturnRequired for this documentation issue alone. The recipe, comparison code and evidence are unchanged. Independent closure is pending.
+
+Read [WEB_TO_LOCAL](Handoff/WEB_TO_LOCAL.md), then the [correction](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R02_2026-12-11/CORRECTION.md), [corrected comparison](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R02_2026-12-11/COMPARISON.md), [state](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R02_2026-12-11/STATE.json) and [independent review request](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R02_2026-12-11/INDEPENDENT_REVIEW_REQUEST.md). Return PassBuildComparisonSourceOnly or ReturnRequired.
+
+**Operational G2 remains blocked.** BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. No trust root adopted. All earlier passes stand. All 25 actual RA/CQ rows and F01–F13 remain open. PE-02 independently required. No Local assignment. Earlier requests below are historical.
+
+---
+
 # Build comparison R01 · independent review requested
 
 **D5B-P01-BUILD-COMPARISON-R01** · 2026-12-11 · Web source only

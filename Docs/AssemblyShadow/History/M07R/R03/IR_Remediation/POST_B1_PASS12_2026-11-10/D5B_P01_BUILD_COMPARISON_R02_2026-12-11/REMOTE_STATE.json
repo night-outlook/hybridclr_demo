@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-BUILD-COMPARISON-R02",
+  "date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "baseCommit": "4cafefd1d11d19eb3030d0961d055928fce1b3c4",
+  "baseTree": "3c510d01ac929e52b46c050d6e6f214699644904",
+  "sourceCommit": "ecd37c18281b2e680f98bf95a6aedcd146a49823",
+  "sourceTree": "5c26b55ae56a511b6e48ef8e8abcad67a78c6242",
+  "evidenceCommit": "643af1aaab4957583a5d9973ec9c9ecf1d5a909d",
+  "evidenceTree": "635b5afbaef75304f216cd87ef247e27f4c3a2e2",
+  "kind": "BuildComparisonCorrectionPublicationInputs",
+  "repositories": [
+    {
+      "repository": "night-outlook/hybridclr_demo",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "connectorPermissions": {
+        "admin": true,
+        "maintain": true,
+        "pull": true,
+        "push": true,
+        "triage": true
+      },
+      "connectorAndGitHeadsMatched": true,
+      "sourceHostCheckout": "/workspace/scratch/e48b7a685941/hybridclr_demo",
+      "referenceMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo",
+      "macPathInspected": false,
+      "headAtStart": "4cafefd1d11d19eb3030d0961d055928fce1b3c4"
+    },
+    {
+      "repository": "night-outlook/hybridclr",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "connectorPermissions": {
+        "admin": true,
+        "maintain": true,
+        "pull": true,
+        "push": true,
+        "triage": true
+      },
+      "connectorAndGitHeadsMatched": true,
+      "sourceHostCheckout": "/workspace/scratch/e48b7a685941/hybridclr",
+      "referenceMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr",
+      "macPathInspected": false,
+      "headAtStart": "c3c232023724cbad565b85e9b2c3beea8ce2789a"
+    },
+    {
+      "repository": "night-outlook/hybridclr_unity",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "connectorPermissions": {
+        "admin": true,
+        "maintain": true,
+        "pull": true,
+        "push": true,
+        "triage": true
+      },
+      "connectorAndGitHeadsMatched": true,
+      "sourceHostCheckout": "/workspace/scratch/e48b7a685941/hybridclr_unity",
+      "referenceMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity",
+      "macPathInspected": false,
+      "headAtStart": "948c0e3b4f8891481301770115e8ba4945eea6de"
+    },
+    {
+      "repository": "night-outlook/il2cpp_plus",
+      "branch": "codex/assembly-shadow-r01b-h1",
+      "connectorPermissions": {
+        "admin": true,
+        "maintain": true,
+        "pull": true,
+        "push": true,
+        "triage": true
+      },
+      "connectorAndGitHeadsMatched": true,
+      "sourceHostCheckout": "/workspace/scratch/e48b7a685941/il2cpp_plus",
+      "referenceMacPath": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus",
+      "macPathInspected": false,
+      "headAtStart": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3"
+    }
+  ],
+  "transport": "GitHub Connector, single-parent non-forced update with expected head",
+  "writeProof": {
+    "repository": "night-outlook/hybridclr_demo",
+    "baseBranch": "codex/assembly-shadow-r01b-h1",
+    "baseCommit": "189af31a9da0d72fa0e212cca0ce40198101cb3a",
+    "branch": "codex/primary-proposal-acceptance-r01-smoke-20261209-6a96f608",
+    "commit": "16bca49c2caf41f220443d0fb485bbc28456a13f",
+    "tree": "364c260e6fb83c6a9dd2066a9cf67094a141b70d",
+    "path": "Docs/AssemblyShadow/ConnectorSmoke/D5B_P01_PROPOSAL_ACCEPTANCE_2026-12-09_6a96f608.md",
+    "sameTransport": "GitHubConnector_CreateTree_CreateCommit_UpdateRef_ReadRef",
+    "branchAbsentBeforeCreate": true,
+    "readbackMatched": true,
+    "result": "Passed",
+    "cleanup": "Unavailable_NoConnectorDeleteRefCapability_BranchRetained",
+    "operationalPrerequisiteOnly": true
+  },
+  "retainedWriteProofReverified": true,
+  "freshSmokeMutation": false,
+  "onlyFeatureRepositoryWritten": "night-outlook/hybridclr_demo",
+  "otherThreeReadOnly": true,
+  "publicationIdentity": "External readback identifies correction C, its tree and the latest heads. C has sole parent B."
+}

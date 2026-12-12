@@ -1,3 +1,19 @@
+# Build comparison R02 · independent review of BC-IR-01 requested
+
+**D5B-P01-BUILD-COMPARISON-R02** · 2026-12-11 · Web documentation correction only
+
+Each argument vector has 30 tokens including the compiler. Only the output path at index 29 differs. The fixed inventory has 33 regular files. The R01 verdict was ReturnRequired for this documentation issue alone. The recipe, comparison code and evidence are unchanged. Independent closure is pending.
+
+After [README](../README.md), read the [correction](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R02_2026-12-11/CORRECTION.md), [corrected comparison](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R02_2026-12-11/COMPARISON.md), [state](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R02_2026-12-11/STATE.json) and [independent review request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R02_2026-12-11/INDEPENDENT_REVIEW_REQUEST.md). Return PassBuildComparisonSourceOnly or ReturnRequired.
+
+**Local Validation has no assignment.** No Local synchronization, commands, edits, collection or publication. No Mac activity, private access, provider contact, Make invocation, target build, deployment, live observation, supervisor or reader execution.
+
+Use `codex/assembly-shadow-r01b-h1` for [all four repositories](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R02_2026-12-11/REMOTE_STATE.json). Verify the containing correction commit C and tree externally against the [contract](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R02_2026-12-11/PUBLICATION_CONTRACT.json). C has sole parent B `4cafefd1d11d19eb3030d0961d055928fce1b3c4`. Original tested source P `ecd37c18281b2e680f98bf95a6aedcd146a49823` and evidence H `643af1aaab4957583a5d9973ec9c9ecf1d5a909d` are unchanged. Check the four Web replay outputs, original 708 cases, direct vector probe and 674 additional cases. Publish a separate independent verdict with evidence and any remaining correction. Verify the remote result, return to Primary Implementation and stop.
+
+**Operational G2 remains blocked.** BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. No trust root adopted. All earlier passes stand. All 25 actual RA/CQ rows and F01–F13 remain open. PE-02 independently required. No Local assignment. Earlier requests below are historical.
+
+---
+
 # Build comparison R01 · independent review requested
 
 **D5B-P01-BUILD-COMPARISON-R01** · 2026-12-11 · Web source only
