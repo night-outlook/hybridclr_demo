@@ -206,6 +206,10 @@ def graph(batch):
 
 def integration(batch):
     project, _ = authenticate_copy(batch, batch.resource_config)
+    return _integration(batch, project)
+
+
+def _integration(batch, project):
     unity = unity_command(batch, command(batch, 'integration'), 3600)
     path = Path(batch.resource_config['receiptRoot']) / 'integration.json'
     value = loads(regular(path).read_text())

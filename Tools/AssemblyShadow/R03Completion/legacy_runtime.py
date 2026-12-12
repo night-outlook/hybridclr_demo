@@ -44,6 +44,7 @@ def launch(batch, args, folder, expected_exit=0, timeout=900):
         if expected_exit != 1: raise
     receipt = loads((command_root / 'command.json').read_text())
     clean_outer(receipt, expected_exit)
+    require('observationError' not in receipt, 'Failed process observation')
     require(receipt['command'] == [str(x) for x in args], 'Exact Player argv binding')
     for stream in ('stdout', 'stderr'):
         require(sha(command_root / (stream + '.log')) == receipt[stream + 'Sha256'], 'Retained Player command stream')
@@ -65,6 +66,10 @@ def capsule(batch, folder, mode, patch='P03'):
 
 
 def m07_case(batch, mode):
+    return _m07_case(batch, mode, inventory)
+
+
+def _m07_case(batch, mode, inventory):
     require(mode in m07.MODES, 'Original M07 mode')
     context = batch.resource_context['context']
     folder = batch.root / 'resource-players' / mode; folder.mkdir(parents=True)
@@ -117,6 +122,10 @@ def m07_summary(batch):
 
 
 def r00_case(batch, mode, repetition):
+    return _r00_case(batch, mode, repetition, inventory)
+
+
+def _r00_case(batch, mode, repetition, inventory):
     require(mode in r00.MODES and type(repetition) is int and 0 <= repetition < 3, 'Fixed original R00 selection')
     context = batch.resource_context['context']; build = context['off' if mode == r00.OFF_MODE else 'on']
     folder = batch.root / 'measurements' / mode / str(repetition); folder.mkdir(parents=True)
@@ -181,6 +190,10 @@ def measurements(batch):
 
 
 def early_case(batch, case, mode, patch):
+    return _early_case(batch, case, mode, patch, inventory)
+
+
+def _early_case(batch, case, mode, patch, inventory):
     require((case, mode, patch) in EARLY_CASES, 'Fixed early case identity')
     folder = batch.root / 'early' / case; folder.mkdir(parents=True)
     cap = capsule(batch, folder, mode, patch)

@@ -118,7 +118,10 @@ def verify_native_inventory(installed, pins, paths):
 
 
 def verify_installation(batch, config):
-    project, pins = authenticate_copy(batch, config)
+    return _verify_installation(batch, config, *authenticate_copy(batch, config))
+
+
+def _verify_installation(batch, config, project, pins):
     paths = {key: batch.workspace / name for key, name in zip(PIN_NAMES, DIR_NAMES)}
     installed = project / 'HybridCLRData/LocalIl2CppData-OSXEditor/il2cpp/libil2cpp'
     result = verify_native_inventory(installed, pins, paths)
@@ -136,7 +139,11 @@ def verify_installation(batch, config):
 
 
 def verify_graph(batch, config, fixture_path, on_path, off_path, replay_path):
-    installed = verify_installation(batch, config)
+    return _verify_graph(batch, config, fixture_path, on_path, off_path, replay_path,
+                         verify_installation(batch, config))
+
+
+def _verify_graph(batch, config, fixture_path, on_path, off_path, replay_path, installed):
     project = Path(config['projectPath']); pins = loads((project / original.PINS).read_text())
     codec_context = CodecSourceContext(project, batch.workspace / 'hybridclr', batch.pins['hybridclr'])
     graph = loads(Path(fixture_path).read_text())

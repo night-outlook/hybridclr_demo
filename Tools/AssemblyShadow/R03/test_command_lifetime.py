@@ -13,6 +13,21 @@ import command_lifetime as lifetime
 
 
 class PolicyTests(unittest.TestCase):
+    def test_observer_failure_never_credits_successful_child(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)/'observer'
+            seen = []
+            def observe(process):
+                seen.append(process.pid)
+                raise ValueError('incomplete live sample')
+            with self.assertRaisesRegex(RuntimeError, 'incomplete live sample'):
+                lifetime.run_owned_command([sys.executable, '-B', '-c', 'pass'], folder, observe=observe)
+            receipt = json.loads((folder/'command.json').read_bytes())
+            self.assertEqual([receipt['pid']], seen)
+            self.assertEqual(receipt['exitCode'], 0)
+            self.assertFalse(receipt['postCleanupGroupExists'])
+            self.assertIn('incomplete live sample', receipt['observationError'])
+
     def test_build_policy_is_explicit_and_last(self):
         args = lifetime.build_arguments('project with spaces/p.csproj', '/out/bin', '/out/obj', '/package')
         self.assertEqual(args[:3], ['dotnet', 'build', 'project with spaces/p.csproj'])

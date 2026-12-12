@@ -95,7 +95,7 @@ def group_snapshot(pgid):
     return result
 
 
-def run_owned_command(args, root, timeout=600):
+def run_owned_command(args, root, timeout=600, *, observe=None):
     """Use a new root; record before raising. No survivor grace-to-PASS or retry."""
     if os.name != 'posix' or not args or timeout <= 0:
         raise ValueError('A POSIX command and positive timeout are required')
@@ -108,10 +108,20 @@ def run_owned_command(args, root, timeout=600):
     timed_out, remaining_group = False, False
     cleanup_errors, diagnostics = [], None
     after_cleanup = None
+    observation_error = None
+    deadline = time.monotonic() + timeout
     with (root / 'stdout.log').open('xb') as out, (root / 'stderr.log').open('xb') as err:
         try:
             process = subprocess.Popen(args, stdout=out, stderr=err, env=env, start_new_session=True)
             try:
+                if observe is not None:
+                    try:
+                        observe(process)
+                    except Exception as exc:
+                        observation_error = repr(exc)
+                    timeout = deadline - time.monotonic()
+                    if timeout <= 0:
+                        raise subprocess.TimeoutExpired(args, 0)
                 code = process.wait(timeout=timeout)
             except subprocess.TimeoutExpired:
                 timed_out = True
@@ -156,7 +166,11 @@ def run_owned_command(args, root, timeout=600):
         'childEnvironmentPolicy': {k: env[k] for k in (*BUILD_ENV, 'TMPDIR', 'PYTHONDONTWRITEBYTECODE', 'GIT_TERMINAL_PROMPT')},
         'stdoutSha256': _sha(root / 'stdout.log'), 'stderrSha256': _sha(root / 'stderr.log'),
     }
+    if observation_error is not None:
+        receipt['observationError'] = observation_error
     _write(root / 'command.json', receipt)
+    if observation_error is not None:
+        raise RuntimeError('Process observation failed: ' + observation_error)
     if interrupted:
         raise KeyboardInterrupt
     if code != 0 or timed_out or remaining_group or start_error or cleanup_errors:

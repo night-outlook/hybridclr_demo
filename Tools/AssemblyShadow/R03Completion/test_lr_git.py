@@ -125,6 +125,33 @@ class GitObservationTests(unittest.TestCase):
 
 
 class TransportPreflightTests(unittest.TestCase):
+    def setUp(self):
+        import transport_preflight as preflight
+        root = tempfile.TemporaryDirectory()
+        self.addCleanup(root.cleanup)
+        here = Path(root.name).resolve()/'workspace/hybridclr_demo/Tools/AssemblyShadow/R03Completion'
+        here.mkdir(parents=True)
+        (here.parent/'R03').mkdir()
+        pins = {k:'b'*40 for k in preflight.REPOS[1:]}
+        pins['branch'] = 'test/transport'
+        for folder in (here, here.parent/'R03'):
+            (folder/'source-pins.json').write_text(json.dumps(pins))
+        location = patch.object(preflight, 'HERE', here)
+        location.start()
+        self.addCleanup(location.stop)
+
+    def test_different_pins_stop_before_transport(self):
+        import transport_preflight as preflight
+        from batch_contract import ContractError
+        path = preflight.HERE/'source-pins.json'
+        pins = json.loads(path.read_text())
+        pins['il2cpp_plus'] = 'c'*40
+        path.write_text(json.dumps(pins))
+        with tempfile.TemporaryDirectory() as temp, patch.object(preflight,'identity') as observe:
+            with self.assertRaisesRegex(ContractError, 'Two source pin manifests agree'):
+                preflight.check(preflight.HERE.parents[3], Path(temp).resolve()/'proof','a'*40)
+            observe.assert_not_called()
+
     def test_all_four_observed_once_and_failure_retained(self):
         import transport_preflight as preflight
         with tempfile.TemporaryDirectory() as temp:
