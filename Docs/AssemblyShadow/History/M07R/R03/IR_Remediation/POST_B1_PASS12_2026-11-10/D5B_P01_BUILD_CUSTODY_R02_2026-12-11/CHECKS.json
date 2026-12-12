@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-BUILD-CUSTODY-R02",
+  "date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "baseCommit": "661fca5e3bfa5a77b926d889ad37e62ae62e275e",
+  "baseTree": "1b8e1b7c9566e156cbe63ad1a0039005ddb4c582",
+  "sourceCommit": "e12b8335fa3c83114f58f8c66b4680018bd301e3",
+  "sourceTree": "17793f52b6266eb47acdaea70ce340886bba8370",
+  "evidenceCommit": "2839d9eddf2ca0c7001dc64e7ec07583fa67b23a",
+  "evidenceTree": "f0669351c3bd69a4927809d02e59e9bc0c57aae5",
+  "originalBaseCommit": "6bb7ce1e65a25581c5635627d070aa7f1d5b6fe0",
+  "originalBaseTree": "e0adf0f790a82289cf672159d435da0f2dece077",
+  "kind": "CustodyMetadataCorrectionChecks",
+  "findingId": "CUST-IR-01",
+  "field": "publicationIdentity",
+  "line": 102,
+  "originalCustody": {
+    "requestId": "D5B-P01-BUILD-CUSTODY-R01",
+    "base": {
+      "commit": "6bb7ce1e65a25581c5635627d070aa7f1d5b6fe0",
+      "tree": "e0adf0f790a82289cf672159d435da0f2dece077",
+      "parents": [
+        "a02b5c45cef4e29458eb5cf75315ab2dcf6aaf4c"
+      ]
+    },
+    "testedSource": {
+      "commit": "e12b8335fa3c83114f58f8c66b4680018bd301e3",
+      "tree": "17793f52b6266eb47acdaea70ce340886bba8370",
+      "parents": [
+        "6bb7ce1e65a25581c5635627d070aa7f1d5b6fe0"
+      ]
+    },
+    "evidence": {
+      "commit": "2839d9eddf2ca0c7001dc64e7ec07583fa67b23a",
+      "tree": "f0669351c3bd69a4927809d02e59e9bc0c57aae5",
+      "parents": [
+        "e12b8335fa3c83114f58f8c66b4680018bd301e3"
+      ]
+    },
+    "originalDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_2026-12-11",
+    "originalDirectoryTree": "7fe220296298016e0cc60d6da2307c5c1e30302d",
+    "originalContractPin": {
+      "bytes": 8254,
+      "sha256": "72ce5c6487137c6adb843325f494ffccde18a4d9607e2b5d425926955184ac6b",
+      "gitBlob": "a66a4bfe8a0ff663167701e7225d8524f43b8ae6"
+    },
+    "originalRemotePin": {
+      "bytes": 4203,
+      "sha256": "2d1d0682deae2b962b4db88062b02c4f3486453d071448b387e2ff5a20b32760",
+      "gitBlob": "77497d73a64928c508676c07d368a24d9e1d5c29"
+    },
+    "correctedRecord": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R02_2026-12-11/R01_REMOTE_STATE.corrected.json",
+    "correctedPin": {
+      "bytes": 4230,
+      "sha256": "fc4e034b59014b53be91e1f857453c18ea785bd959a842fb908b984f85ba472b",
+      "gitBlob": "4e9235a1e19673e0e2608b481dc136ee0504a8a7"
+    },
+    "publicationIdentity": "External readback identifies custody evidence H, its tree and the latest heads. H has sole parent P. P has sole parent B."
+  },
+  "metadataCorrection": {
+    "role": "M",
+    "soleParent": "661fca5e3bfa5a77b926d889ad37e62ae62e275e",
+    "soleParentTree": "1b8e1b7c9566e156cbe63ad1a0039005ddb4c582",
+    "parentRole": "R",
+    "independentReturn": {
+      "commit": "661fca5e3bfa5a77b926d889ad37e62ae62e275e",
+      "tree": "1b8e1b7c9566e156cbe63ad1a0039005ddb4c582",
+      "parents": [
+        "2839d9eddf2ca0c7001dc64e7ec07583fa67b23a"
+      ]
+    },
+    "publicationIdentity": "External readback identifies the R02 metadata correction M, its tree and the latest heads. M has sole parent R. R has sole parent H."
+  },
+  "reviewIndexPin": {
+    "bytes": 8760,
+    "sha256": "390bc6915729e26734372649f288604f1d407b7651a529f6f3ad36f841dffb8d",
+    "gitBlob": "48c5e2cdbf366f13bcbef3efcd492121886471eb"
+  },
+  "reviewAdditionCount": 10,
+  "indexedReviewArtifacts": 9,
+  "originalText": "External readback identifies correction C, its tree and the latest heads. C has sole parent B.",
+  "correctedText": "External readback identifies custody evidence H, its tree and the latest heads. H has sole parent P. P has sole parent B.",
+  "changedOriginalLines": [
+    102
+  ],
+  "onlyThisFieldChanged": true,
+  "exactReverseMatch": true,
+  "invalidVariantsAccepted": {
+    "copiedCorrection": false,
+    "skippedSource": false,
+    "wrongSourceParent": false,
+    "wrongEvidenceTree": false,
+    "wrongCorrectionParent": false,
+    "secondEvidenceParent": false,
+    "swappedEvidenceCommit": false,
+    "oldPin": false,
+    "unrelatedEdit": false
+  },
+  "rawHeaderChecks": {
+    "B": {
+      "commit": "6bb7ce1e65a25581c5635627d070aa7f1d5b6fe0",
+      "tree": "e0adf0f790a82289cf672159d435da0f2dece077",
+      "parents": [
+        "a02b5c45cef4e29458eb5cf75315ab2dcf6aaf4c"
+      ]
+    },
+    "P": {
+      "commit": "e12b8335fa3c83114f58f8c66b4680018bd301e3",
+      "tree": "17793f52b6266eb47acdaea70ce340886bba8370",
+      "parents": [
+        "6bb7ce1e65a25581c5635627d070aa7f1d5b6fe0"
+      ]
+    },
+    "H": {
+      "commit": "2839d9eddf2ca0c7001dc64e7ec07583fa67b23a",
+      "tree": "f0669351c3bd69a4927809d02e59e9bc0c57aae5",
+      "parents": [
+        "e12b8335fa3c83114f58f8c66b4680018bd301e3"
+      ]
+    },
+    "R": {
+      "commit": "661fca5e3bfa5a77b926d889ad37e62ae62e275e",
+      "tree": "1b8e1b7c9566e156cbe63ad1a0039005ddb4c582",
+      "parents": [
+        "2839d9eddf2ca0c7001dc64e7ec07583fa67b23a"
+      ]
+    }
+  },
+  "commitObjectsRehashed": true,
+  "connectorCommitIdsAndGitMatched": true,
+  "connectorOriginalRemoteAndContractBytesMatched": true,
+  "sourceParentHasNoEvidenceRecord": true,
+  "sourceAdditions": 3,
+  "evidenceAdditions": 12,
+  "entryPointPrefixes": 2,
+  "originalDelta": 17,
+  "originalReviewReplays": [
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_INDEPENDENT_REVIEW_2026-12-11/checks/review.py"
+      ],
+      "timeoutSeconds": 120,
+      "exit": 0,
+      "stdout": {
+        "bytes": 21503,
+        "sha256": "bd04e8fdc769ad1656a6ab9aeca9aa2c73f66a01069e7a245a3111016b3eb455",
+        "gitBlob": "3b060afa7e42a52ba4e93c1a3c3755551d82c3eb"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "matched": "IDENTITIES.json"
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_INDEPENDENT_REVIEW_2026-12-11/checks/review.py",
+        "replay"
+      ],
+      "timeoutSeconds": 200,
+      "exit": 0,
+      "stdout": {
+        "bytes": 4487,
+        "sha256": "64b3ccdf773be82e6f573aaeb965c03e518e52afcfe2d14091cd314fe3847b39",
+        "gitBlob": "773bfebe3be1858e72ca15e7e7d11df66875bf89"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "matched": "raw/replay.json"
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_INDEPENDENT_REVIEW_2026-12-11/checks/review.py",
+        "challenge"
+      ],
+      "timeoutSeconds": 360,
+      "exit": 0,
+      "stdout": {
+        "bytes": 10233,
+        "sha256": "f191b767c92189ca8706a8694cd4f5e0e5625aaf24255d4beec66ee52b04fe45",
+        "gitBlob": "1673868b888685136ff007083dcb8918208f2a73"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "matched": "raw/challenge.json"
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_INDEPENDENT_REVIEW_2026-12-11/checks/review.py",
+        "matrix"
+      ],
+      "timeoutSeconds": 360,
+      "exit": 0,
+      "stdout": {
+        "bytes": 23474,
+        "sha256": "7e6951ad494a47472d2a5fa9916f9135fa7dbc8cd8d9597a335a5f21edf984db",
+        "gitBlob": "7ad6ef183da14660785e49497428bbf6e1693500"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "matched": "raw/additional.tsv"
+    }
+  ],
+  "gitNoLazyFetch": true,
+  "retainedReviewSummary": {
+    "reviewedDirectoryTree": "7fe220296298016e0cc60d6da2307c5c1e30302d",
+    "sourceSubtree": "6c0e56b7ed6f2e32295f24e592b9950f5f31f8ad",
+    "publicationContractMatchesGit": true,
+    "remoteStatePublicationIdentityMatchesGit": false,
+    "sourceAdditions": 3,
+    "evidenceAdditions": 12,
+    "entryPointPrefixes": 2,
+    "fullDeltaCount": 17,
+    "protectedObjects": 38,
+    "retainedFields": 62,
+    "priorSourceAndScopePreserved": true,
+    "replayInputs": 35,
+    "contextInputs": 10,
+    "releaseFiles": 48,
+    "stagedFiles": 27,
+    "configurations": [
+      "normal",
+      "optimized"
+    ],
+    "submittedCommands": 4,
+    "matchedSubmittedStreams": 8,
+    "originalOutputs": {
+      "CUSTODY.json": {
+        "bytes": 2450,
+        "sha256": "7badd50f0c105d88c6b030da21ca200c3c28816b7b0d50859772d566cb099cde",
+        "gitBlob": "3186acb6773d8c92b4c795abf8c0f0a4d78f737b"
+      },
+      "MATRIX.tsv": {
+        "bytes": 23431,
+        "sha256": "f7bde5e0f12edfccf409ee869606c04de199a3b72ca726d2613e042fc8f535c2",
+        "gitBlob": "82629a904305581b001d9995c472944eded1d923"
+      }
+    },
+    "distinctCases": 527,
+    "counts": {
+      "Refused": 149,
+      "Unadjudicated": 140,
+      "Discrepancy": 238
+    },
+    "intervalChecks": {
+      "boundary": 10,
+      "covered": 9641,
+      "exhaustive": 10240,
+      "gapped": 657,
+      "permutations": 48,
+      "total": 10298
+    },
+    "independentlyReconstructedBothOutputs": true,
+    "baselineReference": "ee4fd4766b8fd5d5d22f7adc41f9457882e891e5e74826acee8e07b3289e64c6",
+    "supplementalCasesPerConfiguration": 457,
+    "supplementalCounts": {
+      "Discrepancy": 111,
+      "Refused": 217,
+      "Unadjudicated": 129
+    },
+    "supplementalMatrix": {
+      "bytes": 23474,
+      "sha256": "7e6951ad494a47472d2a5fa9916f9135fa7dbc8cd8d9597a335a5f21edf984db",
+      "gitBlob": "7ad6ef183da14660785e49497428bbf6e1693500"
+    },
+    "additionalIntervals": {
+      "covered": 885,
+      "gapped": 651,
+      "refused": 7
+    },
+    "additionalIntervalCount": 1543,
+    "changedReferences": 32,
+    "staleReferenceRefusals": 64,
+    "adjacentInversionsRefused": 12,
+    "adjacentTiesAllowed": 12,
+    "normalOptimizedIdentical": true,
+    "actualRowsClosed": 0,
+    "targetBuilds": 0,
+    "targetDeployments": 0,
+    "actualCustody": null
+  },
+  "actualTargetEffects": {
+    "macReads": 0,
+    "privateInspections": 0,
+    "macCommands": 0,
+    "macProcesses": 0,
+    "signals": 0,
+    "builds": 0,
+    "deployments": 0,
+    "writes": 0,
+    "synchronizations": 0,
+    "observations": 0,
+    "fixtures": 0,
+    "readerAttempts": 0,
+    "cleanups": 0,
+    "providerContacts": 0,
+    "localPublications": 0
+  },
+  "independentClosure": "Pending",
+  "sourceChanged": false,
+  "operationalAuthority": false
+}

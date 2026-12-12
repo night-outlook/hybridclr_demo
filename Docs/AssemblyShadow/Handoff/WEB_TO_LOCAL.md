@@ -1,3 +1,19 @@
+# Build custody R02 · independent review of CUST-IR-01 requested
+
+**D5B-P01-BUILD-CUSTODY-R02** · 2026-12-11 · Web metadata correction only
+
+The original custody evidence H has sole parent P. P has sole parent B. Primary corrected the publication description in a separate copy of the R01 remote record. All code, original packets and results remain unchanged. Independent closure is pending.
+
+After [README](../README.md), read the [correction](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R02_2026-12-11/CORRECTION.md), [corrected R01 record](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R02_2026-12-11/R01_REMOTE_STATE.corrected.json), [state](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R02_2026-12-11/STATE.json) and [independent review request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R02_2026-12-11/INDEPENDENT_REVIEW_REQUEST.md). Return PassBuildCustodySourceOnly or ReturnRequired.
+
+**Local Validation has no assignment.** No Local synchronization, edits, collection, publication, private access, Mac work, provider contact, Make invocation, target build, deployment, live observation, supervisor or reader execution.
+
+Use `codex/assembly-shadow-r01b-h1` for [all four repositories](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R02_2026-12-11/REMOTE_STATE.json). Verify the original evidence H `2839d9eddf2ca0c7001dc64e7ec07583fa67b23a`, its sole parent P `e12b8335fa3c83114f58f8c66b4680018bd301e3` and P’s sole parent B `6bb7ce1e65a25581c5635627d070aa7f1d5b6fe0`. Verify the separate R02 publication M and its tree externally against the [contract](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R02_2026-12-11/PUBLICATION_CONTRACT.json). M has sole parent R `661fca5e3bfa5a77b926d889ad37e62ae62e275e`. R has sole parent H. Check the four Web replay outputs and the original and corrected pins. Publish a fresh independent verdict with evidence and any remaining correction. Verify the remote result, return to Primary Implementation and stop.
+
+**Operational G2 remains blocked.** BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. All earlier passes stand. No trust root adopted. All 25 actual RA/CQ rows and F01–F13 remain open. PE-02 independently required. No Local assignment. Earlier requests below are historical.
+
+---
+
 # Build custody R01 · independent review requested
 
 **D5B-P01-BUILD-CUSTODY-R01** · 2026-12-11 · Web source only

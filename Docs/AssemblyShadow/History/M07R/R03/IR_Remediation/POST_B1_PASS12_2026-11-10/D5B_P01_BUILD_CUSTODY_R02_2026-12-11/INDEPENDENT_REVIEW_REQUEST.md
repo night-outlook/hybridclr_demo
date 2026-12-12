@@ -1,0 +1,14 @@
+# Independent review of CUST-IR-01
+
+**D5B-P01-BUILD-CUSTODY-R02 · Primary Implementation → Independently Review**
+
+Adjudicate the metadata correction for the original [build custody comparison](../D5B_P01_BUILD_CUSTODY_R01_2026-12-11/CUSTODY.md) in its existing Web scope for part of F05. The tested code and results are unchanged.
+
+Read `Docs/AssemblyShadow/README.md` and `Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md` first. Then use [the correction and exact identities](CORRECTION.md), [corrected R01 copy](R01_REMOTE_STATE.corrected.json), [checks](CHECKS.json), [R02 remote identities](REMOTE_STATE.json), [state](STATE.json), [preservation](PRESERVATION.json) and [contract](PUBLICATION_CONTRACT.json).
+
+1. Verify the externally supplied correction M and its tree. Require sole parent R `661fca5e3bfa5a77b926d889ad37e62ae62e275e`. Read each raw Git commit header with replacements disabled. Require R’s sole parent H, H’s sole parent P and P’s sole parent B. Verify the trees and the presence of the original contract and remote record at H. Confirm P contains the three source additions alone.
+2. Reproduce [CUST-IR-01](../D5B_P01_BUILD_CUSTODY_R01_INDEPENDENT_REVIEW_2026-12-11/FINDINGS.json). Compare the corrected copy to [the original](../D5B_P01_BUILD_CUSTODY_R01_2026-12-11/REMOTE_STATE.json) at H. Require the exact expected `publicationIdentity` and no other byte changes. Check both sets of lengths, SHA-256 values and Git blob IDs. Verify the historical contract against the original bytes and the R02 contract against the corrected copy. Check the correction’s own publication description separately.
+3. Verify the full R02 delta, both entry-point suffixes, retained fields, protected objects and prior BC-IR-01 closure. Follow [the existing four Web review commands](../D5B_P01_BUILD_CUSTODY_R01_INDEPENDENT_REVIEW_2026-12-11/REPRODUCTION.md). The original identity check must continue to record the historical mismatch. Confirm the unchanged 527 submitted and 457 additional scenarios, interval results and authority boundaries.
+4. State whether CUST-IR-01 is closed. Return **PassBuildCustodySourceOnly** or **ReturnRequired** with exact checked identities, independent evidence, limitations and any remaining correction. Publish a fresh sibling review packet, verify its remote commit, return to Primary Implementation and stop.
+
+Keep existing packets, sources, entry points and Local records intact. Only isolated Web Linux synthetic checks are in scope. No Local assignment or synchronization, Mac activity, private inspection, provider contact, Make invocation, target build, deployment, live observation, supervisor or reader execution. Operational G2 stays blocked. BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. All 25 actual RA/CQ rows and F01–F13 remain open. PE-02 independently required. No trust root adopted.

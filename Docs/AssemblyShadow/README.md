@@ -1,3 +1,15 @@
+# Build custody R02 · independent review of CUST-IR-01 requested
+
+**D5B-P01-BUILD-CUSTODY-R02** · 2026-12-11 · Web metadata correction only
+
+The original custody evidence H has sole parent P. P has sole parent B. Primary corrected the publication description in a separate copy of the R01 remote record. All code, original packets and results remain unchanged. Independent closure is pending.
+
+Read [WEB_TO_LOCAL](Handoff/WEB_TO_LOCAL.md), then the [correction](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R02_2026-12-11/CORRECTION.md), [corrected R01 record](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R02_2026-12-11/R01_REMOTE_STATE.corrected.json), [state](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R02_2026-12-11/STATE.json) and [independent review request](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R02_2026-12-11/INDEPENDENT_REVIEW_REQUEST.md). Return PassBuildCustodySourceOnly or ReturnRequired.
+
+**Operational G2 remains blocked.** BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. All earlier passes stand. No trust root adopted. All 25 actual RA/CQ rows and F01–F13 remain open. PE-02 independently required. No Local assignment. Earlier requests below are historical.
+
+---
+
 # Build custody R01 · independent review requested
 
 **D5B-P01-BUILD-CUSTODY-R01** · 2026-12-11 · Web source only
