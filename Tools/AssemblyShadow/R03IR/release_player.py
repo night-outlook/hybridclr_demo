@@ -1,0 +1,236 @@
+"""Bounded observation of ordinary Release ON diagnostics. No build or retry."""
+import argparse
+from contextlib import ExitStack
+import hashlib
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import time
+import uuid
+
+from reproduce_release import original, TRIAL, POOL, BUILD, MAIN, UNITY, GAME, HERE, MAIN_SHA, UNITY_SHA, GAME_SHA
+from build_capture import read, file, sha, require, write
+from run_terminal_local import IR_TARGET_SHA256, IR_TARGET_MVID, verify_ir, verify_engine
+from command_lifetime import group_exists
+sys.path.insert(0, str(HERE.parent / 'R02'))
+from process_identity import kernel_identity, same_birth
+
+FIXTURE = ('a618f010c4a6468ac3b9cac7a84800ff77b98691:Docs/AssemblyShadow/History/M07R/R03/'
+           'local-validation-20261010-ir-r03-02-e-native-receipt/batch/host/ir-side-effect/')
+FIXTURE_RECEIPT = '8858b101c5188f0acf0dd076cf05d04134bcfcff0f7fdfd1db86b8f7703f1c0c'
+CASES = {'baseline-owner': 'IR-R03-02-release-baseline', 'type-resolution': 'IR-R03-02-release-type',
+         'engine-unhandled': 'IR-R03-02-release-engine'}
+IMAGES = (MAIN, UNITY, GAME)
+
+
+def sync(path):
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def save(path, data):
+    write(path, data)
+    sync(path)
+    sync(path.parent)
+
+
+def fixture(root):
+    for name, digest in [('Methods.dll', IR_TARGET_SHA256), ('ir-target.json', FIXTURE_RECEIPT)]:
+        data = subprocess.check_output(['git', '-C', HERE.parents[2], 'show', FIXTURE + name], timeout=15)
+        require(hashlib.sha256(data).hexdigest() == digest, 'Changed fixture ' + name)
+        with (root / name).open('xb') as stream:
+            stream.write(data)
+        (root / name).chmod(0o400)
+        sync(root / name)
+    row = read(root / 'ir-target.json')
+    dll = root / 'Methods.dll'
+    require(row['sha256'] == IR_TARGET_SHA256 and row['mvid'] == IR_TARGET_MVID and
+            row['size'] == dll.stat().st_size and row['kind'] == 'R03IRSideEffectFixture' and
+            row['expectedIncrementPerCall'] == 1 and row['sideEffectInstructionsVerified'] is True and
+            row['layoutEditorAdmission'] == 'Passed' and row['runtimeAcceptance'] is False and
+            all(sha(file(TRIAL / 'host/player-fixtures' / folder / 'Methods.dll')) != IR_TARGET_SHA256
+                for folder in ['baseline', 'virtual-slot']), 'Fixture binding failed')
+    return dll
+
+
+def binding(stream):
+    st = os.fstat(stream.fileno())
+    require(os.path.samestat(st, file(stream.name).stat()), 'Replaced input: ' + stream.name)
+    stream.seek(0)
+    h = hashlib.sha256()
+    for chunk in iter(lambda: stream.read(1024*1024), b''):
+        h.update(chunk)
+    return dict(device=st.st_dev, inode=st.st_ino, size=st.st_size, sha256=h.hexdigest())
+
+
+def mapped(text, pid, images):
+    lines = text.splitlines()
+    require(lines and lines[0] == 'p' + str(pid), 'Wrong process observation')
+    matches, current = {}, {}
+    for line in lines[1:]:
+        if line.startswith('f'):
+            current = {'f': line[1:]}
+        elif line[:1] in ('D', 'i', 'n'):
+            current[line[0]] = line[1:]
+            if line.startswith('n') and line[1:] in images and current.get('f') == 'txt':
+                path = line[1:]
+                row = images[path]
+                require(int(current['D'], 16) == row['device'] and int(current['i']) == row['inode'],
+                        'Image mapping identity mismatch')
+                matches[path] = dict(current)
+    return matches
+
+
+def live(info, pid):
+    require(info and info['pid'] == pid and info['parent'] == os.getpid() and info['group'] == pid
+            and info['uid'] == os.getuid() and not info['zombie'] and not info['exiting'],
+            'Missing live owned birth')
+
+
+def witness(proc, images, deadline):
+    pid = proc.pid
+    first = kernel_identity(pid)
+    live(first, pid)
+    while time.monotonic() < deadline:
+        before = kernel_identity(pid)
+        live(before, pid)
+        require(same_birth(first, before), 'Changed birth')
+        sample = subprocess.run(['/usr/sbin/lsof', '-nP', '-a', '-p', str(pid), '-d', 'txt', '-FpfiDn'],
+                                capture_output=True, text=True, timeout=3)
+        after = kernel_identity(pid)
+        live(after, pid)
+        require(same_birth(before, after) and sample.returncode == 0, 'Incomplete mapping sample')
+        matches = mapped(sample.stdout, pid, images)
+        if matches.keys() == images.keys():
+            return dict(before=before, after=after, mappings=matches, observedNs=time.monotonic_ns())
+        time.sleep(.01)
+    raise RuntimeError('No complete live image observation')
+
+
+def check_exit(code, expired, remaining, observed):
+    require(code == 0 and not expired and not remaining and observed, 'Exit or live observation failed')
+
+
+def launch(root, argv, images):
+    env = {k: os.environ[k] for k in ('HOME', 'USER', 'LOGNAME', 'TMPDIR', 'LANG') if k in os.environ}
+    env['PATH'] = '/usr/bin:/bin:/usr/sbin:/sbin'
+    start = time.monotonic_ns()
+    deadline = start / 1e9 + 180
+    result = dict(command=argv, env=env, cwd=str(root), parent=os.getpid(), startNs=start,
+                  deadlineNs=start+180_000_000_000, runtimeAcceptance=False)
+    save(root / 'launch.json', result)
+    with (root / 'stdout.log').open('xb') as stdout, (root / 'stderr.log').open('xb') as stderr:
+        proc = subprocess.Popen(argv, env=env, cwd=root, start_new_session=True, stdin=subprocess.DEVNULL,
+                                stdout=stdout, stderr=stderr, close_fds=True)
+        result['pid'] = proc.pid
+        try:
+            try:
+                result['observation'] = witness(proc, images, min(deadline, time.monotonic()+10))
+            except Exception as exc:
+                result['observationError'] = str(exc)
+            proc.wait(timeout=max(0, deadline-time.monotonic()))
+        finally:
+            if proc.returncode is None:
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                proc.wait(timeout=10)
+            result.update(exitCode=proc.returncode, waitedNs=time.monotonic_ns(),
+                          expired=time.monotonic() >= deadline, remainingGroup=group_exists(proc.pid))
+            save(root / 'exit.json', result)
+    check_exit(result['exitCode'], result['expired'], result['remainingGroup'], result.get('observation'))
+    return result
+
+def closed_outputs(root):
+    result = {}
+    for path in sorted(root.iterdir()):
+        if not path.is_file() or path.is_symlink():
+            raise RuntimeError('Unexpected evidence entry')
+        require(path.stat().st_size <= 64 * 1024 * 1024, 'Oversize evidence')
+        sync(file(path))
+        result[path.name] = sha(path)
+    sync(root)
+    check = subprocess.run(['/usr/sbin/lsof', '-nP', '-Fpa', *[str(root/n) for n in result]],
+                           capture_output=True, timeout=10)
+    require(check.returncode == 1 and not check.stdout and not check.stderr, 'Unresolved output handles')
+    return result
+
+
+def run_case(root, stimulus):
+    root.mkdir(mode=0o700)
+    verdict = dict(result='Incomplete', stimulus=stimulus, runtimeAcceptance=False, buildAccepted=False)
+    try:
+        baseline = original()
+        dll = fixture(root)
+        nonce = uuid.uuid4().hex
+        request = dict(schemaVersion=1, runId=nonce, caseId=CASES[stimulus],
+                       baselineId='R03IR-Isolated-candidate-release', dllPath=str(dll),
+                       dllSha256=IR_TARGET_SHA256, stimulus=stimulus)
+        req, raw, log = root/'request.json', root/'raw.json', root/'Player.log'
+        save(req, request)
+        req.chmod(0o400)
+        argv = [str(MAIN), '-batchmode', '-nographics', '-r03IrRequest', str(req),
+                '-r03IrOutput', str(raw), '-r03IrRunId', nonce, '-logFile', str(log)]
+        receipt = BUILD / 'build-receipt.json'
+        with ExitStack() as stack:
+            streams = {str(p): stack.enter_context(file(p).open('rb'))
+                       for p in (*IMAGES, receipt, dll, root/'ir-target.json', req)}
+            pinned = {k: binding(v) for k, v in streams.items()}
+            for path, expected in zip(IMAGES, (MAIN_SHA, UNITY_SHA, GAME_SHA)):
+                require(pinned[str(path)]['sha256'] == expected, 'Unexpected image bytes')
+                sig = subprocess.run(['/usr/bin/codesign', '-dvv', path], capture_output=True, text=True,
+                                     timeout=10, check=True)
+                require('Signature=adhoc' in sig.stderr.splitlines(), 'Unexpected signing identity')
+            require(read(req) == request and pinned[str(dll)]['sha256'] == IR_TARGET_SHA256 and
+                    pinned[str(receipt)]['sha256'] == '555da8e802685ef4ca9eb7aabd79cb58380c6e6205e20c445a3962020c63b13a',
+                    'Wrong launch input')
+            save(root/'inputs.json', dict(pinned=pinned, build=baseline))
+            require({p.name for p in root.iterdir()} ==
+                    {'Methods.dll', 'ir-target.json', 'request.json', 'inputs.json'}, 'Stale case evidence')
+            observed = launch(root, argv, {str(p): pinned[str(p)] for p in IMAGES})
+            require({k: binding(v) for k, v in streams.items()} == pinned, 'Changed launch input')
+        hashes = closed_outputs(root)
+        report = read(raw)
+        require(report['requestSha256'] == hashes[req.name] == pinned[str(req)]['sha256'],
+                'Raw request digest mismatch')
+        if stimulus == 'engine-unhandled':
+            semantic = verify_engine(report, request, observed, file(log).read_text())
+        else:
+            semantic = verify_ir(report, request, observed, pinned[str(receipt)]['sha256'], raw_path=raw)
+        require(semantic['result'] == 'Passed' and file(log).stat().st_size > 0 and original() == baseline,
+                'Incomplete semantic result or changed app')
+        require(closed_outputs(root) == hashes, 'Changed case evidence')
+        verdict.update(result='Observed', verifier=semantic, hashes=hashes, pid=observed['pid'], runId=nonce)
+    except BaseException as exc:
+        verdict['error'] = repr(exc)
+        raise
+    finally:
+        save(root/'diagnostic.json', verdict)
+    require(read(root/'diagnostic.json') == verdict, 'Diagnostic receipt changed')
+
+
+def run(root, stimuli):
+    require(root.parent == POOL and root.resolve() == root and not root.exists(), 'Fresh task required')
+    require(stimuli in (list(CASES), ['baseline-owner']), 'Out-of-order or duplicate cases')
+    require(sys.platform == 'darwin', 'Darwin observations required')
+    root.mkdir(mode=0o700)
+    sync(root.parent)
+    for stimulus in stimuli:
+        subprocess.run([sys.executable, '-B', str(HERE.parent / 'Maintenance/space_policy.py'), 'plan',
+                        str(POOL), '--peak-mib', '1024', '--growth-mib', '512'], check=True)
+        run_case(root / stimulus, stimulus)
+        sync(root)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--cases', required=True, nargs='+', choices=CASES)
+    args = parser.parse_args()
+    run(args.output, args.cases)

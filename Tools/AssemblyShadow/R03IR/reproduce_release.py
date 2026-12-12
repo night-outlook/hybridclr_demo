@@ -3,6 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import time
@@ -42,17 +43,21 @@ def identity(path):
     return dict(resolved=str(real), sha256=sha(file(real)), device=st.st_dev, inode=st.st_ino)
 
 
-def invoke(root, name, argv, cwd):
+def invoke(root, name, argv, cwd, *, epoch=None):
     require(shutil.disk_usage(root).free >= 50 * 1024**3, 'Low disk capacity')
-    write(root / (name + '.command.json'), dict(argv=argv, cwd=str(cwd), start=time.time_ns()))
+    write(root / (name + '.command.json'), dict(argv=argv, cwd=str(cwd), start=time.time_ns(), sourceDateEpoch=epoch))
     with (root / (name + '.log')).open('xb') as out:
-        run = subprocess.run(argv, cwd=cwd, stdin=subprocess.DEVNULL, stdout=out,
+        env = dict(os.environ)
+        env.pop('SOURCE_DATE_EPOCH', None)
+        if epoch is not None:
+            env['SOURCE_DATE_EPOCH'] = str(epoch)
+        run = subprocess.run(argv, cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=out,
                              stderr=subprocess.STDOUT, timeout=180)
     write(root / (name + '.exit.json'), dict(exit=run.returncode, end=time.time_ns()))
     require(run.returncode == 0, 'Failed native action: ' + name)
 
 
-def replay(root):
+def replay(root, *, reproduce_clock=False):
     require(root.parent == POOL and root.resolve() == root and not root.exists(), 'Fresh pool task required')
     subprocess.run(['python3', '-B', str(HERE.parent / 'Maintenance/space_policy.py'), 'plan',
                     str(POOL), '--peak-mib', '6144', '--growth-mib', '4096'], check=True)
@@ -97,7 +102,14 @@ def replay(root):
         if '-include-pch' in command:
             j = command.index('-include-pch') + 1
             command[j] = str(file(root / command[j]))
-        invoke(root, str(i), command, PROJECT)
+        epoch = None
+        if reproduce_clock and i == 203:
+            # Match the observed C macro spelling. This is a declared replay
+            # input, not an observation of the original compiler environment.
+            require(b'Unity IL2CPP (Dec 12 2026 03:20:53)' in file(PROJECT / rel).read_bytes(),
+                    'Unexpected native version string')
+            epoch = 1797045653
+        invoke(root, str(i), command, PROJECT, epoch=epoch)
         dep = out.with_suffix('.d')
         def inputs(path):
             return {bee_events.location(PROJECT, value) for value in bee_events.make_words(
@@ -118,7 +130,8 @@ def replay(root):
     output = root / image
     linked = sha(file(output))
     require(inventory() == before, 'Replay inputs changed')
-    manifest = dict(objectsMatched=sum(r['replay'] == r['original'] for r in rows if r['kind']=='compile'),
+    manifest = dict(reproducedClockNode=203 if reproduce_clock else None,
+                    objectsMatched=sum(r['replay'] == r['original'] for r in rows if r['kind']=='compile'),
                     pchMatched=sum(r['replay'] == r['original'] for r in rows if r['kind']=='pch'),
                     linked=linked, originalLinked=sha(file(PROJECT / image)), linkMap=sha(file(root/'link.map')),
                     trace=sha(file(root/'link.log')), buildAccepted=False, runtimeAcceptance=False)
@@ -135,4 +148,6 @@ def replay(root):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
-    replay(parser.parse_args().output)
+    parser.add_argument('--reproduce-clock', action='store_true')
+    args = parser.parse_args()
+    replay(args.output, reproduce_clock=args.reproduce_clock)
