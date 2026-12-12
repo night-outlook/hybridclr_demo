@@ -9,6 +9,7 @@ import uuid
 from release_player import (POOL, HERE, file, sha, read, save, sync, supervised, binding,
                             closed_outputs, launch, require)
 from batch_contract import verify_raw
+from focused_tail import project_tail
 from ir_original_fixtures import validate_inventory
 
 INVENTORY = 'bcb4fba174fdcf1368a66357d1220b83e8bcc7ba0825431be704bafd4b57071b'
@@ -43,11 +44,25 @@ def request_for(case, fixtures):
                 **{k: case.get(k, False) for k in ('observeMethod','oldExecutionGuard','noPatch','producerControl')})
 
 
+def tail_mode(case):
+    if case['outcome'] == 'admission-reject':
+        return 'reject'
+    if case.get('oldExecutionGuard'):
+        require(case['outcome'] == 'success' and case['observeMethod'] and
+                case['invoke'] == 'Methods', 'Wrong guard stimulus')
+        return 'guard'
+    return None
+
+
 def observe(root, case, control, digest):
     root.mkdir(mode=0o700)
     verdict = dict(result='Incomplete', case=case['id'], role=case['role'], runtimeAcceptance=False)
     try:
-        before = supervised(control, digest, case['role'])
+        role = {'candidate-release': 'candidate-tailrelease', 'candidate-debug': 'candidate-taildebug',
+                'candidate-off': 'candidate-off'}[case['role']]
+        mode = tail_mode(case)
+        verdict.update(profile=role, nativeTail=mode)
+        before = supervised(control, digest, role)
         seal = control/'supervised.json'
         trial = Path(read(seal)['trial'])
         require(trial.parent == POOL and sha(file(trial/'trial.json')) == before['trial'], 'Wrong trial')
@@ -60,6 +75,8 @@ def observe(root, case, control, digest):
                                              'Frameworks/GameAssembly.dylib')]
         argv = [str(images[0]), '-batchmode', '-nographics', '-r03Request', str(req), '-r03Output',
                 str(raw), '-r03RunId', request['runId'], '-logFile', str(log)]
+        if mode:
+            argv.extend(['-r03NativeTail', mode])
         with ExitStack() as stack:
             pins = {str(p): before['files'][str(p.relative_to(app))] for p in images}
             pins.update({d['path']: d['sha256'] for d in request['dlls']})
@@ -74,8 +91,11 @@ def observe(root, case, control, digest):
             require(held == {p: binding(f) for p, f in streams.items()}, 'Changed launch input')
         hashes = closed_outputs(root)
         require(hashes[req.name] == pins[str(req)] and file(log).stat().st_size, 'Request or log mismatch')
-        result = verify_raw(request, read(raw), case, hashes[req.name], exit_record['pid'])
-        require(supervised(control, digest, case['role']) == before and closed_outputs(root) == hashes,
+        data = read(raw)
+        if mode:
+            data = project_tail(data, case, exit_record['pid'])
+        result = verify_raw(request, data, case, hashes[req.name], exit_record['pid'])
+        require(supervised(control, digest, role) == before and closed_outputs(root) == hashes,
                 'Changed package or output')
         verdict.update(result='Observed', pid=exit_record['pid'], hashes=hashes, semantic=result,
                        receipt=digest, runId=request['runId'])

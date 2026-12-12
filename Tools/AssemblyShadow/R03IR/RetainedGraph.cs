@@ -27,6 +27,21 @@ internal static class RetainedGraph
         var before = args.Skip(2).Take(count).Select(Describe).ToArray();
         var after = args.Skip(2 + count).Select(Describe).ToArray();
         var roots = AssemblyReferenceGraph.DetectChangedRoots(before, after);
+        if (args[0].StartsWith("P", StringComparison.Ordinal))
+        {
+            // Mirror R03CompletionBuild, keeping the semantic-only comparison visible.
+            Console.WriteLine("semanticRoots\t" + string.Join(",", roots));
+            string[] requested;
+            switch (args[0])
+            {
+                case "P03": requested = after.Select(d => d.name).ToArray(); break;
+                case "P02": requested = new[] { "AssemblyA.Implementation.Extensibility" }; break;
+                case "P01": case "P04": case "P05":
+                    requested = new[] { "AssemblyA.Implementation.Internal" }; break;
+                default: throw new ArgumentException();
+            }
+            roots = AssemblyReferenceGraph.DetectChangedRoots(before, after, requested);
+        }
         if (args[0] == "ordinary" || args[0] == "ordinary-flag")
         {
             var consumer = after.Single(d => d.name == "A");

@@ -16,7 +16,17 @@ TRACE = POOL / '033e0c9f-f165-434e-9c8c-c969e4f4d2eb/link.log'
 TRACE_SHA = 'd3c0d0f9c890b500e6a7b6d2ef8c3322d6185c4a59782b68f836974ca058e7de'
 
 
+TAIL_INPUTS = {
+    'candidate-tailrelease': ('da6935039dc4402ca3ad7305b3a5c3c362870618a013dbd196733af4c54cec5c',
+                              '11599267dcf3c68f056035a64657ab39b714c354a87b72bc56929292e1333a35'),
+    'candidate-taildebug': ('b7d781174d91b0dfc075f03db2c4481753601df9d772e3373d73737c4a99f13c',
+                              '11599267dcf3c68f056035a64657ab39b714c354a87b72bc56929292e1333a35'),
+}
 PINS = {
+    'candidate-tailrelease': ('433f38638b4876751b0ba57a7ca86a1619bc4ca8b6fdb4ac5d2ab08c38dfe121',
+                              'a8d6cf1c42e90ca9026e2f675687a0af24ce9af86f7cdd136378230777b09da0'),
+    'candidate-taildebug': ('da777068b7ee507f9d6ade055cbec32bacd4887e8f67b20352e7839d4c97580a',
+                              '614e4efb057065b6c83d477eea34c09561a1aa33867abd4ce9118a0cb16a1124'),
     'candidate-variants': ('0fbe067c67e766f43fec0f30f71435b175c748e84525c48d8c837b6f4b5bc8e8',
                            'def4c9557fb63762565236d96ccfea039d82c7c07ccd7267aa44b1850838b520'),
     'candidate-release': ('b67fdb12b043dde1386b0bfae098e07ffeaf3ddc38067c7a25197f9e8d1a5502',
@@ -231,7 +241,12 @@ def build(root, trial, digest, role):
     require(trial.parent == POOL and trial.resolve() == trial and sha(file(trial/'trial.json')) == digest,
             'Unpinned generation')
     report = read(trial/'trial.json')
-    generation_role = 'candidate-release' if role == 'candidate-variants' else role
+    generation_role = {'candidate-variants': 'candidate-release', 'candidate-tailrelease': 'candidate-release',
+                       'candidate-taildebug': 'candidate-debug'}.get(role, role)
+    require(read(trial/'prepared.json').get('focused', False) is (role in TAIL_INPUTS), 'Wrong focused mode')
+    if role in TAIL_INPUTS:
+        require((sha(file(trial/'prepared.json')), sha(file(trial/'focused.cpp'))) == TAIL_INPUTS[role],
+                'Focused input drift')
     # The original Release had a dependency-order parser failure. Only that
     # precise retained trial can use the corrected offline recheck below.
     collector = 'Incomplete' if role == 'candidate-release' else 'CapturedForAnalysis'
@@ -265,7 +280,7 @@ def build(root, trial, digest, role):
     inputs = snapshot([path, graph['PayloadsFile'], old.parent/'build-receipt.json',
                        '/usr/bin/codesign', *[links/p['path'] for p in receipt['linkedDlls']]])
     write(root/'generation.json', dict(inputs=inputs, trial=str(trial), trialSha256=digest, role=role))
-    link = native(root, project, graph['Nodes'], role)
+    link = native(root, project, graph['Nodes'], generation_role)
     bundle = package(root, project, old, graph, link)
     require(snapshot(inputs) == inputs and recheck(trial) == baseline, 'Generation drift')
     records = {p.name: sha(file(p)) for p in root.iterdir() if p.is_file()}

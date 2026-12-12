@@ -67,6 +67,12 @@ def project_tail(data, case, pid):
     """Preserve the original envelope and derive the existing verifier's input."""
     require(data['kind'] == 'R03FocusedNativeTailV1' and data['pid'] == pid and
             data['prior']['pid'] == pid, 'Wrong native tail')
+    from batch_contract import fields
+    common = 'kind pid prior firstReturn first final '
+    extra = ('validateCode before afterSmall afterFirst afterSecond smallCapacity smallReturn secondReturn second'
+             if case['outcome'] == 'admission-reject' else 'method phase')
+    fields(data, common + extra, 'Focused native envelope')
+    fields(data['final'], 'stateCode diagnosticsCode diagnostics recoveryCode recovery', 'Final native state')
     prior = data['prior']
     final = data['final']
     result = dict(prior, finalState=final['stateCode'], runtimeProbe=data['first'])
@@ -75,7 +81,8 @@ def project_tail(data, case, pid):
     require(data['firstReturn'] == len(data['first'].encode()) and final['diagnosticsCode'] == 0 and
             final['recoveryCode'] == 0, 'Incomplete native read')
     if case['outcome'] == 'admission-reject':
-        require(prior['phase'] == 'Validate' and not prior['published'], 'Not at validation')
+        require(type(data['validateCode']) is int and data['validateCode'] == 16 and
+                prior['phase'] == 'Validate' and not prior['published'], 'Not at validation')
         result['steps'] = prior['steps'] + [dict(phase=prior['phase'], code=data['validateCode'],
                                                  state=data['before']['stateCode'])]
         observation = {k: data[k] for k in ('before','afterSmall','afterFirst','afterSecond','smallCapacity',
@@ -84,6 +91,6 @@ def project_tail(data, case, pid):
         result['rejectionProbe'] = json.dumps(observation)
     else:
         require(case.get('oldExecutionGuard') and prior['phase'] == 'NativeMethod' and prior['published']
-                and data['method'] and final['stateCode'] == 9, 'Not an old method guard')
+                and data['phase'] == 'Completed' and data['method'] and final['stateCode'] == 9, 'Not an old method guard')
         result.update(nativeMethod=data['method'], phase=data['phase'])
     return result

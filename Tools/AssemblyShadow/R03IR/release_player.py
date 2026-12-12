@@ -181,7 +181,7 @@ def supervised(root, digest, role):
     receipt = file(root/'supervised.json')
     require(sha(receipt) == digest, 'Control receipt mismatch')
     record = read(receipt)
-    require(record['role'] == role and role in CONTROLS and record['buildAccepted'] is False and
+    require(record['role'] == role and role in PINS and record['buildAccepted'] is False and
             record['runtimeAcceptance'] is False, 'Wrong terminal control')
     generation = read(root/'generation.json')
     require(record['trialSha256'] == PINS[role][0] and

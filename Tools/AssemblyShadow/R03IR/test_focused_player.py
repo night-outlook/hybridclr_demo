@@ -61,3 +61,40 @@ class MatrixTests(unittest.TestCase):
             self.assertEqual(read(config)['sourceManifestSha256'], sha(manifest))
             self.assertEqual(read(manifest)['files'][0]['sha256'], sha(path))
             self.assertTrue((root/'focused.cpp').read_bytes().startswith(b'// original\n//'))
+
+    def test_native_modes(self):
+        from focused_player import tail_mode
+        rows = cases('candidate-release') + cases('candidate-debug') + cases('candidate-release', True)
+        self.assertEqual([c['id'][:3] for c in rows if tail_mode(c) == 'reject'],
+                         ['C02','C08','C09','C10','D01'])
+        self.assertEqual([c['id'][:3] for c in rows if tail_mode(c) == 'guard'], ['C04','D03','PC-'])
+
+    def test_envelope_round_trip(self):
+        from audit_s_graph import BASE
+        from focused_player import read, sha, verify_raw
+        from focused_tail import project_tail
+        import json
+        for case in (cases('candidate-release')[1], cases('candidate-release')[3]):
+            root = BASE/'players'/case['id']
+            raw = read(root/'raw.json')
+            req = read(root/'request.json')
+            pid = raw['pid']
+            prior = dict(raw)
+            final = {k: raw[k] for k in ('diagnostics','diagnosticsCode','recovery','recoveryCode')}
+            final['stateCode'] = raw['finalState']
+            data = dict(kind='R03FocusedNativeTailV1', pid=pid, prior=prior, final=final,
+                        first=raw['runtimeProbe'], firstReturn=len(raw['runtimeProbe'].encode()))
+            if case['outcome'] == 'admission-reject':
+                obs = json.loads(raw['rejectionProbe'])
+                prior['steps'] = raw['steps'][:-1]
+                data.update(validateCode=16, second=obs.pop('repeatedProbe'))
+                data.update({k:v for k,v in obs.items() if k not in ('schemaVersion','policy')})
+            else:
+                prior['phase'] = 'NativeMethod'
+                data.update(method=raw['nativeMethod'], phase=raw['phase'])
+            args = case, sha(root/'request.json'), pid
+            self.assertEqual(verify_raw(req, project_tail(data,case,pid), *args), verify_raw(req,raw,*args))
+            with self.assertRaises(ContractError):
+                project_tail(dict(data, extra=True),case,pid)
+            with self.assertRaises(ContractError):
+                verify_raw(req, project_tail(data,case,pid), case, '0'*64, pid)

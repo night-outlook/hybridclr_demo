@@ -46,6 +46,7 @@ def checked_sdk_scratch(raw, workspace, output, unity_contents):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--workspace-snapshot', type=Path, help='Current clean host quartet only')
     parser.add_argument('--workspace',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--unity',type=Path)
@@ -57,6 +58,21 @@ def main():
     native=ws/'il2cpp_plus'; hybrid=ws/'hybridclr';demo=ws/'hybridclr_demo'
     pins=loads((demo/'Tools/AssemblyShadow/R03/source-pins.json').read_text())
     candidate=args.candidate_native_sha
+    if args.workspace_snapshot:
+        require(not args.unity and not candidate and not args.sdk_scratch, 'Host snapshot only')
+        snapshot=loads(args.workspace_snapshot.read_text())
+        repos=snapshot['repositories']
+        require(snapshot['workspaceRoot']==str(ws) and
+                set(repos)=={'hybridclr_demo','hybridclr','hybridclr_unity','il2cpp_plus'}, 'Wrong quartet')
+        pins={name:row['sha'] for name,row in repos.items()}
+        for name,row in repos.items():
+            path=ws/name
+            def git(*args):
+                return subprocess.check_output(['git','-C',str(path),*args],text=True).strip()
+            require(row['path']==str(path)==git('rev-parse','--show-toplevel') and
+                    row['branch']==git('branch','--show-current') and row['branch'] and
+                    pins[name]==git('rev-parse','HEAD') and not git('status','--porcelain'),
+                    'Dirty or mismatched repository '+name)
     if candidate is not None:
         require(bool(args.unity) and bool(re.fullmatch(r'[0-9a-f]{40}',candidate)),
                 'Explicit 40-hex candidate pin requires official --unity syntax-only mode')
@@ -68,6 +84,8 @@ def main():
     c=Commands(output); result={'kind':'R03NativeRuntimePrerequisites','result':'Failed','platform':platform.platform(),
                                'unitCases':[],'translationUnits':[], 'runtimeAcceptance':False,'unityEditorRun':False,
                                'candidateNativeSha':candidate,'historicalPinsOverriddenOnDisk':False}
+    if args.workspace_snapshot:
+        result['workspacePins']=pins
     files=[p for root in (native/'libil2cpp/vm',native/'libil2cpp/gc',native/'tools/r03',hybrid/'hybridclr/metadata') for p in root.glob('*')
            if p.is_file() and (p.name.startswith('AssemblyShadow') or p.name in ('InterpreterImage.h','StagedAssembly.cpp','runtime_probe_tests.cpp','runtime_probe_other.cpp','producer_fence_tests.cpp','probe_identity_tests.cpp','GarbageCollector.cpp','Runtime.cpp','Object.cpp'))]
     sources=[{'path':str(p.relative_to(ws)),'sha256':sha(p)} for p in sorted(files)]

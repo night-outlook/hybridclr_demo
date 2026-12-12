@@ -17,7 +17,7 @@ def parse_case(stdout):
             require(len(values) == 2 and values[0] not in data[tag], 'Invalid graph assembly')
             data[tag][values[0]] = values[1]
         else:
-            require(tag in ('roots', 'order', 'closure', 'rejection') and
+            require(tag in ('semanticRoots', 'roots', 'order', 'closure', 'rejection') and
                     tag not in data and len(values) == 1, 'Invalid graph row')
             data[tag] = values[0].split(',') if values[0] else []
     require(data['before'] and data['after'] and 'roots' in data, 'Missing graph rows')
@@ -80,8 +80,12 @@ def run(output):
     for row in read(ART/'integration.json')['patches']:
         name = row['patchId']
         data = exercise(name, reference, target(ART/'integration'/name/'generation'),
-                        row['installedBaselineRoots'], row['loadOrder'])
+                        row['installedBaselineRoots'], row['loadOrder'], mode=name)
         manifest = read(linked(row,'patchManifest','patchManifestSha256'))
+        require(data['roots'] == manifest['changedRoots'] and
+                sorted(data['semanticRoots']) == sorted(k for k in data['after']
+                                                       if data['before'][k] != data['after'][k]),
+                'Explicit or semantic roots differ '+name)
         require(all(data['after'][r['name']] == r['semanticHash'] for r in manifest['closure']),
                 'Semantic hash disagreement '+name)
     require(all(sha(Path(p)) == h for p,h in inputs.items()), 'Input drift')
