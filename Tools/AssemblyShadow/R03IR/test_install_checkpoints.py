@@ -73,6 +73,7 @@ class InstallationTests(TestCase):
         with self.assertRaisesRegex(RuntimeError, 'failed snapshot'):
             self.run_protocol()
         self.assertFalse((self.folder / 'installed.ack').exists())
+        self.assertTrue((self.folder / 'installed.rejected').is_file())
         self.capture.generated.assert_not_called()
 
     def test_no_editor(self):

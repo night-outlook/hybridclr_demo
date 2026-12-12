@@ -26,6 +26,17 @@ class Staging:
         self.builds = {}
 
 
+def stage_editor_version(demo, project):
+    # The historical copier writes the short form. Unity rewrites that file
+    # during import, before the first retained input check.
+    relative = 'ProjectSettings/ProjectVersion.txt'
+    data = (demo / relative).read_bytes()
+    require(data.splitlines() == [b'm_EditorVersion: 2022.3.62f2',
+                                  b'm_EditorVersionWithRevision: 2022.3.62f2 (7670c08855a9)'],
+            'Expected the full pinned Editor revision')
+    (project / relative).write_bytes(data)
+
+
 def stage(snapshot, root, name):
     require(name in ROLES, 'Unknown terminal build role')
     workspace = HERE.parents[3]
@@ -44,6 +55,7 @@ def stage(snapshot, root, name):
     batch = Staging(root, workspace, pins)
     fixtures = original_s_fixtures(batch)
     prepared = prepare_ir(batch, role)
+    stage_editor_version(workspace / 'hybridclr_demo', project)
     config = Path(prepared['configuration'])
     instrument(project, config)
     actual = loads(config.read_text())

@@ -59,6 +59,7 @@ def instrument(project, config):
 def serve(capture, snapshot, timeout=600, *, stopped=None, check=None):
     """LV starts this before Editor startup and routes later actions to the same capture."""
     folder = capture.build / 'checkpoints'
+    pending = None
     try:
         canonical_path(capture.build, directory=True)
         folder.mkdir()
@@ -71,6 +72,7 @@ def serve(capture, snapshot, timeout=600, *, stopped=None, check=None):
                 require(stopped is None or not stopped.is_set(), 'Editor exited before ' + phase)
                 require(time.monotonic() < deadline, 'Missing checkpoint: ' + phase)
                 time.sleep(.05)
+            pending = folder / (phase + '.rejected')
             started = time.monotonic()
             row = read(request)
             nonce = row['nonce']
@@ -93,10 +95,18 @@ def serve(capture, snapshot, timeout=600, *, stopped=None, check=None):
             with temp.open('x') as stream:
                 stream.write(nonce)
             (folder / (phase + '.ack')).hardlink_to(temp)
+            pending = None
             temp.unlink()
             capture.barriers.append(phase)
         return capture
     except Exception as exc:
+        # Wake the waiting Editor on a failed snapshot without ever writing an
+        # acknowledgement. A failed notification still leaves its timeout intact.
+        if pending is not None:
+            try:
+                pending.touch(exist_ok=False)
+            except OSError:
+                pass
         if capture.state not in ('failed', 'closed'):
             capture.stop(str(exc))
         raise

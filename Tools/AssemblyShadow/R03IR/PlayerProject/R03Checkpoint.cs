@@ -25,7 +25,8 @@ namespace AssemblyShadow.R03.Editor
             string dir = Path.Combine(Path.GetDirectoryName(config), "checkpoints");
             string request = Path.Combine(dir, phase + ".json");
             string ack = Path.Combine(dir, phase + ".ack");
-            if (!Directory.Exists(dir) || File.Exists(request) || File.Exists(ack))
+            string rejected = Path.Combine(dir, phase + ".rejected");
+            if (!Directory.Exists(dir) || File.Exists(request) || File.Exists(ack) || File.Exists(rejected))
                 throw new BuildFailedException("Missing observer or stale checkpoint: " + phase);
             var row = new Request { phase = phase, nonce = Guid.NewGuid().ToString("N"),
                 package = Path.GetFullPath(info.resolvedPath) };
@@ -38,6 +39,8 @@ namespace AssemblyShadow.R03.Editor
             var watch = Stopwatch.StartNew();
             while (watch.Elapsed.TotalSeconds < 120)
             {
+                if (File.Exists(rejected))
+                    throw new BuildFailedException("Observer rejected checkpoint: " + phase);
                 if (File.Exists(ack))
                 {
                     if (File.ReadAllText(ack) != row.nonce)
