@@ -1,3 +1,13 @@
+# Build comparison R01 · independent review requested
+
+**D5B-P01-BUILD-COMPARISON-R01** · 2026-12-11 · Web source only
+
+Read [WEB_TO_LOCAL](Handoff/WEB_TO_LOCAL.md), then the [roster acceptance](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_2026-12-11/ROSTER_ACCEPTANCE.md), [build comparison](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_2026-12-11/COMPARISON.md), [state](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_2026-12-11/STATE.json) and [independent review request](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_2026-12-11/INDEPENDENT_REVIEW_REQUEST.md). Primary accepted PassRosterCoverageSourceOnly from `8ac111e40b26ca069441dadecee37ff3b4f93315` without corrections. The new checks compare 27 inputs at five points, both argument vectors against the reviewed recipe and the deployed copy against build A. Across 708 synthetic cases, 701 expected refusals and seven unadjudicated matches were reproduced. Actual toolchain, build and delivery remain unbound.
+
+**Operational G2 remains blocked.** All earlier passes stand. BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. No trust root adopted. All 25 actual RA/CQ rows and F01–F13 remain open. PE-02 independently required. No Local assignment or Mac operation. Earlier assignments below are historical.
+
+---
+
 # Storage roster coverage R01 · independent review requested
 
 **D5B-P01-ROSTER-COVERAGE-R01** · 2026-12-11 · Web source only

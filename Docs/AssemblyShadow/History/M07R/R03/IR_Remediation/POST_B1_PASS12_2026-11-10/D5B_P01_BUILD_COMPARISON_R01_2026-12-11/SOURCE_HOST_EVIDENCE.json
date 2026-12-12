@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-BUILD-COMPARISON-R01",
+  "date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "baseCommit": "8ac111e40b26ca069441dadecee37ff3b4f93315",
+  "baseTree": "86cc6dd9f23673de276b89e2c66a7935aa4826a0",
+  "sourceCommit": "ecd37c18281b2e680f98bf95a6aedcd146a49823",
+  "sourceTree": "5c26b55ae56a511b6e48ef8e8abcad67a78c6242",
+  "kind": "BuildComparisonWebReplay",
+  "platform": "Linux x86_64",
+  "python": "3.12.16",
+  "sourceInputs": {
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/Makefile": {
+      "bytes": 804,
+      "sha256": "bbb85cbc7c190550d14324a084c40cc995a895853683305b696975187406122a",
+      "gitBlob": "b2aeee8e2dd4048c3e496845cbee347a171cdf83"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/backend_darwin.c": {
+      "bytes": 40186,
+      "sha256": "2f2145a0c8d2c58ef2f1bcaea75e4964f34759e310c2b8e8c35d7651205c5fd8",
+      "gitBlob": "29aace60764475fc3294c04645825c6a9bd7ca64"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/backend_darwin.h": {
+      "bytes": 6973,
+      "sha256": "525abe1fc89c962824f281166ed70b92f52f3e303272caa20f030873107317e7",
+      "gitBlob": "50242571592ebbd460bee2e01925e18a50d2c1cc"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/control.c": {
+      "bytes": 3528,
+      "sha256": "d23054bc3fa673875ebd20a33e579a8902f1a3b68dadeb082e89dc05cbb2efd3",
+      "gitBlob": "02c0046721d46e056e99736884c8f5f8de8d2782"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/control.h": {
+      "bytes": 1338,
+      "sha256": "48a3d5e0ba562e81af4e7029e4f43a05fc3bbd83e8e53025422ca183fa3ae274",
+      "gitBlob": "883e8713978a638c750100c19283fabb92e82381"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/driver.c": {
+      "bytes": 60528,
+      "sha256": "18bcee9424979ee5c142889d846b1b3fa6adb57fe7a3df67ac80407f0d3950aa",
+      "gitBlob": "57d336f3be3cf7d079aee59adaa4680faf1b3f67"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/driver.h": {
+      "bytes": 484,
+      "sha256": "1cf4591de8cca60eb02ca4d8d3860b4b2d596e7e64cec11ddced3fc7cbe68ed0",
+      "gitBlob": "9c02f7733c4d562ccbc3569d9892c565926804a9"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/fixture.c": {
+      "bytes": 3390,
+      "sha256": "f9daf9d8d53edaa68afe8845647824f1a665e39be2c579eb88cac40e709487c2",
+      "gitBlob": "bb85ec58cff1b2edd8978f099e4f7aad24ef9586"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/fixture.h": {
+      "bytes": 417,
+      "sha256": "4687655e8baba08dcb898791607e0dbd99f9e3400693c18f5746fcc376738df2",
+      "gitBlob": "10d20180141e0ea40f8dda131d7b7117a864ca0e"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/hash.c": {
+      "bytes": 3299,
+      "sha256": "e1f6618788ef369ae5902b9de442a9d89cbd96ad71efc3e72f87a70565548df5",
+      "gitBlob": "fea88f7c91b268efb36e9af316907736bf67ea01"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/hash.h": {
+      "bytes": 459,
+      "sha256": "97fec9ed07326bfe0eccde72d65ac48f18d8946433ce3a2ca3300e98c30f88f2",
+      "gitBlob": "3adb70e74aba3e46c92b4e1ac24eaf9dfc9a738e"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/json.c": {
+      "bytes": 6136,
+      "sha256": "2ca239c8561b35b1e3ade75adff70ff0164306021f18cc67184048f3dfa36b58",
+      "gitBlob": "0369447ed41d58287247959103206caa063ac101"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/json.h": {
+      "bytes": 853,
+      "sha256": "5e5477f191ef942cd665b1dd6143fa87cb8098db43e32cf11f91789547a8b9d6",
+      "gitBlob": "32eae88ba43b79a9e45708309d28558fb5c4e903"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/launch.c": {
+      "bytes": 905,
+      "sha256": "29738a4bc5bc34ae2dae3636ae99c2eade959d1a71114ea6d76ee89dc5dfda1b",
+      "gitBlob": "f94944429d473d5da7cdb20be2da8e26c8d13459"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/launch.h": {
+      "bytes": 649,
+      "sha256": "420e0f139f1f216c41c5d3703e3725a478d5ad52b47c07248a3ffea4c3f9ac3e",
+      "gitBlob": "09a692febe5f8efe48402634355f2547b1ff93e5"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/main.c": {
+      "bytes": 846,
+      "sha256": "0cb9e25d17fe296f0dbda1b1b419fab923d92ae7c81d678ee7b20534b38cdb26",
+      "gitBlob": "2e68f422353958d6deac6becfae4cf83280d2c9e"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/observer.c": {
+      "bytes": 36294,
+      "sha256": "b396977c06880d01a3bd0eb9493d2b4238d1b9c8f0a83b22c7adc01eaf79d9a7",
+      "gitBlob": "d606ea4e11010846f3937710763491417687762f"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/observer.h": {
+      "bytes": 8224,
+      "sha256": "b4d86571e570c0a9348a08a132a23bbc982e30b36fda867242d1ecbd5a90ccd0",
+      "gitBlob": "92bb5f6ee35ebfa8cf046ea5435eed6bfe2129a2"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/packet.c": {
+      "bytes": 19773,
+      "sha256": "1986c26eebcd1face80501157875a9cf01a08995cb9681a45241192b0e3a9fd8",
+      "gitBlob": "ba7531c9dc1b80118ea91abee520b169288c81dc"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/packet.h": {
+      "bytes": 450,
+      "sha256": "d0e9f4d0092c90291bd71a7f98dbe66578fc8fab883997384c4e4c54d7e95d48",
+      "gitBlob": "9816d4017d7a49a3accf8071a8db6c31a5402880"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/private_io.c": {
+      "bytes": 20526,
+      "sha256": "37352ecd2f5f069b03f5283a25315d35d9c4d414d794eac0f389e17e73f72b71",
+      "gitBlob": "2c2b370e09c038528b26666b7ea15cf78f62cdf8"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/private_io.h": {
+      "bytes": 2091,
+      "sha256": "cce78e0dc95b5590dce5090625cb4e9c13f02a2ac52d0cee44ad119ea7f9d2e4",
+      "gitBlob": "3f125093d9e72ed6d2120907292b35ad27c829ad"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/r05_literal.inc": {
+      "bytes": 183800,
+      "sha256": "cc3b02590f7b4df7b8ee667f05aed1885192f710e51f4bbd78745dcc6374fa67",
+      "gitBlob": "3428b21c1abc3fc27164d2c4f7f0e80d78584025"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/request.c": {
+      "bytes": 9528,
+      "sha256": "529a393ba81e100e2a521b24f7874db8cdda80486f3d5add6ae146c0b29d2278",
+      "gitBlob": "35cf1a95ed7e5558d1b4c138730b16a75efbcb4e"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/request.h": {
+      "bytes": 1546,
+      "sha256": "dc2933770acde711be773946d410a0753582c66a30fd87e6d859fad6df7e4142",
+      "gitBlob": "e7b39ec7e25b11a8debbb137bdeef273adcad58c"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/store.c": {
+      "bytes": 38315,
+      "sha256": "95329462aed8ea7d225f1a60a68d419a3983fe5480114d94b7ad1f533875d4ad",
+      "gitBlob": "c3b77f4996bb11e05fff9646f6f98d8308ec7358"
+    },
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1/store.h": {
+      "bytes": 8980,
+      "sha256": "03e13bb35d53920bfb18d712a7658b5b47bfcf7bacc4749394a61dccd47ce7b5",
+      "gitBlob": "e1d522a0fc164e3815985d55bb76efded8d8d048"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/BUILD_INPUTS.json": {
+      "bytes": 9467,
+      "sha256": "57c95272325df24078d528b6d6ddcc386a03ac813ad3f61058fde7d6fc97af37",
+      "gitBlob": "f20cd797c485fe6939a51f85a0736779297b5029"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/EFFECTS.json": {
+      "bytes": 5345,
+      "sha256": "28e22449945fbe9eb9907b8588b8d9bf92240036905fefe8c6cc5f126880349d",
+      "gitBlob": "c7481e3635c87dfd3b5b730699b58ac97c04f562"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_2026-12-11/checks/build_comparison.py": {
+      "bytes": 8867,
+      "sha256": "f12feaf494117a01e122b4933cd5d90e38e9a4cd1c5f9a1d68d1850258501769",
+      "gitBlob": "e5d8b72a6e27c2f0728d778f2df431733e2f334e"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_2026-12-11/checks/check_comparison.py": {
+      "bytes": 18111,
+      "sha256": "228d076511a3754a35c72e5f1f644a0469baf49af0d3996df57665e8668ebd1a",
+      "gitBlob": "9ee568b252615144f1c45361d918af2dc9850aa7"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_2026-12-11/checks/source_set.py": {
+      "bytes": 4237,
+      "sha256": "e1409dd3980bf193a766d10e196d6fd1438716ed7fbb1d333d6e05e7a7b62037",
+      "gitBlob": "00d5685b00585b0513d0cf037097b3f0a66d7d30"
+    }
+  },
+  "contextInputs": {
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_2026-12-10/SOURCE_IDENTITY.json": {
+      "bytes": 17556,
+      "sha256": "3d11707a9596f3bf9ad72a88aef4b0d4884c54e91ee1d486bfd7f9b31829a386",
+      "gitBlob": "40ac2d1e627ce5a218df9244c354e315f22bff46"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_2026-12-10/SOURCE_CONTENT_MANIFEST.json": {
+      "bytes": 20113,
+      "sha256": "1074826f78b1b963ca477047706a9f8a7c80233efa6ba975f2b16f14171354f5",
+      "gitBlob": "61a6343743b865c9f47b7909180f66cf9156aacd"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/BUILD_AND_BOOTSTRAP.md": {
+      "bytes": 11231,
+      "sha256": "377e48fd4d68709c93660946d7e651343c532826e73ccdc9ad8a6f5594427bcd",
+      "gitBlob": "c84630e325e79064cb412f9dbfdd1f7904c2fb2e"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/EFFECTS.md": {
+      "bytes": 11828,
+      "sha256": "a431c6e5b462ab27d3f2ab611468ce6ff7b2223862477577b7c6296ad59b6e70",
+      "gitBlob": "402df155a7b2f891e0c4b38d0a86316ae0fbed00"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/MISSING_INPUTS.json": {
+      "bytes": 7537,
+      "sha256": "30d4fdd96ec7458eb2c0f63b2a748a5eef2bbd99c9604af249f6196dfecf3fa4",
+      "gitBlob": "df91c6cc102c7f9658aa4d0e8c2691bf39a5e749"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10/DECISION_PACKAGE.md": {
+      "bytes": 9714,
+      "sha256": "df674d45779c204bc342862581f586441e899c4bf8c1e8726bce80e26e595002",
+      "gitBlob": "202728b96b3491f3226b36fa21249f2c47ecd1d2"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ROSTER_COVERAGE_R01_2026-12-11/STATE.json": {
+      "bytes": 40080,
+      "sha256": "fdf1c61fdf01156762c0e3e224229921cf4bff81662017dfd96f8124da114d66",
+      "gitBlob": "25f47adc0650bc06f2fdf73c9902c1c0a540039d"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ROSTER_COVERAGE_R01_INDEPENDENT_REVIEW_2026-12-11/FINDINGS.json": {
+      "bytes": 29866,
+      "sha256": "c748ff5cb392cf3462294997a0a475dc94cd05101376c0ea6880de1e115d3576",
+      "gitBlob": "ce773538a4e28a3d9aa9070a61311c8901a1b8d6"
+    }
+  },
+  "sourceSubtree": "14dd70f47c5b1438cd6dc62e13e7a793ce43ccb8",
+  "reviewedG1Subtree": "81b902e7f0b19690be5b9bcb0369de157712286f",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_2026-12-11/checks/check_comparison.py"
+      ],
+      "timeoutSeconds": 30,
+      "exit": 0,
+      "stdoutFile": "COMPARISON.json",
+      "stdout": {
+        "bytes": 3309,
+        "sha256": "b794025a89fd9e1d04463d74e6cddb71455562e54fd86ce265ea0c5fb46ba82e",
+        "gitBlob": "c0f81f9c0c3af29f9e77e859159c273aec52399e"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_2026-12-11/checks/check_comparison.py",
+        "matrix"
+      ],
+      "timeoutSeconds": 30,
+      "exit": 0,
+      "stdoutFile": "MATRIX.tsv",
+      "stdout": {
+        "bytes": 28298,
+        "sha256": "e9a51c40ae70a3b793ff0c9cfef7729e9b40ac1d06fa0db5ae2438a67a4459e2",
+        "gitBlob": "ed594545346ebef80fcfcd285f0bf30b8c4be10b"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_2026-12-11/checks/check_comparison.py"
+      ],
+      "timeoutSeconds": 30,
+      "exit": 0,
+      "stdoutFile": "COMPARISON.json",
+      "stdout": {
+        "bytes": 3309,
+        "sha256": "b794025a89fd9e1d04463d74e6cddb71455562e54fd86ce265ea0c5fb46ba82e",
+        "gitBlob": "c0f81f9c0c3af29f9e77e859159c273aec52399e"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_2026-12-11/checks/check_comparison.py",
+        "matrix"
+      ],
+      "timeoutSeconds": 30,
+      "exit": 0,
+      "stdoutFile": "MATRIX.tsv",
+      "stdout": {
+        "bytes": 28298,
+        "sha256": "e9a51c40ae70a3b793ff0c9cfef7729e9b40ac1d06fa0db5ae2438a67a4459e2",
+        "gitBlob": "ed594545346ebef80fcfcd285f0bf30b8c4be10b"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    }
+  ],
+  "outputs": {
+    "COMPARISON.json": {
+      "bytes": 3309,
+      "sha256": "b794025a89fd9e1d04463d74e6cddb71455562e54fd86ce265ea0c5fb46ba82e",
+      "gitBlob": "c0f81f9c0c3af29f9e77e859159c273aec52399e"
+    },
+    "MATRIX.tsv": {
+      "bytes": 28298,
+      "sha256": "e9a51c40ae70a3b793ff0c9cfef7729e9b40ac1d06fa0db5ae2438a67a4459e2",
+      "gitBlob": "ed594545346ebef80fcfcd285f0bf30b8c4be10b"
+    }
+  },
+  "workingDirectory": "Fresh Web Linux scratch containing only the listed P inputs at repository-relative paths",
+  "actualTargetEffects": {
+    "macReads": 0,
+    "privateInspections": 0,
+    "macCommands": 0,
+    "macProcesses": 0,
+    "signals": 0,
+    "builds": 0,
+    "deployments": 0,
+    "writes": 0,
+    "synchronizations": 0,
+    "observations": 0,
+    "fixtures": 0,
+    "readerAttempts": 0,
+    "cleanups": 0,
+    "providerContacts": 0,
+    "localPublications": 0
+  },
+  "operationalG2Started": false,
+  "newReleaseBuild": false,
+  "releaseCheck": {
+    "commit": "395c90ccd2144c6c20ff5f603cdfa425458fbcb1",
+    "tree": "1319dbd7b29577f12255e135a931a7f61bd15554",
+    "matchedSourceManifest": true,
+    "identicalSubtreeAt": [
+      "395c90ccd2144c6c20ff5f603cdfa425458fbcb1",
+      "8ac111e40b26ca069441dadecee37ff3b4f93315",
+      "ecd37c18281b2e680f98bf95a6aedcd146a49823"
+    ],
+    "gitMode": "100644",
+    "files": 48,
+    "bytes": 663568,
+    "stagedFiles": 27,
+    "excludedFiles": 21,
+    "directSystemSpellings": 23
+  },
+  "summary": {
+    "distinctCases": 708,
+    "refusals": 701,
+    "unadjudicated": 7,
+    "stagedCheckpoints": 5,
+    "stageByteMutationCases": 135,
+    "stagePairMutationCases": 135,
+    "logicalReservation": 5768738,
+    "targetBuilds": 0,
+    "targetDeployments": 0,
+    "actualBuild": null,
+    "actualDeployment": null,
+    "actualToolchain": null,
+    "authority": "None",
+    "identicalOptimizedReplay": true
+  }
+}

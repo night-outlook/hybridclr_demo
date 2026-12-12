@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-BUILD-COMPARISON-R01",
+  "date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "baseCommit": "8ac111e40b26ca069441dadecee37ff3b4f93315",
+  "baseTree": "86cc6dd9f23673de276b89e2c66a7935aa4826a0",
+  "sourceCommit": "ecd37c18281b2e680f98bf95a6aedcd146a49823",
+  "sourceTree": "5c26b55ae56a511b6e48ef8e8abcad67a78c6242",
+  "kind": "PrimaryAcceptanceOfRosterCoverage",
+  "accepted": {
+    "requestId": "D5B-P01-ROSTER-COVERAGE-R01",
+    "status": "Accepted",
+    "verdict": "PassRosterCoverageSourceOnly",
+    "scope": "Web storage roster coverage, synthetic request and output storage fixtures for part of F04 only",
+    "reviewedSource": "094c4165055c2173d8ebc896ef9085e92449acbb",
+    "reviewedSourceTree": "606b4277bd7e410cf931015c2558500245d5eca6",
+    "reviewedEvidence": "7ccbbd324515fc7572aae1720d1265af5464ca55",
+    "reviewedEvidenceTree": "a3e8ba85ea498608b70b7fdf00c2c4ce1622ff3e",
+    "reviewedPacket": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ROSTER_COVERAGE_R01_2026-12-11",
+    "reviewedPacketTree": "5e1644e8e6ffa1921005f7387a916a865d3b05a0",
+    "publication": "8ac111e40b26ca069441dadecee37ff3b4f93315",
+    "publicationTree": "86cc6dd9f23673de276b89e2c66a7935aa4826a0",
+    "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ROSTER_COVERAGE_R01_INDEPENDENT_REVIEW_2026-12-11",
+    "packetTree": "3f18e94c3782ecb9ac3ca455762311469ffb0532",
+    "materialFindings": [],
+    "requiredCorrections": [],
+    "requiredSourceCorrections": [],
+    "assessments": [
+      {
+        "topic": "Previous ledger",
+        "source": "LEDGER_ACCEPTANCE.md and CONSUMED_REVIEW_CHECKS.json at H, FINDINGS.json at B",
+        "conclusion": "PassEffectsLedgerSourceOnly matches the independent return. Count uncertain scopes at the full reservation. No campaign or real capacity was established."
+      },
+      {
+        "topic": "Coverage",
+        "source": "roster.py 15\u2013128 and check_roster.py 26\u2013247",
+        "conclusion": "Claims, labels, ordered pairs, supplied slots and repeated positions are distinct. Missing an ancestor can avoid a supplied match while leaving both coverage and walk conflicts. All twelve diagnostics survive together under count refusal."
+      },
+      {
+        "topic": "Overlap",
+        "source": "roster.py 29\u201346",
+        "conclusion": "63 and 2 with unknown overlap require 63\u201365 entries. Two distinct additional directories require 65. The separate 88-identity example has shortage 24. No actual roster was inferred."
+      },
+      {
+        "topic": "Wire",
+        "source": "store.h 22\u201323 and 36\u201368, request.c 13\u2013115, wire_roster.c",
+        "conclusion": "A u32 count and ordered u64 device and inode pairs occupy 1028 bytes at 64 rows. A complete attempted field of 1044 bytes was refused on encode and decode in all modes. Original pins refused reordered bytes."
+      },
+      {
+        "topic": "Output",
+        "source": "private_io.c 110\u2013125, 196\u2013263 and 317\u2013392, store.c 271\u2013358, 438\u2013478 and 623\u2013649",
+        "conclusion": "All 216 submitted conflicts wrote no payload. 81 occurred on the walk and 135 after creation. 126 post-creation attempt hits left consumption clear. Observe consumption is inapplicable. No absence or retry inference follows."
+      },
+      {
+        "topic": "Supplemental checks",
+        "source": "checks/challenge.py, checks/extra.c, checks/replay.py",
+        "conclusion": "The independent field calculations and supplemental inputs matched across configurations. The first storage position prevailed over supplied slot order. Cancellation retained consumption and open descriptor state."
+      },
+      {
+        "topic": "Scope",
+        "source": "driver.c 817\u2013847 and 924\u2013989, private_io.c 395\u2013476, G2 MISSING_INPUTS.json F04 and F05",
+        "conclusion": "Input observation, Qualify self comparison, Call input and external witness evidence are separate. Actual applicability, storage and change authority through retrieval remain unresolved."
+      }
+    ],
+    "coverageLimits": [
+      "Web Linux synthetic fixtures only. Darwin by source inspection",
+      "No actual aliases, concurrency, timing, leakage, physical allocation or private custody observed",
+      "No finalization job, live witness, controller, supervisor, reader, retry, cleanup or operational authority",
+      "F04 and F05 remain open. Unknown membership or overlap cannot prove actual coverage"
+    ],
+    "passAdoptsTrustRoot": false,
+    "passAuthorizesLocalOperation": false
+  },
+  "indexedArtifactCount": 11,
+  "returnFiles": 12,
+  "originalDelta": 22,
+  "reviewIndexPin": {
+    "bytes": 9585,
+    "sha256": "f5e803506feef9bda4f12fed91677b2ce04c7dbe6a1511f7a0d295864f862e65",
+    "gitBlob": "8be51352b7f2bc8497e0cce3d81251642087bc50"
+  },
+  "checkedCommandRecords": 76,
+  "checkedStreams": 152,
+  "previousReplaySummary": {
+    "storage": {
+      "conflicts": 216,
+      "conflictsAfterCreation": 135,
+      "conflictsWithBytes": 0,
+      "rows": 261
+    },
+    "wire": {
+      "countRefusals": 3,
+      "rows": 21,
+      "stalePinRefusals": 3
+    },
+    "populationTests": {
+      "explicitOverlap": 3033,
+      "highOverlap": 1,
+      "unknownOverlap": 100
+    },
+    "examples": 13,
+    "smallSetCases": 4080,
+    "invalidInputsRefused": 121,
+    "innerCommands": 46,
+    "configurations": [
+      "gcc -O2",
+      "gcc -O1 ASan+UBSan"
+    ],
+    "runsPerBuild": 2,
+    "leakDetection": false,
+    "actualRosterFit": null,
+    "authority": "None",
+    "replayInputs": 20,
+    "inspectionInputs": 8,
+    "protectedObjects": 32,
+    "retainedFields": 53,
+    "outerCommands": 4,
+    "outerOutputsMatched": 4,
+    "innerStreamRecords": 92,
+    "pythonConfigurations": [
+      "normal",
+      "optimized"
+    ],
+    "storageFieldsPerRun": 2610,
+    "wireFieldsPerRun": 189,
+    "controls": 45,
+    "walkConflicts": 81,
+    "observeCreationConflicts": 9,
+    "attemptCreationConflicts": 126,
+    "perMode": {
+      "Call": {
+        "afterCreation": [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "controls": 15,
+        "payloadOnHit": 0,
+        "walk": 27
+      },
+      "Observe": {
+        "afterCreation": [
+          9
+        ],
+        "controls": 15,
+        "payloadOnHit": 0,
+        "walk": 27
+      },
+      "Qualify": {
+        "afterCreation": [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "controls": 15,
+        "payloadOnHit": 0,
+        "walk": 27
+      }
+    },
+    "countOffsets": {
+      "Call": 1140,
+      "Observe": 884,
+      "Qualify": 1092
+    },
+    "maxValidRosterBytes": 1028,
+    "attemptedOverCountBytes": 1044,
+    "outputPins": {
+      "coverage": {
+        "bytes": 12375,
+        "sha256": "28fc12dff455b69e82470f92b9ca362d38913fa0950ffce9c62053f9145853c2"
+      },
+      "storage": {
+        "bytes": 8637,
+        "sha256": "795eb968d6cad311edf0de4de3eeabece5dc31ad630f1243b64bd66416248e2e"
+      },
+      "wire": {
+        "bytes": 744,
+        "sha256": "c22089b20fca4f40067916756ab328d2e2cc0ecdcb5bfde8d42be34f7decb005"
+      }
+    },
+    "supplementalPythonCommands": 2,
+    "additionalComparisons": 13,
+    "additionalOrderedTrials": 6174,
+    "additionalPopulationBoundaries": 10,
+    "additionalInvalidInputs": 136,
+    "supplementalNativeCommands": 24,
+    "supplementalNativeRows": 72,
+    "supplementalNativeFieldsPerRun": 648,
+    "supplementalControls": 10,
+    "supplementalCountRefusals": 10,
+    "supplementalHits": 52,
+    "nativeRunsPerBuild": 2,
+    "measuredLinuxSyntheticOnly": true,
+    "darwinByInspectionOnly": true,
+    "actualRowsClosed": 0
+  },
+  "primaryReplay": [
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ROSTER_COVERAGE_R01_INDEPENDENT_REVIEW_2026-12-11/checks/identities.py"
+      ],
+      "timeoutSeconds": 90,
+      "exit": 0,
+      "stdout": {
+        "bytes": 30769,
+        "sha256": "95513edaed4ee4018d3a269c2f20ad366a62fb20c6231af571b7e5fa884cc4c5",
+        "gitBlob": "1e997b672ce102b1410a269e7d80f43db6f965de"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "matched": "IDENTITIES.json"
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ROSTER_COVERAGE_R01_INDEPENDENT_REVIEW_2026-12-11/checks/replay.py"
+      ],
+      "timeoutSeconds": 230,
+      "exit": 0,
+      "stdout": {
+        "bytes": 44689,
+        "sha256": "882c4cded7933818787974f451a3e3e60a91d90681158ca573a1aca413e66b4f",
+        "gitBlob": "19c1fc74f0e4f0e00a975c59ab90e82ba2142c83"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "matched": "raw/replay.json"
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ROSTER_COVERAGE_R01_INDEPENDENT_REVIEW_2026-12-11/checks/replay.py",
+        "independent"
+      ],
+      "timeoutSeconds": 80,
+      "exit": 0,
+      "stdout": {
+        "bytes": 14344,
+        "sha256": "b32ec1ea8824bd4f22682a562bf7fae32d17050df01ab60463a88e7cf6202531",
+        "gitBlob": "929cecdb46e5f20bd8f8279fdd216c9d46465352"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "matched": "raw/comparison.json"
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ROSTER_COVERAGE_R01_INDEPENDENT_REVIEW_2026-12-11/checks/replay.py",
+        "native"
+      ],
+      "timeoutSeconds": 150,
+      "exit": 0,
+      "stdout": {
+        "bytes": 29375,
+        "sha256": "02e57ba48cef4427017fdcd4bb01cba713488d339d41af8baafc2027377e3f6d",
+        "gitBlob": "ffa877572d3353d20ef3339c857c6b6a00697f04"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "matched": "raw/native.json"
+    }
+  ],
+  "reviewedInputs": 20,
+  "contextInputs": 8,
+  "protectedObjects": 32,
+  "retainedFields": 53,
+  "authority": {
+    "binding": "BindingBlocked",
+    "providerAdapter": "Unavailable",
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "trustRootAdopted": false,
+    "actualRAorCQRowsClosed": 0,
+    "allActualRowsOpen": 25,
+    "unknownRows": 20,
+    "unsupportedUnchangedR04RecipeOnly": [
+      "CQ-03",
+      "CQ-05",
+      "CQ-06",
+      "CQ-09",
+      "CQ-10"
+    ],
+    "PE02IndependentlyRequired": true,
+    "actualRuntimeAdmission": "NotEstablished",
+    "actualCallerQualification": "NotEstablished",
+    "readerScopeDecision": "NotReady",
+    "G2": "Blocked_NoG2AssignmentOrAuthorization",
+    "localAssignment": "None",
+    "readerInvocationAuthorized": false
+  },
+  "actualTargetEffects": {
+    "macReads": 0,
+    "privateInspections": 0,
+    "macCommands": 0,
+    "macProcesses": 0,
+    "signals": 0,
+    "builds": 0,
+    "deployments": 0,
+    "writes": 0,
+    "synchronizations": 0,
+    "observations": 0,
+    "fixtures": 0,
+    "readerAttempts": 0,
+    "cleanups": 0,
+    "providerContacts": 0,
+    "localPublications": 0
+  }
+}
