@@ -1,0 +1,411 @@
+{
+  "configurations": [
+    "normal",
+    "optimized"
+  ],
+  "exit": 0,
+  "matchedStreams": {
+    "replay.py": {
+      "bytes": 2533,
+      "sha256": "3cad70fc55486bd8282380df6f365e989b111a79dde5e7a62daec625277031e2"
+    },
+    "review.py": {
+      "bytes": 8175,
+      "sha256": "bf3cea589573df6c895011203d3432061bc004c4f22bf572c2f694ef5079fd9d"
+    },
+    "test_review.py": {
+      "bytes": 2906,
+      "sha256": "3e560bba2d0eaa298295e906fd96f42121cf7e9915a489305e25007ba563a46b"
+    }
+  },
+  "operationalAuthority": false,
+  "results": {
+    "replay.py": {
+      "baseCommit": "528bfe6e1ece7629931275db7092d8c20e66cf93",
+      "checks": [
+        {
+          "counts": {
+            "conditionalRosterCases": 16,
+            "countRefusals": 28,
+            "inputRefusals": 42,
+            "matrixRows": 170,
+            "nearIntegerLimitCases": 2,
+            "rosterRefusals": 6
+          },
+          "label": "EFFECTS_LEDGER_R01",
+          "matchedSHA256": {
+            "CHECKS.json": "1221613ce5cb9c8f87c56f5730f06e5a793fafaf217683c4bf5a9bf97ca956e7",
+            "LEDGER.json": "ec6c9f078ae2da13131d63f59b724eed573cb101a65204ea72795d13fb8bb27a",
+            "MATRIX.tsv": "4ec3a73875dcc2a9159f2c01570706def1baa7004f8654bce7e19bfd4796c606"
+          }
+        },
+        {
+          "counts": {
+            "Unadjudicated": 7,
+            "expectedRefusals": 701,
+            "rows": 708
+          },
+          "label": "BUILD_COMPARISON_R01",
+          "matchedSHA256": {
+            "COMPARISON.json": "b794025a89fd9e1d04463d74e6cddb71455562e54fd86ce265ea0c5fb46ba82e",
+            "MATRIX.tsv": "e9a51c40ae70a3b793ff0c9cfef7729e9b40ac1d06fa0db5ae2438a67a4459e2"
+          }
+        },
+        {
+          "counts": {
+            "Discrepancy": 238,
+            "Refused": 149,
+            "Unadjudicated": 140,
+            "cases": 527,
+            "intervalChecks": 10298
+          },
+          "label": "BUILD_CUSTODY_R01",
+          "matchedSHA256": {
+            "CUSTODY.json": "7badd50f0c105d88c6b030da21ca200c3c28816b7b0d50859772d566cb099cde",
+            "MATRIX.tsv": "f7bde5e0f12edfccf409ee869606c04de199a3b72ca726d2613e042fc8f535c2"
+          }
+        },
+        {
+          "counts": {
+            "Discrepancy": 608,
+            "Refused": 57,
+            "Unadjudicated": 18,
+            "cases": 683,
+            "histories": 9330
+          },
+          "label": "ATTEMPT_ELIGIBILITY_R01",
+          "matchedSHA256": {
+            "ELIGIBILITY.json": "1d94cc1516b707ad3ef7c85913cc88952b14f4f08216346c8be21ab912aa8160",
+            "MATRIX.tsv": "1593c8b538b79c1a3d06ce2c2fc88b508c26fb35cf3df0a9f803bd5b4adc1db2"
+          }
+        },
+        {
+          "counts": {
+            "cases": 484,
+            "complete": 39,
+            "finalFailures": 231,
+            "prepareFailures": 214
+          },
+          "label": "ATTEMPT_STORE_R01_ORACLE",
+          "matchedSHA256": {
+            "STORE.tsv": "fa3febcf4c0b55e64220cf0e6b2e1f9844fc1ebe37eb10f455b4c49ff66bbf72"
+          }
+        },
+        {
+          "counts": {
+            "freshPinEvidenceOnly": 3415,
+            "freshPinRefusals": 4793,
+            "modeCases": 288,
+            "originalPinRefusals": 8208
+          },
+          "label": "OUTER_WITNESS_R01_VECTORS",
+          "matchedSHA256": {
+            "vectorStdout": "123d3ad8364906731ad65b213439f07f8713fbb6b194a5e1e22a75e04edb0514"
+          }
+        }
+      ]
+    },
+    "review.py": {
+      "baseline": "528bfe6e1ece7629931275db7092d8c20e66cf93",
+      "examined": "d5e360b24a7febc27a5e253e450092be66c69dca",
+      "examinedTree": "fd9ac8fefc5c85cdb170aea4a0acc0d3ec70dbe3",
+      "historicalDisposition": {
+        "actualRequirementsOpen": 25,
+        "authority": {
+          "G2": "Blocked_NoG2AssignmentOrAuthorization",
+          "PE02IndependentlyRequired": true,
+          "actualCallerQualification": "NotEstablished",
+          "actualRAorCQRowsClosed": 0,
+          "actualRuntimeAdmission": "NotEstablished",
+          "allActualRowsOpen": 25,
+          "binding": "BindingBlocked",
+          "localAssignment": "None",
+          "production": "CLOSED_NO_LOCAL_EXECUTION",
+          "providerAdapter": "Unavailable",
+          "readerInvocationAuthorized": false,
+          "readerScopeDecision": "NotReady",
+          "trustRootAdopted": false,
+          "unknownRows": 20,
+          "unsupportedUnchangedR04RecipeOnly": [
+            "CQ-03",
+            "CQ-05",
+            "CQ-06",
+            "CQ-09",
+            "CQ-10"
+          ]
+        },
+        "beforeAdoption": [
+          "F01",
+          "F02",
+          "F03",
+          "F04",
+          "F05",
+          "F06",
+          "F07"
+        ],
+        "independentRuntime": "F10",
+        "independentRuntimeRequiredAt": "G3",
+        "inputRegister": [
+          {
+            "evidenceRole": "Independent platform custodian",
+            "id": "F01",
+            "neededBy": "Before adoption",
+            "scope": "T-01",
+            "status": "Open"
+          },
+          {
+            "evidenceRole": "Build owner and independent reviewer",
+            "id": "F02",
+            "neededBy": "Before adoption",
+            "scope": "T-02",
+            "status": "Open"
+          },
+          {
+            "evidenceRole": "Operator and independent reviewer",
+            "id": "F03",
+            "neededBy": "Before adoption",
+            "scope": "T-03",
+            "status": "Open"
+          },
+          {
+            "evidenceRole": "Storage owner",
+            "id": "F04",
+            "neededBy": "Before adoption",
+            "scope": "T-03 T-04",
+            "status": "Open"
+          },
+          {
+            "evidenceRole": "Change authority",
+            "id": "F05",
+            "neededBy": "Before adoption",
+            "scope": "T-04",
+            "status": "Open"
+          },
+          {
+            "evidenceRole": "Original evidence custodian",
+            "id": "F06",
+            "neededBy": "Before adoption",
+            "scope": "T-05",
+            "status": "Open"
+          },
+          {
+            "evidenceRole": "Build and bootstrap owners",
+            "id": "F07",
+            "neededBy": "Before adoption",
+            "scope": "T-01 T-02 T-03 T-04",
+            "status": "Open"
+          },
+          {
+            "evidenceRole": "User after separate review",
+            "id": "F08",
+            "neededBy": "G2 decision",
+            "scope": "T-01 T-02 T-03 T-04 T-05",
+            "status": "Open"
+          },
+          {
+            "evidenceRole": "Separately authorized build owner and independent witness",
+            "id": "F09",
+            "neededBy": "E-03 before any operational use",
+            "scope": "T-01 T-02 T-03",
+            "status": "Open"
+          },
+          {
+            "evidenceRole": "Independent installation or platform authority",
+            "id": "F10",
+            "neededBy": "Before G3 observation",
+            "scope": "E-04 PE-02",
+            "status": "Open"
+          },
+          {
+            "evidenceRole": "Plan owner then separately authorized observer",
+            "id": "F11",
+            "neededBy": "G3 only",
+            "scope": "E-05",
+            "status": "Open"
+          },
+          {
+            "evidenceRole": "Qualification owner",
+            "id": "F12",
+            "neededBy": "G4 only",
+            "scope": "E-06",
+            "status": "Open"
+          },
+          {
+            "evidenceRole": "Evidence custodian and user",
+            "id": "F13",
+            "neededBy": "E-07 before each reliance including current binding and eligibility. E-08 only at G5",
+            "scope": "T-05 E-07 E-08",
+            "status": "Open"
+          }
+        ],
+        "separateUserDecision": "F08",
+        "unknown": 20,
+        "unsupportedUnchangedR04Only": [
+          "CQ-03",
+          "CQ-05",
+          "CQ-06",
+          "CQ-09",
+          "CQ-10"
+        ]
+      },
+      "independentVerdictIssued": false,
+      "inventory": {
+        "proposedFixedBytes": 5768738,
+        "proposedFixedFiles": 33,
+        "stagedBytes": 460322,
+        "stagedFiles": 27
+      },
+      "operationalAuthority": false,
+      "publications": {
+        "AttemptEligibility": {
+          "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_ELIGIBILITY_R01_INDEPENDENT_REVIEW_2026-12-11",
+          "review": "528bfe6e1ece7629931275db7092d8c20e66cf93",
+          "subject": "f44a631e0a78819c5077ca37ab39dc93114292e8",
+          "verdict": "PassAttemptEligibilitySourceOnly"
+        },
+        "AttemptStore": {
+          "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_INDEPENDENT_REVIEW_2026-12-11",
+          "review": "81b28726d311fdc26e3f292027f0ffa8016cce6b",
+          "subject": "d71ddb86a026193d86f71704a5dd8763b84c6cd6",
+          "verdict": "PassAttemptStoreSourceOnly"
+        },
+        "BuildComparison": {
+          "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R02_INDEPENDENT_REVIEW_2026-12-11",
+          "review": "6bb7ce1e65a25581c5635627d070aa7f1d5b6fe0",
+          "subject": "a02b5c45cef4e29458eb5cf75315ab2dcf6aaf4c",
+          "verdict": "PassBuildComparisonSourceOnly"
+        },
+        "BuildCustody": {
+          "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R02_INDEPENDENT_REVIEW_2026-12-11",
+          "review": "c2f63200b000363ae52c4d4dae75c5ba014f3c00",
+          "subject": "cd482d627e98137892f26063b58f830c7f0e8f14",
+          "verdict": "PassBuildCustodySourceOnly"
+        },
+        "EffectsLedger": {
+          "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_EFFECTS_LEDGER_R01_INDEPENDENT_REVIEW_2026-12-11",
+          "review": "ef7e9ae548616a1d61511ca70153bf101ce73076",
+          "subject": "8a9f4ead7b8e77f426a67e21d4297084cffb2714",
+          "verdict": "PassEffectsLedgerSourceOnly"
+        },
+        "G1Review": {
+          "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_INDEPENDENT_REVIEW_2026-12-10",
+          "review": "19e95b49a210954eabb969136d1a1299c2c9b3bc",
+          "subject": "8e38bf0537325ec49157a56f8aff126fee7c3611",
+          "verdict": "PassNativeSupervisorSourceOnly"
+        },
+        "G2Preparation": {
+          "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_INDEPENDENT_REVIEW_2026-12-10",
+          "review": "b4aedd25b5536acdfd20db1b1fade86723359daf",
+          "subject": "3f36b08d9f600361310ffe56249da632cd688ed4",
+          "verdict": "PassG2PreparationOnly"
+        },
+        "OuterWitness": {
+          "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_OUTER_WITNESS_R01_INDEPENDENT_REVIEW_2026-12-11",
+          "review": "404b46a2dbb5fd66725531991f1b8c6b2a45ef1b",
+          "subject": "da77707cd5dec107a1f6e97b07c2f0dd6affcfda",
+          "verdict": "PassOuterWitnessSourceOnly"
+        },
+        "PE02Compatibility": {
+          "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PE02_COMPATIBILITY_R01_INDEPENDENT_REVIEW_2026-12-11",
+          "review": "f4f1da3ca3334f80d6d19ee4d5b9ff616b00a19d",
+          "subject": "5022c8b3bf8e94800486d8a9343e3302cdfdb6f7",
+          "verdict": "PassPE02CompatibilitySourceOnly"
+        },
+        "PrivateIOBudget": {
+          "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PRIVATE_IO_BUDGET_R01_INDEPENDENT_REVIEW_2026-12-11",
+          "review": "409e4f76633c58cb5c861e2eafede6c8858c08a9",
+          "subject": "a8e373db5dd8674815e1c76858bd533635ea81f8",
+          "verdict": "PassPrivateIOBudgetSourceOnly"
+        },
+        "RosterCoverage": {
+          "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ROSTER_COVERAGE_R01_INDEPENDENT_REVIEW_2026-12-11",
+          "review": "8ac111e40b26ca069441dadecee37ff3b4f93315",
+          "subject": "7ccbbd324515fc7572aae1720d1265af5464ca55",
+          "verdict": "PassRosterCoverageSourceOnly"
+        }
+      },
+      "result": "RetainedBaselineMatched",
+      "retainedObjects": 44,
+      "role": "PrimaryImplementation"
+    },
+    "test_review.py": {
+      "cases": [
+        "missing/items/0/verifiedBinding",
+        "missing/items/1/verifiedBinding",
+        "missing/items/2/verifiedBinding",
+        "missing/items/3/verifiedBinding",
+        "missing/items/4/verifiedBinding",
+        "missing/items/5/verifiedBinding",
+        "missing/items/6/verifiedBinding",
+        "missing/items/7/verifiedBinding",
+        "missing/items/8/verifiedBinding",
+        "missing/items/9/verifiedBinding",
+        "missing/items/10/verifiedBinding",
+        "missing/items/11/verifiedBinding",
+        "missing/items/12/verifiedBinding",
+        "req/requirements/0/actualClosed",
+        "req/requirements/1/actualClosed",
+        "req/requirements/2/actualClosed",
+        "req/requirements/3/actualClosed",
+        "req/requirements/4/actualClosed",
+        "req/requirements/5/actualClosed",
+        "req/requirements/6/actualClosed",
+        "req/requirements/7/actualClosed",
+        "req/requirements/8/actualClosed",
+        "req/requirements/9/actualClosed",
+        "req/requirements/10/actualClosed",
+        "req/requirements/11/actualClosed",
+        "req/requirements/12/actualClosed",
+        "req/requirements/13/actualClosed",
+        "req/requirements/14/actualClosed",
+        "req/requirements/15/actualClosed",
+        "req/requirements/16/actualClosed",
+        "req/requirements/17/actualClosed",
+        "req/requirements/18/actualClosed",
+        "req/requirements/19/actualClosed",
+        "req/requirements/20/actualClosed",
+        "req/requirements/21/actualClosed",
+        "req/requirements/22/actualClosed",
+        "req/requirements/23/actualClosed",
+        "req/requirements/24/actualClosed",
+        "req/requirements/0/id",
+        "req/requirements/11/historicalStatus",
+        "missing/items/1/id",
+        "missing/authorizedCollection",
+        "state/nextDecision/independentPE02RequiredAt",
+        "state/nextDecision/requiredBeforeCompleteProposal",
+        "state/authority/trustRootAdopted",
+        "state/authority/readerInvocationAuthorized",
+        "state/authorizedModeCounts/Call",
+        "state/authorizedModeCounts/Observe",
+        "state/actualTargetEffects/readerAttempts",
+        "effects/authorizedTargetEffects/builds",
+        "state/actualEligibility",
+        "state/retryAuthorized",
+        "state/gates/H2Passed",
+        "state/operationalG2Assigned",
+        "state/permissionToCollectMissingInputs",
+        "verdict",
+        "openFindings",
+        "requiredSourceCorrections",
+        "passAdoptsTrustRoot",
+        "actualBootstrap",
+        "readerBindings",
+        "subtree",
+        "stagedBytes",
+        "staged size",
+        "duplicate JSON",
+        "moving ref",
+        "abbreviated ID",
+        "Tools",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_ELIGIBILITY_R01_2026-12-11",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_ELIGIBILITY_R01_INDEPENDENT_REVIEW_2026-12-11",
+        "Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md",
+        "Docs/AssemblyShadow/Handoff/RETURN_TO_WEB.md"
+      ],
+      "positive": "RetainedBaselineMatched",
+      "refused": 72
+    }
+  },
+  "stderrBytes": 0
+}

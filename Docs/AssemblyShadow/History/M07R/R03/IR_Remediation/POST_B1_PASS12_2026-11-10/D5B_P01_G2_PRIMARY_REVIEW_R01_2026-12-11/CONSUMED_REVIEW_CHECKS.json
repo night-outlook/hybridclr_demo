@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-G2-PRIMARY-REVIEW-R01",
+  "date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "baseCommit": "528bfe6e1ece7629931275db7092d8c20e66cf93",
+  "baseTree": "94107d38d521e579eb1fd777682e93ac73b2f3b9",
+  "sourceCommit": "d5e360b24a7febc27a5e253e450092be66c69dca",
+  "sourceTree": "fd9ac8fefc5c85cdb170aea4a0acc0d3ec70dbe3",
+  "kind": "PrimaryAcceptanceOfAttemptEligibility",
+  "accepted": {
+    "requestId": "D5B-P01-ATTEMPT-ELIGIBILITY-R01",
+    "status": "Accepted",
+    "verdict": "PassAttemptEligibilitySourceOnly",
+    "scope": "Web comparison of synthetic handover and attempt claims for one original R05 Call, part of F06 only",
+    "publication": "528bfe6e1ece7629931275db7092d8c20e66cf93",
+    "publicationTree": "94107d38d521e579eb1fd777682e93ac73b2f3b9",
+    "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_ELIGIBILITY_R01_INDEPENDENT_REVIEW_2026-12-11",
+    "packetTree": "7e85c72ddbc030cd276408de2a891af7b5e4fbc8",
+    "sourceCommit": "82d9f51723461628d1595d58745e8358675ba2fe",
+    "sourceTree": "55d49782f9cc424f410b15ed9e7f7f4a1402ca15",
+    "evidenceCommit": "f44a631e0a78819c5077ca37ab39dc93114292e8",
+    "evidenceTree": "aeae134dcb4e84a889967abf00d5ce8b60eb2501",
+    "baseCommit": "c2f63200b000363ae52c4d4dae75c5ba014f3c00",
+    "baseTree": "33b738c714a5b910fd6f6174fc5b7cfb62255fd9",
+    "reviewedDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_ELIGIBILITY_R01_2026-12-11",
+    "reviewedDirectoryTree": "032acff358a934c4268d3b5b68466f330e6f1823",
+    "materialFindings": [],
+    "requiredCorrections": [],
+    "requiredSourceCorrections": [],
+    "openFindings": [],
+    "nonBlockingObservations": [
+      {
+        "topic": "File-zero sync accounting",
+        "source": "ELIGIBILITY.md, store.c 362\u2013409, store_model.c 41\u201348, 142\u2013145 and 299\u2013306",
+        "conclusion": "The 22 SyncedOnly rows reflect the recorded durability bit. Seven further simulated sync calls returned success before a guard or postcheck failed. These rows correctly remain Partial without confirmed consumption.",
+        "affectedRows": [
+          "guard_113",
+          "guard_114",
+          "guard_115",
+          "guard_116",
+          "guard_117",
+          "operation_57",
+          "operation_58"
+        ],
+        "durabilityBit": 22,
+        "inferredSimulatedSuccessfulSyncReturnsInUnconsumedFaultSeries": 29,
+        "correctionRequired": false
+      }
+    ],
+    "coverageLimits": [
+      "Web synthetic comparison for part of F06 only",
+      "Exhaustive only over six symbols for lengths one through five",
+      "One report per claimed attempt. No authenticated provenance, complete history, global uniqueness, custody, atomic reservation, actual handover or eligibility established.",
+      "Frozen Web store rows and static G1 source only. No Darwin durability, live acknowledgement, process launch, receipt acceptance or retry authority."
+    ],
+    "passAdoptsTrustRoot": false,
+    "passAuthorizesLocalOperation": false
+  },
+  "reviewIndexPin": {
+    "bytes": 11379,
+    "sha256": "dca61d44f0e9d539fbd658b71683bbfa4a5e1e159179126accd05f014e645dbe",
+    "gitBlob": "4669914f4c1ac88c685bf5b49af756c97ccc514e"
+  },
+  "primaryReplay": [
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_ELIGIBILITY_R01_INDEPENDENT_REVIEW_2026-12-11/checks/review.py"
+      ],
+      "timeoutSeconds": 90,
+      "exit": 0,
+      "stdout": {
+        "bytes": 22819,
+        "sha256": "b6f53d99be531e0349c6edfec03a1051a044cd9b426b566ffb5042760d796db4",
+        "gitBlob": "ef27a2a11dc328b79944e9f7f04ecb91b1ce8cae"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "matched": "IDENTITIES.json"
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_ELIGIBILITY_R01_INDEPENDENT_REVIEW_2026-12-11/checks/review.py",
+        "replay"
+      ],
+      "timeoutSeconds": 180,
+      "exit": 0,
+      "stdout": {
+        "bytes": 4600,
+        "sha256": "c5626c1e3cd5d6e40ea8a0eeb04c82a3aaa2cc514827d65b54e00023eadbd086",
+        "gitBlob": "fb5a9d77b61535e77a537dbaa1f81d950121ec5d"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "matched": "raw/replay.json"
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_ELIGIBILITY_R01_INDEPENDENT_REVIEW_2026-12-11/checks/review.py",
+        "challenge"
+      ],
+      "timeoutSeconds": 300,
+      "exit": 0,
+      "stdout": {
+        "bytes": 10514,
+        "sha256": "897e5ad1a86e460d216579ffddbb979d33542da0550c183d7f9ea5ae90bfd4c3",
+        "gitBlob": "e387292b362afc1c67eae2e6ee607758ad6b8fc8"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "matched": "raw/challenge.json"
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_ELIGIBILITY_R01_INDEPENDENT_REVIEW_2026-12-11/checks/review.py",
+        "matrix"
+      ],
+      "timeoutSeconds": 300,
+      "exit": 0,
+      "stdout": {
+        "bytes": 90395,
+        "sha256": "d31990d0fdef7264af636c5424020f21192fabff88151b009914134e83fd55a9",
+        "gitBlob": "b48c0c7c7a101207e76c663a2dacf5c7ee5d720e"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "matched": "raw/additional.tsv"
+    }
+  ],
+  "gitNoLazyFetch": true,
+  "reviewAdditions": 10,
+  "indexedArtifacts": 9,
+  "previousReplaySummary": {
+    "reviewedDirectoryTree": "032acff358a934c4268d3b5b68466f330e6f1823",
+    "sourceSubtree": "5d878d62646a9cc5504d5ebae715708477e473e1",
+    "publicationContractMatchesGit": true,
+    "remoteStatePublicationIdentityMatchesGit": true,
+    "sourceAdditions": 3,
+    "evidenceAdditions": 12,
+    "entryPointPrefixes": 2,
+    "fullDeltaCount": 17,
+    "protectedObjects": 42,
+    "retainedFields": 66,
+    "priorSourceAndScopePreserved": true,
+    "priorVerification": {
+      "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R02_INDEPENDENT_REVIEW_2026-12-11",
+      "packetTree": "b69e372688d842174741aa71faf9dbf96d9fe880",
+      "index": {
+        "bytes": 9882,
+        "sha256": "6872fa0c4c119e986f7d6e32765058c3d550ba233114eb7f2cf5bfc3f5ae835f",
+        "gitBlob": "7a6ccd1718f5b734f9599c48bc185cf9abb68730"
+      },
+      "verdict": "PassBuildCustodySourceOnly",
+      "priorVerdict": "ReturnRequired",
+      "finding": "CUST-IR-01",
+      "disposition": "Closed_PublicationMetadataOnly",
+      "originalPin": {
+        "bytes": 4203,
+        "sha256": "2d1d0682deae2b962b4db88062b02c4f3486453d071448b387e2ff5a20b32760",
+        "gitBlob": "77497d73a64928c508676c07d368a24d9e1d5c29"
+      },
+      "correctedPin": {
+        "bytes": 4230,
+        "sha256": "fc4e034b59014b53be91e1f857453c18ea785bd959a842fb908b984f85ba472b",
+        "gitBlob": "4e9235a1e19673e0e2608b481dc136ee0504a8a7"
+      },
+      "exactReversal": true,
+      "matchedArtifacts": 6
+    },
+    "replayInputs": 4,
+    "contextInputs": 19,
+    "releaseFiles": 48,
+    "stagedFiles": 27,
+    "configurations": [
+      "normal",
+      "optimized"
+    ],
+    "submittedCommands": 4,
+    "matchedSubmittedStreams": 8,
+    "originalOutputs": {
+      "ELIGIBILITY.json": {
+        "bytes": 674,
+        "sha256": "1d94cc1516b707ad3ef7c85913cc88952b14f4f08216346c8be21ab912aa8160",
+        "gitBlob": "b8c2b2e39a2910fbb3779b080556464434992eb6"
+      },
+      "MATRIX.tsv": {
+        "bytes": 43116,
+        "sha256": "1593c8b538b79c1a3d06ce2c2fc88b508c26fb35cf3df0a9f803bd5b4adc1db2",
+        "gitBlob": "13ca4e5ca5540da4eab24224f783242295a6e285"
+      }
+    },
+    "distinctCases": 683,
+    "counts": {
+      "Unadjudicated": 18,
+      "Discrepancy": 608,
+      "Refused": 57
+    },
+    "storeProjections": {
+      "Collision": 2,
+      "CompleteStore": 37,
+      "Consumed": 230,
+      "Idle": 1,
+      "Partial": 113,
+      "PrepareFailed": 77,
+      "SeparateQualify": 2,
+      "SyncedOnly": 22
+    },
+    "storeChecks": {
+      "confirmed": 267,
+      "unconfirmed": 214,
+      "createdWithoutConsumption": 136,
+      "syncedWithoutConsumption": 22,
+      "qualify": 2,
+      "idle": 1
+    },
+    "submittedNonStore": 199,
+    "storeRows": 484,
+    "histories": {
+      "histories": 9330,
+      "with_reset_claim": 4144,
+      "with_stop": 9268
+    },
+    "historyCountsByLength": [
+      {
+        "histories": 6,
+        "length": 1,
+        "unadjudicated": 1,
+        "with_reset_claim": 0,
+        "with_stop": 4
+      },
+      {
+        "histories": 36,
+        "length": 2,
+        "unadjudicated": 2,
+        "with_reset_claim": 4,
+        "with_stop": 32
+      },
+      {
+        "histories": 216,
+        "length": 3,
+        "unadjudicated": 4,
+        "with_reset_claim": 52,
+        "with_stop": 208
+      },
+      {
+        "histories": 1296,
+        "length": 4,
+        "unadjudicated": 8,
+        "with_reset_claim": 468,
+        "with_stop": 1280
+      },
+      {
+        "histories": 7776,
+        "length": 5,
+        "unadjudicated": 16,
+        "with_reset_claim": 3620,
+        "with_stop": 7744
+      }
+    ],
+    "historyResultsSHA256": "68d45ee90d620c1180604cfdb85ab80b46e94924be8ef130099bb6ed09fd29c2",
+    "independentlyReconstructedBothOutputs": true,
+    "supplementalCasesPerConfiguration": 1079,
+    "supplementalCounts": {
+      "Discrepancy": 794,
+      "Refused": 266,
+      "Unadjudicated": 19
+    },
+    "supplementalMatrix": {
+      "bytes": 90395,
+      "sha256": "d31990d0fdef7264af636c5424020f21192fabff88151b009914134e83fd55a9",
+      "gitBlob": "b48c0c7c7a101207e76c663a2dacf5c7ee5d720e"
+    },
+    "supplementalGroups": {
+      "combined": 1,
+      "concurrent": 256,
+      "index": 3,
+      "limit": 4,
+      "linked": 12,
+      "ordered": 441,
+      "origin": 18,
+      "purpose": 6,
+      "references": 13,
+      "replace": 18,
+      "session": 5,
+      "shape": 266,
+      "stale": 12,
+      "stop": 12,
+      "unlinked": 12
+    },
+    "orderedStopPairs": 441,
+    "concurrentPositions": 256,
+    "normalOptimizedIdentical": true,
+    "actualRowsClosed": 0,
+    "targetBuilds": 0,
+    "targetDeployments": 0,
+    "actualEligibility": null,
+    "actualStableKey": null,
+    "actualHandover": null,
+    "actualCustodian": null,
+    "authority": false,
+    "retry": false
+  },
+  "authority": {
+    "binding": "BindingBlocked",
+    "providerAdapter": "Unavailable",
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "trustRootAdopted": false,
+    "actualRAorCQRowsClosed": 0,
+    "allActualRowsOpen": 25,
+    "unknownRows": 20,
+    "unsupportedUnchangedR04RecipeOnly": [
+      "CQ-03",
+      "CQ-05",
+      "CQ-06",
+      "CQ-09",
+      "CQ-10"
+    ],
+    "PE02IndependentlyRequired": true,
+    "actualRuntimeAdmission": "NotEstablished",
+    "actualCallerQualification": "NotEstablished",
+    "readerScopeDecision": "NotReady",
+    "G2": "Blocked_NoG2AssignmentOrAuthorization",
+    "localAssignment": "None",
+    "readerInvocationAuthorized": false
+  },
+  "actualTargetEffects": {
+    "macReads": 0,
+    "privateInspections": 0,
+    "macCommands": 0,
+    "macProcesses": 0,
+    "signals": 0,
+    "builds": 0,
+    "deployments": 0,
+    "writes": 0,
+    "synchronizations": 0,
+    "observations": 0,
+    "fixtures": 0,
+    "readerAttempts": 0,
+    "cleanups": 0,
+    "providerContacts": 0,
+    "localPublications": 0
+  }
+}

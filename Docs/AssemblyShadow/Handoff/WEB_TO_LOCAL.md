@@ -1,3 +1,21 @@
+# G2 preparation · Primary owns the next assessment
+
+**D5B-P01-G2-PRIMARY-REVIEW-R01** · 2026-12-11 · No Independent Review pending
+
+After [README](../README.md), read the [Primary review and decision sheet](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_G2_PRIMARY_REVIEW_R01_2026-12-11/PRIMARY_REVIEW.md), [automated checks](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_G2_PRIMARY_REVIEW_R01_2026-12-11/REPLAY.md) and [state](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_G2_PRIMARY_REVIEW_R01_2026-12-11/STATE.json). Primary accepted PassAttemptEligibilitySourceOnly at `528bfe6e1ece7629931275db7092d8c20e66cf93`. All previous passes retain their scope.
+
+**Standing practice.** Primary automatically handles routine review, focused testing, corrections and verification. Reserve Independent Review for critical changes or decisions. Preserve the 5+1 human gates and separate user authorizations.
+
+**Next useful inputs.** Assess existing evidence for the actual direct parent (F03) and, if available, the fixed interpreter and dispatch (F10, PE-02). Early F10 screening is optional. PE-02 is independently required at G3. All F01–F07 inputs remain unresolved before an adoption proposal. A review cannot supply missing host facts.
+
+**No Local Validation assignment.** No Local synchronization, edits, collection, publication, private inspection, Mac operations, provider contact, Make invocation, target build, deployment, live observation, supervisor or reader execution. Keep Local records unchanged.
+
+[All four repository identities](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_G2_PRIMARY_REVIEW_R01_2026-12-11/REMOTE_STATE.json) use `codex/assembly-shadow-r01b-h1`. The containing publication H has sole parent P `d5e360b24a7febc27a5e253e450092be66c69dca`. P has sole parent B `528bfe6e1ece7629931275db7092d8c20e66cf93`. Verify H and its tree externally with the [contract](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_G2_PRIMARY_REVIEW_R01_2026-12-11/PUBLICATION_CONTRACT.json). [Results](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_G2_PRIMARY_REVIEW_R01_2026-12-11/RESULTS.json) cover this Web baseline only.
+
+Operational G2 remains blocked. BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. No trust root adopted. All 25 actual RA/CQ rows and F01–F13 remain open. No Local assignment. Earlier requests below are historical.
+
+---
+
 # One-use Call history · independent review requested
 
 **D5B-P01-ATTEMPT-ELIGIBILITY-R01** · 2026-12-11 · Web source only
