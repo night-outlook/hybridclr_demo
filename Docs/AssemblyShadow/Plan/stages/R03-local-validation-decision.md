@@ -42,6 +42,30 @@ IR-R03-01 remains open for replacement evidence. For each affected new build, re
 
 PI ran 268 synthetic/source tests with Python -B. From Tools/AssemblyShadow/R03IR use unittest modules test_terminal_contract, test_terminal_stimulus_scope, test_initializer_recovery and D5Probe.test_d5_c10_native_receipt (127). From D5Probe run test_d5_link_materials and test_d5_window_source_contract with R03_D5C10_DEMO_ROOT and R03_D5C10_NATIVE_ROOT pointing to the demo and il2cpp_plus checkouts (107). The R03IR modules test_audit_s_process_joins, test_s_binary_linkage and test_s_generated_material_audit add 34 host tests. No Unity, installation, native build or Player was run.
 
+### Build and runtime evidence
+
+IR review `c82d0e30-7e74-4661-8168-e722bf10192f` supported separate phases at demo `98a658ebf0cdb26379a76f78c3a984461f7975d4`. The other reviewed commits were hybridclr `c3c232023724cbad565b85e9b2c3beea8ce2789a`, hybridclr_unity `948c0e3b4f8891481301770115e8ba4945eea6de` and il2cpp_plus `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3`. Freeze all four again for the approved task. This review covered the approach only.
+
+**Prepared locally.** From the pinned demo, use the following under the workspace lock with a new task directory in the output pool. The preparer verifies the local pins twice, copies the authenticated baseline fixtures and terminal sources, and records the project inventory and configuration in prepared.json. It stops before installation. The separate side-effect target belongs to runtime preparation.
+
+```sh
+python3 -B Tools/AssemblyShadow/R03IR/prepare_build_only.py --workspace "$SNAPSHOT" --output "$POOL/$TASK" --role candidate-release
+```
+
+PI checked Release ON, Debug ON and Release OFF at demo `4f8fc3268`. Each had 15 staged project files with matching digests. Scratch was removed after each check. Host suites covered shadow_tools (25), prepare_build_only (4), build_provenance (27), native_b1_build_roster (11) and h1_compiler_actions (25). Counts are separate from the earlier 268.
+
+**Build only, pending implementation and authorization.** Start with one isolated Unity 2022.3.62f2 macOS arm64 candidate-release build, diagnostics 2 and the ordinary R03 test probe. Use the [storage policy](../STORAGE_POLICY.md) and an approved snapshot and budget. Exclude D5 overlays, private evidence, auto-run flags, launch callbacks, retries and follow-on scheduling. The historical terminal runner depends on build success alone for dispatch, so an observation failure can still lead to launch.
+
+| Boundary | Required LV record | Existing limitation |
+|---|---|---|
+| Install | Check actual package resolution. Independently inventory before install, after install before overlay, and after build. Trace source paths to installed bytes and isolate approved probe and generated changes. | R03/build_provenance.py checks the final tree against v2. Its earlier inventory comes from the builder. |
+| Compile | Preserve actual tool and SDK identities, working directory, arguments, response bytes and expansion, headers, generated tables, definitions and output object hashes per role. | Bee node summaries and a planned graph cannot prove execution. H1 flag checks require adaptation. |
+| Link and sign | Trace objects and archive members into each link, then stripping and signing through final main executable and GameAssembly digests. | The native B1 symbol check alone cannot establish link inputs. Unattributed cache hits remain unproven. |
+
+Test observation failure, missing response files, stale or cross-role objects, post-sign replacement and accidental launch. Stop dependent work on any gap and retain partial evidence. No build receipt grants runtime acceptance.
+
+**Runtime, separate decision.** IR must assess a concrete independent observer before launch. Bind a unique launch identity and actual loaded images to sealed build digests, command and nonce. Record the sole waiter, outcome, deadlines, cancellation, durable result closure, failure recovery and quiescence. PID snapshots, launcher reports and later log review alone cannot establish these facts. Both High findings remain open.
+
 ## Per-cell review index
 
 Every row includes the cell checks above. The last column is the remaining independent review scope.
