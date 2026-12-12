@@ -1,3 +1,15 @@
+# One-use Call history · independent review requested
+
+**D5B-P01-ATTEMPT-ELIGIBILITY-R01** · 2026-12-11 · Web source only
+
+Read [WEB_TO_LOCAL](Handoff/WEB_TO_LOCAL.md), then the [custody acceptance](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_ELIGIBILITY_R01_2026-12-11/CUSTODY_ACCEPTANCE.md), [attempt comparison](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_ELIGIBILITY_R01_2026-12-11/ELIGIBILITY.md), [state](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_ELIGIBILITY_R01_2026-12-11/STATE.json) and [independent review request](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_ELIGIBILITY_R01_2026-12-11/INDEPENDENT_REVIEW_REQUEST.md). Primary accepts PassBuildCustodySourceOnly at `c2f63200b000363ae52c4d4dae75c5ba014f3c00`. CUST-IR-01 is closed for publication metadata only.
+
+The new checks compare synthetic claims about the original R05 Call across changes of session and request. A consistent history leaves actual eligibility undecided. Return **PassAttemptEligibilitySourceOnly** or **ReturnRequired** for this part of F06.
+
+**Operational G2 remains blocked.** All earlier passes stand. BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. No trust root adopted. All 25 actual RA/CQ rows and F01–F13 remain open. PE-02 independently required. No Local assignment. Earlier assignments below are historical.
+
+---
+
 # Build custody R02 · independent review of CUST-IR-01 requested
 
 **D5B-P01-BUILD-CUSTODY-R02** · 2026-12-11 · Web metadata correction only

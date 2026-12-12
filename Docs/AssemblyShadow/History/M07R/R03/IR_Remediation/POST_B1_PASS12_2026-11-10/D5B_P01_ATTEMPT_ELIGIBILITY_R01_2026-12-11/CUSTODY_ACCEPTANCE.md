@@ -1,0 +1,9 @@
+# Acceptance of the build custody review
+
+Primary accepts **PassBuildCustodySourceOnly** for the comparison of supplied synthetic claims from preflight through retrieval, part of F05. [Independent publication](../D5B_P01_BUILD_CUSTODY_R02_INDEPENDENT_REVIEW_2026-12-11/INDEPENDENT_REVIEW.md) `c2f63200b000363ae52c4d4dae75c5ba014f3c00` has tree `33b738c714a5b910fd6f6174fc5b7cfb62255fd9` and sole parent `cd482d627e98137892f26063b58f830c7f0e8f14`. The seven additions match the six indexed files and the index. No corrections remain.
+
+**CUST-IR-01 is closed for publication metadata only.** The [corrected R01 copy](../D5B_P01_BUILD_CUSTODY_R02_2026-12-11/R01_REMOTE_STATE.corrected.json) changes only the publication description. The original custody evidence has the tested source as sole parent. That source has the original base as sole parent. The separate R02 publication has the prior independent return as sole parent. The original incorrect sentence, its historical ReturnRequired and both contracts remain available. BC-IR-01 stays closed for documentation only.
+
+Primary verified the [index](../D5B_P01_BUILD_CUSTODY_R02_INDEPENDENT_REVIEW_2026-12-11/INDEPENDENT_EVIDENCE.json) and repeated both [review commands](../D5B_P01_BUILD_CUSTODY_R02_INDEPENDENT_REVIEW_2026-12-11/REPRODUCTION.md) with Git replacements and lazy fetching disabled. Both exited 0 with empty stderr. The 20,378-byte identity record and 6,797-byte replay record matched exactly. That replay includes four original review commands and reproduces the historical mismatch. It covers 527 submitted and 457 supplemental cases, plus 10,298 original and 1,543 additional interval checks. See [command and object pins](CONSUMED_REVIEW_CHECKS.json).
+
+This result establishes no actual custody, toolchain, build, deployment or control interval. [State](STATE.json) retains every earlier pass with its existing limits. The base of the new attempt comparison is the independent publication named above.

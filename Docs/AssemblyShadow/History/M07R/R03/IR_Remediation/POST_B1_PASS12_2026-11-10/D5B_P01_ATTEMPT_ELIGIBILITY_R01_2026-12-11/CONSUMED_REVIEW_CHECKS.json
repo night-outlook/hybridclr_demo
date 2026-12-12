@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-ATTEMPT-ELIGIBILITY-R01",
+  "date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "baseCommit": "c2f63200b000363ae52c4d4dae75c5ba014f3c00",
+  "baseTree": "33b738c714a5b910fd6f6174fc5b7cfb62255fd9",
+  "sourceCommit": "82d9f51723461628d1595d58745e8358675ba2fe",
+  "sourceTree": "55d49782f9cc424f410b15ed9e7f7f4a1402ca15",
+  "kind": "PrimaryAcceptanceOfBuildCustody",
+  "accepted": {
+    "requestId": "D5B-P01-BUILD-CUSTODY-R02",
+    "status": "Accepted",
+    "verdict": "PassBuildCustodySourceOnly",
+    "scope": "Web continuity of supplied custody claims for a synthetic G1 build pair through retrieval, part of F05 only",
+    "publication": "c2f63200b000363ae52c4d4dae75c5ba014f3c00",
+    "publicationTree": "33b738c714a5b910fd6f6174fc5b7cfb62255fd9",
+    "packet": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R02_INDEPENDENT_REVIEW_2026-12-11",
+    "packetTree": "b69e372688d842174741aa71faf9dbf96d9fe880",
+    "sourceCommit": "e12b8335fa3c83114f58f8c66b4680018bd301e3",
+    "sourceTree": "17793f52b6266eb47acdaea70ce340886bba8370",
+    "evidenceCommit": "2839d9eddf2ca0c7001dc64e7ec07583fa67b23a",
+    "evidenceTree": "f0669351c3bd69a4927809d02e59e9bc0c57aae5",
+    "baseCommit": "661fca5e3bfa5a77b926d889ad37e62ae62e275e",
+    "baseTree": "1b8e1b7c9566e156cbe63ad1a0039005ddb4c582",
+    "correctionCommit": "cd482d627e98137892f26063b58f830c7f0e8f14",
+    "correctionTree": "6674e7e960970c229d8442532e243046cf9228ad",
+    "originalBaseCommit": "6bb7ce1e65a25581c5635627d070aa7f1d5b6fe0",
+    "originalBaseTree": "e0adf0f790a82289cf672159d435da0f2dece077",
+    "originalRequestId": "D5B-P01-BUILD-CUSTODY-R01",
+    "reviewedDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R02_2026-12-11",
+    "reviewedDirectoryTree": "8ab7c0f03a742cac274483a698d0b614025e9ea4",
+    "originalDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_2026-12-11",
+    "originalDirectoryTree": "7fe220296298016e0cc60d6da2307c5c1e30302d",
+    "priorIndependentDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_INDEPENDENT_REVIEW_2026-12-11",
+    "priorIndependentTree": "e9ba152febc767cf8654a361e3b4a759e5d58955",
+    "priorVerdict": "ReturnRequired",
+    "closedFindings": [
+      {
+        "id": "CUST-IR-01",
+        "classification": "PublicationMetadataOnly",
+        "disposition": "Closed_PublicationMetadataOnly",
+        "priorVerdict": "ReturnRequired",
+        "priorVerdictPreserved": true,
+        "priorReview": "661fca5e3bfa5a77b926d889ad37e62ae62e275e",
+        "priorReviewTree": "1b8e1b7c9566e156cbe63ad1a0039005ddb4c582",
+        "originalDocument": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_2026-12-11/REMOTE_STATE.json",
+        "originalPin": {
+          "bytes": 4203,
+          "gitBlob": "77497d73a64928c508676c07d368a24d9e1d5c29",
+          "sha256": "2d1d0682deae2b962b4db88062b02c4f3486453d071448b387e2ff5a20b32760"
+        },
+        "originalText": "External readback identifies correction C, its tree and the latest heads. C has sole parent B.",
+        "correctedDocument": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R02_2026-12-11/R01_REMOTE_STATE.corrected.json",
+        "correctedPin": {
+          "bytes": 4230,
+          "gitBlob": "4e9235a1e19673e0e2608b481dc136ee0504a8a7",
+          "sha256": "fc4e034b59014b53be91e1f857453c18ea785bd959a842fb908b984f85ba472b"
+        },
+        "correctedText": "External readback identifies custody evidence H, its tree and the latest heads. H has sole parent P. P has sole parent B.",
+        "field": "publicationIdentity",
+        "correctedLine": 102,
+        "exactReversal": true,
+        "correctionPublicationIdentity": "External readback identifies the R02 metadata correction M, its tree and the latest heads. M has sole parent R. R has sole parent H.",
+        "sourceChanged": false,
+        "testsChanged": false,
+        "testOutcomesChanged": false,
+        "operationalChange": false,
+        "reason": "The corrected R01 copy matches the requested text and changes only line 102. Raw Git confirms H has sole parent P, P has sole parent B, M has sole parent R and R has sole parent H.",
+        "evidence": [
+          "IDENTITIES.json",
+          "raw/replay.json"
+        ]
+      }
+    ],
+    "materialFindings": [],
+    "requiredCorrections": [],
+    "requiredSourceCorrections": [],
+    "coverageLimits": [
+      "Web Linux synthetic records only",
+      "No actual build, delivery, clock, role authentication, observation, continuity or enforcement established",
+      "F05 remains open"
+    ],
+    "passAdoptsTrustRoot": false,
+    "passAuthorizesLocalOperation": false
+  },
+  "reviewIndexPin": {
+    "bytes": 9882,
+    "sha256": "6872fa0c4c119e986f7d6e32765058c3d550ba233114eb7f2cf5bfc3f5ae835f",
+    "gitBlob": "7a6ccd1718f5b734f9599c48bc185cf9abb68730"
+  },
+  "primaryReplay": [
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R02_INDEPENDENT_REVIEW_2026-12-11/checks/review.py"
+      ],
+      "timeoutSeconds": 90,
+      "exit": 0,
+      "stdout": {
+        "bytes": 20378,
+        "sha256": "4c0a8f205cd64e89bca314641fb7aa304780860945ca7e1e262a9d99dbeed6b5",
+        "gitBlob": "cf4d716edda7312738b2e74f99573d5becec4690"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "matched": "IDENTITIES.json"
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R02_INDEPENDENT_REVIEW_2026-12-11/checks/review.py",
+        "replay"
+      ],
+      "timeoutSeconds": 400,
+      "exit": 0,
+      "stdout": {
+        "bytes": 6797,
+        "sha256": "24cfcef4f7a873a9d54b6beecb0bb4e13f6c91667aba540fb402660866671514",
+        "gitBlob": "689c09f6799741249b2d9a6ba33cb785b6a95da9"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "matched": "raw/replay.json"
+    }
+  ],
+  "gitNoLazyFetch": true,
+  "reviewAdditions": 7,
+  "indexedArtifacts": 6,
+  "correctionPaths": 10,
+  "previousReplaySummary": {
+    "rawCommitsAndTreesRehashed": 5,
+    "soleParentEdges": [
+      "M -> R",
+      "R -> H",
+      "H -> P",
+      "P -> B"
+    ],
+    "sourceSubtree": "6c0e56b7ed6f2e32295f24e592b9950f5f31f8ad",
+    "originalSourceAdditions": 3,
+    "originalEvidenceAdditions": 12,
+    "reviewAdditionsAtR": 10,
+    "reviewArtifactPinsAtR": 9,
+    "correctionAdditions": 8,
+    "entryPointPrefixes": 2,
+    "protectedObjects": 40,
+    "retainedFields": 69,
+    "originalReplayInputs": 35,
+    "originalContextInputs": 10,
+    "historicalMismatchReproduced": true,
+    "correctedCopyMatchesGit": true,
+    "correctionPublicationMatchesGit": true,
+    "changedOriginalLines": [
+      102
+    ],
+    "exactReverseMatch": true,
+    "invalidVariantsRejected": 9,
+    "additionalVariantsRejected": 7,
+    "matchedReviewCommands": 4,
+    "matchedReviewStreams": 8,
+    "configurations": [
+      "normal",
+      "optimized"
+    ],
+    "originalOutputs": {
+      "CUSTODY.json": {
+        "bytes": 2450,
+        "sha256": "7badd50f0c105d88c6b030da21ca200c3c28816b7b0d50859772d566cb099cde",
+        "gitBlob": "3186acb6773d8c92b4c795abf8c0f0a4d78f737b"
+      },
+      "MATRIX.tsv": {
+        "bytes": 23431,
+        "sha256": "f7bde5e0f12edfccf409ee869606c04de199a3b72ca726d2613e042fc8f535c2",
+        "gitBlob": "82629a904305581b001d9995c472944eded1d923"
+      }
+    },
+    "distinctCases": 527,
+    "counts": {
+      "Discrepancy": 238,
+      "Refused": 149,
+      "Unadjudicated": 140
+    },
+    "intervalChecks": {
+      "boundary": 10,
+      "covered": 9641,
+      "exhaustive": 10240,
+      "gapped": 657,
+      "permutations": 48,
+      "total": 10298
+    },
+    "supplementalCasesPerConfiguration": 457,
+    "supplementalCounts": {
+      "Discrepancy": 111,
+      "Refused": 217,
+      "Unadjudicated": 129
+    },
+    "supplementalMatrix": {
+      "bytes": 23474,
+      "gitBlob": "7ad6ef183da14660785e49497428bbf6e1693500",
+      "sha256": "7e6951ad494a47472d2a5fa9916f9135fa7dbc8cd8d9597a335a5f21edf984db"
+    },
+    "additionalIntervals": {
+      "covered": 885,
+      "gapped": 651,
+      "refused": 7
+    },
+    "additionalIntervalCount": 1543,
+    "normalOptimizedIdentical": true,
+    "actualRowsClosed": 0,
+    "targetBuilds": 0,
+    "targetDeployments": 0,
+    "actualCustody": null
+  },
+  "authority": {
+    "binding": "BindingBlocked",
+    "providerAdapter": "Unavailable",
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "trustRootAdopted": false,
+    "actualRAorCQRowsClosed": 0,
+    "allActualRowsOpen": 25,
+    "unknownRows": 20,
+    "unsupportedUnchangedR04RecipeOnly": [
+      "CQ-03",
+      "CQ-05",
+      "CQ-06",
+      "CQ-09",
+      "CQ-10"
+    ],
+    "PE02IndependentlyRequired": true,
+    "actualRuntimeAdmission": "NotEstablished",
+    "actualCallerQualification": "NotEstablished",
+    "readerScopeDecision": "NotReady",
+    "G2": "Blocked_NoG2AssignmentOrAuthorization",
+    "localAssignment": "None",
+    "readerInvocationAuthorized": false
+  },
+  "actualTargetEffects": {
+    "macReads": 0,
+    "privateInspections": 0,
+    "macCommands": 0,
+    "macProcesses": 0,
+    "signals": 0,
+    "builds": 0,
+    "deployments": 0,
+    "writes": 0,
+    "synchronizations": 0,
+    "observations": 0,
+    "fixtures": 0,
+    "readerAttempts": 0,
+    "cleanups": 0,
+    "providerContacts": 0,
+    "localPublications": 0
+  }
+}
