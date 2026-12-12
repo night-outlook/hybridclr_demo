@@ -102,7 +102,8 @@ def observe(root, case, control, digest):
         require(hashes[req.name] == pins[str(req)] and file(log).stat().st_size, 'Request or log mismatch')
         data = read(raw)
         if case.get('boundary'):
-            result = boundary.verify(request, data, hashes[req.name], exit_record['pid'])
+            boundary.check_denial(case['id'], file(log).read_bytes())
+            result = boundary.verify(request, data, hashes[req.name], exit_record['pid'], digest)
         else:
             if mode:
                 data = project_tail(data, case, exit_record['pid'])

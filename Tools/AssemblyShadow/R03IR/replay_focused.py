@@ -68,7 +68,8 @@ def replay(root, matrix_sha, control, package_sha, role, producer=False):
         last = end['waitedNs']
         raw = read(path/'raw.json')
         if case.get('boundary'):
-            result = boundary.verify(req, raw, hashes['request.json'], end['pid'])
+            boundary.check_denial(case['id'], file(path/'Player.log').read_bytes())
+            result = boundary.verify(req, raw, hashes['request.json'], end['pid'], package_sha)
         else:
             if tail_mode(case):
                 raw = project_tail(raw, case, end['pid'])

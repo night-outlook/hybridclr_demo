@@ -61,8 +61,12 @@ extern "C" void R03MeasureCut(int phase, std::string& out)
     };
     const auto frozen = first();
     const int state = static_cast<int>(s_state.load());
+    std::string recoveryBefore;
+    if (AssemblyShadow::GetRecoveryInfoJson(recoveryBefore) != AssemblyShadowError::Success ||
+        recoveryBefore.empty()) std::_Exit(96);
     Runtime::Invoke(method, nullptr, nullptr, &error);
     out = ",\"first\":" + frozen + ",\"after\":" + first();
+    out += ",\"recoveryBefore\":" + AssemblyShadowDiagnostics::Quote(recoveryBefore);
     auto add = [&](const char* name, int n) { out += std::string(",\"") + name + "\":" + std::to_string(n); };
     add("cut", phase); add("returned", returned); add("caught", caught);
     add("readerState", readerState); add("readerActive", readerActive);

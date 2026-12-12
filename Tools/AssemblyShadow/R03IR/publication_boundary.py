@@ -1,4 +1,6 @@
 """Derive two isolated translation units from the pinned diagnostic generation."""
+import json
+import re
 from pathlib import Path
 from batch_contract import require, sha
 
@@ -25,8 +27,9 @@ def instrument(text, node):
         text = once(text, site, site + '\n        R03Boundary(4);')
         site = '    Event(transaction, "active-published");'
         text = once(text, site, site + '\n    R03Boundary(5);')
-        site = '    // P6 is recorded immediately before'
-        return once(text, site, '    ++enteredP6;\n' + site)
+        site = '    assembly_shadow_d5::WindowProbe::Instance().AtP6();'
+        site = site + '\n#endif\n    lock.unlock();'
+        return once(text, site, site.replace('    lock.unlock();', '    ++enteredP6;\n    lock.unlock();'))
     require(node == 279, 'Unexpected injection node')
     site = 'namespace r03_terminal_tail\n{'
     text = once(text, site, '''extern "C" void R03MeasureCut(int, std::string&);
@@ -61,7 +64,42 @@ def derive(root, project, node, args, deps):
             (deps - {source, lump}) | {new_source, new_lump},
             {str(p): sha(p) for p in [source, lump, new_source, new_lump]})
 
-def verify(request, data, digest, pid):
+
+
+def publication_facts(cut):
+    active = cut != 4
+    kinds = ['candidates-registered', 'transaction-begun', 'metadata-budget-reserved',
+             'skeleton-created', 'metadata-begin', 'metadata-ready', 'transaction-validated']
+    if active:
+        kinds.append('active-published')
+    if not cut:
+        kinds.extend(['initializer-begin', 'initializer-complete', 'transaction-committed'])
+    events = [dict(sequence=n, kind=kind, name='Methods' if n in (4,5,6,9,10) else '',
+                   generation=int(n >= 8), stagedCount=int(n >= 4))
+              for n, kind in enumerate(kinds, 1)]
+    # The staged flag precedes active ownership. Even B04 has this flag set.
+    assembly = dict(name='Methods', mvid='2c609497-865f-93ff-1446-a9220d5740ae',
+                    skeletonBuilt=True, runtimeMetadataInitialized=True, published=True,
+                    moduleInitializerAttempted=not cut, moduleInitializerRan=not cut)
+    return dict(assemblies=[assembly], events=events, commitOrder=[] if cut else ['Methods'],
+                stableAotNames=['mscorlib'], enumerationGeneration=int(active),
+                classEnumerationGeneration=int(active), baselineUses=[])
+
+
+FIRST_PACKAGE = '799ce8259a4b7e82e4b822e89df9e14841d4bd3640e6cda8b789db989253902b'
+
+
+def check_denial(label, log):
+    lines = [line for line in log.splitlines() if b'[R03TerminalDenied]' in line]
+    if not CASES[label]:
+        require(not lines, 'Unexpected positive denial')
+        return
+    pattern = (rb'\[R03TerminalDenied\] ordinal=1 site=Runtime::Invoke namespace=AssemblyShadow\.R03\.IR '
+               rb'type=R03TerminalPlayer method=TerminalAotCanary ptr=0x[1-9a-fA-F][0-9a-fA-F]*')
+    require(len(lines) == 1 and re.fullmatch(pattern, lines[0]), 'Missing or ambiguous denial site')
+
+
+def verify(request, data, digest, pid, package):
     from batch_contract import fields, loads, RAW_FIELDS, RECOVERY_FIELDS
     cut = CASES[request['caseId']]
     state = {0:6, 4:8, 5:9}[cut]
@@ -70,18 +108,30 @@ def verify(request, data, digest, pid):
                     beforeUnlock=8 if cut == 4 else 5, frozenAtUnlock=2 if cut == 4 else 0,
                     enteredP6=int(not cut), state=state, active=int(cut != 4), stableOwner=1,
                     pre=1, post=1 if cut else 2, denied=int(bool(cut)))
-    fields(data, 'kind prior first after final ' + ' '.join(expected), 'Boundary report')
+    if package != FIRST_PACKAGE:
+        require('recoveryBefore' in data and data['recoveryBefore'] == data.get('final', {}).get('recovery'),
+                'Recovery drift across invocation')
+    extra = '' if package == FIRST_PACKAGE else 'recoveryBefore '
+    fields(data, extra + 'kind prior first after final ' + ' '.join(expected), 'Boundary report')
     require(data['kind'] == 'R03FocusedNativeTailV1' and
             all(type(data[k]) is int and data[k] == v for k,v in expected.items()), 'Boundary facts')
     prior = data['prior']
     fields(prior, RAW_FIELDS, 'Before commit')
+    require(all(prior[k] == '' for k in ('nativeMethod','runtimeProbe','rejectionProbe','diagnostics',
+            'recovery','endedUtc','exception','exceptionType','exceptionStack','beforeWarm','afterWarm')) and
+            all(type(prior[k]) is int and prior[k] == 0 for k in ('diagnosticsCode','recoveryCode',
+                'finalState','managedBytesAfter','invocationResult','delegateResult','warmAllocationCount')) and
+            type(prior['managedBytesBefore']) is int and prior['managedBytesBefore'] >= 0 and
+            type(prior['pid']) is type(prior['schemaVersion']) is int and
+            isinstance(prior['startedUtc'], str) and prior['startedUtc'].endswith('Z') and
+            isinstance(prior['steps'], list) and all(type(row) is dict and
+                type(row.get('code')) is type(row.get('state')) is int for row in prior['steps']),
+            'Unexpected pre-operation fields')
     require(prior['kind'] == 'R03PlayerObservation' and prior['schemaVersion'] == 3 and
             prior['runId'] == request['runId'] and prior['caseId'] == request['caseId'] and
             prior['requestSha256'] == digest and prior['pid'] == pid and prior['phase'] == 'Validate' and
             prior['unityVersion'] == '2022.3.62f2' and prior['platform'] == 'OSXPlayer' and
             prior['il2cpp'] is True and prior['published'] is False and prior['acceptance'] is False and
-            not any(prior[k] for k in ('exception','exceptionType','exceptionStack','endedUtc',
-                                        'diagnostics','recovery','finalState','managedBytesAfter')) and
             prior['steps'] == [dict(phase=p, code=0, state=s) for p,s in
                 [('Configure',1), ('Begin',2), ('Reserve',2), ('Stage:Methods',3)]], 'Boundary identity')
     first = None
@@ -93,12 +143,19 @@ def verify(request, data, digest, pid):
     final = data['final']
     fields(final, 'stateCode diagnosticsCode diagnostics recoveryCode recovery', 'After canary')
     recovery, diag = loads(final['recovery']), loads(final['diagnostics'])
+    expected_facts = publication_facts(cut)
+    actual = {key:diag.get(key) for key in expected_facts}
+    require(json.dumps(actual, sort_keys=True) == json.dumps(expected_facts, sort_keys=True),
+            'Publication sequence or assembly mismatch')
+    methods = [row['isInterpreter'] for row in diag['ordinaryAssemblies'] if row['name'] == 'Methods']
+    require(json.dumps(methods) == json.dumps([False] if cut == 4 else [False, True]),
+            'Methods enumeration mismatch')
     fields(recovery, RECOVERY_FIELDS, 'Recovery')
     name = {6:'Committed', 8:'Failed', 9:'FailedAfterCommit'}[state]
     require(all(type(row[key]) is int for row, keys in (
                 (final, ('diagnosticsCode', 'recoveryCode', 'stateCode')),
-                (diag, ('stateCode','schemaVersion')),
-                (recovery, ('stateCode','schemaVersion','capabilityVersion','terminalFailureCode','dispositionCode')))
+                (diag, ('stateCode','schemaVersion','lastError','generation','expected','staged','retainedBytes')),
+                (recovery, ('stateCode','schemaVersion','capabilityVersion','terminalFailureCode','dispositionCode','retainedBytes')))
                 for key in keys) and diag['schemaVersion'] == recovery['schemaVersion'] == recovery['capabilityVersion'] == 1 and
             diag['enabled'] is recovery['enabled'] is True and diag['state'] == recovery['state'] == name and
             diag['baselineBuildId'] == request['baselineId'] and diag['patchId'] == 'R03-' + request['runId'],
@@ -106,9 +163,13 @@ def verify(request, data, digest, pid):
     require(final['diagnosticsCode'] == final['recoveryCode'] == 0 and
             final['stateCode'] == diag['stateCode'] == recovery['stateCode'] == state and
             recovery['published'] is (cut != 4) and recovery['abortAllowed'] is False and
-            recovery['terminalFailureCode'] == (20 if cut else 0) and
+            recovery['baselineEligibilityRequiresStartupValidation'] is bool(cut) and
+            diag['generation'] == int(cut != 4) and diag['expected'] == diag['staged'] == 1 and
+            diag['closureLoadOrder'] == ['Methods'] and diag['retainedBytes'] == recovery['retainedBytes'] > 0 and
+            diag['detail'] == ('Unexpected native failure sealed the transaction; restart required.' if cut else '') and
+            diag['lastError'] == recovery['terminalFailureCode'] == (20 if cut else 0) and
             recovery['dispositionCode'] == (0 if cut else 4) and
             recovery['disposition'] == ('RestartRequired' if cut else 'ActiveShadow') and
-            (not cut or recovery['reason'] == 'Unexpected native mutation failure requires restart.'),
+            recovery['reason'] == ('Unexpected native mutation failure requires restart.' if cut else ''),
             'Recovery mismatch')
     return dict(cut=cut, state=state, first=first, disposition=recovery['disposition'])
