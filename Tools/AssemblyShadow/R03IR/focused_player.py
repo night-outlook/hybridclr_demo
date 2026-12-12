@@ -16,10 +16,16 @@ import dispatch_matrix as dispatch
 from ir_original_fixtures import validate_inventory
 
 INVENTORY = 'bcb4fba174fdcf1368a66357d1220b83e8bcc7ba0825431be704bafd4b57071b'
+LAYOUT = 'candidate-layout'
 ROLES = {'candidate-release': 10, 'candidate-debug': 3, 'candidate-off': 1}
 
 
 def cases(role, controls=False):
+    if role == LAYOUT:
+        import layout_controls as layout
+        require(not controls, 'No producer on layout controls')
+        template, = [r for r in cases('candidate-release') if r['id'] == 'C08-interface-change']
+        return [dict(template, id=label, layout=True) for label in layout.CASES]
     if role in (boundary.ROLE, handles.ROLE, dispatch.ROLE):
         require(not controls, 'No producer control on instrumented package')
         template, = [r for r in cases('candidate-release') if r['id'] == 'C03-moved-slot']
@@ -39,7 +45,7 @@ def cases(role, controls=False):
     return rows
 
 
-def request_for(case, fixtures, control=None):
+def request_for(case, fixtures, control=None, layout_folder=None):
     index = file(fixtures/'inventory.json')
     require(sha(index) == INVENTORY, 'Wrong S inventory')
     rows = validate_inventory(read(index))
@@ -49,6 +55,13 @@ def request_for(case, fixtures, control=None):
         path = file(fixtures/name)
         require(sha(path) == row['sha256'], 'Fixture changed')
         dlls.append(dict(name=row['assembly'], path=str(path), sha256=row['sha256']))
+    if case.get('layout'):
+        import layout_controls as layout
+        name = 'baseline/R03Contract.dll'
+        require(layout_folder is not None and case['dlls'] == ['interface/R03Contract.dll'] and
+                case['invoke'] == layout.OWNER and case['outcome'] == 'admission-reject' and
+                sha(file(fixtures/name)) == layout.PLAYER_SHA == rows[name]['sha256'], 'Wrong layout template')
+        dlls = [layout.target(layout_folder, case['id'])]
     if case.get('dispatch'):
         require(control is not None and case['dlls'] == ['virtual-slot/Methods.dll'], 'Wrong dispatch template')
         dlls = [dispatch.target(control, case['id'])]
@@ -92,7 +105,7 @@ def observe(root, case, control, digest):
         seal = control/'supervised.json'
         trial = Path(read(seal)['trial'])
         require(trial.parent == POOL and sha(file(trial/'trial.json')) == before['trial'], 'Wrong trial')
-        request = request_for(case, trial/'host/player-fixtures', control)
+        request = request_for(case, trial/'host/player-fixtures', control, root.parent/'fixtures')
         req, raw, log = root/'request.json', root/'raw.json', root/'Player.log'
         save(req, request)
         req.chmod(0o400)
@@ -118,7 +131,10 @@ def observe(root, case, control, digest):
         hashes = closed_outputs(root)
         require(hashes[req.name] == pins[str(req)] and file(log).stat().st_size, 'Request or log mismatch')
         data = read(raw)
-        if case.get('dispatch'):
+        if case.get('layout'):
+            import layout_controls as layout
+            result = layout.verify(request, data, case, hashes[req.name], exit_record['pid'])
+        elif case.get('dispatch'):
             result = dispatch.verify(request, data, hashes[req.name], exit_record['pid'], file(log).read_bytes(), control)
         elif case.get('handles'):
             result = handles.verify(request, data, hashes[req.name], exit_record['pid'], file(log).read_bytes())
@@ -146,8 +162,18 @@ def run(root, control, digest, role, controls=False):
     require(root.parent == POOL and root.resolve() == root and not root.exists() and
             sys.platform == 'darwin', 'New Darwin task required')
     rows = cases(role, controls)
+    if role == LAYOUT:
+        import layout_controls as layout
+        import role_sources
+        layout.check_package(control, digest, supervised(control, digest, role_sources.PROFILE))
+        role_sources.generation()
+        for case in rows:
+            layout.pair(case['id'])
     root.mkdir(mode=0o700)
     sync(root.parent)
+    if role == LAYOUT:
+        for case in rows:
+            layout.target(root/'fixtures', case['id'], create=True)
     outcomes = []
     for case in rows:
         subprocess.run([sys.executable, '-B', str(HERE.parent/'Maintenance/space_policy.py'), 'plan',

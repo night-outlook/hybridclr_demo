@@ -103,7 +103,8 @@ class ObservationTests(unittest.TestCase):
         return self.nodes
 
     def execute(self, root, name, args, cwd, *, environment):
-        build.write(root/f'{name}.command.json', dict(argv=args, cwd=str(cwd), start=time.time_ns(), environment=environment))
+        build.write(root/f'{name}.command.json', dict(argv=args, cwd=str(cwd), start=time.time_ns(), sourceDateEpoch=None,
+                                                    environment=environment))
         log = ''
         if '-o' in args:
             out = cwd/args[args.index('-o')+1]

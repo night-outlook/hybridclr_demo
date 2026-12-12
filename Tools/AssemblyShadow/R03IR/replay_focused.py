@@ -1,7 +1,7 @@
 """Reconcile one closed focused matrix against external package and matrix hashes."""
 import argparse
 from pathlib import Path
-from focused_player import (POOL, cases, tail_mode, request_for, project_tail, verify_raw,
+from focused_player import (POOL, LAYOUT, cases, tail_mode, request_for, project_tail, verify_raw,
                             read, sha, file, require, supervised)
 import publication_boundary as boundary
 import retained_handles as handles
@@ -58,10 +58,13 @@ def replay(root, matrix_sha, control, package_sha, role, producer=False):
     fields(matrix, 'cases role runtimeAcceptance', 'Focused matrix')
     profile = {'candidate-release':'candidate-tailrelease', 'candidate-debug':'candidate-taildebug',
                'candidate-off':'candidate-off', boundary.ROLE:boundary.ROLE, handles.ROLE:handles.ROLE,
-               dispatch.ROLE:dispatch.ROLE}[role]
+               dispatch.ROLE:dispatch.ROLE, LAYOUT:'candidate-tailrelease'}[role]
     package = supervised(control, package_sha, profile)
     trial = Path(read(control/'supervised.json')['trial'])
     require(trial.parent == POOL and sha(file(trial/'trial.json')) == package['trial'], 'Generation changed')
+    if role == LAYOUT:
+        import layout_controls as layout
+        layout.check_package(control, package_sha, package)
     rows = cases(role, producer)
     require(matrix['role'] == role and matrix['runtimeAcceptance'] is False and
             [r['case'] for r in matrix['cases']] == [c['id'] for c in rows], 'Wrong cases')
@@ -78,7 +81,7 @@ def replay(root, matrix_sha, control, package_sha, role, producer=False):
             'inputs.json', 'request.json', 'raw.json', 'Player.log', 'launch.json', 'exit.json',
             'stdout.log', 'stderr.log'}, 'Output drift')
         req = read(path/'request.json')
-        expected = request_for(case, trial/'host/player-fixtures', control)
+        expected = request_for(case, trial/'host/player-fixtures', control, root/'fixtures')
         expected['runId'] = verdict['runId']
         handles.exact(req, expected, 'Wrong request')
         require(req['runId'] not in seen, 'Repeated run')
@@ -89,7 +92,9 @@ def replay(root, matrix_sha, control, package_sha, role, producer=False):
         pids.add(end['pid'])
         last = end['waitedNs']
         raw = read(path/'raw.json')
-        if case.get('dispatch'):
+        if case.get('layout'):
+            result = layout.verify(req, raw, case, hashes['request.json'], end['pid'])
+        elif case.get('dispatch'):
             result = dispatch.verify(req, raw, hashes['request.json'], end['pid'], file(path/'Player.log').read_bytes(), control)
         elif case.get('handles'):
             result = handles.verify(req, raw, hashes['request.json'], end['pid'], file(path/'Player.log').read_bytes())
