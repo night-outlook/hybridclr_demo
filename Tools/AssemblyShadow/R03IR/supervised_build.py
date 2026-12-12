@@ -41,7 +41,7 @@ PINS = {
 }
 
 
-DERIVED_NODES = {'candidate-boundary': {276, 279}, 'candidate-handles': {279}}
+DERIVED_NODES = {'candidate-boundary': {276, 279}, 'candidate-handles': {279}, 'candidate-dispatch': {279}}
 for roster in (TAIL_INPUTS, PINS):
     for derived_role in DERIVED_NODES:
         roster[derived_role] = roster['candidate-tailrelease']
@@ -131,6 +131,8 @@ def native(root, project, nodes, role, actions):
             if i in DERIVED_NODES.get(role, ()):
                 if role == 'candidate-handles':
                     from retained_handles import derive
+                elif role == 'candidate-dispatch':
+                    from dispatch_matrix import derive
                 else:
                     from publication_boundary import derive
                 args, paths, derived[str(i)] = derive(root, project, i, args, paths)
@@ -347,6 +349,9 @@ def verify_index(root, record, *, fresh=False):
     if role in DERIVED_NODES:
         derived = read(root/'derivation.json')
         check_derivation(role, derived, sources)
+        if role == 'candidate-dispatch':
+            from dispatch_matrix import verify_build
+            verify_build(root, trial, records, derived['279'])
         require(all(node in actions and actions[node]['kind'] == 'compile' for node in derived),
                 'Missing derived action')
     link_argv = read(root/'link.command.json')['argv']
@@ -449,6 +454,7 @@ def build(root, trial, digest, role):
             'Unpinned generation')
     report = read(trial/'trial.json')
     generation_role = {'candidate-variants': 'candidate-release', 'candidate-tailrelease': 'candidate-release',
+                       'candidate-dispatch': 'candidate-release',
                        'candidate-handles': 'candidate-release', 'candidate-boundary': 'candidate-release',
                        'candidate-taildebug': 'candidate-debug'}.get(role, role)
     require(read(trial/'prepared.json').get('focused', False) is (role in TAIL_INPUTS), 'Wrong focused mode')
@@ -490,6 +496,9 @@ def build(root, trial, digest, role):
                        trial/'trial.json', trial/'prepared.json',
                        CODESIGN, *[links/p['path'] for p in receipt['linkedDlls']]])
     write(root/'generation.json', dict(inputs=inputs, trial=str(trial), trialSha256=digest, role=role))
+    if role == 'candidate-dispatch':
+        from dispatch_stack import target
+        target(root, create=True)
     actions = {}
     link = native(root, project, graph['Nodes'], role if role in DERIVED_NODES else generation_role, actions)
     bundle, modes = package(root, project, old, graph, link, actions)

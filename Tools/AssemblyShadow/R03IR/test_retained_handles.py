@@ -167,6 +167,9 @@ class HandleTests(unittest.TestCase):
                 handles.instrument(self.overlay + ' ')
 
     def test_five_case_process_replay(self):
+        self.replay_cases(handles.ROLE, handles.CASES, lambda mode, control: self.sample(mode))
+
+    def replay_cases(self, role, cases, sample):
         """Synthetic OS observations exercise both live and replay paths in a temporary tree."""
         from unittest.mock import patch, Mock
         import replay_focused as replay
@@ -183,6 +186,9 @@ class HandleTests(unittest.TestCase):
                 dst = trial/'host/player-fixtures'/item
                 dst.parent.mkdir(exist_ok=True)
                 shutil.copyfile(BASE/'host/player-fixtures'/item, dst)
+            if role == focused.dispatch.ROLE:
+                import dispatch_stack
+                dispatch_stack.target(control, create=True)
             app = control/'R03Isolated.app'
             files = {}
             for rel in ['Contents/MacOS/R03Isolated', 'Contents/Frameworks/UnityPlayer.dylib',
@@ -195,9 +201,9 @@ class HandleTests(unittest.TestCase):
             digest = sha(control/'supervised.json')
 
             def execute(root, argv, images):
-                mode = handles.CASES[root.name]
+                mode = cases[root.name]
                 request = focused.read(root/'request.json')
-                _, raw, _, _, log = self.sample(mode)
+                _, raw, _, _, log = sample(mode, control)
                 pid = 100 + mode
                 raw['pid'] = pid
                 raw['prior'].update(pid=pid, runId=request['runId'], requestSha256=sha(root/'request.json'))
@@ -226,9 +232,9 @@ class HandleTests(unittest.TestCase):
                     patch.object(replay, 'supervised', return_value=package), \
                     patch.object(focused.sys, 'platform', 'darwin'), patch.object(focused, 'launch', execute), \
                     patch.object(focused.subprocess, 'run', return_value=Mock(returncode=1, stdout=b'', stderr=b'')):
-                focused.run(run, control, digest, handles.ROLE)
-                check = lambda: replay.replay(run, sha(run/'matrix.json'), control, digest, handles.ROLE)
-                self.assertEqual(check(), 5)
+                focused.run(run, control, digest, role)
+                check = lambda: replay.replay(run, sha(run/'matrix.json'), control, digest, role)
+                self.assertEqual(check(), len(cases))
                 matrix = focused.read(run/'matrix.json')
                 row = matrix['cases'][-1]
                 root = run/row['case']

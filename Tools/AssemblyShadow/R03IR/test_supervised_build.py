@@ -14,7 +14,7 @@ from batch_contract import ContractError
 
 class ControlTests(unittest.TestCase):
     def test_distinct_derivations_reuse_only_focused_release(self):
-        self.assertEqual(build.DERIVED_NODES, {'candidate-boundary': {276, 279}, 'candidate-handles': {279}})
+        self.assertEqual(build.DERIVED_NODES, {'candidate-boundary': {276, 279}, 'candidate-handles': {279}, 'candidate-dispatch': {279}})
         for role in build.DERIVED_NODES:
             for roster in (build.PINS, build.TAIL_INPUTS):
                 self.assertEqual(roster[role], roster['candidate-tailrelease'])
@@ -232,13 +232,25 @@ class ObservationTests(unittest.TestCase):
         with self.assertRaisesRegex(ContractError, 'Linked image changed'):
             build.package(self.root, self.project, old, graph, link, self.actions)
 
-    def build_receipt(self):
-        role = 'candidate-handles'
+    def build_receipt(self, role='candidate-handles'):
+        trial = self.project
+        if role == 'candidate-dispatch':
+            import dispatch_stack
+            dispatch_stack.target(self.root, create=True)
+            trial = self.root.parent/'trial'
+            project = trial/'projects/candidate-release'
+            project.parent.mkdir(parents=True)
+            self.project.rename(project)
+            self.project = project
         nodes = self.graph()
         vm = self.project/'HybridCLRData/LocalIl2CppData-OSXEditor/il2cpp/libil2cpp/vm'
         vm.mkdir(parents=True)
         probe = vm/'AssemblyShadowR03Probe.cpp'
-        probe.write_text('probe')
+        if role == 'candidate-dispatch':
+            probe.write_text((build.HERE.parent/'R03/PlayerProject/AssemblyShadowR03Probe.cpp').read_text() +
+                             '\n' + (build.HERE/'PlayerProject/R03FocusedTail.cpp').read_text())
+        else:
+            probe.write_text('probe')
         lump = self.project/self.bee/'main.lump.cpp'
         lump.write_text(f'#include "{probe}"\n')
         nodes[1]['Action'] = nodes[1]['Action'].replace('main.cpp', shlex.quote(str(lump)))
@@ -246,12 +258,15 @@ class ObservationTests(unittest.TestCase):
         nodes[1:1] = [dict(Annotation='Other')] * 278
         with patch.object(retained_handles, 'instrument', return_value='diagnostic') as instrument:
             link = build.native(self.root, self.project, nodes, role, self.actions)
-        instrument.assert_called_once_with('probe')
+        if role == 'candidate-dispatch':
+            instrument.assert_not_called()
+        else:
+            instrument.assert_called_once_with('probe')
         old, graph = self.signing_graph(link)
         with patch.object(build, 'verify'):
             files, modes = build.package(self.root, self.project, old, graph, link, self.actions)
-        record = dict(role=role, trialSha256=build.PINS[role][0], trial=str(self.project))
-        prepared = self.project/'prepared.json'
+        record = dict(role=role, trialSha256=build.PINS[role][0], trial=str(trial))
+        prepared = trial/'prepared.json'
         build.write(prepared, dict(repositories={'demo':'test'}))
         build.write(self.root/'generation.json', dict(record, inputs=build.snapshot([prepared])))
         record.update(buildAccepted=False, runtimeAcceptance=False)
@@ -277,6 +292,18 @@ class ObservationTests(unittest.TestCase):
         with patch.object(player, 'POOL', self.root.parent), patch.object(build, 'verify'):
             result = player.supervised(self.root, digest, record['role'])
             self.assertEqual(result['files'], record['files'])
+
+    def test_dispatch_source_and_fixture_after_retiring_intermediates(self):
+        record, index = self.build_receipt('candidate-dispatch')
+        digest = self.seal(record, index)
+        build.verify_index(self.root, record, fresh=True)
+        for path in (self.root/self.bee).iterdir():
+            path.unlink()
+        with patch.object(player, 'POOL', self.root.parent), patch.object(build, 'verify'):
+            player.supervised(self.root, digest, record['role'])
+            (self.root/'Methods.dll').write_bytes(build.file(retained_handles.target()['path']).read_bytes())
+            with self.assertRaisesRegex(ContractError, 'Control evidence drift'):
+                player.supervised(self.root, digest, record['role'])
 
     def test_identical_signed_bytes_on_a_different_inode(self):
         record, index = self.build_receipt()

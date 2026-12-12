@@ -32,14 +32,18 @@ def target():
 
 
 def instrument(text):
+    return render(text, ROLE, CASES, file(HERE/'PlayerProject/R03RetainedHandles.inc').read_text())
+
+
+def render(text, role, cases, fragment):
     from supervised_build import TAIL_INPUTS
-    require(hashlib.sha256(text.encode()).hexdigest() == TAIL_INPUTS[ROLE][1], 'Unexpected focused probe')
+    require(hashlib.sha256(text.encode()).hexdigest() == TAIL_INPUTS[role][1], 'Unexpected focused probe')
     site = 'namespace r03_terminal_tail\n{'
-    text = once(text, site, file(HERE/'PlayerProject/R03RetainedHandles.inc').read_text() + '\n' + site)
+    text = once(text, site, fragment + '\n' + site)
     site = '    if (!path || !prior || fd != -1) return 0;'
     choices = ''.join('\n    if (std::strstr(prior, "\\"caseId\\":\\"' + label +
                       '\\"")) { ++matches; r03_retained::mode = ' + str(value) + '; }'
-                      for label, value in CASES.items())
+                      for label, value in cases.items())
     text = once(text, site, site + '\n    int matches = 0;' + choices + '\n    if (matches != 1) return 0;')
     return once(text, '        if (guard == 1)', '''        if (!guard && !code && r03_retained::mode >= 0)
             Put(",\\\"validateCode\\\":0,\\\"handle\\\":" + r03_retained::Measure());

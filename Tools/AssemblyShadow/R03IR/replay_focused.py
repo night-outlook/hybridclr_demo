@@ -5,6 +5,7 @@ from focused_player import (POOL, cases, tail_mode, request_for, project_tail, v
                             read, sha, file, require, supervised)
 import publication_boundary as boundary
 import retained_handles as handles
+import dispatch_matrix as dispatch
 from release_player import same_birth, check_exit, binding
 from batch_contract import fields, integer
 
@@ -56,7 +57,8 @@ def replay(root, matrix_sha, control, package_sha, role, producer=False):
     matrix = read(index)
     fields(matrix, 'cases role runtimeAcceptance', 'Focused matrix')
     profile = {'candidate-release':'candidate-tailrelease', 'candidate-debug':'candidate-taildebug',
-               'candidate-off':'candidate-off', boundary.ROLE:boundary.ROLE, handles.ROLE:handles.ROLE}[role]
+               'candidate-off':'candidate-off', boundary.ROLE:boundary.ROLE, handles.ROLE:handles.ROLE,
+               dispatch.ROLE:dispatch.ROLE}[role]
     package = supervised(control, package_sha, profile)
     trial = Path(read(control/'supervised.json')['trial'])
     require(trial.parent == POOL and sha(file(trial/'trial.json')) == package['trial'], 'Generation changed')
@@ -76,7 +78,7 @@ def replay(root, matrix_sha, control, package_sha, role, producer=False):
             'inputs.json', 'request.json', 'raw.json', 'Player.log', 'launch.json', 'exit.json',
             'stdout.log', 'stderr.log'}, 'Output drift')
         req = read(path/'request.json')
-        expected = request_for(case, trial/'host/player-fixtures')
+        expected = request_for(case, trial/'host/player-fixtures', control)
         expected['runId'] = verdict['runId']
         handles.exact(req, expected, 'Wrong request')
         require(req['runId'] not in seen, 'Repeated run')
@@ -87,7 +89,9 @@ def replay(root, matrix_sha, control, package_sha, role, producer=False):
         pids.add(end['pid'])
         last = end['waitedNs']
         raw = read(path/'raw.json')
-        if case.get('handles'):
+        if case.get('dispatch'):
+            result = dispatch.verify(req, raw, hashes['request.json'], end['pid'], file(path/'Player.log').read_bytes(), control)
+        elif case.get('handles'):
             result = handles.verify(req, raw, hashes['request.json'], end['pid'], file(path/'Player.log').read_bytes())
         elif case.get('boundary'):
             boundary.check_denial(case['id'], file(path/'Player.log').read_bytes())
