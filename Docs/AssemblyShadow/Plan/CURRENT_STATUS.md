@@ -2,6 +2,8 @@
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 
+**12 Dec · [Release replay and controlled Player results](stages/R03-local-validation-decision.md#independent-replay-and-controlled-player-observations)** · The controlled comparison matched all 22 file hashes. Three fresh Player diagnostics passed with live image observations. Original action-time provenance and the wider runtime matrix remain open. H2 is pending.
+
 **12 Dec · Release ON post-build feasibility confirmed.** [Live trial and IR recheck](stages/R03-local-validation-decision.md#first-release-build-and-offline-recheck). LV built the app with zero errors and one warning. The first collector rejected PCH dependency ordering. IR reproduced the corrected offline check of 286 native actions and 285 dependency files. The owner authorized necessary project operations. The trial excluded Player execution. Neither High finding has closed.
 
 The [independent verdict](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PARENT_DECISION_R01_INDEPENDENT_REVIEW_2026-12-11/INDEPENDENT_REVIEW.md) at `acd6c4b06b1270220df86fce868ced714674eb59` is **PassParentDecisionDesignOnly**. Keep the existing route first. The split parent remains conditional. BindingBlocked, Provider Adapter Unavailable and CLOSED_NO_LOCAL_EXECUTION still apply to the controlled path. No private evidence access, adoption or execution follows from migration.

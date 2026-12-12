@@ -114,7 +114,33 @@ The original trial.json SHA-256 is `b67fdb12b043dde1386b0bfae098e07ffeaf3ddc3806
 
 The retained link command names baselib.a and Foundation, Security and CoreFoundation. These records leave pre-action bytes, actual SDK and archive selection, independent signing lineage, loaded images and runtime behavior open. Preserve the successful task tree through independent review and any approved reuse. PI removed regenerable caches from the first failed import and reverified all 26 retained hashes. Together the two tasks occupy about 1.71 GiB of the 16 GiB pool.
 
-IR task `2ba834bd-8291-4731-99ba-072a8ca915b5` independently rehashed all 302 listed files and both command records, checked the event joins and reproduced the offline result. The verdict supports post-build feasibility only. All 209 selected host tests passed. Next, map link node 458 to pre-action tool and input identities, actual archive member and framework resolution, and transformations through signing. Do not rebuild solely to repeat the availability check.
+IR task `2ba834bd-8291-4731-99ba-072a8ca915b5` independently rehashed all 302 listed files and both command records, checked the event joins and reproduced the offline result. The verdict supports post-build feasibility only. All 209 selected host tests passed. The next step at that point was to map link node 458 to pre-action tool and input identities, actual archive member and framework resolution, and transformations through signing. Do not rebuild solely to repeat the availability check.
+
+### Independent replay and controlled Player observations
+
+The original build above remains unchanged. The following runs used new task directories. The task IDs identify external coordination receipts. [Native replay](../../../../Tools/AssemblyShadow/R03IR/reproduce_release.py) used the original pinned Bee graph, installed tools and retained project inputs. [Package replay](../../../../Tools/AssemblyShadow/R03IR/reproduce_package.py) used the path-preserving relink. These comparisons test reproducibility with declared inputs. They cannot recover what the original processes read at action time.
+
+| LV task | What the comparison established |
+|---|---|
+| `06a01908-6263-4f78-89d7-8d3aaea6a918` | Every object named by node 458 had one successful producer. LV recorded tools, SDK stubs, archive members and image identities after the build. |
+| `4d5d31a2-5408-453c-931c-b4e1ea848668` | Both PCH files and 282 of 283 objects matched. Four bytes differed in the embedded Runtime.cpp build time in node 203. The replay link map and trace recorded all three arm64 baselib object members and the Foundation, Security and CoreFoundation stubs. |
+| `25e4b567-b45b-4b95-974d-36a2c33ddba9` | Supplying SOURCE_DATE_EPOCH=1797045653 only to node 203 reproduced the original macro text. All 283 objects and both PCH files matched. Linking in scratch still produced different bytes. |
+| `216538d1-f43b-4bdc-8f6c-1ee47a5aa96a` | Rechecked all 283 pairs and linked from the original paths to preserve debug metadata. Linked SHA-256 matched `d492eb1982b6fbfba9ae9f0b2711fdfaba1524c7cfa04e22c029574a8f0a7ccf`. Standalone codesign with 4096-byte pages verified but differed from Unity's signed output. All three comparison failures remain recorded as exit 1. |
+| `d8a0ed85-ca7d-4387-a056-53f1aa3be2d4` | Bee actions 460, 695 and 705 produced a strictly verified scratch bundle. All 22 file hashes matched. Info.plist came from the Bee payload. The staging copy of DefaultPreferences.plist was gone, so the comparison reused that file from the original app. File hashes do not cover permissions or extended attributes. |
+
+[Player supervisor](../../../../Tools/AssemblyShadow/R03IR/release_player.py) at demo `3c4342a20` ran the original app under task `70b2bf59-2eb7-4473-a76d-9eee8b604485`. IR review `c6e5685e-5228-44c8-b594-56a615d37282` prompted deadline checks immediately before launch and around mapping samples. All 166 focused host tests passed, including expired launch, late observation and directory sync failure. The supervisor exited zero. PI independently rehashed the saved case outputs and reran both offline verifiers.
+
+| Stimulus | PID | Observations |
+|---|---|---|
+| baseline-owner | 99197 | Healthy reflection and delegate calls returned 42. After failure 21, reflection, delegate and AOT reflection were rejected. Canary and shadow counters stayed at 1 and 2. |
+| type-resolution | 99285 | The same controls and denials passed with first failure 13. Both cases retained their first recovery and complete general diagnostic data. |
+| engine-unhandled | 99303 | Native reporting observed the unique sentinel and 11 reports in 107 ms. The managed logger count stayed at one. Native owner quit and normal exit were recorded. The raw classification remains ObservedNotAccepted. |
+
+Each fresh process had a live sample of the launcher, UnityPlayer and GameAssembly by path, device and inode between matching Darwin process identities. All exited zero within budget with no remaining owned group. Each request had a fresh nonce. This establishes point-in-time mappings and bounded diagnostics. It leaves continuous identity, global VM epoch, full shutdown, captured generics, initializer failure, Debug and OFF coverage open. Both High findings and H2 remain open.
+
+Independent Review task `5197e85c-ae58-48d3-8ad0-c5e17c6b840c` confirmed these bounded results, including both strict signatures and the corrected deadline handling. The parent recorded wait and sync outcomes without a second independent witness. For the next Debug and feature-off builds, capture pre-action inputs, tool selection, archive resolution and signing transitions before running fresh controls. Keep generic and initializer fixtures separate.
+
+The [SHA-256 index](R03-release-replay.sha256) uses the local coordination directory as its base. Check it there with `shasum -a 256 -c "$INDEX"` using the absolute index path. After review PI rehashed and checked open handles before retiring 282 identical objects, two identical PCH files from the first replay and the 22-file scratch app. This removed 272 MiB of duplicate allocations. Free space went from 96,606,296 to 96,884,584 KiB. The pool retained 2,084,920 KiB. Exact peak was not measured. Keep the original, mismatches, clock-controlled object set and relink through the next build comparison. Retire the latter two after a verified successor replaces them.
 
 ## Per-cell review index
 
