@@ -39,7 +39,9 @@ class PublicationTests(unittest.TestCase):
             pre=1, post=1 if cut else 2, denied=int(bool(cut)), first=first, after=deepcopy(first),
             final=dict(stateCode=state, diagnosticsCode=0, recoveryCode=0,
                        diagnostics=json.dumps(dict(**boundary.publication_facts(cut),
-                           ordinaryAssemblies=[dict(name='Methods', isInterpreter=v)
+                           runtimeAbiVersion=2, ordinaryClasses=[dict(assemblyName='mscorlib', typeName='System.Object',
+                               isInterpreter=False, isConstructedGeneric=False, usesStagedMetadata=False)],
+                           ordinaryAssemblies=[dict(name='mscorlib', isInterpreter=False)] + [dict(name='Methods', isInterpreter=v)
                                                for v in ([False,True] if active else [False])], stateCode=state, state=name, enabled=True, schemaVersion=1, baselineBuildId='base',
                            patchId='R03-run', lastError=20 if cut else 0, generation=int(active), expected=1,
                            staged=1, retainedBytes=2048, closureLoadOrder=['Methods'],
@@ -111,6 +113,20 @@ class PublicationTests(unittest.TestCase):
             for log in (line + b'\n' + line, line.replace(b'Invoke', b'Other'), b'' if cut else line):
                 with self.assertRaises(ContractError):
                     boundary.check_denial(label, log)
+
+    def test_visibility(self):
+        for label in boundary.CASES:
+            req, raw = self.example(label)
+            diag = json.loads(raw['final']['diagnostics'])
+            classes = diag['ordinaryClasses']
+            extra = dict(classes[0], assemblyName='Methods', typeName='R03.Node',
+                         isInterpreter=True, usesStagedMetadata=True)
+            for changes in (dict(runtimeAbiVersion=-1), dict(ordinaryClasses=[]),
+                            dict(ordinaryClasses=classes + [extra]),
+                            dict(ordinaryClasses=[dict(classes[0], isConstructedGeneric=0)])):
+                final = dict(raw['final'], diagnostics=json.dumps(dict(diag, **changes)))
+                with self.assertRaises(ContractError):
+                    boundary.verify(req, dict(raw, final=final), 'digest', 22, boundary.FIRST_PACKAGE)
 
     def test_duplicate_or_missing_hook(self):
         for source in ('', 'site site'):

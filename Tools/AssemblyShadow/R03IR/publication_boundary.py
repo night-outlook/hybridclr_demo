@@ -147,6 +147,27 @@ def verify(request, data, digest, pid, package):
     actual = {key:diag.get(key) for key in expected_facts}
     require(json.dumps(actual, sort_keys=True) == json.dumps(expected_facts, sort_keys=True),
             'Publication sequence or assembly mismatch')
+    require(type(diag.get('runtimeAbiVersion')) is int and diag['runtimeAbiVersion'] == 2,
+            'Runtime ABI mismatch')
+    ordinary = diag.get('ordinaryAssemblies')
+    classes = diag.get('ordinaryClasses')
+    require(type(ordinary) is list and ordinary and type(classes) is list and classes,
+            'Missing ordinary visibility observations')
+    owners = set()
+    for item in ordinary:
+        fields(item, 'name isInterpreter', 'Assembly visibility')
+        name = item['name']
+        require(type(name) is str and name and type(item['isInterpreter']) is bool and
+                (name, item['isInterpreter']) not in owners and
+                (not item['isInterpreter'] or name == 'Methods'), 'Unexpected assembly')
+        owners.add((name, item['isInterpreter']))
+    for item in classes:
+        fields(item, 'assemblyName typeName isInterpreter isConstructedGeneric usesStagedMetadata',
+               'Class visibility')
+        require(type(item['typeName']) is str and item['typeName'] and type(item['assemblyName']) is str and
+                (item['assemblyName'], False) in owners and item['assemblyName'] != 'Methods' and
+                item['isInterpreter'] is False and item['usesStagedMetadata'] is False and
+                type(item['isConstructedGeneric']) is bool, 'Unexpected class visibility')
     methods = [row['isInterpreter'] for row in diag['ordinaryAssemblies'] if row['name'] == 'Methods']
     require(json.dumps(methods) == json.dumps([False] if cut == 4 else [False, True]),
             'Methods enumeration mismatch')
