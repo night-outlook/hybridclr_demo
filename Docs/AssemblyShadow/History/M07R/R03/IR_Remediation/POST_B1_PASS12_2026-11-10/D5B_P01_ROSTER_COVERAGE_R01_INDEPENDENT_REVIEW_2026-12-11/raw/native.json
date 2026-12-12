@@ -1,0 +1,986 @@
+{
+  "allFieldsMatched": true,
+  "authority": "None",
+  "commands": [
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I",
+        ".",
+        "-O2",
+        "-Dopenat=model_openat",
+        "-Dfstat=model_fstat",
+        "-Dfstatat=model_fstatat",
+        "-Dfcntl=model_fcntl",
+        "-Dpoll=model_poll",
+        "-Dread=model_read",
+        "-Dwrite=model_write",
+        "-Dclose=model_close",
+        "-Dfsync=model_fsync",
+        "-Dgetuid=model_getuid",
+        "-Dgeteuid=model_geteuid",
+        "-c",
+        "private_io.c",
+        "-o",
+        "observe_opt.o"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeoutSeconds": 60
+    },
+    {
+      "argv": [
+        "nm",
+        "-u",
+        "observe_opt.o"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 678,
+        "gitBlob": "9f52ae08c3a71ee7c4190a9d7923dee7046cf80f",
+        "sha256": "07006c9c42837106fb8b6c46a1973cebe7b4c9c9c2d12247e3695671c3b67a29"
+      },
+      "timeoutSeconds": 20
+    },
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I",
+        ".",
+        "-O2",
+        "-DIO_CASE",
+        "extra.c",
+        "hash.c",
+        "observe_opt.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "observe_opt"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeoutSeconds": 60
+    },
+    {
+      "argv": [
+        "nm",
+        "-u",
+        "observe_opt"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 688,
+        "gitBlob": "c0125d92f2be9e5253d75c836afb7db4e9c6c843",
+        "sha256": "3b03bf07411b9515e526c36d3638a043ee8cc6994fbf838749f7780a12dd4280"
+      },
+      "timeoutSeconds": 20
+    },
+    {
+      "argv": [
+        "./observe_opt"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 717,
+        "gitBlob": "5487c2982a8778ada775cb92979ebfe786c20e25",
+        "sha256": "448b0f4bd1f0b1a1dec05fba307228a1a984b2806e82baf2aa9b48c151a07d8b"
+      },
+      "timeoutSeconds": 20
+    },
+    {
+      "argv": [
+        "./observe_opt"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 717,
+        "gitBlob": "5487c2982a8778ada775cb92979ebfe786c20e25",
+        "sha256": "448b0f4bd1f0b1a1dec05fba307228a1a984b2806e82baf2aa9b48c151a07d8b"
+      },
+      "timeoutSeconds": 20
+    },
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I",
+        ".",
+        "-O2",
+        "-Dgetuid=sim_getuid",
+        "-Dopen=sim_open",
+        "-Dopenat=sim_openat",
+        "-Dmkdirat=sim_mkdirat",
+        "-Dfstat=sim_fstat",
+        "-Dfstatat=sim_fstatat",
+        "-Dwrite=sim_write",
+        "-Dfsync=sim_fsync",
+        "-Dclose=sim_close",
+        "-Dnanosleep=sim_nanosleep",
+        "-c",
+        "store.c",
+        "-o",
+        "store_opt.o"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeoutSeconds": 60
+    },
+    {
+      "argv": [
+        "nm",
+        "-u",
+        "store_opt.o"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 476,
+        "gitBlob": "d1d1ede7ee45d78c9e07855d36566415513b4eb0",
+        "sha256": "ec9e1903af99a090346762217057f1cbaec412ff57e6fdfd0156fd4a413ff213"
+      },
+      "timeoutSeconds": 20
+    },
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I",
+        ".",
+        "-O2",
+        "extra.c",
+        "hash.c",
+        "store_opt.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "store_opt"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeoutSeconds": 60
+    },
+    {
+      "argv": [
+        "nm",
+        "-u",
+        "store_opt"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 688,
+        "gitBlob": "16585296cb2aa755bad0690f07548f828c2b3eb6",
+        "sha256": "4eca6122f7252b19c7495d46a6c9d2dd9bfe4783b040dd6b3b7f999c5ce78c6f"
+      },
+      "timeoutSeconds": 20
+    },
+    {
+      "argv": [
+        "./store_opt"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1300,
+        "gitBlob": "f1ea1d1d1d23d6004683c7d8aa3da47f72f48e27",
+        "sha256": "c3b63844e799d1f4ed8d86d669f9cbccdacf2913321ab6b8bf0ef92e3950064f"
+      },
+      "timeoutSeconds": 20
+    },
+    {
+      "argv": [
+        "./store_opt"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1300,
+        "gitBlob": "f1ea1d1d1d23d6004683c7d8aa3da47f72f48e27",
+        "sha256": "c3b63844e799d1f4ed8d86d669f9cbccdacf2913321ab6b8bf0ef92e3950064f"
+      },
+      "timeoutSeconds": 20
+    },
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I",
+        ".",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-fno-sanitize-recover=all",
+        "-no-pie",
+        "-Dopenat=model_openat",
+        "-Dfstat=model_fstat",
+        "-Dfstatat=model_fstatat",
+        "-Dfcntl=model_fcntl",
+        "-Dpoll=model_poll",
+        "-Dread=model_read",
+        "-Dwrite=model_write",
+        "-Dclose=model_close",
+        "-Dfsync=model_fsync",
+        "-Dgetuid=model_getuid",
+        "-Dgeteuid=model_geteuid",
+        "-c",
+        "private_io.c",
+        "-o",
+        "observe_checked.o"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeoutSeconds": 60
+    },
+    {
+      "argv": [
+        "nm",
+        "-u",
+        "observe_checked.o"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1835,
+        "gitBlob": "901312710f5274075ab0e47bd34cf08ad257822d",
+        "sha256": "2030dcd8f89318fb2729dec43fbb96aae43016a32df3253074e71f67d798971c"
+      },
+      "timeoutSeconds": 20
+    },
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I",
+        ".",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-fno-sanitize-recover=all",
+        "-no-pie",
+        "-DIO_CASE",
+        "extra.c",
+        "hash.c",
+        "observe_checked.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "observe_checked"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeoutSeconds": 60
+    },
+    {
+      "argv": [
+        "nm",
+        "-u",
+        "observe_checked"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1754,
+        "gitBlob": "339fb4bb35320466cc86a4bbc55a6c52c5272bc2",
+        "sha256": "6a7890c3dd22851593f5534242cf008222d2dc36723945c59be70d62a7d274c7"
+      },
+      "timeoutSeconds": 20
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0",
+        "./observe_checked"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 717,
+        "gitBlob": "5487c2982a8778ada775cb92979ebfe786c20e25",
+        "sha256": "448b0f4bd1f0b1a1dec05fba307228a1a984b2806e82baf2aa9b48c151a07d8b"
+      },
+      "timeoutSeconds": 20
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0",
+        "./observe_checked"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 717,
+        "gitBlob": "5487c2982a8778ada775cb92979ebfe786c20e25",
+        "sha256": "448b0f4bd1f0b1a1dec05fba307228a1a984b2806e82baf2aa9b48c151a07d8b"
+      },
+      "timeoutSeconds": 20
+    },
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I",
+        ".",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-fno-sanitize-recover=all",
+        "-no-pie",
+        "-Dgetuid=sim_getuid",
+        "-Dopen=sim_open",
+        "-Dopenat=sim_openat",
+        "-Dmkdirat=sim_mkdirat",
+        "-Dfstat=sim_fstat",
+        "-Dfstatat=sim_fstatat",
+        "-Dwrite=sim_write",
+        "-Dfsync=sim_fsync",
+        "-Dclose=sim_close",
+        "-Dnanosleep=sim_nanosleep",
+        "-c",
+        "store.c",
+        "-o",
+        "store_checked.o"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeoutSeconds": 60
+    },
+    {
+      "argv": [
+        "nm",
+        "-u",
+        "store_checked.o"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1514,
+        "gitBlob": "53cf65f8d841685bdccfc75d2956d90088f4bb13",
+        "sha256": "682504b8775b2b0b2338f991056a2c0a67560cc0283f349b9b001dadb40950eb"
+      },
+      "timeoutSeconds": 20
+    },
+    {
+      "argv": [
+        "gcc",
+        "-std=c11",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-D_DEFAULT_SOURCE",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I",
+        ".",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-fno-sanitize-recover=all",
+        "-no-pie",
+        "extra.c",
+        "hash.c",
+        "store_checked.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "store_checked"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeoutSeconds": 60
+    },
+    {
+      "argv": [
+        "nm",
+        "-u",
+        "store_checked"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1634,
+        "gitBlob": "a4ae8750081ccd21acb894fb496111ef5db7809d",
+        "sha256": "71e94563d20f0e3944aa2f2d2380fc43fe6706d8dd263d2d3fd1a3fb4fe5f675"
+      },
+      "timeoutSeconds": 20
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0",
+        "./store_checked"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1300,
+        "gitBlob": "f1ea1d1d1d23d6004683c7d8aa3da47f72f48e27",
+        "sha256": "c3b63844e799d1f4ed8d86d669f9cbccdacf2913321ab6b8bf0ef92e3950064f"
+      },
+      "timeoutSeconds": 20
+    },
+    {
+      "argv": [
+        "env",
+        "ASAN_OPTIONS=detect_leaks=0",
+        "./store_checked"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1300,
+        "gitBlob": "f1ea1d1d1d23d6004683c7d8aa3da47f72f48e27",
+        "sha256": "c3b63844e799d1f4ed8d86d669f9cbccdacf2913321ab6b8bf0ef92e3950064f"
+      },
+      "timeoutSeconds": 20
+    }
+  ],
+  "evidenceCommit": "7ccbbd324515fc7572aae1720d1265af5464ca55",
+  "executionIndices": {
+    "observe_checked": [
+      16,
+      17
+    ],
+    "observe_opt": [
+      4,
+      5
+    ],
+    "store_checked": [
+      22,
+      23
+    ],
+    "store_opt": [
+      10,
+      11
+    ]
+  },
+  "imports": {
+    "observe_checked": [
+      "__asan_handle_no_return",
+      "__asan_init",
+      "__asan_register_globals",
+      "__asan_report_load1",
+      "__asan_report_load16",
+      "__asan_report_load4",
+      "__asan_report_load8",
+      "__asan_report_load_n",
+      "__asan_report_store1",
+      "__asan_report_store16",
+      "__asan_report_store4",
+      "__asan_report_store8",
+      "__asan_report_store_n",
+      "__asan_stack_free_7",
+      "__asan_stack_free_8",
+      "__asan_stack_malloc_0",
+      "__asan_stack_malloc_2",
+      "__asan_stack_malloc_3",
+      "__asan_stack_malloc_4",
+      "__asan_stack_malloc_7",
+      "__asan_stack_malloc_8",
+      "__asan_unregister_globals",
+      "__asan_version_mismatch_check_v8",
+      "__errno_location",
+      "__gmon_start__",
+      "__libc_start_main",
+      "__ubsan_handle_add_overflow_abort",
+      "__ubsan_handle_nonnull_arg_abort",
+      "__ubsan_handle_out_of_bounds_abort",
+      "__ubsan_handle_pointer_overflow_abort",
+      "__ubsan_handle_shift_out_of_bounds_abort",
+      "__ubsan_handle_sub_overflow_abort",
+      "__ubsan_handle_type_mismatch_v1_abort",
+      "exit",
+      "fflush",
+      "fprintf",
+      "memcpy",
+      "memset",
+      "printf",
+      "snprintf",
+      "strcmp",
+      "strlen",
+      "strncmp",
+      "strnlen"
+    ],
+    "observe_checked.o": [
+      "_GLOBAL_OFFSET_TABLE_",
+      "__asan_handle_no_return",
+      "__asan_init",
+      "__asan_option_detect_stack_use_after_return",
+      "__asan_register_globals",
+      "__asan_report_load1",
+      "__asan_report_load4",
+      "__asan_report_load8",
+      "__asan_report_load_n",
+      "__asan_report_store1",
+      "__asan_report_store2",
+      "__asan_report_store4",
+      "__asan_report_store8",
+      "__asan_report_store_n",
+      "__asan_stack_free_8",
+      "__asan_stack_free_9",
+      "__asan_stack_malloc_3",
+      "__asan_stack_malloc_4",
+      "__asan_stack_malloc_8",
+      "__asan_stack_malloc_9",
+      "__asan_unregister_globals",
+      "__asan_version_mismatch_check_v8",
+      "__errno_location",
+      "__ubsan_handle_nonnull_arg_abort",
+      "__ubsan_handle_out_of_bounds_abort",
+      "__ubsan_handle_pointer_overflow_abort",
+      "__ubsan_handle_shift_out_of_bounds_abort",
+      "__ubsan_handle_type_mismatch_v1_abort",
+      "memcpy",
+      "memset",
+      "model_close",
+      "model_fcntl",
+      "model_fstat",
+      "model_fstatat",
+      "model_fsync",
+      "model_geteuid",
+      "model_getuid",
+      "model_openat",
+      "model_poll",
+      "model_read",
+      "model_write",
+      "p01_digest_valid",
+      "p01_sha256_hex",
+      "snprintf",
+      "strcmp",
+      "strlen",
+      "strnlen",
+      "strrchr"
+    ],
+    "observe_opt": [
+      "_ITM_deregisterTMCloneTable",
+      "_ITM_registerTMCloneTable",
+      "__cxa_finalize",
+      "__errno_location",
+      "__gmon_start__",
+      "__libc_start_main",
+      "exit",
+      "fflush",
+      "fprintf",
+      "memcpy",
+      "memset",
+      "printf",
+      "snprintf",
+      "strcmp",
+      "strlen",
+      "strncmp",
+      "strnlen"
+    ],
+    "observe_opt.o": [
+      "_GLOBAL_OFFSET_TABLE_",
+      "__errno_location",
+      "memcpy",
+      "memset",
+      "model_close",
+      "model_fcntl",
+      "model_fstat",
+      "model_fstatat",
+      "model_fsync",
+      "model_geteuid",
+      "model_getuid",
+      "model_openat",
+      "model_poll",
+      "model_read",
+      "model_write",
+      "p01_digest_valid",
+      "p01_sha256_hex",
+      "snprintf",
+      "strcmp",
+      "strlen",
+      "strnlen",
+      "strrchr"
+    ],
+    "store_checked": [
+      "__asan_handle_no_return",
+      "__asan_init",
+      "__asan_register_globals",
+      "__asan_report_load1",
+      "__asan_report_load4",
+      "__asan_report_load8",
+      "__asan_report_load_n",
+      "__asan_report_store1",
+      "__asan_report_store16",
+      "__asan_report_store4",
+      "__asan_report_store8",
+      "__asan_stack_free_5",
+      "__asan_stack_malloc_0",
+      "__asan_stack_malloc_1",
+      "__asan_stack_malloc_2",
+      "__asan_stack_malloc_3",
+      "__asan_stack_malloc_4",
+      "__asan_stack_malloc_5",
+      "__asan_unregister_globals",
+      "__asan_version_mismatch_check_v8",
+      "__errno_location",
+      "__gmon_start__",
+      "__libc_start_main",
+      "__ubsan_handle_add_overflow_abort",
+      "__ubsan_handle_nonnull_arg_abort",
+      "__ubsan_handle_out_of_bounds_abort",
+      "__ubsan_handle_pointer_overflow_abort",
+      "__ubsan_handle_shift_out_of_bounds_abort",
+      "__ubsan_handle_sub_overflow_abort",
+      "__ubsan_handle_type_mismatch_v1_abort",
+      "exit",
+      "fflush",
+      "fprintf",
+      "memchr",
+      "memcpy",
+      "memset",
+      "printf",
+      "strcmp",
+      "strlen",
+      "strncmp",
+      "vsnprintf"
+    ],
+    "store_checked.o": [
+      "__asan_handle_no_return",
+      "__asan_init",
+      "__asan_option_detect_stack_use_after_return",
+      "__asan_register_globals",
+      "__asan_report_load1",
+      "__asan_report_load4",
+      "__asan_report_load8",
+      "__asan_report_store1",
+      "__asan_report_store4",
+      "__asan_report_store8",
+      "__asan_stack_free_5",
+      "__asan_stack_malloc_0",
+      "__asan_stack_malloc_1",
+      "__asan_stack_malloc_2",
+      "__asan_stack_malloc_3",
+      "__asan_stack_malloc_5",
+      "__asan_unregister_globals",
+      "__asan_version_mismatch_check_v8",
+      "__errno_location",
+      "__ubsan_handle_nonnull_arg_abort",
+      "__ubsan_handle_out_of_bounds_abort",
+      "__ubsan_handle_pointer_overflow_abort",
+      "__ubsan_handle_shift_out_of_bounds_abort",
+      "__ubsan_handle_type_mismatch_v1_abort",
+      "memchr",
+      "memcpy",
+      "memset",
+      "p01_sha256_hex",
+      "sim_close",
+      "sim_fstat",
+      "sim_fstatat",
+      "sim_fsync",
+      "sim_getuid",
+      "sim_mkdirat",
+      "sim_nanosleep",
+      "sim_open",
+      "sim_openat",
+      "sim_write",
+      "vsnprintf"
+    ],
+    "store_opt": [
+      "_ITM_deregisterTMCloneTable",
+      "_ITM_registerTMCloneTable",
+      "__cxa_finalize",
+      "__errno_location",
+      "__gmon_start__",
+      "__libc_start_main",
+      "exit",
+      "fflush",
+      "fprintf",
+      "memchr",
+      "memcpy",
+      "memset",
+      "printf",
+      "strcmp",
+      "strlen",
+      "strncmp",
+      "vsnprintf"
+    ],
+    "store_opt.o": [
+      "__errno_location",
+      "memchr",
+      "memcpy",
+      "memset",
+      "p01_sha256_hex",
+      "sim_close",
+      "sim_fstat",
+      "sim_fstatat",
+      "sim_fsync",
+      "sim_getuid",
+      "sim_mkdirat",
+      "sim_nanosleep",
+      "sim_open",
+      "sim_openat",
+      "sim_write",
+      "vsnprintf"
+    ]
+  },
+  "inputs": {
+    "extra.c": {
+      "bytes": 4677,
+      "gitBlob": "b2be8df654b1cfc71bf76dcd18f3334321e041d0",
+      "sha256": "d5a3143d6f1481e5067bdf349d27d03d50e70e2b0f9babf611069ad7ce113d0e"
+    },
+    "hash.c": {
+      "bytes": 3299,
+      "gitBlob": "fea88f7c91b268efb36e9af316907736bf67ea01",
+      "sha256": "e1f6618788ef369ae5902b9de442a9d89cbd96ad71efc3e72f87a70565548df5"
+    },
+    "hash.h": {
+      "bytes": 459,
+      "gitBlob": "3adb70e74aba3e46c92b4e1ac24eaf9dfc9a738e",
+      "sha256": "97fec9ed07326bfe0eccde72d65ac48f18d8946433ce3a2ca3300e98c30f88f2"
+    },
+    "io_cases.c": {
+      "bytes": 10154,
+      "gitBlob": "4c0374b2bce967c1dbcadfaa05f78a0c950fe2e6",
+      "sha256": "2dcea22d643b74f79237b99501f147070d4dbb0bfce4e7d9a97569ca31202d82"
+    },
+    "launch.h": {
+      "bytes": 649,
+      "gitBlob": "09a692febe5f8efe48402634355f2547b1ff93e5",
+      "sha256": "420e0f139f1f216c41c5d3703e3725a478d5ad52b47c07248a3ffea4c3f9ac3e"
+    },
+    "observer.h": {
+      "bytes": 8224,
+      "gitBlob": "92bb5f6ee35ebfa8cf046ea5435eed6bfe2129a2",
+      "sha256": "b4d86571e570c0a9348a08a132a23bbc982e30b36fda867242d1ecbd5a90ccd0"
+    },
+    "private_io.c": {
+      "bytes": 20526,
+      "gitBlob": "2c2b370e09c038528b26666b7ea15cf78f62cdf8",
+      "sha256": "37352ecd2f5f069b03f5283a25315d35d9c4d414d794eac0f389e17e73f72b71"
+    },
+    "private_io.h": {
+      "bytes": 2091,
+      "gitBlob": "3f125093d9e72ed6d2120907292b35ad27c829ad",
+      "sha256": "cce78e0dc95b5590dce5090625cb4e9c13f02a2ac52d0cee44ad119ea7f9d2e4"
+    },
+    "request.h": {
+      "bytes": 1546,
+      "gitBlob": "e7b39ec7e25b11a8debbb137bdeef273adcad58c",
+      "sha256": "dc2933770acde711be773946d410a0753582c66a30fd87e6d859fad6df7e4142"
+    },
+    "store.c": {
+      "bytes": 38315,
+      "gitBlob": "c3b77f4996bb11e05fff9646f6f98d8308ec7358",
+      "sha256": "95329462aed8ea7d225f1a60a68d419a3983fe5480114d94b7ad1f533875d4ad"
+    },
+    "store.h": {
+      "bytes": 8980,
+      "gitBlob": "e1d522a0fc164e3815985d55bb76efded8d8d048",
+      "sha256": "03e13bb35d53920bfb18d712a7658b5b47bfcf7bacc4749394a61dccd47ce7b5"
+    },
+    "store_model.c": {
+      "bytes": 12594,
+      "gitBlob": "edf54c032288f0cb871d6c70159fbccded16d792",
+      "sha256": "739de9adac8a848c9419c5c69f23f75b3f5beeeef7ed7bbb8c45de705fe9528b"
+    }
+  },
+  "leakDetection": false,
+  "matchingTSV": "Observe\t0\t0\tok\t1\t0\t1\t-\t-\nObserve\t0\t1\tcount\t0\t0\t0\t-\t-\nObserve\t0\t2\thit\t0\t1\t0\t-\t-\nObserve\t0\t3\thit\t0\t1\t0\t-\t-\nObserve\t0\t4\thit\t1\t8589934593\t0\t-\t-\nObserve\t0\t5\thit\t1\t8589934593\t0\t-\t-\nObserve\t1\t0\tok\t1\t0\t1\t-\t-\nObserve\t1\t1\tcount\t0\t0\t0\t-\t-\nObserve\t1\t2\thit\t0\t1\t0\t-\t-\nObserve\t1\t3\thit\t0\t1\t0\t-\t-\nObserve\t1\t4\thit\t1\t8589934595\t0\t-\t-\nObserve\t1\t5\thit\t1\t8589934595\t0\t-\t-\nObserve\t3\t0\tok\t1\t0\t1\t-\t-\nObserve\t3\t1\tcount\t0\t0\t0\t-\t-\nObserve\t3\t2\thit\t0\t1\t0\t-\t-\nObserve\t3\t3\thit\t0\t7\t0\t-\t-\nObserve\t3\t4\thit\t1\t8589934607\t0\t-\t-\nObserve\t3\t5\thit\t1\t8589934607\t0\t-\t-\nObserve\t32\t0\tok\t1\t0\t1\t-\t-\nObserve\t32\t1\tcount\t0\t0\t0\t-\t-\nObserve\t32\t2\thit\t0\t1\t0\t-\t-\nObserve\t32\t3\thit\t0\t4294967295\t0\t-\t-\nObserve\t32\t4\thit\t1\t17179869183\t0\t-\t-\nObserve\t32\t5\thit\t1\t17179869183\t0\t-\t-\nQualify\t1\t0\tok\t127\t255\t1224\t1\t1\nQualify\t1\t1\tcount\t0\t0\t0\t-\t-\nQualify\t1\t2\thit\t0\t1\t0\t0\t0\nQualify\t1\t3\thit\t0\t1\t0\t0\t0\nQualify\t1\t4\thit\t127\t255\t0\t0\t0\nQualify\t1\t5\thit\t127\t255\t0\t0\t0\nQualify\t1\t6\thit\t1\t3\t0\t0\t0\nQualify\t1\t7\thit\t15\t31\t0\t0\t0\nQualify\t3\t0\tok\t127\t255\t1224\t1\t1\nQualify\t3\t1\tcount\t0\t0\t0\t-\t-\nQualify\t3\t2\thit\t0\t1\t0\t0\t0\nQualify\t3\t3\thit\t0\t1\t0\t0\t0\nQualify\t3\t4\thit\t127\t255\t0\t0\t0\nQualify\t3\t5\thit\t127\t255\t0\t0\t0\nQualify\t3\t6\thit\t1\t3\t0\t0\t0\nQualify\t3\t7\thit\t15\t31\t0\t0\t0\nQualify\t32\t0\tok\t127\t255\t1224\t1\t1\nQualify\t32\t1\tcount\t0\t0\t0\t-\t-\nQualify\t32\t2\thit\t0\t1\t0\t0\t0\nQualify\t32\t3\thit\t0\t1\t0\t0\t0\nQualify\t32\t4\thit\t127\t255\t0\t0\t0\nQualify\t32\t5\thit\t127\t255\t0\t0\t0\nQualify\t32\t6\thit\t1\t3\t0\t0\t0\nQualify\t32\t7\thit\t15\t31\t0\t0\t0\nCall\t1\t0\tok\t127\t255\t1221\t1\t1\nCall\t1\t1\tcount\t0\t0\t0\t-\t-\nCall\t1\t2\thit\t0\t1\t0\t0\t0\nCall\t1\t3\thit\t0\t1\t0\t0\t0\nCall\t1\t4\thit\t127\t255\t0\t0\t0\nCall\t1\t5\thit\t127\t255\t0\t0\t0\nCall\t1\t6\thit\t1\t3\t0\t0\t0\nCall\t1\t7\thit\t15\t31\t0\t0\t0\nCall\t3\t0\tok\t127\t255\t1221\t1\t1\nCall\t3\t1\tcount\t0\t0\t0\t-\t-\nCall\t3\t2\thit\t0\t1\t0\t0\t0\nCall\t3\t3\thit\t0\t1\t0\t0\t0\nCall\t3\t4\thit\t127\t255\t0\t0\t0\nCall\t3\t5\thit\t127\t255\t0\t0\t0\nCall\t3\t6\thit\t1\t3\t0\t0\t0\nCall\t3\t7\thit\t15\t31\t0\t0\t0\nCall\t32\t0\tok\t127\t255\t1221\t1\t1\nCall\t32\t1\tcount\t0\t0\t0\t-\t-\nCall\t32\t2\thit\t0\t1\t0\t0\t0\nCall\t32\t3\thit\t0\t1\t0\t0\t0\nCall\t32\t4\thit\t127\t255\t0\t0\t0\nCall\t32\t5\thit\t127\t255\t0\t0\t0\nCall\t32\t6\thit\t1\t3\t0\t0\t0\nCall\t32\t7\thit\t15\t31\t0\t0\t0\n",
+  "measuredDarwin": false,
+  "operationalExecution": false,
+  "platform": "Linux x86_64",
+  "python": "3.12.16",
+  "rows": 72,
+  "runsPerBuild": 2,
+  "sourceCommit": "094c4165055c2173d8ebc896ef9085e92449acbb"
+}

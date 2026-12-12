@@ -1,0 +1,622 @@
+{
+  "allThreePinsMatched": true,
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "challenge.py"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 11303,
+        "gitBlob": "83af7b17230659efa2204aade23fe750eea30645",
+        "sha256": "2dfda8db323d853dcaac14bcae84c3ef21af2523074a423ba3b5172ef1ad9d0a"
+      },
+      "stdoutFile": "comparison.json",
+      "timeoutSeconds": 30
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "challenge.py"
+      ],
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 11303,
+        "gitBlob": "83af7b17230659efa2204aade23fe750eea30645",
+        "sha256": "2dfda8db323d853dcaac14bcae84c3ef21af2523074a423ba3b5172ef1ad9d0a"
+      },
+      "stdoutFile": "comparison.json",
+      "timeoutSeconds": 30
+    }
+  ],
+  "comparison": {
+    "additional": {
+      "invalidInputs": 136,
+      "named": 13,
+      "namedDigest": {
+        "bytes": 24236,
+        "sha256": "264532dc28508318dd24c83e28979ad2cb933fc21ed46d67474a38f5145ec82f"
+      },
+      "orderedTrialSHA256": "3ef2d849653a4aa1f0ec3062af12203e1a1cc15f57e7c0cc050120e00346f54b",
+      "orderedTrials": 6174,
+      "populations": [
+        {
+          "actualFit": null,
+          "authority": "None",
+          "disposition": "ConflictUnderAssumptions",
+          "requiredRange": [
+            9007199254740991,
+            9007199254740991
+          ],
+          "shortageRange": [
+            9007199254740927,
+            9007199254740927
+          ]
+        },
+        {
+          "actualFit": null,
+          "authority": "None",
+          "disposition": "ConflictUnderAssumptions",
+          "requiredRange": [
+            9007199254740990,
+            9007199254740991
+          ],
+          "shortageRange": [
+            9007199254740926,
+            9007199254740927
+          ]
+        },
+        {
+          "actualFit": null,
+          "authority": "None",
+          "disposition": "ConflictUnderAssumptions",
+          "requiredRange": [
+            9007199254740991,
+            9007199254740991
+          ],
+          "shortageRange": [
+            9007199254740927,
+            9007199254740927
+          ]
+        },
+        {
+          "actualFit": null,
+          "authority": "None",
+          "disposition": "ConflictUnderAssumptions",
+          "requiredRange": [
+            9007199254740991,
+            9007199254740991
+          ],
+          "shortageRange": [
+            9007199254740927,
+            9007199254740927
+          ]
+        },
+        {
+          "actualFit": null,
+          "authority": "None",
+          "disposition": "Unresolved",
+          "requiredRange": [
+            62,
+            65
+          ],
+          "shortageRange": [
+            0,
+            1
+          ]
+        },
+        {
+          "actualFit": null,
+          "authority": "None",
+          "disposition": "Unresolved",
+          "requiredRange": [
+            64,
+            64
+          ],
+          "shortageRange": [
+            0,
+            0
+          ]
+        },
+        {
+          "actualFit": null,
+          "authority": "None",
+          "disposition": "Unresolved",
+          "requiredRange": [
+            64,
+            65
+          ],
+          "shortageRange": [
+            0,
+            1
+          ]
+        },
+        {
+          "actualFit": null,
+          "authority": "None",
+          "disposition": "ConflictUnderAssumptions",
+          "requiredRange": [
+            65,
+            130
+          ],
+          "shortageRange": [
+            1,
+            66
+          ]
+        },
+        {
+          "actualFit": null,
+          "authority": "None",
+          "disposition": "ConflictUnderAssumptions",
+          "requiredRange": [
+            65,
+            65
+          ],
+          "shortageRange": [
+            1,
+            1
+          ]
+        },
+        {
+          "actualFit": null,
+          "authority": "None",
+          "disposition": "ConflictUnderAssumptions",
+          "requiredRange": [
+            9007199254740991,
+            9007199254740991
+          ],
+          "shortageRange": [
+            9007199254740927,
+            9007199254740927
+          ]
+        }
+      ],
+      "refused": {
+        "group": 12,
+        "label": 7,
+        "pair": 72,
+        "population": 27,
+        "shape": 18
+      },
+      "selections": {
+        "joint": {
+          "actualFit": null,
+          "aliasedLabels": [
+            3,
+            9
+          ],
+          "authority": "None",
+          "conflicts": [
+            "DistinctObjectsSharePair",
+            "ObjectHasMultiplePairs",
+            "RequiredPairMissing",
+            "RequiredOnWalk",
+            "SuppliedOnWalk",
+            "RequiredAtCreation",
+            "SuppliedAtCreation",
+            "CreationReusesDirectory",
+            "CreationReusesObject"
+          ],
+          "creationsThroughCheck": 0,
+          "disposition": "ConflictUnderAssumptions",
+          "duplicateSlots": 1,
+          "extraSlots": [],
+          "firstSuppliedMatch": "Walk",
+          "inconsistentLabels": [
+            3,
+            9
+          ],
+          "missingPairs": 2,
+          "missingReferences": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "mode": "Call",
+          "objectShortfall": 0,
+          "pairShortfall": 0,
+          "repeatedReferences": [
+            3
+          ],
+          "repeatedWalkPositions": [
+            2
+          ],
+          "requiredCreated": [
+            0,
+            1,
+            2
+          ],
+          "requiredObjects": 2,
+          "requiredPairs": 3,
+          "requiredReferences": 5,
+          "requiredWalk": [
+            0,
+            1,
+            2
+          ],
+          "rosterFieldBytes": 36,
+          "suppliedCreated": [
+            1
+          ],
+          "suppliedPairs": 1,
+          "suppliedRows": 2,
+          "suppliedWalk": [
+            1
+          ]
+        },
+        "overflow": {
+          "actualFit": null,
+          "aliasedLabels": [
+            3,
+            9
+          ],
+          "authority": "None",
+          "conflicts": [
+            "DistinctObjectsSharePair",
+            "ObjectHasMultiplePairs",
+            "RequiredObjectsExceedSlots",
+            "RequiredPairsExceedSlots",
+            "SuppliedRowsExceedSlots",
+            "RequiredPairMissing",
+            "RequiredOnWalk",
+            "SuppliedOnWalk",
+            "RequiredAtCreation",
+            "SuppliedAtCreation",
+            "CreationReusesDirectory",
+            "CreationReusesObject"
+          ],
+          "creationsThroughCheck": null,
+          "disposition": "ConflictUnderAssumptions",
+          "duplicateSlots": 64,
+          "extraSlots": [],
+          "firstSuppliedMatch": "CountRefusal",
+          "inconsistentLabels": [
+            3,
+            9
+          ],
+          "missingPairs": 67,
+          "missingReferences": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69
+          ],
+          "mode": "Qualify",
+          "objectShortfall": 3,
+          "pairShortfall": 4,
+          "repeatedReferences": [
+            3
+          ],
+          "repeatedWalkPositions": [
+            2
+          ],
+          "requiredCreated": [
+            0,
+            1,
+            2
+          ],
+          "requiredObjects": 67,
+          "requiredPairs": 68,
+          "requiredReferences": 70,
+          "requiredWalk": [
+            0,
+            1,
+            2
+          ],
+          "rosterFieldBytes": null,
+          "suppliedCreated": [
+            1
+          ],
+          "suppliedPairs": 1,
+          "suppliedRows": 65,
+          "suppliedWalk": [
+            1
+          ]
+        },
+        "reverse": {
+          "actualFit": null,
+          "aliasedLabels": [],
+          "authority": "None",
+          "conflicts": [
+            "SuppliedAtCreation"
+          ],
+          "creationsThroughCheck": 2,
+          "disposition": "ConflictUnderAssumptions",
+          "duplicateSlots": 61,
+          "extraSlots": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "firstSuppliedMatch": "Created",
+          "inconsistentLabels": [],
+          "missingPairs": 0,
+          "missingReferences": [],
+          "mode": "Qualify",
+          "objectShortfall": 0,
+          "pairShortfall": 0,
+          "repeatedReferences": [],
+          "repeatedWalkPositions": [],
+          "requiredCreated": [],
+          "requiredObjects": 0,
+          "requiredPairs": 0,
+          "requiredReferences": 0,
+          "requiredWalk": [],
+          "rosterFieldBytes": 1028,
+          "suppliedCreated": [
+            1,
+            6
+          ],
+          "suppliedPairs": 3,
+          "suppliedRows": 64,
+          "suppliedWalk": []
+        },
+        "sharedOmitted": {
+          "actualFit": null,
+          "aliasedLabels": [],
+          "authority": "None",
+          "conflicts": [
+            "RequiredPairMissing",
+            "RequiredOnWalk"
+          ],
+          "creationsThroughCheck": 1,
+          "disposition": "ConflictUnderAssumptions",
+          "duplicateSlots": 1,
+          "extraSlots": [
+            0,
+            1
+          ],
+          "firstSuppliedMatch": "NoMatch",
+          "inconsistentLabels": [],
+          "missingPairs": 1,
+          "missingReferences": [
+            0,
+            1
+          ],
+          "mode": "Observe",
+          "objectShortfall": 0,
+          "pairShortfall": 0,
+          "repeatedReferences": [
+            1
+          ],
+          "repeatedWalkPositions": [],
+          "requiredCreated": [],
+          "requiredObjects": 1,
+          "requiredPairs": 1,
+          "requiredReferences": 2,
+          "requiredWalk": [
+            0
+          ],
+          "rosterFieldBytes": 36,
+          "suppliedCreated": [],
+          "suppliedPairs": 1,
+          "suppliedRows": 2,
+          "suppliedWalk": []
+        }
+      }
+    },
+    "coverage": {
+      "bytes": 12375,
+      "sha256": "28fc12dff455b69e82470f92b9ca362d38913fa0950ffce9c62053f9145853c2"
+    },
+    "examples": 13,
+    "smallCases": 4080,
+    "tables": {
+      "byMode": {
+        "Call": {
+          "afterCreation": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "controls": 15,
+          "payloadOnHit": 0,
+          "walk": 27
+        },
+        "Observe": {
+          "afterCreation": [
+            9
+          ],
+          "controls": 15,
+          "payloadOnHit": 0,
+          "walk": 27
+        },
+        "Qualify": {
+          "afterCreation": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "controls": 15,
+          "payloadOnHit": 0,
+          "walk": 27
+        }
+      },
+      "countOffsets": {
+        "Call": 1140,
+        "Observe": 884,
+        "Qualify": 1092
+      },
+      "observationTail": 3531,
+      "storage": {
+        "bytes": 8637,
+        "sha256": "795eb968d6cad311edf0de4de3eeabece5dc31ad630f1243b64bd66416248e2e"
+      },
+      "wire": {
+        "bytes": 744,
+        "sha256": "c22089b20fca4f40067916756ab328d2e2cc0ecdcb5bfde8d42be34f7decb005"
+      }
+    }
+  },
+  "evidenceCommit": "7ccbbd324515fc7572aae1720d1265af5464ca55",
+  "identicalNormalOptimized": true,
+  "inputs": {
+    "challenge.py": {
+      "bytes": 13223,
+      "gitBlob": "353697ec0da950e0d468c916ed083dab40ec72a9",
+      "sha256": "47449df98d6bb04278cf979966bec917c9cd499dac25b3a0c5c00c819a36ad59"
+    },
+    "roster.py": {
+      "bytes": 5669,
+      "gitBlob": "c569cfebb5edabb63f4a301f08b13506f716ccbf",
+      "sha256": "6a35807b5a88cd647f1f307ec11c90d9fbff19591d165d05d36732ea41f741ab"
+    }
+  },
+  "operationalExecution": false,
+  "platform": "Linux x86_64",
+  "python": "3.12.16",
+  "sourceCommit": "094c4165055c2173d8ebc896ef9085e92449acbb"
+}
