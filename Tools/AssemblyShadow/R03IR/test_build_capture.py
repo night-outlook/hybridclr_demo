@@ -77,8 +77,9 @@ class CaptureTests(unittest.TestCase):
         return self.capture.begin('link', self.project, [str(self.root / 'ld'), '-syslibroot',
             str(self.root), str(obj), *extra, '-o', str(image)], sdk_settings=self.sdk)
 
-    def images(self):
-        self.ready()
+    def images(self, already_ready=False):
+        if not already_ready:
+            self.ready()
         token = self.compile()
         put(self.obj, 'object')
         self.capture.end(token, 0)
@@ -341,3 +342,34 @@ class CaptureTests(unittest.TestCase):
         put(launcher, 'wrong launcher')
         with self.assertRaisesRegex(ContractError, 'Unknown launcher'):
             self.capture.prebuilt_launcher(launcher, '0'*64)
+
+    def test_staged_barriers_require_verified_package(self):
+        import install_checkpoints as checkpoints
+        prepared = self.root / 'prepared.json'
+        row = bc.read(prepared)
+        helper = 'Assets/Editor/R03Checkpoint.cs'
+        put(self.project / helper, 'helper')
+        row['projectFiles'][helper] = sha(self.project / helper)
+        put(prepared, row)
+        self.capture.binding['preparedSha256'] = sha(prepared)
+        phases = iter(enumerate(checkpoints.PHASES))
+        def editor(_):
+            i, phase = next(phases)
+            if phase == 'installed':
+                self.saved.rename(self.native)
+                (self.native / bc.OVERLAY).unlink()
+                for name in bc.GENERATED:
+                    put(self.native / name, 'installed')
+            if phase == 'generated':
+                put(self.native / bc.OVERLAY, 'synthetic diagnostic probe')
+            put(self.capture.build / 'checkpoints' / (phase + '.json'),
+                dict(phase=phase, configSha256=row['configSha256'], nonce=str(i)*32, package=str(self.pkg)))
+        with patch.object(bc.sources, 'local_pins', return_value=self.case.pins), \
+             patch.object(bc.sources, 'source_inventory', return_value=self.expected), \
+             patch('install_checkpoints.time.sleep', side_effect=editor):
+            checkpoints.serve(self.capture, 'snapshot')
+        self.assertEqual(self.capture.barriers, list(checkpoints.PHASES))
+        self.assertEqual(self.capture.state, 'building')
+        self.images(already_ready=True)
+        with self.assertRaisesRegex(ContractError, 'Packaged application observation required'):
+            self.capture.finish(self.main, self.game)

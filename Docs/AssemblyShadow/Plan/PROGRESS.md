@@ -2,7 +2,7 @@
 
 **12 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
-**Next — Primary Implementation (PI)** will connect the [passive collector](../../../Tools/AssemblyShadow/R03IR/build_capture.py) to installation checkpoints and an independent source of actual build events. Direct object links are covered in synthetic tests. Archive members, indirect links and app packaging still need evidence.
+**Next — Primary Implementation (PI)** will connect the [collector](../../../Tools/AssemblyShadow/R03IR/build_capture.py) to an independent source of actual Bee actions and header dependencies. Confirm that the observed tool arguments, link maps and signing steps match the supported formats before requesting a Release build.
 
 ## What blocks H2
 
@@ -22,7 +22,7 @@
 ## Evidence so far
 
 - PI reconciled 90 archived results and 59 launch records. IR matched the generated tables in both historical resource images.
-- PI verified 15 staged files per role and removed all three scratch projects. All 113 host tests passed, including 21 synthetic collector tests. No Unity build or Player run has been performed on this baseline.
+- PI verified 16 files and three installation checkpoints per staged role. All scratch projects were removed. The Editor helper compiled against Unity 2022.3.62f2. All 129 host tests passed, including synthetic archive, indirect link and bundle checks. No Editor or Player was launched.
 
 [Detailed status](CURRENT_STATUS.md) · [Roadmap](ROADMAP.md) · [Architecture](DESIGN.md)
 
