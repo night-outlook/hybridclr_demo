@@ -54,7 +54,7 @@ python3 -B Tools/AssemblyShadow/R03IR/prepare_build_only.py --workspace "$SNAPSH
 
 PI checked Release ON, Debug ON and Release OFF at demo `4f8fc3268`. Each had 15 staged project files with matching digests. Scratch was removed after each check. Host suites covered shadow_tools (25), prepare_build_only (4), build_provenance (27), native_b1_build_roster (11) and h1_compiler_actions (25). Counts are separate from the earlier 268.
 
-**Build only, pending integration and authorization.** Start with one isolated Unity 2022.3.62f2 macOS arm64 candidate-release build, diagnostics 2 and the ordinary R03 test probe. Use the [storage policy](../STORAGE_POLICY.md) and an approved snapshot and budget. Exclude D5 overlays, private evidence, auto-run flags, launch callbacks, retries and follow-on scheduling. The historical terminal runner depends on build success alone for dispatch, so an observation failure can still lead to launch.
+**Build-only plan, first trial recorded below.** Start with one isolated Unity 2022.3.62f2 macOS arm64 candidate-release build, diagnostics 2 and the ordinary R03 test probe. Use the [storage policy](../STORAGE_POLICY.md) and an approved snapshot and budget. Exclude D5 overlays, private evidence, auto-run flags, launch callbacks, retries and follow-on scheduling. The historical terminal runner depends on build success alone for dispatch, so an observation failure can still lead to launch.
 
 | Boundary | Required LV record | Existing limitation |
 |---|---|---|
@@ -91,6 +91,30 @@ python3 -B Tools/AssemblyShadow/R03IR/install_checkpoints.py --workspace "$SNAPS
 The owner authorized necessary builds and runs on 12 Dec. IR review 6fd067fc-394a-4921-af8a-9d815875a40f supports one ordinary Release ON trial to measure data availability before qualifying an independent observer. LV preflight 026946a0-c5a5-49b2-be0a-0be2b2ad0de6 verified local tools and about 93.5 GiB free. [The supervised entry point](../../../../Tools/AssemblyShadow/R03IR/release_trial.py) stages one isolated project, starts the listener first, then uses R03 unity_command with the R02 supervisor. C++ Release uses Unity Development, diagnostics 2, the ordinary probe and -MD. No automatic retry or Player dispatch.
 
 Budget a 24 GiB peak and 14 GiB retained under the existing pool cap. The estimate allows twice the observed 5.4 GiB for the shared Library and HybridCLRData, plus room for the app, symbols, logs and temporary copies. Recheck capacity under lock. Retain task-local originals through triage. Report failures independently, including partial logs, missing events, unsupported actions and absent headers. A successful trial cannot establish pre-action identity, linked archive membership, signing, runtime behavior or either High finding.
+
+### First Release build and offline recheck
+
+On 12 Dec 2026, LV built the isolated macOS arm64 R03Isolated.app with Unity 2022.3.62f2 (7670c08855a9). This was a C++ Release build with Unity Development, the feature enabled, diagnostics level 2, the R03 probe and Clang -MD. No Player was launched. The build used demo `a618f010c4a6468ac3b9cac7a84800ff77b98691` with the other three commits from the review above. The post-build analysis used demo `03980c613`.
+
+| Evidence | Result |
+|---|---|
+| Initial task `845b7294-cabd-478d-ac23-f2bb37749edb` | Before install, the Editor added its revision to ProjectVersion.txt. The resulting file was identical to the pinned demo. PI staged those full bytes and made the Editor stop immediately on an explicit checkpoint rejection. |
+| New task `b96d1146-b719-4320-bb8b-4114b257f89d` | All three checkpoints acknowledged. Editor exit 0, BuildPipeline Succeeded, zero errors, one warning. CheckSettings logged that the isolated fixture configures no hot update modules. The original trial exited 1 when its collector rejected the dependency order. The journal and trial outcome are unchanged. |
+| Recheck | All 615 Bee starts paired with results. All 286 planned native actions matched driver and graph records. These comprised 283 compilations, two precompiled headers and one link. All 283 direct object paths matched the link command. |
+| Dependencies | All 285 dependency files parsed, with 2,466 distinct paths including sources. For 146 consumers Clang listed precompiled header inputs before the source. The parser now requires a declared earlier producer, a matching prefix drawn from that producer and its SDK settings, and exactly one occurrence of the translation unit. |
+| Artifacts | Verified 1,031 installed files and 22 app files. Two dylib signing copy events and one bundle signing event matched their target lists. The launcher and GameAssembly are arm64. Strict deep codesign verification passed on the retained ad hoc signed app. |
+
+Use the exact original task root as TRIAL. This reads retained outputs and uses temporary space for content checks. It does not run Unity, launch a Player, modify the original journal or grant acceptance.
+
+```sh
+python3 -B Tools/AssemblyShadow/R03IR/release_trial.py --recheck --output "$TRIAL"
+```
+
+The original trial.json SHA-256 is `b67fdb12b043dde1386b0bfae098e07ffeaf3ddc38067c7a25197f9e8d1a5502`. The original journal tail is `31ff3471cd5e0af631be3dd193309f705c5c4348907801f557259887a9c6ad34`. The launcher SHA-256 is `5c3033a03c135abd68c1603df3b8e16c473ff43b9c00628b64afc884b31de4d1` and GameAssembly.dylib SHA-256 is `d1044543b0a079506cec958fe706809e43fb9ca7865bafdb0792dd09d5a7863e`.
+
+The retained link command names baselib.a and Foundation, Security and CoreFoundation. These records leave pre-action bytes, actual SDK and archive selection, independent signing lineage, loaded images and runtime behavior open. Preserve the successful task tree through independent review and any approved reuse. PI removed regenerable caches from the first failed import and reverified all 26 retained hashes. Together the two tasks occupy about 1.71 GiB of the 16 GiB pool.
+
+IR task `2ba834bd-8291-4731-99ba-072a8ca915b5` independently rehashed all 302 listed files and both command records, checked the event joins and reproduced the offline result. The verdict supports post-build feasibility only. All 209 selected host tests passed. Next, map link node 458 to pre-action tool and input identities, actual archive member and framework resolution, and transformations through signing. Do not rebuild solely to repeat the availability check.
 
 ## Per-cell review index
 
