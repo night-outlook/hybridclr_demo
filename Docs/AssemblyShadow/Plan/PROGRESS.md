@@ -1,8 +1,10 @@
 # Assembly Shadow progress
 
+**[Environment migration handoff](../Handoff/R03-MIGRATION.md)** · Development paused for transfer. The four source revisions and remaining verification work are recorded here.
+
 **12 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
-**[Resource campaign](stages/R03-H2-evidence.md#production-resource-generation-and-replay)** · 755 Editor tests passed. LV completed integration and 36 Player runs, including six expected negative exits. R00 timing is observational. IR reconciled the derived packages, settings restoration, integration and all 36 Player receipts. The first P4/P5 controls passed stricter offline replay. Independent boundary review remains open.
+**[Resource campaign](stages/R03-H2-evidence.md#production-resource-generation-and-replay)** · 755 Editor tests passed. LV completed integration and 36 Player runs, including six expected negative exits. R00 timing is observational. IR reconciled the derived packages, settings restoration, integration and all 36 Player receipts. IR replayed both P4/P5 packages. The second confirmed unchanged recovery across each canary call. Graph and class inventory checks have documented limits.
 
 **[R03 review record](stages/R03-H2-evidence.md)** · Independent review reconciled six Release and variant observations. C01 and OFF passed. A fresh native reporter resolved the C02 observation gap. PI replayed 10 Release cases, three Debug cases and four producer controls. The earlier timeout remains recorded. Both High findings and H2 remain open.
 
@@ -10,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · Compare recovery before and after denied calls at P4 and P5, then review the runtime identity gaps.
+**Next** · Resume from the migration checkpoint. Strengthen graph and visibility checks and exercise old method handles.
 
 ## What blocks H2
 
