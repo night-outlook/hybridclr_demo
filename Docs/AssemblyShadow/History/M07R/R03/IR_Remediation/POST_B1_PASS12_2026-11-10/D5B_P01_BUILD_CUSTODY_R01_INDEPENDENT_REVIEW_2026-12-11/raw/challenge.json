@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-BUILD-CUSTODY-R01",
+  "date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "repository": "night-outlook/hybridclr_demo",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "baseCommit": "6bb7ce1e65a25581c5635627d070aa7f1d5b6fe0",
+  "baseTree": "e0adf0f790a82289cf672159d435da0f2dece077",
+  "sourceCommit": "e12b8335fa3c83114f58f8c66b4680018bd301e3",
+  "sourceTree": "17793f52b6266eb47acdaea70ce340886bba8370",
+  "evidenceCommit": "2839d9eddf2ca0c7001dc64e7ec07583fa67b23a",
+  "evidenceTree": "f0669351c3bd69a4927809d02e59e9bc0c57aae5",
+  "reviewedDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_2026-12-11",
+  "platform": "Linux x86_64",
+  "python": "3.12.16",
+  "sourceInputs": 35,
+  "inputManifest": {
+    "bytes": 18419,
+    "sha256": "b9071f9e015dfb2b052ca18b23ecd95d59e262597d55bf9bb5d816880ecb22cb",
+    "gitBlob": "8c6ca2d5f51c80469742d624a35628803ed587ca"
+  },
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "challenge.py"
+      ],
+      "timeoutSeconds": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 6000,
+        "sha256": "90f63d266b6956efc5c202e52dd170eecd13dc55767e1095f319afd853dabd2e",
+        "gitBlob": "a09d26f9e58e4a601da764e5ef47c08991cf032f"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "challenge.py",
+        "matrix"
+      ],
+      "timeoutSeconds": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 23474,
+        "sha256": "7e6951ad494a47472d2a5fa9916f9135fa7dbc8cd8d9597a335a5f21edf984db",
+        "gitBlob": "7ad6ef183da14660785e49497428bbf6e1693500"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "challenge.py"
+      ],
+      "timeoutSeconds": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 6000,
+        "sha256": "90f63d266b6956efc5c202e52dd170eecd13dc55767e1095f319afd853dabd2e",
+        "gitBlob": "a09d26f9e58e4a601da764e5ef47c08991cf032f"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "challenge.py",
+        "matrix"
+      ],
+      "timeoutSeconds": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 23474,
+        "sha256": "7e6951ad494a47472d2a5fa9916f9135fa7dbc8cd8d9597a335a5f21edf984db",
+        "gitBlob": "7ad6ef183da14660785e49497428bbf6e1693500"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    }
+  ],
+  "freshDirectories": 4,
+  "stdin": "EOF",
+  "extraFiles": 0,
+  "changedInputs": 0,
+  "optimizedIdentical": true,
+  "operationalExecution": false,
+  "probe": {
+    "bytes": 18731,
+    "sha256": "215c87c1102d7cda91807e08afaeb0534d2bca541f27f48c7ae842b5c67f456a",
+    "gitBlob": "47cd6697c341657c5d71500ffc741961f5ae2c3d"
+  },
+  "observed": {
+    "additional": {
+      "bytes": 23474,
+      "categories": {
+        "bad-expiry": 5,
+        "bad-from": 5,
+        "bridge": 80,
+        "combined": 7,
+        "descending": 12,
+        "duplicate": 11,
+        "future": 11,
+        "inherited": 8,
+        "nested": 96,
+        "omit": 80,
+        "pin-fault": 6,
+        "pin-span": 6,
+        "point": 4,
+        "regroup": 32,
+        "revoke": 4,
+        "rotate": 10,
+        "stale-fault": 32,
+        "stale-span": 32,
+        "tie": 12,
+        "wide": 4
+      },
+      "counts": {
+        "Discrepancy": 111,
+        "Refused": 217,
+        "Unadjudicated": 129
+      },
+      "examples": {
+        "combined/all": {
+          "actualCustody": null,
+          "authority": "None",
+          "disposition": "Discrepancy",
+          "firstGaps": {
+            "ancestry": 12,
+            "clock": 18,
+            "configuration": 14,
+            "image": 15,
+            "mounts": 11,
+            "revocation": 19,
+            "selection": 10,
+            "toolchain": 13,
+            "wait": 17,
+            "writer": 16
+          },
+          "firstIssueTick": 2,
+          "operationalG2Started": false,
+          "stops": [
+            [
+              2,
+              "stop"
+            ],
+            [
+              10,
+              "notYetValid"
+            ],
+            [
+              15,
+              "clockBreak"
+            ],
+            [
+              15,
+              "concurrentMutation"
+            ],
+            [
+              15,
+              "drift"
+            ],
+            [
+              15,
+              "expired"
+            ],
+            [
+              15,
+              "intervention"
+            ],
+            [
+              15,
+              "mountChange"
+            ],
+            [
+              15,
+              "relocation"
+            ],
+            [
+              15,
+              "replacement"
+            ],
+            [
+              15,
+              "revoked"
+            ],
+            [
+              15,
+              "revoked"
+            ],
+            [
+              15,
+              "revoked"
+            ],
+            [
+              15,
+              "rollback"
+            ],
+            [
+              15,
+              "stop"
+            ],
+            [
+              15,
+              "unknown"
+            ]
+          ],
+          "trustRootAdopted": false
+        },
+        "combined/expired-before": {
+          "actualCustody": null,
+          "authority": "None",
+          "disposition": "Discrepancy",
+          "firstGaps": {
+            "ancestry": 10,
+            "clock": 10,
+            "configuration": 10,
+            "image": 10,
+            "mounts": 10,
+            "revocation": 10,
+            "selection": 10,
+            "toolchain": 10,
+            "wait": 10,
+            "writer": 10
+          },
+          "firstIssueTick": 2,
+          "operationalG2Started": false,
+          "stops": [
+            [
+              2,
+              "expired"
+            ],
+            [
+              3,
+              "clockBreak"
+            ]
+          ],
+          "trustRootAdopted": false
+        },
+        "combined/owners": {
+          "actualCustody": null,
+          "authority": "None",
+          "disposition": "Unadjudicated",
+          "firstGaps": {},
+          "firstIssueTick": null,
+          "operationalG2Started": false,
+          "stops": [],
+          "trustRootAdopted": false
+        },
+        "revoke/0": {
+          "actualCustody": null,
+          "authority": "None",
+          "disposition": "Discrepancy",
+          "firstGaps": {
+            "ancestry": 0,
+            "clock": 0,
+            "configuration": 0,
+            "image": 0,
+            "mounts": 0,
+            "revocation": 0,
+            "selection": 0,
+            "toolchain": 0,
+            "wait": 0,
+            "writer": 0
+          },
+          "firstIssueTick": 0,
+          "operationalG2Started": false,
+          "stops": [
+            [
+              0,
+              "revoked"
+            ],
+            [
+              0,
+              "stop"
+            ]
+          ],
+          "trustRootAdopted": false
+        },
+        "wide/one": {
+          "actualCustody": null,
+          "authority": "None",
+          "disposition": "Discrepancy",
+          "firstGaps": {
+            "ancestry": 9223372036854775808,
+            "clock": 9223372036854775808,
+            "configuration": 9223372036854775808,
+            "image": 9223372036854775808,
+            "mounts": 9223372036854775808,
+            "revocation": 9223372036854775808,
+            "selection": 9223372036854775808,
+            "toolchain": 9223372036854775808,
+            "wait": 9223372036854775808,
+            "writer": 9223372036854775808
+          },
+          "firstIssueTick": 9223372036854775808,
+          "operationalG2Started": false,
+          "stops": [],
+          "trustRootAdopted": false
+        }
+      },
+      "outcomesSHA256": "765a1de517dd4b5c189347ad821480da9afc52546bd2bbde4566fa0a29ad9314",
+      "rows": 457,
+      "sha256": "7e6951ad494a47472d2a5fa9916f9135fa7dbc8cd8d9597a335a5f21edf984db",
+      "variantReferences": 32
+    },
+    "baselineReference": "ee4fd4766b8fd5d5d22f7adc41f9457882e891e5e74826acee8e07b3289e64c6",
+    "intervals": {
+      "additional": {
+        "covered": 885,
+        "gapped": 651,
+        "refused": 7
+      },
+      "firstGaps": {
+        "0": 256,
+        "1": 72,
+        "18446744073709551612": 1,
+        "18446744073709551614": 2,
+        "2": 76,
+        "3": 247,
+        "9223372036854775807": 1,
+        "9223372036854775809": 2
+      },
+      "groups": {
+        "boundary": {
+          "covered": 4,
+          "gapped": 6
+        },
+        "exhaustive": {
+          "covered": 9613,
+          "gapped": 627
+        },
+        "permutations": {
+          "covered": 24,
+          "gapped": 24
+        }
+      },
+      "totals": {
+        "boundary": 10,
+        "covered": 9641,
+        "exhaustive": 10240,
+        "gapped": 657,
+        "permutations": 48,
+        "total": 10298
+      }
+    },
+    "original": {
+      "summary": {
+        "bytes": 2450,
+        "sha256": "7badd50f0c105d88c6b030da21ca200c3c28816b7b0d50859772d566cb099cde"
+      },
+      "table": {
+        "bytes": 23431,
+        "counts": {
+          "Discrepancy": 238,
+          "Refused": 149,
+          "Unadjudicated": 140
+        },
+        "rows": 527,
+        "sha256": "f7bde5e0f12edfccf409ee869606c04de199a3b72ca726d2613e042fc8f535c2"
+      }
+    }
+  },
+  "originalOutputsReconstructed": true
+}

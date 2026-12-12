@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-BUILD-CUSTODY-R01",
+  "date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "repository": "night-outlook/hybridclr_demo",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "baseCommit": "6bb7ce1e65a25581c5635627d070aa7f1d5b6fe0",
+  "baseTree": "e0adf0f790a82289cf672159d435da0f2dece077",
+  "sourceCommit": "e12b8335fa3c83114f58f8c66b4680018bd301e3",
+  "sourceTree": "17793f52b6266eb47acdaea70ce340886bba8370",
+  "evidenceCommit": "2839d9eddf2ca0c7001dc64e7ec07583fa67b23a",
+  "evidenceTree": "f0669351c3bd69a4927809d02e59e9bc0c57aae5",
+  "reviewedDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_2026-12-11",
+  "platform": "Linux x86_64",
+  "python": "3.12.16",
+  "sourceInputs": 35,
+  "inputManifest": {
+    "bytes": 18419,
+    "sha256": "b9071f9e015dfb2b052ca18b23ecd95d59e262597d55bf9bb5d816880ecb22cb",
+    "gitBlob": "8c6ca2d5f51c80469742d624a35628803ed587ca"
+  },
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_2026-12-11/checks/check_custody.py"
+      ],
+      "timeoutSeconds": 30,
+      "exit": 0,
+      "stdout": {
+        "bytes": 2450,
+        "sha256": "7badd50f0c105d88c6b030da21ca200c3c28816b7b0d50859772d566cb099cde",
+        "gitBlob": "3186acb6773d8c92b4c795abf8c0f0a4d78f737b"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stdoutFile": "CUSTODY.json"
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_2026-12-11/checks/check_custody.py",
+        "matrix"
+      ],
+      "timeoutSeconds": 30,
+      "exit": 0,
+      "stdout": {
+        "bytes": 23431,
+        "sha256": "f7bde5e0f12edfccf409ee869606c04de199a3b72ca726d2613e042fc8f535c2",
+        "gitBlob": "82629a904305581b001d9995c472944eded1d923"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stdoutFile": "MATRIX.tsv"
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_2026-12-11/checks/check_custody.py"
+      ],
+      "timeoutSeconds": 30,
+      "exit": 0,
+      "stdout": {
+        "bytes": 2450,
+        "sha256": "7badd50f0c105d88c6b030da21ca200c3c28816b7b0d50859772d566cb099cde",
+        "gitBlob": "3186acb6773d8c92b4c795abf8c0f0a4d78f737b"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stdoutFile": "CUSTODY.json"
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_2026-12-11/checks/check_custody.py",
+        "matrix"
+      ],
+      "timeoutSeconds": 30,
+      "exit": 0,
+      "stdout": {
+        "bytes": 23431,
+        "sha256": "f7bde5e0f12edfccf409ee869606c04de199a3b72ca726d2613e042fc8f535c2",
+        "gitBlob": "82629a904305581b001d9995c472944eded1d923"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stdoutFile": "MATRIX.tsv"
+    }
+  ],
+  "freshDirectories": 4,
+  "stdin": "EOF",
+  "extraFiles": 0,
+  "changedInputs": 0,
+  "optimizedIdentical": true,
+  "operationalExecution": false,
+  "allStreamsMatched": true,
+  "tableRows": 527,
+  "counts": {
+    "Refused": 149,
+    "Unadjudicated": 140,
+    "Discrepancy": 238
+  },
+  "intervalChecks": {
+    "boundary": 10,
+    "covered": 9641,
+    "exhaustive": 10240,
+    "gapped": 657,
+    "permutations": 48,
+    "total": 10298
+  },
+  "baselineReference": "ee4fd4766b8fd5d5d22f7adc41f9457882e891e5e74826acee8e07b3289e64c6"
+}
