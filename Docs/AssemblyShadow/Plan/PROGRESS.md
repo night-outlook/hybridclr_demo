@@ -2,7 +2,7 @@
 
 **12 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
-**[R03 review record](stages/R03-H2-evidence.md)** · Independent review reconciled six Release and variant observations. C01 and OFF passed. C02 timed out without raw evidence. PI is testing a native reporter for terminal cases. Both High findings and H2 remain open.
+**[R03 review record](stages/R03-H2-evidence.md)** · Independent review reconciled six Release and variant observations. C01 and OFF passed. A fresh native reporter resolved the C02 observation gap. PI replayed 10 Release cases, three Debug cases and four producer controls. The earlier timeout remains recorded. Both High findings and H2 remain open.
 
 **[Release replay and controlled Player results](stages/R03-local-validation-decision.md#independent-replay-and-controlled-player-observations)** · The controlled replay matched 283 objects and all 22 packaged files. It used a declared clock input, original object paths and one retained preferences file. Three fresh processes of the original macOS arm64 app passed the baseline-owner, type-resolution and engine-unhandled diagnostics. The build used C++ Release with Unity Development and the feature enabled.
 
@@ -17,12 +17,12 @@
 | IR-R03-01 · Build identity | Bind pre-action inputs, link and signing operations and the running process to the build. Missing historical facts remain unproven. The owner retired the requirement to reconstruct them. | PI prepares the record. Independent Review (IR) assesses it. |
 | IR-R03-02 · Runtime behavior | Show that reflection, delegate and AOT calls work before terminal failure and cannot enter business code afterward. Cover captured generics, initializer failure, diagnostics and recovery. | Local Validation (LV) runs approved cases. IR reviews results. |
 
-**Execution scope.** The owner authorized necessary build and run operations. The Player task covered ordinary Release ON diagnostics only. Private evidence and D5B/P01 remain outside scope. H2 remains a human decision.
+**Execution scope.** The owner authorized necessary build and run operations. Player observations cover Release ON, Debug ON and Release OFF at the scopes recorded above. Private evidence and D5B/P01 remain outside scope. H2 remains a human decision.
 
 ## Next checkpoints
 
 1. **PI + IR** bind compiler, linker and signing inputs to individual actions. **LV** rechecks the [space budget](STORAGE_POLICY.md) under lock for future builds.
-2. **PI + IR** extend the three live image checks to the remaining fixtures and plan Debug and feature-off controls.
+2. **PI + IR** review the replacement matrix, current host regressions and remaining resource and method coverage.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
 ## Evidence so far

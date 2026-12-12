@@ -2,7 +2,7 @@
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 
-**[R03 review record](stages/R03-H2-evidence.md)** · Independent review reconciled six Release and variant observations. C01 and OFF passed. C02 timed out without raw evidence. PI is testing a native reporter for terminal cases. Both High findings and H2 remain open.
+**[R03 review record](stages/R03-H2-evidence.md)** · Independent review reconciled six Release and variant observations. C01 and OFF passed. A fresh native reporter resolved the C02 observation gap. PI replayed 10 Release cases, three Debug cases and four producer controls. The earlier timeout remains recorded. Both High findings and H2 remain open.
 
 **12 Dec · [Release replay and controlled Player results](stages/R03-local-validation-decision.md#independent-replay-and-controlled-player-observations)** · The controlled comparison matched all 22 file hashes. Three fresh Player diagnostics passed with live image observations. Original action-time provenance and the wider runtime matrix remain open. H2 is pending.
 

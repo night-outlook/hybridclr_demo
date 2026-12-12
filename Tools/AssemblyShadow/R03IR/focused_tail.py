@@ -67,13 +67,19 @@ def project_tail(data, case, pid):
     """Preserve the original envelope and derive the existing verifier's input."""
     require(data['kind'] == 'R03FocusedNativeTailV1' and data['pid'] == pid and
             data['prior']['pid'] == pid, 'Wrong native tail')
-    from batch_contract import fields
+    from batch_contract import fields, RAW_FIELDS
     common = 'kind pid prior firstReturn first final '
     extra = ('validateCode before afterSmall afterFirst afterSecond smallCapacity smallReturn secondReturn second'
              if case['outcome'] == 'admission-reject' else 'method phase')
     fields(data, common + extra, 'Focused native envelope')
     fields(data['final'], 'stateCode diagnosticsCode diagnostics recoveryCode recovery', 'Final native state')
     prior = data['prior']
+    fields(prior, RAW_FIELDS, 'Pre-operation observation')
+    require(all(prior[k] == '' for k in ('nativeMethod','runtimeProbe','rejectionProbe','diagnostics',
+                                         'recovery','endedUtc','exception','exceptionType','exceptionStack'))
+            and all(type(prior[k]) is int and prior[k] == 0 for k in
+                    ('diagnosticsCode','recoveryCode','finalState','managedBytesAfter')),
+            'Unexpected pre-operation result')
     final = data['final']
     result = dict(prior, finalState=final['stateCode'], runtimeProbe=data['first'])
     for key in ('diagnostics', 'diagnosticsCode', 'recovery', 'recoveryCode'):

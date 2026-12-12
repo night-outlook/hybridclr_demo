@@ -79,7 +79,9 @@ class MatrixTests(unittest.TestCase):
             raw = read(root/'raw.json')
             req = read(root/'request.json')
             pid = raw['pid']
-            prior = dict(raw)
+            prior = dict(raw, nativeMethod='', runtimeProbe='', rejectionProbe='', diagnostics='',
+                         recovery='', endedUtc='', diagnosticsCode=0, recoveryCode=0,
+                         finalState=0, managedBytesAfter=0)
             final = {k: raw[k] for k in ('diagnostics','diagnosticsCode','recovery','recoveryCode')}
             final['stateCode'] = raw['finalState']
             data = dict(kind='R03FocusedNativeTailV1', pid=pid, prior=prior, final=final,
@@ -92,6 +94,10 @@ class MatrixTests(unittest.TestCase):
             else:
                 prior['phase'] = 'NativeMethod'
                 data.update(method=raw['nativeMethod'], phase=raw['phase'])
+            for invalid in (dict(prior, finalState=8), dict(prior, runtimeProbe='unexpected'),
+                            {k:v for k,v in prior.items() if k != 'recovery'}):
+                with self.assertRaises(ContractError):
+                    project_tail(dict(data, prior=invalid),case,pid)
             args = case, sha(root/'request.json'), pid
             self.assertEqual(verify_raw(req, project_tail(data,case,pid), *args), verify_raw(req,raw,*args))
             with self.assertRaises(ContractError):

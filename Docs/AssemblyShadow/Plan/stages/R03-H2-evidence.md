@@ -53,3 +53,25 @@ The isolated reporter opens the result before Validate or the old-method test an
 The S audit checks the 755 archived Editor results including the script GUID fixture, 14 resource records and 25 PE reference joins, settings restoration and recorded P04/P05 rejections. The restored reference snapshot is a comparison input. It cannot recover an absent original install manifest. H M01 retains NoCoverage. Recheck affected ON/OFF resource behavior against the current runtime before closure.
 
 The storage review retired only byte-identical temporary copies from the Debug, OFF and variant generation trees. Each retirement has a retired-temp-duplicates.json inventory. Retain unique generation, signing, process and failure records. Apply the space plan before each new allocation.
+
+## Replacement focused controls
+
+LV generated both profiles at 2ed3e0416 in task a248255f-89ee-4a82-9ed0-51e6368c6479. Each Editor invocation succeeded with one warning, three installation checkpoints and 286 observed actions. The independent graph command stopped at P03. R03CompletionBuild.cs requests all five candidates for P03 while only three semantic hashes changed. The host now records both comparisons. IR examined the generation and dispatch code in e10170af-814f-4ac5-ab4f-03537b7a7e07.
+
+At 07c3a7cff LV task 686d4cf5-583b-4717-9401-43cdb8973fac produced two new supervised packages. Both had 289 successful actions, 1,168 records and 22 app files. PI rechecked both receipts, signatures and file inventories. Each link recorded 47 libraries or stubs, 288 traced members and four members in the final map. The same inherited preferences and batch observation limits apply.
+
+| Role | supervised.json SHA-256 | matrix.json SHA-256 |
+|---|---|---|
+| Release | 7e3437d1287f79c78f21fdd088f0c3db04635fdd2390de0955c649725f8b62b1 | 494f0e30e7d444b64e629eb31f5bbdec97cadaa55587dbfc76c1933e2810fe90 |
+| Debug | fffaf4cceb1dad477ff4c2ec98c067f2497d293a57eb917cc50791180bb3d0c7 | 08e1a324286317d63fe1105428655eeb2483f64cbff118e03fb3b0920d533177 |
+| Producer controls on Release | Same Release package | 486b29aa511bf09de3a2ec842865fd5e507da48f92677504b3d1225b6d28b11b |
+
+Player task 6c90fe05-5e82-41d6-9d08-0ce90690b984 used the original focused contracts. C02 PID 16245 emitted a complete native record. C02, C08, C09 and C10 preserved rejection 16 in state 8, including the short-buffer control and repeated full reads. C06 rejected the target cycle with 13 in state 3. C03 mapped a moved slot. C04 denied the old AOT method and retained failure 21. C05 exercised edge reversal. C07 admitted the primitive append. Debug repeated private-reference rejection, slot mapping and the old method guard. The diagnostic reporter exits directly on terminal observations. Do not infer shutdown or final memory from pre-operation fields. Four earlier contaminated performance certificates remain failed.
+
+Recheck a completed row from Tools/AssemblyShadow/R03IR with python3 -B replay_focused.py MATRIX_ROOT MATRIX_SHA PACKAGE_ROOT PACKAGE_SHA candidate-release. Use candidate-debug for Debug and append --producer for the natural controls. Obtain roots from the named LV tasks. The checker rebinds existing files, launch arguments and live mapping samples, then replays the original raw verifier. It cannot reconstruct unsampled execution.
+
+### Common guard review
+
+At the pinned VM, Runtime.cpp resolves the physical method and calls RequireActiveMethod before class initialization in Runtime::Invoke. InvokeWithThrow checks again before the invoker. InterpreterModule.cpp checks interpreter entry and the delegate target. The codegen header checks virtual and interface dispatch including constructed calls. AssemblyShadow.cpp checks TerminalMethodDenied before owner lookup and again before allowing a successful result. AssemblyShadowTerminalExecution.h rejects states 8 and 9 and durable failures outside Disabled, with an exception only for the verified fixed diagnostic constructor in its construction scope.
+
+These routes share the decision once entered. The variant witnesses do not show every caller reaching it. Runtime::Invoke also resolves a method before the first guard. Separate the live initializer and captured generic evidence from the baseline-owner and type-resolution reflection and delegate witnesses. LogicalMethodKeyV1 includes declaring type, staticness, arity, result and parameter shapes. RequireMethodCompatibility checks flags and constraints separately. The moved-slot observations do not establish constructed, interface, old-handle or stack behavior in general.
