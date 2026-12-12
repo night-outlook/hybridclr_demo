@@ -1,0 +1,210 @@
+{
+  "cases": [
+    {
+      "case": "J00-list-interface",
+      "hashes": {
+        "Player.log": "3ff1ade8280ed17c7f01cdd1f60674129ea0f27ec0f70e9aa73874fd550ffd9b",
+        "exit.json": "2d16fc8ed6859fd142c1a2be98b414a4a06f19d31d061c5588489c23d1469e58",
+        "inputs.json": "d187a20f78ee4cde63a76d51bd8a3afccf7fea59f68ba7f502e8a5eaf54c0bf1",
+        "launch.json": "cb4d576ea151296ea0f0bdba1499d60bab081c844216186161d63da950fc5af3",
+        "raw.json": "7b6028ef9800baa2e8f631b6ad2925ae9fa3a44d2205e085c913397fdc974901",
+        "request.json": "9f260df6112d4137590aeed608d42fab033c3ac4d6bd64378a9a3fe2f97ecaad",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "0dab381f23c1188c205e6f8554a36db3052f89d9617138eccaa73c9bf91518e6"
+      },
+      "nativeTail": "reject",
+      "pid": 46424,
+      "profile": "candidate-dispatch",
+      "receipt": "03f1257808e00b17e0ff729162226237e98d8f4ce0ebef47320a67be36b93028",
+      "result": "Observed",
+      "role": "candidate-release",
+      "runId": "58fc796fd1d043bda892a53adc4fef34",
+      "runtimeAcceptance": false,
+      "semantic": {
+        "activeEffects": 1,
+        "detail": {
+          "addSlot": 11,
+          "getSlot": 4,
+          "operation": "List<Node>",
+          "result": 42
+        },
+        "disposition": "ActiveShadow",
+        "mode": 0,
+        "state": 6
+      }
+    },
+    {
+      "case": "J01-generic-method",
+      "hashes": {
+        "Player.log": "c31aa35dae787bac052d4bbca18a7ec7f3b9e04700a994c822baf6a5ddb9dea2",
+        "exit.json": "fb31b5ac7de9386696fc73f813eec060da6fb74cc45ddc7cec8950696f61bb9d",
+        "inputs.json": "f1a4abe54fbbc5f932f7556a25e47ead347cf38de406f6c6055095496af459c3",
+        "launch.json": "46823ecd7f273dba615798e83a659c50c31b406ab5987d92d8f2faa79bf4ce71",
+        "raw.json": "9128b93bee58a216874cc7e41d951ece268213b157d42a26a2ea1ba6b19d5834",
+        "request.json": "0e51d755dcd157d49df3250680a2ded22e9b396a7c27b1c193ccab4094848c29",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "0dab381f23c1188c205e6f8554a36db3052f89d9617138eccaa73c9bf91518e6"
+      },
+      "nativeTail": "reject",
+      "pid": 46518,
+      "profile": "candidate-dispatch",
+      "receipt": "03f1257808e00b17e0ff729162226237e98d8f4ce0ebef47320a67be36b93028",
+      "result": "Observed",
+      "role": "candidate-release",
+      "runId": "d8d8691adc784a1f83be7255790569f3",
+      "runtimeAcceptance": false,
+      "semantic": {
+        "activeEffects": 0,
+        "detail": {
+          "length": 0,
+          "operation": "Array.Empty<Node>"
+        },
+        "disposition": "ActiveShadow",
+        "mode": 1,
+        "state": 6
+      }
+    },
+    {
+      "case": "J02-delegate",
+      "hashes": {
+        "Player.log": "5c9458919934b87487176d1a3680d89bb84d82f1ae9155c7113e87c5fd688355",
+        "exit.json": "ea8a4e09b7c9bbdf13d9968f4d6b70c7f8f20eff421e64fd2590d538a2fcdeef",
+        "inputs.json": "1853abb8e41b34a6066e1712b7d5c05d689b5200476becc5127ed3fc7eeb948f",
+        "launch.json": "37c5516620a3efe64465fa5059ea0d8a15112ca50f4b07bad3a23008fdf82cff",
+        "raw.json": "183594be70a95f1a184a8b5221edf5ae2868f611163ff4536b6342dfbdd68826",
+        "request.json": "c2f63947412887a75b3c73aa56f34dc5fdff0edc6282f71efe3928f653750a06",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "0dab381f23c1188c205e6f8554a36db3052f89d9617138eccaa73c9bf91518e6"
+      },
+      "nativeTail": "reject",
+      "pid": 46531,
+      "profile": "candidate-dispatch",
+      "receipt": "03f1257808e00b17e0ff729162226237e98d8f4ce0ebef47320a67be36b93028",
+      "result": "Observed",
+      "role": "candidate-release",
+      "runId": "b5b65fb1cf3e4353a53b2cbfd3119f49",
+      "runtimeAcceptance": false,
+      "semantic": {
+        "activeEffects": 1,
+        "detail": {
+          "bound": "active",
+          "commitCode": -1,
+          "disposition": "RestartRequired",
+          "first": {
+            "code": 15,
+            "origin": 3,
+            "reason": "ShadowBaselineUse Assembly=Methods Type=type(7:methods/3:R03/4:Node@0) Kind=VTable Site=Object::GetVirtualMethod.owner"
+          },
+          "result": 42
+        },
+        "disposition": "RestartRequired",
+        "mode": 2,
+        "state": 9
+      }
+    },
+    {
+      "case": "J03-active-stack",
+      "hashes": {
+        "Player.log": "52cffd6f671a81ba6f1f7c6b137e28264e04749ce10778b31a1e1c5bee781791",
+        "exit.json": "a1dec452dd92a619ab9d6a2741d79dd67f3638126556def66321c13e32f90698",
+        "inputs.json": "a447458ab7f0fb622ed474033413a8e5e305e0c34d7ceb46c9c481735e06320e",
+        "launch.json": "9fbdeb8c2e80c51975c8c7d59bed98d20ef3b2cb0d11fa5f14efe519ef1b6f14",
+        "raw.json": "e8d8cbb9e5a3ac3b3e82845ed931b32c4ddf2249bb6190deed61a1087302b2c4",
+        "request.json": "8264a8afd699fc1b0a0200bf49475777db1cab0ff370f2c34c29d8500a4ae5a8",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "0dab381f23c1188c205e6f8554a36db3052f89d9617138eccaa73c9bf91518e6"
+      },
+      "nativeTail": "reject",
+      "pid": 46549,
+      "profile": "candidate-dispatch",
+      "receipt": "03f1257808e00b17e0ff729162226237e98d8f4ce0ebef47320a67be36b93028",
+      "result": "Observed",
+      "role": "candidate-release",
+      "runId": "17724cf26c2b4884bb10e51835a8c2ed",
+      "runtimeAcceptance": false,
+      "semantic": {
+        "activeEffects": 1,
+        "detail": {
+          "activeIndex": 0,
+          "depth": 2,
+          "exception": "System.DivideByZeroException",
+          "representation": "StackFrame"
+        },
+        "disposition": "ActiveShadow",
+        "mode": 3,
+        "state": 6
+      }
+    },
+    {
+      "case": "J04-remapped-stack",
+      "hashes": {
+        "Player.log": "823300ed1c3f741b6683b1984388d048d65d8d93d8f3c53b302c11256c5f3c49",
+        "exit.json": "64dde2fcf145bd6fc56bf46086fd78d7da95197a69aad790504afa9dcd0c95bf",
+        "inputs.json": "f10d8fa32d85d2be62a61f8728fd33c2296f30a31ff942780841c9b93e9b471e",
+        "launch.json": "0cd9bd405b4400465963bdfcb93593caa1672199ca47798e67a22846d4cfe908",
+        "raw.json": "be6d1aa91d16baab66c87190d2a7db5dd76c39f426601b155249c5413a257b80",
+        "request.json": "3049c23ab020f8ad29debe819be4032f666ea5d82fb5c7b6bc0e182a48ab4f08",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "0dab381f23c1188c205e6f8554a36db3052f89d9617138eccaa73c9bf91518e6"
+      },
+      "nativeTail": "reject",
+      "pid": 46562,
+      "profile": "candidate-dispatch",
+      "receipt": "03f1257808e00b17e0ff729162226237e98d8f4ce0ebef47320a67be36b93028",
+      "result": "Observed",
+      "role": "candidate-release",
+      "runId": "2b4f24c4e09749d59061cd18fb176b91",
+      "runtimeAcceptance": false,
+      "semantic": {
+        "activeEffects": 1,
+        "detail": {
+          "activeIndex": 0,
+          "depth": 2,
+          "exception": "System.DivideByZeroException",
+          "representation": "StackFrame"
+        },
+        "disposition": "ActiveShadow",
+        "mode": 4,
+        "state": 6
+      }
+    },
+    {
+      "case": "J05-held-baseline",
+      "hashes": {
+        "Player.log": "1bd05783ac79075d0cbabbde991b7e5848aabfc6f0c43348aa1108a403bb588f",
+        "exit.json": "ef7f416245b3c4acf6b617373b6de976f96394c74b43dba9dacf16389a832afb",
+        "inputs.json": "59eb0179bedeb4d7b3baf5da197de1c71931ff0ca9ed1bd0db6ce4e111daa72c",
+        "launch.json": "46c7cf5e003f48033f1ec5cc4ba36a9bcb519f1abac54527516f693774fe14c5",
+        "raw.json": "04917fe4b041a352deb4e9ac7d01060420244a606e27bc5e1856e9f9d476aa95",
+        "request.json": "16c64ee8cc3706bdcf65afe8c81f5405cfe52f6dc92da1e01f7ce9df9540f57a",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "0dab381f23c1188c205e6f8554a36db3052f89d9617138eccaa73c9bf91518e6"
+      },
+      "nativeTail": "reject",
+      "pid": 46575,
+      "profile": "candidate-dispatch",
+      "receipt": "03f1257808e00b17e0ff729162226237e98d8f4ce0ebef47320a67be36b93028",
+      "result": "Observed",
+      "role": "candidate-release",
+      "runId": "6284731bce904051a70d336588e67557",
+      "runtimeAcceptance": false,
+      "semantic": {
+        "activeEffects": null,
+        "detail": {
+          "baselineAfter": 0,
+          "baselineBefore": 0,
+          "bound": "baseline",
+          "commitCode": 15,
+          "disposition": "AbortRequired",
+          "first": null,
+          "result": -1
+        },
+        "disposition": "AbortRequired",
+        "mode": 5,
+        "state": 4
+      }
+    }
+  ],
+  "role": "candidate-dispatch",
+  "runtimeAcceptance": false
+}

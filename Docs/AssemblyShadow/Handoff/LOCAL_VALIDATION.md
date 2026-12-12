@@ -1,3 +1,62 @@
+# R03 RC3 dispatch · Local Validation · 12 December 2026
+
+**PASS for J00–J05.** One supervised candidate-dispatch build, six fresh processes and six verified observations. replay_focused.py returned **6 before and 6 after** intermediate retirement with the same external supervised and matrix hashes. [Unmodified matrix](../History/M07R/R03/dispatch-f5dbec97a65a/matrix.json). No material implementation issue for RETURN_TO_WEB.
+
+| Case | PID | State / recovery | Observation |
+|---|---|---|---|
+| J00 list interface | 46424 | 6 ActiveShadow | Saved List remapped to active Node construction. ICollection.Add used slot 11. IList.get_Item used slot 4 and returned the identical receiver. Remapped Keep returned 42, stable 0 → 1. |
+| J01 generic method | 46518 | 6 ActiveShadow | Both Array.Empty lookups selected the same closed method. Both calls returned the same empty active Node array. Stable stayed 0. |
+| J02 delegate | 46531 | 9 RestartRequired | Active closed Func returned 42 once. Binding with old Keep failed at Object::GetVirtualMethod.owner, first code 15 origin 3. Runtime::Invoke then denied the active delegate. Stable stayed 1 and recovery was unchanged. |
+| J03 active stack | 46549 | 6 ActiveShadow | Direct Keep incremented once then threw System.DivideByZeroException. StackFrame depth 2, active Keep at index 0, no old Keep. |
+| J04 remapped stack | 46562 | 6 ActiveShadow | Runtime::Invoke received the saved physical Keep pointer. One increment, System.DivideByZeroException, StackFrame depth 2, active Keep at index 0, no old Keep. |
+| J05 held baseline | 46575 | 4 AbortRequired | Baseline allocation recorded first use. Bound the closed delegate without invoking it. Commit returned 15, generation 0, no publication or terminal failure. Baseline stayed 0. |
+
+J00–J04 published generation 1. Staged identity, history and recovery matched each case. J03/J04 used Methods MVID 9b8c9725-ed45-7668-fd7b-deb01c7804d9 and the other four used 597eb18e-e0e7-6f8b-7e4a-6cdaabf9d1ff. Symbolized frames show resolved identities only. J05 cannot isolate binding as the cause or establish survival across a successful commit.
+
+## Source and host
+
+Verified the [dispatch handoff](WEB_TO_LOCAL.md) in the existing clean siblings at /Users/ah/GitHub/hybridclr/assembly_shadow_h1r on codex/assembly-shadow-mainline. Checked origins, fetched tips and full history under exclusive lock. Only demo needed a fast-forward. H has sole parent f5dbec97a65a6009c24a408442f052183749e114, parent tree f80975c780e900a7801a3cfbdc1c3ae822359b5b and exactly the four listed documentation changes. Local hybridclr_unity binding unchanged.
+
+| Repository | Validated SHA |
+|---|---|
+| hybridclr | c3c232023724cbad565b85e9b2c3beea8ce2789a |
+| hybridclr_demo | 1cb338ea476baf3547a3260a3dcfbe7e4924ae81 |
+| hybridclr_unity | 948c0e3b4f8891481301770115e8ba4945eea6de |
+| il2cpp_plus | e8cf62aab9ccac7f65783c2a89cd40e0efd4cc44 |
+
+macOS 26.5.2 (25F84) arm64, /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 3.14.6. Verified Unity 2022.3.62f2 (7670c08855a9) under /Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents with MacOS/Unity and il2cpp/build/deploy/il2cpp. Apple clang 21.0.0 (2100.1.1.101) at usr/bin/clang++ and SDK 26.5 at SDKs/MacOSX.sdk under /Library/Developer/CommandLineTools. Used /usr/bin/codesign and /usr/sbin/lsof 4.91.
+
+Ran local-pins, the 13 listed unittest modules (138/138), test_release_player (14/14) and release_trial.py --recheck. All eight handoff hashes matched, including trial 433f38638b4876751b0ba57a7ca86a1619bc4ca8b6fdb4ac5d2ab08c38dfe121. Retained Release ON generation ed30ac5a-6da5-499e-85e6-33fa514735d2 used demo 2ed3e0416eed384ce9d3776fdf2f3bba6f6871be and il2cpp_plus 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3 with the two HybridCLR pins above. No Editor regeneration or graph/H/B campaign.
+
+An initial shell pipeline lost the role and output variables. supervised_build.py rejected the empty role during argument parsing (exit 2, audit dispatch.log), before build admission, directory creation or any build action. Set the variables in the parent shell and verified role, distinct absent paths and trial digest. Ran the handoff supervised_build.py, focused_player.py and replay_focused.py commands. No build or Player retry.
+
+## Evidence and storage
+
+Under /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs, audit 40b93793-05d4-4dc0-8113-8b671682b9e1 holds the workspace snapshot, input checks, invocation logs, verification and space samples. Build 3a3e5ede-cb57-45ae-bcae-9f67362b2a38 retains the signed app, original preferences fallback record, derived node 279, isolated fixture, per-action records and link evidence. Run 1b7dab1e-4f2d-40cf-a6f7-dc0a53fd87a4 retains the matrix and each request, held inputs, launch, exit, diagnostic, raw report, Player log and streams.
+
+Two PCH actions, 283 compilations, one link and three signing actions exited 0. Verified all 22 files, strict deep signature, link selection and package fingerprint 1287c4699941983a90ba5583c9c47f7ff83939fb2b5f5adca2acb19ee0a45825. All six exited 0 with distinct PIDs and run IDs, settled outputs, matching process birth and three live mappings each (launcher, UnityPlayer, GameAssembly). Action boundaries and sampled mappings do not establish continuous identity.
+
+| Record | SHA-256 |
+|---|---|
+| WORKSPACE.json | 7a648360415296d419a5a1f80c1a8d5a24c53e1f7f83df21cda607854bdc10fd |
+| generation.json | 4660c28bd59a52c1bd91534c9b20283506c506b747cafd3e953c80c59110e18c |
+| derivation.json | 9ea31f3e2b6f4333ea6e97bc2934dbd0868fd094a569f6129e2f1d68cc6b7ff2 |
+| AssemblyShadowR03Probe.cpp | 3a81f577aadfc55743e5fc77ab6c6f494f38b9c126824a70024f49fd68b91cb2 |
+| Methods.dll | e6755deaccaaef08fafd1096b471900995aa79ee669d3c060df4e9d472ac087c |
+| native-inputs.json | 117c285738b87eaf01bfc2031e8aabfc7c55972b4686f47e951c1bf93a8466c9 |
+| action-index.json | f2f5cbe537f02e9eb4b5afed11b8d4f55d01201c13ba006b51b5c16b28b4798e |
+| selection.json | 9698712b0a20afd316088c47ae1db7b4abe2dea8954e123680d5d6fb8bae6e72 |
+| link.map | d1214cd3c38548026162afb4ae06b151eb34d693479e60c3964ebf160c20669b |
+| link.log | 044a8645ab095d2d9063c4ad96652a0e61c130b179493d48313b1dac19d84426 |
+| supervised.json | 03f1257808e00b17e0ff729162226237e98d8f4ce0ebef47320a67be36b93028 |
+| matrix.json | 0739db0fd7952ce23fdb5c75ad646967fd145116a4e5111b8175dbb86e3d5b59 |
+
+No eligible prior scratch was identified below the 100 GB target. Both 1024/512 and 6144/1024 MiB plans fit without rotation credit. Initial / sampled minimum / final free space was 82,589,676 / 82,208,488 / 82,433,160 KiB. Initial / sampled peak / final pool usage was 15,499,896 / 15,871,712 / 15,647,212 KiB. After writers exited, verified the hashes and retired only the 224,508 KiB dispatch Library tree. Retained 147,030,016 build bytes, 3,751,936 run bytes and 69,632 audit bytes. Growth reconciled exactly. A further 1 GiB growth plan leaves only 79 MiB of pool margin at closeout. Recheck before allocation.
+
+Boundary and dispatch are the latest two successful diagnostic builds. Older handles remains protected for independent replay of its distinct profile. No prior signed evidence removed. Rotate replaceable builds after verified succession and retire ordinary logs after 14 days or three batches, whichever comes first. Preserve open evidence. Both High findings remain open, buildAccepted and runtimeAcceptance remain false and independent review and the 5+1 gates remain pending. No D5B/P01 or M08A activity.
+
+---
+
 # R03 Local Validation · 12 December 2026
 
 **PASS within the requested diagnostic scope.** All 14 original graph observations and eight fresh arm64 Player observations matched. Both High findings remain open. buildAccepted and runtimeAcceptance remain false. H2 and all human and independent review gates remain pending. No production change, D5B/P01 or M08A work. No material implementation issue for RETURN_TO_WEB.
