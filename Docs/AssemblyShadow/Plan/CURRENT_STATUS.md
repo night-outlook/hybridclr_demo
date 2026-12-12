@@ -1,3 +1,18 @@
+# M07R / R03 · Mac local handoff · 2026-12-12
+
+The [independent verdict](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PARENT_DECISION_R01_INDEPENDENT_REVIEW_2026-12-11/INDEPENDENT_REVIEW.md) at `acd6c4b06b1270220df86fce868ced714674eb59` is **PassParentDecisionDesignOnly**. Keep the existing route first. The split parent remains conditional. BindingBlocked, Provider Adapter Unavailable and CLOSED_NO_LOCAL_EXECUTION still apply to the controlled path. No private evidence access, adoption or execution follows from migration.
+
+**Next decision after all three roles register and the owner starts development.** PI should give IR one comparison of the existing route and a direct local run, using the [closure matrix](../History/M07R/R03/IR_Remediation/IR_R03_REREVIEW_PREP_2026-10-24/R03_RC1_RC6_CLOSURE_MATRIX_2026-10-26.md) and subsequent fixes. Remove repeated remote transfers. Preserve independent observation, build identity, failure diagnostics and recovery obligations. Obtain owner approval for changed acceptance or controlled execution before LV runs anything.
+
+- **IR-R03-01** — IR independently reconcile original S source, generated method pointers and invokers, installed native inputs, build, Player and process with the 90 recorded cells. Keep unresolved historical claims open. Fresh runs establish only fresh provenance.
+- **IR-R03-02** — Plan one coordinated Unity 2022.3.62f2 Mac arm64 batch. Bind each required build role to source, installed files, output and process. Exercise healthy controls and terminal rejection after poison through reflection, delegates and AOT with no body side effects. Map captured generic, initializer, diagnostic and recovery cases explicitly before fixing the run count. A source test alone cannot close this High. Require independent re-review.
+
+PI owns local commits on `codex/assembly-shadow-mainline`. Use the shared WORKSPACE.json for the current four full SHAs. IR reads pinned commits. LV holds exclusive workspace access for builds. Historical pinned runners still require their original remote branch. Keep them intact. No automatic push. **R03Accepted=false, H2Passed=false, ReadyForHumanReviewGate=false**. [Human gates](HUMAN_REVIEW_GATES.md) remain mandatory. X02 stays deferred.
+
+---
+
+## Earlier checkpoints
+
 # Current checkpoint — source tooling accepted; preliminary physical inventory proposed
 
 **I4-R01 is resolved at source scope. A concrete preliminary inventory scope is ready for the user's separate decision; `CLOSED_NO_LOCAL_EXECUTION` remains in force.** December 4, 2026 (America/Los_Angeles).

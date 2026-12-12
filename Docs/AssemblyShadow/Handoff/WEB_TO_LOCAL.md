@@ -1,3 +1,5 @@
+> **2026-12-12 · Mac local mainline** — [Current status and next decision](../Plan/CURRENT_STATUS.md). Earlier Web handoffs below are historical.
+
 # G2 preparation · Critical decision on the supervisor’s parent
 
 **D5B-P01-PARENT-DECISION-R01** · 2026-12-11 · Awaiting Independent Review
