@@ -14,7 +14,12 @@ For 19 direct cases and four nested producer controls, match build receipt, requ
 
 IR task `63c402a5-e12e-47ef-87cb-293162870f41` narrowed the [November review gap](../../History/M07R/R03/S_Reconciliation/R03_RE_REVIEW_2026-11-04/REPORT.md). For both resource-complete NativeOn and NativeOff GameAssembly.dylib files, IR checked the [two generated sources](../../History/M07R/R03/IR_Remediation/ORIGINAL_S_CAPTURE_OMISSIONS_2026-10-08.md), registration addresses and counts, then compared every table slot to the archived image. Per image, 48,232 generic method pointers, 10,198 invokers and 48,332 four-integer generic mappings agreed. The 101 mappings to null slot zero do not establish callability or a defect.
 
-This resolves the narrow static correspondence question for those images. The original compiler inputs, object-to-link records, capture omissions and actual loaded-image identities still need independent reconciliation. Seek contemporaneous records first. If missing, retain the uncertainty and request an explicit decision on retiring that historical claim. A new build cannot repair its provenance.
+This resolves the narrow static correspondence question for those images. The original compiler inputs, object-to-link records, capture omissions and actual loaded-image identities remain unproven.
+### Owner decision · 2026-12-12
+
+The owner approved retiring irrecoverable historical proof requirements. Stop requiring reconstruction of missing contemporaneous compilation, object/link and process-load evidence for original S as a prerequisite for moving forward. Preserve the nine-part authority, archived matches, omissions, failures and independent findings. Missing historical facts remain unproven. Revisit only if material contemporaneous evidence surfaces. This decision does not authorize deletion of unique records.
+
+IR-R03-01 remains open for replacement evidence. For each affected new build, record source and installed input hashes, generated tables, compiler and SDK identity, compilation and link inputs, final image digest, loaded image and process identity, and the observed result. Capture this during the run, including failures, before releasing intermediates. IR must assess the replacement and its scope independently. IR-R03-02, controlled execution limits and human gates are unchanged.
 
 ## Current source · IR-R03-02 and stage coverage
 
