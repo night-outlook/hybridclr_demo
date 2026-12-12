@@ -1,8 +1,12 @@
 # R03 · Local Validation request · 12 December 2026
 
-**Next action** — Build the isolated `candidate-dispatch` package once from the retained Release ON generation. Run J00–J05 on the original Mac and replay the six results. The [prior Local return](https://github.com/night-outlook/hybridclr_demo/blob/0f2369c398bcb6b5ecb2ae6bf296c69ebb9fd4b6/Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md) completed graph, H and B observations. Do not rerun them. This section is the only current request.
+**Next action** — On the original Mac reconcile the three indexed Release packages and 14 existing launches. Then run five isolated layout controls K00–K04 on the retained focused Release package and replay their results. No new Editor session, build, signing operation or H/B/J launch. This section is the only current request.
 
-Read [README](../README.md), this request, [progress](../Plan/PROGRESS.md), [the migration checkpoint](R03-MIGRATION.md), [scope and limits](../Plan/stages/R03-H2-evidence.md#dispatch-and-exception-validation) and [storage policy](../Plan/STORAGE_POLICY.md). PI handles routine review. Both High findings require independent review before H2. Preserve the 5+1 gates. Exclude production changes, D5B/P01, private data, X02 expansion and M08A.
+Read [README](../README.md), this request, [progress](../Plan/PROGRESS.md), [the migration checkpoint](R03-MIGRATION.md), [evidence and limits](../Plan/stages/R03-H2-evidence.md#dispatch-return-and-layout-follow-up), [the Mac return](https://github.com/night-outlook/hybridclr_demo/blob/64dcc503c74a2a452982d31533aaaf1bcad8d188/Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md) and [storage policy](../Plan/STORAGE_POLICY.md). PI handles routine review. Both High findings require independent review before H2. Preserve the 5+1 gates. Exclude production changes, D5B/P01, private evidence, X02 expansion and M08A.
+
+**Implementation** — Under Tools/AssemblyShadow/R03IR, role_sources.py reconstructs the original and derived compiler inputs. role_package.py checks linking, staging and signing. role_replay.py joins those results to sampled process images and raw replay. admission_inventory.py checks the S host input pairs. layout_controls.py and layout_player.py use the existing focused_player.py and replay_focused.py with a new rejection profile. The matching test modules cover these paths and test_supervised_build.py now models the full command record. No Unity or VM sources changed.
+
+**Choice** — The indexed H, B and J packages have original per-action records. Use them only for the corresponding archived observations. For K use the separate signed focused Release ON package, which already has the native rejection reporter and the correct R03Contract baseline. Its earlier build predates that index. Do not replace it with an instrumented profile or a rebuilt app. A missing retained package blocks the dependent work. Stop using the new profile to roll back. No changes to retained inputs are needed.
 
 ## Exact source and workspace
 
@@ -10,20 +14,21 @@ Use the single existing sibling workspace. These are the last recorded Mac paths
 
 | GitHub | Reference Mac checkout | Branch | Source commit |
 |---|---|---|---|
-| night-outlook/hybridclr_demo | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `codex/assembly-shadow-mainline` | `f5dbec97a65a6009c24a408442f052183749e114` |
+| night-outlook/hybridclr_demo | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `codex/assembly-shadow-mainline` | `c44f1415b368f1de749c6ed405f32651b0a48b6e` |
 | night-outlook/hybridclr | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | `codex/assembly-shadow-mainline` | `c3c232023724cbad565b85e9b2c3beea8ce2789a` |
 | night-outlook/hybridclr_unity | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | `codex/assembly-shadow-mainline` | `948c0e3b4f8891481301770115e8ba4945eea6de` |
 | night-outlook/il2cpp_plus | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | `codex/assembly-shadow-mainline` | `e8cf62aab9ccac7f65783c2a89cd40e0efd4cc44` |
 
-The demo checkout must be the **published handoff commit H** in the dispatch prompt. Its only parent is the tested source P in the table, tree `f80975c780e900a7801a3cfbdc1c3ae822359b5b`. H changes only this handoff, Plan/PROGRESS.md, Plan/CURRENT_STATUS.md and Plan/stages/R03-H2-evidence.md. Use the full H SHA in WORKSPACE.json and result records. Verify the parent and delta before running. For the other repositories use the listed SHAs directly.
+The demo checkout must be the **published handoff commit H** in the Local Validation prompt. Its only parent is the tested source P in the table, tree `f1793330f80b192eee04a71d25ac85384bf79d37`. H changes only this handoff, Plan/PROGRESS.md, Plan/CURRENT_STATUS.md and Plan/stages/R03-H2-evidence.md. Use the full H SHA in WORKSPACE.json and result records. Verify the parent and delta before running. For the other repositories use the listed SHAs directly.
 
-1. Obtain exclusive workspace access. Refresh the four branch refs, verify origin, branch, clean status, expected remote heads and full history for fixture extraction. Fast-forward only. On local divergence, uncommitted work, changed remote tips or an active writer, preserve state and report it. Do not reuse old queue entries, locks or PIDs.
+1. Obtain exclusive workspace access. Refresh the four branch refs, verify origin, branch, clean status, expected remote heads and full history for fixture extraction. Keep the archived S Git objects available locally. The inventory disables implicit Git downloads. Fast-forward only. On local divergence, uncommitted work, changed remote tips or an active writer, preserve state and report it. Do not reuse old queue entries, locks or PIDs.
 2. Verify macOS arm64, Python 3.10+, Unity 2022.3.62f2 (7670c08855a9), IL2CPP, Apple Command Line Tools, `/Library/Developer/CommandLineTools/usr/bin/clang++`, SDK path and version, `/usr/bin/codesign` and `/usr/sbin/lsof`. Record actual versions and paths. Recreate the machine-local WORKSPACE.json outside Git with absolute workspaceRoot and repositories keyed by directory name, each with path, branch and sha. Export WORKSPACE as its absolute file path. Do not change the local package binding to hybridclr_unity.
-3. Run the commands from the demo root in Bash. Use one shell for the variables. Inventory usage before allocating. POOL is the canonical ordinary output pool one level above the four-repository workspace. If the ordinary pool is absent, confirm the workspace location and create only the canonical pool directory under the lock. Use fresh UUID children for outputs. Keep one build at a time and monitor space. Use the greater of the measured comparable peak and the stated estimates, including all simultaneous scratch. Enforce 64 GiB initial free, 50 GiB at peak, pool plus planned growth at most 16 GiB and stricter existing checks. Aim for 20% free. Below 15% or 100 GB reclaim eligible material first. If under pressure, stop launching phases. No automatic retry.
+3. Run the commands from the demo root in Bash. Use one shell for the variables. Inventory usage before allocating. POOL is the canonical ordinary output pool one level above the four-repository workspace. If the ordinary pool is absent, stop and report the missing retained evidence. Use fresh UUID children for outputs. Keep one validation phase at a time and monitor space. Use the greater of the measured comparable peak and the stated estimates, including all simultaneous scratch. Enforce 64 GiB initial free, 50 GiB at peak, pool plus planned growth at most 16 GiB and stricter existing checks. Aim for 20% free. Below 15% or 100 GB reclaim eligible material first. If under pressure, stop launching phases. No automatic retry.
 
 ```bash
 set -euo pipefail
-test "$(git rev-parse HEAD^)" = f5dbec97a65a6009c24a408442f052183749e114
+test "$(git rev-parse HEAD^)" = c44f1415b368f1de749c6ed405f32651b0a48b6e
+test "$(git rev-parse HEAD^^{tree})" = f1793330f80b192eee04a71d25ac85384bf79d37
 git diff --name-only HEAD^ HEAD
 cd Tools/AssemblyShadow/R03IR
 POOL=$(python3 -B -c 'from release_trial import POOL; print(POOL)')
@@ -32,16 +37,16 @@ digest() { shasum -a 256 "$1" | awk '{print $1}'; }
 budget() { python3 -B ../Maintenance/space_policy.py plan "$POOL" --peak-mib "$1" --growth-mib "$2"; }
 budget 1024 512
 python3 -B ../shadow_tools.py local-pins --workspace "$WORKSPACE" --project "$POOL/$(uuid_task)" --json
-python3 -B -m unittest test_dispatch_matrix test_dispatch_generic test_dispatch_delegate test_dispatch_stack test_retained_handles test_reconcile_graph test_focused_player test_publication_boundary test_supervised_build test_bee_events test_release_trial test_resource_signing test_build_capture
+python3 -B -m unittest test_admission_inventory test_layout_controls test_layout_player test_role_package test_role_replay test_dispatch_matrix test_dispatch_generic test_dispatch_delegate test_dispatch_stack test_retained_handles test_reconcile_graph test_focused_player test_publication_boundary test_supervised_build test_bee_events test_release_trial test_resource_signing test_build_capture
 ```
 
 Run `python3 -B -m unittest test_release_player` separately for the two Mac-dependent checks as well. The legacy fixture test uses the original ordinary Release trial `b96d1146-b719-4320-bb8b-4114b257f89d`. If that unrelated fixture is absent record its coverage gap separately. Do not reconstruct it from another trial. Real writer settlement and live mapping are required for the new matrix.
 
-**Capacity** — Last closeout measured 82,547,696 KiB free and 15,499,896 KiB in the pool, leaving 1,277,320 KiB under the pool cap. These values expire at the next change. Check again under the lock. Use the higher of measured and stated budgets. If the plan no longer fits after eligible cleanup, return Blocked with the measurements. Keep protected originals and evidence. Do not assume space from a future rotation.
+**Capacity** — The Mac closed the previous task with 82,433,160 KiB free and 15,647,212 KiB in the pool. Only 1,130,004 KiB remained under its cap. No eligible prior scratch was identified then. Check again under the lock. Plan 1,024 MiB peak and 512 MiB retained growth or the larger measured values. If space is insufficient after eligible cleanup, return Blocked with measurements. Reserve no credit for future rotation. Keep the latest two successful diagnostic builds B and J and the distinct H profile protected for independent replay. Retain the original generation, focused package and all unresolved evidence. Do not create another working copy.
 
 ## Shared retained inputs
 
-Use the existing **focused Release ON** generation, Unity Development, diagnostics 2, R03 probe enabled. It records demo `2ed3e0416eed384ce9d3776fdf2f3bba6f6871be`, il2cpp_plus `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3`, and the two HybridCLR pins above. Only an observer host test changed in il2cpp_plus afterward. Keep original generation identities distinct from P and H. The build rechecks installation, DAG, stripped DLLs, payload, original app and signature. Use this existing generation only. Do not run Unity Editor or regenerate inputs in this task.
+Use the existing **focused Release ON** generation, Unity Development, diagnostics 2, R03 probe enabled. It records demo `2ed3e0416eed384ce9d3776fdf2f3bba6f6871be`, il2cpp_plus `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3`, and the two HybridCLR pins above. Only an observer host test changed in il2cpp_plus afterward. Keep original generation identities distinct from P and H. The generation check verifies installation, DAG, stripped DLLs, payload, original app and signature. Use this existing generation only. Do not run Unity Editor or regenerate inputs in this task.
 
 | Input | SHA-256 |
 |---|---|
@@ -54,57 +59,60 @@ Use the existing **focused Release ON** generation, Unity Development, diagnosti
 | Git side-effect Methods.dll | `8d0b28cbca4d889801883ad436c51c215b913f1645055590980f902f1e80fffd` |
 | DAG | `94ba01876f56488523ecf9c376794725b0aa8545ae635384cc1a648053fd548e` |
 
-```bash
-PIN=433f38638b4876751b0ba57a7ca86a1619bc4ca8b6fdb4ac5d2ab08c38dfe121
-TRIAL="$POOL/ed30ac5a-6da5-499e-85e6-33fa514735d2"
-test "$(digest "$TRIAL/trial.json")" = "$PIN"
-python3 -B release_trial.py --recheck --output "$TRIAL"
-```
+Use the existing trial `ed30ac5a-6da5-499e-85e6-33fa514735d2`. Both commands that use it call release_trial.recheck and verify the original app. The recheck uses temporary comparison files only. Any shared generation drift blocks both uses. Never repair an archived input or repoint a path.
 
-Missing or changed original files, installations, preference fallback or trace block this build. Report the exact discrepancy. Never substitute a new root, modify pins or regenerate the trial in place.
+## Reconcile the existing observations
 
-## One package and six fresh Player processes
-
-Use the same shell under the workspace lock. Copy only the commands inside each block. Record the printed paths and external hashes. The build writes a derived probe and lump for node 279, plus a test-only Methods.dll for J03/J04, inside its own fresh directory. Expected derived probe SHA-256 is `3a81f577aadfc55743e5fc77ab6c6f494f38b9c126824a70024f49fd68b91cb2`. Other nodes use the original generation inputs.
+Continue in the same Bash shell. Use direct redirection to a fresh audit directory. Preserve each return code and stderr. The following script keeps the H/B/J result separate so a missing profile alone does not silently discard other evidence.
 
 ```bash
-role=candidate-dispatch
-build="$POOL/$(uuid_task)"
-run="$POOL/$(uuid_task)"
-printf 'role=%s build=%s run=%s\n' "$role" "$build" "$run"
-budget 6144 1024
-python3 -B supervised_build.py --trial "$TRIAL" --sha256 "$PIN" --role "$role" --output "$build"
-pkg=$(digest "$build/supervised.json")
-printf 'supervised=%s actions=%s\n' "$pkg" "$(digest "$build/action-index.json")"
-test "$(digest "$build/AssemblyShadowR03Probe.cpp")" = 3a81f577aadfc55743e5fc77ab6c6f494f38b9c126824a70024f49fd68b91cb2
-test "$(digest "$build/Methods.dll")" = e6755deaccaaef08fafd1096b471900995aa79ee669d3c060df4e9d472ac087c
 budget 1024 512
-python3 -B focused_player.py --role "$role" --control "$build" --sha256 "$pkg" --output "$run"
-matrix=$(digest "$run/matrix.json")
-printf 'matrix=%s\n' "$matrix"
-python3 -B replay_focused.py "$run" "$matrix" "$build" "$pkg" "$role"
+audit="$POOL/$(uuid_task)"
+mkdir -m 700 "$audit"
+printf 'audit=%s\n' "$audit"
+python3 -B admission_inventory.py > "$audit/admission.json"
+test "$(digest "$audit/admission.json")" = 031c0777d62258e88c5cfae7e5ec340fa8cf14dfbaf9100e8429d222d9a76bf3
+role_status=0
+python3 -B role_replay.py > "$audit/roles.json" 2> "$audit/roles.stderr" || role_status=$?
+printf 'role_status=%s roles_sha=%s\n' "$role_status" "$(digest "$audit/roles.json")"
 ```
 
-Expect two PCH actions, 283 compilations, one link and three signing actions with zero exits. Check all 22 app files, strict deep signing verification, the link trace and map, action and package identities and the original preference fallback. Six distinct processes must exit 0 with matching run IDs, input bindings, settled outputs and live mappings of the executable, UnityPlayer and GameAssembly. Replay must print 6. Keep buildAccepted and runtimeAcceptance false.
+- The admission result covers 35 historical host cases and 70 Git DLLs. Of 17 selected source blobs, only il2cpp_plus/libil2cpp/vm/AssemblyShadow.cpp changed. The archived dnlib binary identity is unavailable. This is a byte and scope check. Stop K on an inventory or source discrepancy.
+- role_replay.py pins the exact build and run UUIDs, action index, package fingerprint, supervised receipt, original matrix and PID roster from the [H/B return](https://github.com/night-outlook/hybridclr_demo/blob/0f2369c398bcb6b5ecb2ae6bf296c69ebb9fd4b6/Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md) and [J return](https://github.com/night-outlook/hybridclr_demo/blob/64dcc503c74a2a452982d31533aaaf1bcad8d188/Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md). It reconstructs the recipes in memory. Never execute commands from the archive. Expect exit 0, Reconciled, 3 profiles, 867 supervised actions, 14 processes and 42 sampled image bindings. Each profile must cover 2 PCH, 283 compile, 1 link and 3 sign actions, all 22 app files and the recorded DefaultPreferences.plist fallback. The only permitted derived nodes are 279 for H/J and 276 plus 279 for B.
+- If role_status is nonzero, inspect roles.stderr and any partial result before proceeding. Exit 2 reports incomplete profiles. Keep completed observations separate. Only an isolated H/B/J evidence discrepancy permits proceeding independently to K after confirming all K prerequisites. Stop on shared source, storage, tool or generation problems. No inferred passes. Do not recover retired intermediate objects.
 
-| Case | Expected observation |
-|---|---|
-| J00-list-interface | Remap the pre-commit List of baseline Node to the fresh active construction. Check ICollection.Add and IList.get_Item against their distinct vtable entries. Retrieve the identical receiver. Remapped Keep returns 42 with stable 0 → 1. |
-| J01-generic-method | Close Array.Empty on active Node. Two lookups give the same method and two calls give the same zero-length Node array. Receiver stays at 0. |
-| J02-delegate | A real closed Func of Int32 calls active Keep once for 42. Binding a second delegate with the old method fails at the virtual owner. Code 15, origin 3, state 9. The first delegate is then denied at Runtime::Invoke, with stable still 1 and unchanged RestartRequired. |
-| J03-active-stack | Direct active Keep increments once before System.DivideByZeroException. Capture one active and zero old Keep identities in the exception trace. |
-| J04-remapped-stack | Runtime::Invoke takes the physical pre-commit Keep pointer. Check the same active effect, exception and trace identities as J03. |
-| J05-held-baseline | Bind the baseline closed delegate before attempting publication. Never invoke it. Baseline object allocation records the first use. Commit returns 15, state 4, generation 0, AbortRequired. No terminal failure or publication. |
+## Five fresh Release ON processes
 
-J00, J01, J03 and J04 require Committed, generation 1 and ActiveShadow without a guard rejection. All six require a matching staged assembly, publication history and recovery. J03/J04 use MVID `9b8c9725-ed45-7668-fd7b-deb01c7804d9`. Other cases use the Git fixture `597eb18e-e0e7-6f8b-7e4a-6cdaabf9d1ff`. Checkpoint errors include the mode and code on the native stream. Preserve the trace format and depth. A symbolized StackFrame records a resolved method identity. An absent or incomplete trace cannot establish a pass. J05 measures refusal once a baseline object exists. It cannot establish delegate survival across a successful commit.
+Use the existing signed candidate-tailrelease receipt `7e3437d1287f79c78f21fdd088f0c3db04635fdd2390de0955c649725f8b62b1`. The command finds exactly one matching supervised.json under the ordinary UUID pool children, checks all receipt files and the signature, stages the five exact S targets under the new run root, launches each case once and replays the closed matrix. Capture both printed paths and the matrix hash. An absent or ambiguous package blocks launch.
+
+```bash
+budget 1024 512
+run="$POOL/$(uuid_task)"
+printf 'run=%s\n' "$run"
+python3 -B layout_player.py --output "$run" > "$audit/layout.json" 2> "$audit/layout.stderr"
+cat "$audit/layout.json"
+printf 'matrix=%s\n' "$(digest "$run/matrix.json")"
+```
+
+Expect exit 0, Observed and replayed 5. Compare the printed matrix hash to layout.json. Require five independent PIDs and run IDs, matching held inputs, process birth, three live image mappings, settled outputs and zero exits. Each case must reach Validate, fail with 16 in state 8, keep generation 0 and RestartRequired through the short buffer and two full reads, and perform no publication or business invocation. A parse failure or an unrelated code 16 fails the case.
+
+| Case | S input | Expected rejection evidence |
+|---|---|---|
+| K00-private-object | L01 | Private object appended. Node field mismatch with reference storage. |
+| K01-private-string | L02 | Private string appended. Distinguish the exact target DLL and MVID. |
+| K02-public-primitive | L04 | Public primitive appended. Record actual offsets. Visibility and padding effects may overlap. |
+| K03-field-type | L08 | One field widened from Int32 to Int64. Check target storage width 8. |
+| K04-explicit-layout | L16 | Node declaration rejected before the Node row. Only the module row is retained. |
+
+These are predictions for this pinned arm64 release. Preserve contradictory observations. Distinguish the diagnostic type from proof of the failing row. The diagnostic reporter exits directly. It cannot establish normal shutdown or final memory.
 
 ## Return evidence to Web PI
 
-- Record WORKSPACE.json, tools, commands, output paths, version and pin checks, generation, derivation, native-inputs, action-index, selection, link map, signature result, package fingerprint, supervised and matrix digests. Keep originals in the pool including per-case inputs, request, launch, exit, process birth, three mappings, diagnostic, raw report and logs. Include the case results and both replay counts in Git.
-- On the first failure, stop the dependent sequence. Retain the failing command, exit, compiler or runtime output, first failed checkpoint, partial native report, first failure, recovery and relevant hashes. Mark skipped cases NotRun. A stripped method, missing stack or unverified receiver requires investigation. No automatic retry, changing checks, pin edits or production fixes. Report any material issue to PI.
-- After writer exit and verification, retire only regenerable scratch from this task, including its fresh Library intermediates. Repeat the replay command using the same external digests. Preserve receipts, raw evidence, the smallest failure and every unique input. Apply the existing two-build rotation after checking the successor. Never remove protected evidence. Record initial, peak and final free and pool space, retained bytes and retirement triggers. Report unresolved growth and block further large jobs. Release the workspace lock.
-- Prepend results to [LOCAL_VALIDATION.md](LOCAL_VALIDATION.md) and material issues to [RETURN_TO_WEB.md](RETURN_TO_WEB.md). On complete replay also include the small, unmodified matrix.json as `Docs/AssemblyShadow/History/M07R/R03/dispatch-f5dbec97a65a/matrix.json` and verify its SHA-256 against the recorded value. It contains the case summary and digests. Keep full logs, DLLs and apps outside Git.
-- From the demo root stage only those compact records. Run `git diff --cached --check` and `python3 -B Tools/AssemblyShadow/Maintenance/space_policy.py staged`. Verify H is still the remote tip. Commit and push to the same mainline, verify all four remote heads and return the exact SHAs. Never force push or update another branch.
+- Keep WORKSPACE.json, commands, tool versions, pin checks, audit paths, output bytes, stderr and all original process records on the Mac. Record each phase and digest, per-role counts, copied preferences, package and image joins, five case results, rejection reasons, PIDs, run IDs, raw digests, recovery and replay result. Keep buildAccepted and runtimeAcceptance false.
+- Stop a failing sequence at its first failure. Preserve the first discrepant record, exit, trace, complete or partial diagnostics, available raw outputs and hashes. Mark unstarted cases NotRun. No automatic retries. Local fixes are limited to correcting a shell variable or a path to the verified workspace before dispatch. No edits to contracts, fixtures, pins, retained data, build outputs, player or production code.
+- After writers exit and outputs settle, remove only eligible disposable scratch. Record initial, peak and final free and pool usage, retained bytes, retirement triggers and any unexplained growth. Apply the existing two-build rotation after verified succession and the ordinary log limit of 14 days or three batches, whichever comes first. Protect open evidence. No new build needs rotation in this task.
+- Prepend the factual report to [LOCAL_VALIDATION.md](LOCAL_VALIDATION.md). Record material issues in [RETURN_TO_WEB.md](RETURN_TO_WEB.md). For successful phases include the compact, unmodified roles.json on full three-role reconciliation and matrix.json on complete five-case replay under `Docs/AssemblyShadow/History/M07R/R03/layout-c44f1415b368/`. Check their SHA-256 values against the originals. Do not commit logs, apps, DLLs, workspace snapshots or partial evidence dumps.
+- From the demo root stage only those compact records. Run `git diff --cached --check` and `python3 -B Tools/AssemblyShadow/Maintenance/space_policy.py staged`. Verify H is still the remote tip. Commit and push to the same mainline, verify all four remote heads, release the workspace lock and return the exact SHAs. Never force push or update another branch.
 
 ---
 

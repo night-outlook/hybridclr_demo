@@ -152,7 +152,7 @@ Each fresh package had 289 supervised actions and 22 signed app files. LV checke
 
 ### Dispatch and exception validation
 
-[Source P](https://github.com/night-outlook/hybridclr_demo/commit/f5dbec97a65a6009c24a408442f052183749e114) · tree `f80975c780e900a7801a3cfbdc1c3ae822359b5b` · [current Mac request](../../Handoff/WEB_TO_LOCAL.md).
+[Source P](https://github.com/night-outlook/hybridclr_demo/commit/f5dbec97a65a6009c24a408442f052183749e114) · tree `f80975c780e900a7801a3cfbdc1c3ae822359b5b` · [dispatch request](https://github.com/night-outlook/hybridclr_demo/blob/1cb338ea476baf3547a3260a3dcfbe7e4924ae81/Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md).
 
 PI selected a single diagnostic package to reuse the verified Release ON inputs within the storage budget. Only node 279 receives a derived translation unit. The builder seals the original and derived lump and probe. Replay reconstructs their expected bytes and checks the test-only exception fixture before reading the process evidence. Existing H probe output remains byte-identical. The production runtime, historical fixtures and Unity project are unchanged.
 
@@ -160,6 +160,41 @@ PI selected a single diagnostic package to reuse the verified Release ON inputs 
 - **J02 and J05** separate stale binding after publication from binding an existing baseline receiver before publication. For J02 the new binding must fail, then the previously working active delegate must be denied with no new side effect. For J05 allocation itself records use. The test never calls the baseline body. An unchanged field alone could not prove this because baseline Keep only returns 41. J05 cannot isolate binding as the cause or show survival across successful publication.
 - **J03 and J04** compare a direct call and a saved reflection pointer using an isolated 2,048-byte fixture. It increments stable then divides by zero. Read the exception's own captured frames after unwind. IntPtr entries expose method pointers. Symbolized StackFrame entries reflect resolved method identities, which can mask an earlier physical identity. Report any unsupported format or missing evidence.
 
-At P, 138 tests passed in both normal and optimized Python, including synthetic fresh-process replay, impossible identity combinations, rebound source and fixture digests and replay after object retirement. Twelve more observer tests passed. Two other observer tests need the retained Mac fixture and lsof. The composed C++ probe namespace passed a C++11 syntax check with repository metadata and Assembly Shadow headers, extracted VM declarations and a lock stand-in. Full Unity compilation, stripping availability, stack configuration, signatures, live mappings and all six Player outcomes await LV.
+At P, 138 tests passed in both normal and optimized Python, including synthetic fresh-process replay, impossible identity combinations, rebound source and fixture digests and replay after object retirement. Twelve more observer tests passed. Two other observer tests need the retained Mac fixture and lsof. The composed C++ probe namespace passed a C++11 syntax check with repository metadata and Assembly Shadow headers, extracted VM declarations and a lock stand-in. At that handoff, compilation, stripping availability, stack configuration, signatures, live mappings and all six Player outcomes awaited LV. See the return below.
 
 **Disposition** — Both High findings remain open. The next review is routine PI reconciliation unless a critical change or decision arises. Preserve independent stage review before human H2, M08A closure, X02 deferral, observational timing, the prior failed warm certificates and the historical proof decision. No D5B/P01 authority follows from these diagnostics.
+
+### Dispatch return and layout follow-up
+
+PI checked the [Mac report](https://github.com/night-outlook/hybridclr_demo/blob/64dcc503c74a2a452982d31533aaaf1bcad8d188/Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md) and the [original compact matrix](https://github.com/night-outlook/hybridclr_demo/blob/64dcc503c74a2a452982d31533aaaf1bcad8d188/Docs/AssemblyShadow/History/M07R/R03/dispatch-f5dbec97a65a/matrix.json) from `64dcc503c74a2a452982d31533aaaf1bcad8d188`. The documentation-only return follows handoff `1cb338ea476baf3547a3260a3dcfbe7e4924ae81`. Its source tuple, profile, case order, six PIDs, six distinct run IDs, per-case supervised receipts, 48 digest fields and six semantic summaries agree with the dispatch request. The matrix SHA-256 is `0739db0fd7952ce23fdb5c75ad646967fd145116a4e5111b8175dbb86e3d5b59`. The supervised SHA-256 is `03f1257808e00b17e0ff729162226237e98d8f4ce0ebef47320a67be36b93028`. LV reported 138 focused and 14 observer tests, 289 successful actions, 22 app files, six fresh processes, and replay counts 6 before and 6 after scratch retirement. An earlier CLI argument failure preceded any build action. LV reported no material implementation issue. PI reviewed the committed summaries. The Mac retains the underlying files.
+
+| Scope | Result and limit |
+|---|---|
+| J00 / J01 | Saved List remapped. Add used slot 11 and get_Item used 4. The same receiver returned 42 through Keep. Two active Array.Empty calls returned the identical empty array. |
+| J02 | Active closed Func returned 42. Binding with old Keep failed at the virtual owner, code 15 origin 3. State 9 and RestartRequired persisted through denial of the formerly working delegate. Stable remained 1. |
+| J03 / J04 | The direct and saved-pointer paths each incremented once and threw DivideByZeroException. Both symbolized StackFrame traces resolved active Keep at index 0 of 2. Physical method identity before resolution remains unobserved. |
+| J05 | Baseline allocation preceded binding. Commit failed with 15 in state 4, generation 0, AbortRequired. This does not isolate the effect of binding or establish survival across a successful commit. |
+
+#### Build and process evidence
+
+[Source P](https://github.com/night-outlook/hybridclr_demo/commit/c44f1415b368f1de749c6ed405f32651b0a48b6e) · tree `f1793330f80b192eee04a71d25ac85384bf79d37` · [Mac request](../../Handoff/WEB_TO_LOCAL.md).
+
+The new [role replay](../../../../Tools/AssemblyShadow/R03IR/role_replay.py) checks H, B and J against their published UUIDs and digests. It rechecks the 286 original Bee actions and post-build dependencies, compares the original graph to the derived compiler recipes, reconstructs each allowed source and lump replacement in memory, then verifies the link, map, trace, resources, parameter payloads and signed outputs. Each package has 285 compiler actions, one link and three signing actions. For each process the replay checks the original matrix, held files, live mapping sample and signed image identities, then compares the three profiles. Expected coverage is 867 supervised actions, 14 processes and 42 sampled mappings. No Player or compiler is rerun by this check. Codesign verification and temporary collector comparisons still require the original Mac.
+
+The index retains snapshots for retired objects. Its original producer and consumer records cannot recover continuous file identity, every historical compiler read or events between mapping samples. The earlier focused Release package predates this index. Keep its K runtime evidence separate from H/B/J build provenance. Do not generalize to other roles.
+
+#### RC1 and RC3 coverage
+
+[Admission inventory](../../../../Tools/AssemblyShadow/R03IR/admission_inventory.py) verifies all 35 archived S host verdicts and 70 exact PE identities in tree `2acdcc0ec3c0f15dea11f99bc9c5d6d0f431de79`. All selected host sources and five of six selected VM files match HEAD by Git blob. AssemblyShadow.cpp differs. The S snapshot lacks the dnlib binary. The comparison is limited to these 17 files. No new host compilation, Unity test or native signature verdict follows.
+
+| Host scope | Archived cases | Use |
+|---|---|---|
+| Rejected layouts | L01, L02, L04–L09, L12, L13, L16, L17 | K uses L01, L02, L04, L08 and L16 on arm64. Other host rows retain their existing scope. |
+| Layout proof and other cases | L03, L14, L15 require prepublication proof. L10, L11, L18 need allocation proof. L19 adds a type. L20 is analysis only. | Separate native readiness, use and ABI checks remain. |
+| Logical methods | M01, M02, M09, M11, M15 compatible. M03, M04, M08, M10, M14 same key but incompatible. M05, M06, M07, M12 different key. M13 missing. | Host classification only. Native MethodInfo mapping, modifier and constraint coverage require separate assessment. |
+
+[Layout controls](../../../../Tools/AssemblyShadow/R03IR/layout_controls.py) use the archived targets without regeneration. For each selected pair the 2,048-byte host baseline and Player baseline differ only in the COFF timestamp and module GUID. Each actual input retains its own hash. The existing Release reporter must capture a Validate rejection before publication, native state 8, code 16, stable recovery and exact layout data. K02 cannot attribute rejection solely to field visibility. K04 expects a declaration rejection before the Node row is captured. The module row alone cannot identify the failing type.
+
+At P, 172 focused tests passed in normal and optimized Python plus 12 portable process observer checks and four storage tests. File-backed fixtures exercised retired objects, changed recipes, signed image replacement, duplicate process observations, package selection, synthetic rejection and replay. Mac fixture and lsof tests, original profile reconciliation and five new Player observations remain pending. To roll back, stop dispatching the new commands and retain the prior records and any failed evidence.
+
+**Disposition** — PI will reconcile the Mac return, then assess remaining role coverage and RC1–RC5 gaps. Neither High is closed. Preserve independent re-review before human H2, the earlier failed warm certificates, observational timing, X02 deferral, D5B/P01 restrictions and the M08A hold.
