@@ -1,6 +1,6 @@
 # M07R / R03 · Mac local handoff · 2026-12-12
 
-**[Environment migration handoff](../Handoff/R03-MIGRATION.md)** · Development paused for transfer. The four source revisions and remaining verification work are recorded here.
+**[Local Validation request](../Handoff/WEB_TO_LOCAL.md)** · Web Primary resumed from [the migration checkpoint](../Handoff/R03-MIGRATION.md). [Source a7adda91](stages/R03-H2-evidence.md#retained-method-and-inventory-validation-request) passed 121 focused tests in both Python modes. Original graph replay and eight fresh Mac Player observations are pending.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 
@@ -14,12 +14,12 @@
 
 The [independent verdict](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PARENT_DECISION_R01_INDEPENDENT_REVIEW_2026-12-11/INDEPENDENT_REVIEW.md) at `acd6c4b06b1270220df86fce868ced714674eb59` is **PassParentDecisionDesignOnly**. Keep the existing route first. The split parent remains conditional. BindingBlocked, Provider Adapter Unavailable and CLOSED_NO_LOCAL_EXECUTION still apply to the controlled path. No private evidence access, adoption or execution follows from migration.
 
-**2026-12-12 · Three roles active.** [Local validation decision and 90-cell index](stages/R03-local-validation-decision.md). IR confirmed that transport can be simplified. Direct execution has no equivalent independent observer yet. PI reconciled 59 historical launch records. IR matched generated tables in both resource images. The owner approved retirement of irrecoverable historical proof requirements. See the [storage policy](STORAGE_POLICY.md) for new tasks.
+**2026-12-12 · Prior local phase.** [Local validation decision and 90-cell index](stages/R03-local-validation-decision.md). IR confirmed that transport can be simplified. Direct execution has no equivalent independent observer yet. PI reconciled 59 historical launch records. IR matched generated tables in both resource images. The owner approved retirement of irrecoverable historical proof requirements. See the [storage policy](STORAGE_POLICY.md) for new tasks.
 
 - **IR-R03-01** — Retire the requirement to reconstruct unavailable original S compiler, link and loaded-image records. Keep the historical claim unproven. IR must review replacement provenance on a new baseline before closing the High. Do not repeat historical searches without new evidence.
 - **IR-R03-02** — Plan one coordinated Unity 2022.3.62f2 Mac arm64 batch. Bind each required build role to source, installed files, output and process. Exercise healthy controls and terminal rejection after poison through reflection, delegates and AOT with no body side effects. Map captured generic, initializer, diagnostic and recovery cases explicitly before fixing the run count. A source test alone cannot close this High. Require independent re-review.
 
-PI owns local commits on `codex/assembly-shadow-mainline`. Use the shared WORKSPACE.json for the current four full SHAs. IR reads pinned commits. LV holds exclusive workspace access for builds. Historical pinned runners still require their original remote branch. Keep them intact. No automatic push. **R03Accepted=false, H2Passed=false, ReadyForHumanReviewGate=false**. [Human gates](HUMAN_REVIEW_GATES.md) remain mandatory. X02 stays deferred.
+Web PI and Mac LV exchange committed, pushed changes on `codex/assembly-shadow-mainline`. LV holds exclusive build access and refreshes WORKSPACE.json with the actual four SHAs. PI owns routine review. Independent review remains required for critical decisions and stage closure. Preserve historical pinned runners and the [storage policy](STORAGE_POLICY.md). **R03Accepted=false, H2Passed=false, ReadyForHumanReviewGate=false**. [Human gates](HUMAN_REVIEW_GATES.md) remain mandatory. X02 stays deferred.
 
 ---
 

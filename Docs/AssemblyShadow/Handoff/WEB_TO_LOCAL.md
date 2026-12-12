@@ -1,3 +1,132 @@
+# R03 · Local Validation request · 12 December 2026
+
+**Next action** — Replay the graph comparison and run two isolated Release diagnostics on the original Mac. Use separate fresh packages, with five retained method processes and three publication processes. Both High findings remain open. This is the only current request on this page.
+
+Read [README](../README.md), this section, [progress](../Plan/PROGRESS.md), [the migration checkpoint](R03-MIGRATION.md), [scope and limits](../Plan/stages/R03-H2-evidence.md#retained-method-and-inventory-validation-request) and the [storage policy](../Plan/STORAGE_POLICY.md), in that order. Use the two-environment workflow. PI reviews routine results. Only critical changes or decisions and the required independent stage review go to IR. No D5B/P01, private evidence, X02, human approval or M08A activity.
+
+## Exact source and workspace
+
+Use the single existing sibling workspace. These are the last recorded Mac paths. Verify them on the host. If the mainline workspace moved, use its verified four existing siblings and record their actual paths and new workspace snapshot. Never edit embedded paths in the retained evidence. Do not add checkouts to recreate an old path.
+
+| GitHub | Reference Mac checkout | Branch | Source commit |
+|---|---|---|---|
+| night-outlook/hybridclr_demo | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `codex/assembly-shadow-mainline` | `a7adda91973c13b2e0de20cca7acfee74d313fdd` |
+| night-outlook/hybridclr | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | `codex/assembly-shadow-mainline` | `c3c232023724cbad565b85e9b2c3beea8ce2789a` |
+| night-outlook/hybridclr_unity | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | `codex/assembly-shadow-mainline` | `948c0e3b4f8891481301770115e8ba4945eea6de` |
+| night-outlook/il2cpp_plus | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | `codex/assembly-shadow-mainline` | `e8cf62aab9ccac7f65783c2a89cd40e0efd4cc44` |
+
+The demo checkout must be the **published handoff commit H** in the dispatch prompt. Its only parent is the tested source P in the table, tree `44397124b4440ed223d6e40562142b324b535794`. H changes only this handoff, Plan/PROGRESS.md, Plan/CURRENT_STATUS.md and Plan/stages/R03-H2-evidence.md. Use the full H SHA in WORKSPACE.json and result records. Verify the parent and delta before running. For the other repositories use the listed SHAs directly.
+
+1. Obtain exclusive workspace access. Refresh the four branch refs, verify origin, branch, clean status, expected remote heads and full history for fixture extraction. Fast-forward only. On local divergence, uncommitted work, changed remote tips or an active writer, preserve state and report it. Do not reuse old queue entries, locks or PIDs.
+2. Verify macOS arm64, Python 3.10+, Unity 2022.3.62f2 (7670c08855a9), IL2CPP, Apple Command Line Tools, `/Library/Developer/CommandLineTools/usr/bin/clang++`, SDK path and version, `/usr/bin/codesign` and `/usr/sbin/lsof`. Record actual versions and paths. Recreate the machine-local WORKSPACE.json outside Git with absolute workspaceRoot and repositories keyed by directory name, each with path, branch and sha. Export WORKSPACE as its absolute file path. Do not change the local package binding to hybridclr_unity.
+3. Run the commands from the demo root in Bash. Use one shell for the variables. Inventory usage before allocating. POOL is the canonical ordinary output pool one level above the four-repository workspace. If the ordinary pool is absent, confirm the workspace location and create only the canonical pool directory under the lock. Use fresh UUID children for outputs. Keep one build at a time and monitor space. Use the greater of the measured comparable peak and the stated estimates, including all simultaneous scratch. Enforce 64 GiB initial free, 50 GiB at peak, pool plus planned growth at most 16 GiB and stricter existing checks. Aim for 20% free. Below 15% or 100 GB reclaim eligible material first. If under pressure, stop launching phases. No automatic retry.
+
+```bash
+set -euo pipefail
+test "$(git rev-parse HEAD^)" = a7adda91973c13b2e0de20cca7acfee74d313fdd
+git diff --name-only HEAD^ HEAD
+cd Tools/AssemblyShadow/R03IR
+POOL=$(python3 -B -c 'from release_trial import POOL; print(POOL)')
+uuid_task() { python3 -B -c 'import uuid; print(uuid.uuid4())'; }
+digest() { shasum -a 256 "$1" | awk '{print $1}'; }
+budget() { python3 -B ../Maintenance/space_policy.py plan "$POOL" --peak-mib "$1" --growth-mib "$2"; }
+budget 1024 512
+python3 -B ../shadow_tools.py local-pins --workspace "$WORKSPACE" --project "$POOL/$(uuid_task)" --json
+python3 -B -m unittest test_retained_handles test_reconcile_graph test_focused_player test_publication_boundary test_supervised_build test_bee_events test_release_trial test_resource_signing test_build_capture
+```
+
+Run `python3 -B -m unittest test_release_player` separately for the two Mac-dependent checks as well. The legacy fixture test uses the original ordinary Release trial `b96d1146-b719-4320-bb8b-4114b257f89d`. If that unrelated fixture is absent record its coverage gap separately. Do not reconstruct it from another trial. Real writer settlement and live mapping are required for both matrices.
+
+## Graph replay on the original host
+
+```bash
+python3 -B reconcile_graph.py \
+  "$POOL/1578287d-954d-483f-accb-a68f35be4fb1" 20489a2430e127aa5139c400c40d6821cd8ab0d48c76ccc40237d1e9be329266 \
+  "$POOL/da2848f1-d730-46f1-83a7-ef02ad1163ad" 0fde6c53188027b9ea5db7a849c67dbe5e42bdb88e2cec2f55d98e966db81ee5
+```
+
+Expect nine pair controls, five resource patches and runtimeAcceptance false. Preserve the first discrepant control, PE reference, manifest, requested and semantic roots, closure or load order. Missing originals block this comparison only. Continue independent work where prerequisites hold.
+
+## Shared retained inputs
+
+Use the existing **focused Release ON** generation, Unity Development, diagnostics 2, R03 probe enabled. It records demo `2ed3e0416eed384ce9d3776fdf2f3bba6f6871be`, il2cpp_plus `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3`, and the two HybridCLR pins above. Only an observer host test changed in il2cpp_plus afterward. Keep original generation identities distinct from P and H. The build rechecks installation, DAG, stripped DLLs, payload, original app and signature. No Editor regeneration is needed when retained inputs are present.
+
+| Input | SHA-256 |
+|---|---|
+| trial.json | `433f38638b4876751b0ba57a7ca86a1619bc4ca8b6fdb4ac5d2ab08c38dfe121` |
+| prepared.json | `da6935039dc4402ca3ad7305b3a5c3c362870618a013dbd196733af4c54cec5c` |
+| focused.cpp | `11599267dcf3c68f056035a64657ab39b714c354a87b72bc56929292e1333a35` |
+| Bee payload | `a8d6cf1c42e90ca9026e2f675687a0af24ce9af86f7cdd136378230777b09da0` |
+| 033e0c9f-f165-434e-9c8c-c969e4f4d2eb/link.log | `d3c0d0f9c890b500e6a7b6d2ef8c3322d6185c4a59782b68f836974ca058e7de` |
+| S player-fixtures/inventory.json | `bcb4fba174fdcf1368a66357d1220b83e8bcc7ba0825431be704bafd4b57071b` |
+| Git side-effect Methods.dll | `8d0b28cbca4d889801883ad436c51c215b913f1645055590980f902f1e80fffd` |
+
+```bash
+PIN=433f38638b4876751b0ba57a7ca86a1619bc4ca8b6fdb4ac5d2ab08c38dfe121
+TRIAL=$(python3 -B - <<'PY'
+from supervised_build import POOL, PINS, TRACE, TRACE_SHA, file, require, sha
+matches = [p.parent for p in POOL.glob('*/trial.json') if p.resolve() == p
+           and sha(file(p)) == PINS['candidate-handles'][0]]
+require(len(matches) == 1 and sha(file(TRACE)) == TRACE_SHA, 'Check retained trial and trace')
+print(matches[0])
+PY
+)
+python3 -B release_trial.py --recheck --output "$TRIAL"
+```
+
+If the generation is absent after migration, record what is missing. A fresh generation is a separate build-only result. Under a new budget check use `budget 24576 6144` or the higher known requirement, including the 74 GiB admission floor. With verified toolchain, complete source inputs and sufficient capacity, run once using `python3 -B release_trial.py --workspace "$WORKSPACE" --output "$POOL/$(uuid_task)" --role candidate-release --focused --execute-build-only`. Return the new trial, prepared, focused, DAG and payload hashes and checkpoint results for PI to bind. Do not substitute a new digest in PINS, use a missing linker trace, or run Players from an unbound generation. If the trace alone is missing, report the gap to PI. Stop on any mismatch, corruption or ambiguous trial and preserve all originals for diagnosis.
+
+## One build and one matrix per role
+
+Define the function below before calling it. Run it as a standalone command with errexit enabled for each eligible role separately. Start with `validate_role candidate-handles`. Recheck space and custody, then use `validate_role candidate-boundary`. Retain the printed roots and both external digests before replay. If the build or a case fails, the dependent sequence stops. Do not repeat a failed command. A shared provenance or capacity failure blocks both roles. A role-specific failure leaves the other eligible after diagnosis and the normal checks.
+
+```bash
+validate_role() {
+    local role="$1" build run pkg matrix
+    build="$POOL/$(uuid_task)"
+    run="$POOL/$(uuid_task)"
+    printf 'role=%s build=%s run=%s\n' "$role" "$build" "$run"
+    budget 6144 1024
+    python3 -B supervised_build.py --trial "$TRIAL" --sha256 "$PIN" --role "$role" --output "$build"
+    pkg=$(digest "$build/supervised.json")
+    printf 'supervised=%s\n' "$pkg"
+    printf 'actions=%s\n' "$(digest "$build/action-index.json")"
+    budget 1024 512
+    python3 -B focused_player.py --role "$role" --control "$build" --sha256 "$pkg" --output "$run"
+    matrix=$(digest "$run/matrix.json")
+    printf 'matrix=%s\n' "$matrix"
+    python3 -B replay_focused.py "$run" "$matrix" "$build" "$pkg" "$role"
+}
+```
+
+Expect 2 PCH, 283 compilations, one link and three sign actions per package, all zero exits, 22 app files and strict deep signature verification. Check inputs before and after each action, the link map and trace, unsigned and signed images and the identity of all three live mappings for every fresh process. Report any deviation. The controlled build observes action boundaries. It cannot recover historical compiler reads or prove continuous process identity. Use the original preferences fallback only as recorded. Keep buildAccepted and runtimeAcceptance false.
+
+| Diagnostic | Expected result |
+|---|---|
+| H00-active | Active direct call returns 42 and increments stable from 0 to 1. |
+| H01-reflection | Runtime::Invoke on the saved pre-commit pointer returns 42 twice. Counter 0 → 1 → 2. |
+| H02-remapped-virtual | Resolve the saved method and use the active vtable. Slot 4 moves to 5. Keep returns 42 and increments once. |
+| H03-old-virtual | Raw old owner rejected at Object::GetVirtualMethod.owner. First failure 15, origin 3. |
+| H04-old-direct | Runtime::InvokeWithThrow on the original pointer rejected. First failure 21, origin 1. |
+| B00-positive | Committed, state 6, P6 reached. AOT canary 1 → 2. |
+| B04-interrupt | Failed, state 8, no active publication or P6. First failure 20. |
+| B05-interrupt | FailedAfterCommit, state 9, active generation 1 without P6. First failure 20. |
+
+For H00–H02 require state 6 and no denial. H03/H04 first prove the active body then require state 9, matching method addresses in the denial records, a blocked active canary and no further increment. The side-effect target is Methods MVID `597eb18e-e0e7-6f8b-7e4a-6cdaabf9d1ff`. Old and active tokens are observations of this fixture only. For B04/B05 require unchanged canary at 1 and the exact denial site. All eight cases require stable recovery across the final observation. B00/B04/B05 require agreement of both public class traversals including multiplicity at the observed generation. Replay prints 5 and 3, respectively. Native diagnostic exit 0 is expected even for controlled rejections. A missing witness is incomplete.
+
+The profiles isolate distinct questions. Use node 279 alone to probe real saved method behavior. Use nodes 276 and 279 for interruption and class visibility. Do not combine the profiles, promote a result from one to the other or select a production change. Roll back by retiring task-owned derived products after evidence checks. Original generation and production sources remain untouched.
+
+## Return evidence to Web PI
+
+- Keep the workspace snapshot, versions, commands, paths, hashes and actual generation pins. Record the graph result, task roots, generation.json, derivation.json, native-inputs.json, action-index.json, selection.json, per-action records, supervised.json, signature result, matrix.json and replay results. Keep per-case inputs, request, launch, exit, three mappings with process birth, diagnostic, raw and Player logs and both standard streams in the pool. Include action, package and matrix SHA-256 and a compact case table in Git.
+- On failure keep the first error, command and exits, compiler/linker or Player output, partial native result, first failure, recovery, side effects and affected hashes. Record any teardown or pressure issue and all skipped dependencies. Never convert absence to a pass. Only bounded local environment corrections with exact verification are in scope. Return code, contract or pin changes to PI. No production edits, weakening checks, blanket reset, extra checkout or unbounded retries.
+- After all writers exit and originals are verified, retire only regenerable task-owned intermediates such as the fresh object/PCH tree. Recheck the compact replay with the recorded digests while the signed package is retained. Keep protected originals and the smallest failing reproducer. Rotate successful builds and logs under [STORAGE_POLICY.md](../Plan/STORAGE_POLICY.md). Record initial, peak and final space, retained sizes and retirement triggers, recheck the pool and release the lock. Block further large work on unresolved growth or cleanup.
+- Prepend the factual result to [LOCAL_VALIDATION.md](LOCAL_VALIDATION.md) and any material return to [RETURN_TO_WEB.md](RETURN_TO_WEB.md). Preserve older records. Stage only those compact changes, run `git diff --cached --check` and `python3 -B Tools/AssemblyShadow/Maintenance/space_policy.py staged` from the demo root. Commit and push the scoped result to the same mainline branch after verifying H is still the remote head. Verify all four remote heads and return the exact SHAs. No force push, generated products or other branch updates.
+
+---
+
+## Historical Web handoffs
+
 > **[Progress dashboard](../Plan/PROGRESS.md)** · [Detailed status](../Plan/CURRENT_STATUS.md). Earlier Web handoffs below are historical.
 
 # G2 preparation · Critical decision on the supervisor’s parent

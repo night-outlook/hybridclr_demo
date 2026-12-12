@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[Environment migration handoff](../Handoff/R03-MIGRATION.md)** · Development paused for transfer. The four source revisions and remaining verification work are recorded here.
+**[Local Validation request](../Handoff/WEB_TO_LOCAL.md)** · Web Primary resumed from [the migration checkpoint](../Handoff/R03-MIGRATION.md). [Source a7adda91](stages/R03-H2-evidence.md#retained-method-and-inventory-validation-request) passed 121 focused tests in both Python modes. Original graph replay and eight fresh Mac Player observations are pending.
 
 **12 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · Resume from the migration checkpoint. Strengthen graph and visibility checks and exercise old method handles.
+**Next** · Mac LV replays nine graph controls and five resource patches, then builds the retained-method and boundary packages separately. Web PI checks the returned action records, five handle cases and three class inventories. No critical design decision is pending.
 
 ## What blocks H2
 
@@ -25,8 +25,8 @@
 
 ## Next checkpoints
 
-1. **PI + IR** bind compiler, linker and signing inputs to individual actions. **LV** rechecks the [space budget](STORAGE_POLICY.md) under lock for future builds.
-2. **PI + IR** review the replacement matrix, current host regressions and remaining resource and method coverage.
+1. **LV** rechecks the [space budget](STORAGE_POLICY.md) under lock before each build. **PI** reconciles compiler, linker, signing and live process observations by role.
+2. **PI** reviews routine results and prepares missing constructed generic, interface, stale delegate, stack and remaining runtime controls. Escalate critical changes and decisions to IR.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
 ## Evidence so far
