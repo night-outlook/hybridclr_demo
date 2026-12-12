@@ -29,6 +29,8 @@ class InstallationTests(TestCase):
         points = ['Configure(config);', '"beforeInstall"', 'PinnedSourceInstaller.Install();',
                   '"installed"', 'File.Copy(config.overlayPath', 'GenerateAll();', '"generated"',
                   'BuildPipeline.BuildPlayer(']
+        for marker in ('-DHYBRIDCLR_R03_RUNTIME_PROBE=1 -MD', 'Read(message, "CmdLine")', 'Read(node, "NodeIndex")'):
+            self.assertIn(marker, builder.read_text())
         positions = [builder.read_text().index(s) for s in points]
         self.assertEqual(positions, sorted(positions))
         self.assertEqual(read(self.config)['sourceManifestSha256'], sha(manifest))

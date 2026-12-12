@@ -11,6 +11,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE.parent / 'R03')]
 import shadow_tools as sources
+import bee_events
 import h1_compiler_actions as compiler
 from link_materials import archive_members, link_inputs, map_members
 from batch_contract import loads, require, sha
@@ -66,6 +67,8 @@ class Capture:
         self.previous = None
         self.maps = set()
         self.barriers = []
+        self.bee_outputs = None
+        self.action_inputs = {}
 
     def record(self, event, **fields):
         self.sequence += 1
@@ -130,6 +133,12 @@ class Capture:
         def stable(items):
             return {k: v for k, v in items.items() if k not in GENERATED}
         require(GENERATED <= self.generated_files.keys() and stable(expected) == stable(self.generated_files), 'Unexpected native mutation')
+        if self.instrumented:
+            self.bee_before = bee_events.snapshot(self.project)
+            self.old_deps = {str(p) for p in (self.project / 'Library/Bee').rglob('*.d')}
+            require(not (self.build / 'bee-result-observation.json').exists() and
+                    not (self.build / 'build-receipt.json').exists(), 'Stale Bee receipt')
+            self.record('beeBefore', files=self.bee_before, existingDependencies=sorted(self.old_deps))
         self.state = 'building'
 
     @checkpoint
@@ -153,10 +162,10 @@ class Capture:
         require(not self.instrumented or self.barriers == ['beforeInstall', 'installed', 'generated'],
                 'Missing Editor checkpoints')
         require(not self.verified and (self.bundle is None or kind == 'verify'), 'Bundle already sealed')
-        require(kind in ('compile', 'link', 'strip', 'sign', 'archive', 'copy', 'bundle', 'verify'), 'Unsupported action or launch')
+        require(kind in ('compile', 'pch', 'link', 'strip', 'sign', 'archive', 'copy', 'bundle', 'verify'), 'Unsupported action or launch')
         cwd = canonical_path(cwd, directory=True)
         tool = file(argv[0])
-        allowed = {'compile': ('clang', 'clang++'), 'link': ('clang', 'clang++', 'ld'),
+        allowed = {'pch': ('clang', 'clang++'), 'compile': ('clang', 'clang++'), 'link': ('clang', 'clang++', 'ld'),
                    'strip': ('strip',), 'sign': ('codesign',), 'archive': ('ar', 'libtool'),
                    'copy': ('cp',), 'bundle': ('codesign',), 'verify': ('codesign',)}
         require(tool.name in allowed[kind], 'Unexpected tool')
@@ -230,7 +239,7 @@ class Capture:
                         'Missing strict verification or changed bundle')
             detail['before'] = before
             self.record('bundleBefore', token=token, files=before)
-        elif kind in ('compile', 'link'):
+        elif kind in ('compile', 'pch', 'link'):
             sdk = file(sdk_settings)
             flag = '-syslibroot' if tool.name == 'ld' else '-isysroot'
             require(sdk.parent == path(compiler.option(args, flag)) and
@@ -240,16 +249,23 @@ class Capture:
             require(output not in self.outputs and output.resolve() == output and not output.exists() and
                     (output.is_relative_to(self.project) or output.is_relative_to(self.app)),
                     'Stale or foreign output')
-            if kind == 'compile':
-                source = file(path(compiler.option(args, '-c')))
-                require(source.is_relative_to(self.project) and output.suffix == '.o',
+            detail['expanded'] = [str(tool), *args]
+            if kind in ('compile', 'pch'):
+                parsed = bee_events.pch.parse_action(detail['expanded'], cwd, kind == 'pch')
+                source = file(parsed['source'])
+                require('-c' in args and source.is_relative_to(self.project) and
+                        output.suffix == ('.pch' if kind == 'pch' else '.o'),
                         'Foreign compile input or invalid object')
                 if source.is_relative_to(self.native):
-                    macros = compiler.definitions(args)
+                    macros = compiler.definitions(parsed['flags'])
                     expected = {'HYBRIDCLR_ENABLE_ASSEMBLY_SHADOW': str(int(self.config['featureEnabled'])),
                                 'HYBRIDCLR_ASSEMBLY_SHADOW_DIAGNOSTICS_LEVEL': str(self.config['diagnosticsLevel']),
                                 'HYBRIDCLR_R03_RUNTIME_PROBE': '1'}
                     require(expected.items() <= macros.items(), 'Wrong R03 compile definitions')
+                if parsed['pch']:
+                    producer = file(parsed['pch'])
+                    require(self.outputs.get(producer) == ('pch', sha(producer)), 'Missing observed PCH')
+                    inputs[str(producer)] = sha(producer)
                 for item in (source, *headers):
                     p = file(path(item))
                     inputs[str(p)] = sha(p)
@@ -329,10 +345,24 @@ class Capture:
             self.archives[output] = archive_members(output, detail['objects'])
             self.record('archive', token=token, members=self.archives[output])
         elif 'link_map' in detail:
-            selected = map_members(output=output, **detail)
+            selected = map_members(output=output, **{k: detail[k] for k in ('link_map', 'archives', 'objects', 'path')})
             self.record('selection', token=token, mapSha256=sha(detail['link_map']), members=selected)
+        if 'expanded' in detail:
+            self.action_inputs[output] = (detail['expanded'], inputs)
         self.outputs[output] = (kind, digest)
         self.record('output', token=token, path=str(output), sha256=digest)
+
+    @checkpoint
+    def collect_bee(self):
+        require(self.state == 'building' and self.instrumented and self.bee_outputs is None and
+                self.barriers == ['beforeInstall', 'installed', 'generated'], 'Unexpected Bee collection')
+        path = self.build / 'build-receipt.json'
+        receipt = read(path)
+        require(receipt['projectPath'] == str(self.project) and receipt['sourceManifestSha256'] ==
+                self.config['sourceManifestSha256'], 'Wrong Bee build receipt')
+        self.bee_receipt = sha(path)
+        self.bee_outputs = bee_events.collect(self, receipt)
+        require(sha(path) == self.bee_receipt, 'Bee receipt changed')
 
     @checkpoint
     def finish(self, main, game):
@@ -349,6 +379,12 @@ class Capture:
                         'diagnosticsLevel', 'sourceManifestSha256', 'outputPath')), 'Build mismatch')
         if self.instrumented:
             require(self.bundle is not None, 'Packaged application observation required')
+            if self.bee_outputs is None:
+                self.collect_bee()
+            require(sha(self.build / 'build-receipt.json') == self.bee_receipt, 'Bee receipt changed')
+            require(self.action_inputs.keys() == self.bee_outputs.keys(), 'Independent action coverage differs')
+            for path, (action, digest) in self.bee_outputs.items():
+                require(self.outputs.get(path) == (action, digest), 'Uncorroborated Bee output: ' + str(path))
         if self.bundle is not None:
             require(self.verified and inventory(self.app) == self.bundle, 'Unverified or replaced bundle')
             require({k: v['sha256'] for k, v in inventory_entries(receipt['playerFiles']).items()} ==
@@ -369,9 +405,12 @@ class Capture:
             entry = read(path)
             require(entry['binding'] == self.binding and entry['previousSha256'] == previous,
                     'Observation chain changed')
-            if entry['event'] == 'inputs':
+            if entry['event'] in ('inputs', 'beeAction'):
                 for digest in entry['responses'].values():
                     require(sha(file(self.directory / digest)) == digest, 'Response store changed')
+            for key in ('depSha256', 'logSha256'):
+                if key in entry:
+                    require(sha(file(self.directory / entry[key])) == entry[key], 'Bee material changed')
             previous = sha(path)
         require(previous == self.previous, 'Observation tail changed')
         self.record('closed', installedAfter=after, bundleVerified=self.verified, images={str(p): sha(p) for p in (main, game)},

@@ -27,6 +27,22 @@ def instrument(project, config):
     def barrier(phase):
         return f'                R03Checkpoint.Wait(configPath, typeof(PinnedSourceInstaller), "{phase}");'
     text = text.replace(install, '\n'.join([barrier(PHASES[0]), install, barrier(PHASES[1])]))
+    # The installed Bee.BinLog NodeFinishedMessage carries the command and node
+    # index. Extend only the staged editor copy, preserving old evidence schemas.
+    edits = [
+        ('-DHYBRIDCLR_R03_RUNTIME_PROBE=1', '-DHYBRIDCLR_R03_RUNTIME_PROBE=1 -MD'),
+        ('public string annotation, outputFile, outputDirectory, output; public int exitCode;',
+         'public string annotation, outputFile, outputDirectory, output, commandLine; public int exitCode, nodeIndex;'),
+        ('bytes += output == null ? 0 : output.Length;',
+         'string command = Read(message, "CmdLine") as string;\n'
+         '                    bytes += (output == null ? 0 : output.Length) + (command == null ? 0 : command.Length);'),
+        ('output = output, exitCode = (int)code });',
+         'commandLine = command, nodeIndex = (int)Read(node, "NodeIndex"),\n'
+         '                        output = output, exitCode = (int)code });'),
+    ]
+    for previous, replacement in edits:
+        require(text.count(previous) == 1, 'Unexpected Bee observation source')
+        text = text.replace(previous, replacement)
     build.write_text(text.replace(ready, barrier(PHASES[2]) + '\n' + ready))
     shutil.copyfile(source, helper)
     rows = [r for r in inputs['files'] if r['path'] == 'Assets/Editor/R03Build.cs']
@@ -81,3 +97,43 @@ def serve(capture, snapshot, timeout=600):
         if capture.state not in ('failed', 'closed'):
             capture.stop(str(exc))
         raise
+
+
+def observe_build(capture, snapshot, timeout=7200):
+    """Passive LV entry. Never starts Editor or schedules a Player."""
+    serve(capture, snapshot)
+    deadline = time.monotonic() + timeout
+    receipt = capture.build / 'build-receipt.json'
+    while time.monotonic() < deadline:
+        if receipt.is_file():
+            try:
+                # Unity writes JSON directly into a CreateNew stream in finally.
+                # Wait for the terminal newline before taking the single snapshot.
+                with file(receipt).open('rb') as stream:
+                    if stream.seek(0, 2):
+                        stream.seek(-1, 2)
+                        if stream.read() == b'\n':
+                            break
+            except PermissionError:
+                pass  # producer still holds FileShare.None
+        time.sleep(.1)
+    else:
+        capture.stop('Timed out waiting for the build receipt')
+    capture.collect_bee()
+    return capture
+
+
+if __name__ == '__main__':
+    import argparse
+    from build_capture import Capture
+
+    parser = argparse.ArgumentParser(description=observe_build.__doc__)
+    parser.add_argument('--workspace', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--role', required=True)
+    parser.add_argument('--prepared-sha256', required=True)
+    args = parser.parse_args()
+    observer = Capture(args.output, args.role, args.prepared_sha256)
+    observe_build(observer, args.workspace)
+    print(json.dumps(dict(kind='BeePostBuildObservation', actions=len(observer.bee_outputs),
+                          journalTail=observer.previous, buildAccepted=False, runtimeAcceptance=False)))
