@@ -9,6 +9,7 @@ import shadow_tools as sources
 from run_terminal_local import Batch, original_s_fixtures, prepare_ir
 from batch_contract import loads, require, sha
 from batch_evidence import write
+from install_checkpoints import instrument
 
 ROLES = {'candidate-release': ('Release', True), 'candidate-debug': ('Debug', True),
          'candidate-off': ('Release', False)}
@@ -44,6 +45,7 @@ def stage(snapshot, root, name):
     fixtures = original_s_fixtures(batch)
     prepared = prepare_ir(batch, role)
     config = Path(prepared['configuration'])
+    instrument(project, config)
     actual = loads(config.read_text())
     require(loads((project / sources.PINS).read_text()) == pins and
             sources.local_pins(snapshot, project) == pins, 'Staged source identity changed')

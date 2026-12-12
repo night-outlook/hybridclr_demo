@@ -12,6 +12,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE.parent / 'R03')]
 import shadow_tools as sources
 import h1_compiler_actions as compiler
+from link_materials import archive_members, link_inputs, map_members
 from batch_contract import loads, require, sha
 from batch_evidence import write
 from build_provenance import (canonical_path, inventory_entries, verify_installation,
@@ -59,7 +60,12 @@ class Capture:
         self.sequence = 0
         self.pending = {}
         self.outputs = {}
+        self.archives = {}
+        self.bundle = None
+        self.verified = False
         self.previous = None
+        self.maps = set()
+        self.barriers = []
 
     def record(self, event, **fields):
         self.sequence += 1
@@ -77,6 +83,8 @@ class Capture:
         row = read(prepared)
         require(row['kind'] == 'R03BuildInputs' and row['role']['id'] == self.binding['role'],
                 'Wrong prepared role')
+        self.instrumented = 'Assets/Editor/R03Checkpoint.cs' in row['projectFiles']
+        self.config_sha = row['configSha256']
         self.config = read(self.build / 'config.json')
         role = self.binding['role']
         feature = role != 'candidate-off'
@@ -129,23 +137,36 @@ class Capture:
         raise RuntimeError('Observation stopped: ' + reason)
 
     @checkpoint
+    def prebuilt_launcher(self, source, expected_sha):
+        source = file(source)
+        require(self.state == 'building' and not source.is_relative_to(self.root)
+                and source not in self.outputs and sha(source) == expected_sha, 'Unknown launcher')
+        self.outputs[source] = ('prebuilt', expected_sha)
+        self.record('prebuilt', path=str(source), sha256=expected_sha)
+
+    @checkpoint
     def begin(self, kind, cwd, argv, *, responses=(), headers=(), sdk_settings=None):
-        """Direct actions only. Record the original arguments even on capture failure."""
+        """Record the original arguments even on capture failure."""
         require(self.state == 'building', 'Unexpected action')
         self.record('command', action=kind, cwd=str(cwd), argv=argv)
         token = self.sequence
-        require(kind in ('compile', 'link', 'strip', 'sign'), 'Unsupported action or launch')
+        require(not self.instrumented or self.barriers == ['beforeInstall', 'installed', 'generated'],
+                'Missing Editor checkpoints')
+        require(not self.verified and (self.bundle is None or kind == 'verify'), 'Bundle already sealed')
+        require(kind in ('compile', 'link', 'strip', 'sign', 'archive', 'copy', 'bundle', 'verify'), 'Unsupported action or launch')
         cwd = canonical_path(cwd, directory=True)
         tool = file(argv[0])
         allowed = {'compile': ('clang', 'clang++'), 'link': ('clang', 'clang++', 'ld'),
-                   'strip': ('strip',), 'sign': ('codesign',)}
+                   'strip': ('strip',), 'sign': ('codesign',), 'archive': ('ar', 'libtool'),
+                   'copy': ('cp',), 'bundle': ('codesign',), 'verify': ('codesign',)}
         require(tool.name in allowed[kind], 'Unexpected tool')
         def path(value):
             return Path(compiler.resolve(cwd, str(value)))
         blobs = {}
         retained = {}
         total = 0
-        for item in responses:
+        def retain(item):
+            nonlocal total
             source = file(path(item))
             require(source.is_relative_to(self.project) and
                     source.stat().st_size <= compiler.MAX_RESPONSE_BYTES, 'Invalid response')
@@ -160,11 +181,56 @@ class Capture:
                     stream.write(data)
             require(sha(file(dest)) == digest, 'Corrupt response store')
             retained[str(source)] = digest
-            blobs[str(source)] = data
+            return data
+        for item in responses:
+            blobs[str(path(item))] = retain(item)
         args, used = compiler.expand(argv[1:], cwd, blobs)
         require(used == set(blobs), 'Unused response')
         inputs = {str(tool): sha(tool), **retained}
-        if kind in ('compile', 'link'):
+        detail = {}
+        if kind == 'archive':
+            if tool.name == 'ar':
+                require(len(args) >= 3 and args[0].lstrip('-') in ('rcs', 'rc', 'crs'), 'Unsupported ar mode')
+                output, names = path(args[1]), args[2:]
+            else:
+                require(len(args) >= 4 and args[:2] == ['-static', '-o'], 'Unsupported libtool mode')
+                output, names = path(args[2]), args[3:]
+            require(output.is_relative_to(self.project) and output.suffix == '.a' and
+                    output.resolve() == output and not output.exists() and output not in self.outputs,
+                    'Stale or foreign archive')
+            objects = [file(path(n)) for n in names]
+            for obj in objects:
+                inputs[str(obj)] = sha(obj)
+                require(self.outputs.get(obj) == ('compile', inputs[str(obj)]), 'Unobserved archive object')
+            detail['objects'] = objects
+        elif kind == 'copy':
+            require(len(args) == 2, 'Expected a single file copy')
+            source, output = file(path(args[0])), path(args[1])
+            inputs[str(source)] = sha(source)
+            if self.outputs.get(source, (None,))[0] == 'prebuilt':
+                require(output.parent == self.app / 'Contents/MacOS', 'Launcher must be the main executable')
+            require(self.outputs.get(source) in [(k, inputs[str(source)]) for k in ('link', 'strip', 'prebuilt')]
+                    and output.is_relative_to(self.app) and output.resolve() == output
+                    and not output.exists() and output not in self.outputs, 'Unbound packaging copy')
+            detail['source'] = source
+        elif kind in ('bundle', 'verify'):
+            output = path(args[-1])
+            require(output == self.app and not self.pending, 'Wrong bundle or pending actions')
+            before = inventory(output)
+            if kind == 'bundle':
+                require('--sign' in args or '-s' in args, 'Missing bundle signing')
+                main = [p for p in (output / 'Contents/MacOS').iterdir() if p.is_file()]
+                games = [output / n for n in before if Path(n).name == 'GameAssembly.dylib']
+                require(len(main) == len(games) == 1 and self.outputs.get(games[0]) == ('sign', sha(games[0]))
+                        and self.outputs.get(main[0]) in [(k, sha(main[0])) for k in ('link', 'strip', 'copy', 'sign')],
+                        'Unbound bundle executable')
+                detail['main'] = main[0]
+            else:
+                require(self.bundle == before and set(args[:-1]) == {'--verify', '--deep', '--strict'},
+                        'Missing strict verification or changed bundle')
+            detail['before'] = before
+            self.record('bundleBefore', token=token, files=before)
+        elif kind in ('compile', 'link'):
             sdk = file(sdk_settings)
             flag = '-syslibroot' if tool.name == 'ld' else '-isysroot'
             require(sdk.parent == path(compiler.option(args, flag)) and
@@ -191,28 +257,42 @@ class Capture:
                         require(self.generated_files.get(str(p.relative_to(self.native))) == inputs[str(p)],
                                 'Changed generated input')
             else:
-                # Keep the supported link grammar deliberately small. Every positional
-                # input must join to an observed compiler output in this journal.
                 link_args = list(args)
                 for option in (flag, '-o'):
                     pos = link_args.index(option)
                     del link_args[pos:pos + 2]
-                require(all(a.endswith('.o') or a in ('-dylib', '-dynamiclib', '-pie')
-                            for a in link_args), 'Indirect link inputs require separate evidence')
-                objects = [file(path(a)) for a in link_args if a.endswith('.o')]
-                require(objects and '-c' not in args, 'Missing direct link inputs')
-                for obj in objects:
-                    inputs[str(obj)] = sha(obj)
-                    require(self.outputs.get(obj) == ('compile', inputs[str(obj)]), 'Unobserved object')
+                materials, link_map = link_inputs(link_args, path, retain)
+                inputs.update(retained)
+                archives, objects = {}, []
+                for obj in materials:
+                    if obj.suffix == '.a':
+                        require(obj in self.archives, 'Indirect link inputs require an observed archive')
+                        archives[obj] = self.archives[obj]
+                    else:
+                        objects.append(obj)
+                for obj in materials:
+                    inputs[str(obj)] = sha(file(obj))
+                    producer = 'archive' if obj in archives else 'compile'
+                    require(self.outputs.get(obj) == (producer, inputs[str(obj)]), 'Unobserved object')
+                require(not archives or link_map, 'Archive selection needs a link map')
+                if link_map:
+                    require(link_map.is_relative_to(self.project) and link_map.resolve() == link_map and
+                            link_map not in self.maps and link_map not in self.outputs and
+                            all(item[1] != link_map for item in self.pending.values()) and
+                            not link_map.exists() and link_map != output, 'Stale or foreign link map')
+                    self.maps.add(link_map)
+                    detail.update(link_map=link_map, archives=archives, objects=objects, path=path)
         else:
             output = file(path(args[-1]))
             digest = sha(output)
-            require(self.outputs.get(output) in [('link', digest), ('strip', digest)],
+            require(self.outputs.get(output) in [('link', digest), ('strip', digest), ('copy', digest)],
                     'Missing image predecessor')
             if kind == 'sign':
                 require('--sign' in args or '-s' in args, 'Missing signing operation')
+        require(output not in self.maps, 'Reserved link map path')
+        require(all(item[0] not in ('bundle', 'verify') for item in self.pending.values()), 'Bundle busy')
         require(all(item[1] != output for item in self.pending.values()), 'Concurrent output collision')
-        self.pending[token] = (kind, output, inputs)
+        self.pending[token] = (kind, output, inputs, detail)
         self.record('inputs', token=token, expanded=args, inputs=inputs, responses=retained,
                     output=str(output),
                     predecessor=self.outputs.get(output))
@@ -221,11 +301,36 @@ class Capture:
     @checkpoint
     def end(self, token, exit_code):
         require(self.state == 'building' and token in self.pending, 'Unknown completion')
-        kind, output, inputs = self.pending.pop(token)
+        kind, output, inputs, detail = self.pending.pop(token)
         self.record('exit', token=token, exitCode=exit_code)
         require(type(exit_code) is int and exit_code == 0, 'Action failed')
         require(all(sha(file(p)) == digest for p, digest in inputs.items()), 'Input changed during action')
+        if kind in ('bundle', 'verify'):
+            after = inventory(output)
+            if kind == 'bundle':
+                main = detail['main']
+                rel = str(main.relative_to(output))
+                def stable(files):
+                    return {k: v for k, v in files.items()
+                            if k != rel and not k.startswith('Contents/_CodeSignature/')}
+                require(stable(after) == stable(detail['before']) and rel in after and
+                        'Contents/_CodeSignature/CodeResources' in after, 'Unexpected bundle mutation')
+                self.outputs[main] = ('sign', after[rel])
+                self.bundle = after
+            else:
+                require(self.bundle == after, 'Verification mutated bundle')
+                self.verified = True
+            self.record('bundleAfter', token=token, files=after)
+            return
         digest = sha(file(output))
+        if kind == 'copy':
+            require(digest == inputs[str(detail['source'])], 'Copy bytes differ')
+        elif kind == 'archive':
+            self.archives[output] = archive_members(output, detail['objects'])
+            self.record('archive', token=token, members=self.archives[output])
+        elif 'link_map' in detail:
+            selected = map_members(output=output, **detail)
+            self.record('selection', token=token, mapSha256=sha(detail['link_map']), members=selected)
         self.outputs[output] = (kind, digest)
         self.record('output', token=token, path=str(output), sha256=digest)
 
@@ -242,6 +347,12 @@ class Capture:
                 receipt['architecture'] == 'arm64' and receipt['testOverlaySha256'] == self.config['overlaySha256']
                 and all(receipt[k] == self.config[k] for k in ('featureEnabled', 'cppConfiguration',
                         'diagnosticsLevel', 'sourceManifestSha256', 'outputPath')), 'Build mismatch')
+        if self.instrumented:
+            require(self.bundle is not None, 'Packaged application observation required')
+        if self.bundle is not None:
+            require(self.verified and inventory(self.app) == self.bundle, 'Unverified or replaced bundle')
+            require({k: v['sha256'] for k, v in inventory_entries(receipt['playerFiles']).items()} ==
+                    self.bundle, 'Builder and packaged application differ')
         verify_installation(receipt, self.project, self.root, self.repos)
         after = inventory(self.native)
         for field, observed in [('installedBefore', self.before), ('installedAfter', after)]:
@@ -263,6 +374,6 @@ class Capture:
                     require(sha(file(self.directory / digest)) == digest, 'Response store changed')
             previous = sha(path)
         require(previous == self.previous, 'Observation tail changed')
-        self.record('closed', installedAfter=after, images={str(p): sha(p) for p in (main, game)},
+        self.record('closed', installedAfter=after, bundleVerified=self.verified, images={str(p): sha(p) for p in (main, game)},
                     buildReceiptSha256=sha(self.build / 'build-receipt.json'), buildAccepted=False)
         self.state = 'closed'

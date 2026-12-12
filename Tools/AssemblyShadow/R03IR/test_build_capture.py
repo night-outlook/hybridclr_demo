@@ -232,3 +232,112 @@ class CaptureTests(unittest.TestCase):
         self.compile()
         with self.assertRaisesRegex(ContractError, 'Unfinished'):
             self.capture.finish(self.main, self.game)
+
+    def archive(self, corrupt=False):
+        self.ready()
+        token = self.compile()
+        put(self.obj, 'object')
+        self.capture.end(token, 0)
+        self.lib = self.project / 'native.a'
+        put(self.root / 'ar', 'ar')
+        token = self.capture.begin('archive', self.project,
+            [str(self.root / 'ar'), 'rcs', str(self.lib), str(self.obj)])
+        data = b'core.o\0\0' + (b'broken' if corrupt else self.obj.read_bytes())
+        self.lib.write_bytes(b'!<arch>\n' + b'#1/8'.ljust(48) + str(len(data)).encode().ljust(10)
+                             + b'`\n' + data)
+        self.capture.end(token, 0)
+
+    def indirect(self, member='core.o', mutate=False):
+        self.archive()
+        listing = self.project / 'link list.txt'
+        put(listing, str(self.lib) + '\n')
+        link_map = self.project / 'link.map'
+        self.linked = self.project / 'linked.dylib'
+        token = self.capture.begin('link', self.project, [str(self.root / 'clang'),
+            '-isysroot', str(self.root), '-Wl,-filelist,' + str(listing), '-Xlinker', '-map',
+            '-Xlinker', str(link_map), '-o', str(self.linked)], sdk_settings=self.sdk)
+        if mutate:
+            put(listing, 'different.a')
+        put(self.linked, 'linked')
+        put(link_map, f'# Path: {self.linked}\n# Arch: arm64\n# Object files:\n'
+            f'[  0] linker synthesized\n[  1] {self.lib}[2]({member})\n# Sections:\n')
+        self.capture.end(token, 0)
+
+    def package(self, tamper=False):
+        self.indirect()
+        put(self.root / 'cp', 'cp')
+        launcher = self.root.parent / 'UnityPlayer'
+        put(launcher, 'pinned launcher')
+        self.capture.prebuilt_launcher(launcher, sha(launcher))
+        for src, dst in [(launcher, self.main), (self.linked, self.game)]:
+            token = self.capture.begin('copy', self.project, [str(self.root / 'cp'), str(src), str(dst)])
+            put(dst, src.read_text())
+            self.capture.end(token, 0)
+        signer = str(self.root / 'codesign')
+        token = self.capture.begin('sign', self.project, [signer, '--sign', '-', str(self.game)])
+        put(self.game, 'signed')
+        self.capture.end(token, 0)
+        token = self.capture.begin('bundle', self.project, [signer, '--sign', '-', str(self.app)])
+        put(self.main, 'signed launcher')
+        put(self.app / 'Contents/_CodeSignature/CodeResources', 'signed resources')
+        if tamper:
+            put(self.game, 'changed')
+        self.capture.end(token, 0)
+        self.case.receipt.update(self.config, result='Passed', errors=0, architecture='arm64',
+                                 installedAfter=inventory(self.native), playerFiles=inventory(self.app))
+        put(self.capture.build / 'build-receipt.json', self.case.receipt)
+
+    def verify_bundle(self):
+        token = self.capture.begin('verify', self.project,
+            [str(self.root / 'codesign'), '--verify', '--deep', '--strict', str(self.app)])
+        self.capture.end(token, 0)
+
+    def test_packaged_archive_chain(self):
+        self.package()
+        self.verify_bundle()
+        self.capture.finish(self.main, self.game)
+        rows = [bc.read(p) for p in sorted(self.capture.directory.glob('*.json'))]
+        selected, = [row['members'] for row in rows if row['event'] == 'selection']
+        self.assertEqual(selected[0]['sha256'], sha(self.obj))
+        self.assertTrue(rows[-1]['bundleVerified'])
+        self.assertFalse(rows[-1]['buildAccepted'])
+
+    def test_archive_corruption(self):
+        with self.assertRaisesRegex(ContractError, 'member bytes'):
+            self.archive(corrupt=True)
+
+    def test_archive_without_map(self):
+        self.archive()
+        with self.assertRaisesRegex(ContractError, 'link map'):
+            self.link(self.lib, self.game)
+
+    def test_unrecognized_map_member(self):
+        with self.assertRaisesRegex(ContractError, 'Unknown linked member'):
+            self.indirect('stale.o')
+
+    def test_rewritten_file_list(self):
+        with self.assertRaisesRegex(ContractError, 'Input changed'):
+            self.indirect(mutate=True)
+
+    def test_bundle_nested_mutation(self):
+        with self.assertRaisesRegex(ContractError, 'bundle mutation'):
+            self.package(tamper=True)
+
+    def test_missing_bundle_verify(self):
+        self.package()
+        with self.assertRaisesRegex(ContractError, 'Unverified'):
+            self.capture.finish(self.main, self.game)
+
+    def test_replaced_resource(self):
+        self.package()
+        self.verify_bundle()
+        put(self.app / 'Contents/_CodeSignature/CodeResources', 'different')
+        with self.assertRaisesRegex(ContractError, 'replaced bundle'):
+            self.capture.finish(self.main, self.game)
+
+    def test_reject_wrong_launcher(self):
+        self.ready()
+        launcher = self.root.parent / 'UnityPlayer'
+        put(launcher, 'wrong launcher')
+        with self.assertRaisesRegex(ContractError, 'Unknown launcher'):
+            self.capture.prebuilt_launcher(launcher, '0'*64)
