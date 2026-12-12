@@ -21,3 +21,14 @@ class MatrixTests(unittest.TestCase):
         for edges, order in [({(c,p)}, [p]), ({(c,p)}, [c,p]), ({(c,p),(p,c)}, [p,c])]:
             with self.assertRaises(ContractError):
                 validate_graph({p}, edges, order)
+
+    def test_historical_edge_is_safety_only(self):
+        p = 'AssemblyA.Implementation.Extensibility'
+        c = 'AssemblyA.Implementation.Internal'
+        self.assertEqual(validate_graph({p}, set(), [c,p], {(c,p)}), [p,c])
+        self.assertEqual(validate_graph({p}, {(p,c)}, [c,p], {(c,p)}), [p,c])
+
+    def test_partial_native_tail(self):
+        from focused_tail import project_tail
+        with self.assertRaises(ContractError):
+            project_tail(dict(kind='R03FocusedNativeTailV1', pid=3, prior=dict(pid=4)), {}, 3)
