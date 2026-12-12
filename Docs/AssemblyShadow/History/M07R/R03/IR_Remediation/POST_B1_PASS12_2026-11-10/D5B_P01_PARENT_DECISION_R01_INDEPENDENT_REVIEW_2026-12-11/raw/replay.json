@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-PARENT-DECISION-R01",
+  "date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "repository": "night-outlook/hybridclr_demo",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "baseCommit": "ddc45967f979e5e2e7b5014d8f0aeb67188d059f",
+  "baseTree": "f22f4b833bad5778082cfe8230046660509a1382",
+  "sourceCommit": "c244edb68477973bba2ba07bfebb0750cc7f5591",
+  "sourceTree": "db1cab9399179d0894da0242b7fb1df999bd8474",
+  "evidenceCommit": "ae4d3317fa81dd6e3be0194c1453af491437f811",
+  "evidenceTree": "d019896b877069a17f67fda6c51e6a308a62f80f",
+  "reviewedDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PARENT_DECISION_R01_2026-12-11",
+  "platform": "Linux x86_64",
+  "python": "3.12.16",
+  "sourceInputs": 4,
+  "inputManifest": {
+    "bytes": 14808,
+    "sha256": "e2fb827c5f7bf8cb9a4bd2fa30c34ee84d58afd625274fed16802f53662cca78",
+    "gitBlob": "461320b9c848fad5a4977906199eecf942699cde"
+  },
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PARENT_DECISION_R01_2026-12-11/checks/check_closeout.py"
+      ],
+      "timeoutSeconds": 30,
+      "exit": 0,
+      "stdout": {
+        "bytes": 1313,
+        "sha256": "e6bad33ebb868d45c9e4aa0cb7764b6f70f12d99181547f2bab29840afd3d0ae",
+        "gitBlob": "a5add19fb14a2b88a8e138c44e75f1b59def40aa"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stdoutFile": "CLOSEOUT.json"
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PARENT_DECISION_R01_2026-12-11/checks/check_closeout.py",
+        "matrix"
+      ],
+      "timeoutSeconds": 30,
+      "exit": 0,
+      "stdout": {
+        "bytes": 281430,
+        "sha256": "1ff2b44169b2e4bf25ee8da86e2ea01faa83436802df5fd8d36ea213064d4b3f",
+        "gitBlob": "4014d8fbe04885f6fc59a7b16f104a6163a518a8"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stdoutFile": "MATRIX.tsv"
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PARENT_DECISION_R01_2026-12-11/checks/check_closeout.py"
+      ],
+      "timeoutSeconds": 30,
+      "exit": 0,
+      "stdout": {
+        "bytes": 1313,
+        "sha256": "e6bad33ebb868d45c9e4aa0cb7764b6f70f12d99181547f2bab29840afd3d0ae",
+        "gitBlob": "a5add19fb14a2b88a8e138c44e75f1b59def40aa"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stdoutFile": "CLOSEOUT.json"
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PARENT_DECISION_R01_2026-12-11/checks/check_closeout.py",
+        "matrix"
+      ],
+      "timeoutSeconds": 30,
+      "exit": 0,
+      "stdout": {
+        "bytes": 281430,
+        "sha256": "1ff2b44169b2e4bf25ee8da86e2ea01faa83436802df5fd8d36ea213064d4b3f",
+        "gitBlob": "4014d8fbe04885f6fc59a7b16f104a6163a518a8"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "stdoutFile": "MATRIX.tsv"
+    }
+  ],
+  "freshDirectories": 4,
+  "stdin": "EOF",
+  "extraFiles": 0,
+  "changedInputs": 0,
+  "optimizedIdentical": true,
+  "operationalExecution": false,
+  "tableRows": 4062,
+  "counts": {
+    "Discrepancy": 2445,
+    "Refused": 1608,
+    "Unadjudicated": 9
+  },
+  "allStreamsMatched": true,
+  "retained": {
+    "commands": [
+      {
+        "argv": [
+          "python3",
+          "-I",
+          "-S",
+          "-B",
+          "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_G2_PRIMARY_REVIEW_R01_2026-12-11/checks/check_all.py",
+          "ddc45967f979e5e2e7b5014d8f0aeb67188d059f"
+        ],
+        "timeoutSeconds": 600,
+        "exit": 0,
+        "stdout": {
+          "bytes": 15771,
+          "sha256": "053345d6eb92038a0a427a5d5bfd7f4bce4a511c9913a440639c0a4bdf49a715",
+          "gitBlob": "3c1bd98e7c3ce5f0370790a0116e408cc177749d"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        }
+      },
+      {
+        "argv": [
+          "python3",
+          "-I",
+          "-S",
+          "-B",
+          "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_G2_PRIMARY_REVIEW_R01_2026-12-11/checks/check_all.py",
+          "c244edb68477973bba2ba07bfebb0750cc7f5591"
+        ],
+        "timeoutSeconds": 600,
+        "exit": 0,
+        "stdout": {
+          "bytes": 15771,
+          "sha256": "a9bc3f0c20fff83e0ab184afdbed27fb50a4c750d92c3deec5ba5e7877e8b788",
+          "gitBlob": "eb1949d16064c109daa754193bf6ecac9c9917d6"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        }
+      }
+    ],
+    "publications": 11,
+    "protectedObjects": 44,
+    "negativeCases": 72,
+    "outputs": 11,
+    "suites": 6,
+    "onlyExaminedRevisionTreeAndStreamDigestChanged": true
+  },
+  "summary": {
+    "actualRecords": 0,
+    "authority": false,
+    "cases": 4062,
+    "counts": {
+      "Discrepancy": 2445,
+      "Refused": 1608,
+      "Unadjudicated": 9
+    },
+    "matrixBytes": 281430,
+    "matrixSHA256": "1ff2b44169b2e4bf25ee8da86e2ea01faa83436802df5fd8d36ea213064d4b3f",
+    "outcomeCombinationsPerMode": 729,
+    "retry": false,
+    "vectors": [
+      {
+        "beginSHA256": "5bc81230fd959a6e5d2d5507019710bf13732fdbc171fcda44ce3d9bc6ec18a4",
+        "endSHA256": "0a3103e2cc4c7f66953a1cda22611104ccf5888851bdb3c1b94d533436ccd04a",
+        "mode": 1,
+        "snapshotBytes": 934,
+        "snapshotSHA256": "53fc9bbd7dbafe1b4fe0a5990e7b6036248e834a3d626dda9e56a923de8a5312"
+      },
+      {
+        "beginSHA256": "95e7f6f27c1d2c8af4ccc0b28b6c25b9b28d2767ba98303f09a46d5698ccb10a",
+        "endSHA256": "9418ea2abf8d94c5b9db9fb453467b2c5756f4dce45812b16e07c409fc636da2",
+        "mode": 2,
+        "snapshotBytes": 934,
+        "snapshotSHA256": "66f30218b720a139dd2f8f0dc13f720cbd0d3420bcf6ac700ac0c9a2962d53ea"
+      },
+      {
+        "beginSHA256": "f074e11d805837b406b546dde114afb3644d98d8d20809145429b42857fe0b68",
+        "endSHA256": "e0f967e19db51c444bdc9b123e32e2d6134d30dbb0e3f021fdb571a37d30480e",
+        "mode": 3,
+        "snapshotBytes": 1026,
+        "snapshotSHA256": "3471738c5b338ee774ab95c4bcafbd61689fc79dcd07e5f2752d62b6af50e7c1"
+      }
+    ]
+  }
+}

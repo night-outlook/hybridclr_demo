@@ -1,0 +1,651 @@
+{
+  "schemaVersion": 1,
+  "requestId": "D5B-P01-PARENT-DECISION-R01",
+  "date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "repository": "night-outlook/hybridclr_demo",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "baseCommit": "ddc45967f979e5e2e7b5014d8f0aeb67188d059f",
+  "baseTree": "f22f4b833bad5778082cfe8230046660509a1382",
+  "sourceCommit": "c244edb68477973bba2ba07bfebb0750cc7f5591",
+  "sourceTree": "db1cab9399179d0894da0242b7fb1df999bd8474",
+  "evidenceCommit": "ae4d3317fa81dd6e3be0194c1453af491437f811",
+  "evidenceTree": "d019896b877069a17f67fda6c51e6a308a62f80f",
+  "reviewedDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PARENT_DECISION_R01_2026-12-11",
+  "platform": "Linux x86_64",
+  "python": "3.12.16",
+  "sourceInputs": 5,
+  "inputManifest": {
+    "bytes": 14808,
+    "sha256": "e2fb827c5f7bf8cb9a4bd2fa30c34ee84d58afd625274fed16802f53662cca78",
+    "gitBlob": "461320b9c848fad5a4977906199eecf942699cde"
+  },
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "challenge.py"
+      ],
+      "timeoutSeconds": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 21569,
+        "sha256": "b58e64f0dce43113b160c060ef2975e7e718eb96b415b27880d4993a83fc624f",
+        "gitBlob": "178f7a993cc96fc34eb4ba6395a163a03917f407"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "challenge.py",
+        "matrix"
+      ],
+      "timeoutSeconds": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 37953,
+        "sha256": "816a40b8316f4209473b3bcdf19afd20947e1e30c4f11f0883dd22cfd37b916e",
+        "gitBlob": "6d3c7a449a7aa33be1eabecba5e590f2f73307ab"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "challenge.py"
+      ],
+      "timeoutSeconds": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 21569,
+        "sha256": "b58e64f0dce43113b160c060ef2975e7e718eb96b415b27880d4993a83fc624f",
+        "gitBlob": "178f7a993cc96fc34eb4ba6395a163a03917f407"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "-O",
+        "challenge.py",
+        "matrix"
+      ],
+      "timeoutSeconds": 60,
+      "exit": 0,
+      "stdout": {
+        "bytes": 37953,
+        "sha256": "816a40b8316f4209473b3bcdf19afd20947e1e30c4f11f0883dd22cfd37b916e",
+        "gitBlob": "6d3c7a449a7aa33be1eabecba5e590f2f73307ab"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    }
+  ],
+  "freshDirectories": 4,
+  "stdin": "EOF",
+  "extraFiles": 0,
+  "changedInputs": 0,
+  "optimizedIdentical": true,
+  "operationalExecution": false,
+  "tableRows": 732,
+  "counts": {
+    "Unadjudicated": 66,
+    "Refused": 310,
+    "Discrepancy": 356
+  },
+  "probe": {
+    "bytes": 19836,
+    "sha256": "71b9b272905a2accdd95999b2f598dc01cc4200b19e1faaa0b93d806324ed70e",
+    "gitBlob": "000d1a54f291d244ca003afee343d7004dea239c"
+  },
+  "observed": {
+    "additional": {
+      "bytes": 37953,
+      "counts": {
+        "Discrepancy": 356,
+        "Refused": 310,
+        "Unadjudicated": 66
+      },
+      "gitBlob": "6d3c7a449a7aa33be1eabecba5e590f2f73307ab",
+      "rows": 732,
+      "sha256": "816a40b8316f4209473b3bcdf19afd20947e1e30c4f11f0883dd22cfd37b916e"
+    },
+    "authority": "EvidenceOnly",
+    "disposition": "Unadjudicated",
+    "examples": {
+      "1/base": {
+        "begin": "2e47f3ae8d7d25e9f3010ae37b377bf589a0cd6fee571468e3bb2f524e2fe0c0",
+        "classification": "Unadjudicated",
+        "decision": 128,
+        "end": "0938baecb67b465fe3527f2e5375444dab32965de495b391a700bd648676ff8e",
+        "issues": "-",
+        "live": true,
+        "snapshot": "e2779ad4bb8ff5e2dd1b30e411121caa9875141fbbd8e46459aaee9bc0c0238e"
+      },
+      "1/cutoff/150/149": {
+        "begin": "0ffe50d0a051a1685ece6258feeb86c27bd5afe784d1cbae80a4a38730f8aeb6",
+        "classification": "Unadjudicated",
+        "decision": 149,
+        "end": "a4b5b8ec7ef8837afe5e043f874ff97f046826620799c051fb79451b340b6a7c",
+        "issues": "-",
+        "live": true,
+        "snapshot": "53fc9bbd7dbafe1b4fe0a5990e7b6036248e834a3d626dda9e56a923de8a5312"
+      },
+      "1/cutoff/150/150": {
+        "begin": "0ffe50d0a051a1685ece6258feeb86c27bd5afe784d1cbae80a4a38730f8aeb6",
+        "classification": "Discrepancy",
+        "decision": 150,
+        "end": "a4b5b8ec7ef8837afe5e043f874ff97f046826620799c051fb79451b340b6a7c",
+        "issues": "Late",
+        "live": true,
+        "snapshot": "53fc9bbd7dbafe1b4fe0a5990e7b6036248e834a3d626dda9e56a923de8a5312"
+      },
+      "1/cutoff/150/151": {
+        "begin": "0ffe50d0a051a1685ece6258feeb86c27bd5afe784d1cbae80a4a38730f8aeb6",
+        "classification": "Discrepancy",
+        "decision": 151,
+        "end": "a4b5b8ec7ef8837afe5e043f874ff97f046826620799c051fb79451b340b6a7c",
+        "issues": "Late",
+        "live": true,
+        "snapshot": "53fc9bbd7dbafe1b4fe0a5990e7b6036248e834a3d626dda9e56a923de8a5312"
+      },
+      "1/cutoff/200/199": {
+        "begin": "e9aa1221c961277e1936cdfcca62af06626806ecbfd9c24a0beaace54de8e080",
+        "classification": "Unadjudicated",
+        "decision": 199,
+        "end": "330710c581ac1e197c4f4a2737603fd205ce8d9bdb1d38ec24be04c3354132a6",
+        "issues": "-",
+        "live": true,
+        "snapshot": "53fc9bbd7dbafe1b4fe0a5990e7b6036248e834a3d626dda9e56a923de8a5312"
+      },
+      "1/cutoff/200/200": {
+        "begin": "e9aa1221c961277e1936cdfcca62af06626806ecbfd9c24a0beaace54de8e080",
+        "classification": "Discrepancy",
+        "decision": 200,
+        "end": "330710c581ac1e197c4f4a2737603fd205ce8d9bdb1d38ec24be04c3354132a6",
+        "issues": "Late",
+        "live": true,
+        "snapshot": "53fc9bbd7dbafe1b4fe0a5990e7b6036248e834a3d626dda9e56a923de8a5312"
+      },
+      "1/cutoff/200/201": {
+        "begin": "e9aa1221c961277e1936cdfcca62af06626806ecbfd9c24a0beaace54de8e080",
+        "classification": "Discrepancy",
+        "decision": 201,
+        "end": "330710c581ac1e197c4f4a2737603fd205ce8d9bdb1d38ec24be04c3354132a6",
+        "issues": "Late",
+        "live": true,
+        "snapshot": "53fc9bbd7dbafe1b4fe0a5990e7b6036248e834a3d626dda9e56a923de8a5312"
+      },
+      "1/cutoff/250/199": {
+        "begin": "00868070ba9226972215daa5dc9cc85ba315e49aa80a66c36bb67692a1cd4797",
+        "classification": "Unadjudicated",
+        "decision": 199,
+        "end": "64cc776d96c48ef650c6847f00d78d40f68fcc25c3c38881f6629c48f04f4cc7",
+        "issues": "-",
+        "live": true,
+        "snapshot": "53fc9bbd7dbafe1b4fe0a5990e7b6036248e834a3d626dda9e56a923de8a5312"
+      },
+      "1/cutoff/250/200": {
+        "begin": "00868070ba9226972215daa5dc9cc85ba315e49aa80a66c36bb67692a1cd4797",
+        "classification": "Discrepancy",
+        "decision": 200,
+        "end": "64cc776d96c48ef650c6847f00d78d40f68fcc25c3c38881f6629c48f04f4cc7",
+        "issues": "Late",
+        "live": true,
+        "snapshot": "53fc9bbd7dbafe1b4fe0a5990e7b6036248e834a3d626dda9e56a923de8a5312"
+      },
+      "1/cutoff/250/201": {
+        "begin": "00868070ba9226972215daa5dc9cc85ba315e49aa80a66c36bb67692a1cd4797",
+        "classification": "Discrepancy",
+        "decision": 201,
+        "end": "64cc776d96c48ef650c6847f00d78d40f68fcc25c3c38881f6629c48f04f4cc7",
+        "issues": "Late",
+        "live": true,
+        "snapshot": "53fc9bbd7dbafe1b4fe0a5990e7b6036248e834a3d626dda9e56a923de8a5312"
+      },
+      "1/file/consistent-new-object": {
+        "begin": "2e47f3ae8d7d25e9f3010ae37b377bf589a0cd6fee571468e3bb2f524e2fe0c0",
+        "classification": "Unadjudicated",
+        "decision": 128,
+        "end": "675d0be03cf47f47415d3793ddb5943ec266168547047e15397719fe4ac4dd7a",
+        "issues": "-",
+        "live": true,
+        "snapshot": "e2779ad4bb8ff5e2dd1b30e411121caa9875141fbbd8e46459aaee9bc0c0238e"
+      },
+      "1/history/all-replaced": {
+        "begin": "bcc4215cb541564cd14e725e12e25220bc8ecadb42694cf1fad0e49c8dcd22a4",
+        "classification": "Unadjudicated",
+        "decision": 128,
+        "end": "c5828946eaa5db8073d4280b2ab28b61f365897e7516a0036c9cdd6af79206b6",
+        "issues": "-",
+        "live": true,
+        "snapshot": "bceb3b00ffe136a78374042b3997c65f464d18521b2bcdab3f82bb2ef32a1540"
+      },
+      "1/history/crash-after-commit": {
+        "begin": "2e47f3ae8d7d25e9f3010ae37b377bf589a0cd6fee571468e3bb2f524e2fe0c0",
+        "classification": "Discrepancy",
+        "decision": 0,
+        "end": "0938baecb67b465fe3527f2e5375444dab32965de495b391a700bd648676ff8e",
+        "issues": "ClockMissing,Live.fault_free,Live.settled",
+        "live": true,
+        "snapshot": "e2779ad4bb8ff5e2dd1b30e411121caa9875141fbbd8e46459aaee9bc0c0238e"
+      },
+      "1/history/missing-live": {
+        "begin": "2e47f3ae8d7d25e9f3010ae37b377bf589a0cd6fee571468e3bb2f524e2fe0c0",
+        "classification": "Discrepancy",
+        "decision": null,
+        "end": "0938baecb67b465fe3527f2e5375444dab32965de495b391a700bd648676ff8e",
+        "issues": "LiveMissing",
+        "live": false,
+        "snapshot": "e2779ad4bb8ff5e2dd1b30e411121caa9875141fbbd8e46459aaee9bc0c0238e"
+      },
+      "1/history/same-key-new-route": {
+        "begin": "457e00d27af6dcaeb8f7a6ac7b7f5356842f30bb374e2c36af5c75c2ab78874b",
+        "classification": "Unadjudicated",
+        "decision": 128,
+        "end": "88272a03c15d8aa6783128e6242bd1d75885a4a08e2a805302cd2ca0758f4111",
+        "issues": "-",
+        "live": true,
+        "snapshot": "42a8b3460f55228d240407c54f33e45ce6152027a14c38111376b8027d5578e6"
+      },
+      "1/history/unsettled-on-time": {
+        "begin": "2e47f3ae8d7d25e9f3010ae37b377bf589a0cd6fee571468e3bb2f524e2fe0c0",
+        "classification": "Discrepancy",
+        "decision": 128,
+        "end": "0938baecb67b465fe3527f2e5375444dab32965de495b391a700bd648676ff8e",
+        "issues": "Live.settled",
+        "live": true,
+        "snapshot": "e2779ad4bb8ff5e2dd1b30e411121caa9875141fbbd8e46459aaee9bc0c0238e"
+      },
+      "1/wait/consistent-other-subject": {
+        "begin": "2e47f3ae8d7d25e9f3010ae37b377bf589a0cd6fee571468e3bb2f524e2fe0c0",
+        "classification": "Unadjudicated",
+        "decision": 128,
+        "end": "8724298b8f304d23ad55b1e10db4bd1ad0ff53f2324a7e738e170aefcf6c8e5e",
+        "issues": "-",
+        "live": true,
+        "snapshot": "4335a9c51290b521e23430f3038fedf207b64772ca87bc3752b26b93dfefbcc0"
+      },
+      "2/base": {
+        "begin": "afe8ce886c4f9587d8087ed847560f1f0ff8e6d3bfdf62c76de12cbd0a96a541",
+        "classification": "Unadjudicated",
+        "decision": 128,
+        "end": "3d7114c5b7b116d2db64fe7b3dd63b3f4a7d31767bf232858ef1fc39da9b014c",
+        "issues": "-",
+        "live": true,
+        "snapshot": "7ca302a398ab9e500a073b1f17d4cc676970533bdfd8a57a74514a5a4b34be62"
+      },
+      "2/cutoff/150/149": {
+        "begin": "6aad3681651e9b3f53501e5e4d354e8a6f5eaf5bf0b3a7ca11c9dcb145a68241",
+        "classification": "Unadjudicated",
+        "decision": 149,
+        "end": "045dc0583c975b503c71ed2d51a19233bd3409d18df87b1a8196d9dd0e00f859",
+        "issues": "-",
+        "live": true,
+        "snapshot": "66f30218b720a139dd2f8f0dc13f720cbd0d3420bcf6ac700ac0c9a2962d53ea"
+      },
+      "2/cutoff/150/150": {
+        "begin": "6aad3681651e9b3f53501e5e4d354e8a6f5eaf5bf0b3a7ca11c9dcb145a68241",
+        "classification": "Discrepancy",
+        "decision": 150,
+        "end": "045dc0583c975b503c71ed2d51a19233bd3409d18df87b1a8196d9dd0e00f859",
+        "issues": "Late",
+        "live": true,
+        "snapshot": "66f30218b720a139dd2f8f0dc13f720cbd0d3420bcf6ac700ac0c9a2962d53ea"
+      },
+      "2/cutoff/150/151": {
+        "begin": "6aad3681651e9b3f53501e5e4d354e8a6f5eaf5bf0b3a7ca11c9dcb145a68241",
+        "classification": "Discrepancy",
+        "decision": 151,
+        "end": "045dc0583c975b503c71ed2d51a19233bd3409d18df87b1a8196d9dd0e00f859",
+        "issues": "Late",
+        "live": true,
+        "snapshot": "66f30218b720a139dd2f8f0dc13f720cbd0d3420bcf6ac700ac0c9a2962d53ea"
+      },
+      "2/cutoff/200/199": {
+        "begin": "38642a1a1245baa367dc2b7df0130b8a709cc8125e750bf94951ee00ed4bb272",
+        "classification": "Unadjudicated",
+        "decision": 199,
+        "end": "19c3fe42402ce51039cfbade91de1cf19a4117d61219c6e963903322501c1d4d",
+        "issues": "-",
+        "live": true,
+        "snapshot": "66f30218b720a139dd2f8f0dc13f720cbd0d3420bcf6ac700ac0c9a2962d53ea"
+      },
+      "2/cutoff/200/200": {
+        "begin": "38642a1a1245baa367dc2b7df0130b8a709cc8125e750bf94951ee00ed4bb272",
+        "classification": "Discrepancy",
+        "decision": 200,
+        "end": "19c3fe42402ce51039cfbade91de1cf19a4117d61219c6e963903322501c1d4d",
+        "issues": "Late",
+        "live": true,
+        "snapshot": "66f30218b720a139dd2f8f0dc13f720cbd0d3420bcf6ac700ac0c9a2962d53ea"
+      },
+      "2/cutoff/200/201": {
+        "begin": "38642a1a1245baa367dc2b7df0130b8a709cc8125e750bf94951ee00ed4bb272",
+        "classification": "Discrepancy",
+        "decision": 201,
+        "end": "19c3fe42402ce51039cfbade91de1cf19a4117d61219c6e963903322501c1d4d",
+        "issues": "Late",
+        "live": true,
+        "snapshot": "66f30218b720a139dd2f8f0dc13f720cbd0d3420bcf6ac700ac0c9a2962d53ea"
+      },
+      "2/cutoff/250/199": {
+        "begin": "ec5e0f7c30dac28fd054cba93371e036785789528c7d223a4b372f247f03ac13",
+        "classification": "Unadjudicated",
+        "decision": 199,
+        "end": "6a96085b84c643842d5e16153018f651d8e28711807abd1574232e8f0d2c97fe",
+        "issues": "-",
+        "live": true,
+        "snapshot": "66f30218b720a139dd2f8f0dc13f720cbd0d3420bcf6ac700ac0c9a2962d53ea"
+      },
+      "2/cutoff/250/200": {
+        "begin": "ec5e0f7c30dac28fd054cba93371e036785789528c7d223a4b372f247f03ac13",
+        "classification": "Discrepancy",
+        "decision": 200,
+        "end": "6a96085b84c643842d5e16153018f651d8e28711807abd1574232e8f0d2c97fe",
+        "issues": "Late",
+        "live": true,
+        "snapshot": "66f30218b720a139dd2f8f0dc13f720cbd0d3420bcf6ac700ac0c9a2962d53ea"
+      },
+      "2/cutoff/250/201": {
+        "begin": "ec5e0f7c30dac28fd054cba93371e036785789528c7d223a4b372f247f03ac13",
+        "classification": "Discrepancy",
+        "decision": 201,
+        "end": "6a96085b84c643842d5e16153018f651d8e28711807abd1574232e8f0d2c97fe",
+        "issues": "Late",
+        "live": true,
+        "snapshot": "66f30218b720a139dd2f8f0dc13f720cbd0d3420bcf6ac700ac0c9a2962d53ea"
+      },
+      "2/file/consistent-new-object": {
+        "begin": "afe8ce886c4f9587d8087ed847560f1f0ff8e6d3bfdf62c76de12cbd0a96a541",
+        "classification": "Unadjudicated",
+        "decision": 128,
+        "end": "3130322cdb52dc1f0a4c66ce25ad06de3f7e9b26ab563c042437cc15f3cea296",
+        "issues": "-",
+        "live": true,
+        "snapshot": "7ca302a398ab9e500a073b1f17d4cc676970533bdfd8a57a74514a5a4b34be62"
+      },
+      "2/history/all-replaced": {
+        "begin": "74245de8077b8eb3885a3a4fc491a3884796176e4000dbbfdde2a098176700d2",
+        "classification": "Unadjudicated",
+        "decision": 128,
+        "end": "49d2d927c4b580e68adad7eee183cf2b33529a7f2cba9d191657c484b11c52a7",
+        "issues": "-",
+        "live": true,
+        "snapshot": "01e8b0f35c6968c668e33bb0ecfdc57b128e6ab9ae48c0666c8ade5be806c9e7"
+      },
+      "2/history/crash-after-commit": {
+        "begin": "afe8ce886c4f9587d8087ed847560f1f0ff8e6d3bfdf62c76de12cbd0a96a541",
+        "classification": "Discrepancy",
+        "decision": 0,
+        "end": "3d7114c5b7b116d2db64fe7b3dd63b3f4a7d31767bf232858ef1fc39da9b014c",
+        "issues": "ClockMissing,Live.fault_free,Live.settled",
+        "live": true,
+        "snapshot": "7ca302a398ab9e500a073b1f17d4cc676970533bdfd8a57a74514a5a4b34be62"
+      },
+      "2/history/missing-live": {
+        "begin": "afe8ce886c4f9587d8087ed847560f1f0ff8e6d3bfdf62c76de12cbd0a96a541",
+        "classification": "Discrepancy",
+        "decision": null,
+        "end": "3d7114c5b7b116d2db64fe7b3dd63b3f4a7d31767bf232858ef1fc39da9b014c",
+        "issues": "LiveMissing",
+        "live": false,
+        "snapshot": "7ca302a398ab9e500a073b1f17d4cc676970533bdfd8a57a74514a5a4b34be62"
+      },
+      "2/history/same-key-new-route": {
+        "begin": "2072fd73cfc2292929672aefdd1e84900ce0e549edcf6ad9ef22abc1597a67f2",
+        "classification": "Unadjudicated",
+        "decision": 128,
+        "end": "b040b5c3cbd6dd3f874f77ab07f16e9a9dd8fac6b5dc48fae2f7a904a12e190f",
+        "issues": "-",
+        "live": true,
+        "snapshot": "232b236b268ce7ae8fae53df08e988cf7c7982867da048abda589214a1180c5d"
+      },
+      "2/history/unsettled-on-time": {
+        "begin": "afe8ce886c4f9587d8087ed847560f1f0ff8e6d3bfdf62c76de12cbd0a96a541",
+        "classification": "Discrepancy",
+        "decision": 128,
+        "end": "3d7114c5b7b116d2db64fe7b3dd63b3f4a7d31767bf232858ef1fc39da9b014c",
+        "issues": "Live.settled",
+        "live": true,
+        "snapshot": "7ca302a398ab9e500a073b1f17d4cc676970533bdfd8a57a74514a5a4b34be62"
+      },
+      "2/wait/consistent-other-subject": {
+        "begin": "afe8ce886c4f9587d8087ed847560f1f0ff8e6d3bfdf62c76de12cbd0a96a541",
+        "classification": "Unadjudicated",
+        "decision": 128,
+        "end": "712eea7b99e0b84000168b8b2797ec3ca46f288e8863db98c2790d954f070a87",
+        "issues": "-",
+        "live": true,
+        "snapshot": "3f6d8f9b3ac75639c49cdfae63ec69e884d28820296642a215dd6b9dd6dd24c8"
+      },
+      "3/base": {
+        "begin": "b7d8ec13f80db372efb4b6d5d0e3b3d0f7ac75845f81b77da9cfb5238801f8f8",
+        "classification": "Unadjudicated",
+        "decision": 128,
+        "end": "f2cdbac6892cad560121a8fc56bbcb6b06b65372a5ac2e159201dc69927a99c7",
+        "issues": "-",
+        "live": true,
+        "snapshot": "6d803f7b596311db0be04140c695cc340b49f63196452ef0df301e838a168c81"
+      },
+      "3/cutoff/150/149": {
+        "begin": "9eddb2ed9c33623e215aa3a10985dfb71e903c736d1bd97df50c9e38e9f47b51",
+        "classification": "Unadjudicated",
+        "decision": 149,
+        "end": "296194805387d47155b541d51f3286064b22f80dc4f4ba971c5ce75a8d32e0db",
+        "issues": "-",
+        "live": true,
+        "snapshot": "3471738c5b338ee774ab95c4bcafbd61689fc79dcd07e5f2752d62b6af50e7c1"
+      },
+      "3/cutoff/150/150": {
+        "begin": "9eddb2ed9c33623e215aa3a10985dfb71e903c736d1bd97df50c9e38e9f47b51",
+        "classification": "Discrepancy",
+        "decision": 150,
+        "end": "296194805387d47155b541d51f3286064b22f80dc4f4ba971c5ce75a8d32e0db",
+        "issues": "Late",
+        "live": true,
+        "snapshot": "3471738c5b338ee774ab95c4bcafbd61689fc79dcd07e5f2752d62b6af50e7c1"
+      },
+      "3/cutoff/150/151": {
+        "begin": "9eddb2ed9c33623e215aa3a10985dfb71e903c736d1bd97df50c9e38e9f47b51",
+        "classification": "Discrepancy",
+        "decision": 151,
+        "end": "296194805387d47155b541d51f3286064b22f80dc4f4ba971c5ce75a8d32e0db",
+        "issues": "Late",
+        "live": true,
+        "snapshot": "3471738c5b338ee774ab95c4bcafbd61689fc79dcd07e5f2752d62b6af50e7c1"
+      },
+      "3/cutoff/200/199": {
+        "begin": "e25ed743cd4a5932f5abac660ea73331c8a92c4e80a289c0b39bd9c57d21005c",
+        "classification": "Unadjudicated",
+        "decision": 199,
+        "end": "c71f00342cf44cd354b9b1d0dc768b5dad8e9793719a42dc7c55280407456322",
+        "issues": "-",
+        "live": true,
+        "snapshot": "3471738c5b338ee774ab95c4bcafbd61689fc79dcd07e5f2752d62b6af50e7c1"
+      },
+      "3/cutoff/200/200": {
+        "begin": "e25ed743cd4a5932f5abac660ea73331c8a92c4e80a289c0b39bd9c57d21005c",
+        "classification": "Discrepancy",
+        "decision": 200,
+        "end": "c71f00342cf44cd354b9b1d0dc768b5dad8e9793719a42dc7c55280407456322",
+        "issues": "Late",
+        "live": true,
+        "snapshot": "3471738c5b338ee774ab95c4bcafbd61689fc79dcd07e5f2752d62b6af50e7c1"
+      },
+      "3/cutoff/200/201": {
+        "begin": "e25ed743cd4a5932f5abac660ea73331c8a92c4e80a289c0b39bd9c57d21005c",
+        "classification": "Discrepancy",
+        "decision": 201,
+        "end": "c71f00342cf44cd354b9b1d0dc768b5dad8e9793719a42dc7c55280407456322",
+        "issues": "Late",
+        "live": true,
+        "snapshot": "3471738c5b338ee774ab95c4bcafbd61689fc79dcd07e5f2752d62b6af50e7c1"
+      },
+      "3/cutoff/250/199": {
+        "begin": "b57d10377b4f743d90f490796e9f6977d81c50378afb6c0c97c79b4e0cac8867",
+        "classification": "Unadjudicated",
+        "decision": 199,
+        "end": "bf20f314dffb6102e81ae2a8d5fd2785b55c39577dcf2caebcde81f0d4a69762",
+        "issues": "-",
+        "live": true,
+        "snapshot": "3471738c5b338ee774ab95c4bcafbd61689fc79dcd07e5f2752d62b6af50e7c1"
+      },
+      "3/cutoff/250/200": {
+        "begin": "b57d10377b4f743d90f490796e9f6977d81c50378afb6c0c97c79b4e0cac8867",
+        "classification": "Discrepancy",
+        "decision": 200,
+        "end": "bf20f314dffb6102e81ae2a8d5fd2785b55c39577dcf2caebcde81f0d4a69762",
+        "issues": "Late",
+        "live": true,
+        "snapshot": "3471738c5b338ee774ab95c4bcafbd61689fc79dcd07e5f2752d62b6af50e7c1"
+      },
+      "3/cutoff/250/201": {
+        "begin": "b57d10377b4f743d90f490796e9f6977d81c50378afb6c0c97c79b4e0cac8867",
+        "classification": "Discrepancy",
+        "decision": 201,
+        "end": "bf20f314dffb6102e81ae2a8d5fd2785b55c39577dcf2caebcde81f0d4a69762",
+        "issues": "Late",
+        "live": true,
+        "snapshot": "3471738c5b338ee774ab95c4bcafbd61689fc79dcd07e5f2752d62b6af50e7c1"
+      },
+      "3/file/consistent-new-object": {
+        "begin": "b7d8ec13f80db372efb4b6d5d0e3b3d0f7ac75845f81b77da9cfb5238801f8f8",
+        "classification": "Unadjudicated",
+        "decision": 128,
+        "end": "ecdc944af3bf68d53ebee61f8a10acf857d1b060a2f4f4a915d65d15cdf56038",
+        "issues": "-",
+        "live": true,
+        "snapshot": "6d803f7b596311db0be04140c695cc340b49f63196452ef0df301e838a168c81"
+      },
+      "3/history/all-replaced": {
+        "begin": "aca54446e8255320d92092f94757a78ce789d73d172c5a011504fba7150f9737",
+        "classification": "Unadjudicated",
+        "decision": 128,
+        "end": "0ee5fcec202ad8d48d61c6b5e4baf72326d5fdfec3dc15ba85045ad9ef2e4740",
+        "issues": "-",
+        "live": true,
+        "snapshot": "8b7a6d469fb3af018a53ae67eeed7015ce3627c0dda91740b6decdf95460f27b"
+      },
+      "3/history/crash-after-commit": {
+        "begin": "b7d8ec13f80db372efb4b6d5d0e3b3d0f7ac75845f81b77da9cfb5238801f8f8",
+        "classification": "Discrepancy",
+        "decision": 0,
+        "end": "f2cdbac6892cad560121a8fc56bbcb6b06b65372a5ac2e159201dc69927a99c7",
+        "issues": "ClockMissing,Live.fault_free,Live.settled",
+        "live": true,
+        "snapshot": "6d803f7b596311db0be04140c695cc340b49f63196452ef0df301e838a168c81"
+      },
+      "3/history/missing-live": {
+        "begin": "b7d8ec13f80db372efb4b6d5d0e3b3d0f7ac75845f81b77da9cfb5238801f8f8",
+        "classification": "Discrepancy",
+        "decision": null,
+        "end": "f2cdbac6892cad560121a8fc56bbcb6b06b65372a5ac2e159201dc69927a99c7",
+        "issues": "LiveMissing",
+        "live": false,
+        "snapshot": "6d803f7b596311db0be04140c695cc340b49f63196452ef0df301e838a168c81"
+      },
+      "3/history/same-key-new-route": {
+        "begin": "ca4ed0f7f1806933f1a4971ff281df20596853138e7aa7abb182817356f856d7",
+        "classification": "Unadjudicated",
+        "decision": 128,
+        "end": "49d1d3c2c756e9e19c75574f87d7e57bff1b325f51f0ad5b18b83c04fe7fa04d",
+        "issues": "-",
+        "live": true,
+        "snapshot": "5bbd7e7fb0443173dca028d21434113ebc3625f374b0ec8885222ddd0310372e"
+      },
+      "3/history/unsettled-on-time": {
+        "begin": "b7d8ec13f80db372efb4b6d5d0e3b3d0f7ac75845f81b77da9cfb5238801f8f8",
+        "classification": "Discrepancy",
+        "decision": 128,
+        "end": "f2cdbac6892cad560121a8fc56bbcb6b06b65372a5ac2e159201dc69927a99c7",
+        "issues": "Live.settled",
+        "live": true,
+        "snapshot": "6d803f7b596311db0be04140c695cc340b49f63196452ef0df301e838a168c81"
+      },
+      "3/wait/consistent-other-subject": {
+        "begin": "b7d8ec13f80db372efb4b6d5d0e3b3d0f7ac75845f81b77da9cfb5238801f8f8",
+        "classification": "Unadjudicated",
+        "decision": 128,
+        "end": "528a8ec44f23132a4ec9b3172499c30d82a87b4182a6e56fdc6f9de472537359",
+        "issues": "-",
+        "live": true,
+        "snapshot": "f58ac72136b6c09f639d7247c9b1f9708dcc950feee792879caa002f2812e31f"
+      }
+    },
+    "groups": {
+      "base": 3,
+      "blank": 102,
+      "clock": 127,
+      "cutoff": 27,
+      "file": 9,
+      "flags": 96,
+      "flow": 44,
+      "history": 57,
+      "length": 15,
+      "order": 12,
+      "pin": 78,
+      "type": 60,
+      "upper": 60,
+      "wait": 42
+    },
+    "maskPairs": {
+      "cases": 12288,
+      "counts": {
+        "Discrepancy": 2184,
+        "Refused": 10101,
+        "Unadjudicated": 3
+      },
+      "sha256": "1d036529c510fbb7c36ac36cf26d0f8d71cd66c0175b03ceaaf27350330d3ff7"
+    },
+    "reconstructed": {
+      "CLOSEOUT.json": {
+        "bytes": 1313,
+        "gitBlob": "a5add19fb14a2b88a8e138c44e75f1b59def40aa",
+        "sha256": "e6bad33ebb868d45c9e4aa0cb7764b6f70f12d99181547f2bab29840afd3d0ae"
+      },
+      "MATRIX.tsv": {
+        "bytes": 281430,
+        "gitBlob": "4014d8fbe04885f6fc59a7b16f104a6163a518a8",
+        "sha256": "1ff2b44169b2e4bf25ee8da86e2ea01faa83436802df5fd8d36ea213064d4b3f"
+      }
+    },
+    "retry": false,
+    "unresolved": [
+      "OriginAndCustody",
+      "ActualLiveWait",
+      "InternalDecisionAndTiming",
+      "ActualRetentionAndClose",
+      "JournalAndClockGuarantees"
+    ]
+  }
+}
