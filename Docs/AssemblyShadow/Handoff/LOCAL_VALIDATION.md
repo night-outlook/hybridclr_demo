@@ -1,3 +1,60 @@
+# R03 Local Validation · 12 December 2026
+
+**PASS within the requested diagnostic scope.** All 14 original graph observations and eight fresh arm64 Player observations matched. Both High findings remain open. buildAccepted and runtimeAcceptance remain false. H2 and all human and independent review gates remain pending. No production change, D5B/P01 or M08A work. No material implementation issue for RETURN_TO_WEB.
+
+## Reproduction and custody
+
+Used the [12 December instructions](WEB_TO_LOCAL.md) at demo H `38a9cb16b904070730caf56e889f627df9bcb825`. Verified sole parent P `a7adda91973c13b2e0de20cca7acfee74d313fdd`, tree `44397124b4440ed223d6e40562142b324b535794` and the four listed documentation changes. The demo checkout advanced from 9cae6e9ff by fast-forward. Refreshed all four night-outlook origins on codex/assembly-shadow-mainline, restored full history in place and verified clean pins under `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r`. The sibling Unity package binding was unchanged.
+
+| Repository | Validated HEAD |
+|---|---|
+| hybridclr | c3c232023724cbad565b85e9b2c3beea8ce2789a |
+| hybridclr_unity | 948c0e3b4f8891481301770115e8ba4945eea6de |
+| il2cpp_plus | e8cf62aab9ccac7f65783c2a89cd40e0efd4cc44 |
+
+Host was macOS 26.5.2 (25F84) arm64, Python 3.14.6 at `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3`, Unity 2022.3.62f2 (7670c08855a9) with MacOS/Unity and il2cpp under `/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents`. Apple clang 21.0.0 (2100.1.1.101) at usr/bin/clang++ and SDK 26.5 at SDKs/MacOSX.sdk under `/Library/Developer/CommandLineTools`. Used /usr/bin/codesign and /usr/sbin/lsof 4.91.
+
+All UUIDs below are children of `/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs`. Audit `8869322f-2233-4307-9da9-fbda7fd06823` holds WORKSPACE.json (SHA-256 `909e52101e18e323366ab1d3027978b2217a80ff2da19a36c922025fe0f99437`), local-pins output, tests, graph-result.json, recheck.log, role logs and space samples. The nine unittest modules passed 121/121 and test_release_player passed 14/14. A shell excerpt included a Markdown fence and exited 2 before Python ran. Continued under the same lock with corrected command boundaries. reconcile_graph.py ran once on the two pinned roots and returned nine pair controls and five resource patches, exit 0. No failed build or Player retry.
+
+release_trial.py --recheck passed on the unique focused Release ON generation `ed30ac5a-6da5-499e-85e6-33fa514735d2` (Unity Development, diagnostics 2, probe enabled). Original demo `2ed3e0416eed384ce9d3776fdf2f3bba6f6871be`, il2cpp_plus `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3`, other pins as above. All seven shared input hashes matched the handoff including trial `433f38638b4876751b0ba57a7ca86a1619bc4ca8b6fdb4ac5d2ab08c38dfe121` and original 033e0c9f linker trace. DAG SHA-256 `94ba01876f56488523ecf9c376794725b0aa8545ae635384cc1a648053fd548e`. No Editor regeneration.
+
+## Separate supervised builds and process evidence
+
+Ran validate_role candidate-handles then candidate-boundary. Each package recorded two PCH actions, 283 compilations, one link and three signing actions, all exit 0. Each 22-file app passed strict deep signature verification. Each build root retains generation, derivation, native-inputs, action-index, selection and supervised JSON, action records, link map, trace and signed app. Run roots retain matrix.json and per-case inputs, request, launch, exit, diagnostic, raw, Player and standard stream logs. Replay checked action input and output joins, unsigned and signed images, process birth and all three live mappings per process. All eight exited 0 with stable final recovery.
+
+| Receipt or root | Handles · node 279 | Boundary · nodes 276 and 279 |
+|---|---|---|
+| Build | 8a05dfca-79a2-4385-8c04-ea3d625e3014 | ff028d2e-cfc0-462b-b4a5-fa0438e206b0 |
+| Run | 9e9e3044-573c-4764-b132-45897896e0b2 | a1d1708a-2ee1-4151-a50e-04c6a82d9fe3 |
+| action-index SHA-256 | 2ed7d143e665fedb54f88706be40481b2fe32afdc2ebde8f4852e0c50dd61a71 | 53b584d45ffe7162b031dd693f7510e661283d2b4db816feced90247f2e9c5a9 |
+| Package fingerprint | 773ffe8ef15356e9648e1ca5d1eab6cd20369b7efa27f71242d3fa56d446ebf5 | e00b55daaf7b7eabb8b6498104709f13018ddcd0b74459d63616d48ea44e9de5 |
+| supervised SHA-256 | ebdfee8d1215c59c1f8b4e9a013436a18af9cf22d22a5221b59911ed5b10671b | 28e267988f0d7053f8570fbc90d375dc708647e05d9946fae6b8929b2a555e1b |
+| matrix SHA-256 | 7d5760e65499dc661e09bd462df343fb447d33586c2ab0b36ac4dceb616c7a8c | 792487897f434d39938d3ac0150684b78eff5d537e40e1c782ac83089c99a1e0 |
+| replay_focused before / after retirement | 5 / 5 | 3 / 3 |
+
+| Case | PID | State | First code / origin | Observation |
+|---|---|---|---|---|
+| H00 | 43706 | 6 | none | Active Keep returned 42, counter 0 → 1 |
+| H01 | 43802 | 6 | none | Saved MethodInfo through Runtime::Invoke returned 42 twice, 0 → 1 → 2 |
+| H02 | 43818 | 6 | none | Remapped virtual slot 4 → 5, 42, 0 → 1 |
+| H03 | 43831 | 9 | 15 / 3 | Object::GetVirtualMethod.owner denied the old owner |
+| H04 | 43856 | 9 | 21 / 1 | Runtime::InvokeWithThrow denied the original pointer |
+| B00 | 44648 | 6 | none | Committed through P6, AOT canary 1 → 2 |
+| B04 | 44738 | 8 | 20 / 5 | Failed before UsageLock release, no active publication or P6 |
+| B05 | 44751 | 9 | 20 / 5 | FailedAfterCommit, active generation 1 without P6 |
+
+H03/H04 first returned 42 on the active body. Denial addresses matched and the blocked canary left the counter at 1. Methods MVID `597eb18e-e0e7-6f8b-7e4a-6cdaabf9d1ff` had old/active tokens 100663298/100663299 in this fixture. B04/B05 each denied TerminalAotCanary at Runtime::Invoke and stayed at 1. Recovery stayed ActiveShadow in state 6 and RestartRequired in states 8 and 9.
+
+Both public traversals agreed including multiplicity in all three boundary processes. Each had 3,367 rows, 1,029 distinct projections and SHA-256 `dcfe9dd3a963d2de4e1be0f494b3e3a14b0b9d96fab3245179c78ac6fa4c497f`. Shared filtering and projection collisions limit coverage. This cannot establish whole-VM completeness or atomic visibility. The original generation and recorded DefaultPreferences.plist fallback remain dependencies. Action checks and sampled mappings cannot prove historical compiler reads or continuous identity. Generic/interface routes, stale delegates and stack identity remain open.
+
+## Storage closeout
+
+Exclusive workspace lock, fresh task IDs and one build at a time. Below the 100 GB target, no prior task scratch was eligible for LV removal. The 1024/512 and 6144/1024 MiB plans passed before launch. Free space in KiB was 82,892,856 initially, 82,307,128 at sampled minimum and 82,547,696 after cleanup. Pool allocation in KiB went from 15,206,976 to a sampled peak of 15,724,652 and closed at 15,499,896. No pressure stop or unresolved growth.
+
+After writer exit and hash verification, retired only the fresh Library trees (224,412 and 224,764 KiB including dependencies, PCHs, objects and unsigned images). Preserved originals. Retained 299,950,080 allocated bytes across handles build/run (146,972,672 / 3,121,152), boundary build/run (147,128,320 / 2,641,920) and audit (86,016). Keep both signed packages and receipts for PI reconciliation. Rotate on verified replacement within the two-build limit. Retire ordinary logs at 14 days or three batches, whichever comes first, preserving open evidence and compact records.
+
+---
+
 # Successor S4 independent source-only verdict
 
 **ReturnRequired.** The S4 identity and configuration validators can accept impossible child reports and advance the recorded stage. S4-R01 and S4-R02 return to Primary for correction. [Independent review](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_CONFIGURATION_IDENTITY_2026-12-01/INDEPENDENT_REVIEW.md) · [Machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_CONFIGURATION_IDENTITY_2026-12-01/INDEPENDENT_EVIDENCE.json) · [Material returns](RETURN_TO_WEB.md#successor-s4-return-to-primary)
