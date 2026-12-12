@@ -1,0 +1,110 @@
+{
+  "baselineReference": "ee4fd4766b8fd5d5d22f7adc41f9457882e891e5e74826acee8e07b3289e64c6",
+  "cases": 527,
+  "counts": {
+    "Discrepancy": 238,
+    "Refused": 149,
+    "Unadjudicated": 140
+  },
+  "examples": {
+    "build/args": {
+      "refusal": "argument count"
+    },
+    "control": {
+      "actualCustody": null,
+      "authority": "None",
+      "disposition": "Unadjudicated",
+      "firstGaps": {},
+      "firstIssueTick": null,
+      "operationalG2Started": false,
+      "stops": [],
+      "trustRootAdopted": false
+    },
+    "cumulative": {
+      "actualCustody": null,
+      "authority": "None",
+      "disposition": "Discrepancy",
+      "firstGaps": {
+        "mounts": 17,
+        "selection": 10
+      },
+      "firstIssueTick": 10,
+      "operationalG2Started": false,
+      "stops": [
+        [
+          11,
+          "rollback"
+        ],
+        [
+          15,
+          "drift"
+        ],
+        [
+          15,
+          "mountChange"
+        ],
+        [
+          22,
+          "revoked"
+        ]
+      ],
+      "trustRootAdopted": false
+    },
+    "mix/fault": {
+      "refusal": "fault reference"
+    },
+    "one-before-retrieval": {
+      "actualCustody": null,
+      "authority": "None",
+      "disposition": "Discrepancy",
+      "firstGaps": {
+        "ancestry": 22,
+        "clock": 22,
+        "configuration": 22,
+        "image": 22,
+        "mounts": 22,
+        "revocation": 22,
+        "selection": 22,
+        "toolchain": 22,
+        "wait": 22,
+        "writer": 22
+      },
+      "firstIssueTick": 22,
+      "operationalG2Started": false,
+      "stops": [],
+      "trustRootAdopted": false
+    },
+    "points-only": {
+      "actualCustody": null,
+      "authority": "None",
+      "disposition": "Discrepancy",
+      "firstGaps": {
+        "ancestry": 13,
+        "clock": 13,
+        "configuration": 13,
+        "image": 13,
+        "mounts": 13,
+        "revocation": 13,
+        "selection": 13,
+        "toolchain": 13,
+        "wait": 13,
+        "writer": 13
+      },
+      "firstIssueTick": 13,
+      "operationalG2Started": false,
+      "stops": [],
+      "trustRootAdopted": false
+    }
+  },
+  "intervalChecks": {
+    "boundary": 10,
+    "covered": 9641,
+    "exhaustive": 10240,
+    "gapped": 657,
+    "permutations": 48,
+    "total": 10298
+  },
+  "matrixBytes": 23431,
+  "matrixSHA256": "f7bde5e0f12edfccf409ee869606c04de199a3b72ca726d2613e042fc8f535c2",
+  "operationalAuthorization": false
+}

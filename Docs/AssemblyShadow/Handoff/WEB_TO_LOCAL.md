@@ -1,3 +1,17 @@
+# Build custody R01 · independent review requested
+
+**D5B-P01-BUILD-CUSTODY-R01** · 2026-12-11 · Web source only
+
+After [README](../README.md), read the [build comparison acceptance](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_2026-12-11/BUILD_COMPARISON_ACCEPTANCE.md), [custody analysis](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_2026-12-11/CUSTODY.md), [state](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_2026-12-11/STATE.json) and [independent review request](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_2026-12-11/INDEPENDENT_REVIEW_REQUEST.md). Primary accepts PassBuildComparisonSourceOnly from `6bb7ce1e65a25581c5635627d070aa7f1d5b6fe0`. BC-IR-01 is closed for documentation only. The new comparison checks for breaks in supplied custody evidence from preflight through retrieval. Matching snapshots alone leave gaps. The synthetic results grant no authority.
+
+**Local Validation has no assignment.** No Local synchronization, commands, edits, validation, collection or publication. No provider contact, private access or Mac work. [Replay](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_2026-12-11/REPLAY.md) is limited to isolated synthetic tests on Web Linux. No Make invocation, target build, deployment, live observation, supervisor or reader execution.
+
+Use `codex/assembly-shadow-r01b-h1` for all [four repositories](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_2026-12-11/REMOTE_STATE.json). Verify the containing demo publication H and its tree externally. H has sole parent P `e12b8335fa3c83114f58f8c66b4680018bd301e3`. The other three heads are unchanged. Check the [publication contract](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_2026-12-11/PUBLICATION_CONTRACT.json). Review the three Python files under [checks](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_2026-12-11/checks), their evidence and the stated limits for F05. Report any mismatch with command, inputs, observed outputs and required correction. Publish PassBuildCustodySourceOnly or ReturnRequired in a fresh sibling review directory, verify the remote head, return to Primary Implementation and stop.
+
+**Operational G2 remains blocked.** All earlier passes stand. BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. No trust root adopted. All 25 actual RA/CQ rows and F01–F13 remain open. PE-02 independently required. No Local assignment or Mac operation. Earlier assignments below are historical.
+
+---
+
 # Build comparison R02 · independent review of BC-IR-01 requested
 
 **D5B-P01-BUILD-COMPARISON-R02** · 2026-12-11 · Web documentation correction only

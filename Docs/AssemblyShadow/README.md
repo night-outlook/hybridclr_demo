@@ -1,3 +1,13 @@
+# Build custody R01 · independent review requested
+
+**D5B-P01-BUILD-CUSTODY-R01** · 2026-12-11 · Web source only
+
+Read [WEB_TO_LOCAL](Handoff/WEB_TO_LOCAL.md), then the [build comparison acceptance](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_2026-12-11/BUILD_COMPARISON_ACCEPTANCE.md), [custody analysis](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_2026-12-11/CUSTODY.md), [state](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_2026-12-11/STATE.json) and [independent review request](History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_2026-12-11/INDEPENDENT_REVIEW_REQUEST.md). Primary accepts PassBuildComparisonSourceOnly from `6bb7ce1e65a25581c5635627d070aa7f1d5b6fe0`. BC-IR-01 is closed for documentation only. The new comparison checks for breaks in supplied custody evidence from preflight through retrieval. Matching snapshots alone leave gaps. The synthetic results grant no authority.
+
+**Operational G2 remains blocked.** All earlier passes stand. BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION. No trust root adopted. All 25 actual RA/CQ rows and F01–F13 remain open. PE-02 independently required. No Local assignment or Mac operation. Earlier assignments below are historical.
+
+---
+
 # Build comparison R02 · independent review of BC-IR-01 requested
 
 **D5B-P01-BUILD-COMPARISON-R02** · 2026-12-11 · Web documentation correction only
