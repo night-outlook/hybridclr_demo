@@ -151,13 +151,14 @@ def campaign(snapshot, root, digest, samples_sha):
             require(sha(player) == info['playerReceiptSha256'] and player.is_relative_to(project),
                     'Wrong Player receipt')
             setattr(batch, 'resource_on' if name == 'player-on' else 'resource_off', player)
-    require(not (root/'structural-storage').exists(), 'Already started')
+    require(not (root/'resource-signatures-v2').exists() and not (root/'campaign-v2.json').exists()
+            and not (root/'structural-storage-v2').exists(), 'Already started')
     subprocess.run([sys.executable, '-B', str(HERE.parent/'Maintenance/space_policy.py'), 'plan',
                     str(POOL), '--peak-mib', '8192', '--growth-mib', '1536'], check=True)
     result = dict(generation=digest, samplesSha256=samples_sha, analysisDemo=tools_pin, remoteAuthority='NotRun', observations=[],
                   R03Accepted=False, H2Passed=False, runtimeAcceptance=False)
     paths = {'output':root, 'temporary':Path('/private/tmp'), 'workspace':batch.workspace}
-    batch.space = space = storage.StorageSession(root/'structural-storage', paths)
+    batch.space = space = storage.StorageSession(root/'structural-storage-v2', paths)
     batch.phase = 'preflight'
     try:
         first = space.observe('before')
@@ -201,7 +202,7 @@ def campaign(snapshot, root, digest, samples_sha):
         raise
     finally:
         result['storage'] = space.finish(batch_started=True,batch_exit=0 if result.get('completed') else None)
-        write(root/'campaign.json', result)
+        write(root/'campaign-v2.json', result)
     require(result['storage']['state'] == 'Passed', 'Storage failed')
 
 

@@ -13,3 +13,15 @@ class SigningTests(unittest.TestCase):
                     {k:v for k,v in after.items() if k != LIST}]:
             with self.assertRaises(ContractError):
                 check_delta(before, bad)
+
+    def test_split_codesign_diagnostics(self):
+        from pathlib import Path
+        from subprocess import CompletedProcess
+        from resource_signing import check_original_failure
+        app = Path('/tmp/fixture.app')
+        summary = str(app)+': a sealed resource is missing or invalid'
+        reason = 'file modified: '+str(app/LIST)
+        check_original_failure(app, CompletedProcess([], 1, reason, summary))
+        for output in ('',reason+'\nextra',reason+'\n'+reason,'file modified: /wrong'):
+            with self.assertRaises(ContractError):
+                check_original_failure(app, CompletedProcess([], 1, output, summary))

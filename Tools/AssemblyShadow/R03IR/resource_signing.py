@@ -19,6 +19,16 @@ def check_delta(before, after):
             'Unexpected change outside main executable and resource seal')
 
 
+def check_original_failure(app, result):
+    # codesign emits the filename on stdout and the error summary on stderr.
+    summary = str(app)+': a sealed resource is missing or invalid'
+    modified = 'file modified: '+str(app/LIST)
+    messages = [s for stream in (result.stdout, result.stderr) for s in stream.splitlines()
+                if not s.startswith(('--prepared:', '--validated:'))]
+    require(result.returncode == 1 and sorted(messages) == sorted([summary, modified]),
+            'Unexplained signature failure')
+
+
 def seal(root, role, receipt, expected):
     row = json.loads(file(receipt).read_bytes())
     app = Path(row['playerOutput'])
@@ -30,14 +40,12 @@ def seal(root, role, receipt, expected):
     require(original == expected and LIST in original, 'Original package differs from observation')
     result = subprocess.run(['/usr/bin/codesign','--verify','--strict','--deep','--verbose=2',str(app)],
                             timeout=30, capture_output=True, text=True)
-    folder = root/'resource-signatures'/role
+    folder = root/'resource-signatures-v2'/role
     folder.mkdir(parents=True)
     (folder/'verification.log').write_text(result.stdout+result.stderr)
     if result.returncode == 0:
         return dict(kind='Original', files=original)
-    errors = [s for s in result.stderr.splitlines() if not s.startswith(('--prepared:', '--validated:'))]
-    require(result.returncode == 1 and errors == [str(app)+': a sealed resource is missing or invalid',
-            'file modified: '+str(app/LIST)], 'Unexplained signature failure')
+    check_original_failure(app, result)
     log = root/'resource-logs'/(role+'.log')
     require('[PatchScriptAssembliesJson] add hotfix assembly:AssemblyShadowBaseline.HotUpdate.dll to '
             + str(app/LIST) in file(log).read_text(errors='replace'), 'Missing postprocessor evidence')
