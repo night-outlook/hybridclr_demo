@@ -86,6 +86,12 @@ python3 -B Tools/AssemblyShadow/R03IR/install_checkpoints.py --workspace "$SNAPS
 
 **Runtime, separate decision.** IR must assess a concrete independent observer before launch. Bind a unique launch identity and actual loaded images to sealed build digests, command and nonce. Record the sole waiter, outcome, deadlines, cancellation, durable result closure, failure recovery and quiescence. PID snapshots, launcher reports and later log review alone cannot establish these facts. Both High findings remain open.
 
+### Release feasibility trial
+
+The owner authorized necessary builds and runs on 12 Dec. IR review 6fd067fc-394a-4921-af8a-9d815875a40f supports one ordinary Release ON trial to measure data availability before qualifying an independent observer. LV preflight 026946a0-c5a5-49b2-be0a-0be2b2ad0de6 verified local tools and about 93.5 GiB free. [The supervised entry point](../../../../Tools/AssemblyShadow/R03IR/release_trial.py) stages one isolated project, starts the listener first, then uses R03 unity_command with the R02 supervisor. C++ Release uses Unity Development, diagnostics 2, the ordinary probe and -MD. No automatic retry or Player dispatch.
+
+Budget a 24 GiB peak and 14 GiB retained under the existing pool cap. The estimate allows twice the observed 5.4 GiB for the shared Library and HybridCLRData, plus room for the app, symbols, logs and temporary copies. Recheck capacity under lock. Retain task-local originals through triage. Report failures independently, including partial logs, missing events, unsupported actions and absent headers. A successful trial cannot establish pre-action identity, linked archive membership, signing, runtime behavior or either High finding.
+
 ## Per-cell review index
 
 Every row includes the cell checks above. The last column is the remaining independent review scope.

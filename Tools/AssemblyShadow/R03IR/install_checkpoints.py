@@ -56,7 +56,7 @@ def instrument(project, config):
     config.write_text(json.dumps(data, indent=2, sort_keys=True) + '\n')
 
 
-def serve(capture, snapshot, timeout=600):
+def serve(capture, snapshot, timeout=600, *, stopped=None, check=None):
     """LV starts this before Editor startup and routes later actions to the same capture."""
     folder = capture.build / 'checkpoints'
     try:
@@ -68,6 +68,7 @@ def serve(capture, snapshot, timeout=600):
             deadline = time.monotonic() + timeout
             request = folder / (phase + '.json')
             while not request.exists():
+                require(stopped is None or not stopped.is_set(), 'Editor exited before ' + phase)
                 require(time.monotonic() < deadline, 'Missing checkpoint: ' + phase)
                 time.sleep(.05)
             started = time.monotonic()
@@ -85,6 +86,8 @@ def serve(capture, snapshot, timeout=600):
                 getattr(capture, phase)()
             require(row['configSha256'] == capture.config_sha, 'Configuration changed between checkpoints')
             require(time.monotonic() - started < 110, 'Expired checkpoint: ' + phase)
+            if check is not None:
+                check()
             capture.record('checkpoint', phase=phase, request=row)
             temp = folder / nonce
             with temp.open('x') as stream:
