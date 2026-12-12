@@ -1,0 +1,201 @@
+{
+  "additional": {
+    "counts": {
+      "Discrepancy": 111,
+      "Refused": 217,
+      "Unadjudicated": 129
+    },
+    "pin": {
+      "bytes": 23474,
+      "gitBlob": "7ad6ef183da14660785e49497428bbf6e1693500",
+      "sha256": "7e6951ad494a47472d2a5fa9916f9135fa7dbc8cd8d9597a335a5f21edf984db"
+    },
+    "rows": 457
+  },
+  "allEarliestIssuesMatched": true,
+  "baseCommit": "661fca5e3bfa5a77b926d889ad37e62ae62e275e",
+  "baseTree": "1b8e1b7c9566e156cbe63ad1a0039005ddb4c582",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_INDEPENDENT_REVIEW_2026-12-11/checks/review.py"
+      ],
+      "exit": 0,
+      "matched": "IDENTITIES.json",
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 21503,
+        "gitBlob": "3b060afa7e42a52ba4e93c1a3c3755551d82c3eb",
+        "sha256": "bd04e8fdc769ad1656a6ab9aeca9aa2c73f66a01069e7a245a3111016b3eb455"
+      },
+      "timeoutSeconds": 120
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_INDEPENDENT_REVIEW_2026-12-11/checks/review.py",
+        "replay"
+      ],
+      "exit": 0,
+      "matched": "raw/replay.json",
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 4487,
+        "gitBlob": "773bfebe3be1858e72ca15e7e7d11df66875bf89",
+        "sha256": "64b3ccdf773be82e6f573aaeb965c03e518e52afcfe2d14091cd314fe3847b39"
+      },
+      "timeoutSeconds": 200
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_INDEPENDENT_REVIEW_2026-12-11/checks/review.py",
+        "challenge"
+      ],
+      "exit": 0,
+      "matched": "raw/challenge.json",
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 10233,
+        "gitBlob": "1673868b888685136ff007083dcb8918208f2a73",
+        "sha256": "f191b767c92189ca8706a8694cd4f5e0e5625aaf24255d4beec66ee52b04fe45"
+      },
+      "timeoutSeconds": 360
+    },
+    {
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "-B",
+        "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_INDEPENDENT_REVIEW_2026-12-11/checks/review.py",
+        "matrix"
+      ],
+      "exit": 0,
+      "matched": "raw/additional.tsv",
+      "stderr": {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 23474,
+        "gitBlob": "7ad6ef183da14660785e49497428bbf6e1693500",
+        "sha256": "7e6951ad494a47472d2a5fa9916f9135fa7dbc8cd8d9597a335a5f21edf984db"
+      },
+      "timeoutSeconds": 360
+    }
+  ],
+  "correctionCommit": "cd482d627e98137892f26063b58f830c7f0e8f14",
+  "correctionTree": "6674e7e960970c229d8442532e243046cf9228ad",
+  "date": "2026-12-11",
+  "evidenceCommit": "2839d9eddf2ca0c7001dc64e7ec07583fa67b23a",
+  "evidenceTree": "f0669351c3bd69a4927809d02e59e9bc0c57aae5",
+  "gitLazyFetch": false,
+  "historicalPublicationCheck": {
+    "actualSoleParentOfH": "e12b8335fa3c83114f58f8c66b4680018bd301e3",
+    "actualSoleParentOfP": "6bb7ce1e65a25581c5635627d070aa7f1d5b6fe0",
+    "contractField": "External readback binds H, its tree, this contract and latest repository heads.",
+    "contractMatchesGit": true,
+    "contractSoleParent": "e12b8335fa3c83114f58f8c66b4680018bd301e3",
+    "field": "publicationIdentity",
+    "line": 102,
+    "location": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R01_2026-12-11/REMOTE_STATE.json",
+    "matchesCustodyPublication": false,
+    "priorCorrection": "a02b5c45cef4e29458eb5cf75315ab2dcf6aaf4c",
+    "priorCorrectionSoleParent": "4cafefd1d11d19eb3030d0961d055928fce1b3c4",
+    "priorPath": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R02_2026-12-11/REMOTE_STATE.json",
+    "priorValue": "External readback identifies correction C, its tree and the latest heads. C has sole parent B.",
+    "value": "External readback identifies correction C, its tree and the latest heads. C has sole parent B."
+  },
+  "intervals": {
+    "additional": {
+      "covered": 885,
+      "gapped": 651,
+      "refused": 7
+    },
+    "firstGaps": {
+      "0": 256,
+      "1": 72,
+      "18446744073709551612": 1,
+      "18446744073709551614": 2,
+      "2": 76,
+      "3": 247,
+      "9223372036854775807": 1,
+      "9223372036854775809": 2
+    },
+    "groups": {
+      "boundary": {
+        "covered": 4,
+        "gapped": 6
+      },
+      "exhaustive": {
+        "covered": 9613,
+        "gapped": 627
+      },
+      "permutations": {
+        "covered": 24,
+        "gapped": 24
+      }
+    },
+    "totals": {
+      "boundary": 10,
+      "covered": 9641,
+      "exhaustive": 10240,
+      "gapped": 657,
+      "permutations": 48,
+      "total": 10298
+    }
+  },
+  "matchedAllFour": true,
+  "operationalExecution": false,
+  "optimizedIdentical": true,
+  "original": {
+    "counts": {
+      "Discrepancy": 238,
+      "Refused": 149,
+      "Unadjudicated": 140
+    },
+    "pin": {
+      "bytes": 23431,
+      "gitBlob": "82629a904305581b001d9995c472944eded1d923",
+      "sha256": "f7bde5e0f12edfccf409ee869606c04de199a3b72ca726d2613e042fc8f535c2"
+    },
+    "rows": 527
+  },
+  "originalBaseCommit": "6bb7ce1e65a25581c5635627d070aa7f1d5b6fe0",
+  "originalBaseTree": "e0adf0f790a82289cf672159d435da0f2dece077",
+  "originalMismatchReproduced": true,
+  "platform": "Linux x86_64",
+  "python": "3.12.16",
+  "repository": "night-outlook/hybridclr_demo",
+  "requestId": "D5B-P01-BUILD-CUSTODY-R02",
+  "reviewedDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_CUSTODY_R02_2026-12-11",
+  "schemaVersion": 1,
+  "sourceCommit": "e12b8335fa3c83114f58f8c66b4680018bd301e3",
+  "sourceTree": "17793f52b6266eb47acdaea70ce340886bba8370",
+  "timezone": "America/Los_Angeles"
+}
