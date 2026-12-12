@@ -52,15 +52,15 @@ def instrument_tail(project, config, root):
     row, = [r for r in record['files'] if r['path'] == 'Assets/R03Player.cs']
     row.update(sha256=sha(path), origin=dict(kind='IsolatedNativeTail', sourceSha256=row['sha256'],
                                           instrumentSha256=sha(Path(__file__))))
-    manifest.write_text(json.dumps(record, indent=2, sort_keys=True)+'\\n')
+    manifest.write_text(json.dumps(record, indent=2, sort_keys=True)+'\n')
     data = read(config)
     overlay = file(data['overlayPath'])
     require(sha(overlay) == data['overlaySha256'], 'Overlay changed')
     out = root/'focused.cpp'
     with out.open('xb') as stream:
-        stream.write(overlay.read_bytes() + b'\\n' + file(HERE/'PlayerProject/R03FocusedTail.cpp').read_bytes())
+        stream.write(overlay.read_bytes() + b'\n' + file(HERE/'PlayerProject/R03FocusedTail.cpp').read_bytes())
     data.update(overlayPath=str(out), overlaySha256=sha(out), sourceManifestSha256=sha(manifest))
-    config.write_text(json.dumps(data, indent=2, sort_keys=True)+'\\n')
+    config.write_text(json.dumps(data, indent=2, sort_keys=True)+'\n')
 
 
 def project_tail(data, case, pid):

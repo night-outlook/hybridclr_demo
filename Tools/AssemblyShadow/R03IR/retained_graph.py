@@ -9,6 +9,21 @@ from build_capture import file, write
 from release_trial import HERE, POOL, UNITY
 
 
+def parse_case(stdout):
+    data = dict(before={}, after={})
+    for line in stdout.splitlines():
+        tag, *values = line.split('\t')
+        if tag in ('before', 'after'):
+            require(len(values) == 2 and values[0] not in data[tag], 'Invalid graph assembly')
+            data[tag][values[0]] = values[1]
+        else:
+            require(tag in ('roots', 'order', 'closure', 'rejection') and
+                    tag not in data and len(values) == 1, 'Invalid graph row')
+            data[tag] = values[0].split(',') if values[0] else []
+    require(data['before'] and data['after'] and 'roots' in data, 'Missing graph rows')
+    return data
+
+
 def run(output):
     require(output.parent == POOL and not output.exists() and output.resolve() == output, 'New task required')
     package = HERE.parents[3]/'hybridclr_unity'
@@ -36,13 +51,7 @@ def run(output):
                                 capture_output=True, timeout=90, cwd=output)
         (output/(label+'.log')).write_text(result.stdout + result.stderr)
         result.check_returncode()
-        data = dict(before={},after={})
-        for line in result.stdout.splitlines():
-            tag, *values = line.split('\\t')
-            if tag in ('before','after'):
-                data[tag][values[0]] = values[1]
-            else:
-                data[tag] = values[0].split(',') if values[0] else []
+        data = parse_case(result.stdout)
         require(data.get('rejection') == ([reject] if reject else None), 'Unexpected decision '+label)
         if roots is not None:
             require(sorted(data['roots']) == sorted(roots), 'Semantic roots differ '+label)

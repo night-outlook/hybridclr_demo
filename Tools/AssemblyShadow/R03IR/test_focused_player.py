@@ -32,3 +32,32 @@ class MatrixTests(unittest.TestCase):
         from focused_tail import project_tail
         with self.assertRaises(ContractError):
             project_tail(dict(kind='R03FocusedNativeTailV1', pid=3, prior=dict(pid=4)), {}, 3)
+
+    def test_mono_rows(self):
+        from retained_graph import parse_case
+        data = parse_case('before\tA\tabc\nafter\tA\tdef\nroots\tA\norder\t\n')
+        self.assertEqual(data['after'], {'A': 'def'})
+        self.assertEqual(data['order'], [])
+        with self.assertRaises(ContractError):
+            parse_case(r'roots\tA')
+
+    def test_tail_staging(self):
+        import tempfile
+        import json
+        from focused_tail import instrument_tail, HERE, sha, read
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            (root/'Assets').mkdir()
+            path = root/'Assets/R03Player.cs'
+            path.write_bytes((HERE.parent/'R03/PlayerProject/R03Player.cs').read_bytes())
+            manifest = root/'source-inputs.json'
+            manifest.write_text(json.dumps(dict(files=[dict(path='Assets/R03Player.cs', sha256=sha(path))])))
+            overlay = root/'source.cpp'
+            overlay.write_bytes(b'// original')
+            config = root/'config.json'
+            config.write_text(json.dumps(dict(overlayPath=str(overlay), overlaySha256=sha(overlay))))
+            instrument_tail(root, config, root)
+            self.assertEqual(read(config)['sourceManifestSha256'], sha(manifest))
+            self.assertEqual(read(manifest)['files'][0]['sha256'], sha(path))
+            self.assertTrue((root/'focused.cpp').read_bytes().startswith(b'// original\n//'))
