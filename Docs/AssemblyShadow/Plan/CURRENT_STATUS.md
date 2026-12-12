@@ -1,5 +1,7 @@
 # M07R / R03 · Mac local handoff · 2026-12-12
 
+[Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
+
 The [independent verdict](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PARENT_DECISION_R01_INDEPENDENT_REVIEW_2026-12-11/INDEPENDENT_REVIEW.md) at `acd6c4b06b1270220df86fce868ced714674eb59` is **PassParentDecisionDesignOnly**. Keep the existing route first. The split parent remains conditional. BindingBlocked, Provider Adapter Unavailable and CLOSED_NO_LOCAL_EXECUTION still apply to the controlled path. No private evidence access, adoption or execution follows from migration.
 
 **2026-12-12 · Three roles active.** [Local validation decision and 90-cell index](stages/R03-local-validation-decision.md). IR confirmed that transport can be simplified. Direct execution has no equivalent independent observer yet. PI reconciled 59 historical launch records. IR matched generated tables in both resource images. The owner approved retirement of irrecoverable historical proof requirements. See the [storage policy](STORAGE_POLICY.md) for new tasks.

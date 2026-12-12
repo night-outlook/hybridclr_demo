@@ -1,4 +1,4 @@
-> **2026-12-12 · Mac local mainline** — [Current status and next decision](../Plan/CURRENT_STATUS.md). Earlier Web handoffs below are historical.
+> **[Progress dashboard](../Plan/PROGRESS.md)** · [Detailed status](../Plan/CURRENT_STATUS.md). Earlier Web handoffs below are historical.
 
 # G2 preparation · Critical decision on the supervisor’s parent
 
