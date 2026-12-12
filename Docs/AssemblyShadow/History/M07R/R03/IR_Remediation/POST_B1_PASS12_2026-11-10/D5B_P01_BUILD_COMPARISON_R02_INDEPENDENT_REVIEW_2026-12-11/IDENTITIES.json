@@ -1,0 +1,617 @@
+{
+  "authority": {
+    "G2": "Blocked_NoG2AssignmentOrAuthorization",
+    "PE02IndependentlyRequired": true,
+    "actualCallerQualification": "NotEstablished",
+    "actualRAorCQRowsClosed": 0,
+    "actualRuntimeAdmission": "NotEstablished",
+    "allActualRowsOpen": 25,
+    "binding": "BindingBlocked",
+    "localAssignment": "None",
+    "production": "CLOSED_NO_LOCAL_EXECUTION",
+    "providerAdapter": "Unavailable",
+    "readerInvocationAuthorized": false,
+    "readerScopeDecision": "NotReady",
+    "trustRootAdopted": false,
+    "unknownRows": 20,
+    "unsupportedUnchangedR04RecipeOnly": [
+      "CQ-03",
+      "CQ-05",
+      "CQ-06",
+      "CQ-09",
+      "CQ-10"
+    ]
+  },
+  "baseCommit": "4cafefd1d11d19eb3030d0961d055928fce1b3c4",
+  "baseTree": "3c510d01ac929e52b46c050d6e6f214699644904",
+  "branch": "codex/assembly-shadow-r01b-h1",
+  "correctionCommit": "a02b5c45cef4e29458eb5cf75315ab2dcf6aaf4c",
+  "correctionTree": "bae19f52e2afa7afa8fcc4b3ad366e4e5d1bb862",
+  "date": "2026-12-11",
+  "derivation": {
+    "argumentMatrix": {
+      "argumentCountCases": [
+        "build/a/extra",
+        "build/a/split",
+        "build/b/extra",
+        "build/b/split",
+        "joint/omit"
+      ],
+      "argumentRefusals": 66,
+      "individualMutationPositions": {
+        "a": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "b": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ]
+      },
+      "sharedArgumentCases": [
+        "joint/duplicate",
+        "joint/flags",
+        "joint/include",
+        "joint/replace",
+        "joint/swap",
+        "joint/target"
+      ]
+    },
+    "directories": [
+      ".",
+      "src",
+      "build-a",
+      "build-b",
+      "tmp-a",
+      "tmp-b",
+      "bin",
+      "observe",
+      "qualify",
+      "call",
+      "witness"
+    ],
+    "expandedTemplate": [
+      "$(NATIVE_CC)",
+      "-std=c11",
+      "-Os",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic",
+      "-D_DARWIN_C_SOURCE",
+      "-arch",
+      "arm64",
+      "-mmacosx-version-min=13.0",
+      "-isysroot",
+      "$(NATIVE_SYSROOT)",
+      "-pthread",
+      "main.c",
+      "driver.c",
+      "backend_darwin.c",
+      "control.c",
+      "hash.c",
+      "json.c",
+      "launch.c",
+      "packet.c",
+      "request.c",
+      "fixture.c",
+      "observer.c",
+      "private_io.c",
+      "store.c",
+      "-lproc",
+      "-o",
+      "$(NATIVE_OUT)"
+    ],
+    "extendedTrials": [
+      {
+        "changed": "a",
+        "lengths": [
+          33,
+          30
+        ],
+        "reason": "argument count"
+      },
+      {
+        "changed": "b",
+        "lengths": [
+          30,
+          33
+        ],
+        "reason": "argument count"
+      },
+      {
+        "changed": "ab",
+        "lengths": [
+          33,
+          33
+        ],
+        "reason": "argument count"
+      }
+    ],
+    "fixedReservation": 5768738,
+    "literalTokens": [
+      "\"$(NATIVE_CC)\"",
+      "-std=c11",
+      "-Os",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic",
+      "-D_DARWIN_C_SOURCE",
+      "-arch",
+      "arm64",
+      "-mmacosx-version-min=13.0",
+      "-isysroot",
+      "\"$(NATIVE_SYSROOT)\"",
+      "-pthread",
+      "$(SOURCES)",
+      "-lproc",
+      "-o",
+      "\"$(NATIVE_OUT)\""
+    ],
+    "onlyDifferences": [
+      29
+    ],
+    "regularFileCaps": {
+      "bin/p01-supervisor": 1048576,
+      "build-a/p01-supervisor": 1048576,
+      "build-b/p01-supervisor": 1048576,
+      "src/Makefile": 804,
+      "src/backend_darwin.c": 40186,
+      "src/backend_darwin.h": 6973,
+      "src/control.c": 3528,
+      "src/control.h": 1338,
+      "src/driver.c": 60528,
+      "src/driver.h": 484,
+      "src/fixture.c": 3390,
+      "src/fixture.h": 417,
+      "src/hash.c": 3299,
+      "src/hash.h": 459,
+      "src/json.c": 6136,
+      "src/json.h": 853,
+      "src/launch.c": 905,
+      "src/launch.h": 649,
+      "src/main.c": 846,
+      "src/observer.c": 36294,
+      "src/observer.h": 8224,
+      "src/packet.c": 19773,
+      "src/packet.h": 450,
+      "src/private_io.c": 20526,
+      "src/private_io.h": 2091,
+      "src/r05_literal.inc": 183800,
+      "src/request.c": 9528,
+      "src/request.h": 1546,
+      "src/store.c": 38315,
+      "src/store.h": 8980,
+      "witness/build-a.bin": 1048576,
+      "witness/build-b.bin": 1048576,
+      "witness/deploy.bin": 65536
+    },
+    "regularFiles": 33,
+    "units": [
+      "main.c",
+      "driver.c",
+      "backend_darwin.c",
+      "control.c",
+      "hash.c",
+      "json.c",
+      "launch.c",
+      "packet.c",
+      "request.c",
+      "fixture.c",
+      "observer.c",
+      "private_io.c",
+      "store.c"
+    ],
+    "vectors": [
+      [
+        "/synthetic/Compiler A",
+        "-std=c11",
+        "-Os",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_DARWIN_C_SOURCE",
+        "-arch",
+        "arm64",
+        "-mmacosx-version-min=13.0",
+        "-isysroot",
+        "/synthetic/SDK A",
+        "-pthread",
+        "main.c",
+        "driver.c",
+        "backend_darwin.c",
+        "control.c",
+        "hash.c",
+        "json.c",
+        "launch.c",
+        "packet.c",
+        "request.c",
+        "fixture.c",
+        "observer.c",
+        "private_io.c",
+        "store.c",
+        "-lproc",
+        "-o",
+        "/Users/ah/P01NativeG2R01/build-a/p01-supervisor"
+      ],
+      [
+        "/synthetic/Compiler A",
+        "-std=c11",
+        "-Os",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-D_DARWIN_C_SOURCE",
+        "-arch",
+        "arm64",
+        "-mmacosx-version-min=13.0",
+        "-isysroot",
+        "/synthetic/SDK A",
+        "-pthread",
+        "main.c",
+        "driver.c",
+        "backend_darwin.c",
+        "control.c",
+        "hash.c",
+        "json.c",
+        "launch.c",
+        "packet.c",
+        "request.c",
+        "fixture.c",
+        "observer.c",
+        "private_io.c",
+        "store.c",
+        "-lproc",
+        "-o",
+        "/Users/ah/P01NativeG2R01/build-b/p01-supervisor"
+      ]
+    ]
+  },
+  "document": {
+    "changedLines": [
+      3,
+      5,
+      11,
+      12,
+      13,
+      19
+    ],
+    "correctedLine": 13,
+    "correctedPin": {
+      "bytes": 6766,
+      "gitBlob": "680350464343e94f7e16c2433ec16eee6134272e",
+      "sha256": "0b5a9c9598da3cba4494d3a536ab5b5e52b04e7e6242dcb88e8ec4caea8ffa68"
+    },
+    "correctedText": "Each argument vector has 30 tokens including the compiler. Only the output path at index 29 differs.",
+    "exactReversal": true,
+    "oldPin": {
+      "bytes": 6459,
+      "gitBlob": "e7389fbd007c5b08e5e46b1bbb38c2ed3581d9fb",
+      "sha256": "2a4148547410f6ab3a37f8ebc1366ec4b9b1aa4820f63cf44c879a0dc5e4b9e2"
+    },
+    "originalText": "Each argument vector has 33 tokens including the compiler. Only the output path differs.",
+    "redirectedLinks": {
+      "COMPARISON.json": "c0f81f9c0c3af29f9e77e859159c273aec52399e",
+      "MATRIX.tsv": "ed594545346ebef80fcfcd285f0bf30b8c4be10b",
+      "REPLAY.md": "cc3912dd16dca4bfada43115c55d996f00c3cd4d",
+      "checks/build_comparison.py": "e5d8b72a6e27c2f0728d778f2df431733e2f334e",
+      "checks/check_comparison.py": "9ee568b252615144f1c45361d918af2dc9850aa7",
+      "checks/source_set.py": "00d5685b00585b0513d0cf037097b3f0a66d7d30"
+    },
+    "rejectedVariants": [
+      "historical",
+      "token33",
+      "index28",
+      "files30"
+    ]
+  },
+  "entryPointPrefixBytes": {
+    "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md": 2521,
+    "Docs/AssemblyShadow/README.md": 1412
+  },
+  "evidenceCommit": "643af1aaab4957583a5d9973ec9c9ecf1d5a909d",
+  "evidenceTree": "635b5afbaef75304f216cd87ef247e27f4c3a2e2",
+  "fullDeltaPins": {
+    "Docs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md": {
+      "bytes": 724820,
+      "gitBlob": "c43846691ed9e6034c29a269d54249289c8dffdf",
+      "sha256": "9b2cd899dea13a7f86cf3bbb60d4119d84aaa5f3e559e998c8b45a6ede863644"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R02_2026-12-11/CHECKS.json": {
+      "bytes": 12400,
+      "gitBlob": "38032d0950869bd1d7a59e112f5dcbd540bcb0e0",
+      "sha256": "aa74735e993b4253f05a7bbc67d5916272225fb7c6fb53758ea11765499f2dcc"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R02_2026-12-11/COMPARISON.md": {
+      "bytes": 6766,
+      "gitBlob": "680350464343e94f7e16c2433ec16eee6134272e",
+      "sha256": "0b5a9c9598da3cba4494d3a536ab5b5e52b04e7e6242dcb88e8ec4caea8ffa68"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R02_2026-12-11/CORRECTION.md": {
+      "bytes": 4109,
+      "gitBlob": "712a86b35a98cfe93f4c887cfbba1177e59d7013",
+      "sha256": "564e09c55bd5ae5d573e308142c6f2958a8956eecc376aaa489b6e0ab8142c50"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R02_2026-12-11/INDEPENDENT_REVIEW_REQUEST.md": {
+      "bytes": 2697,
+      "gitBlob": "1cfc53f019641b6067a94bd3ead304cb0d4512cc",
+      "sha256": "59e1abe75e32226acd890b7eca2d4dd8fae2cc9b59debe593f696b03fa3804f0"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R02_2026-12-11/PRESERVATION.json": {
+      "bytes": 11544,
+      "gitBlob": "0d57030eee2cb5d475df99d02c010b8ac6028f59",
+      "sha256": "399bfd9a79c6d094fb833279b6e7becd14a2c4e38e3f69d6146e2fcd2b56cc1a"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R02_2026-12-11/PUBLICATION_CONTRACT.json": {
+      "bytes": 5516,
+      "gitBlob": "c1c55211c9398d847b43073fd30585627b7bc0fa",
+      "sha256": "9a6167ff4fa78ee9ce44a02605c2ef9807adbc8ecc5a168708d5491020b5b19e"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R02_2026-12-11/REMOTE_STATE.json": {
+      "bytes": 4024,
+      "gitBlob": "57ddd5799ad3f5c88b85f98020bc3233d16f935b",
+      "sha256": "4cab0c8704b99f4fdc726e78a2196a26897f145d8c4cab94089eda7732bccb4e"
+    },
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R02_2026-12-11/STATE.json": {
+      "bytes": 46028,
+      "gitBlob": "ae2bc0222ed3a4ec38adc12d8a846d6746f03b6e",
+      "sha256": "b9a5d4721163c8a267251d2a52bc61b8d66a859baaaf9175244ec4f0e24fb153"
+    },
+    "Docs/AssemblyShadow/README.md": {
+      "bytes": 556413,
+      "gitBlob": "012ee9d954043b4e5d373dcbe9c349faec051dbd",
+      "sha256": "68166b702700c0054f4017323d01f90443af6086dd3f1917ad8912406630f8ab"
+    }
+  },
+  "headsBeforeIndependentReturn": {
+    "hybridclr": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+    "hybridclr_demo": "a02b5c45cef4e29458eb5cf75315ab2dcf6aaf4c",
+    "hybridclr_unity": "948c0e3b4f8891481301770115e8ba4945eea6de",
+    "il2cpp_plus": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3"
+  },
+  "originalPacketTree": "b681c8c26f1dbb2bf5854abdd518f16eff32d8a4",
+  "previousReviewTree": "633c159129a22557852d22142d48de1e85064f2e",
+  "priorFinding": {
+    "actualVectorLengths": [
+      30,
+      30
+    ],
+    "area": "Published compiler argument count",
+    "classification": "DocumentationOnly",
+    "correction": "Publish a correction to COMPARISON.md line 13 giving 30 tokens including the compiler and output at index 29. Preserve the 33-file layout count and immutable P/H evidence.",
+    "derivation": "18 literal tokens minus one source placeholder plus 13 ordered translation units gives 30.",
+    "differentPositions": [
+      29
+    ],
+    "documentPin": {
+      "bytes": 6459,
+      "gitBlob": "e7389fbd007c5b08e5e46b1bbb38c2ed3581d9fb",
+      "sha256": "2a4148547410f6ab3a37f8ebc1366ec4b9b1aa4820f63cf44c879a0dc5e4b9e2"
+    },
+    "documented": "Each argument vector has 33 tokens including the compiler.",
+    "evidence": [
+      "IDENTITIES.json",
+      "raw/replay.json",
+      "raw/vectors.json",
+      "raw/comparison.json"
+    ],
+    "id": "BC-IR-01",
+    "impact": "The published length describes records that both comparator paths refuse. The fixed inventory has 33 regular files.",
+    "line": 13,
+    "location": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_2026-12-11/COMPARISON.md",
+    "observed": "Each vector contains 30 tokens including the compiler. Only index 29 differs.",
+    "refusals": [
+      {
+        "changed": "a",
+        "lengths": [
+          33,
+          30
+        ],
+        "reason": "argument count"
+      },
+      {
+        "changed": "b",
+        "lengths": [
+          30,
+          33
+        ],
+        "reason": "argument count"
+      },
+      {
+        "changed": "ab",
+        "lengths": [
+          33,
+          33
+        ],
+        "reason": "argument count"
+      }
+    ],
+    "requiredSourceChange": false,
+    "scope": "The exact paired argument boundary for parts of F02 and F07",
+    "sourceReferences": [
+      "G1 Makefile 3 and 12",
+      "build_comparison.py 11\u201312 and 190\u2013194",
+      "check_comparison.py 61\u201375 and 176\u2013180"
+    ]
+  },
+  "priorIndex": {
+    "bytes": 8795,
+    "gitBlob": "731c7c9080a0305dcf9bc7bdf78610f251db52fe",
+    "sha256": "beb0d7a241dc8eff61e4a9e2d5a94d0830fe93f4494d810d323d85e7904431d2"
+  },
+  "protectedObjects": {
+    "Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md": "152930a2e75d6db8a5cb84285ac315056caa610e",
+    "Docs/AssemblyShadow/Handoff/RETURN_TO_WEB.md": "c071b44c9fd6429fafa3bb4707c0a0a5837bdc4a",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_2026-12-11": "9999ab59b73a8dfbbde03c2aaa4c520250db2be1",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ATTEMPT_STORE_R01_INDEPENDENT_REVIEW_2026-12-11": "7c5812eed2be81e0b908156aab84d8ef5fc8720b",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_2026-12-11": "b681c8c26f1dbb2bf5854abdd518f16eff32d8a4",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R01_INDEPENDENT_REVIEW_2026-12-11": "633c159129a22557852d22142d48de1e85064f2e",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CANDIDATE_BINDING_DISPOSITION_R01_2026-12-08": "5ed55da4f7758930c3c1190dccbd1f075918f1dd",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R01_SYSTEM_ENTRYPOINTS_2026-12-04": "1ac8ba78a2fd3cb79157561c5fb27e52a85861e2",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R03_TOOL_ENVIRONMENT_2026-12-05": "9bc5b235689f947990ccba164dd8d71c4bafb4f6",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_CAPTURE_C01_R04_CHILD_ENVIRONMENT_2026-12-05": "0eb71e6c0fb6050528ac4ac07bc0080ea7792b57",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_EFFECTS_LEDGER_R01_2026-12-11": "64bcf8a5c2329a06e76501b69ebbf97671366606",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_EFFECTS_LEDGER_R01_INDEPENDENT_REVIEW_2026-12-11": "9e29fa15e2717c9ca8dc22cf4bca38aaafcc5d17",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R01_2026-12-09": "0ee42aa288381a2c98fd554d9d5071784b6cf123",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_2026-12-10": "8cdef840d6573a78c5e18c77887dbafc7b03e691",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_INDEPENDENT_REVIEW_2026-12-10": "1b8aa9cc2a76ff4e9385ead44c372e0b4bce8b7a",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G1_R05_PRIMARY_ACCEPTANCE_2026-12-10": "5a70c21e3f17f80aa97e6e0016a63fef869cbf45",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_2026-12-10": "494c0099f9fae528023da19ae2149d4050a84191",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_INDEPENDENT_REVIEW_2026-12-10": "ef6448b5de882d944d63bc80e3d718650eb76538",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_NATIVE_SUPERVISOR_G2_PREPARATION_R01_PRIMARY_ACCEPTANCE_2026-12-10": "9e9c5db7115420042ec466a53f633a476a0ade62",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_OUTER_WITNESS_R01_2026-12-11": "bb3347bfc2638ec5cb27f2ba0582b15f6ea05a17",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_OUTER_WITNESS_R01_INDEPENDENT_REVIEW_2026-12-11": "357e44ef89a2c44501bb86d4f30b98b0c1e88236",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PE02_COMPATIBILITY_R01_2026-12-11": "1f000b228ce53fe86bec5239e26be26653dc563c",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PE02_COMPATIBILITY_R01_INDEPENDENT_REVIEW_2026-12-11": "169ace507ca6930e099d1b86672ef01f402d0f94",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PRIVATE_IO_BUDGET_R01_2026-12-11": "4c1286d20443dd1826158472e16c41abefa173ad",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PRIVATE_IO_BUDGET_R01_INDEPENDENT_REVIEW_2026-12-11": "17734ee46bc1a02708470b71aa118a9c18b3fc05",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROJECT_OWNED_QUALIFICATION_PROPOSAL_R01_2026-12-09": "db1c727e5ff5af009403e1807d7ba12761647a83",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_PROVIDER_EVIDENCE_CONTINUATION_R02_2026-12-08": "395bb167aaba9c92c92043715fb980d6ef71688a",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ROSTER_COVERAGE_R01_2026-12-11": "5e1644e8e6ffa1921005f7387a916a865d3b05a0",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_ROSTER_COVERAGE_R01_INDEPENDENT_REVIEW_2026-12-11": "3f18e94c3782ecb9ac3ca455762311469ffb0532",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_CALLER_QUALIFICATION_R01_2026-12-07": "2a25a6a241df19930c94a98146c6834841143153",
+    "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_RUNTIME_PLAN_VALIDATOR_R01_2026-12-08": "559506c50f5389165f0f83fe4335de6be30d9f2d",
+    "Tools": "7101eb4e5832888506224c2cbb17c218b85d9cb6",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01NativeSupervisorV1": "81b902e7f0b19690be5b9bcb0369de157712286f",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/LAUNCH_SPEC.json": "c7b576d78162ac99b6f5e8d4da4fbe5984afca68",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01ReconcileV1/p01_reconcile_v1.py": "fd28e4eacd3aa8548786c9594b7b34e2bb729265",
+    "Tools/AssemblyShadow/R03IR/D5Local/P01RuntimePlanV1": "e089e8c8f1407079f351374cb90708541e750ae5"
+  },
+  "repository": "night-outlook/hybridclr_demo",
+  "requestId": "D5B-P01-BUILD-COMPARISON-R02",
+  "retainedFields": [
+    "acceptedAttemptStore",
+    "acceptedDesign",
+    "acceptedEffectsLedger",
+    "acceptedG1Review",
+    "acceptedG2Preparation",
+    "acceptedG2PreparationState",
+    "acceptedInvocationDataValidator",
+    "acceptedOuterWitness",
+    "acceptedPE02Compatibility",
+    "acceptedPrivateIOBudget",
+    "acceptedProjectOwnedProposal",
+    "acceptedReader",
+    "acceptedRosterCoverage",
+    "acceptedRuntimePlanValidator",
+    "actualAllocationBytes",
+    "actualBuild",
+    "actualCompatibilityAssessmentPerformed",
+    "actualDeployment",
+    "actualDisjointness",
+    "actualExclusions",
+    "actualPopulation",
+    "actualProfilesSupplied",
+    "actualRosterFit",
+    "actualSchedule",
+    "actualTargetEffects",
+    "actualToolchain",
+    "authority",
+    "authorizedModeCounts",
+    "binding",
+    "carriedEstablishedEvidence",
+    "changedOperationalLimits",
+    "completeEffectsLedger",
+    "controllerImplemented",
+    "currentPE02Fit",
+    "eligibilityChange",
+    "evidence",
+    "existingImplementationObligations",
+    "existingProviderEvidenceRoute",
+    "externalParentIdentified",
+    "g1Acceptance",
+    "gateSequence",
+    "gates",
+    "inputRegister",
+    "localAssignment",
+    "measuredDarwinOperations",
+    "nextDecision",
+    "openUnboundInputs",
+    "operationalG2Assigned",
+    "operationalG2DecisionReady",
+    "operationalGateAdded",
+    "operationalRecordSupplied",
+    "otherFacilityApis",
+    "permissionToCollectMissingInputs",
+    "preparation",
+    "priorAcceptedPasses",
+    "providerAdapter",
+    "receiptAuthority",
+    "requirementCounts",
+    "requirements",
+    "root",
+    "rosterGenerated",
+    "scope",
+    "sourceCommit",
+    "sourceTree",
+    "unsupportedUnchangedR04RecipeIds"
+  ],
+  "retainedWriteProof": "16bca49c2caf41f220443d0fb485bbc28456a13f",
+  "reviewedDirectory": "Docs/AssemblyShadow/History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_P01_BUILD_COMPARISON_R02_2026-12-11",
+  "reviewedDirectoryTree": "6047901a026571fe48afc9aeb484268a9ec8b2e8",
+  "reviewedG1Subtree": "81b902e7f0b19690be5b9bcb0369de157712286f",
+  "schemaVersion": 1,
+  "sourceCommit": "ecd37c18281b2e680f98bf95a6aedcd146a49823",
+  "sourceSubtree": "14dd70f47c5b1438cd6dc62e13e7a793ce43ccb8",
+  "sourceTree": "5c26b55ae56a511b6e48ef8e8abcad67a78c6242",
+  "timezone": "America/Los_Angeles"
+}
