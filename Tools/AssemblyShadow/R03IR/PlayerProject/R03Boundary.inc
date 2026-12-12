@@ -74,6 +74,7 @@ extern "C" void R03MeasureCut(int phase, std::string& out)
     add("enteredP6", enteredP6); add("state", state); add("active", active != nullptr);
     add("stableOwner", active == Current().activeOwner.get() && active == s_active.load());
     add("pre", pre); add("post", count()); add("denied", error != nullptr);
+    R03Inventory().Append(out);
 }
 
 namespace {

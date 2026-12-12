@@ -176,7 +176,8 @@ CONTROLS = {
 
 
 def supervised(root, digest, role):
-    from supervised_build import inventory, verify, PINS
+    from supervised_build import inventory, verify, verify_index, DERIVED_NODES, PINS
+    from publication_boundary import FIRST_PACKAGE, SECOND_PACKAGE
     require(root.parent == POOL and root.resolve(strict=True) == root, 'Foreign control')
     receipt = file(root/'supervised.json')
     require(sha(receipt) == digest, 'Control receipt mismatch')
@@ -191,6 +192,11 @@ def supervised(root, digest, role):
             {p: (app/p).stat().st_mode for p in record['files']} == record['modes'], 'Control app drift')
     require({p.name: sha(file(p)) for p in root.iterdir() if p.is_file() and p != receipt}
             == record['records'], 'Control evidence drift')
+    legacy_boundary = role == 'candidate-boundary' and digest in (FIRST_PACKAGE, SECOND_PACKAGE)
+    indexed = 'action-index.json' in record['records']
+    require(indexed or role not in DERIVED_NODES or legacy_boundary, 'Missing supervised action index')
+    if indexed:
+        verify_index(root, record)
     verify(app)
     return dict(role=role, files=record['files'], receipt=digest, trial=record['trialSha256'])
 

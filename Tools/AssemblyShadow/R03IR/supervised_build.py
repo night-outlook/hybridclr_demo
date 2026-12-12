@@ -1,5 +1,7 @@
 """Build a fresh arm64 terminal app from a reviewed Bee graph. Never run it."""
 import argparse
+from collections import Counter
+import json
 import os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -14,6 +16,7 @@ from release_trial import recheck, check_role
 
 TRACE = POOL / '033e0c9f-f165-434e-9c8c-c969e4f4d2eb/link.log'
 TRACE_SHA = 'd3c0d0f9c890b500e6a7b6d2ef8c3322d6185c4a59782b68f836974ca058e7de'
+CODESIGN = '/usr/bin/codesign'
 
 
 TAIL_INPUTS = {
@@ -38,8 +41,10 @@ PINS = {
 }
 
 
+DERIVED_NODES = {'candidate-boundary': {276, 279}, 'candidate-handles': {279}}
 for roster in (TAIL_INPUTS, PINS):
-    roster['candidate-boundary'] = roster['candidate-tailrelease']
+    for derived_role in DERIVED_NODES:
+        roster[derived_role] = roster['candidate-tailrelease']
 
 
 def invoke(root, name, args, cwd):
@@ -50,6 +55,35 @@ def invoke(root, name, args, cwd):
 
 def snapshot(paths):
     return {str(p): identity(p) for p in sorted(set(map(Path, paths)))}
+
+
+def fingerprint(value):
+    return bee_events.digest(json.dumps(value, sort_keys=True, separators=(',', ':')).encode())
+
+
+def observe(root, name, kind, args, cwd, expected, targets, manifest):
+    """Bracket one process. Refer to shared identities instead of copying all headers per object."""
+    require(targets and len(set(targets)) == len(targets) and all(
+        not Path(p).exists() and not Path(p).is_symlink() for p in targets), 'Stale or duplicate output')
+    manifest_sha = sha(file(root/manifest))
+    before = snapshot(expected)
+    require(before == expected, 'Input drift before ' + name)
+    before_sha = fingerprint(before)
+    invoke(root, name, args, cwd)
+    after = snapshot(expected)
+    require(after == before, 'Input drift during ' + name)
+    outputs = snapshot(file(p) for p in targets)
+    records = {name + ext: sha(file(root/(name + ext))) for ext in ('.command.json', '.exit.json', '.log')}
+    records[manifest] = manifest_sha
+    return dict(kind=kind, records=records, inputCount=len(before), beforeSha256=before_sha,
+                afterSha256=fingerprint(after), outputs=outputs)
+
+
+def check_derivation(role, derived, sources):
+    require(set(derived) == set(map(str, DERIVED_NODES[role])), 'Missing derived translation units')
+    for row in derived.values():
+        require(row and all(k in sources and sources[k]['sha256'] == v for k, v in row.items()),
+                'Derived source drift')
 
 
 def dependencies(project, dep):
@@ -73,7 +107,7 @@ def trace_files(lines):
     return libraries, objects, members
 
 
-def native(root, project, nodes, role):
+def native(root, project, nodes, role, actions):
     plan, sources, derived = {}, set(), {}
     for i, node in enumerate(nodes):
         kind = bee_events.KINDS.get(node['Annotation'].split()[0])
@@ -94,21 +128,26 @@ def native(root, project, nodes, role):
                          ('0' if role == 'candidate-off' else '2')) in args
                     and '-DHYBRIDCLR_R03_RUNTIME_PROBE=1' in args, 'Wrong native controls')
             sources.update(paths)
-            if role == 'candidate-boundary' and i in (276, 279):
-                from publication_boundary import derive
+            if i in DERIVED_NODES.get(role, ()):
+                if role == 'candidate-handles':
+                    from retained_handles import derive
+                else:
+                    from publication_boundary import derive
                 args, paths, derived[str(i)] = derive(root, project, i, args, paths)
                 sources.update(paths)
         plan[i] = kind, args, rel, paths
-    if role == 'candidate-boundary':
-        require(set(derived) == {'276', '279'}, 'Missing boundary translation units')
+    before = snapshot(sources)
+    if role in DERIVED_NODES:
+        check_derivation(role, derived, before)
         write(root/'derivation.json', derived)
     (link_id,) = [i for i in plan if plan[i][0] == 'link']
     _, link, image, _ = plan[link_id]
     sdk = Path(compiler.option(link, '-isysroot'))
     tools = [Path(CLANG), Path(CLANG).with_name('ld'), sdk / 'SDKSettings.json']
-    before = snapshot(sources.union(tools))
+    before.update(snapshot(tools))
     write(root/'native-inputs.json', before)
-    artifacts = {}
+    artifacts, prefixes = {}, {}
+    compile_tools = [CLANG, str(sdk/'SDKSettings.json')]
 
     def compile_one(i):
         kind, args, rel, paths = plan[i]
@@ -116,31 +155,50 @@ def native(root, project, nodes, role):
         cmd = list(args)
         cmd[cmd.index('-o')+1] = str(out)
         bound = {}
+        prefix = None
+        inputs = {p: before[p] for p in [*map(str, paths), *compile_tools]}
         if '-include-pch' in cmd:
             pos = cmd.index('-include-pch')+1
             key = cmd[pos]
-            require(key in artifacts and sha(file(root/key)) == artifacts[key], 'Missing fresh PCH')
-            bound[key] = artifacts[key]
+            require(key in prefixes, 'Missing fresh PCH')
+            prefix = prefixes[key]
+            bound[key] = artifacts[key]['sha256']
             cmd[pos] = str(root/key)
-        require(not out.exists(), 'Stale output')
-        write(root/f'{i}.inputs.json', dict(paths=sorted(map(str, paths)), pch=bound))
-        invoke(root, str(i), cmd, project)
-        require(dependencies(project, out.with_suffix('.d')) == paths, 'Dependency set changed')
-        return str(rel), sha(file(out))
+            inputs[cmd[pos]] = artifacts[key]
+        parsed = bee_events.pch.parse_action(cmd, project, kind == 'pch')
+        source, dep = Path(parsed['source']), out.with_suffix('.d')
+        require(source in paths and parsed['output'] == str(out), 'Unbound translation unit')
+        manifest = f'{i}.inputs.json'
+        write(root/manifest, dict(source=str(source), paths=sorted(map(str, paths)), tools=compile_tools, pch=bound))
+        action = observe(root, str(i), kind, cmd, project, inputs, [out, dep], manifest)
+        data = bee_events.raw(dep, compiler.MAX_RESPONSE_BYTES)
+        require(bee_events.digest(data) == action['outputs'][str(dep)]['sha256'] and
+                set(bee_events.dependencies(data, project, out, source, prefix=prefix)) == paths,
+                'Dependency set changed')
+        return i, source, action
 
     for step in ('pch', 'compile'):
         with ThreadPoolExecutor(max_workers=4) as workers:
-            artifacts.update(workers.map(compile_one, [i for i in plan if plan[i][0] == step]))
+            for i, source, action in workers.map(compile_one, [i for i in plan if plan[i][0] == step]):
+                _, _, rel, paths = plan[i]
+                actions[str(i)] = action
+                artifacts[str(rel)] = action['outputs'][str(root/rel)]
+                if step == 'pch':
+                    prefixes[str(rel)] = (source, paths | {sdk/'SDKSettings.json'})
     objects = {k for k in artifacts if k.endswith('.o')}
-    require(len(artifacts) == len(plan)-1 and objects and objects == {a for a in link if a.endswith('.o')},
-            'Unexpected native coverage')
+    require(len(artifacts) == len(plan)-1 and objects and
+            sorted(objects) == sorted(a for a in link if a.endswith('.o')), 'Unexpected native coverage')
     require(snapshot(before) == before and sha(file(TRACE)) == TRACE_SHA, 'Input drift')
     libs, _, _ = trace_files(TRACE.read_text().splitlines())
     require({a for a in link if a.endswith('.a')} <= libs, 'Unrecognized archive')
     observed = snapshot(libs.union(tools))
-    require(all(sha(file(root/k)) == v for k, v in artifacts.items()), 'Changed compile output')
-    write(root/'link-inputs.json', dict(artifacts=artifacts, libraries=observed, node=link_id))
-    invoke(root, 'link', link + ['-Wl,-map,link.map,-t'], root)
+    require(all(observed[str(p)] == before[str(p)] for p in tools), 'Link tool drift')
+    write(root/'link-inputs.json', dict(artifacts={k: v['sha256'] for k, v in artifacts.items()},
+                                       libraries=observed, node=link_id))
+    inputs = {str(root/k): v for k, v in artifacts.items()}
+    inputs.update(observed)
+    actions['link'] = observe(root, 'link', 'link', link + ['-Wl,-map,link.map,-t'], root, inputs,
+                              [root/image, root/'link.map'], 'link-inputs.json')
     actual, seen, members = trace_files((root/'link.log').read_text().splitlines())
     # Symbol names can contain arbitrary bytes. Parse only the object table.
     table = (root/'link.map').read_bytes().split(b'# Sections:', 1)[0].decode().splitlines()
@@ -148,14 +206,13 @@ def native(root, project, nodes, role):
     selected = {s for s in mapped if '.a(' in s}
     require(actual <= libs and seen == objects and objects <= mapped and selected <= members
             and any('baselib.a(' in m for m in selected), 'Unbound link input or member')
-    require(snapshot(observed) == observed and all(sha(file(root/k)) == v for k, v in artifacts.items()),
-            'Link input drift')
     write(root/'selection.json', dict(traced=sorted(members), mapped=sorted(selected), libraries=sorted(actual),
                                       trace=sha(root/'link.log'), linkMap=sha(root/'link.map'),
                                       linked=sha(file(root/image))))
     return root/image
 
-def package(root, project, old, graph, link):
+
+def package(root, project, old, graph, link, index):
     app = root/old.name
     nodes = graph['Nodes']
     payload = file(graph['PayloadsFile']).read_bytes()
@@ -195,6 +252,7 @@ def package(root, project, old, graph, link):
         require(sha(file(src)) == template[str(rel)], 'Different staging source: ' + str(rel))
         sources[str(rel)] = str(src)
     inputs = snapshot([link, *sources.values()])
+    require(inputs[str(link)] == index['link']['outputs'][str(link)], 'Linked image changed before staging')
     write(root/'copy-inputs.json', dict(sources=sources, inputs=inputs, retained=reused))
     for rel in paths:
         (app/rel).parent.mkdir(parents=True, exist_ok=True)
@@ -202,6 +260,7 @@ def package(root, project, old, graph, link):
         shutil.copy2(src, app/rel)
     (app/plist).write_bytes(writes[str(old/plist)])
     require(inventory(app) == {str(p): template[str(p)] for p in [*copies, plist]}, 'Staging drift')
+    staged = snapshot(app/p for p in [*copies, plist])
 
     def sign(rel):
         i, node = actions[rel.name]
@@ -227,11 +286,19 @@ def package(root, project, old, graph, link):
             action['targets'] = [str(app/rel)]
         args[-1] = str(root/f'{i}.info')
         write(Path(args[-1]), data)
-        state = snapshot([args[0], args[1], args[-1], *action['inputs']])
+        state = snapshot([args[0], args[1], info, args[-1], CODESIGN, *action['inputs']])
+        if rel == game:
+            require(state[str(link)] == inputs[str(link)], 'Linked image changed before signing')
+        if rel == launcher:
+            require(all(state.get(k) == v for k, v in staged.items()), 'Staged image changed before signing')
+        targets = list(action['targets'])
+        if rel == launcher and str(app/seal) not in targets:
+            targets.append(str(app/seal))
         write(root/f'{i}.inputs.json', state)
-        invoke(root, str(i), args, root)
-        require(snapshot(state) == state, 'Changed signing input')
-        write(root/f'{i}.outputs.json', snapshot(action['targets']))
+        entry = observe(root, str(i), 'sign', args, root, state, targets, f'{i}.inputs.json')
+        index[str(i)] = entry
+        staged.update(entry['outputs'])
+        write(root/f'{i}.outputs.json', entry['outputs'])
 
     for rel in (game, unity, launcher):
         sign(rel)
@@ -239,12 +306,141 @@ def package(root, project, old, graph, link):
     require(set(result) == set(template) and all(result[k] == template[k] for k in result
             if k not in map(str, (game, launcher, seal))), 'Unexpected bundle difference')
     require(snapshot(inputs) == inputs, 'Changed packaging sources')
+    require(set(staged) == {str(app/k) for k in result} and snapshot(staged) == staged,
+            'Signed output drift')
+    modes = {k: (app/k).stat().st_mode for k in result}
     verify(app)
-    return result
+    return result, modes
+
+
+def check_actions(actions, records, *, fresh=True):
+    outputs = {}
+    for entry in actions.values():
+        require(all(records.get(k) == v for k, v in entry['records'].items()), 'Action record drift')
+        require(outputs.keys().isdisjoint(entry['outputs']), 'Repeated action output')
+        outputs.update(entry['outputs'])
+    if fresh:
+        require(snapshot(outputs) == outputs, 'Action output drift')
+    return outputs
+
+
+def verify_index(root, record, *, fresh=False):
+    """Replay compact joins after task-owned object files have been retired."""
+    index = read(root/'action-index.json')
+    role, records = record['role'], record['records']
+    require(index['role'] == role and index['trialSha256'] == record['trialSha256'] and
+            index['buildAccepted'] is False and index['runtimeAcceptance'] is False and
+            index['packageSha256'] == fingerprint(dict(files=record['files'], modes=record['modes'])),
+            'Action index package mismatch')
+    trial = Path(record['trial'])
+    prepared = file(trial/'prepared.json')
+    generation = read(root/'generation.json')
+    require(index['repositories'] == read(prepared)['repositories'] and
+            generation['inputs'][str(prepared)]['sha256'] == sha(prepared),
+            'Generation repositories changed')
+    actions = index['actions']
+    require(set(actions) == {p.removesuffix('.command.json') for p in records if p.endswith('.command.json')}
+            and Counter(a['kind'] for a in actions.values()) == index['counts'] and
+            index['counts']['sign'] == 3 and index['counts']['link'] == 1, 'Action coverage drift')
+    outputs = check_actions(actions, records, fresh=fresh)
+    sources = read(root/'native-inputs.json')
+    if role in DERIVED_NODES:
+        derived = read(root/'derivation.json')
+        check_derivation(role, derived, sources)
+        require(all(node in actions and actions[node]['kind'] == 'compile' for node in derived),
+                'Missing derived action')
+    link_argv = read(root/'link.command.json')['argv']
+    image = root/compiler.option(link_argv, '-o')
+    sdk = Path(compiler.option(link_argv, '-isysroot'))/'SDKSettings.json'
+    selection = read(root/'selection.json')
+    require(outputs[str(image)]['sha256'] == selection['linked'] and records['link.log'] == selection['trace']
+            and records['link.map'] == selection['linkMap'] == outputs[str(root/'link.map')]['sha256'],
+            'Link selection drift')
+    app = root/'R03Isolated.app'
+    signed = set()
+    artifacts = {}
+    for entry in actions.values():
+        if entry['kind'] in ('pch', 'compile'):
+            for p, value in entry['outputs'].items():
+                if not p.endswith('.d'):
+                    artifacts[str(Path(p).relative_to(root))] = value
+    intervals = {k: [] for k in ('pch', 'compile', 'link', 'sign')}
+    for name, entry in actions.items():
+        kind = entry['kind']
+        require(kind in ('pch', 'compile', 'link', 'sign') and (kind == 'link') == (name == 'link'),
+                'Unexpected action kind')
+        manifest = 'link-inputs.json' if name == 'link' else name+'.inputs.json'
+        command = read(root/(name+'.command.json'))
+        finish = read(root/(name+'.exit.json'))
+        require(set(entry['records']) == {manifest, name+'.command.json', name+'.exit.json', name+'.log'} and
+                type(finish['exit']) is int and finish['exit'] == 0 and
+                type(command['start']) is type(finish['end']) is int and 0 < command['start'] <= finish['end'],
+                'Incomplete action record')
+        intervals[kind].append((command['start'], finish['end']))
+        argv = command['argv']
+        data = read(root/manifest)
+        if kind in ('pch', 'compile'):
+            parsed = bee_events.pch.parse_action(argv, Path(command['cwd']), kind == 'pch')
+            out = Path(parsed['output'])
+            require(argv[0] == CLANG and data['tools'] == [CLANG, str(sdk)] and
+                    parsed['source'] == data['source'] and data['source'] in data['paths'] and
+                    set(entry['outputs']) == {str(out), str(out.with_suffix('.d'))} and
+                    out.suffix == ('.pch' if kind == 'pch' else '.o') and
+                    {str(root/p) for p in data['pch']} == ({parsed['pch']} if parsed['pch'] else set()),
+                    'Compile source or output drift')
+            if role in DERIVED_NODES and name in derived:
+                fresh_sources = {p: digest for p, digest in derived[name].items() if Path(p).parent == root}
+                require(data['source'] in fresh_sources and fresh_sources.keys() <= set(data['paths']) and
+                        all(records[Path(p).name] == digest for p, digest in fresh_sources.items()),
+                        'Unbound derivation')
+            inputs = {p: sources[p] for p in data['paths'] + data['tools']}
+            for p, digest in data['pch'].items():
+                require(p.endswith('.pch') and artifacts[p]['sha256'] == digest, 'PCH mismatch')
+                inputs[str(root/p)] = artifacts[p]
+        elif kind == 'link':
+            link_tools = (CLANG, str(sdk), str(Path(CLANG).with_name('ld')))
+            require(argv[0] == CLANG and data['artifacts'] == {k: v['sha256'] for k, v in artifacts.items()} and
+                    all(data['libraries'][p] == sources[p] for p in link_tools) and
+                    set(entry['outputs']) == {str(image), str(root/'link.map')} and
+                    sorted(p for p in argv if p.endswith('.o')) == sorted(p for p in artifacts if p.endswith('.o')),
+                    'Link artifact mismatch')
+            inputs = {str(root/p): v for p, v in artifacts.items()}
+            inputs.update(data['libraries'])
+        else:
+            inputs = data
+            require(read(root/(name+'.outputs.json')) == entry['outputs'] and
+                    argv[-1] == str(root/(name+'.info')) and inputs[argv[-1]]['sha256'] == records[name+'.info'],
+                    'Signing record drift')
+            info = read(argv[-1])[INFO]
+            expected = set(info['targets'])
+            if str(app/'Contents/MacOS/R03Isolated') in expected:
+                expected.add(str(app/'Contents/_CodeSignature/CodeResources'))
+            require(info['methodName'] == 'Run' and info['assemblyLocation'] == argv[1] and
+                    argv[-2] == 'invoke_static_method' and {argv[0], argv[1], CODESIGN, *info['inputs']} <= inputs.keys()
+                    and expected == entry['outputs'].keys(), 'Signing command drift')
+            for p, value in entry['outputs'].items():
+                rel = str(Path(p).relative_to(app))
+                require(value['sha256'] == record['files'][rel] and identity(p) == value,
+                        'Signed package mismatch')
+                signed.add(rel)
+                if rel == 'Contents/Frameworks/GameAssembly.dylib':
+                    require(inputs.get(str(image)) == outputs[str(image)], 'Unsigned image mismatch')
+                if rel == 'Contents/MacOS/R03Isolated':
+                    for key in ('GameAssembly.dylib', 'UnityPlayer.dylib'):
+                        dylib = str(app/'Contents/Frameworks'/key)
+                        require(inputs.get(dylib) == outputs[dylib], 'Signed image mismatch')
+        require(entry['inputCount'] == len(inputs) and
+                entry['beforeSha256'] == fingerprint(inputs) == entry['afterSha256'], 'Action input mismatch')
+    phases = list(intervals.values())
+    require(all(phases) and all(max(end for _, end in prev) <= min(start for start, _ in nxt)
+            for prev, nxt in zip(phases, phases[1:])), 'Action phase order mismatch')
+    require(signed == {'Contents/Frameworks/GameAssembly.dylib', 'Contents/Frameworks/UnityPlayer.dylib',
+                       'Contents/MacOS/R03Isolated', 'Contents/_CodeSignature/CodeResources'},
+            'Signing coverage drift')
 
 
 def verify(app):
-    subprocess.run(['/usr/bin/codesign', '--verify', '--deep', '--strict', str(app)], check=True, timeout=30)
+    subprocess.run([CODESIGN, '--verify', '--deep', '--strict', str(app)], check=True, timeout=30)
 
 
 def build(root, trial, digest, role):
@@ -253,7 +449,8 @@ def build(root, trial, digest, role):
             'Unpinned generation')
     report = read(trial/'trial.json')
     generation_role = {'candidate-variants': 'candidate-release', 'candidate-tailrelease': 'candidate-release',
-                       'candidate-boundary': 'candidate-release', 'candidate-taildebug': 'candidate-debug'}.get(role, role)
+                       'candidate-handles': 'candidate-release', 'candidate-boundary': 'candidate-release',
+                       'candidate-taildebug': 'candidate-debug'}.get(role, role)
     require(read(trial/'prepared.json').get('focused', False) is (role in TAIL_INPUTS), 'Wrong focused mode')
     if role in TAIL_INPUTS:
         require((sha(file(trial/'prepared.json')), sha(file(trial/'focused.cpp'))) == TAIL_INPUTS[role],
@@ -287,17 +484,28 @@ def build(root, trial, digest, role):
     require(sha(path) == coverage['graphSha256'], 'Wrong DAG')
     graph = read(path)
     require((digest, sha(file(graph['PayloadsFile']))) == PINS[role], 'Wrong trial or payload')
+    require(sha(file(TRACE)) == TRACE_SHA, 'Wrong retained linker trace')
     root.mkdir(mode=0o700)
-    inputs = snapshot([path, graph['PayloadsFile'], old.parent/'build-receipt.json',
-                       '/usr/bin/codesign', *[links/p['path'] for p in receipt['linkedDlls']]])
+    inputs = snapshot([path, graph['PayloadsFile'], old.parent/'build-receipt.json', TRACE,
+                       trial/'trial.json', trial/'prepared.json',
+                       CODESIGN, *[links/p['path'] for p in receipt['linkedDlls']]])
     write(root/'generation.json', dict(inputs=inputs, trial=str(trial), trialSha256=digest, role=role))
-    link = native(root, project, graph['Nodes'], role if role == 'candidate-boundary' else generation_role)
-    bundle = package(root, project, old, graph, link)
+    actions = {}
+    link = native(root, project, graph['Nodes'], role if role in DERIVED_NODES else generation_role, actions)
+    bundle, modes = package(root, project, old, graph, link, actions)
     require(snapshot(inputs) == inputs and recheck(trial) == baseline, 'Generation drift')
-    records = {p.name: sha(file(p)) for p in root.iterdir() if p.is_file()}
-    write(root/'supervised.json', dict(files=bundle, role=role, trial=str(trial), trialSha256=digest,
-          records=records, modes={p: (root/old.name/p).stat().st_mode for p in bundle},
+    counts = {k: baseline['counts'][k] for k in ('pch', 'compile', 'link')}
+    write(root/'action-index.json', dict(role=role, trialSha256=digest, repositories=baseline['repositories'],
+          actions=actions, counts=dict(counts, sign=3), packageSha256=fingerprint(dict(files=bundle, modes=modes)),
           buildAccepted=False, runtimeAcceptance=False))
+    records = {p.name: sha(file(p)) for p in root.iterdir() if p.is_file()}
+    record = dict(files=bundle, role=role, trial=str(trial), trialSha256=digest,
+                  records=records, modes=modes, buildAccepted=False, runtimeAcceptance=False)
+    verify_index(root, record, fresh=True)
+    app = root/old.name
+    require(inventory(app) == bundle and {k: (app/k).stat().st_mode for k in bundle} == modes,
+            'Verified package changed')
+    write(root/'supervised.json', record)
 
 
 if __name__ == '__main__':
@@ -308,5 +516,5 @@ if __name__ == '__main__':
     parser.add_argument('--role', required=True, choices=PINS)
     args = parser.parse_args()
     subprocess.run([sys.executable, '-B', str(HERE.parent/'Maintenance/space_policy.py'), 'plan',
-                    str(POOL), '--peak-mib', '6144', '--growth-mib', '1024' if args.role == 'candidate-boundary' else '2048'], check=True)
+                    str(POOL), '--peak-mib', '6144', '--growth-mib', '1024' if args.role in DERIVED_NODES else '2048'], check=True)
     build(args.output, args.trial, args.sha256, args.role)

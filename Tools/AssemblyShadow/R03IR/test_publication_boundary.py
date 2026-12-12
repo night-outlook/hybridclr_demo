@@ -106,9 +106,12 @@ class PublicationTests(unittest.TestCase):
                 if value is not None:
                     raw['recoveryBefore'] = value
                 with self.assertRaises(ContractError):
-                    boundary.verify(req, raw, 'digest', 22, 'new')
+                    boundary.verify(req, raw, 'digest', 22, boundary.SECOND_PACKAGE)
             raw['recoveryBefore'] = raw['final']['recovery']
-            boundary.verify(req, raw, 'digest', 22, 'new')
+            result = boundary.verify(req, raw, 'digest', 22, boundary.SECOND_PACKAGE)
+            self.assertNotIn('classInventory', result)
+            with self.assertRaises(ContractError):
+                boundary.verify(req, raw, 'digest', 22, 'new')
             boundary.check_denial(label, line if cut else b'')
             for log in (line + b'\n' + line, line.replace(b'Invoke', b'Other'), b'' if cut else line):
                 with self.assertRaises(ContractError):
@@ -127,6 +130,57 @@ class PublicationTests(unittest.TestCase):
                 final = dict(raw['final'], diagnostics=json.dumps(dict(diag, **changes)))
                 with self.assertRaises(ContractError):
                     boundary.verify(req, dict(raw, final=final), 'digest', 22, boundary.FIRST_PACKAGE)
+
+    def current(self, label):
+        req, raw = self.example(label)
+        raw['recoveryBefore'] = raw['final']['recovery']
+        diag = json.loads(raw['final']['diagnostics'])
+        classes = diag['ordinaryClasses']
+        generic = dict(classes[0], typeName='System.Box`1', isConstructedGeneric=True)
+        # Two constructions may share a label. The definition is a different row.
+        classes.extend([generic, generic, dict(generic, isConstructedGeneric=False),
+                        dict(classes[0], typeName='Inner')])
+        raw['final']['diagnostics'] = json.dumps(diag)
+        raw['classInventory'] = dict(generation=diag['classEnumerationGeneration'], rows=[
+            ['mscorlib', '', 'Inner', False, False, False],
+            ['mscorlib', 'System', 'Box`1', False, False, False],
+            ['mscorlib', 'System', 'Box`1', False, True, False],
+            ['mscorlib', 'System', 'Box`1', False, True, False],
+            ['mscorlib', 'System', 'Object', False, False, False]])
+        return req, raw
+
+    def test_projection_multiplicity(self):
+        for label in boundary.CASES:
+            req, raw = self.current(label)
+            summary = boundary.verify(req, raw, 'digest', 22, 'new')['classInventory']
+            self.assertEqual((summary['rows'], summary['distinctProjections']), (5, 4))
+            self.assertIs(summary['wholeVmCensus'], False)
+            raw['classInventory']['rows'].reverse()
+            self.assertEqual(summary, boundary.verify(req, raw, 'digest', 22, 'new')['classInventory'])
+            diag = json.loads(raw['final']['diagnostics'])
+            rows = diag['ordinaryClasses']
+            for drift in (rows[1:], rows + rows[:1], rows[:2] + rows[3:], rows[:2] + rows[3:4] + rows[3:],
+                          [dict(rows[0], typeName='System.Other')] + rows[1:]):
+                final = dict(raw['final'], diagnostics=json.dumps(dict(diag, ordinaryClasses=drift)))
+                with self.subTest(label=label, drift=drift), self.assertRaises(ContractError):
+                    boundary.verify(req, dict(raw, final=final), 'digest', 22, 'new')
+
+    def test_inventory_drift(self):
+        req, raw = self.current('B05-interrupt')
+        inventory = raw['classInventory']
+        rows = inventory['rows']
+        for changes in (dict(generation=True), dict(generation=0), dict(extra=0),
+                        dict(rows=[]), dict(rows=rows[1:]), dict(rows=rows[1:] + rows[1:2])):
+            with self.subTest(changes=changes), self.assertRaises(ContractError):
+                boundary.verify(req, dict(raw, classInventory=dict(inventory, **changes)), 'digest', 22, 'new')
+        for index, bad in enumerate(('Other', 'System', '', True, 0, True)):
+            drift = deepcopy(raw)
+            drift['classInventory']['rows'][0][index] = bad
+            with self.subTest(index=index), self.assertRaises(ContractError):
+                boundary.verify(req, drift, 'digest', 22, 'new')
+        for old in (boundary.FIRST_PACKAGE, boundary.SECOND_PACKAGE):
+            with self.assertRaises(ContractError):
+                boundary.verify(req, raw, 'digest', 22, old)
 
     def test_duplicate_or_missing_hook(self):
         for source in ('', 'site site'):

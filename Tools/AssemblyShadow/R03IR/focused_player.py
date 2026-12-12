@@ -11,6 +11,7 @@ from release_player import (POOL, HERE, file, sha, read, save, sync, supervised,
 from batch_contract import verify_raw
 from focused_tail import project_tail
 import publication_boundary as boundary
+import retained_handles as handles
 from ir_original_fixtures import validate_inventory
 
 INVENTORY = 'bcb4fba174fdcf1368a66357d1220b83e8bcc7ba0825431be704bafd4b57071b'
@@ -18,9 +19,11 @@ ROLES = {'candidate-release': 10, 'candidate-debug': 3, 'candidate-off': 1}
 
 
 def cases(role, controls=False):
-    if role == boundary.ROLE:
+    if role in (boundary.ROLE, handles.ROLE):
         require(not controls, 'No producer control on instrumented package')
         template, = [r for r in cases('candidate-release') if r['id'] == 'C03-moved-slot']
+        if role == handles.ROLE:
+            return [dict(template, id=label, handles=True, warmCertificate=False) for label in handles.CASES]
         return [dict(template, id=label, boundary=True) for label in boundary.CASES]
     require(role in ROLES, 'Candidate package required')
     rows = [r for r in read(HERE.parent/'R03/player-cases.json')['cases'] if r['role'] == role]
@@ -43,6 +46,10 @@ def request_for(case, fixtures):
         path = file(fixtures/name)
         require(sha(path) == row['sha256'], 'Fixture changed')
         dlls.append(dict(name=row['assembly'], path=str(path), sha256=row['sha256']))
+    if case.get('handles'):
+        require(case['dlls'] == ['virtual-slot/Methods.dll'] and case['id'] in handles.CASES and
+                dlls[0]['sha256'] != handles.IR_TARGET_SHA256, 'Wrong handle template')
+        dlls = [handles.target()]
     return dict(schemaVersion=1, runId=uuid.uuid4().hex, caseId=case['id'],
                 baselineId='R03-Isolated-' + case['role'], candidates=['A','B','Layout','Methods','R03Contract'],
                 stable=['mscorlib'], roots=[d['name'] for d in dlls], dlls=dlls, invokeAssembly=case['invoke'],
@@ -50,7 +57,7 @@ def request_for(case, fixtures):
 
 
 def tail_mode(case):
-    if case.get('boundary'):
+    if case.get('boundary') or case.get('handles'):
         return 'reject'
     if case['outcome'] == 'admission-reject':
         return 'reject'
@@ -70,6 +77,8 @@ def observe(root, case, control, digest):
         mode = tail_mode(case)
         if case.get('boundary'):
             role = boundary.ROLE
+        if case.get('handles'):
+            role = handles.ROLE
         verdict.update(profile=role, nativeTail=mode)
         before = supervised(control, digest, role)
         seal = control/'supervised.json'
@@ -101,7 +110,9 @@ def observe(root, case, control, digest):
         hashes = closed_outputs(root)
         require(hashes[req.name] == pins[str(req)] and file(log).stat().st_size, 'Request or log mismatch')
         data = read(raw)
-        if case.get('boundary'):
+        if case.get('handles'):
+            result = handles.verify(request, data, hashes[req.name], exit_record['pid'], file(log).read_bytes())
+        elif case.get('boundary'):
             boundary.check_denial(case['id'], file(log).read_bytes())
             result = boundary.verify(request, data, hashes[req.name], exit_record['pid'], digest)
         else:
@@ -132,6 +143,8 @@ def run(root, control, digest, role, controls=False):
         subprocess.run([sys.executable, '-B', str(HERE.parent/'Maintenance/space_policy.py'), 'plan',
                         str(POOL), '--peak-mib', '1024', '--growth-mib', '512'], check=True)
         result = observe(root/case['id'], case, control, digest)
+        require(all(result['pid'] != row['pid'] and result['runId'] != row['runId'] for row in outcomes),
+                'Non-distinct process or run')
         outcomes.append(result)
         sync(root)
     if controls:
@@ -145,7 +158,7 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--control', type=Path, required=True)
     parser.add_argument('--sha256', required=True)
-    parser.add_argument('--role', choices=[*ROLES, boundary.ROLE], required=True)
+    parser.add_argument('--role', choices=[*ROLES, boundary.ROLE, handles.ROLE], required=True)
     parser.add_argument('--producer-controls', action='store_true')
     args = parser.parse_args()
     run(args.output, args.control, args.sha256, args.role, args.producer_controls)
