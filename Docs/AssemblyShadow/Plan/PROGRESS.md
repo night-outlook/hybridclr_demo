@@ -2,7 +2,7 @@
 
 **12 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
-**Next — Primary Implementation (PI)** will add a build-only collector for Release. It must record the actual installation, compile and link actions, and signed images. Test missing evidence and accidental launch before requesting a Unity build.
+**Next — Primary Implementation (PI)** will connect the [passive collector](../../../Tools/AssemblyShadow/R03IR/build_capture.py) to installation checkpoints and an independent source of actual build events. Direct object links are covered in synthetic tests. Archive members, indirect links and app packaging still need evidence.
 
 ## What blocks H2
 
@@ -15,14 +15,14 @@
 
 ## Next checkpoints
 
-1. **PI** tests the [build evidence requirements](stages/R03-local-validation-decision.md#build-and-runtime-evidence) with synthetic failures. **LV** checks the toolchain and [space budget](STORAGE_POLICY.md) before any separately authorized Release build.
+1. **PI** verifies [build coverage](stages/R03-local-validation-decision.md#build-and-runtime-evidence) and isolation before requesting one Release build. **LV** checks the toolchain and [space budget](STORAGE_POLICY.md) before execution.
 2. **PI + IR** assess an independent runtime observer. Player launch needs separate approval. Retain Release, Debug and feature-off coverage across five core cases, plus distinct fixtures where inputs differ.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
 ## Evidence so far
 
 - PI reconciled 90 archived results and 59 launch records. IR matched the generated tables in both historical resource images.
-- PI verified 15 staged project files per role across all three roles and removed the scratch copies. The latest 92 host tests cover source checks, staging and related tooling. Unity builds and runtime checks remain outstanding.
+- PI verified 15 staged files per role and removed all three scratch projects. All 113 host tests passed, including 21 synthetic collector tests. No Unity build or Player run has been performed on this baseline.
 
 [Detailed status](CURRENT_STATUS.md) · [Roadmap](ROADMAP.md) · [Architecture](DESIGN.md)
 

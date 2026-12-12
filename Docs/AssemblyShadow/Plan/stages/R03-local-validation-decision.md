@@ -54,7 +54,7 @@ python3 -B Tools/AssemblyShadow/R03IR/prepare_build_only.py --workspace "$SNAPSH
 
 PI checked Release ON, Debug ON and Release OFF at demo `4f8fc3268`. Each had 15 staged project files with matching digests. Scratch was removed after each check. Host suites covered shadow_tools (25), prepare_build_only (4), build_provenance (27), native_b1_build_roster (11) and h1_compiler_actions (25). Counts are separate from the earlier 268.
 
-**Build only, pending implementation and authorization.** Start with one isolated Unity 2022.3.62f2 macOS arm64 candidate-release build, diagnostics 2 and the ordinary R03 test probe. Use the [storage policy](../STORAGE_POLICY.md) and an approved snapshot and budget. Exclude D5 overlays, private evidence, auto-run flags, launch callbacks, retries and follow-on scheduling. The historical terminal runner depends on build success alone for dispatch, so an observation failure can still lead to launch.
+**Build only, pending integration and authorization.** Start with one isolated Unity 2022.3.62f2 macOS arm64 candidate-release build, diagnostics 2 and the ordinary R03 test probe. Use the [storage policy](../STORAGE_POLICY.md) and an approved snapshot and budget. Exclude D5 overlays, private evidence, auto-run flags, launch callbacks, retries and follow-on scheduling. The historical terminal runner depends on build success alone for dispatch, so an observation failure can still lead to launch.
 
 | Boundary | Required LV record | Existing limitation |
 |---|---|---|
@@ -63,6 +63,13 @@ PI checked Release ON, Debug ON and Release OFF at demo `4f8fc3268`. Each had 15
 | Link and sign | Trace objects and archive members into each link, then stripping and signing through final main executable and GameAssembly digests. | The native B1 symbol check alone cannot establish link inputs. Unattributed cache hits remain unproven. |
 
 Test observation failure, missing response files, stale or cross-role objects, post-sign replacement and accidental launch. Stop dependent work on any gap and retain partial evidence. No build receipt grants runtime acceptance.
+
+**Collector checkpoint · 12 Dec 2026.** [Capture](../../../../Tools/AssemblyShadow/R03IR/build_capture.py) is a passive, single-role Python API. Run its synthetic suite with `python3 -B -m unittest test_build_capture` in Tools/AssemblyShadow/R03IR. All 21 tests passed alongside the preceding 92 host tests. A closed journal still has buildAccepted and runtimeAcceptance false.
+
+1. LV must supply an independently retained prepared.json digest and the package path observed from Unity. Call before_install after Configure, installed immediately after Install and before copying the probe, then generated after GenerateAll. Compare the exact installed tree with Git, allowing the install receipt and four generated paths. Capture those paths at every boundary. The historical Unity method currently has no such synchronization points.
+2. Deliver begin and end events serially around observed actions, pairing concurrent operations by token. Supply canonical tool paths, SDK settings, response paths and header dependencies. The collector retains response bytes by digest and checks direct objects against observed compile outputs. Call stop on any observation gap. An unexpected launch event stops collection. Preventing launch requires isolation in the future driver.
+3. Call finish after the v2 build receipt exists. It compares observer snapshots, the receipt, final image hashes and the journal chain. Keep partial journals on failure. A hash chain needs an independently retained final digest to detect later rewriting.
+4. The synthetic path models direct links to two final paths and in-place strip and sign. Establish actual Bee action coverage, header completeness, archive members, indirect link inputs, any prebuilt launcher, copy and bundle signing steps, signature verification and observer trust before relying on real output. Do not infer them from a successful synthetic sequence.
 
 **Runtime, separate decision.** IR must assess a concrete independent observer before launch. Bind a unique launch identity and actual loaded images to sealed build digests, command and nonce. Record the sole waiter, outcome, deadlines, cancellation, durable result closure, failure recovery and quiescence. PID snapshots, launcher reports and later log review alone cannot establish these facts. Both High findings remain open.
 
