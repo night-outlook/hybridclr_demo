@@ -2,7 +2,7 @@
 
 **12 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
-**Next — Primary Implementation (PI)** will connect the [collector](../../../Tools/AssemblyShadow/R03IR/build_capture.py) to an independent source of actual Bee actions and header dependencies. Confirm that the observed tool arguments, link maps and signing steps match the supported formats before requesting a Release build.
+**Next — Primary Implementation (PI)** will reconcile the [Bee event collector](../../../Tools/AssemblyShadow/R03IR/bee_events.py) with an independent observer of tool invocations and pre-action inputs. Check coverage for Unity’s prebuilt baselib.a, frameworks and signing steps before requesting a Release build.
 
 ## What blocks H2
 
@@ -22,7 +22,7 @@
 ## Evidence so far
 
 - PI reconciled 90 archived results and 59 launch records. IR matched the generated tables in both historical resource images.
-- PI verified 16 files and three installation checkpoints per staged role. All scratch projects were removed. The Editor helper compiled against Unity 2022.3.62f2. All 129 host tests passed, including synthetic archive, indirect link and bundle checks. No Editor or Player was launched.
+- PI verified all three staged roles and removed scratch. The staged C# builder compiled. All 151 host tests passed. A cached Bee log matched 303 native completions to the graph, with 138 planned nodes lacking execution evidence. A fresh R03 build remains outstanding.
 
 [Detailed status](CURRENT_STATUS.md) · [Roadmap](ROADMAP.md) · [Architecture](DESIGN.md)
 
