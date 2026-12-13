@@ -114,6 +114,7 @@ def native(root, project, nodes, role, actions, *, rebuild=None):
         import modifier_native
         require(role == 'candidate-methods', 'Native rebuild is methods only')
         modifier_native.stage(root, project, rebuild, create=True)
+        progress = rebuild.check_progress
         source_project = root/'candidate-release'
     plan, sources, derived = {}, set(), {}
     for i, node in enumerate(nodes):
@@ -142,7 +143,8 @@ def native(root, project, nodes, role, actions, *, rebuild=None):
                 if role == 'candidate-handles':
                     from retained_handles import derive
                 elif role == 'candidate-methods':
-                    from method_contracts import derive
+                    from method_contracts import recipe
+                    derive = recipe(rebuild).derive
                 elif role == 'candidate-dispatch':
                     from dispatch_matrix import derive
                 else:
@@ -197,7 +199,7 @@ def native(root, project, nodes, role, actions, *, rebuild=None):
             batch = 16 if rebuild is not None else max(1, len(ids))
             for start in range(0, len(ids), batch):
                 if rebuild is not None:
-                    modifier_native.check_progress(root, 256)
+                    progress(root, 256)
                 for i, source, action in workers.map(compile_one, ids[start:start+batch]):
                     _, _, rel, paths = plan[i]
                     actions[str(i)] = action
@@ -205,7 +207,7 @@ def native(root, project, nodes, role, actions, *, rebuild=None):
                     if step == 'pch':
                         prefixes[str(rel)] = (source, paths | {sdk/'SDKSettings.json'})
     if rebuild is not None:
-        modifier_native.check_progress(root, 256)
+        progress(root, 256)
     objects = {k for k in artifacts if k.endswith('.o')}
     require(len(artifacts) == len(plan)-1 and objects and
             sorted(objects) == sorted(a for a in link if a.endswith('.o')), 'Unexpected native coverage')
@@ -345,7 +347,7 @@ def check_actions(actions, records, *, fresh=True):
     return outputs
 
 
-def verify_index(root, record, *, fresh=False):
+def verify_index(root, record, *, fresh=False, binding=None):
     """Replay compact joins after task-owned object files have been retired."""
     index = read(root/'action-index.json')
     role, records = record['role'], record['records']
@@ -370,7 +372,7 @@ def verify_index(root, record, *, fresh=False):
         check_derivation(role, derived, sources)
         if role == 'candidate-methods':
             from method_contracts import verify_build
-            verify_build(root, trial, records, derived['279'])
+            verify_build(root, trial, records, derived['279'], binding=binding)
         if role == 'candidate-dispatch':
             from dispatch_matrix import verify_build
             verify_build(root, trial, records, derived['279'])
@@ -536,8 +538,7 @@ def build(root, trial, digest, role, *, binding=None):
     link = native(root, project, graph['Nodes'], role if role in DERIVED_NODES else generation_role, actions,
                   rebuild=rebuild)
     if rebuild is not None:
-        from modifier_native import check_progress
-        check_progress(root, 192)
+        rebuild.check_progress(root, 192)
     bundle, modes = package(root, project, old, graph, link, actions)
     require(snapshot(inputs) == inputs and recheck(trial) == baseline, 'Generation drift')
     counts = {k: baseline['counts'][k] for k in ('pch', 'compile', 'link')}
@@ -547,7 +548,7 @@ def build(root, trial, digest, role, *, binding=None):
     records = {p.name: sha(file(p)) for p in root.iterdir() if p.is_file()}
     record = dict(files=bundle, role=role, trial=str(trial), trialSha256=digest,
                   records=records, modes=modes, buildAccepted=False, runtimeAcceptance=False)
-    verify_index(root, record, fresh=True)
+    verify_index(root, record, fresh=True, binding=binding)
     app = root/old.name
     require(inventory(app) == bundle and {k: (app/k).stat().st_mode for k in bundle} == modes,
             'Verified package changed')

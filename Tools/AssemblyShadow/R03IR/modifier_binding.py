@@ -30,17 +30,22 @@ def pins(demo):
     return dict(hybridclr_demo=demo, hybridclr=NATIVE, hybridclr_unity=UNITY, il2cpp_plus=IL2CPP)
 
 
-def check_workspace(workspace, demo, trial, role):
+def check_workspace(workspace, demo, trial, role, *, generic=False):
     """Same physical candidate inventory used by installation. Creates no trial files."""
     from prepare_build_only import sources
     from focused_player import INVENTORY
-    expected = pins(demo)
+    if generic:
+        import generic_native
+        expected = generic_native.pins(demo)
+        previous = generic_native.REVIEW
+    else:
+        expected = pins(demo)
+        previous = REVIEW if demo == FIRST else LV01
     require(Path(read(workspace)['workspaceRoot']) == DEMO.parent, 'Wrong workspace')
     actual = sources.local_pins(workspace, trial/'projects'/EDITOR[role])
     require({name: actual[key]['revision'] for key, name in sources.LOCAL_REPOS.items()} == expected,
             'Wrong candidate sources')
     parent, = git(DEMO, 'show', '-s', '--format=%P', demo).decode().split()
-    previous = REVIEW if demo == FIRST else LV01
     require(git(DEMO, 'show', '-s', '--format=%P', parent).decode().strip() == previous and
             set(git(DEMO, 'diff', '--name-only', parent, demo).decode().splitlines()) == HANDOFF,
             'Wrong review ancestry or handoff delta')

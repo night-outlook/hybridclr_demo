@@ -203,7 +203,7 @@ def supervised(root, digest, role, *, binding=None):
     indexed = 'action-index.json' in record['records']
     require(indexed or (binding is None and (role not in DERIVED_NODES or legacy_boundary)), 'Missing supervised action index')
     if indexed:
-        verify_index(root, record)
+        verify_index(root, record, binding=binding)
     verify(app)
     return dict(role=role, files=record['files'], receipt=digest, trial=record['trialSha256'])
 

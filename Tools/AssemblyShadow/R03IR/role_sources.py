@@ -93,7 +93,7 @@ def load(root, digest, role, repositories):
     return generation
 
 
-def derive(root, project, role, node, args, deps):
+def derive(root, project, role, node, args, deps, *, binding=None):
     """Reproduce both byte replacements in memory without rewriting the probe or lump."""
     name = {276: 'AssemblyShadow.cpp', 279: 'AssemblyShadowR03Probe.cpp'}[node]
     original = project/NATIVE_RELATIVE/'vm'/name
@@ -106,9 +106,9 @@ def derive(root, project, role, node, args, deps):
     elif role == retained_handles.ROLE:
         expected = retained_handles.instrument(body)
     elif role == 'candidate-methods':
-        import method_contracts
-        expected = method_contracts.instrument(body)
-        deps = deps | {method_contracts.header(project)}
+        from method_contracts import recipe
+        expected = recipe(binding).instrument(body)
+        deps = deps | {recipe(binding).header(project)}
     else:
         require(role == dispatch_matrix.ROLE, 'Unknown overlay')
         expected = dispatch_matrix.instrument(body)
@@ -163,6 +163,7 @@ def compile_plan(root, role, generation, index, sources):
             'Unmatched original/compiler nodes')
     artifacts, derivations, original_inputs, extra = {}, {}, set(), set()
     environment = None
+    prefixes = {}
     for i, kind in sorted(plan.items(), key=lambda row: row[1] != 'pch'):
         node, historical = nodes[i], generation.actions[i]
         argv = compiler.split(node['Action'])
@@ -184,12 +185,12 @@ def compile_plan(root, role, generation, index, sources):
             argv, deps = modifier_native.translate(root, project, argv, deps, kind == 'pch')
             extra.update(deps)
         if i in nodes_to_derive:
-            argv, deps, derivations[key] = derive(root, source_project, role, i, argv, deps)
+            argv, deps, derivations[key] = derive(root, source_project, role, i, argv, deps, binding=binding)
             extra.update(p for p in deps if p.parent == root)
             if role == 'candidate-methods':
                 # The installed key header can be used only by the derived probe.
-                from method_contracts import header
-                extra.add(header(source_project))
+                from method_contracts import recipe
+                extra.add(recipe(binding).header(source_project))
         argv[argv.index('-o')+1] = str(out)
         pch = {}
         if '-include-pch' in argv:
@@ -209,6 +210,19 @@ def compile_plan(root, role, generation, index, sources):
         outputs = actions[key]['outputs']
         require(str(rel) not in artifacts and set(outputs) == {str(out), str(out.with_suffix('.d'))},
                 'Wrong supervised output path')
+        if getattr(binding, 'generic', False):
+            # Retire only objects, PCHs and the unsigned image. Re-read every
+            # retained dependency file, including the exact PCH producer.
+            dep = out.with_suffix('.d')
+            exact(build.identity(dep), outputs[str(dep)], 'LV03 dependency file drift at '+key)
+            raw = build.bee_events.raw(dep, compiler.MAX_RESPONSE_BYTES)
+            source = Path(parsed['source'])
+            prefix = prefixes[next(iter(pch))] if pch else None
+            require(build.bee_events.digest(raw) == outputs[str(dep)]['sha256'] and
+                    set(build.bee_events.dependencies(raw, project, out, source, prefix=prefix)) == deps,
+                    'LV03 dependency evidence differs at '+key)
+            if kind == 'pch':
+                prefixes[str(rel)] = (source, deps | {Path(tools[1])})
         artifacts[str(rel)] = outputs[str(out)]['sha256']
     require(set(derivations) == set(map(str, nodes_to_derive)) and derivations == declared,
             'Wrong diagnostic replacements')
@@ -227,7 +241,10 @@ def compile_plan(root, role, generation, index, sources):
     # Only the sealed output records survive for retired derived objects.
     exact(build.snapshot(sources), sources, 'Compiler input identity has changed')
     if binding is not None:
-        from modifier_sources import verify_supervised
+        if getattr(binding, 'generic', False):
+            from generic_sources import verify_supervised
+        else:
+            from modifier_sources import verify_supervised
         verify_supervised(source_project, root, binding.sourceActions)
         require(build.fingerprint({k: sources[k] for k in paths | tools}) == binding.shared,
                 'Unmatched pre-build inputs')

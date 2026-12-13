@@ -76,7 +76,15 @@ def derive(root, project, node, args, deps):
     return derive_lump(root, project, SOURCE, args, deps | {header(project)}, instrument)
 
 
-def verify_build(root, trial, records, derived):
+def recipe(binding):
+    if getattr(binding, 'generic', False):
+        import generic_methods
+        return generic_methods
+    import method_contracts
+    return method_contracts
+
+
+def verify_build(root, trial, records, derived, *, binding=None):
     project = (root/'candidate-release' if 'native-rebuild.json' in records
                else trial/'projects/candidate-release')
     original = file(project/NATIVE_RELATIVE/'vm'/SOURCE)
@@ -84,8 +92,10 @@ def verify_build(root, trial, records, derived):
     require(unit.is_relative_to(project/'Library/Bee') and '..' not in unit.parts and
             derived == {str(p): sha(file(p)) for p in (original, unit, root/SOURCE, root/unit.name)},
             'Method probe source roster')
-    require(str(header(project)) in read(root/'279.inputs.json')['paths'], 'Production method header missing')
-    expected = instrument(original.read_text())
+    require(str(recipe(binding).header(project)) in read(root/'279.inputs.json')['paths'], 'Production method header missing')
+    expected = recipe(binding).instrument(original.read_text())
+    if getattr(binding, 'generic', False):
+        require(sha_bytes(expected.encode()) == binding.instrumented, 'Unbound generic diagnostic')
     included = once(file(unit).read_text(), f'#include "{original}"', f'#include "{root/SOURCE}"')
     for name, body in ((SOURCE, expected), (unit.name, included)):
         require(records[name] == derived[str(root/name)] == sha_bytes(body.encode()),
@@ -154,13 +164,21 @@ def verify(request, data, digest, pid, log):
     return row
 
 
-def observe(request, data, digest, pid, log):
+def observe(request, data, digest, pid, log, *, nested=False):
     """Keep the exact collapsed M07 counterexample available for an unsuccessful replay."""
     label = request['caseId']
-    mode = CASES[label]
-    host, staged = fixture(label)
+    if nested:
+        import generic_methods as probe
+        import generic_fixtures as fixtures
+        mode = fixtures.CASES[label].mode
+        host, staged = fixture('M11-target')[0], fixtures.fixture(label)
+        select = fixtures.target
+    else:
+        mode = CASES[label]
+        host, staged = fixture(label)
+        select = target
     dll, = request['dlls']
-    require(dll == target(Path(dll['path']).parents[1], label) and
+    require(dll == select(Path(dll['path']).parents[1], label) and
             request['roots'] == [layout.OWNER] and request['invokeAssembly'] == layout.OWNER and
             request['baselineId'] == 'R03-Isolated-candidate-release' and
             request['candidates'] == ['A','B','Layout','Methods',layout.OWNER] and request['stable'] == ['mscorlib'] and
@@ -178,6 +196,9 @@ def observe(request, data, digest, pid, log):
     if mode != 13:
         require(type(active) is dict, 'Missing active Keep')
         pointers.append(active['ptr'])
+    if nested:
+        item = h['nested']
+        pointers.extend([item['seed']['ptr'], item['genericClass'], item['tuple']])
     require(all(type(p) is str and re.fullmatch('0x[1-9a-f][0-9a-f]{0,15}', p) for p in pointers)
             and len(set(pointers)) == len(pointers), 'Aliased or missing physical method identity')
     positive = mode in COMPATIBLE
@@ -186,7 +207,11 @@ def observe(request, data, digest, pid, log):
     value = 41 if positive else -1
     # Only this exact variant is recordable as a finding. Compare all
     # other fields including the projected key, terminal state and raw flags.
-    expected = None if mode == 13 else definition(mode, active['ptr'], owner)
+    extra = {}
+    if nested:
+        expected, extra['nested'] = probe.expected(label, active['ptr'], owner, item)
+    else:
+        expected = None if mode == 13 else definition(mode, active['ptr'], owner)
     finding = None
     if mode == 207 and active['shape']['parameters'][0]['mods'] == 0:
         finding = 'M07RequiredModifierLost'
@@ -195,7 +220,7 @@ def observe(request, data, digest, pid, log):
           active=expected,
           activeClass=owner, receiver=h['receiver'], mapped=mapped, mappedAgain=mapped, result=value, repeat=value,
           caught=int(bool(first)), baselineCctor=0, generation=1, before=None, first=first, after=first,
-          recoveryBefore=final['recovery']), 'Method shape, identity or invocation drift')
+          recoveryBefore=final['recovery'], **extra), 'Method shape, identity or invocation drift')
     state, name = (9, 'FailedAfterCommit') if first else (6, 'Committed')
     disposition = 'RestartRequired' if first else 'ActiveShadow'
     code, reason = (13, first['reason']) if first else (0, '')
@@ -221,7 +246,7 @@ def observe(request, data, digest, pid, log):
                 mvid=staged['mvid'], hostBaselineSha256=host['sha256'], playerBaselineSha256=layout.PLAYER_SHA,
                 scope='PhysicalRemap' if mode in PAIRED else 'ActiveDefinitionOnly',
                 state=state, recovery=disposition, first=first, old=old, active=active,
-                finding=finding, mapped=mapped, results=[value, value] if positive else [], runtimeAcceptance=False)
+                finding=finding, mapped=mapped, results=[value, value] if positive else [], runtimeAcceptance=False, **extra)
 
 
 def compare(rows):

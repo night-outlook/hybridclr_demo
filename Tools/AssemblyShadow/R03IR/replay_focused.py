@@ -1,7 +1,7 @@
 """Reconcile one closed focused matrix against external package and matrix hashes."""
 import argparse
 from pathlib import Path
-from focused_player import (POOL, LAYOUT, CUMULATIVE, METHODS, CORRECTED, cases, tail_mode, request_for, project_tail, verify_raw,
+from focused_player import (POOL, LAYOUT, CUMULATIVE, METHODS, GENERIC, CORRECTED, cases, tail_mode, request_for, project_tail, verify_raw,
                             read, sha, file, require, supervised)
 import publication_boundary as boundary
 import retained_handles as handles
@@ -56,8 +56,10 @@ def replay(root, matrix_sha, control, package_sha, role, producer=False, *, capt
     require(root.parent == POOL and sha(index) == matrix_sha, 'Wrong matrix')
     matrix = read(index)
     fields(matrix, 'cases role runtimeAcceptance', 'Focused matrix')
+    require((role == GENERIC) == (getattr(binding, 'generic', False) is True),
+            'Generic methods require their own native binding')
     if getattr(binding, 'candidate', None) is not None:
-        require(role == METHODS, 'Native comparison only admits M')
+        require(role in (METHODS, GENERIC), 'Native comparison only admits M diagnostics')
     if binding is not None:
         require(CORRECTED.get(role) == binding.role and not producer, 'Wrong modifier matrix')
     profile = binding.role if binding is not None else {'candidate-release':'candidate-tailrelease', 'candidate-debug':'candidate-taildebug',
@@ -70,7 +72,7 @@ def replay(root, matrix_sha, control, package_sha, role, producer=False, *, capt
     if role in (LAYOUT, CUMULATIVE):
         import layout_controls as layout
         layout.check_package(control, package_sha, package)
-    if role == METHODS:
+    if role in (METHODS, GENERIC):
         import method_contracts
         from role_sources import TRIAL
         require(trial == (POOL/TRIAL if binding is None else Path(binding.trial)) and len(package['files']) == 22, 'Wrong method generation')
@@ -105,7 +107,8 @@ def replay(root, matrix_sha, control, package_sha, role, producer=False, *, capt
             import modifier_ordinary
             result = modifier_ordinary.verify(req, raw, case, hashes['request.json'], end['pid'])
         elif case.get('methods'):
-            result = method_contracts.observe(req, raw, hashes['request.json'], end['pid'], file(path/'Player.log').read_bytes())
+            result = method_contracts.observe(req, raw, hashes['request.json'], end['pid'],
+                                              file(path/'Player.log').read_bytes(), nested=case.get('nested', False))
         elif case.get('cumulative'):
             import cumulative_player
             result = cumulative_player.verify(req, raw, case, hashes['request.json'], end['pid'])
@@ -123,8 +126,8 @@ def replay(root, matrix_sha, control, package_sha, role, producer=False, *, capt
                 raw = project_tail(raw, case, end['pid'])
             result = verify_raw(req, raw, case, hashes['request.json'], end['pid'])
         handles.exact(result, verdict['semantic'], 'Changed semantic result')
-    if role == METHODS:
-        status = method_contracts.compare(matrix['cases'])
+    if role in (METHODS, GENERIC):
+        status = method_contracts.recipe(binding).compare(matrix['cases'])
         require(status == 'Reconciled' or capture_finding, 'ReturnRequired M07RequiredModifierLost')
     if producer:
         require(sum(v['semantic']['warmWindow']['identifiedLoopAdmissions'] for v in matrix['cases']) > 0,

@@ -31,6 +31,15 @@ STAGE_LIMIT = 48 * space.MIB
 @dataclass(frozen=True)
 class NativeBinding(mb.Binding):
     candidate: dict
+    generic = False
+
+    @staticmethod
+    def check_progress(root, reserve):
+        check_progress(root, reserve)
+
+    @staticmethod
+    def expected(demo):
+        return mb.pins(demo)
 
     def require_trial(self, trial, digest, role):
         require(role == self.role == methods.ROLE and trial == build.POOL/src.TRIAL and
@@ -39,7 +48,7 @@ class NativeBinding(mb.Binding):
                 (self.prepared, self.overlay) == build.TAIL_INPUTS[role] and
                 self.repositories == src.GENERATION and self.dag == src.DAG and
                 self.journal == history.JOURNAL and self.shared == history.SHARED and
-                self.candidate == mb.pins(self.candidate['hybridclr_demo']) and
+                self.candidate == self.expected(self.candidate['hybridclr_demo']) and
                 self.candidate['hybridclr_demo'] not in (mb.FIRST, mb.LV01),
                 'Wrong M native comparison or historical generation')
 
@@ -102,7 +111,11 @@ def material(project, binding, target):
     paths = {key: mb.DEMO.parent/name for key, name in sources.LOCAL_REPOS.items()}
     pins = {key: dict(revision=binding.candidate[name]) for key, name in sources.LOCAL_REPOS.items()}
     current = sources.source_inventory(pins, paths)
-    check_delta(before, current)
+    if getattr(binding, 'generic', False):
+        import generic_sources
+        generic_sources.check_delta(before, current)
+    else:
+        check_delta(before, current)
     require(set(generated) == set(current) | GENERATED | {OVERLAY, INSTALL_FILE}, 'Original SDK roster')
     for name in sorted(set(generated) - {INSTALL_FILE}):
         if name in GENERATED or name == OVERLAY:

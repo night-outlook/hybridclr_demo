@@ -19,9 +19,10 @@ INVENTORY = 'bcb4fba174fdcf1368a66357d1220b83e8bcc7ba0825431be704bafd4b57071b'
 LAYOUT = 'candidate-layout'
 CUMULATIVE = 'candidate-cumulative'
 METHODS = 'candidate-methods'
+GENERIC = 'generic-methods'
 LOADS = 'modifier-loads'
 DISABLED = 'modifier-off'
-CORRECTED = {METHODS: METHODS, LOADS: METHODS, DISABLED: 'candidate-off'}
+CORRECTED = {METHODS: METHODS, GENERIC: METHODS, LOADS: METHODS, DISABLED: 'candidate-off'}
 ROLES = {'candidate-release': 10, 'candidate-debug': 3, 'candidate-off': 1}
 
 
@@ -33,6 +34,10 @@ def cases(role, controls=False):
         baseline, = [r for r in cases(source) if r.get('noPatch')]
         loads = [dict(baseline, id=label, ordinary=True) for label in modifier_ordinary.CASES]
         return loads if role == LOADS else [baseline, *loads]
+    if role == GENERIC:
+        import generic_fixtures
+        direct = cases(METHODS, controls)
+        return direct + [dict(direct[0], id=label, nested=True) for label in generic_fixtures.CASES]
     if role == CUMULATIVE:
         import cumulative_player
         require(not controls, 'No producer on cumulative controls')
@@ -92,7 +97,10 @@ def request_for(case, fixtures, control=None, layout_folder=None):
         target = layout.target
         outcome = 'admission-reject'
         if case.get('methods'):
-            from method_contracts import target
+            if case.get('nested'):
+                from generic_fixtures import target
+            else:
+                from method_contracts import target
             outcome = 'method-contract'
         require(layout_folder is not None and case['dlls'] == ['interface/R03Contract.dll'] and
                 case['invoke'] == layout.OWNER and case['outcome'] == outcome and
@@ -174,7 +182,8 @@ def observe(root, case, control, digest, *, binding=None):
             result = modifier_ordinary.verify(request, data, case, hashes[req.name], exit_record['pid'])
         elif case.get('methods'):
             import method_contracts
-            result = method_contracts.observe(request, data, hashes[req.name], exit_record['pid'], file(log).read_bytes())
+            result = method_contracts.observe(request, data, hashes[req.name], exit_record['pid'],
+                                              file(log).read_bytes(), nested=case.get('nested', False))
         elif case.get('cumulative'):
             import cumulative_player
             result = cumulative_player.verify(request, data, case, hashes[req.name], exit_record['pid'])
@@ -209,25 +218,28 @@ def run(root, control, digest, role, controls=False, *, binding=None):
     require(root.parent == POOL and root.resolve() == root and not root.exists() and
             sys.platform == 'darwin', 'New Darwin task required')
     rows = cases(role, controls)
+    require((role == GENERIC) == (getattr(binding, 'generic', False) is True),
+            'Generic methods require their own native binding')
     if getattr(binding, 'candidate', None) is not None:
-        require(role == METHODS, 'Native comparison only admits M')
+        require(role in (METHODS, GENERIC), 'Native comparison only admits M diagnostics')
     if binding is not None or role in (LOADS, DISABLED):
         require(binding is not None and CORRECTED.get(role) == binding.role, 'Wrong modifier matrix')
     if role in (LOADS, DISABLED):
         import modifier_ordinary
         stage = modifier_ordinary.target
-    elif role in (LAYOUT, CUMULATIVE, METHODS):
+    elif role in (LAYOUT, CUMULATIVE, METHODS, GENERIC):
         import layout_controls as layout
         import role_sources
-        if role == METHODS:
+        if role in (METHODS, GENERIC):
             import method_contracts
-            package = supervised(control, digest, role, binding=binding)
+            probe = method_contracts.recipe(binding)
+            package = supervised(control, digest, METHODS, binding=binding)
             require(read(control/'supervised.json')['trial'] == (
                     str(POOL/role_sources.TRIAL) if binding is None else binding.trial) and
                     len(package['files']) == 22, 'Wrong method package generation')
             for case in rows:
-                method_contracts.fixture(case['id'])
-            stage = method_contracts.target
+                probe.fixture(case['id'])
+            stage = probe.target
         else:
             layout.check_package(control, digest, supervised(control, digest, role_sources.PROFILE))
             if role == CUMULATIVE:
@@ -242,14 +254,18 @@ def run(root, control, digest, role, controls=False, *, binding=None):
             role_sources.generation()
     root.mkdir(mode=0o700)
     sync(root.parent)
-    if role in (LAYOUT, CUMULATIVE, METHODS, LOADS, DISABLED):
+    if role in (LAYOUT, CUMULATIVE, METHODS, GENERIC, LOADS, DISABLED):
         for case in rows:
             if role != DISABLED or case.get('ordinary'):
                 stage(root/'fixtures', case['id'], create=True)
     outcomes = []
     for case in rows:
-        subprocess.run([sys.executable, '-B', str(HERE.parent/'Maintenance/space_policy.py'), 'plan',
-                        str(POOL), '--peak-mib', '1024', '--growth-mib', '512'], check=True, stdout=sys.stderr)
+        if role == GENERIC:
+            import generic_space
+            generic_space.before_case(root)
+        else:
+            subprocess.run([sys.executable, '-B', str(HERE.parent/'Maintenance/space_policy.py'), 'plan',
+                            str(POOL), '--peak-mib', '1024', '--growth-mib', '512'], check=True, stdout=sys.stderr)
         result = observe(root/case['id'], case, control, digest, binding=binding)
         require(all(result['pid'] != row['pid'] and result['runId'] != row['runId'] for row in outcomes),
                 'Non-distinct process or run')
@@ -258,12 +274,16 @@ def run(root, control, digest, role, controls=False, *, binding=None):
     if controls:
         require(sum(r['semantic']['warmWindow']['identifiedLoopAdmissions'] for r in outcomes) > 0,
                 'No natural producer coverage')
-    if role == METHODS:
-        verdict = method_contracts.compare(outcomes)
+    if role in (METHODS, GENERIC):
+        verdict = probe.compare(outcomes)
     save(root/'matrix.json', dict(cases=outcomes, role=role, runtimeAcceptance=False))
-    if role == METHODS and verdict == 'ReturnRequired':
+    if role in (METHODS, GENERIC) and verdict == 'ReturnRequired':
         print('ReturnRequired M07RequiredModifierLost', file=sys.stderr)
-        raise SystemExit(2)
+        if role == METHODS:
+            raise SystemExit(2)
+    if role == GENERIC:
+        # The LV03 caller closes the storage monitor before returning exit 2.
+        return verdict
 
 
 if __name__ == '__main__':

@@ -59,7 +59,7 @@ def reconcile(run, matrix, control, package, generation, role):
     index = file(control/'action-index.json')
     require(sha(index) == record['records'][index.name], 'Changed action index')
     rows = read(run/'matrix.json')['cases']
-    count = {methods.ROLE: 20, player.LOADS: 2, player.DISABLED: 3}[role]
+    count = {methods.ROLE: 20, player.GENERIC: 40, player.LOADS: 2, player.DISABLED: 3}[role]
     pids = tuple(row['pid'] for row in rows)
     require(len(set(pids)) == len(rows) == count and all(integer(p, 1) for p in pids) and
             [row['case'] for row in rows] == [case['id'] for case in player.cases(role)],
@@ -72,7 +72,8 @@ def reconcile(run, matrix, control, package, generation, role):
     observed = report['observations']
     for field in ('runId', 'rawSha256', 'exitSha256', 'birth'):
         require(len({json.dumps(r[field]) for r in observed}) == count, 'Repeated process observation')
-    result = methods.compare(observed) if role == methods.ROLE else 'Reconciled'
+    result = (methods.recipe(binding).compare(observed)
+              if role in (methods.ROLE, player.GENERIC) else 'Reconciled')
     require(sha(file(run/'matrix.json')) == matrix and sha(file(control/'supervised.json')) == package,
             'External inputs changed during replay')
     return dict(kind='R03ModifierReplayV1', result=result, matrixRole=role, processes=count, profile=report,
