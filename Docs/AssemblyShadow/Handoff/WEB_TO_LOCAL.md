@@ -1,3 +1,156 @@
+# R03 · Local Validation · Terminal entry and recovery · 13 December 2026
+
+**R03-M07-TERMINAL-ENTRY-LV05** · On the LV03 signed Release ON app, determine where calls stop after failure and whether the native owner retains the original restart reason. Independently inventory the separate generation for initializer and captured generic work. Stop at the first historical divider.
+
+Read [README](../README.md), this section, [progress](../Plan/PROGRESS.md), [migration](R03-MIGRATION.md), [storage policy](../Plan/STORAGE_POLICY.md), [LV04 results](LOCAL_VALIDATION.md), [capacity](RETURN_TO_WEB.md), [LV04 records](../History/M07R/R03/caller-switch-373ebf540c68/RESULT.json) and [PI evidence](../Plan/stages/R03-H2-evidence.md#lv05-terminal-entry-and-recovery).
+
+## Source identity
+
+| Repository | Mac path | Branch | Required revision |
+|---|---|---|---|
+| night-outlook/hybridclr_demo | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `codex/assembly-shadow-mainline` | H5 from the prompt, direct child of P5 `650ba2c9e6469ab1b385e184e5b65249683c494b` |
+| night-outlook/hybridclr | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | `codex/assembly-shadow-mainline` | N3 `44dac41db5a110623f9cac7754eb2d3969628023` |
+| night-outlook/hybridclr_unity | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | `codex/assembly-shadow-mainline` | `948c0e3b4f8891481301770115e8ba4945eea6de` |
+| night-outlook/il2cpp_plus | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | `codex/assembly-shadow-mainline` | V3 `ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe` |
+
+Use the exact demo H5 SHA in the handoff prompt. It must equal the remote tip and have exactly the four documentation changes checked below. P5 has tree `ede71d41b3e50207ddd1d4c20f0ac80456397ac8` and sole parent LV04 `682caa838bf1f2d3c7bc2a9e4102a68b42afe27d`. Keep the three sibling heads fixed. Hold the existing workspace lock, use the paths above, check each `git remote -v` and `git ls-remote origin refs/heads/codex/assembly-shadow-mainline`, fetch and fast-forward only. Verify clean trees, branch, supplied SHAs and S history. Stop on drift, another writer, missing originals or divergence. Keep all four repositories clean through both replays. Use the same local WORKSPACE.json format with absolute `workspaceRoot` and `repositories` keyed by directory name with `path`, `branch` and `sha`. Regenerate it outside Git for H5 and export its absolute path as WORKSPACE. Preserve the LV04 record.
+
+Use the original arm64 Mac, Python 3.10+ and the existing Unity 2022.3.62f2 (7670c08855a9) installation, Command Line Tools, SDK, codesign and lsof from LV04. Record paths and versions. Preserve Git history for the fixtures. No Editor launch, graph build, installation, code generation, app modification, signing, native rebuild, new package or change to storage limits. The test suites may compile temporary host fixtures.
+
+### Inputs and implementation
+
+- Keep B trial `ed30ac5a-6da5-499e-85e6-33fa514735d2`, trial SHA-256 `433f38638b4876751b0ba57a7ca86a1619bc4ca8b6fdb4ac5d2ab08c38dfe121` and original DAG `94ba01876f56488523ecf9c376794725b0aa8545ae635384cc1a648053fd548e`. The [build identity](../History/M07R/R03/generic-m-cff60f7962a9/inspect.json) pins B for generated sources and H3 `3adbe45ab2a2447cc6fd98839aced264122e1a8b` with N3/U/V3 for the native build. H5 identifies the new runner only.
+- Use the retained Development arm64 Release ON package in `$POOL/553840e1-19b7-4793-90c6-169a8d435a1b/R03Isolated.app`, diagnostics 2, probe enabled. Require binding `48b9656cef4042780ca53930cc9488472770174cdc9a83de31e8d2ef3454fe5f`, supervised SHA-256 `1f5561fb0d186933ad8fb46b3ed42c6f4a40e9fc4cc19773036044069a655bb8`, index `2856d4c19376684b966310e16ee9d241f1a98aeb17520a9cc63b0640add88e70` and package fingerprint `1d0d1c0dedc767c189eac2b81a0aad0846f5ffec31142d2efd507d0d1242267d`. Retain all 285 dependency files. Leave previously retired intermediates absent. Do not substitute the older LV02 package or a new generation.
+- P5 rechecks the LV04 report and the signed package. It verifies `R03TerminalPlayer.cs` and `R03EngineFrameDispatcher.cs` from B and uses the original side-effect Methods.dll from Git. The package role stays `candidate-methods`. Only the managed request uses `candidate-release`. No W, M or G batch, `-r03NativeTail`, or historical Player observations as current input.
+- `variant_inventory.py` reads the one LV04 pool entry with variants trial digest `0fbe067c67e766f43fec0f30f71435b175c748e84525c48d8c837b6f4b5bc8e8`. Do not launch or rebuild this app. Codes 19 and 15 remain outside these three processes.
+
+## Locked preflight
+
+Run the blocks separately in one Bash session from the demo checkout. Record each command, exit, stderr and time. Check each result before advancing. Start with a console-only inventory. Capture that first output externally, then preserve it in the new audit if admitted.
+
+~~~bash
+set -euo pipefail
+H=$(git rev-parse HEAD)
+test "$(git show -s --format=%P HEAD)" = 650ba2c9e6469ab1b385e184e5b65249683c494b
+test "$(git rev-parse 'HEAD^^{tree}')" = ede71d41b3e50207ddd1d4c20f0ac80456397ac8
+test "$(git show -s --format=%P HEAD^)" = 682caa838bf1f2d3c7bc2a9e4102a68b42afe27d
+test "$(git diff --name-only HEAD^ HEAD)" = "$(printf '%s\n' Docs/AssemblyShadow/{Handoff/WEB_TO_LOCAL.md,Plan/CURRENT_STATUS.md,Plan/PROGRESS.md,Plan/stages/R03-H2-evidence.md})"
+cd Tools/AssemblyShadow/R03IR
+POOL=$(python3 -B -c 'from release_trial import POOL; print(POOL)')
+uuid_task() { python3 -B -c 'import uuid; print(uuid.uuid4())'; }
+digest() { shasum -a 256 "$1" | awk '{print $1}'; }
+field() { python3 -B -c 'import json,sys; print(json.load(open(sys.argv[1]))[sys.argv[2]])' "$1" "$2"; }
+initial=0
+python3 -B generic_space.py --phase player || initial=$?
+printf 'initial=%s H=%s workspace=%s\n' "$initial" "$H" "$(digest "$WORKSPACE")"
+~~~
+
+Check changes since LV04. Under 15% or 100 GB free, first address eligible scratch with its owner. No historical deletion is assigned. Keep every existing evidence root. Credit no future cleanup. Enforce the 16 GiB pool, 64 GiB initial free, 50 GiB remaining at peak and any higher estimates. A measured shortage, unexpected growth, incomplete inventory or cleanup failure blocks the affected work. Preserve the reason behind any exit 2. At LV04 close, the pool had 567,304,192 bytes available, only 30,433,280 bytes beyond the Player allowance. A sample reserves nothing. Recheck after every phase. If only read-only work fits, stream results and return the measured constraint.
+
+## Independent inventory and package checks
+
+~~~bash
+test "$initial" -eq 0
+audit="$POOL/$(uuid_task)"
+mkdir -m 700 "$audit"
+run="$POOL/$(uuid_task)"
+base=(--demo "$H" --workspace "$WORKSPACE")
+printf 'audit=%s run=%s\n' "$audit" "$run"
+python3 -B caller_return.py > "$audit/lv04.json"
+test "$(digest "$audit/lv04.json")" = 55e4c864fe8470a1dc49f3d4078729daa90c08ed45d720a5f709d3e18e55e8d5
+python3 -B generic_native_return.py > "$audit/lv03.json"
+test "$(digest "$audit/lv03.json")" = 4ca98d8e891e5326115ceec5f8902a3b99d135a9deb8d7ca78295bda3f6188ef
+python3 -B admission_inventory.py > "$audit/admission.json"
+test "$(digest "$audit/admission.json")" = e21d950443f4c34a8ffc888f051c4cd8ac6e5ff539e95fd30fc6ec24e3354dd6
+tests="test_modifier_cache test_method_contracts test_cumulative_player test_admission_inventory test_layout_controls test_layout_player test_role_package test_role_replay test_dispatch_matrix test_dispatch_generic test_dispatch_delegate test_dispatch_stack test_retained_handles test_reconcile_graph test_focused_player test_publication_boundary test_supervised_build test_bee_events test_release_trial test_resource_signing test_build_capture test_modifier_limits test_modifier_sources test_modifier_space test_modifier_ordinary test_modifier_validation test_modifier_native test_modifier_native_chain test_modifier_capacity_return test_modifier_native_return test_modifier_generic test_generic_methods test_generic_native test_generic_fixtures test_generic_sources test_generic_space test_generic_probe test_generic_native_return test_caller_fixtures test_caller_graph test_caller_player test_caller_validation test_caller_return test_terminal_contract test_terminal_stimulus_scope test_terminal_checks test_terminal_replay test_terminal_validation test_variant_inventory"
+python3 -B -m unittest $tests
+python3 -B -O -m unittest $tests
+(cd ../Maintenance && python3 -B -m unittest test_space_policy)
+python3 -B -m unittest test_release_player
+~~~
+
+Expect 442 tests per Python mode, four storage and 14 Mac observer tests. Record compiler and live observer coverage and any skips. Run the two independent checks below even if the other fails, provided their own prerequisites, workspace and storage checks hold.
+
+~~~bash
+variant=0
+python3 -B variant_inventory.py > "$audit/variant-inventory.json" 2> "$audit/variant.stderr" || variant=$?
+printf 'variant exit=%s digest=%s\n' "$variant" "$(digest "$audit/variant-inventory.json")"
+~~~
+
+Report `R03VariantInventoryV1` separately. On success record the historical trial, source tuple, bridge, DLLs, dependencies, actual action IDs, output sizes and allocation. Byte counts can overlap. Exit 2 means Unavailable. Preserve the reason and stderr. A failure unique to this inventory does not block the other package. Stop both on shared drift, pressure or lost lock.
+
+~~~bash
+python3 -B terminal_validation.py inspect "${base[@]}" > "$audit/inspect.json" 2> "$audit/inspect.stderr"
+inspection=$(field "$audit/inspect.json" inspectionSha256)
+selected=("${base[@]}" --inspection "$inspection" --run "$run")
+printf 'inspection=%s\n' "$inspection"
+~~~
+
+Check `R03TerminalInspectionV1`, H5 runner and workspace, two managed source digests, fixture, both source tuples and the [LV03 audit](../History/M07R/R03/generic-m-cff60f7962a9/verified.json). Require the exact app files, signatures and installed metadata from LV04. No run directory should yet exist. Stop Player work on failure.
+
+## Three fresh processes
+
+Recheck the 1,024 MiB peak and 512 MiB growth allowance after the audit. The driver checks again before each launch. Keep the package unchanged.
+
+~~~bash
+python3 -B generic_space.py --phase player > "$audit/player-space.json"
+python3 -B ../Maintenance/space_policy.py plan "$POOL" --peak-mib 1024 --growth-mib 512
+python3 -B terminal_validation.py play "${selected[@]}" > "$audit/play.json" 2> "$audit/play.stderr"
+matrix=$(digest "$run/matrix.json")
+test "$matrix" = "$(field "$audit/play.json" matrix)"
+test Captured = "$(field "$audit/play.json" result)"
+printf 'matrix=%s\n' "$matrix"
+~~~
+
+| Stimulus in launch order | First failure after publication | Required observation |
+|---|---|---|
+| `baseline-owner` | 21 on the captured AOT `Node.Keep` | Token/slot `06000002/4` differs from active `06000003/5`. Old guard caught, active owner stable. |
+| `type-resolution` | 13 from the test stimulus at the production failure boundary | No old owner guard or baseline use. Check the same call sequence. |
+| `engine-unhandled` | 13 during the Unity frame callback | Exact run sentinel first, one native quit request, both native lifecycle responses and `NativeAtexit`. |
+
+In all cases check GC mask 31, generation 1 and published `FailedAfterCommit` with `RestartRequired`. In the first two require both healthy calls to return 42, shadow counter 2 and AOT count 1, then no increase after failure. Match phase 185 logging denial, 190 and 210 reflection denials at the same physical `RuntimeMethodInfo.Invoke` wrapper and 200 delegate denial at `Generated.NativeToManaged` for `Node.Keep`. Require stable recovery and complete general and execution records. For the frame case record actual completions (1–64 within 500 ms), print sequence up to 32, and managed logger count fixed at one. Preserve `ObservedNotAccepted`. This does not prove full Unity shutdown.
+
+## Replay and closeout
+
+~~~bash
+replay_terminal() {
+  local tag="$1"
+  python3 -B terminal_validation.py replay "${selected[@]}" --matrix "$matrix" > "$audit/$tag.json" 2> "$audit/$tag.stderr"
+  printf '%s digest=%s\n' "$tag" "$(digest "$audit/$tag.json")"
+  python3 -B - "$audit/$tag.json" <<'PY'
+import json, sys
+r = json.load(open(sys.argv[1]))
+if (r['kind'], r['result'], r['processes'], r['sampledMappings']) != ('R03TerminalReplayV1','Reconciled',3,9):
+    raise SystemExit('Unexpected terminal replay')
+if [x['semantic']['firstFailure'] for x in r['observations']] != [21,13,13]:
+    raise SystemExit('Wrong first failures')
+if any(r[k] is not False for k in ('runtimeAcceptance','buildAccepted','continuousMappingProven')):
+    raise SystemExit('Wrong scope')
+PY
+}
+replay_terminal first
+~~~
+
+Verify distinct process births, PIDs and run IDs, normal exits, the three sampled signed images per process, per-case hashes and observations. Check for open handles under the run and control roots. Retain the original evidence for PI replay. Do not retire any files between replays.
+
+~~~bash
+replay_terminal second
+cmp "$audit/first.json" "$audit/second.json"
+close=0
+python3 -B modifier_space.py --phase methods > "$audit/close.json" || close=$?
+printf 'full generation through M plan exit=%s\n' "$close"
+~~~
+
+After closing the audit, capture the settled `python3 -B modifier_space.py --phase methods` inventory outside the measured pool. Record both exits. A continuing capacity block for full generation is expected to return 2. Do not launch a new build.
+
+- **Terminal Reconciled** requires a matching package, three normal exits, the observations above and two byte-identical replays. Keep a separate inventory status. Report ReturnRequired for a contradiction, Blocked for unmet prerequisites, Unavailable for absent evidence and NotRun for dependent work. Preserve first failures including phase, command, exit and streams. Stop affected work without retrying or changing expectations.
+- Record the settled pool inventory, minimum sampled free space, sampled peak, retained bytes, unchanged prior roots, paths retired, handle checks and updated M, ON and OFF shortfalls. A blocked full generation does not invalidate a complete focused comparison. Release the lock after settlement. Allow only bounded shell path and evidence formatting corrections. Preserve the first failure. No source, verdict, fixture, ownership, pin or policy changes.
+- Publish compact records in `Docs/AssemblyShadow/History/M07R/R03/terminal-entry-650ba2c9e646/`. Include RESULT.json with task and per-phase status, revisions, absolute audit/run/control paths, exits, both replay hashes, inventory result, retention, capacity and digest of each copied file. Include initial and closing inventories, variant-inventory.json, inspect.json, player-space.json, play.json, matrix.json and first.json when available.
+- For each case preserve request.json, raw.json, any raw.json.general.json, and Player.log.utf8.json with `text` and `sourceSha256` of the original log, checking byte-exact UTF-8 round trip. Review for sensitive data before publication. If unsuitable or over budget keep that original locally, report its path, digest and the resulting coverage limit. Preserve the full run locally including inputs, launch, exit, diagnostic, stdout and stderr. Verify copies. Keep binaries, duplicate replays and unrelated host data out of Git.
+- Prepend facts to [LOCAL_VALIDATION.md](LOCAL_VALIDATION.md) and material issues to [RETURN_TO_WEB.md](RETURN_TO_WEB.md). Stage only the return, run `git diff --cached --check` and `python3 -B Tools/AssemblyShadow/Maintenance/space_policy.py staged` at the demo root. Commit, push mainline and verify all four remote heads. Preserve both High findings, 5+1 human gates, H2 pending, M08A closed, X02 deferred and the private D5B/P01 restrictions. No build or runtime acceptance.
+
+---
+
 # R03 · Local Validation · Caller and provider switching · 13 December 2026
 
 **R03-M07-CALLER-SWITCH-LV04** · Determine whether A invokes the right B after an instance method becomes static, and whether changing only B switches its unchanged consumer A. Reuse the signed LV03 Release ON app. Run the production graph and, after separate admission, ten fresh Player processes and two read-only replays. Only the section above the first divider is active.

@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[LV03 reconciled](../Handoff/LOCAL_VALIDATION.md) · [LV04 ready for Mac validation](../Handoff/WEB_TO_LOCAL.md)** · All 40 Release ON processes exited normally. M07 preserved its modifier. The nested cases refused all 20 decorated signatures and eight unproven shapes. The [next comparison](stages/R03-H2-evidence.md#lv04-caller-and-provider-switching) checks how A calls B after an instance method becomes static and whether a B-only change switches an unchanged A.
+**[LV04 reconciled](../Handoff/LOCAL_VALIDATION.md) · [LV05 ready for Mac validation](../Handoff/WEB_TO_LOCAL.md)** · All seven graph comparisons and ten Player cases matched. The same caller reached two updated static providers and returned 53 then 59. A B-only change switched the original A to the interpreter. [LV05](stages/R03-H2-evidence.md#lv05-terminal-entry-and-recovery) checks where reflection and delegate calls stop after a committed update fails.
 
 **13 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · LV rechecks the retained signed package, runs seven production graph comparisons and, if admitted, launches W00–W09. No native rebuild.
+**Next** · LV rechecks the signed LV03 app, runs three terminal cases if admitted and inventories the separate variants generation without executing it.
 
 ## What blocks H2
 
@@ -25,8 +25,8 @@
 
 ## Next checkpoints
 
-1. **LV** returns graph results, ten distinct Player observations and two matching replays or the first blocker. Preserve the original M07 failure, G controls and LV01–LV03 records.
-2. **PI** reconciles the graph and Player results. LV03 left 574,271,488 pool bytes. Fresh installation and ordinary ON and OFF require a new managed host and capacity under the [storage policy](STORAGE_POLICY.md). Variant calls, build roles and RC5 remain open.
+1. **LV** returns first-failure, entry, recovery and exit records, two matching replays and a separate variants inventory or the first blocker in each scope. Preserve the original M07 failure, G controls and LV01–LV04 records.
+2. **PI** reconciles the calls and native logs and uses the inventory to plan coverage for 19 and 15. LV04 left 567,304,192 pool bytes. Fresh installation and ordinary ON/OFF require a new managed host and capacity under the [storage policy](STORAGE_POLICY.md). Variant calls, build roles and RC5 remain open.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
 ## Evidence so far

@@ -624,3 +624,62 @@ On P4, 333 tests passed in each mode, 20 with ASan/UBSan, four storage policy te
 The settled LV03 inventory had 574,271,488 pool bytes free, leaving 37,400,576 bytes above one Player allowance before graph and audit growth. The graph needs separate admission. Reuse is conditional on the exact LV03 audit and fresh storage checks. Full generation through M still lacked 7,478,792,192 pool bytes, ordinary ON 8,015,663,104 and separate OFF 8,552,534,016. Each also lacked 4,103,335,936 free volume bytes. These deficits overlap. Changing the cap or deleting a prior root is outside LV04.
 
 Fresh installation and ordinary ON/OFF need a managed host that can load the requested assembly. The retained no-patch path only invokes the baseline. Further failure-path coverage, including captured generics and initializer failure, variant roles and RC5 remains outstanding. Reassess after the actual W observations. Neither historical compiler reads nor continuous image mapping is established. IR-R03-01 and IR-R03-02 remain open. Require final independent review before human H2. Preserve 5+1, M08A closed, X02 deferred, D5B/P01 BindingBlocked, adapter Unavailable and CLOSED_NO_LOCAL_EXECUTION.
+
+## LV05 terminal entry and recovery
+
+### What LV04 established on 13 December 2026
+
+PI reconciled the [Mac return](../../History/M07R/R03/caller-switch-373ebf540c68/RESULT.json) at `682caa838bf1f2d3c7bc2a9e4102a68b42afe27d`, including the original production graph streams, signed LV03 package identity, matrix, distinct process identities, sampled image hashes and both reported replay digests. `caller_return.py` reads the pinned Git objects. Local retains the full process originals. The comparisons cover seven graph computations and ten Release ON process exits, including 30 image mapping samples.
+
+| Observation | Scope |
+|---|---|
+| W00 and W01 returned 41. W02 called installed B from interpreter A and returned 41. | Positive AOT controls and a mixed call. Only W02 recorded baseline use of B. |
+| W03 returned 47 through an instance call. W04 and W05 returned 53 and 59 through a static call with identical A bytes across those two deliveries. | The instance-to-static transition used an updated caller. The second static update reused its caller. Neither result depends on adapting old instance IL to a static target. |
+| W06 returned 41 from original A in the interpreter. W07 returned 47 from updated B. | A still references B through a field. The closure includes A even when the entry returns its own constant. W06 makes no cross-assembly call. |
+| W08 reversed the providers and W09 omitted A. Validate rejected them with 13 and 14. | Both stayed in state 3, generation 0 with CorrectInputOrAbort. No post-commit failure or recovery is established by these rejections. |
+
+Reflection and delegate observations agreed in the eight positives. The separate M05 rejection still describes incompatible inputs. These results support switching the dependent closure with a mutually consistent set of DLLs.
+
+### Source and decision
+
+P5 `650ba2c9e6469ab1b385e184e5b65249683c494b`, tree `ede71d41b3e50207ddd1d4c20f0ac80456397ac8`, follows LV04 directly. Sibling revisions remain HybridCLR `44dac41db5a110623f9cac7754eb2d3969628023`, hybridclr_unity `948c0e3b4f8891481301770115e8ba4945eea6de` and il2cpp_plus `ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe`. The [LV05 assignment](../../Handoff/WEB_TO_LOCAL.md) identifies H5, its four documentation changes and the Mac prerequisites.
+
+The LV03 Release ON package retains the original R03 managed entry and frame dispatcher. `terminal_validation.py` rechecks both managed sources, the LV04 return and actual signed package before use. `terminal_replay.py` drives three separate processes and reconstructs each launch, raw, logs and mapping sample from disk. `release_player.py` separates the supervised package binding from the managed request. `replay_focused.py` shares the existing launch checks. The same package keeps its historical identities throughout. No production behavior changed.
+
+The first two stimuli exercise a real captured baseline failure (21) and a synthetic stimulus at the production type-resolution failure boundary (13). `terminal_checks.py` checks the healthy and failed counters, phase, native denial and physical pointer within each process. It distinguishes denial at the shared reflection wrapper from the delegate reaching the entry guard of Keep. A caught exception alone cannot locate the rejection. Full general and execution records must agree with the transaction and recovery. They do not establish a coherent VM epoch. The third case raises the frame sentinel after 13 and observes the native report, quit request, lifecycle decisions and normal exit hook. Full shutdown remains unproven.
+
+Historical K object tree `6f8095586c4e96517174b61ad5f43467b5e06a93` supplies all three archived input formats. Test cases reject misplaced or missing denials, mismatched records, altered identities and replay drift. Historical logs and simulated launches exercise the verifier only. Current Mac observations are pending.
+
+### Reproduction at P5
+
+Run from `Tools/AssemblyShadow/R03IR` with the four revisions above. Both Python runs passed 442 tests each. The ASan/UBSan selection passed 20, storage policy passed four and the portable observer selection passed 12. Two Darwin-specific observer checks remain assigned to Local. Staging checks and `git diff --check` passed for P5.
+
+~~~bash
+set -euo pipefail
+tests="test_modifier_cache test_method_contracts test_cumulative_player test_admission_inventory test_layout_controls test_layout_player test_role_package test_role_replay test_dispatch_matrix test_dispatch_generic test_dispatch_delegate test_dispatch_stack test_retained_handles test_reconcile_graph test_focused_player test_publication_boundary test_supervised_build test_bee_events test_release_trial test_resource_signing test_build_capture test_modifier_limits test_modifier_sources test_modifier_space test_modifier_ordinary test_modifier_validation test_modifier_native test_modifier_native_chain test_modifier_capacity_return test_modifier_native_return test_modifier_generic test_generic_methods test_generic_native test_generic_fixtures test_generic_sources test_generic_space test_generic_probe test_generic_native_return test_caller_fixtures test_caller_graph test_caller_player test_caller_validation test_caller_return test_terminal_contract test_terminal_stimulus_scope test_terminal_checks test_terminal_replay test_terminal_validation test_variant_inventory"
+python3 -B -m unittest $tests
+python3 -B -O -m unittest $tests
+ASAN_OPTIONS=detect_leaks=0 R03_SANITIZERS=1 python3 -B -m unittest test_modifier_cache test_modifier_limits test_modifier_generic test_generic_probe
+(cd ../Maintenance && python3 -B -m unittest test_space_policy)
+python3 -B - <<'PY'
+import unittest, test_release_player as obs
+suite=unittest.defaultTestLoader.loadTestsFromTestCase(obs.ObserverTests)
+tests=[t for t in suite if t.id().split('.')[-1] not in {'test_open_handle_blocks_settlement','test_fixture'}]
+if len(tests)!=12 or not unittest.TextTestRunner().run(unittest.TestSuite(tests)).wasSuccessful(): raise SystemExit(1)
+PY
+for script in caller_return generic_native_return admission_inventory; do for opt in '' '-O'; do python3 -B $opt "$script.py" | sha256sum; done; done
+~~~
+
+| Report | SHA-256 in both Python modes |
+|---|---|
+| LV04 caller_return | `55e4c864fe8470a1dc49f3d4078729daa90c08ed45d720a5f709d3e18e55e8d5` |
+| LV03 generic_native_return | `4ca98d8e891e5326115ceec5f8902a3b99d135a9deb8d7ca78295bda3f6188ef` |
+| admission_inventory | `e21d950443f4c34a8ffc888f051c4cd8ac6e5ff539e95fd30fc6ec24e3354dd6` |
+
+### Remaining scope
+
+The [settled LV04 pool](../../History/M07R/R03/caller-switch-373ebf540c68/final-space.json) contained 68 roots and had 567,304,192 bytes available. This leaves 30,433,280 bytes above the 512 MiB Player allowance. Recheck capacity before allocation and before each process. The full generation pool deficits through M, ordinary ON and separate OFF are 7,485,759,488, 8,022,630,400 and 8,559,501,312 bytes respectively. Each also lacked 4,105,990,144 free volume bytes. These deficits overlap.
+
+The retained app lacks the initializer and captured generic variant entries. Their earlier probes do not supply the entire post-failure reflection and delegate sequence. `variant_inventory.py` independently examines the actual retained variants generation, initializer Bi4 bridge, generated sources, compiler consumers and output sizes. It grants no rebuild or launch. Use the returned measurements to decide how to add coverage for 19 and 15 within the budget. Fresh installation and ordinary ON/OFF still require a suitable managed host and separate capacity.
+
+Keep IR-R03-01 and IR-R03-02 open. Historical compiler reads, continuous mapping, full role coverage and remaining RC5 correctness work remain outstanding within their agreed scope. Require final independent review before the human H2 gate. Preserve 5+1, M08A closed, X02 deferred and D5B/P01 BindingBlocked, adapter Unavailable and CLOSED_NO_LOCAL_EXECUTION. No build or runtime acceptance.

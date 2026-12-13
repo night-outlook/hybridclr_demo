@@ -1,6 +1,6 @@
-# M07R / R03 · LV03 reconciled, LV04 awaiting Mac validation · 2026-12-13
+# M07R / R03 · LV04 reconciled, LV05 awaiting Mac validation · 2026-12-13
 
-**[LV03 reconciled](../Handoff/LOCAL_VALIDATION.md) · [LV04 ready for Mac validation](../Handoff/WEB_TO_LOCAL.md)** · All 40 Release ON processes exited normally. M07 preserved its modifier. The nested cases refused all 20 decorated signatures and eight unproven shapes. The [next comparison](stages/R03-H2-evidence.md#lv04-caller-and-provider-switching) checks how A calls B after an instance method becomes static and whether a B-only change switches an unchanged A.
+**[LV04 reconciled](../Handoff/LOCAL_VALIDATION.md) · [LV05 ready for Mac validation](../Handoff/WEB_TO_LOCAL.md)** · All seven graph comparisons and ten Player cases matched. The same caller reached two updated static providers and returned 53 then 59. A B-only change switched the original A to the interpreter. [LV05](stages/R03-H2-evidence.md#lv05-terminal-entry-and-recovery) checks where reflection and delegate calls stop after a committed update fails.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 
