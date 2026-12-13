@@ -1,6 +1,6 @@
-# M07R / R03 · GM-IR-01 closed at source, LV03 awaiting Mac validation · 2026-12-13
+# M07R / R03 · LV03 reconciled, LV04 awaiting Mac validation · 2026-12-13
 
-**[LV03 ready for Mac validation](../Handoff/WEB_TO_LOCAL.md)** · [R02](../History/M07R/R03/M07_GENERIC_MODIFIER_R02_INDEPENDENT_REVIEW/INDEPENDENT_REVIEW.md) closed GM-IR-01 at source scope. PI reproduced the independent results using the sibling Git objects. The [LV03 candidate](stages/R03-H2-evidence.md#lv03-generic-method-cache-order) combines 20 direct M controls with 20 nested generic signatures in both cache orders. No N3/V3 live result yet.
+**[LV03 reconciled](../Handoff/LOCAL_VALIDATION.md) · [LV04 ready for Mac validation](../Handoff/WEB_TO_LOCAL.md)** · All 40 Release ON processes exited normally. M07 preserved its modifier. The nested cases refused all 20 decorated signatures and eight unproven shapes. The [next comparison](stages/R03-H2-evidence.md#lv04-caller-and-provider-switching) checks how A calls B after an instance method becomes static and whether a B-only change switches an unchanged A.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 

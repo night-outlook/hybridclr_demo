@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[LV03 ready for Mac validation](../Handoff/WEB_TO_LOCAL.md)** · [R02](../History/M07R/R03/M07_GENERIC_MODIFIER_R02_INDEPENDENT_REVIEW/INDEPENDENT_REVIEW.md) closed GM-IR-01 at source scope. PI reproduced the independent results using the sibling Git objects. The [LV03 candidate](stages/R03-H2-evidence.md#lv03-generic-method-cache-order) combines 20 direct M controls with 20 nested generic signatures in both cache orders. No N3/V3 live result yet.
+**[LV03 reconciled](../Handoff/LOCAL_VALIDATION.md) · [LV04 ready for Mac validation](../Handoff/WEB_TO_LOCAL.md)** · All 40 Release ON processes exited normally. M07 preserved its modifier. The nested cases refused all 20 decorated signatures and eight unproven shapes. The [next comparison](stages/R03-H2-evidence.md#lv04-caller-and-provider-switching) checks how A calls B after an instance method becomes static and whether a B-only change switches an unchanged A.
 
 **13 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · LV measures capacity under the lock and audits one new Release ON native package built on the retained B generation. Player admission requires a separate passing measurement.
+**Next** · LV rechecks the retained signed package, runs seven production graph comparisons and, if admitted, launches W00–W09. No native rebuild.
 
 ## What blocks H2
 
@@ -25,8 +25,8 @@
 
 ## Next checkpoints
 
-1. **LV** runs LV03 if admitted and returns the audited build, actual process results and two matching replays, or the first blocker. Preserve the [LV02 result](../Handoff/LOCAL_VALIDATION.md), the original failure and G controls.
-2. **PI** reconciles the observed cases and storage. The last sample left 783,036,416 pool bytes. Fresh installation, ordinary ON loads and separate OFF remain outstanding under the [storage policy](STORAGE_POLICY.md). Variant calls, build roles and RC5 remain open.
+1. **LV** returns graph results, ten distinct Player observations and two matching replays or the first blocker. Preserve the original M07 failure, G controls and LV01–LV03 records.
+2. **PI** reconciles the graph and Player results. LV03 left 574,271,488 pool bytes. Fresh installation and ordinary ON and OFF require a new managed host and capacity under the [storage policy](STORAGE_POLICY.md). Variant calls, build roles and RC5 remain open.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
 ## Evidence so far

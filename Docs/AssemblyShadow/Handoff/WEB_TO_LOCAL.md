@@ -1,3 +1,152 @@
+# R03 · Local Validation · Caller and provider switching · 13 December 2026
+
+**R03-M07-CALLER-SWITCH-LV04** · Determine whether A invokes the right B after an instance method becomes static, and whether changing only B switches its unchanged consumer A. Reuse the signed LV03 Release ON app. Run the production graph and, after separate admission, ten fresh Player processes and two read-only replays. Only the section above the first divider is active.
+
+Read [README](../README.md), this section, [progress](../Plan/PROGRESS.md), [migration](R03-MIGRATION.md), [storage policy](../Plan/STORAGE_POLICY.md), [LV03 result](LOCAL_VALIDATION.md), [capacity return](RETURN_TO_WEB.md), [archived LV03 identity](../History/M07R/R03/generic-m-cff60f7962a9/RESULT.json) and the [PI comparison](../Plan/stages/R03-H2-evidence.md#lv04-caller-and-provider-switching) in order.
+
+## Source identity
+
+| Repository | Mac path | Branch | Required revision |
+|---|---|---|---|
+| night-outlook/hybridclr_demo | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `codex/assembly-shadow-mainline` | H4 from the prompt, direct child of P4 `373ebf540c682f402bcf1d63192449d85499de7f` |
+| night-outlook/hybridclr | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | `codex/assembly-shadow-mainline` | N3 `44dac41db5a110623f9cac7754eb2d3969628023` |
+| night-outlook/hybridclr_unity | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | `codex/assembly-shadow-mainline` | `948c0e3b4f8891481301770115e8ba4945eea6de` |
+| night-outlook/il2cpp_plus | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | `codex/assembly-shadow-mainline` | V3 `ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe` |
+
+Use the exact demo H4 SHA in the handoff prompt. It must equal the remote tip and have exactly the four documentation changes checked below. P4 has tree `d3463e8631c789c0a11dc215077161b52d3758d6` and sole parent LV03 `31936a465e0070bda2f740d196d9b656c07c24a0`. Keep the three sibling heads fixed. Hold the existing workspace lock, use the paths above, check each `git remote -v` and `git ls-remote origin refs/heads/codex/assembly-shadow-mainline`, fetch and fast-forward only. Verify clean trees, branch, supplied SHAs and S history. Stop on drift, another writer, missing originals or divergence. Keep all four repositories clean through both replays. Use the same local WORKSPACE.json format with absolute `workspaceRoot` and `repositories` keyed by directory name with `path`, `branch` and `sha`. Regenerate it outside Git for H4 and export its absolute path as WORKSPACE. Preserve the LV03 record.
+
+Use the original arm64 Mac and toolchain recorded in [LV03](LOCAL_VALIDATION.md), including Python 3.10+, Unity 2022.3.62f2 (7670c08855a9) Mono and csc, unchanged Command Line Tools and SDK, codesign and lsof. Record actual paths and versions. Use `hybridclr_unity/Plugins/dnlib.dll` at the listed revision. No Unity Editor launch, installation, native recompilation, signing or managed regeneration. Compiling the standalone graph host is in scope.
+
+### Inputs and implementation
+
+- Keep B trial `ed30ac5a-6da5-499e-85e6-33fa514735d2`, trial SHA-256 `433f38638b4876751b0ba57a7ca86a1619bc4ca8b6fdb4ac5d2ab08c38dfe121` and original DAG `94ba01876f56488523ecf9c376794725b0aa8545ae635384cc1a648053fd548e`. The [build identity](../History/M07R/R03/generic-m-cff60f7962a9/inspect.json) pins B for generated sources and H3 `3adbe45ab2a2447cc6fd98839aced264122e1a8b` with N3/U/V3 for the native build. H4 identifies the new runner only.
+- Use the retained Development arm64 Release ON package in `$POOL/553840e1-19b7-4793-90c6-169a8d435a1b/R03Isolated.app`, diagnostics 2, probe enabled. Require binding `48b9656cef4042780ca53930cc9488472770174cdc9a83de31e8d2ef3454fe5f`, supervised SHA-256 `1f5561fb0d186933ad8fb46b3ed42c6f4a40e9fc4cc19773036044069a655bb8`, index `2856d4c19376684b966310e16ee9d241f1a98aeb17520a9cc63b0640add88e70` and package fingerprint `1d0d1c0dedc767c189eac2b81a0aad0846f5ffec31142d2efd507d0d1242267d`. Retain all 285 dependency files. Leave previously retired intermediates absent. Do not substitute the older LV02 package or a new generation.
+- Under `Tools/AssemblyShadow/R03IR`, `generic_native_return.py` verifies prior results. `modifier_binding.py`, `generic_native.py` and `caller_validation.py` separate the workspace check from reconstruction of the signed app. `caller_fixtures.py` supplies seven deterministic DLLs. `caller_graph.py` builds the existing RetainedGraph.cs with the production semantic hasher and graph. `caller_player.py` checks the actual IL inputs, call results and publication. `cumulative_player.py`, `focused_player.py`, `replay_focused.py` and `modifier_validation.py` support the new matrix. Tests include the five new suites below and the shared simulated launcher in test_layout_player.py.
+- The existing Player supports these calls from its regular patch path. It cannot perform general Assembly.Load controls through its no-patch path. Fresh installation and separate ordinary ON and OFF campaigns require independent capacity and a suitable host. No fallback or change to the storage cap.
+
+## Locked preflight
+
+Run the blocks separately in one Bash session from the demo checkout. Record each command, exit, stderr and time. Check each result before advancing. Start with a console-only inventory. Capture that first output externally, then preserve it in the new audit if admitted.
+
+~~~bash
+set -euo pipefail
+H=$(git rev-parse HEAD)
+test "$(git show -s --format=%P HEAD)" = 373ebf540c682f402bcf1d63192449d85499de7f
+test "$(git rev-parse 'HEAD^^{tree}')" = d3463e8631c789c0a11dc215077161b52d3758d6
+test "$(git show -s --format=%P HEAD^)" = 31936a465e0070bda2f740d196d9b656c07c24a0
+test "$(git diff --name-only HEAD^ HEAD)" = "$(printf '%s\n' Docs/AssemblyShadow/{Handoff/WEB_TO_LOCAL.md,Plan/CURRENT_STATUS.md,Plan/PROGRESS.md,Plan/stages/R03-H2-evidence.md})"
+cd Tools/AssemblyShadow/R03IR
+POOL=$(python3 -B -c 'from release_trial import POOL; print(POOL)')
+uuid_task() { python3 -B -c 'import uuid; print(uuid.uuid4())'; }
+digest() { shasum -a 256 "$1" | awk '{print $1}'; }
+field() { python3 -B -c 'import json,sys; print(json.load(open(sys.argv[1]))[sys.argv[2]])' "$1" "$2"; }
+initial=0
+python3 -B generic_space.py --phase player || initial=$?
+printf 'initial=%s H=%s workspace=%s\n' "$initial" "$H" "$(digest "$WORKSPACE")"
+~~~
+
+Check changes since LV03. Under 15% or 100 GB free, first address eligible scratch with its owner. LV03 identified no historical removal for this task. Keep every existing evidence root. Credit no future cleanup. Enforce the 16 GiB pool, 64 GiB initial free, 50 GiB remaining at peak and any higher estimates. A measured shortage, unexpected growth, incomplete inventory or cleanup failure blocks the affected work. Preserve the reason behind any exit 2. At LV03 close, the pool had 574,271,488 bytes available, only 37,400,576 bytes beyond the Player allowance. A sample reserves nothing. Recheck after every phase. If only read-only work fits, stream results and return the measured constraint.
+
+~~~bash
+audit="$POOL/$(uuid_task)"
+mkdir -m 700 "$audit"
+graph="$POOL/$(uuid_task)"
+run="$POOL/$(uuid_task)"
+base=(--demo "$H" --workspace "$WORKSPACE")
+printf 'audit=%s graph=%s run=%s\n' "$audit" "$graph" "$run"
+python3 -B generic_native_return.py > "$audit/lv03.json"
+test "$(digest "$audit/lv03.json")" = 4ca98d8e891e5326115ceec5f8902a3b99d135a9deb8d7ca78295bda3f6188ef
+python3 -B admission_inventory.py > "$audit/admission.json"
+test "$(digest "$audit/admission.json")" = e21d950443f4c34a8ffc888f051c4cd8ac6e5ff539e95fd30fc6ec24e3354dd6
+tests="test_modifier_cache test_method_contracts test_cumulative_player test_admission_inventory test_layout_controls test_layout_player test_role_package test_role_replay test_dispatch_matrix test_dispatch_generic test_dispatch_delegate test_dispatch_stack test_retained_handles test_reconcile_graph test_focused_player test_publication_boundary test_supervised_build test_bee_events test_release_trial test_resource_signing test_build_capture test_modifier_limits test_modifier_sources test_modifier_space test_modifier_ordinary test_modifier_validation test_modifier_native test_modifier_native_chain test_modifier_capacity_return test_modifier_native_return test_modifier_generic test_generic_methods test_generic_native test_generic_fixtures test_generic_sources test_generic_space test_generic_probe test_generic_native_return test_caller_fixtures test_caller_graph test_caller_player test_caller_validation"
+python3 -B -m unittest $tests
+python3 -B -O -m unittest $tests
+(cd ../Maintenance && python3 -B -m unittest test_space_policy)
+python3 -B -m unittest test_release_player
+python3 -B caller_validation.py inspect "${base[@]}" > "$audit/inspect.json" 2> "$audit/inspect.stderr"
+inspection=$(field "$audit/inspect.json" inspectionSha256)
+common=("${base[@]}" --inspection "$inspection" --graph "$graph")
+printf 'inspection=%s\n' "$inspection"
+~~~
+
+Expect 333 tests per Python mode, four policy and 14 Mac observer tests. Record skips or failures. Require real compiler and live observer coverage. Check both source tuples and the runner, a matching [LV03 audit](../History/M07R/R03/generic-m-cff60f7962a9/verified.json), all 22 app files, signatures, the actual signed version-31 metadata, A references [mscorlib, B], B references [mscorlib], and only A references B at index 1. No graph or run directory should yet exist.
+
+## Graph and Player
+
+Use the standalone Unity Mono toolchain for one graph compilation and seven comparisons. For seven 2 KiB files, a local dnlib copy, graph host, inputs and streams, allow 16 MiB growth and 256 MiB peak. Use a higher measurement if required. The runner verifies graph sources, tool identities and all original streams.
+
+~~~bash
+python3 -B ../Maintenance/space_policy.py plan "$POOL" --peak-mib 256 --growth-mib 16
+python3 -B caller_validation.py graph "${common[@]}" > "$audit/graph.json" 2> "$audit/graph.stderr"
+graphsha=$(digest "$graph/results.json")
+test "$graphsha" = "$(field "$audit/graph.json" graphSha256)"
+test GraphVerified = "$(field "$audit/graph.json" result)"
+printf 'graph=%s\n' "$graphsha"
+~~~
+
+Require the installed pair to be unchanged. A alone selects A. B alone selects B then A, including the exact original A bytes. The instance and both static updates change A and B relative to installation, in each case loading B before A. Comparing the two static versions to each other yields only B changed and still requires B then A. The separately reported change between downloads never replaces the installed baseline. Preserve the graph even if the Player cannot run.
+
+Admit Player separately after graph settlement. Keep one 1,024 MiB peak and 512 MiB growth allowance. The runner repeats policy and live checks before each launch. No launch on a failed check. Use the regular Player entry without `-r03NativeTail`.
+
+~~~bash
+python3 -B generic_space.py --phase player > "$audit/player-space.json"
+python3 -B ../Maintenance/space_policy.py plan "$POOL" --peak-mib 1024 --growth-mib 512
+selected=("${common[@]}" --graph-sha "$graphsha" --run "$run")
+python3 -B caller_validation.py play "${selected[@]}" > "$audit/play.json" 2> "$audit/play.stderr"
+matrix=$(digest "$run/matrix.json")
+test "$matrix" = "$(field "$audit/play.json" matrix)"
+test Captured = "$(field "$audit/play.json" result)"
+printf 'matrix=%s\n' "$matrix"
+~~~
+
+| Cases | Delivered in order | Required observation |
+|---|---|---|
+| W00, W01 | None | Installed A and B respectively, AotBaseline, 41 from both invocation paths |
+| W02 | A | A in interpreter, newobj and callvirt into AOT B, baseline use B recorded, 41 |
+| W03 | B, A | Updated instance call through A into interpreter B, 47 |
+| W04, W05 | B, A | Direct static call into interpreter B, 53 then 59, byte-identical A |
+| W06, W07 | B, A | Only B changed. Original A runs in the interpreter and returns 41. Invoking updated B separately returns 47 |
+| W08 | A, B | Validate fails with 13 for reversed provider order |
+| W09 | B | Validate fails with 14 for the installed A to B reference at index 1 |
+
+Each positive case uses reflection and a delegate on the same entry and checks both results, class identity, execution mode and 10,000 warm allocations. W02–W07 must commit in state 6, generation 1. W06's original A contains a field reference to B and returns its own constant. The actual calls into B are W02–W05. W08 and W09 must stay Staged, state 3, generation 0, CorrectInputOrAbort. No publication, commit, staged class exposure, runtime metadata initialization, invocation or warm window. Require the exact reason for each. Both expected refusals must still exit normally.
+
+## Replay and closeout
+
+~~~bash
+replay_caller() {
+  local tag="$1"
+  python3 -B caller_validation.py replay "${selected[@]}" --matrix "$matrix" > "$audit/$tag.json" 2> "$audit/$tag.stderr"
+  printf '%s digest=%s\n' "$tag" "$(digest "$audit/$tag.json")"
+  python3 -B - "$audit/$tag.json" <<'PY'
+import json, sys
+r = json.load(open(sys.argv[1]))
+if (r['kind'], r['result'], r['processes'], r['sampledMappings']) != ('R03CallerReplayV1','Reconciled',10,30):
+    raise SystemExit('Unexpected caller replay')
+if len(r['joins']) != 10 or r['runtimeAcceptance'] is not False or r['buildAccepted'] is not False:
+    raise SystemExit('Wrong scope')
+PY
+}
+replay_caller first
+~~~
+
+Verify all ten joins, distinct process births, PIDs, run IDs, raw and exit hashes, plus launcher, UnityPlayer and GameAssembly samples per case. Check for settled writers and no open handles with lsof. After a successful first replay and digest comparison, retire only the newly created graph copies `RetainedGraph.exe` and `dnlib.dll` if individually verified, unlinked elsewhere, regular and closed. Record both identities and reasons. Keep the seven fixture files, graph inputs, results and streams. Do not remove the package, trial, original tools, dependency records or historical evidence. Preserve a failing reproducer on any error. Recheck storage and replay without recompiling or relaunching.
+
+~~~bash
+replay_caller second
+cmp "$audit/first.json" "$audit/second.json"
+close=0
+python3 -B modifier_space.py --phase methods > "$audit/close.json" || close=$?
+printf 'full generation through M plan exit=%s\n' "$close"
+~~~
+
+- **Reconciled** requires a matched signed package, all graph comparisons, ten normal exits including both expected rejections and two byte-identical replays. Distinguish an actual contradiction (ReturnRequired), environment failure, missing evidence, capacity block and steps not run. Stop at the first unplanned error. Preserve the original stderr, exit, command, phase, case, graph row, DLL hashes, request, raw diagnostic, Player.log and launch evidence as applicable. No automatic retries or relaxed expectations.
+- Record the settled pool inventory, minimum sampled free space, sampled peak, retained bytes, unchanged prior roots, paths retired, handle checks and updated M, ON and OFF shortfalls. A blocked full generation does not invalidate a complete focused comparison. Release the lock after settlement. Allow only bounded shell path and evidence formatting corrections. Preserve the first failure. No source, verdict, fixture, ownership, pin or policy changes.
+- Publish compact originals in `Docs/AssemblyShadow/History/M07R/R03/caller-switch-373ebf540c68/`. Include RESULT.json with task, status by phase, exact revisions, absolute audit/graph/run/control paths, exit codes, digests for every copied record, both replay hashes, retirement and capacity. Include initial and closing inventories, inspect.json, graph.json, results.json, original graph streams, player-space.json, play.json, matrix.json and first.json when available. Verify copies. Keep full logs, originals and binaries locally. No duplicate replay blob, Player bundle or binary in Git.
+- Prepend facts to [LOCAL_VALIDATION.md](LOCAL_VALIDATION.md) and material issues to [RETURN_TO_WEB.md](RETURN_TO_WEB.md). Stage only the return, run `git diff --cached --check` and `python3 -B Tools/AssemblyShadow/Maintenance/space_policy.py staged` at the demo root. Commit, push mainline and verify all four remote heads. Preserve both High findings, 5+1 human gates, H2 pending, M08A closed, X02 deferred and the private D5B/P01 restrictions. No build or runtime acceptance.
+
+---
+
 # R03 · Local Validation · Generic method cache order · 13 December 2026
 
 **R03-M07-GENERIC-MODIFIER-LV03** · Build one isolated Release ON package against N3/V3. Audit the package before deciding whether to launch. Run the 20 original M controls and 20 paired generic cases once in separate processes if admitted. Replay the same evidence twice. Only this section above the first divider is active.

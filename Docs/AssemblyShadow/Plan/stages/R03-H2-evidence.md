@@ -571,3 +571,56 @@ cmp "$review/actual" "$review/wrapper.stdout"
 ~~~
 
 No Mac build or Player execution by PI. IR-R03-01 and IR-R03-02 remain open. Build and runtime acceptance remain false. H2 pending, M08A closed, X02 deferred. Preserve the 5+1 human gates and D5B/P01 BindingBlocked, adapter Unavailable and CLOSED_NO_LOCAL_EXECUTION.
+
+## LV04 caller and provider switching
+
+### LV03 result consumed on 13 December 2026
+
+PI compared the [Mac return](../../Handoff/LOCAL_VALIDATION.md) at `31936a465e0070bda2f740d196d9b656c07c24a0` with the [13 LV03 records](../../History/M07R/R03/generic-m-cff60f7962a9/) and LV02 replay. The original M07 counterexample remains in the history. On N3/V3 all 20 direct controls matched their expected outcomes, including one retained modifier and refusal of the unsupported key. The 20 nested cases preserved the shared cache behavior across both insertion orders. All 20 Seed definitions rejected the decorated signature, eight Keep definitions rejected an unproven shape and 12 produced the exact plain key. The nested cases stayed committed. M05 still denies an incompatible retained method after publication. These are different refusal paths.
+
+LV reported 40 distinct processes exiting zero, 120 sampled image mappings and two matching replays (`2a09bb6aa519638bbdf2f0c354ec593ff68493517c9c78fe8570901483dc81a0`). PI checked the committed first replay against the external digest for the second, the physical evidence, comparison to LV02, build records and capacity. The supplemental script syntax error and the corrected check remain recorded. PI did not rerun the Mac jobs. The focused result is Reconciled. No new discrepancy requires independent review at this point.
+
+### Why the caller matters
+
+Suppose that A uses B. Changing B from `new Node().Keep()` to `Node.Keep()` also changes the call instruction and member signature in a correctly rebuilt A. Switching both DLLs gives the interpreter that new call site. M05 covers a different entry into the same feature, where a previously retained instance method must never be redirected to the static definition. A successful updated call and refusal of the old identity can both be correct.
+
+This increment covers the new call through RC3 and the installed graph through RC4. Seven 2,048-byte fixtures derive from the S Player A and B. Field shapes and A's public instance entry stay stable. A's new bodies select either newobj plus callvirt or a direct static call. The two static versions deliberately reuse identical A bytes and return 53 then 59 from B. This makes stale code observable. For the B-only change, original A references B in a field and returns 41 on its own. Its execution mode and the separate B result establish two independent facts. The [LV04 instructions](../../Handoff/WEB_TO_LOCAL.md) specify W00–W09 and the exact two expected failures.
+
+The runner checks the installed physical A to B reference, applies the production semantic hasher and reverse closure to complete targets relative to the installed pair, and records the delta between successive static versions separately. It uses the verified semantic roots and load order for the Player, deliberately changing only the delivery in W08 and W09. Replay joins the resulting request bytes and semantic identities to the observed publication, invocation and recovery. Static source analysis supports refusal in Validate with code 13 for order and code 14 for omission. The Player and production C# graph results remain unmeasured.
+
+### Exact source and reproducibility
+
+Demo P4 `373ebf540c682f402bcf1d63192449d85499de7f`, tree `d3463e8631c789c0a11dc215077161b52d3758d6`, directly follows the LV03 return. HybridCLR `44dac41db5a110623f9cac7754eb2d3969628023`, Unity package `948c0e3b4f8891481301770115e8ba4945eea6de` and IL2CPP `ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe` remain fixed. The next documentation commit is the runner publication. The retained signed package still belongs to H3/N3/U/V3 with B managed input. No runtime, Editor package or native production source changed in this increment.
+
+Run in `Tools/AssemblyShadow/R03IR`. The suites read sibling Git objects and the immutable S tree. The Web graph and process tests use simulated tool and Player results with real DLL bytes. The physical reference test reads the archived S Release metadata. The Mac run must independently inspect the actual signed metadata.
+
+~~~bash
+tests="test_modifier_cache test_method_contracts test_cumulative_player test_admission_inventory test_layout_controls test_layout_player test_role_package test_role_replay test_dispatch_matrix test_dispatch_generic test_dispatch_delegate test_dispatch_stack test_retained_handles test_reconcile_graph test_focused_player test_publication_boundary test_supervised_build test_bee_events test_release_trial test_resource_signing test_build_capture test_modifier_limits test_modifier_sources test_modifier_space test_modifier_ordinary test_modifier_validation test_modifier_native test_modifier_native_chain test_modifier_capacity_return test_modifier_native_return test_modifier_generic test_generic_methods test_generic_native test_generic_fixtures test_generic_sources test_generic_space test_generic_probe test_generic_native_return test_caller_fixtures test_caller_graph test_caller_player test_caller_validation"
+python3 -B -m unittest $tests
+python3 -B -O -m unittest $tests
+ASAN_OPTIONS=detect_leaks=0 R03_SANITIZERS=1 python3 -B -m unittest test_modifier_cache test_modifier_limits test_modifier_generic test_generic_probe
+set -euo pipefail
+(cd ../Maintenance && python3 -B -m unittest test_space_policy)
+python3 -B - <<'PY'
+import unittest, test_release_player as obs
+suite=unittest.defaultTestLoader.loadTestsFromTestCase(obs.ObserverTests)
+tests=[t for t in suite if t.id().split('.')[-1] not in {'test_open_handle_blocks_settlement','test_fixture'}]
+if len(tests)!=12 or not unittest.TextTestRunner().run(unittest.TestSuite(tests)).wasSuccessful(): raise SystemExit(1)
+PY
+for script in generic_native_return modifier_native_return admission_inventory; do for opt in '' '-O'; do python3 -B $opt "$script.py" | sha256sum; done; done
+~~~
+
+On P4, 333 tests passed in each mode, 20 with ASan/UBSan, four storage policy tests and 12 portable observer tests. The two live Mac observer checks are excluded on the Web host. The regenerated stdout SHA-256 values in script order matched in both modes.
+
+| Input | SHA-256 |
+|---|---|
+| LV03 reconciliation | `4ca98d8e891e5326115ceec5f8902a3b99d135a9deb8d7ca78295bda3f6188ef` |
+| LV02 reconciliation | `b120d8871404f45086dde1d6e7aaedb7c711ac84dc91868bb605bfdfbd5b5d4e` |
+| S admission inventory | `e21d950443f4c34a8ffc888f051c4cd8ac6e5ff539e95fd30fc6ec24e3354dd6` |
+| Seven DLLs in test_caller_fixtures order | `b084f226a4036cd243ab8830d541b1fefc5c4630d9063839384d331b03bc99e6` |
+
+### Decision and limits
+
+The settled LV03 inventory had 574,271,488 pool bytes free, leaving 37,400,576 bytes above one Player allowance before graph and audit growth. The graph needs separate admission. Reuse is conditional on the exact LV03 audit and fresh storage checks. Full generation through M still lacked 7,478,792,192 pool bytes, ordinary ON 8,015,663,104 and separate OFF 8,552,534,016. Each also lacked 4,103,335,936 free volume bytes. These deficits overlap. Changing the cap or deleting a prior root is outside LV04.
+
+Fresh installation and ordinary ON/OFF need a managed host that can load the requested assembly. The retained no-patch path only invokes the baseline. Further failure-path coverage, including captured generics and initializer failure, variant roles and RC5 remains outstanding. Reassess after the actual W observations. Neither historical compiler reads nor continuous image mapping is established. IR-R03-01 and IR-R03-02 remain open. Require final independent review before human H2. Preserve 5+1, M08A closed, X02 deferred, D5B/P01 BindingBlocked, adapter Unavailable and CLOSED_NO_LOCAL_EXECUTION.
