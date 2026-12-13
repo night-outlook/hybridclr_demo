@@ -86,6 +86,8 @@ std::string ShadowTypeKey::ToString() const { return "type(11:r03contract/3:R03/
 std::string AssemblyShadowTypeKey::Format(const Il2CppType* type)
 {
 #ifdef R03_GENERIC_HOST
+    if (type->type == IL2CPP_TYPE_I && !type->num_mods && !type->pinned)
+        return "type(8:mscorlib/6:System/6:IntPtr@0)";
     if (type->type == IL2CPP_TYPE_CLASS && !type->num_mods && !type->pinned)
         return "type(4:host/4:Test/4:List@1)";
 #endif

@@ -26,7 +26,8 @@ static TableType DecodeTokenTableType(uint32_t token) { return TableType(token >
 static unsigned DecodeTokenRowIndex(uint32_t token) { return token & 0xffffff; }
 }}
 #define R03_GENERIC_HOST
-#define HYBRIDCLR_CALLOC std::calloc
+static void* MetadataMalloc(size_t size);
+#define HYBRIDCLR_CALLOC(count, size) MetadataMalloc((count) * (size))
 #include "ModifierCacheHost.cpp"
 
 static int g_MetadataLock, s_GenericClassMutex;
@@ -50,12 +51,22 @@ namespace il2cpp { namespace metadata {
 
 #if HYBRIDCLR_ENABLE_ASSEMBLY_SHADOW
 static Il2CppImage physical = {}, aot = {};
-static InterpreterImage* active;
+
 namespace hybridclr { namespace metadata {
-InterpreterImage* AssemblyShadowBridge::GetPrivateImage(uint32_t) { Unexpected(); }
+InterpreterImage* AssemblyShadowBridge::GetPrivateImage(uint32_t) { return nullptr; }
 bool AssemblyShadowBridge::IsPublicImage(uint32_t, InterpreterImage*) { Unexpected(); }
-static bool IsInterpreterImage(const Il2CppImage* image) { return image == &physical; }
-struct MetadataModule { static InterpreterImage* GetImage(const MethodInfo*) { return active; } };
+static bool IsInterpreterImage(const Il2CppImage* image) { return static_cast<int32_t>(image->token) < -1; }
+struct MetadataModule
+{
+    static InterpreterImage* GetImage(const MethodInfo* method)
+    {
+        using R = InterpreterMetadataIndexRuntime;
+        R::Codec::DecodedData data;
+        if (R::Decode(method->klass->image->token, data) != R::Error::None) return nullptr;
+        auto* image = R::GetConstructionImage(data.imageId);
+        return image ? image : R::GetPublishedImage(data.imageId);
+    }
+};
 }}
 namespace il2cpp { namespace vm { namespace assembly_shadow_evolution {
 #include "provider.inc"
@@ -89,14 +100,14 @@ struct Row
 #if HYBRIDCLR_ENABLE_ASSEMBLY_SHADOW
     MethodInfo method = {};
 #endif
-    void Read(InterpreterImage& image, Il2CppClass& owner, unsigned index, const Bytes& bytes)
+    void Read(InterpreterImage& image, Il2CppClass& owner, unsigned index, const Bytes& bytes, unsigned start = 0)
     {
         BlobReader reader(bytes.data(), bytes.size());
         std::vector<ParamDetail> params;
 #if HYBRIDCLR_ENABLE_ASSEMBLY_SHADOW
         auto& def = image._methodDefines.at(index);
         def.token = 0x06000001 + index;
-        Check(Runtime::Encode(image._index, 0, def.declaringType) == Runtime::Error::None, "encode owner");
+        Check(Runtime::Encode(image._index, DecodeTokenRowIndex(owner.token) - 1, def.declaringType) == Runtime::Error::None, "encode owner");
 #else
         Il2CppMethodDefinition def = {};
 #endif
@@ -105,7 +116,7 @@ struct Row
         result = image.types.at(def.returnType);
         for (auto& param : params) args.push_back(image.types.at(param.paramDef.typeIndex));
 #if HYBRIDCLR_ENABLE_ASSEMBLY_SHADOW
-        image.Capture(index / 2 * 2, index % 2, reader);
+        image.Capture(start, index - start, reader);
         def.parameterCount = args.size();
         method.methodMetadataHandle = reinterpret_cast<Il2CppMetadataMethodDefinitionHandle>(&def);
         method.token = def.token;
@@ -114,7 +125,7 @@ struct Row
         method.return_type = result;
         method.parameters_count = args.size();
         method.parameters = args.data();
-        if (&image == active) owner.methods[index] = &method;
+        if (image._il2cppImage) owner.methods[index - start] = &method;
 #endif
     }
 };
@@ -141,7 +152,7 @@ static unsigned Count(const Il2CppType* t)
 {
     if (t->type == IL2CPP_TYPE_GENERICINST)
         return Count(t->data.generic_class->context.class_inst->type_argv[0]);
-    if (t->type == IL2CPP_TYPE_SZARRAY) return Count(t->data.type);
+    if (t->type == IL2CPP_TYPE_SZARRAY || t->type == IL2CPP_TYPE_PTR) return Count(t->data.type);
     if (t->type == IL2CPP_TYPE_ARRAY) return Count(t->data.array->etype);
     Check(t->type == IL2CPP_TYPE_I4, "unexpected leaf");
     return t->num_mods;
@@ -211,6 +222,9 @@ static void Matrix(InterpreterImage& image, Il2CppClass& owner, const std::strin
 }
 
 #if HYBRIDCLR_ENABLE_ASSEMBLY_SHADOW
+#include "ModifierRemap.inc"
+#include "ModifierBounds.inc"
+
 static void Boundaries(InterpreterImage& image, Il2CppClass& owner)
 {
     Row plain, direct, pinned, indirect;
@@ -286,9 +300,9 @@ int main(int argc, char** argv)
     std::vector<Runtime::Reservation> reservations;
     Check(Runtime::ReserveImages(1, reservations) == Runtime::Error::None, "reserve image");
     Runtime::ScopedConstruction scope(reservations[0], &image);
-    active = &image;
     image._index = reservations[0].imageId;
     image._il2cppImage = &physical;
+    SetImageToken(physical, image._index);
     image.Initialize(4);
     owner.image = &physical;
     owner.token = 0x02000001;
@@ -299,7 +313,12 @@ int main(int argc, char** argv)
     owner.method_count = type.method_count = 4;
     type.token = owner.token;
     Check(Runtime::Encode(image._index, 0, type.methodStart) == Runtime::Error::None, "method start");
-    if (std::string(argv[1]) == "boundary") { Boundaries(image, owner); return 0; }
+    const std::string scenario = argv[1];
+    if (scenario == "original") { MixedBounds(image, owner, "empty", true); return 0; }
+    if (scenario.find("bounds-") == 0) { MixedBounds(image, owner, scenario.substr(7), false); return 0; }
+    if (scenario == "images") { CrossImage(); return 0; }
+    if (scenario == "erased") { ErasedShapes(image, owner); return 0; }
+    if (scenario == "boundary") { Boundaries(image, owner); return 0; }
 #endif
     Matrix(image, owner, argv[1]);
     std::cout << "modifier-generic " << argv[1] << " passed" << std::endl;
