@@ -185,6 +185,11 @@ def supervised(root, digest, role, *, binding=None):
     require(record['role'] == role and role in PINS and record['buildAccepted'] is False and
             record['runtimeAcceptance'] is False, 'Wrong terminal control')
     generation = read(root/'generation.json')
+    native = getattr(binding, 'candidate', None) is not None
+    require(('native-rebuild.json' in record['records']) == native, 'Native rebuild profile mismatch')
+    if native:
+        require(read(root/'native-rebuild.json')['bindingSha256'] == binding.fingerprint(),
+                'Different native rebuild binding')
     if binding is not None:
         binding.require_trial(Path(record['trial']), record['trialSha256'], role)
     require(record['trialSha256'] == (PINS[role][0] if binding is None else binding.digest) and

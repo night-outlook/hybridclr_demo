@@ -56,6 +56,8 @@ def replay(root, matrix_sha, control, package_sha, role, producer=False, *, capt
     require(root.parent == POOL and sha(index) == matrix_sha, 'Wrong matrix')
     matrix = read(index)
     fields(matrix, 'cases role runtimeAcceptance', 'Focused matrix')
+    if getattr(binding, 'candidate', None) is not None:
+        require(role == METHODS, 'Native comparison only admits M')
     if binding is not None:
         require(CORRECTED.get(role) == binding.role and not producer, 'Wrong modifier matrix')
     profile = binding.role if binding is not None else {'candidate-release':'candidate-tailrelease', 'candidate-debug':'candidate-taildebug',

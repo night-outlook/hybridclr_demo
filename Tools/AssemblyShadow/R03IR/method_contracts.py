@@ -77,7 +77,8 @@ def derive(root, project, node, args, deps):
 
 
 def verify_build(root, trial, records, derived):
-    project = trial/'projects/candidate-release'
+    project = (root/'candidate-release' if 'native-rebuild.json' in records
+               else trial/'projects/candidate-release')
     original = file(project/NATIVE_RELATIVE/'vm'/SOURCE)
     unit, = [Path(p) for p in derived if p.endswith('.lump.cpp') and Path(p).parent != root]
     require(unit.is_relative_to(project/'Library/Bee') and '..' not in unit.parts and

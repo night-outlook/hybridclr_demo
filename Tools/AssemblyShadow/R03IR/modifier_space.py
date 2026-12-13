@@ -15,7 +15,10 @@ from Maintenance.space_policy import GIB, MIB, plan
 # Additional peak and worst-case retained growth in MiB. The OFF control
 # uses the larger non-derived supervised_build budget.
 PHASES = {'generation': (24576, 6144), 'build': (6144, 1024),
-          'off-build': (6144, 2048), 'player': (1024, 512)}
+          'off-build': (6144, 2048), 'player': (1024, 512),
+          # One standalone M native rebuild, including the private source copy.
+          # Separate from the Editor, general build and matrix plans.
+          'native-m': (6144, 864)}
 METHODS = ('generation', 'build', 'player')
 ON = METHODS + ('player',)  # Separate ordinary-load matrix after the 20 methods.
 OFF = ('generation', 'off-build', 'player')

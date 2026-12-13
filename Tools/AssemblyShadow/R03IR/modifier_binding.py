@@ -14,6 +14,8 @@ from retained_handles import exact
 from modifier_sources import REVISION as NATIVE
 
 REVIEW = 'e283f168354ad92ae4ffed651f02df3ec7a22fbb'
+LV01 = 'e1abd560a4d3ecc7c46f2e6dce8d4c1291740d79'
+FIRST = '524c45a0953b10940cb1f3fcba5bd12e0f29bd74'
 UNITY = '948c0e3b4f8891481301770115e8ba4945eea6de'
 IL2CPP = 'e8cf62aab9ccac7f65783c2a89cd40e0efd4cc44'
 OFF = 'candidate-off'
@@ -38,7 +40,8 @@ def check_workspace(workspace, demo, trial, role):
     require({name: actual[key]['revision'] for key, name in sources.LOCAL_REPOS.items()} == expected,
             'Wrong candidate sources')
     parent, = git(DEMO, 'show', '-s', '--format=%P', demo).decode().split()
-    require(git(DEMO, 'show', '-s', '--format=%P', parent).decode().strip() == REVIEW and
+    previous = REVIEW if demo == FIRST else LV01
+    require(git(DEMO, 'show', '-s', '--format=%P', parent).decode().strip() == previous and
             set(git(DEMO, 'diff', '--name-only', parent, demo).decode().splitlines()) == HANDOFF,
             'Wrong review ancestry or handoff delta')
     git(DEMO, 'merge-base', '--is-ancestor', fixtures.S_PUBLICATION, demo)

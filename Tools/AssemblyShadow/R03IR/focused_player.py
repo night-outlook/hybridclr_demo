@@ -209,6 +209,8 @@ def run(root, control, digest, role, controls=False, *, binding=None):
     require(root.parent == POOL and root.resolve() == root and not root.exists() and
             sys.platform == 'darwin', 'New Darwin task required')
     rows = cases(role, controls)
+    if getattr(binding, 'candidate', None) is not None:
+        require(role == METHODS, 'Native comparison only admits M')
     if binding is not None or role in (LOADS, DISABLED):
         require(binding is not None and CORRECTED.get(role) == binding.role, 'Wrong modifier matrix')
     if role in (LOADS, DISABLED):

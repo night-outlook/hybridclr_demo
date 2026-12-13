@@ -140,6 +140,13 @@ def compile_plan(root, role, generation, index, sources):
     binding = generation.binding
     if binding is not None:
         require(binding.role == role, 'Modifier compiler role mismatch')
+    native = getattr(binding, 'candidate', None) is not None
+    source_project = project
+    if native:
+        import modifier_native
+        require(role == 'candidate-methods', 'Native rebuild is methods only')
+        modifier_native.stage(root, project, binding, create=False)
+        source_project = root/'candidate-release'
     nodes_to_derive = build.DERIVED_NODES.get(role, set())
     require(nodes_to_derive or (binding is not None and role == 'candidate-off'
             and not (root/'derivation.json').exists()), 'Missing or unexpected derivation')
@@ -173,13 +180,16 @@ def compile_plan(root, role, generation, index, sources):
                 sha(file(original)) == historical['outputSha256'], 'Original action output changed at '+key)
         deps = build.dependencies(project, dep)
         original_inputs.update(deps)
+        if native:
+            argv, deps = modifier_native.translate(root, project, argv, deps, kind == 'pch')
+            extra.update(deps)
         if i in nodes_to_derive:
-            argv, deps, derivations[key] = derive(root, project, role, i, argv, deps)
+            argv, deps, derivations[key] = derive(root, source_project, role, i, argv, deps)
             extra.update(p for p in deps if p.parent == root)
             if role == 'candidate-methods':
                 # The installed key header can be used only by the derived probe.
                 from method_contracts import header
-                extra.add(header(project))
+                extra.add(header(source_project))
         argv[argv.index('-o')+1] = str(out)
         pch = {}
         if '-include-pch' in argv:
@@ -218,7 +228,7 @@ def compile_plan(root, role, generation, index, sources):
     exact(build.snapshot(sources), sources, 'Compiler input identity has changed')
     if binding is not None:
         from modifier_sources import verify_supervised
-        verify_supervised(project, root, binding.sourceActions)
+        verify_supervised(source_project, root, binding.sourceActions)
         require(build.fingerprint({k: sources[k] for k in paths | tools}) == binding.shared,
                 'Unmatched pre-build inputs')
     return dict(compilers=len(artifacts), originalInputs=len(paths), derived={k: build.fingerprint(v)

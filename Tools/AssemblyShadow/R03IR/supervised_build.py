@@ -108,7 +108,13 @@ def trace_files(lines):
     return libraries, objects, members
 
 
-def native(root, project, nodes, role, actions):
+def native(root, project, nodes, role, actions, *, rebuild=None):
+    source_project = project
+    if rebuild is not None:
+        import modifier_native
+        require(role == 'candidate-methods', 'Native rebuild is methods only')
+        modifier_native.stage(root, project, rebuild, create=True)
+        source_project = root/'candidate-release'
     plan, sources, derived = {}, set(), {}
     for i, node in enumerate(nodes):
         kind = bee_events.KINDS.get(node['Annotation'].split()[0])
@@ -129,6 +135,9 @@ def native(root, project, nodes, role, actions):
                          ('0' if role == 'candidate-off' else '2')) in args
                     and '-DHYBRIDCLR_R03_RUNTIME_PROBE=1' in args, 'Wrong native controls')
             sources.update(paths)
+            if rebuild is not None:
+                args, paths = modifier_native.translate(root, project, args, paths, kind == 'pch')
+                sources.update(paths)
             if i in DERIVED_NODES.get(role, ()):
                 if role == 'candidate-handles':
                     from retained_handles import derive
@@ -138,7 +147,7 @@ def native(root, project, nodes, role, actions):
                     from dispatch_matrix import derive
                 else:
                     from publication_boundary import derive
-                args, paths, derived[str(i)] = derive(root, project, i, args, paths)
+                args, paths, derived[str(i)] = derive(root, source_project, i, args, paths)
                 sources.update(paths)
         plan[i] = kind, args, rel, paths
     before = snapshot(sources)
@@ -184,12 +193,19 @@ def native(root, project, nodes, role, actions):
 
     for step in ('pch', 'compile'):
         with ThreadPoolExecutor(max_workers=4) as workers:
-            for i, source, action in workers.map(compile_one, [i for i in plan if plan[i][0] == step]):
-                _, _, rel, paths = plan[i]
-                actions[str(i)] = action
-                artifacts[str(rel)] = action['outputs'][str(root/rel)]
-                if step == 'pch':
-                    prefixes[str(rel)] = (source, paths | {sdk/'SDKSettings.json'})
+            ids = [i for i in plan if plan[i][0] == step]
+            batch = 16 if rebuild is not None else max(1, len(ids))
+            for start in range(0, len(ids), batch):
+                if rebuild is not None:
+                    modifier_native.check_progress(root, 256)
+                for i, source, action in workers.map(compile_one, ids[start:start+batch]):
+                    _, _, rel, paths = plan[i]
+                    actions[str(i)] = action
+                    artifacts[str(rel)] = action['outputs'][str(root/rel)]
+                    if step == 'pch':
+                        prefixes[str(rel)] = (source, paths | {sdk/'SDKSettings.json'})
+    if rebuild is not None:
+        modifier_native.check_progress(root, 256)
     objects = {k for k in artifacts if k.endswith('.o')}
     require(len(artifacts) == len(plan)-1 and objects and
             sorted(objects) == sorted(a for a in link if a.endswith('.o')), 'Unexpected native coverage')
@@ -516,7 +532,12 @@ def build(root, trial, digest, role, *, binding=None):
         from dispatch_stack import target
         target(root, create=True)
     actions = {}
-    link = native(root, project, graph['Nodes'], role if role in DERIVED_NODES else generation_role, actions)
+    rebuild = binding if getattr(binding, 'candidate', None) is not None else None
+    link = native(root, project, graph['Nodes'], role if role in DERIVED_NODES else generation_role, actions,
+                  rebuild=rebuild)
+    if rebuild is not None:
+        from modifier_native import check_progress
+        check_progress(root, 192)
     bundle, modes = package(root, project, old, graph, link, actions)
     require(snapshot(inputs) == inputs and recheck(trial) == baseline, 'Generation drift')
     counts = {k: baseline['counts'][k] for k in ('pch', 'compile', 'link')}

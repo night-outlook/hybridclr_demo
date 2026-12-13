@@ -78,19 +78,23 @@ def _dependencies(project, actions, enabled):
 
 def validate(project: Path, journal: list[dict], deps: dict, actions: dict, role: str) -> dict:
     """Use the caller's rechecked generation journal. Record every direct depfile match."""
+    return _validate(project, journal, deps, actions, role, REVISION, FILES)
+
+
+def _validate(project, journal, deps, actions, role, revision, files):
     require(project.parent.name == 'projects' and PROJECTS.get(role) == project.name, 'Wrong modifier project')
     events = ('beforeInstall', 'installed', 'generated', 'beeDependencies')
     rows = [r for r in journal if r['event'] in (*events, 'beeAction')]
     require(tuple(r['event'] for r in rows) == events[:3] + ('beeAction',)*len(actions) + events[3:],
             'Missing or ambiguous modifier snapshots')
     before, installed, generated, *observed, dependencies = rows
-    require(before['repositories']['hybridclr'] == REVISION and dependencies['timing'] == 'post-build'
+    require(before['repositories']['hybridclr'] == revision and dependencies['timing'] == 'post-build'
             and dependencies['files'] == deps
             and all(integer(i) for i in actions) and all(integer(r['index']) for r in observed)
             and {r['index']: r for r in observed} == actions, 'Wrong modifier generation')
     mapping = {}
     paths = {}
-    for name, digest in FILES.items():
+    for name, digest in files.items():
         path = file(project/NATIVE_RELATIVE/name)
         require(before['sourceFiles'].get(name) == dict(source='hybridclr', sha256=digest)
                 and installed['files'].get(name) == generated['files'].get(name) == sha(path) == digest
