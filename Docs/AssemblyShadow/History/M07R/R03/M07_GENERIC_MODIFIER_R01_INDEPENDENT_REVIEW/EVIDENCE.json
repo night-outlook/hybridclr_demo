@@ -1,0 +1,158 @@
+{
+  "request": "R03-M07-GENERIC-MODIFIER-R01",
+  "verdict": "ReturnRequired",
+  "finding": {
+    "id": "GM-IR-01",
+    "severity": "High_SourceContract",
+    "status": "Open",
+    "scope": "Mixed decoration and ranked-array shape under VM generic interning; native key-level counterexample only",
+    "required": "Correct or enforce exclusion; re-review exact source pair"
+  },
+  "inputs": {
+    "branch": "codex/assembly-shadow-mainline",
+    "H": "aad1752e070386808112585e4f8c403176066801",
+    "P": "09d9b903f665592a1c963819621f8266481aff49",
+    "LV02": "92f661f05f8d772614908d329eceed3c75a78c57",
+    "N2": "b4a01098ad8409b4a67076e97329b28f78b24253",
+    "U": "948c0e3b4f8891481301770115e8ba4945eea6de",
+    "V2": "abd8adb01a3693a3d0ba85e54324c5899afd5b31",
+    "trees": {
+      "H": "868e4d7cdf1328517d70a08b76ad3481eb536e47",
+      "P": "36657c6af4b03ea3a22b98cff50ff8a7485e0e2e",
+      "LV02": "99e1b9fab76933627e5731dd597fa82f393228bb",
+      "N2": "ae54c92431fb650a73b7f6fb48a4a8ae1f4f3f81",
+      "U": "2e1d5e6e250810294914b6e32f5f21c5b1c9e5fa",
+      "V2": "f9065e6ed08e0b8d0239efa49e8784f5421e6872"
+    }
+  },
+  "remoteVerifiedIncoming": true,
+  "environment": {
+    "workspaceAbsent": true,
+    "gitLsRemoteExit": 128,
+    "gitError": "Could not resolve host: github.com",
+    "compiler": "GCC 14.2.0 (Debian 14.2.0-19)",
+    "originalP267Suite": "NotRunByIR",
+    "originalPSanitizerSuite": "NotRunByIR",
+    "nativePlayer": "NotRun",
+    "unity": "NotRun",
+    "ordinaryON": "NotRun",
+    "OFF": "NotRun",
+    "publishedPythonWrappers": "NotRunAsScripts; connector JSON comparisons and manually extracted kernel executed"
+  },
+  "kernel": {
+    "sha256": "6f86caf595dab3c31a00f70ade6936772fdc5c5e46f5237f89c4a245bf8bb71b",
+    "sourceFragments": [
+      {
+        "name": "compare",
+        "blob": "97d855da4dc0da4e12c3aeee71aa8d1397832ce8",
+        "bytes": 2675,
+        "fnv1a32": "c986d0cd",
+        "sha256": "19f80bbfc15aed572e85497c413aa572e1999a65136aad23f0096a2f88ea1cf8"
+      },
+      {
+        "name": "shape",
+        "blob": "6acf43ac53cbd22f5bf43124d0078ec01206cfc3",
+        "bytes": 5103,
+        "fnv1a32": "f7d3eca9",
+        "sha256": "ca9bf3c47bddc272df8da541ce5f34dcb6d9b2df1a7a4965771d9c2f063d406d"
+      },
+      {
+        "name": "tuple",
+        "blob": "f6fdd05d4e73c38ed623dbd4d2e4ec1bb176355c",
+        "bytes": 881,
+        "fnv1a32": "e0873869",
+        "sha256": "e753845b22e1fab126cb27b3c48b51ff67ff31187a361f55cbf335421eb1d5e3"
+      },
+      {
+        "name": "class",
+        "blob": "0d70efed8dfc807d2e401a79d9cdd73b4e50594c",
+        "bytes": 494,
+        "fnv1a32": "df35e213",
+        "sha256": "cf1c022def560f1c3f488bce2d6811b30d8f8e7e17f75180db336d51797e3b21"
+      }
+    ],
+    "normal": {
+      "exit": 0,
+      "flags": "-std=c++11 -O2 -Wall -Wextra -pedantic"
+    },
+    "sanitizers": {
+      "exit": 0,
+      "flags": "-std=c++11 -O1 -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer",
+      "ASAN_OPTIONS": "detect_leaks=1"
+    },
+    "stdout": "exact-body modifier matrix 14/14\nmixed bounds: previous=13:ShadowMethodSignatureUnsupported CustomModifierOrPinned\nborrowed=t21:v0:r0:21:t18:v0:r0:9:Test.List:155:t20:v0:r0:16:t8:v1:r0:5:Int32:rank=1:sizes=1:6:bounds=0\nisolated=t21:v0:r0:21:t18:v0:r0:9:Test.List:155:t20:v0:r0:16:t8:v1:r0:5:Int32:rank=1:sizes=1:5:bounds=0\nequals-plain-size6=yes\nnested pinned seed: conservative refusal\n",
+    "initialProbeErrors": [
+      "tuple transcription checksum mismatch detected and fixed",
+      "test-only Param declaration compile error fixed"
+    ],
+    "substitutes": [
+      "test-only descriptor ABI",
+      "linear first-writer cache rather than actual hash containers/locks",
+      "leaf formatter",
+      "metadata stub",
+      "PlainDefinition supplied, not actual row provider"
+    ],
+    "noProductionEdit": true
+  },
+  "LV02": {
+    "result": "Reconciled",
+    "scope": "NativeMethodsOnly",
+    "filesMatched": 10,
+    "caseCount": 20,
+    "changed": [
+      "M07-target"
+    ],
+    "replay": "ecdae00236b597b5fa5c7a1ab9d93bc5f894f151c1d42c9c653e084cd1439c62",
+    "secondReplay": "RecordedDigestOnly",
+    "settledAudit": "RecordedDigestOnly",
+    "digests": {
+      "RESULT.json": "6eeae99a74c6e58b65f2978c18817d581d390d9906dc5c2dc5f5e9ad0f7f1c58",
+      "old methods.json": "ce0a3574987f45c365ae3bdcf7a6ad1acaf81a2855ae919aad966d5bec2ae1a5",
+      "build-space.json": "a7f51f02787548967803310efc5e009f06b34777bebd1d629301d590828b6313",
+      "build.json": "411ecc2d94bdac68e2bcedcaa45fddd94356a40626392a042e25193484fbe528",
+      "close.json": "a0450be49ea2fb0299fb28d6233161051b0bb98994ad10d59288134b69ee63df",
+      "first.json": "ecdae00236b597b5fa5c7a1ab9d93bc5f894f151c1d42c9c653e084cd1439c62",
+      "inspect.json": "6ffaae4a521f8608d9b837b8ab22a38236e55562ec1d0d6af344696d156fc90b",
+      "matrix.json": "34d0dfd7ccffdce2f2171c7c4fea9bc917bd5492b5ec5387563949612abad8fe",
+      "player-space.json": "fa7a56fa9e67e5fa9d33564f45429c668ffe76174de8ac0cbb9705d80b6522c7",
+      "verified.json": "f1cfe58c4a1e1e4a50da9dadb1811b8d28579714945a39514bd2c240c98fbe10"
+    },
+    "nativeGeneration": {
+      "hybridclr": "9f1ad6f1bffea17a3afe6df87ac531261b0dac08",
+      "hybridclr_demo": "9229d9204b6e3d63cfa5860c4db09c73d7c90348",
+      "hybridclr_unity": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "il2cpp_plus": "e8cf62aab9ccac7f65783c2a89cd40e0efd4cc44"
+    },
+    "retainedGeneration": {
+      "hybridclr": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+      "hybridclr_demo": "2ed3e0416eed384ce9d3776fdf2f3bba6f6871be",
+      "hybridclr_unity": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "il2cpp_plus": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3"
+    },
+    "managedTrial": "ed30ac5a-6da5-499e-85e6-33fa514735d2",
+    "sampledMappings": 60,
+    "continuousMappingProven": false,
+    "historicalCompilerReadsProven": false,
+    "buildAccepted": false,
+    "runtimeAcceptance": false,
+    "headroomBytes": 783036416,
+    "poolShortfalls": {
+      "methods": 7270027264,
+      "on": 7806898176,
+      "off": 8343769088
+    },
+    "freeShortfallBytes": 2480988160
+  },
+  "state": {
+    "R03Accepted": false,
+    "H2Passed": false,
+    "ReadyForHumanReviewGate": false,
+    "M08A": "Closed",
+    "X02": "Deferred",
+    "D5B": "CLOSED_NO_LOCAL_EXECUTION",
+    "binding": "BindingBlocked",
+    "adapter": "Unavailable",
+    "IR_R03_01": "High_Open",
+    "IR_R03_02": "High_Open"
+  }
+}
