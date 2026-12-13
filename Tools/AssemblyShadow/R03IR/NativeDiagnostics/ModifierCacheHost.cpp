@@ -29,7 +29,20 @@ static void Check(bool ok, const char* message)
 namespace il2cpp { namespace vm {
 struct GlobalMetadata
 {
+#ifdef R03_GENERIC_HOST
+    static const Il2CppType* GetIl2CppTypeFromIndex(int i)
+    {
+        Check(i == 5, "unexpected generic type index");
+        static Il2CppTypeDefinition generic = {};
+        generic.byvalTypeIndex = 5;
+        static Il2CppType base = {};
+        base.type = IL2CPP_TYPE_CLASS;
+        base.data.typeHandle = reinterpret_cast<Il2CppMetadataTypeHandle>(&generic);
+        return &base;
+    }
+#else
     static const Il2CppType* GetIl2CppTypeFromIndex(int) { Unexpected(); }
+#endif
     static Il2CppMetadataGenericParameterHandle GetGenericParameterFromIndex(
         Il2CppMetadataGenericContainerHandle, uint32_t) { Unexpected(); }
     static const char* GetStringFromIndex(int i)
@@ -38,9 +51,12 @@ struct GlobalMetadata
         return i == 1 ? "IsVolatile" : "System.Runtime.CompilerServices";
     }
 };
-#if HYBRIDCLR_ENABLE_ASSEMBLY_SHADOW
+#if HYBRIDCLR_ENABLE_ASSEMBLY_SHADOW || defined(R03_GENERIC_HOST)
 struct MetadataCache
 {
+#ifdef R03_GENERIC_HOST
+    static const Il2CppGenericInst* GetGenericInst(const Il2CppType* const*, uint32_t);
+#endif
     using Param = Il2CppMetadataGenericParameterHandle;
     using Container = Il2CppMetadataGenericContainerHandle;
     static Param GetGenericParameterFromIndex(Container, uint32_t) { Unexpected(); }
@@ -57,12 +73,22 @@ struct MetadataCache
 #if HYBRIDCLR_ENABLE_ASSEMBLY_SHADOW
 #include "vm/AssemblyShadowLogicalMethod.h"
 namespace il2cpp { namespace vm {
-// Only the formatter and declaring class are stand-ins. Modified inputs
+#ifndef R03_GENERIC_HOST
+// Direct descriptor tests have no interpreter MethodDef.
+namespace assembly_shadow_evolution {
+bool RequireRepresentableDefinition(const MethodInfo*) { return false; }
+}
+#endif
+// The formatter and declaring class are stand-ins. Modified inputs
 // reaching Format instead of failing in MethodTypeShape must fail the test.
 ShadowTypeKey AssemblyShadowTypeKey::Make(const Il2CppClass*) { return {}; }
 std::string ShadowTypeKey::ToString() const { return "type(11:r03contract/3:R03/4:Node@0)"; }
 std::string AssemblyShadowTypeKey::Format(const Il2CppType* type)
 {
+#ifdef R03_GENERIC_HOST
+    if (type->type == IL2CPP_TYPE_CLASS && !type->num_mods && !type->pinned)
+        return "type(4:host/4:Test/4:List@1)";
+#endif
     Check(type->type == IL2CPP_TYPE_I4 && !type->num_mods && !type->pinned, "unsupported formatter input");
     return "type(8:mscorlib/6:System/5:Int32@0)";
 }
@@ -101,18 +127,38 @@ static int64_t GetI8LittleEndian(const byte*) { Unexpected(); }
 #include "param.inc"
 
 enum class MethodSigFlags { GENERIC = 0x10 };
+#ifdef R03_GENERIC_HOST
+enum class SigType { GENERIC = 0x10, VARARG = 5 };
+struct MethodRefSig
+{
+    uint32_t flags, genericParamCount;
+    const Il2CppType* returnType;
+    std::vector<const Il2CppType*> params;
+};
+#else
 struct MethodRefSig {};
+#endif
 static unsigned DecodeTypeDefOrRefOrSpecCodedIndexTableType(unsigned i) { return i & 3; }
 static unsigned DecodeTypeDefOrRefOrSpecCodedIndexRowIndex(unsigned i) { return i >> 2; }
 struct Image
 {
     using Container = const Il2CppGenericContainer*;
     const Il2CppType* ReadType(BlobReader&, Container, Container);
+#ifdef R03_GENERIC_HOST
+    const Il2CppType* ReadArrayType(BlobReader&, Container, Container);
+    const Il2CppGenericClass* ReadGenericClass(BlobReader&, Container, Container);
+    void ReadMethodRefSig(BlobReader&, MethodRefSig&);
+#else
     const Il2CppType* ReadArrayType(BlobReader&, Container, Container) { Unexpected(); }
     const Il2CppGenericClass* ReadGenericClass(BlobReader&, Container, Container) { Unexpected(); }
     void ReadMethodRefSig(BlobReader&, MethodRefSig&) { Unexpected(); }
+#endif
     const Il2CppType* ReadTypeFromToken(Container, Container, unsigned tag, unsigned row)
     {
+#ifdef R03_GENERIC_HOST
+        if ((tag == 1 || tag == 2) && row == 1)
+            return il2cpp::vm::GlobalMetadata::GetIl2CppTypeFromIndex(5);
+#endif
         Check(tag == 1 && row == 2, "unexpected modifier TypeRef");
         static Il2CppTypeDefinition def = {};
         def.nameIndex = 1;
@@ -123,6 +169,10 @@ struct Image
         return &type;
     }
 };
+#ifdef R03_GENERIC_HOST
+#include "generic.inc"
+#include "reference.inc"
+#endif
 #include "decoder.inc"
 
 struct InterpreterImage : Image
@@ -130,7 +180,10 @@ struct InterpreterImage : Image
     std::vector<const Il2CppType*> types;
     std::unordered_map<const Il2CppType*, uint32_t, Il2CppTypeHashShallow, Il2CppTypeEqualityComparerShallow> indices;
     uint32_t EncodeWithIndex(uint32_t i) { return i; }
-    uint32_t DecodeMetadataIndex(uint32_t i) { return i; }
+    uint32_t DecodeMetadataIndex(uint32_t i) const { return i; }
+#ifdef R03_GENERIC_HOST
+#include "records.inc"
+#endif
     Il2CppGenericContainer* GetGenericContainerByRawIndex(uint32_t) { Unexpected(); }
     uint32_t AddIl2CppTypeCache(const Il2CppType* t)
     {
@@ -144,6 +197,7 @@ struct InterpreterImage : Image
 using namespace hybridclr::metadata;
 using Bytes = std::vector<uint8_t>;
 
+#ifndef R03_GENERIC_HOST
 static Bytes Read(const char* path)
 {
     std::ifstream stream(path, std::ios::binary);
@@ -309,3 +363,4 @@ int main(int argc, char** argv)
         return 1;
     }
 }
+#endif

@@ -1,13 +1,13 @@
 """Real N source bytes, synthetic Bee and supervisor records. No native commands."""
 import json
 from pathlib import Path
-import shutil
 from tempfile import TemporaryDirectory
 import unittest
 
 import modifier_sources as source
+from admission_inventory import DEMO, git
 from batch_contract import ContractError
-from build_capture import HERE, NATIVE_RELATIVE, read, sha
+from build_capture import NATIVE_RELATIVE, read, sha
 from test_build_provenance import put
 
 IMAGE, POOL, HEADER = ('hybridclr/metadata/' + s for s in ('Image.cpp', 'MetadataPool.cpp', 'MetadataUtil.h'))
@@ -25,7 +25,7 @@ class ModifierSources(unittest.TestCase):
         self.paths = {name: native/name for name in (IMAGE, POOL, HEADER)}
         originals, self.deps, snapshots = {}, {}, {}
         for name, path in self.paths.items():
-            shutil.copyfile(HERE.parents[3]/'hybridclr'/name, path)
+            path.write_bytes(git(DEMO.parent/'hybridclr', 'cat-file', 'blob', f'{source.REVISION}:{name}'))
             digest, stat = sha(path), path.stat()
             originals[name] = dict(source='hybridclr', sha256=digest)
             self.deps[str(path)] = dict(resolved=str(path), sha256=digest)

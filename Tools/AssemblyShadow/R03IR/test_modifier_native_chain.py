@@ -30,8 +30,7 @@ class NativeChainTests(unittest.TestCase):
         self.prefix.write_text('// original dependency\n')
         vm = project/NATIVE_RELATIVE/'vm'
         vm.mkdir()
-        header = 'AssemblyShadowLogicalMethod.h'
-        (vm/header).write_bytes((build.HERE.parents[3]/'il2cpp_plus/libil2cpp/vm'/header).read_bytes())
+        test_supervised_build.install_method_header(vm)
         probe = vm/methods.SOURCE
         probe.write_bytes((build.HERE.parent/'R03/PlayerProject'/methods.SOURCE).read_bytes() +
                           b'\n' + (build.HERE/'PlayerProject/R03FocusedTail.cpp').read_bytes())

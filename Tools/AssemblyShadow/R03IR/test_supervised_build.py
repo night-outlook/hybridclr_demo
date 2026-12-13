@@ -12,6 +12,16 @@ import supervised_build as build
 from batch_contract import ContractError
 
 
+def install_method_header(vm):
+    # The historical methods recipe seals this exact header. The current
+    # sibling may already contain a newer logical method implementation.
+    from admission_inventory import DEMO, git
+    from modifier_binding import IL2CPP
+    header = 'AssemblyShadowLogicalMethod.h'
+    data = git(DEMO.parent/'il2cpp_plus', 'cat-file', 'blob', f'{IL2CPP}:libil2cpp/vm/{header}')
+    (vm/header).write_bytes(data)
+
+
 class ControlTests(unittest.TestCase):
     def test_distinct_derivations_reuse_only_focused_release(self):
         self.assertEqual(build.DERIVED_NODES, {'candidate-boundary': {276, 279}, 'candidate-handles': {279}, 'candidate-dispatch': {279},
@@ -253,8 +263,7 @@ class ObservationTests(unittest.TestCase):
         vm = self.project/'HybridCLRData/LocalIl2CppData-OSXEditor/il2cpp/libil2cpp/vm'
         vm.mkdir(parents=True)
         if role == 'candidate-methods':
-            header = 'AssemblyShadowLogicalMethod.h'
-            (vm/header).write_bytes((build.HERE.parents[3]/'il2cpp_plus/libil2cpp/vm'/header).read_bytes())
+            install_method_header(vm)
         probe = vm/'AssemblyShadowR03Probe.cpp'
         if role in ('candidate-dispatch', 'candidate-methods'):
             probe.write_text((build.HERE.parent/'R03/PlayerProject/AssemblyShadowR03Probe.cpp').read_text() +
