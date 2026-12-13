@@ -1,3 +1,47 @@
+# R03-M07-GENERIC-MODIFIER-LV03 · 13 December 2026
+
+**Reconciled for the focused Release ON Player comparison.** One fresh native build and one launch sequence produced 40 distinct process births, PIDs, run IDs, raw hashes and exit hashes. All exited 0. Two independent replays of the [original matrix](../History/M07R/R03/generic-m-cff60f7962a9/matrix.json) matched byte for byte and verified 120 sampled image mappings across the launcher, UnityPlayer and GameAssembly. [Replay with physical definitions](../History/M07R/R03/generic-m-cff60f7962a9/first.json) · [Phase exits, external paths and hashes](../History/M07R/R03/generic-m-cff60f7962a9/RESULT.json).
+
+## Generic cache order
+
+All 20 pairs shared one generic class and argument tuple within their process. The first decoded signature determined the retained rank-one Int32 array descriptor. Seed first retained one element modifier and Keep first retained zero. The observations covered required and optional modifiers in both orders. The probe verified owners, distinct method pointers, alternating tokens 0x06000002 and 0x06000003, Keep slot 4 and flags 454, Seed slot 65535 and flags 145, element flags, sizes and signed lower bounds. Addresses are process-local.
+
+| Cases | Seed decoded first | Keep decoded first |
+|---|---|---|
+| N301–304 | Size 6, Keep refused | Size 5, exact key |
+| N305–308 | Lower bound +1, Keep refused | Lower bound −1, exact key |
+| N309–312 | Size 5, Keep refused | Size absent, exact key |
+| N313–316 | Size absent, Keep refused | Size 5, exact key |
+| N317–320 | Size 5, exact key | Size 5, exact key |
+
+All 20 Seed keys were empty with local code 13 and `ShadowMethodSignatureUnsupported CustomModifierOrPinned`. Only N301/303/305/307/309/311/313/315 refused Keep with an empty key and local code 13 for `ShadowMethodSignatureUnsupported UnprovenTypeShape`. The other 12 returned the exact plain key. All remained committed in state 6, generation 1, ActiveShadow without a first failure, remapping or invocation.
+
+## Original controls
+
+M07 baseline PID 66657 retained zero parameter modifiers and its plain key with code 0. Target PID 66672, mode 207, retained one modifier and returned an empty key with local code 13 for `ShadowMethodSignatureUnsupported CustomModifierOrPinned`. Both committed in state 6, generation 1 with no terminal failure, invocation or incompatible mapping.
+
+M01/02/15 mapped twice and returned 41 twice. M03/04 reported compatibility mismatches and M05/12/13 reported missing methods. These five froze code 13, origin 1, state 9, generation 1 and RestartRequired without incompatible invocation. M06/08/09/10/11 retained the expected byref, constraint, rename, In and relocation distinctions.
+
+## Source and build
+
+Verified clean mainline branches, origins, remote heads, S ancestry, fast-forward updates and H's four documentation changes under the existing workspace lock. H `3adbe45ab2a2447cc6fd98839aced264122e1a8b` directly follows P `cff60f7962a96d8561b3bf11a8e778619e67c769` with tree `c88e17a2d64274c7b9353589120e023486f27d40` and parent R02 `4c41c29515cfd1ea08e768365fd27de93fd489c9`. [Inspection](../History/M07R/R03/generic-m-cff60f7962a9/inspect.json) records both full repository tuples, all eight original and replacement hashes, consumer IDs, the derived probe and 20 DLL hashes and MVIDs. The B trial ed30ac5a-6da5-499e-85e6-33fa514735d2 retained the original managed payload and DAG. The action index keeps B. The private stage binds H/N3/U/V3 separately.
+
+macOS 26.5.2 (25F84) arm64, /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 3.14.6, /Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents (7670c08855a9) with original il2cpp, /Library/Developer/CommandLineTools/usr/bin/clang++ 21.0.0 (2100.1.1.101), ld-1267, SDK 26.5, /usr/bin/codesign and /usr/sbin/lsof 4.91. LV02 and S admission digests matched. Normal and optimized Python each passed 302 tests, policy 4 and Mac observer 14, with no skips.
+
+[Build](../History/M07R/R03/generic-m-cff60f7962a9/build.json) used Development arm64 Release ON, diagnostics 2 and HYBRIDCLR_R03_RUNTIME_PROBE=1. The 1,253 staged files and 2,464 shared inputs supported two fresh PCHs, 283 compilations, one link and three signing actions. Only node 279 received the probe. Actual dependency files matched all eight consumer sets. [Audit](../History/M07R/R03/generic-m-cff60f7962a9/verified.json) verified 283 objects, 47 libraries, 22 app files and the DefaultPreferences.plist fallback. Deep strict signature verification passed.
+
+## Capacity and retention
+
+[Initial](../History/M07R/R03/generic-m-cff60f7962a9/initial.json) and [build](../History/M07R/R03/generic-m-cff60f7962a9/build-space.json) samples admitted 6,144 MiB peak and 640 MiB growth. No historical scratch qualified. [Player before retirement](../History/M07R/R03/generic-m-cff60f7962a9/pre-retirement.json) lacked 132,030,464 pool bytes. A terminal paste corrupted a supplemental verification script, causing a syntax error before it touched outputs. The corrected external copy verified every indexed output and all eight dependency sets. No build or Player retry occurred.
+
+After matching audit and an empty lsof check, retired only 283 objects, two PCHs and the unsigned GameAssembly.dylib under this control's Library/Bee. Allocation fell from 212,934,656 to 17,494,016 bytes. The audit root preserves retired-files.json with every path, length, identity and reason. All 285 depfiles remained. The settled audit was byte-identical. [Separate Player admission](../History/M07R/R03/generic-m-cff60f7962a9/player-space.json) passed 1,024/512 MiB with 63,184,896 bytes beyond planned growth. [Capture](../History/M07R/R03/generic-m-cff60f7962a9/play.json) records each checkpoint. No open control or run files remained after replay one.
+
+Pool bytes started at 16,396,832,768, peaked at a sampled 16,794,353,664 and ended at 16,605,597,696. Free bytes started at 75,595,976,704, reached a sampled minimum of 75,186,388,992 and ended at 75,353,559,040. [Final inventory](../History/M07R/R03/generic-m-cff60f7962a9/final-space.json) includes the 8,192 bytes written by [closeout](../History/M07R/R03/generic-m-cff60f7962a9/close.json). All 62 previous allocations matched. New audit, control and run roots retained 794,624, 182,583,296 and 25,387,008 bytes respectively. Keep the signed app, private SDK, probe, generated units, dependencies, logs, receipts and observations for review. Rotate after verified succession and evidence release. Ordinary logs follow 14 days or three batches, whichever comes first.
+
+[Full generation remains blocked](RETURN_TO_WEB.md). LV01 stays Blocked, LV02 stays Reconciled at its original scope, and the original B counterexample and G evidence remain intact. No fresh installation, Editor regeneration, ordinary loads, OFF, M14, production error translation, synchronization or timing qualification. Historical compiler reads and continuous mapping remain unproven. No build or runtime acceptance. Both High findings remain open, H2 pending, 5+1 gates unchanged, M08A and D5B/P01 execution closed. No X02 expansion.
+
+---
+
 # R03-M07-MODIFIER-LV02 · Native comparison · 12 December 2026
 
 **Reconciled within the focused Release ON comparison.** The new native package preserved one required modifier on the M07 target and refused its logical key. The plain baseline kept its original key. The 20 fresh processes exited 0. Capture and both independent replays exited 0, with byte-identical replay reports and 60 sampled mappings. [Phase status and hashes](../History/M07R/R03/native-m-4bdfa804a5ca/RESULT.json) · [Original matrix](../History/M07R/R03/native-m-4bdfa804a5ca/matrix.json) · [Replay](../History/M07R/R03/native-m-4bdfa804a5ca/first.json).

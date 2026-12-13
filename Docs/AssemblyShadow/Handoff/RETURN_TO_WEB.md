@@ -1,3 +1,11 @@
+# R03-M07-GENERIC-MODIFIER-LV03 · 13 December 2026
+
+**Focused comparison reconciled.** The [Mac result](LOCAL_VALIDATION.md) covers 20 original controls and 20 generic cases. Eight unproven Keep shapes and all 20 decorated Seed signatures were refused. Twelve Keep keys matched exactly. M07 retained its modifier. Both replays matched. No new implementation failure was observed.
+
+**Full generation remains blocked.** The [settled inventory](../History/M07R/R03/generic-m-cff60f7962a9/final-space.json) leaves 574,271,488 bytes under the 16 GiB cap. Generation through M lacks 7,478,792,192 pool bytes, full ON lacks 8,015,663,104 and separate OFF lacks 8,552,534,016. Each also lacks 4,103,335,936 free volume bytes. These deficits overlap. No historical allocation changed. Fresh installation, ordinary Assembly.Load ON and separate OFF still require capacity and separate admission. Preserve both High findings and human gates.
+
+---
+
 # R03-M07-MODIFIER-LV02 · Direct comparison reconciled · 12 December 2026
 
 **The original M07 loss did not recur with N on the retained managed generation.** Target mode 207 preserved one parameter modifier and refused the local key with code 13. Baseline mode 107 preserved its plain key and code 0. Both stayed committed. [Local result](LOCAL_VALIDATION.md) · [20-case replay](../History/M07R/R03/native-m-4bdfa804a5ca/first.json). This establishes the direct native comparison only. The original B counterexample and separate nested generic issue remain on record.
