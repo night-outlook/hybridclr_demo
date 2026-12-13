@@ -20,13 +20,27 @@ LAYOUT = 'candidate-layout'
 CUMULATIVE = 'candidate-cumulative'
 METHODS = 'candidate-methods'
 GENERIC = 'generic-methods'
+CALLER = 'caller-switch'
 LOADS = 'modifier-loads'
 DISABLED = 'modifier-off'
-CORRECTED = {METHODS: METHODS, GENERIC: METHODS, LOADS: METHODS, DISABLED: 'candidate-off'}
+CORRECTED = {METHODS: METHODS, GENERIC: METHODS, CALLER: METHODS, LOADS: METHODS, DISABLED: 'candidate-off'}
 ROLES = {'candidate-release': 10, 'candidate-debug': 3, 'candidate-off': 1}
 
 
+def check_matrix(role, binding):
+    caller = getattr(binding, 'caller', False) is True
+    require((role == CALLER) == caller and
+            (role in (GENERIC, CALLER)) == (getattr(binding, 'generic', False) is True),
+            'Generic methods require their own native binding')
+    if getattr(binding, 'candidate', None) is not None:
+        require(role in (METHODS, GENERIC, CALLER), 'Native comparison only admits M diagnostics or LV04')
+
+
 def cases(role, controls=False):
+    if role == CALLER:
+        import caller_player
+        require(not controls, 'No producer on caller controls')
+        return caller_player.cases()
     if role in (LOADS, DISABLED):
         import modifier_ordinary
         require(not controls, 'Wrong ordinary control selection')
@@ -86,6 +100,11 @@ def request_for(case, fixtures, control=None, layout_folder=None):
         import modifier_ordinary
         require(not dlls and case['noPatch'] and layout_folder is not None, 'Wrong ordinary inputs')
         dlls = [modifier_ordinary.target(layout_folder, case['id'])]
+    if case.get('caller'):
+        import caller_player
+        require(layout_folder is not None and case['dlls'] == ['baseline/A.dll', 'baseline/B.dll'],
+                'Wrong caller template')
+        dlls = caller_player.targets(layout_folder, case['id'])
     if case.get('cumulative'):
         import cumulative_player
         require(layout_folder is not None and case['dlls'] == ['baseline/A.dll', 'baseline/B.dll'],
@@ -115,7 +134,8 @@ def request_for(case, fixtures, control=None, layout_folder=None):
         dlls = [handles.target()]
     return dict(schemaVersion=1, runId=uuid.uuid4().hex, caseId=case['id'],
                 baselineId='R03-Isolated-' + case['role'], candidates=['A','B','Layout','Methods','R03Contract'],
-                stable=['mscorlib'], roots=[d['name'] for d in dlls], dlls=dlls, invokeAssembly=case['invoke'],
+                stable=['mscorlib'], roots=case['roots'] if case.get('caller') else [d['name'] for d in dlls],
+                dlls=dlls, invokeAssembly=case['invoke'],
                 **{k: case.get(k, False) for k in ('observeMethod','oldExecutionGuard','noPatch','producerControl')})
 
 
@@ -144,7 +164,7 @@ def observe(root, case, control, digest, *, binding=None):
             role = handles.ROLE
         if case.get('dispatch'):
             role = dispatch.ROLE
-        if case.get('methods') or (case.get('ordinary') and case['role'] == 'candidate-release'):
+        if case.get('methods') or case.get('caller') or (case.get('ordinary') and case['role'] == 'candidate-release'):
             role = METHODS
         verdict.update(profile=role, nativeTail=mode)
         before = supervised(control, digest, role, binding=binding)
@@ -184,6 +204,9 @@ def observe(root, case, control, digest, *, binding=None):
             import method_contracts
             result = method_contracts.observe(request, data, hashes[req.name], exit_record['pid'],
                                               file(log).read_bytes(), nested=case.get('nested', False))
+        elif case.get('caller'):
+            import caller_player
+            result = caller_player.verify(request, data, case, hashes[req.name], exit_record['pid'])
         elif case.get('cumulative'):
             import cumulative_player
             result = cumulative_player.verify(request, data, case, hashes[req.name], exit_record['pid'])
@@ -214,19 +237,23 @@ def observe(root, case, control, digest, *, binding=None):
     return verdict
 
 
-def run(root, control, digest, role, controls=False, *, binding=None):
+def run(root, control, digest, role, controls=False, *, binding=None, graph=None):
     require(root.parent == POOL and root.resolve() == root and not root.exists() and
             sys.platform == 'darwin', 'New Darwin task required')
     rows = cases(role, controls)
-    require((role == GENERIC) == (getattr(binding, 'generic', False) is True),
-            'Generic methods require their own native binding')
-    if getattr(binding, 'candidate', None) is not None:
-        require(role in (METHODS, GENERIC), 'Native comparison only admits M diagnostics')
+    check_matrix(role, binding)
+    require((role == CALLER) == (graph is not None), 'Caller matrix requires the verified graph')
     if binding is not None or role in (LOADS, DISABLED):
         require(binding is not None and CORRECTED.get(role) == binding.role, 'Wrong modifier matrix')
     if role in (LOADS, DISABLED):
         import modifier_ordinary
         stage = modifier_ordinary.target
+    elif role == CALLER:
+        import caller_player
+        require(len(supervised(control, digest, METHODS, binding=binding)['files']) == 22,
+                'Wrong caller package')
+        rows = caller_player.cases(graph)
+        stage = caller_player.targets
     elif role in (LAYOUT, CUMULATIVE, METHODS, GENERIC):
         import layout_controls as layout
         import role_sources
@@ -254,13 +281,13 @@ def run(root, control, digest, role, controls=False, *, binding=None):
             role_sources.generation()
     root.mkdir(mode=0o700)
     sync(root.parent)
-    if role in (LAYOUT, CUMULATIVE, METHODS, GENERIC, LOADS, DISABLED):
+    if role in (LAYOUT, CUMULATIVE, METHODS, GENERIC, CALLER, LOADS, DISABLED):
         for case in rows:
             if role != DISABLED or case.get('ordinary'):
                 stage(root/'fixtures', case['id'], create=True)
     outcomes = []
     for case in rows:
-        if role == GENERIC:
+        if role in (GENERIC, CALLER):
             import generic_space
             generic_space.before_case(root)
         else:
@@ -276,6 +303,8 @@ def run(root, control, digest, role, controls=False, *, binding=None):
                 'No natural producer coverage')
     if role in (METHODS, GENERIC):
         verdict = probe.compare(outcomes)
+    if role == CALLER:
+        caller_player.compare(outcomes)
     save(root/'matrix.json', dict(cases=outcomes, role=role, runtimeAcceptance=False))
     if role in (METHODS, GENERIC) and verdict == 'ReturnRequired':
         print('ReturnRequired M07RequiredModifierLost', file=sys.stderr)

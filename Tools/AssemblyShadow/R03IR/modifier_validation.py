@@ -59,7 +59,8 @@ def reconcile(run, matrix, control, package, generation, role):
     index = file(control/'action-index.json')
     require(sha(index) == record['records'][index.name], 'Changed action index')
     rows = read(run/'matrix.json')['cases']
-    count = {methods.ROLE: 20, player.GENERIC: 40, player.LOADS: 2, player.DISABLED: 3}[role]
+    count = {methods.ROLE: 20, player.GENERIC: 40, player.CALLER: 10,
+             player.LOADS: 2, player.DISABLED: 3}[role]
     pids = tuple(row['pid'] for row in rows)
     require(len(set(pids)) == len(rows) == count and all(integer(p, 1) for p in pids) and
             [row['case'] for row in rows] == [case['id'] for case in player.cases(role)],

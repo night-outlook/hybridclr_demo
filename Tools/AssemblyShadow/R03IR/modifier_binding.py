@@ -32,8 +32,6 @@ def pins(demo):
 
 def check_workspace(workspace, demo, trial, role, *, generic=False):
     """Same physical candidate inventory used by installation. Creates no trial files."""
-    from prepare_build_only import sources
-    from focused_player import INVENTORY
     if generic:
         import generic_native
         expected = generic_native.pins(demo)
@@ -41,6 +39,12 @@ def check_workspace(workspace, demo, trial, role, *, generic=False):
     else:
         expected = pins(demo)
         previous = REVIEW if demo == FIRST else LV01
+    return check_inputs(workspace, demo, trial, role, expected, previous)
+
+
+def check_inputs(workspace, demo, trial, role, expected, previous):
+    from prepare_build_only import sources
+    from focused_player import INVENTORY
     require(Path(read(workspace)['workspaceRoot']) == DEMO.parent, 'Wrong workspace')
     actual = sources.local_pins(workspace, trial/'projects'/EDITOR[role])
     require({name: actual[key]['revision'] for key, name in sources.LOCAL_REPOS.items()} == expected,

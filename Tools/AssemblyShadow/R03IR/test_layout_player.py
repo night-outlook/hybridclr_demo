@@ -75,7 +75,10 @@ class PlayerTests(unittest.TestCase):
         req = read(root/'request.json')
         digest = sha(root/'request.json')
         log = b'synthetic\n'
-        if root.name.startswith('G'):
+        if root.name.startswith('W'):
+            self.assertNotIn('-r03NativeTail', argv)
+            raw = self.caller_sample(focused.cases(focused.CALLER)[pid-200], req, pid, digest)
+        elif root.name.startswith('G'):
             from test_cumulative_player import sample as graph_sample
             self.assertNotIn('-r03NativeTail', argv)
             raw = graph_sample(focused.cases(focused.CUMULATIVE)[pid-200], req, pid, digest)

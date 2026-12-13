@@ -145,11 +145,13 @@ def _events(order):
     return entries
 
 
-def _transaction(request, raw, order, owner):
+def _transaction(request, raw, order, owner, *, images=None):
     patched = bool(order)
     state, code = ('Committed', 6) if patched else ('Disabled', 0)
     gen, size = int(patched), len(order)*2048
-    staged = [dict(name=n, mvid=read_identity_bytes(fixtures()[n])['mvid'], skeletonBuilt=True,
+    if images is None:
+        images = fixtures()
+    staged = [dict(name=n, mvid=read_identity_bytes(images[n])['mvid'], skeletonBuilt=True,
                    runtimeMetadataInitialized=True, published=True, moduleInitializerAttempted=True,
                    moduleInitializerRan=True) for n in order]
     facts = dict(schemaVersion=1, enabled=True, runtimeAbiVersion=2, state=state, stateCode=code,

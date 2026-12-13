@@ -56,6 +56,12 @@ def load(workspace, demo):
     trial = build.POOL/src.TRIAL
     mb.task(trial)
     candidate = mb.check_workspace(workspace, demo, trial, methods.ROLE, generic=True)
+    return reconstruct(candidate)
+
+
+def reconstruct(candidate):
+    """Recompute the native recipe with the original build identity after checking the workspace."""
+    trial = build.POOL/src.TRIAL
     generation = src.generation()
     journal = [read(p) for p in sorted((trial/'capture').glob('*.json'))]
     mapping = sources.validate(generation.project, journal, generation.deps, generation.actions, methods.ROLE)
