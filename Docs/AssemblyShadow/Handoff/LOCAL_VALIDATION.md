@@ -1,3 +1,71 @@
+# R03-M07-MODIFIER-LV02 · Native comparison · 12 December 2026
+
+**Reconciled within the focused Release ON comparison.** The new native package preserved one required modifier on the M07 target and refused its logical key. The plain baseline kept its original key. The 20 fresh processes exited 0. Capture and both independent replays exited 0, with byte-identical replay reports and 60 sampled mappings. [Phase status and hashes](../History/M07R/R03/native-m-4bdfa804a5ca/RESULT.json) · [Original matrix](../History/M07R/R03/native-m-4bdfa804a5ca/matrix.json) · [Replay](../History/M07R/R03/native-m-4bdfa804a5ca/first.json).
+
+## Direct M07 result
+
+| Case | PID | Active Keep pointer | Parameter modifiers | Key code | Input MVID |
+|---|---:|---|---:|---:|---|
+| M07-baseline | 59539 | 0x1198fa5f0 | 0 | 0 | f39e0753-2a65-4f48-b6cf-e3ad8c4cc339 |
+| M07-target | 59552 | 0x1180fa700 | 1 | 13 | ab3d8f5b-bd12-44f7-b56e-cc73e6718e78 |
+
+Both committed in state 6, generation 1, ActiveShadow, with no terminal failure, Keep invocation or incompatible mapping. Mode 207 returned an empty key and `ShadowMethodSignatureUnsupported CustomModifierOrPinned`. Code 13 was local to key construction. Across all 20 cases the fixture hashes, MVIDs and baseline identities matched the [original M replay](../History/M07R/R03/contracts-17ae69d6c450/methods.json). On B the target had zero modifiers and code 0. The baseline shape was unchanged. Pointers are process-local. Both physical definitions, parameters, key strings, run IDs, raw and exit hashes are retained in the replay.
+
+- M01/M02/M15 mapped twice to the active method and returned 41 twice. M01 moved token row 2 → 3 and slot 4 → 5. The implementation flag changes matched.
+- M03/M04 reported compatibility mismatch. M05/M12/M13 reported missing identity. Each froze code 13, origin 1, state 9, generation 1 and RestartRequired without incompatible invocation.
+- M06/M08/M09/M10/M11 preserved the byref, constraint, parameter rename, In attribute and nested relocation distinctions across separate active definitions. The six definition pairs including M07 stayed in state 6.
+
+## Provenance and execution
+
+| Repository | Retained managed generation | Candidate |
+|---|---|---|
+| hybridclr | c3c232023724cbad565b85e9b2c3beea8ce2789a | 9f1ad6f1bffea17a3afe6df87ac531261b0dac08 |
+| hybridclr_demo | 2ed3e0416eed384ce9d3776fdf2f3bba6f6871be | 9229d9204b6e3d63cfa5860c4db09c73d7c90348 |
+| hybridclr_unity | 948c0e3b4f8891481301770115e8ba4945eea6de | 948c0e3b4f8891481301770115e8ba4945eea6de |
+| il2cpp_plus | 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3 | e8cf62aab9ccac7f65783c2a89cd40e0efd4cc44 |
+
+Verified clean complete histories, S ancestry, origins and fetched mainline tips under the workspace lock. Used the existing siblings in /Users/ah/GitHub/hybridclr/assembly_shadow_h1r. Demo H has sole parent 4bdfa804a5ca9cdc5197c2ebac741a240262c303, parent tree cefc6e779ee64cd1a1d91b843f9b5271ddfe5963 and exactly the four listed documentation changes. P follows e1abd560a4d3ecc7c46f2e6dce8d4c1291740d79. N tree f8e8b4d49e18e67766b583bee6339e2c157d13eb. Local UPM binding unchanged.
+
+macOS 26.5.2 (25F84) arm64, Python 3.14.6 at /Library/Frameworks/Python.framework/Versions/3.14/bin/python3. Unity 2022.3.62f2 (7670c08855a9) and IL2CPP verified under /Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents. Host controls selected /usr/bin/clang++ with Apple clang 21.0.0 (2100.1.1.101). Verified /Library/Developer/CommandLineTools/usr/bin/clang++, ld-1267, CLT SDK 26.5, /usr/bin/codesign and /usr/sbin/lsof 4.91.
+
+LV01 and admission outputs matched pinned digests. All 15 physical S fixtures verified. Focused suites passed 254/254 each in normal and optimized Python, policy 4/4 and Mac observer 14/14 with no skips. [Inspection](../History/M07R/R03/native-m-4bdfa804a5ca/inspect.json) authenticated trial ed30ac5a-6da5-499e-85e6-33fa514735d2 (433f38638b4876751b0ba57a7ca86a1619bc4ca8b6fdb4ac5d2ab08c38dfe121), original app, DAG, payload, journal, 286 original native actions and dependencies. The Development arm64 Release ON profile used diagnostics 2 and HYBRIDCLR_R03_RUNTIME_PROBE=1.
+
+[Build](../History/M07R/R03/native-m-4bdfa804a5ca/build.json) and [independent audit](../History/M07R/R03/native-m-4bdfa804a5ca/verified.json) verified 1,253 private stage files and 2,464 shared compiler inputs. Only Image.cpp, MetadataPool.cpp and MetadataUtil.h changed in the original native source inventory. Actual depfiles linked the first two to 197 and the header to all 19 inspected compile actions, with no PCH references to these three. A supplemental literal path search initially missed actions 193, 194 and 198. Their relative includes containing ../ resolved to the exact staged file. The authoritative comparison passed unchanged. No build or launch retry.
+
+Two fresh PCHs, 283 compilations, one link and three signing actions all exited 0. Only node 279 received M instrumentation. Verified link selection, 22 app files, the DefaultPreferences.plist fallback and strict deep signature. Every case had a distinct birth, PID, run ID, raw and exit digest with matching launcher, UnityPlayer and GameAssembly samples. No claim of historical compiler reads, continuous identity or normal shutdown.
+
+## External identities
+
+Binding 9dc45b008bdaeb228956a5bd4a894f6d4c992753cb9afd4be2a14f627460d70f. Planned inventory 026da930d978696705bb6376c84a7cf289a01489f22398c7eea988e7748d474d. Package fingerprint b881cf36dc76e3311dbf03ee9e11e254c0ab42f2d48efba86274fa3d526cff89. The original index retains B and native-rebuild.json records N separately.
+
+| Record | SHA-256 |
+|---|---|
+| AssemblyShadowR03Probe.cpp | a4f6b3389fdf400dded121cc018fdc62b80f16b76b46520544b3428fd9173a74 |
+| WORKSPACE.json | 4c3aa335a2910c5238cdd01c5acd0b54dcc8e5d19c0399cd0a26608a2d5fddda |
+| action-index.json | 4f80ead5bf7fb70b3646dc77b058a54a16826ff226183b77e878272685914715 |
+| derivation.json | f16c4e70353de584f5836d9eade5779bfbcebc6e243b55587fa479d153d78878 |
+| first.json | ecdae00236b597b5fa5c7a1ab9d93bc5f894f151c1d42c9c653e084cd1439c62 |
+| link.log | 12cdd63fd8ad73ee6f63a12cc3e413cab95b53c8df5b95c2a9630a58d960ff31 |
+| link.map | 8a99afaf387de76911b523cb07c191e8035dc1c363d548ee508f32b7e642e29a |
+| matrix.json | 34d0dfd7ccffdce2f2171c7c4fea9bc917bd5492b5ec5387563949612abad8fe |
+| native-inputs.json | e26f12d04d1d89b7c99be078bc2fc33b4701b53a407be0522bae488d253e8265 |
+| native-rebuild.json | abeda982898ff4bcca8f5245bef33177db027c4e9a720234ef8a55e42798bb24 |
+| second.json | ecdae00236b597b5fa5c7a1ab9d93bc5f894f151c1d42c9c653e084cd1439c62 |
+| selection.json | 30cc80e0e159ec074d1e23c5eb090c130b1c91fca19564b2cbd9acd86a50d48c |
+| supervised.json | a4211789377d9491a1410027bd6022adfbc8562cf82f3529c3466b1b4cef3734 |
+
+## Storage and limits
+
+The locked initial sample matched all 59 LV01 allocations. No eligible historical cleanup. [Native build](../History/M07R/R03/native-m-4bdfa804a5ca/build-space.json) passed the 6,144/864 MiB plan. The [separate Player sample](../History/M07R/R03/native-m-4bdfa804a5ca/player-space.json) passed 1,024/512 MiB before retirement. Initial / sampled minimum / final free bytes were 77,151,379,456 / 76,746,088,448 / 76,975,906,816. Whole-pool initial / sampled peak / final bytes were 16,201,142,272 / 16,597,913,600 / 16,396,832,768.
+
+After first replay and writer settlement, verified each output digest and retired only 283 objects, two PCHs and the unsigned link image from the new control/Library/Bee. Allocation there fell from 209,120 to 17,084 KiB. Kept all 285 depfiles and the private source stage. The fresh post-retirement audit matched the first audit byte for byte. Both replay hashes match the original first.json published here. The audit retains the second copy, both audits and retired-files.json (d0b939c9bc60ee946eb31bf1cb0b987ef7c3c196818ff5f2143a02e9d6310404).
+
+All 195,690,496 additional allocated bytes belong to LV02 under /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs. Audit 7efae044-c140-4253-a79f-3ee8b80c8eee holds 528,384 bytes, signed control 089f47e3-a81c-46b1-9baf-d73becadb6ad holds 182,538,240 and run 6d623c31-4f45-4e74-9b7a-7de41e5a0b94 holds 12,623,872. Keep for PI and independent replay. Rotate only after verified succession and evidence release. Retire ordinary logs at 14 days or three batches, whichever comes first, preserving open evidence.
+
+[Full-generation closeout](../History/M07R/R03/native-m-4bdfa804a5ca/close.json) exited 2 for capacity. See [PI return](RETURN_TO_WEB.md). LV01 stays Blocked and the original B failure remains ReturnRequired on its inputs. No fresh installation, Editor regeneration, ordinary loads, OFF, M14, nested generic closure, production error translation, complete synchronization or timing qualification. buildAccepted and runtimeAcceptance remain false. Both High findings, independent stage review, H2 and 5+1 gates remain open. No M08A, X02 expansion or D5B/P01 activity.
+
+---
+
 # R03-M07-MODIFIER-LV01 · 12 December 2026
 
 **Blocked by storage.** Both source preflights and all requested host suites passed. Neither corrected generation was admitted. No Editor, inspection, supervised compilation, signing or Player launch occurred. The 20 methods, two ON loads and three OFF controls including O01 and both replays per matrix are **NotRun**. No new trial, binding, package or matrix identity exists. The prior M07 ReturnRequired and independent G pass stand.

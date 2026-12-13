@@ -1,3 +1,11 @@
+# R03-M07-MODIFIER-LV02 · Direct comparison reconciled · 12 December 2026
+
+**The original M07 loss did not recur with N on the retained managed generation.** Target mode 207 preserved one parameter modifier and refused the local key with code 13. Baseline mode 107 preserved its plain key and code 0. Both stayed committed. [Local result](LOCAL_VALIDATION.md) · [20-case replay](../History/M07R/R03/native-m-4bdfa804a5ca/first.json). This establishes the direct native comparison only. The original B counterexample and separate nested generic issue remain on record.
+
+**Full-generation capacity remains blocked.** The [closeout sample](../History/M07R/R03/native-m-4bdfa804a5ca/close.json) leaves 783,036,416 pool bytes. Generation through M needs another 7,270,027,264 pool bytes. Full ON needs another 7,806,898,176 and separate OFF another 8,343,769,088. Each also needs 2,480,988,160 additional free volume bytes. These deficits overlap. No historical removal was authorized or performed. Preserve LV01 and the old signed reproducer. Fresh installation and ordinary ON/OFF controls still require separate admission.
+
+---
+
 # R03-M07-MODIFIER-LV01 · Capacity disposition requested · 12 December 2026
 
 **Blocked before generation.** PI should identify and assign eligible retirement to the owners of the [retained roots](../History/M07R/R03/modifier-3c2889b62a90/ROOTS.md). LV has zero verified reclaimable bytes. Ten older Library subtrees total 1,891,373,056 independently measured bytes. Even that entire allocation would be insufficient. The largest resource root da2848f1 holds 6,526,038,016 bytes with original graph, build and restoration dependencies. Neither estimate is cleanup credit.

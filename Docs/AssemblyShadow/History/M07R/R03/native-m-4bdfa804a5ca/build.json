@@ -1,0 +1,327 @@
+{
+  "after": {
+    "belowFreeTarget": true,
+    "capBytes": 17179869184,
+    "cleanupCreditBytes": 0,
+    "executionAuthorized": false,
+    "fits": false,
+    "freeBytes": 76796473344,
+    "phase": "native-m",
+    "plans": {
+      "build": {
+        "fits": false,
+        "freeShortfallBytes": 0,
+        "growthMiB": 1024,
+        "peakMiB": 6144,
+        "phases": [
+          "build"
+        ],
+        "poolShortfallBytes": 489668608,
+        "requiredFreeBytes": 68719476736,
+        "retainedAfterBytes": 17669537792
+      },
+      "generation": {
+        "fits": false,
+        "freeShortfallBytes": 2660421632,
+        "growthMiB": 6144,
+        "peakMiB": 24576,
+        "phases": [
+          "generation"
+        ],
+        "poolShortfallBytes": 5858377728,
+        "requiredFreeBytes": 79456894976,
+        "retainedAfterBytes": 23038246912
+      },
+      "methods": {
+        "fits": false,
+        "freeShortfallBytes": 2660421632,
+        "growthMiB": 7680,
+        "peakMiB": 24576,
+        "phases": [
+          "generation",
+          "build",
+          "player"
+        ],
+        "poolShortfallBytes": 7468990464,
+        "requiredFreeBytes": 79456894976,
+        "retainedAfterBytes": 24648859648
+      },
+      "native-m": {
+        "fits": false,
+        "freeShortfallBytes": 0,
+        "growthMiB": 864,
+        "peakMiB": 6144,
+        "phases": [
+          "native-m"
+        ],
+        "poolShortfallBytes": 321896448,
+        "requiredFreeBytes": 68719476736,
+        "retainedAfterBytes": 17501765632
+      },
+      "off": {
+        "fits": false,
+        "freeShortfallBytes": 2660421632,
+        "growthMiB": 8704,
+        "peakMiB": 24576,
+        "phases": [
+          "generation",
+          "off-build",
+          "player"
+        ],
+        "poolShortfallBytes": 8542732288,
+        "requiredFreeBytes": 79456894976,
+        "retainedAfterBytes": 25722601472
+      },
+      "off-build": {
+        "fits": false,
+        "freeShortfallBytes": 0,
+        "growthMiB": 2048,
+        "peakMiB": 6144,
+        "phases": [
+          "off-build"
+        ],
+        "poolShortfallBytes": 1563410432,
+        "requiredFreeBytes": 68719476736,
+        "retainedAfterBytes": 18743279616
+      },
+      "on": {
+        "fits": false,
+        "freeShortfallBytes": 2660421632,
+        "growthMiB": 8192,
+        "peakMiB": 24576,
+        "phases": [
+          "generation",
+          "build",
+          "player",
+          "player"
+        ],
+        "poolShortfallBytes": 8005861376,
+        "requiredFreeBytes": 79456894976,
+        "retainedAfterBytes": 25185730560
+      },
+      "on-off": {
+        "fits": false,
+        "freeShortfallBytes": 11250356224,
+        "growthMiB": 16896,
+        "peakMiB": 32768,
+        "phases": [
+          "generation",
+          "build",
+          "player",
+          "player",
+          "generation",
+          "off-build",
+          "player"
+        ],
+        "poolShortfallBytes": 17132666880,
+        "requiredFreeBytes": 88046829568,
+        "retainedAfterBytes": 34312536064
+      },
+      "player": {
+        "fits": true,
+        "freeShortfallBytes": 0,
+        "growthMiB": 512,
+        "peakMiB": 1024,
+        "phases": [
+          "player"
+        ],
+        "poolShortfallBytes": 0,
+        "requiredFreeBytes": 68719476736,
+        "retainedAfterBytes": 17132666880
+      }
+    },
+    "pool": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs",
+    "reclaimEligibleBeforeScheduling": true,
+    "retainedBytes": 16595795968,
+    "totalBytes": 494384795648
+  },
+  "before": {
+    "belowFreeTarget": true,
+    "capBytes": 17179869184,
+    "cleanupCreditBytes": 0,
+    "executionAuthorized": false,
+    "fits": true,
+    "freeBytes": 77188501504,
+    "phase": "native-m",
+    "plans": {
+      "build": {
+        "fits": false,
+        "freeShortfallBytes": 0,
+        "growthMiB": 1024,
+        "peakMiB": 6144,
+        "phases": [
+          "build"
+        ],
+        "poolShortfallBytes": 95191040,
+        "requiredFreeBytes": 68719476736,
+        "retainedAfterBytes": 17275060224
+      },
+      "generation": {
+        "fits": false,
+        "freeShortfallBytes": 2268393472,
+        "growthMiB": 6144,
+        "peakMiB": 24576,
+        "phases": [
+          "generation"
+        ],
+        "poolShortfallBytes": 5463900160,
+        "requiredFreeBytes": 79456894976,
+        "retainedAfterBytes": 22643769344
+      },
+      "methods": {
+        "fits": false,
+        "freeShortfallBytes": 2268393472,
+        "growthMiB": 7680,
+        "peakMiB": 24576,
+        "phases": [
+          "generation",
+          "build",
+          "player"
+        ],
+        "poolShortfallBytes": 7074512896,
+        "requiredFreeBytes": 79456894976,
+        "retainedAfterBytes": 24254382080
+      },
+      "native-m": {
+        "fits": true,
+        "freeShortfallBytes": 0,
+        "growthMiB": 864,
+        "peakMiB": 6144,
+        "phases": [
+          "native-m"
+        ],
+        "poolShortfallBytes": 0,
+        "requiredFreeBytes": 68719476736,
+        "retainedAfterBytes": 17107288064
+      },
+      "off": {
+        "fits": false,
+        "freeShortfallBytes": 2268393472,
+        "growthMiB": 8704,
+        "peakMiB": 24576,
+        "phases": [
+          "generation",
+          "off-build",
+          "player"
+        ],
+        "poolShortfallBytes": 8148254720,
+        "requiredFreeBytes": 79456894976,
+        "retainedAfterBytes": 25328123904
+      },
+      "off-build": {
+        "fits": false,
+        "freeShortfallBytes": 0,
+        "growthMiB": 2048,
+        "peakMiB": 6144,
+        "phases": [
+          "off-build"
+        ],
+        "poolShortfallBytes": 1168932864,
+        "requiredFreeBytes": 68719476736,
+        "retainedAfterBytes": 18348802048
+      },
+      "on": {
+        "fits": false,
+        "freeShortfallBytes": 2268393472,
+        "growthMiB": 8192,
+        "peakMiB": 24576,
+        "phases": [
+          "generation",
+          "build",
+          "player",
+          "player"
+        ],
+        "poolShortfallBytes": 7611383808,
+        "requiredFreeBytes": 79456894976,
+        "retainedAfterBytes": 24791252992
+      },
+      "on-off": {
+        "fits": false,
+        "freeShortfallBytes": 10858328064,
+        "growthMiB": 16896,
+        "peakMiB": 32768,
+        "phases": [
+          "generation",
+          "build",
+          "player",
+          "player",
+          "generation",
+          "off-build",
+          "player"
+        ],
+        "poolShortfallBytes": 16738189312,
+        "requiredFreeBytes": 88046829568,
+        "retainedAfterBytes": 33918058496
+      },
+      "player": {
+        "fits": true,
+        "freeShortfallBytes": 0,
+        "growthMiB": 512,
+        "peakMiB": 1024,
+        "phases": [
+          "player"
+        ],
+        "poolShortfallBytes": 0,
+        "requiredFreeBytes": 68719476736,
+        "retainedAfterBytes": 16738189312
+      }
+    },
+    "pool": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs",
+    "reclaimEligibleBeforeScheduling": true,
+    "retainedBytes": 16201318400,
+    "totalBytes": 494384795648
+  },
+  "binding": "9dc45b008bdaeb228956a5bd4a894f6d4c992753cb9afd4be2a14f627460d70f",
+  "buildAccepted": false,
+  "compilation": {
+    "compilers": 285,
+    "derived": {
+      "279": "c8cadb6f1eba7339e44c6d7893b49d18b84ea9c58a651ca4afaf558c9e7a2572"
+    },
+    "originalInputs": 2464,
+    "sharedInputsSha256": "b0fe11ad56635d33bbcc38a23904699b69d16bcb6896ed1f8abaa7448acf476f"
+  },
+  "control": "089f47e3-a81c-46b1-9baf-d73becadb6ad",
+  "counts": {
+    "compile": 283,
+    "link": 1,
+    "pch": 2,
+    "sign": 3
+  },
+  "index": "4f80ead5bf7fb70b3646dc77b058a54a16826ff226183b77e878272685914715",
+  "package": {
+    "appFiles": 22,
+    "libraries": 47,
+    "mappedMembers": 4,
+    "objects": 283,
+    "packageSha256": "b881cf36dc76e3311dbf03ee9e11e254c0ab42f2d48efba86274fa3d526cff89",
+    "retained": [
+      "Contents/Resources/DefaultPreferences.plist"
+    ],
+    "signedImages": {
+      "Contents/Frameworks/GameAssembly.dylib": {
+        "device": 16777231,
+        "inode": 47844814,
+        "resolved": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/089f47e3-a81c-46b1-9baf-d73becadb6ad/R03Isolated.app/Contents/Frameworks/GameAssembly.dylib",
+        "sha256": "9b0ff514a5ec0172a7c828654543ed3527af252c03c7ccc72c9cce4a4e794022"
+      },
+      "Contents/Frameworks/UnityPlayer.dylib": {
+        "device": 16777231,
+        "inode": 47844825,
+        "resolved": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/089f47e3-a81c-46b1-9baf-d73becadb6ad/R03Isolated.app/Contents/Frameworks/UnityPlayer.dylib",
+        "sha256": "417339d1c2d2b7bff00e30ac0f7cf0f25ed8918e1511c2340ca756090bb92c5f"
+      },
+      "Contents/MacOS/R03Isolated": {
+        "device": 16777231,
+        "inode": 47844840,
+        "resolved": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/089f47e3-a81c-46b1-9baf-d73becadb6ad/R03Isolated.app/Contents/MacOS/R03Isolated",
+        "sha256": "3aa61e6a32bb1be715ee96b1d74c3e3a6c06901c818136c9f2c636d3c9e3bde2"
+      }
+    },
+    "tracedMembers": 288,
+    "unsignedSha256": "30b402cb359b51377427424c9e915b8b12e6be114a97131a6129306ee01cedd8"
+  },
+  "runtimeAcceptance": false,
+  "stageSha256": "abeda982898ff4bcca8f5245bef33177db027c4e9a720234ef8a55e42798bb24",
+  "supervised": "a4211789377d9491a1410027bd6022adfbc8562cf82f3529c3466b1b4cef3734"
+}

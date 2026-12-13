@@ -1,0 +1,1870 @@
+{
+  "binding": "9dc45b008bdaeb228956a5bd4a894f6d4c992753cb9afd4be2a14f627460d70f",
+  "buildAccepted": false,
+  "continuousMappingProven": false,
+  "generation": {
+    "binding": {
+      "candidate": {
+        "hybridclr": "9f1ad6f1bffea17a3afe6df87ac531261b0dac08",
+        "hybridclr_demo": "9229d9204b6e3d63cfa5860c4db09c73d7c90348",
+        "hybridclr_unity": "948c0e3b4f8891481301770115e8ba4945eea6de",
+        "il2cpp_plus": "e8cf62aab9ccac7f65783c2a89cd40e0efd4cc44"
+      },
+      "dag": "94ba01876f56488523ecf9c376794725b0aa8545ae635384cc1a648053fd548e",
+      "digest": "433f38638b4876751b0ba57a7ca86a1619bc4ca8b6fdb4ac5d2ab08c38dfe121",
+      "inputs": "d2a6a9128e4f5b12c7edd8f87258940a8c7e37e4ebd85df3323086f981e9d2e3",
+      "journal": "ed8c7c30589750ab5bea2524956ff903e76a1a336ca2df02bbfbce6e3011074b",
+      "libraries": "275e38e7efbcfd593af7b377efd7a044879ac68c00265052a9b992c700a977a5",
+      "overlay": "11599267dcf3c68f056035a64657ab39b714c354a87b72bc56929292e1333a35",
+      "payload": "a8d6cf1c42e90ca9026e2f675687a0af24ce9af86f7cdd136378230777b09da0",
+      "prepared": "da6935039dc4402ca3ad7305b3a5c3c362870618a013dbd196733af4c54cec5c",
+      "repositories": {
+        "hybridclr": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+        "hybridclr_demo": "2ed3e0416eed384ce9d3776fdf2f3bba6f6871be",
+        "hybridclr_unity": "948c0e3b4f8891481301770115e8ba4945eea6de",
+        "il2cpp_plus": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3"
+      },
+      "role": "candidate-methods",
+      "shared": "b0fe11ad56635d33bbcc38a23904699b69d16bcb6896ed1f8abaa7448acf476f",
+      "sourceActions": {
+        "hybridclr/metadata/Image.cpp": {
+          "compile": [
+            197
+          ],
+          "pch": [],
+          "sha256": "42d30b1f55ce5f23dd7c889f3c6c0fff7a1de3d6b1814055f367b83384f0f0ef"
+        },
+        "hybridclr/metadata/MetadataPool.cpp": {
+          "compile": [
+            197
+          ],
+          "pch": [],
+          "sha256": "4bf23ffe40eeb9fe32ac9b39518935ca7baabeb73152a9f1d9e05b81ef8625a7"
+        },
+        "hybridclr/metadata/MetadataUtil.h": {
+          "compile": [
+            192,
+            193,
+            194,
+            195,
+            196,
+            197,
+            198,
+            207,
+            225,
+            226,
+            237,
+            238,
+            272,
+            273,
+            275,
+            276,
+            277,
+            278,
+            279
+          ],
+          "pch": [],
+          "sha256": "3394ec13f2dd8fcab7438461bff04da6b18102a30d55e515f74a6cc5245a662f"
+        }
+      },
+      "trial": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/ed30ac5a-6da5-499e-85e6-33fa514735d2"
+    },
+    "buildAccepted": false,
+    "installedCandidate": false,
+    "kind": "R03NativeMethodsV1",
+    "libraryList": "d3c0d0f9c890b500e6a7b6d2ef8c3322d6185c4a59782b68f836974ca058e7de",
+    "ordinaryLoads": false,
+    "originalSources": {
+      "hybridclr/metadata/Image.cpp": "6e6159831d358c9e730cb19243fa836297d5dad3a18080a374a4904b292a7dfe",
+      "hybridclr/metadata/MetadataPool.cpp": "c4ca4b5e2e54ae29e0d67595c6f863d38a5ca6d905fd9c59955f5881e2d39b85",
+      "hybridclr/metadata/MetadataUtil.h": "4866c9e6d83d3a6198a2a11fcf05a5ee73428360a697152e6fd4d00048b56382"
+    },
+    "runtimeAcceptance": false
+  },
+  "historicalCompilerReadsProven": false,
+  "kind": "R03NativeMethodsReplayV1",
+  "matrixRole": "candidate-methods",
+  "processes": 20,
+  "profile": {
+    "compilation": {
+      "compilers": 285,
+      "derived": {
+        "279": "c8cadb6f1eba7339e44c6d7893b49d18b84ea9c58a651ca4afaf558c9e7a2572"
+      },
+      "originalInputs": 2464,
+      "sharedInputsSha256": "b0fe11ad56635d33bbcc38a23904699b69d16bcb6896ed1f8abaa7448acf476f"
+    },
+    "counts": {
+      "compile": 283,
+      "link": 1,
+      "pch": 2,
+      "sign": 3
+    },
+    "observations": [
+      {
+        "birth": [
+          1797132178,
+          561716
+        ],
+        "case": "M01-map",
+        "exitSha256": "b2a0323208cfb1f404d54ea156f34d46cf478408e12bb10ce3f709d5c522915d",
+        "imagesSha256": "d3100573e5eacecb5ac3b16ff0f37b383d47a844105e3af92c9420f59b3041a0",
+        "pid": 59184,
+        "rawSha256": "ce95a57d87125c6718f90eb1bf4f3cea9b456633599fe1820adad9b4ae690a3d",
+        "runId": "eab79b6e9df340c79706837f6efbe9cd",
+        "semantic": {
+          "active": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x11bb45a50",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x11bb7a730",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 5,
+            "token": 100663299,
+            "valuetype": 1
+          },
+          "case": "M01-map",
+          "finding": null,
+          "first": null,
+          "hostBaselineSha256": "fefe1bee9bda32fe0290ac5315cf7f5338c1887101b0f5b7e9ae4527c0d41e64",
+          "mapped": "0x11bb7a730",
+          "mode": 1,
+          "mvid": "c41bee2a-a752-4af4-878e-d35658279744",
+          "old": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x11bb45780",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x11bb7a5c8",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "playerBaselineSha256": "7627f977735e56e029d1d823bea46d2362134bd9f01c3086cca9c1afd7c9096e",
+          "recovery": "ActiveShadow",
+          "results": [
+            41,
+            41
+          ],
+          "runtimeAcceptance": false,
+          "scope": "PhysicalRemap",
+          "sha256": "eee440b72e2f11a5b6c53960b6e1369404b9c02554a6ea06b6c798bdd31f7688",
+          "source": "M01-token-and-virtual-order-not-identity",
+          "state": 6
+        }
+      },
+      {
+        "birth": [
+          1797132181,
+          540576
+        ],
+        "case": "M02-map",
+        "exitSha256": "d947d4a44d5e7cfd8b8969caa1a6850c332b19feb0351e5a2da8b2c0e0b2bdc0",
+        "imagesSha256": "d3100573e5eacecb5ac3b16ff0f37b383d47a844105e3af92c9420f59b3041a0",
+        "pid": 59276,
+        "rawSha256": "8362cc373b58a5ab5c70c013bbf267c5532903ff18a73d20ea4cdb5870646125",
+        "runId": "0edfdcc27d3244d5830c19cbf560aa15",
+        "semantic": {
+          "active": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 8,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x11c1859a0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x11c1ba5f0",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "case": "M02-map",
+          "finding": null,
+          "first": null,
+          "hostBaselineSha256": "a1e9bbae7ac227637a35e8da83a30a2277d0da1072b2839f47df2bfb54f272fd",
+          "mapped": "0x11c1ba5f0",
+          "mode": 2,
+          "mvid": "a01cce89-6fd2-49a2-bc1c-9d9b338d3768",
+          "old": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x11c1856d0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x11c1ba500",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "playerBaselineSha256": "7627f977735e56e029d1d823bea46d2362134bd9f01c3086cca9c1afd7c9096e",
+          "recovery": "ActiveShadow",
+          "results": [
+            41,
+            41
+          ],
+          "runtimeAcceptance": false,
+          "scope": "PhysicalRemap",
+          "sha256": "77e4423cf1a289165c15b6b47cff746de3cf3c27a6113b1b4ccce22aae00bf98",
+          "source": "M02-no-inline-not-identity-or-contract",
+          "state": 6
+        }
+      },
+      {
+        "birth": [
+          1797132183,
+          346316
+        ],
+        "case": "M15-map",
+        "exitSha256": "965000dd71e2a5e585075936b3f5e6897d891dc2f04b897b9bc04d824ddb4a84",
+        "imagesSha256": "d3100573e5eacecb5ac3b16ff0f37b383d47a844105e3af92c9420f59b3041a0",
+        "pid": 59289,
+        "rawSha256": "d51d636ca622f38887af99f17e4d425947ce30a8a818257b98cfefa69aad1cf0",
+        "runId": "fcd4d4dd1a0a4d02b13a069fd898b66d",
+        "semantic": {
+          "active": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 832,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x117a059a0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x117a3a5f0",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "case": "M15-map",
+          "finding": null,
+          "first": null,
+          "hostBaselineSha256": "93591bea31571da95aaf387932e7e15c4bb3b6f689b3e8a08074e997c4c1e3d2",
+          "mapped": "0x117a3a5f0",
+          "mode": 15,
+          "mvid": "f804c993-bf19-4850-a276-3326d50d9a34",
+          "old": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x117a056d0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x117a3a500",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "playerBaselineSha256": "7627f977735e56e029d1d823bea46d2362134bd9f01c3086cca9c1afd7c9096e",
+          "recovery": "ActiveShadow",
+          "results": [
+            41,
+            41
+          ],
+          "runtimeAcceptance": false,
+          "scope": "PhysicalRemap",
+          "sha256": "190f90f53e25178a4fe5f3e814308d90ba52b54e2a3cdc746e804c7e18de9673",
+          "source": "M15-optimization-hints-independent",
+          "state": 6
+        }
+      },
+      {
+        "birth": [
+          1797132185,
+          227922
+        ],
+        "case": "M03-map",
+        "exitSha256": "b80563e08d6cb53fce0be2c196caa63b187fe4cdf90b1137a243e82f5348482e",
+        "imagesSha256": "d3100573e5eacecb5ac3b16ff0f37b383d47a844105e3af92c9420f59b3041a0",
+        "pid": 59306,
+        "rawSha256": "785fc8f037c9beb6f87cfc74a733cc69ffb0a12b77331159d5d13ad6f3a2facb",
+        "runId": "8c991bc43e2243249c48b48c5067137b",
+        "semantic": {
+          "active": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 449,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x11a3459a0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x11a37a5f0",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "case": "M03-map",
+          "finding": null,
+          "first": {
+            "code": 13,
+            "origin": 1,
+            "reason": "ShadowMethodCompatibilityMismatch LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)"
+          },
+          "hostBaselineSha256": "8479cadf8f6898b1589b72f0d0245a0c09bcb86db571d2ac3f09ee377612de89",
+          "mapped": null,
+          "mode": 3,
+          "mvid": "ed164d4b-cf22-4747-9f2b-65c4b2d4e4a5",
+          "old": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x11a3456d0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x11a37a500",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "playerBaselineSha256": "7627f977735e56e029d1d823bea46d2362134bd9f01c3086cca9c1afd7c9096e",
+          "recovery": "RestartRequired",
+          "results": [],
+          "runtimeAcceptance": false,
+          "scope": "PhysicalRemap",
+          "sha256": "a4f08248abeecbced7da43b68a8dbad85d715ca9f71b2762746dfe446ddbc1dc",
+          "source": "M03-visibility-separate-compatibility",
+          "state": 9
+        }
+      },
+      {
+        "birth": [
+          1797132187,
+          46137
+        ],
+        "case": "M04-map",
+        "exitSha256": "398231abb3104bf8665f8e8e85348f458f776b5e32cfd0e0bd301f5997b7d9a3",
+        "imagesSha256": "d3100573e5eacecb5ac3b16ff0f37b383d47a844105e3af92c9420f59b3041a0",
+        "pid": 59320,
+        "rawSha256": "04384433f21ee0f5afff19eaf99b2d1f6a7d9dd627bc9b7d05d1dbc53b931dc8",
+        "runId": "09d97106fd3f4b2cb2dbd1ce4bbe054e",
+        "semantic": {
+          "active": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 134,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x11bac59a0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x11bafa5d8",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 65535,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "case": "M04-map",
+          "finding": null,
+          "first": {
+            "code": 13,
+            "origin": 1,
+            "reason": "ShadowMethodCompatibilityMismatch LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)"
+          },
+          "hostBaselineSha256": "47412f1937d61fa5b215dba8ada16cd7dbbd13615761cb0b185aca76f21d4713",
+          "mapped": null,
+          "mode": 4,
+          "mvid": "120b49bb-43be-4f6c-8410-a3d97409c7c4",
+          "old": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x11bac56d0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x11bafa4e8",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "playerBaselineSha256": "7627f977735e56e029d1d823bea46d2362134bd9f01c3086cca9c1afd7c9096e",
+          "recovery": "RestartRequired",
+          "results": [],
+          "runtimeAcceptance": false,
+          "scope": "PhysicalRemap",
+          "sha256": "68f250c9368309c1af3928d1d41c1c6cccc8f0f6ea550250c184b1cea11b5f92",
+          "source": "M04-dispatch-separate-compatibility",
+          "state": 9
+        }
+      },
+      {
+        "birth": [
+          1797132188,
+          942289
+        ],
+        "case": "M05-map",
+        "exitSha256": "ca6bcf0a5250956f22a98d2270d75825ad67a107b099341fb1064685145ff915",
+        "imagesSha256": "d3100573e5eacecb5ac3b16ff0f37b383d47a844105e3af92c9420f59b3041a0",
+        "pid": 59333,
+        "rawSha256": "49b53dcd374d4713265b7df85a8cd85e459dba2cc3619dd42583e3c25dfacbe2",
+        "runId": "511dec00ddb34106b47aecdb353f4bdb",
+        "semantic": {
+          "active": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 22,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x1182459a0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x11827a5d8",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:1:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 65535,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "case": "M05-map",
+          "finding": null,
+          "first": {
+            "code": 13,
+            "origin": 1,
+            "reason": "ShadowMethodNotFound LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)"
+          },
+          "hostBaselineSha256": "6ee3ce54aa356b065847c3a4f139954f080f1c1b015af7004e6d3da7aed9be7f",
+          "mapped": null,
+          "mode": 5,
+          "mvid": "5d4bdf4f-be77-4eb3-86b2-a3ca10b9f202",
+          "old": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x1182456d0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x11827a4e8",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "playerBaselineSha256": "7627f977735e56e029d1d823bea46d2362134bd9f01c3086cca9c1afd7c9096e",
+          "recovery": "RestartRequired",
+          "results": [],
+          "runtimeAcceptance": false,
+          "scope": "PhysicalRemap",
+          "sha256": "02164efe708a3c20756f03158ef14dbda1d68d4b9e4db7a0d4077df41f4736e8",
+          "source": "M05-static-calling-shape",
+          "state": 9
+        }
+      },
+      {
+        "birth": [
+          1797132190,
+          777525
+        ],
+        "case": "M12-map",
+        "exitSha256": "58f02f2f77de4e6118e27ca7e2cecfaec8a9067fa894fd7b305c85bb01775ff8",
+        "imagesSha256": "d3100573e5eacecb5ac3b16ff0f37b383d47a844105e3af92c9420f59b3041a0",
+        "pid": 59351,
+        "rawSha256": "df297b139eb244a147e3aa99a35307938f96aa602fb1b9a3801ce4763ecf119f",
+        "runId": "4372de17b1cb499d91a2c181c1c28652",
+        "semantic": {
+          "active": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x1179059a0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x11793a5f0",
+            "returnType": 10,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:048:t10:v1:r0:35:type(8:mscorlib/6:System/5:Int64@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "case": "M12-map",
+          "finding": null,
+          "first": {
+            "code": 13,
+            "origin": 1,
+            "reason": "ShadowMethodNotFound LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)"
+          },
+          "hostBaselineSha256": "81cf40ca3f5b9e116b456cdd5c3c00b5b326138e0030f522db740ef972c9caf0",
+          "mapped": null,
+          "mode": 12,
+          "mvid": "0d7fc97c-0b81-481f-a8cc-73ae4ace37c8",
+          "old": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x1179056d0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x11793a500",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "playerBaselineSha256": "7627f977735e56e029d1d823bea46d2362134bd9f01c3086cca9c1afd7c9096e",
+          "recovery": "RestartRequired",
+          "results": [],
+          "runtimeAcceptance": false,
+          "scope": "PhysicalRemap",
+          "sha256": "cdb40c53484ddd62740ed9c7b40b22fba683c032a055f7e79ac2be3aaef4b3c3",
+          "source": "M12-return-type-is-signature",
+          "state": 9
+        }
+      },
+      {
+        "birth": [
+          1797132192,
+          609629
+        ],
+        "case": "M13-map",
+        "exitSha256": "30b803f300c55a4bd8c0b9c72233c66141f78a0b71ae50181b7153c93f04003d",
+        "imagesSha256": "d3100573e5eacecb5ac3b16ff0f37b383d47a844105e3af92c9420f59b3041a0",
+        "pid": 59364,
+        "rawSha256": "722f982f11e643a29ffdbf468bcf80ae549d35934297f7729dfdcaac9fed2662",
+        "runId": "7f19a6df42574e8b969464f15a88bffd",
+        "semantic": {
+          "active": null,
+          "case": "M13-map",
+          "finding": null,
+          "first": {
+            "code": 13,
+            "origin": 1,
+            "reason": "ShadowMethodNotFound LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)"
+          },
+          "hostBaselineSha256": "49f7da657d5328ec6ffb1670566b619848c7e2191795b12a2362c185147d8e86",
+          "mapped": null,
+          "mode": 13,
+          "mvid": "f282efda-008c-4557-a627-fb4b99f86014",
+          "old": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x117ec56d0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x117efa4e8",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "playerBaselineSha256": "7627f977735e56e029d1d823bea46d2362134bd9f01c3086cca9c1afd7c9096e",
+          "recovery": "RestartRequired",
+          "results": [],
+          "runtimeAcceptance": false,
+          "scope": "PhysicalRemap",
+          "sha256": "1a85aa198fdb90d22b8d3f5900342cd77f2ac661a628f4a128883fc81c5d51d4",
+          "source": "M13-missing-method-rejected",
+          "state": 9
+        }
+      },
+      {
+        "birth": [
+          1797132194,
+          492206
+        ],
+        "case": "M06-baseline",
+        "exitSha256": "b557622d4223256aad11d2694fcf35dbb21cc1de42daa08ac88a843e0d70addd",
+        "imagesSha256": "d3100573e5eacecb5ac3b16ff0f37b383d47a844105e3af92c9420f59b3041a0",
+        "pid": 59382,
+        "rawSha256": "276409b48d52df45e5f8b6843b8b47b8ecbfe77335b090d12f58dde9402e2067",
+        "runId": "22832ce8edee4eb1b48c108c67897c85",
+        "semantic": {
+          "active": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x11a2859a0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 1,
+            "pinned": 0,
+            "ptr": "0x11a2ba5f0",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:147:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)47:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [
+                {
+                  "attrs": 0,
+                  "byref": 0,
+                  "mods": 0,
+                  "pinned": 0,
+                  "type": 8,
+                  "valuetype": 1
+                }
+              ],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "case": "M06-baseline",
+          "finding": null,
+          "first": null,
+          "hostBaselineSha256": "349345fe70e9aa0250ce14cfbf7f13e556469cbf9907e19b36977187d7eb36fc",
+          "mapped": null,
+          "mode": 106,
+          "mvid": "c91ad736-4e4e-483d-95ac-785a1805734d",
+          "old": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x11a2856d0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x11a2ba500",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "playerBaselineSha256": "7627f977735e56e029d1d823bea46d2362134bd9f01c3086cca9c1afd7c9096e",
+          "recovery": "ActiveShadow",
+          "results": [],
+          "runtimeAcceptance": false,
+          "scope": "ActiveDefinitionOnly",
+          "sha256": "349345fe70e9aa0250ce14cfbf7f13e556469cbf9907e19b36977187d7eb36fc",
+          "source": "M06-byref-signature",
+          "state": 6
+        }
+      },
+      {
+        "birth": [
+          1797132196,
+          324558
+        ],
+        "case": "M06-target",
+        "exitSha256": "b896aabe1cb21d147852012eee0435c53c5aa349d1572a6a2b78180c68808101",
+        "imagesSha256": "d3100573e5eacecb5ac3b16ff0f37b383d47a844105e3af92c9420f59b3041a0",
+        "pid": 59402,
+        "rawSha256": "b238042d5b69da3c649985bdef3717111ec693daeea35c179b08d9f4d5b1bae5",
+        "runId": "6e8efce9e9f147f19c8eb2772f03e072",
+        "semantic": {
+          "active": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x117985aa0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 1,
+            "pinned": 0,
+            "ptr": "0x1179ba6f0",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:147:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)66:t8:v0:r1:54:qualified(0,0,1,0,type(8:mscorlib/6:System/5:Int32@0))",
+              "parameters": [
+                {
+                  "attrs": 0,
+                  "byref": 1,
+                  "mods": 0,
+                  "pinned": 0,
+                  "type": 8,
+                  "valuetype": 0
+                }
+              ],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "case": "M06-target",
+          "finding": null,
+          "first": null,
+          "hostBaselineSha256": "349345fe70e9aa0250ce14cfbf7f13e556469cbf9907e19b36977187d7eb36fc",
+          "mapped": null,
+          "mode": 206,
+          "mvid": "9e16f3bf-7935-4b5f-a373-7d811bee5dbf",
+          "old": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x1179857d0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x1179ba600",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "playerBaselineSha256": "7627f977735e56e029d1d823bea46d2362134bd9f01c3086cca9c1afd7c9096e",
+          "recovery": "ActiveShadow",
+          "results": [],
+          "runtimeAcceptance": false,
+          "scope": "ActiveDefinitionOnly",
+          "sha256": "351c9cbf3add98d7d5aff3a6560f779835a05dd0a37e34f3fe8870611d58fce7",
+          "source": "M06-byref-signature",
+          "state": 6
+        }
+      },
+      {
+        "birth": [
+          1797132198,
+          144629
+        ],
+        "case": "M08-baseline",
+        "exitSha256": "ebd0181620d2dfbb05511ba2722097d6f96feea6f7229b6828a78c7392e2dccd",
+        "imagesSha256": "d3100573e5eacecb5ac3b16ff0f37b383d47a844105e3af92c9420f59b3041a0",
+        "pid": 59415,
+        "rawSha256": "93ea7a34fe55c837d8423121ea4d4fcaf17c79b8b92b179c1668ef08df9defdd",
+        "runId": "9813e06bfe6c4ba183b79325af393932",
+        "semantic": {
+          "active": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 1,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x11a1059a0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x11a13a5f0",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "1:0:0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:1:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "case": "M08-baseline",
+          "finding": null,
+          "first": null,
+          "hostBaselineSha256": "b80196d71729c8c17129cefb8b473ef1e6260827b5d8fa8cb5817bc1c353fec0",
+          "mapped": null,
+          "mode": 108,
+          "mvid": "b2e00770-1f30-4837-ba24-5aca854709f2",
+          "old": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x11a1056d0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x11a13a500",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "playerBaselineSha256": "7627f977735e56e029d1d823bea46d2362134bd9f01c3086cca9c1afd7c9096e",
+          "recovery": "ActiveShadow",
+          "results": [],
+          "runtimeAcceptance": false,
+          "scope": "ActiveDefinitionOnly",
+          "sha256": "b80196d71729c8c17129cefb8b473ef1e6260827b5d8fa8cb5817bc1c353fec0",
+          "source": "M08-method-constraint-separate-compatibility",
+          "state": 6
+        }
+      },
+      {
+        "birth": [
+          1797132200,
+          28539
+        ],
+        "case": "M08-target",
+        "exitSha256": "1aa8c81eb3fdd2d97b26a7598e447821fc389e23d55b462d06fc5c03e241c5f4",
+        "imagesSha256": "d3100573e5eacecb5ac3b16ff0f37b383d47a844105e3af92c9420f59b3041a0",
+        "pid": 59433,
+        "rawSha256": "b5da9cb74c6ece4723d7a8652a083b102883cf4d483f7250cd8f7055b8fc1ce8",
+        "runId": "593ba02376b44eb4a36c8098ce17774e",
+        "semantic": {
+          "active": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 1,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x11c405aa0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x11c43a6f0",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "1:4:0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:1:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "case": "M08-target",
+          "finding": null,
+          "first": null,
+          "hostBaselineSha256": "b80196d71729c8c17129cefb8b473ef1e6260827b5d8fa8cb5817bc1c353fec0",
+          "mapped": null,
+          "mode": 208,
+          "mvid": "0787d054-97be-4181-9d2a-81b7b1931b45",
+          "old": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x11c4057d0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x11c43a600",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "playerBaselineSha256": "7627f977735e56e029d1d823bea46d2362134bd9f01c3086cca9c1afd7c9096e",
+          "recovery": "ActiveShadow",
+          "results": [],
+          "runtimeAcceptance": false,
+          "scope": "ActiveDefinitionOnly",
+          "sha256": "3d10d878ad8fc37984203aec16942c5f27b947b6fa6bb722e467bce3022ce6c0",
+          "source": "M08-method-constraint-separate-compatibility",
+          "state": 6
+        }
+      },
+      {
+        "birth": [
+          1797132201,
+          877029
+        ],
+        "case": "M09-baseline",
+        "exitSha256": "883d13d21f3c36d1d8073f47c35f5d83ebe321a1ea07fde11c04b107911e816e",
+        "imagesSha256": "d3100573e5eacecb5ac3b16ff0f37b383d47a844105e3af92c9420f59b3041a0",
+        "pid": 59446,
+        "rawSha256": "90049f2bc9f7615c3dbac89d10a66d1a9243ee098b6c3093cbd23ba4a2462aee",
+        "runId": "e17fd82bbaa64c88bf30d8f8f7e6d626",
+        "semantic": {
+          "active": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x11a8059a0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 1,
+            "pinned": 0,
+            "ptr": "0x11a83a5f0",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:147:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)47:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [
+                {
+                  "attrs": 0,
+                  "byref": 0,
+                  "mods": 0,
+                  "pinned": 0,
+                  "type": 8,
+                  "valuetype": 1
+                }
+              ],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "case": "M09-baseline",
+          "finding": null,
+          "first": null,
+          "hostBaselineSha256": "5238c619cae38411f3985645ee6afe9ea8ed98eeee9041872063e737e098c0fe",
+          "mapped": null,
+          "mode": 109,
+          "mvid": "3c40f8f9-b98f-4d8d-a9d7-97dd2cb476ac",
+          "old": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x11a8056d0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x11a83a500",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "playerBaselineSha256": "7627f977735e56e029d1d823bea46d2362134bd9f01c3086cca9c1afd7c9096e",
+          "recovery": "ActiveShadow",
+          "results": [],
+          "runtimeAcceptance": false,
+          "scope": "ActiveDefinitionOnly",
+          "sha256": "5238c619cae38411f3985645ee6afe9ea8ed98eeee9041872063e737e098c0fe",
+          "source": "M09-parameter-name-not-contract",
+          "state": 6
+        }
+      },
+      {
+        "birth": [
+          1797132203,
+          775285
+        ],
+        "case": "M09-target",
+        "exitSha256": "6eb0f43aac58af298309afe5047cde8f0458ffa35a0f15f053e4ef1d4dca7668",
+        "imagesSha256": "d3100573e5eacecb5ac3b16ff0f37b383d47a844105e3af92c9420f59b3041a0",
+        "pid": 59464,
+        "rawSha256": "562713b106f5a0a134a143c9030825bf0dce139f0f0e44da484337b8269c1bdf",
+        "runId": "4612c92ecc664853a4d3d3a21458c1ee",
+        "semantic": {
+          "active": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x118645aa0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 1,
+            "pinned": 0,
+            "ptr": "0x11867a6f0",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:147:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)47:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [
+                {
+                  "attrs": 0,
+                  "byref": 0,
+                  "mods": 0,
+                  "pinned": 0,
+                  "type": 8,
+                  "valuetype": 1
+                }
+              ],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "case": "M09-target",
+          "finding": null,
+          "first": null,
+          "hostBaselineSha256": "5238c619cae38411f3985645ee6afe9ea8ed98eeee9041872063e737e098c0fe",
+          "mapped": null,
+          "mode": 209,
+          "mvid": "5dd22155-64fa-49d4-b914-ec0772a8e10b",
+          "old": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x1186457d0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x11867a600",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "playerBaselineSha256": "7627f977735e56e029d1d823bea46d2362134bd9f01c3086cca9c1afd7c9096e",
+          "recovery": "ActiveShadow",
+          "results": [],
+          "runtimeAcceptance": false,
+          "scope": "ActiveDefinitionOnly",
+          "sha256": "a6999412390db78165d3b5b15682f455632de7382f3e6bfc35ff19baa3a3cedd",
+          "source": "M09-parameter-name-not-contract",
+          "state": 6
+        }
+      },
+      {
+        "birth": [
+          1797132205,
+          605175
+        ],
+        "case": "M10-baseline",
+        "exitSha256": "78d7b0495a2fdf3a4a75494787e61cab7f1e0aa4197b6aef9a8475241143b752",
+        "imagesSha256": "d3100573e5eacecb5ac3b16ff0f37b383d47a844105e3af92c9420f59b3041a0",
+        "pid": 59477,
+        "rawSha256": "d8b5eff38bba51703ae70d7d7f6baa501f50dddf03988f4120f2cb5a7c170cef",
+        "runId": "9b0afeda1ed1454c94bf443f4a40f7be",
+        "semantic": {
+          "active": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x11c3459a0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 1,
+            "pinned": 0,
+            "ptr": "0x11c37a5f0",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:147:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)47:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [
+                {
+                  "attrs": 0,
+                  "byref": 0,
+                  "mods": 0,
+                  "pinned": 0,
+                  "type": 8,
+                  "valuetype": 1
+                }
+              ],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "case": "M10-baseline",
+          "finding": null,
+          "first": null,
+          "hostBaselineSha256": "b5257bfeb7b7e4efc9fa364683845bd2c4256c62df6f5737e80ddd48303f949b",
+          "mapped": null,
+          "mode": 110,
+          "mvid": "ba718bc1-2fb2-4ace-aa93-33bb0361734d",
+          "old": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x11c3456d0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x11c37a500",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "playerBaselineSha256": "7627f977735e56e029d1d823bea46d2362134bd9f01c3086cca9c1afd7c9096e",
+          "recovery": "ActiveShadow",
+          "results": [],
+          "runtimeAcceptance": false,
+          "scope": "ActiveDefinitionOnly",
+          "sha256": "b5257bfeb7b7e4efc9fa364683845bd2c4256c62df6f5737e80ddd48303f949b",
+          "source": "M10-parameter-attribute-separate-compatibility",
+          "state": 6
+        }
+      },
+      {
+        "birth": [
+          1797132207,
+          439195
+        ],
+        "case": "M10-target",
+        "exitSha256": "2b385d8ea4aa0310f002711440d8d23504e63d1591bb23fdfdbdb21be517e1af",
+        "imagesSha256": "d3100573e5eacecb5ac3b16ff0f37b383d47a844105e3af92c9420f59b3041a0",
+        "pid": 59490,
+        "rawSha256": "b7efa481f99d79ab8f01c31b7389d5a06847bfc93c08e11164f7003e3b252a69",
+        "runId": "b4109f9823de4528aaae21870297ad1e",
+        "semantic": {
+          "active": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x1179c5aa0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 1,
+            "pinned": 0,
+            "ptr": "0x1179fa700",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:147:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)47:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [
+                {
+                  "attrs": 1,
+                  "byref": 0,
+                  "mods": 0,
+                  "pinned": 0,
+                  "type": 8,
+                  "valuetype": 1
+                }
+              ],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "case": "M10-target",
+          "finding": null,
+          "first": null,
+          "hostBaselineSha256": "b5257bfeb7b7e4efc9fa364683845bd2c4256c62df6f5737e80ddd48303f949b",
+          "mapped": null,
+          "mode": 210,
+          "mvid": "1b35ee18-717d-4fa8-b48f-06c09053b080",
+          "old": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x1179c57d0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x1179fa610",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "playerBaselineSha256": "7627f977735e56e029d1d823bea46d2362134bd9f01c3086cca9c1afd7c9096e",
+          "recovery": "ActiveShadow",
+          "results": [],
+          "runtimeAcceptance": false,
+          "scope": "ActiveDefinitionOnly",
+          "sha256": "34b9b997dd5c837256296f6609db4b851afeeb3779fede3e0c6105ceb295f66a",
+          "source": "M10-parameter-attribute-separate-compatibility",
+          "state": 6
+        }
+      },
+      {
+        "birth": [
+          1797132209,
+          329706
+        ],
+        "case": "M11-baseline",
+        "exitSha256": "ed3ff8f41cb555b18eee262ded1134ad7b77a1ebad96964b10075e064e5a3e11",
+        "imagesSha256": "d3100573e5eacecb5ac3b16ff0f37b383d47a844105e3af92c9420f59b3041a0",
+        "pid": 59508,
+        "rawSha256": "fe179477cbc944eb163d776f1a7d5e710266237c7092693b5198be977af78d6d",
+        "runId": "745a12edd6014856b5fefe8e0467c53e",
+        "semantic": {
+          "active": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 1,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x11a8c59a0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 1,
+            "pinned": 0,
+            "ptr": "0x11a8fa638",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "1:0:0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:1:147:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)114:t21:v0:r0:70:t18:v0:r0:57:type(8:mscorlib/26:System.Collections.Generic/6:List`1@1):126:t29:v0:r0:13:t30:v0:r0:!!0",
+              "parameters": [
+                {
+                  "attrs": 0,
+                  "byref": 0,
+                  "mods": 0,
+                  "pinned": 0,
+                  "type": 21,
+                  "valuetype": 0
+                }
+              ],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "case": "M11-baseline",
+          "finding": null,
+          "first": null,
+          "hostBaselineSha256": "30f4f51c1474fbb4c810a62f61cdc7eccf9178f38cd91c231cf56f6e827e43cd",
+          "mapped": null,
+          "mode": 111,
+          "mvid": "e7e31b85-0023-43d8-9ce1-1bce19d43302",
+          "old": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x11a8c56d0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x11a8fa548",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "playerBaselineSha256": "7627f977735e56e029d1d823bea46d2362134bd9f01c3086cca9c1afd7c9096e",
+          "recovery": "ActiveShadow",
+          "results": [],
+          "runtimeAcceptance": false,
+          "scope": "ActiveDefinitionOnly",
+          "sha256": "30f4f51c1474fbb4c810a62f61cdc7eccf9178f38cd91c231cf56f6e827e43cd",
+          "source": "M11-generic-composite-local-numbering",
+          "state": 6
+        }
+      },
+      {
+        "birth": [
+          1797132211,
+          162194
+        ],
+        "case": "M11-target",
+        "exitSha256": "a2d6175451b724f147c8177f4726612647d3dc8da03a35b130416749e39a82b7",
+        "imagesSha256": "d3100573e5eacecb5ac3b16ff0f37b383d47a844105e3af92c9420f59b3041a0",
+        "pid": 59521,
+        "rawSha256": "c41396bfdbf389d6a1022a068760c781ec685a30be3b6e96c829b9e605b1499a",
+        "runId": "f765ad09422a4cfc833e184e4e718c57",
+        "semantic": {
+          "active": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 1,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x118105aa0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 1,
+            "pinned": 0,
+            "ptr": "0x11813a7c8",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "1:0:0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:1:147:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)114:t21:v0:r0:70:t18:v0:r0:57:type(8:mscorlib/26:System.Collections.Generic/6:List`1@1):126:t29:v0:r0:13:t30:v0:r0:!!0",
+              "parameters": [
+                {
+                  "attrs": 0,
+                  "byref": 0,
+                  "mods": 0,
+                  "pinned": 0,
+                  "type": 21,
+                  "valuetype": 0
+                }
+              ],
+              "reason": ""
+            },
+            "slot": 5,
+            "token": 100663299,
+            "valuetype": 1
+          },
+          "case": "M11-target",
+          "finding": null,
+          "first": null,
+          "hostBaselineSha256": "30f4f51c1474fbb4c810a62f61cdc7eccf9178f38cd91c231cf56f6e827e43cd",
+          "mapped": null,
+          "mode": 211,
+          "mvid": "a7bb4c82-25b8-4c77-a4f3-860f32271996",
+          "old": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x1181057d0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x11813a660",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "playerBaselineSha256": "7627f977735e56e029d1d823bea46d2362134bd9f01c3086cca9c1afd7c9096e",
+          "recovery": "ActiveShadow",
+          "results": [],
+          "runtimeAcceptance": false,
+          "scope": "ActiveDefinitionOnly",
+          "sha256": "ec7422a3573f4b24006e0b7fc0b889320711eddf6ae302c66cb80c9b0a0b7d3c",
+          "source": "M11-generic-composite-local-numbering",
+          "state": 6
+        }
+      },
+      {
+        "birth": [
+          1797132213,
+          74682
+        ],
+        "case": "M07-baseline",
+        "exitSha256": "3f78a84e541fd7856ffa5fdb3c435b0e9b55e3c2780bdb95f928afcbbddbab08",
+        "imagesSha256": "d3100573e5eacecb5ac3b16ff0f37b383d47a844105e3af92c9420f59b3041a0",
+        "pid": 59539,
+        "rawSha256": "0739228b95310595298c4f581365819a8def4f3826ab14683c63ff6f4b6dbca2",
+        "runId": "95e0ef5184f74cd8b9a8b7c695443229",
+        "semantic": {
+          "active": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x1198c59a0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 1,
+            "pinned": 0,
+            "ptr": "0x1198fa5f0",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:147:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)47:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [
+                {
+                  "attrs": 0,
+                  "byref": 0,
+                  "mods": 0,
+                  "pinned": 0,
+                  "type": 8,
+                  "valuetype": 1
+                }
+              ],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "case": "M07-baseline",
+          "finding": null,
+          "first": null,
+          "hostBaselineSha256": "cc22de19a80e3dbb28b3aa7a57b549a77fedf50b6995bafca09dccd1a1155691",
+          "mapped": null,
+          "mode": 107,
+          "mvid": "f39e0753-2a65-4f48-b6cf-e3ad8c4cc339",
+          "old": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x1198c56d0",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x1198fa500",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "playerBaselineSha256": "7627f977735e56e029d1d823bea46d2362134bd9f01c3086cca9c1afd7c9096e",
+          "recovery": "ActiveShadow",
+          "results": [],
+          "runtimeAcceptance": false,
+          "scope": "ActiveDefinitionOnly",
+          "sha256": "cc22de19a80e3dbb28b3aa7a57b549a77fedf50b6995bafca09dccd1a1155691",
+          "source": "M07-required-modifier-identity",
+          "state": 6
+        }
+      },
+      {
+        "birth": [
+          1797132214,
+          897582
+        ],
+        "case": "M07-target",
+        "exitSha256": "88f245b8ebfa95b313cec0951ed4f35f47260aa83637871a6e208ebb5d2faa3c",
+        "imagesSha256": "d3100573e5eacecb5ac3b16ff0f37b383d47a844105e3af92c9420f59b3041a0",
+        "pid": 59552,
+        "rawSha256": "fda545f9eff0e262120e9a8702b815969db4acbfa345cce29c5b57300e54eabf",
+        "runId": "6151535d6a0b43d390de664865c7d639",
+        "semantic": {
+          "active": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x1180c5c20",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 1,
+            "pinned": 0,
+            "ptr": "0x1180fa700",
+            "returnType": 8,
+            "shape": {
+              "code": 13,
+              "generic": "0",
+              "key": "",
+              "parameters": [
+                {
+                  "attrs": 0,
+                  "byref": 0,
+                  "mods": 1,
+                  "pinned": 0,
+                  "type": 8,
+                  "valuetype": 1
+                }
+              ],
+              "reason": "ShadowMethodSignatureUnsupported CustomModifierOrPinned"
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "case": "M07-target",
+          "finding": null,
+          "first": null,
+          "hostBaselineSha256": "cc22de19a80e3dbb28b3aa7a57b549a77fedf50b6995bafca09dccd1a1155691",
+          "mapped": null,
+          "mode": 207,
+          "mvid": "ab3d8f5b-bd12-44f7-b56e-cc73e6718e78",
+          "old": {
+            "attrs": 0,
+            "byref": 0,
+            "flags": 454,
+            "iflags": 0,
+            "isGeneric": 0,
+            "isInflated": 0,
+            "mods": 0,
+            "name": "Keep",
+            "owner": "0x1180c5950",
+            "ownerKey": "type(11:r03contract/3:R03/4:Node@0)",
+            "params": 0,
+            "pinned": 0,
+            "ptr": "0x1180fa610",
+            "returnType": 8,
+            "shape": {
+              "code": 0,
+              "generic": "0",
+              "key": "LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:047:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)",
+              "parameters": [],
+              "reason": ""
+            },
+            "slot": 4,
+            "token": 100663298,
+            "valuetype": 1
+          },
+          "playerBaselineSha256": "7627f977735e56e029d1d823bea46d2362134bd9f01c3086cca9c1afd7c9096e",
+          "recovery": "ActiveShadow",
+          "results": [],
+          "runtimeAcceptance": false,
+          "scope": "ActiveDefinitionOnly",
+          "sha256": "dba2ebe5432596d7be189485abcc9196dcc004e3ea7a4bd84f6dd6c906d7912b",
+          "source": "M07-required-modifier-identity",
+          "state": 6
+        }
+      }
+    ],
+    "package": {
+      "appFiles": 22,
+      "libraries": 47,
+      "mappedMembers": 4,
+      "objects": 283,
+      "packageSha256": "b881cf36dc76e3311dbf03ee9e11e254c0ab42f2d48efba86274fa3d526cff89",
+      "retained": [
+        "Contents/Resources/DefaultPreferences.plist"
+      ],
+      "tracedMembers": 288,
+      "unsignedSha256": "30b402cb359b51377427424c9e915b8b12e6be114a97131a6129306ee01cedd8"
+    },
+    "pins": {
+      "build": "089f47e3-a81c-46b1-9baf-d73becadb6ad",
+      "index": "4f80ead5bf7fb70b3646dc77b058a54a16826ff226183b77e878272685914715",
+      "matrix": "34d0dfd7ccffdce2f2171c7c4fea9bc917bd5492b5ec5387563949612abad8fe",
+      "package": "b881cf36dc76e3311dbf03ee9e11e254c0ab42f2d48efba86274fa3d526cff89",
+      "pids": [
+        59184,
+        59276,
+        59289,
+        59306,
+        59320,
+        59333,
+        59351,
+        59364,
+        59382,
+        59402,
+        59415,
+        59433,
+        59446,
+        59464,
+        59477,
+        59490,
+        59508,
+        59521,
+        59539,
+        59552
+      ],
+      "run": "6d623c31-4f45-4e74-9b7a-7de41e5a0b94",
+      "supervised": "a4211789377d9491a1410027bd6022adfbc8562cf82f3529c3466b1b4cef3734"
+    },
+    "signedSha256": {
+      "Contents/Frameworks/GameAssembly.dylib": "9b0ff514a5ec0172a7c828654543ed3527af252c03c7ccc72c9cce4a4e794022",
+      "Contents/Frameworks/UnityPlayer.dylib": "417339d1c2d2b7bff00e30ac0f7cf0f25ed8918e1511c2340ca756090bb92c5f",
+      "Contents/MacOS/R03Isolated": "3aa61e6a32bb1be715ee96b1d74c3e3a6c06901c818136c9f2c636d3c9e3bde2"
+    }
+  },
+  "result": "Reconciled",
+  "runtimeAcceptance": false,
+  "sampledMappings": 60
+}
