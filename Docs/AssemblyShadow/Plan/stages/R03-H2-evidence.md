@@ -520,3 +520,54 @@ The LV02 comparator's stdout SHA-256 remains `b120d8871404f45086dde1d6e7aaedb7c7
 GM-IR-01 remains open pending an independent verdict. After source review, PI must address any material return and prepare a distinct candidate for a fresh installation, direct M controls, nested cache orders, real image/owner and parameter handling, ordinary Assembly.Load ON and separate OFF. Preserve the original failure, LV02, G and all prior protected records. No data was retired. The last Mac sample left 783,036,416 pool bytes. Apply the [previous deficits](#remaining-work-and-storage) and [replan](../STORAGE_POLICY.md) under the workspace lock before any new build. This handoff grants no Local execution.
 
 IR-R03-01 and IR-R03-02 remain open. Build and runtime acceptance remain false. H2 is pending, M08A closed and X02 deferred. The 5+1 gates and D5B/P01 BindingBlocked, adapter Unavailable and CLOSED_NO_LOCAL_EXECUTION remain unchanged.
+
+## LV03 generic method cache order
+
+**13 December 2026 · PI disposition.** Accepted the [R02 independent verdict](../../History/M07R/R03/M07_GENERIC_MODIFIER_R02_INDEPENDENT_REVIEW/INDEPENDENT_REVIEW.md) `PassGenericModifierIdentitySourceOnly`. GM-IR-01 is `ClosedAtSourceContract`. The review publication `4c41c29515cfd1ea08e768365fd27de93fd489c9` has tree `a8ffb0409c1d424761a9e17732df4eb4ef2f02d9`. PI reran its wrapper with the actual historical and current sibling Git objects. Output matched `wrapper.stdout` byte for byte, SHA-256 `80836ccf68d92585046c25d9a5920448ed5a45c367b8d4e77a27ad4bba18c7d5`. The independent reduced host saw 3,024 refusals and 3,024 preserved cases. Its signed-width sweep had no accepted numerical mismatch in 16,581 inputs. Four-byte inputs were sampled. No further production change was required by this review.
+
+### Candidate and scope
+
+P `cff60f7962a96d8561b3bf11a8e778619e67c769`, tree `c88e17a2d64274c7b9353589120e023486f27d40`, is the direct child of R02. Only demo tooling, diagnostics and tests changed. The [LV03 instructions](../../Handoff/WEB_TO_LOCAL.md) identify H as the documentation-only child of P. HybridCLR N3 `44dac41db5a110623f9cac7754eb2d3969628023`, Unity U `948c0e3b4f8891481301770115e8ba4945eea6de` and IL2CPP V3 `ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe` retain their reviewed trees. Compare the exact eight native deltas from B. B retains the original managed payload and Bee plan. The staged source, binding, actual dependency sets, signed bundle and process observations are distinct evidence. Original compiler reads, fresh installation and continuous lifetime mapping remain unproven.
+
+Each new R03Contract DLL supplies a virtual Keep and a private static Seed. Reversing MethodDef order changes the first input for the shared generic class and argument tuple. The five shape pairs vary array size, signed lower bound, absence of a size in both directions and exact equality. Both modifier kinds are exercised. The probe records the interning result and production logical keys for each real definition. A refusal is local to key construction. These cases do not attempt to adapt or call a changed signature. Eight plain Keep definitions should refuse unproven shapes, twelve should retain their exact keys. All twenty decorated Seed definitions should refuse. Any earlier cache entry that changes this observation must be reported. The original twenty controls and previous receipts retain their own interpretation.
+
+### Capacity and selection
+
+[LV02 closeout](../../History/M07R/R03/native-m-4bdfa804a5ca/close.json) left 783,036,416 bytes in the 16 GiB pool. Fresh generation through methods still lacked 7,270,027,264 pool bytes and 2,480,988,160 free-volume bytes. The standalone build measured 396,771,328 bytes of growth at LV02, including the private SDK and unretired outputs. Round to 384 MiB plus 256 MiB margin for one comparable build. The separate 6 GiB free-volume peak remains. Measure before each compiler batch and link with 256 MiB reserve and before packaging with 192 MiB. Require 64 GiB initial free and at least 50 GiB remaining at peak. No removal credit.
+
+A 1,024/512 MiB Player plan may still fail immediately after build. Retire only verified new task intermediates after the full build audit and writer settlement, never protected evidence. Recheck the same signed control, all 285 retained depfiles and actual capacity before scheduling the Player batch. Recheck before every case. Record actual growth, failures and residual deficits. A partial or blocked result stays separate. The scope excludes the ordinary ON and OFF matrices and a new Editor generation.
+
+### Checks at P
+
+From `Tools/AssemblyShadow/R03IR` with the four pinned sibling repositories and original fixture objects available, PI ran the following.
+
+~~~bash
+tests="test_modifier_cache test_method_contracts test_cumulative_player test_admission_inventory test_layout_controls test_layout_player test_role_package test_role_replay test_dispatch_matrix test_dispatch_generic test_dispatch_delegate test_dispatch_stack test_retained_handles test_reconcile_graph test_focused_player test_publication_boundary test_supervised_build test_bee_events test_release_trial test_resource_signing test_build_capture test_modifier_limits test_modifier_sources test_modifier_space test_modifier_ordinary test_modifier_validation test_modifier_native test_modifier_native_chain test_modifier_capacity_return test_modifier_native_return test_modifier_generic test_generic_methods test_generic_native test_generic_fixtures test_generic_sources test_generic_space test_generic_probe"
+python3 -B -m unittest $tests
+python3 -B -O -m unittest $tests
+ASAN_OPTIONS=detect_leaks=0 R03_SANITIZERS=1 python3 -B -m unittest test_modifier_cache test_modifier_limits test_modifier_generic test_generic_probe
+set -euo pipefail
+(cd ../Maintenance && python3 -B -m unittest test_space_policy)
+python3 -B - <<'PY'
+import unittest, test_release_player as obs
+suite = unittest.defaultTestLoader.loadTestsFromTestCase(obs.ObserverTests)
+tests = [t for t in suite if t.id().split('.')[-1] not in {'test_open_handle_blocks_settlement', 'test_fixture'}]
+if len(tests) != 12 or not unittest.TextTestRunner().run(unittest.TestSuite(tests)).wasSuccessful():
+    raise SystemExit(1)
+PY
+for script in modifier_native_return admission_inventory; do for opt in '' '-O'; do python3 -B $opt "$script.py" | sha256sum; done; done
+~~~
+
+Both Python modes passed 302/302. ASan and UBSan passed 20/20 with leak checks disabled. The storage policy passed 4/4 and portable observer subset 12/12. The two live observer tests remain Mac work. The historical LV02 comparator and admission stdout hashes matched under both Python modes (`b120d8871404f45086dde1d6e7aaedb7c711ac84dc91868bb605bfdfbd5b5d4e` and `e21d950443f4c34a8ffc888f051c4cd8ac6e5ff539e95fd30fc6ec24e3354dd6`). The new probe compiled against real IL2CPP type definitions with reduced VM providers. The DLL, synthetic build and 40-process simulations exercise observations and replay logic only. The tests reject old headers, changed depfiles, incorrect owners, aliased method identities, altered bounds, false acceptance and cross-profile use. A completed direct M07 counterexample remains ReturnRequired and still closes the storage observation.
+
+To reproduce the independent run from the demo root with a full or sparse checkout, use a new temporary directory.
+
+~~~bash
+set -euo pipefail
+review=$(mktemp -d)
+git archive 4c41c29515cfd1ea08e768365fd27de93fd489c9:Docs/AssemblyShadow/History/M07R/R03/M07_GENERIC_MODIFIER_R02_INDEPENDENT_REVIEW | tar x -C "$review"
+python3 -B "$review/reproduce.py" "$PWD/../hybridclr" "$PWD/../il2cpp_plus" > "$review/actual"
+cmp "$review/actual" "$review/wrapper.stdout"
+~~~
+
+No Mac build or Player execution by PI. IR-R03-01 and IR-R03-02 remain open. Build and runtime acceptance remain false. H2 pending, M08A closed, X02 deferred. Preserve the 5+1 human gates and D5B/P01 BindingBlocked, adapter Unavailable and CLOSED_NO_LOCAL_EXECUTION.

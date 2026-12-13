@@ -1,8 +1,8 @@
 # Assembly Shadow progress
 
-**[GM-IR-01 ready for source re-review](../Handoff/WEB_TO_LOCAL.md)** · [Independent Review](../History/M07R/R03/M07_GENERIC_MODIFIER_R01_INDEPENDENT_REVIEW/INDEPENDENT_REVIEW.md) confirmed the LV02 direct result and returned a mixed generic-array mismatch. PI reproduced a false size-5 to size-6 match using the production definition search on a source host. [The correction](stages/R03-H2-evidence.md#generic-array-shape-correction) refuses keys when either generic cache loses a signature field. All 6,048 mixed cases passed. This source finding awaits independent closure. No Mac result covers the correction.
+**[LV03 ready for Mac validation](../Handoff/WEB_TO_LOCAL.md)** · [R02](../History/M07R/R03/M07_GENERIC_MODIFIER_R02_INDEPENDENT_REVIEW/INDEPENDENT_REVIEW.md) closed GM-IR-01 at source scope. PI reproduced the independent results using the sibling Git objects. The [LV03 candidate](stages/R03-H2-evidence.md#lv03-generic-method-cache-order) combines 20 direct M controls with 20 nested generic signatures in both cache orders. No N3/V3 live result yet.
 
-**12 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
+**13 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
 **[Resource campaign](stages/R03-H2-evidence.md#production-resource-generation-and-replay)** · 755 Editor tests passed. LV completed integration and 36 Player runs, including six expected negative exits. R00 timing is observational. IR reconciled the derived packages, settings restoration, integration and all 36 Player receipts. IR replayed both P4/P5 packages. The second confirmed unchanged recovery across each canary call. Graph and class inventory checks have documented limits.
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · Independent Review checks the corrected MethodDef reader and definition search. The review includes array sizes, signed lower bounds and two physical image identities. No Mac assignment.
+**Next** · LV measures capacity under the lock and audits one new Release ON native package built on the retained B generation. Player admission requires a separate passing measurement.
 
 ## What blocks H2
 
@@ -25,8 +25,8 @@
 
 ## Next checkpoints
 
-1. **IR** reassesses GM-IR-01 on the new commits. The [direct M07 result](../Handoff/LOCAL_VALIDATION.md) retains its original scope. Preserve the original failure and G controls.
-2. **PI** addresses the review, then prepares new native and managed controls under the [storage policy](STORAGE_POLICY.md). The last sample leaves 783,036,416 pool bytes. Installation, ordinary ON loads and separate OFF are outstanding. Variant calls, build roles and RC5 remain open.
+1. **LV** runs LV03 if admitted and returns the audited build, actual process results and two matching replays, or the first blocker. Preserve the [LV02 result](../Handoff/LOCAL_VALIDATION.md), the original failure and G controls.
+2. **PI** reconciles the observed cases and storage. The last sample left 783,036,416 pool bytes. Fresh installation, ordinary ON loads and separate OFF remain outstanding under the [storage policy](STORAGE_POLICY.md). Variant calls, build roles and RC5 remain open.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
 ## Evidence so far

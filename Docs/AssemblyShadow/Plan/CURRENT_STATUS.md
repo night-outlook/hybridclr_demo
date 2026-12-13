@@ -1,6 +1,6 @@
-# M07R / R03 · Generic array shape correction awaiting independent re-review · 2026-12-12
+# M07R / R03 · GM-IR-01 closed at source, LV03 awaiting Mac validation · 2026-12-13
 
-**[GM-IR-01 ready for source re-review](../Handoff/WEB_TO_LOCAL.md)** · [Independent Review](../History/M07R/R03/M07_GENERIC_MODIFIER_R01_INDEPENDENT_REVIEW/INDEPENDENT_REVIEW.md) confirmed the LV02 direct result and returned a mixed generic-array mismatch. PI reproduced a false size-5 to size-6 match using the production definition search on a source host. [The correction](stages/R03-H2-evidence.md#generic-array-shape-correction) refuses keys when either generic cache loses a signature field. All 6,048 mixed cases passed. This source finding awaits independent closure. No Mac result covers the correction.
+**[LV03 ready for Mac validation](../Handoff/WEB_TO_LOCAL.md)** · [R02](../History/M07R/R03/M07_GENERIC_MODIFIER_R02_INDEPENDENT_REVIEW/INDEPENDENT_REVIEW.md) closed GM-IR-01 at source scope. PI reproduced the independent results using the sibling Git objects. The [LV03 candidate](stages/R03-H2-evidence.md#lv03-generic-method-cache-order) combines 20 direct M controls with 20 nested generic signatures in both cache orders. No N3/V3 live result yet.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 
