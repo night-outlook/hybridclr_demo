@@ -6,7 +6,7 @@ import subprocess
 import sys
 import uuid
 
-from release_player import (POOL, HERE, file, sha, read, save, sync, supervised, binding,
+from release_player import (POOL, HERE, file, sha, read, save, sync, supervised, binding as stream_binding,
                             closed_outputs, launch, require)
 from batch_contract import verify_raw
 from focused_tail import project_tail
@@ -19,10 +19,20 @@ INVENTORY = 'bcb4fba174fdcf1368a66357d1220b83e8bcc7ba0825431be704bafd4b57071b'
 LAYOUT = 'candidate-layout'
 CUMULATIVE = 'candidate-cumulative'
 METHODS = 'candidate-methods'
+LOADS = 'modifier-loads'
+DISABLED = 'modifier-off'
+CORRECTED = {METHODS: METHODS, LOADS: METHODS, DISABLED: 'candidate-off'}
 ROLES = {'candidate-release': 10, 'candidate-debug': 3, 'candidate-off': 1}
 
 
 def cases(role, controls=False):
+    if role in (LOADS, DISABLED):
+        import modifier_ordinary
+        require(not controls, 'Wrong ordinary control selection')
+        source = 'candidate-release' if role == LOADS else 'candidate-off'
+        baseline, = [r for r in cases(source) if r.get('noPatch')]
+        loads = [dict(baseline, id=label, ordinary=True) for label in modifier_ordinary.CASES]
+        return loads if role == LOADS else [baseline, *loads]
     if role == CUMULATIVE:
         import cumulative_player
         require(not controls, 'No producer on cumulative controls')
@@ -67,6 +77,10 @@ def request_for(case, fixtures, control=None, layout_folder=None):
         path = file(fixtures/name)
         require(sha(path) == row['sha256'], 'Fixture changed')
         dlls.append(dict(name=row['assembly'], path=str(path), sha256=row['sha256']))
+    if case.get('ordinary'):
+        import modifier_ordinary
+        require(not dlls and case['noPatch'] and layout_folder is not None, 'Wrong ordinary inputs')
+        dlls = [modifier_ordinary.target(layout_folder, case['id'])]
     if case.get('cumulative'):
         import cumulative_player
         require(layout_folder is not None and case['dlls'] == ['baseline/A.dll', 'baseline/B.dll'],
@@ -109,7 +123,7 @@ def tail_mode(case):
     return None
 
 
-def observe(root, case, control, digest):
+def observe(root, case, control, digest, *, binding=None):
     root.mkdir(mode=0o700)
     verdict = dict(result='Incomplete', case=case['id'], role=case['role'], runtimeAcceptance=False)
     try:
@@ -122,10 +136,10 @@ def observe(root, case, control, digest):
             role = handles.ROLE
         if case.get('dispatch'):
             role = dispatch.ROLE
-        if case.get('methods'):
+        if case.get('methods') or (case.get('ordinary') and case['role'] == 'candidate-release'):
             role = METHODS
         verdict.update(profile=role, nativeTail=mode)
-        before = supervised(control, digest, role)
+        before = supervised(control, digest, role, binding=binding)
         seal = control/'supervised.json'
         trial = Path(read(seal)['trial'])
         require(trial.parent == POOL and sha(file(trial/'trial.json')) == before['trial'], 'Wrong trial')
@@ -145,17 +159,20 @@ def observe(root, case, control, digest):
             pins.update({d['path']: d['sha256'] for d in request['dlls']})
             pins.update({str(seal): digest, str(req): sha(req)})
             streams = {p: stack.enter_context(file(p).open('rb')) for p in pins}
-            held = {p: binding(f) for p, f in streams.items()}
+            held = {p: stream_binding(f) for p, f in streams.items()}
             require(read(req) == request and all(held[p]['sha256'] == h for p,h in pins.items()),
                     'Unbound launch input')
             save(root/'inputs.json', held)
             require({p.name for p in root.iterdir()} == {'inputs.json','request.json'}, 'Stale case')
             exit_record = launch(root, argv, {str(p): held[str(p)] for p in images})
-            require(held == {p: binding(f) for p, f in streams.items()}, 'Changed launch input')
+            require(held == {p: stream_binding(f) for p, f in streams.items()}, 'Changed launch input')
         hashes = closed_outputs(root)
         require(hashes[req.name] == pins[str(req)] and file(log).stat().st_size, 'Request or log mismatch')
         data = read(raw)
-        if case.get('methods'):
+        if case.get('ordinary'):
+            import modifier_ordinary
+            result = modifier_ordinary.verify(request, data, case, hashes[req.name], exit_record['pid'])
+        elif case.get('methods'):
             import method_contracts
             result = method_contracts.observe(request, data, hashes[req.name], exit_record['pid'], file(log).read_bytes())
         elif case.get('cumulative'):
@@ -175,7 +192,7 @@ def observe(root, case, control, digest):
             if mode:
                 data = project_tail(data, case, exit_record['pid'])
             result = verify_raw(request, data, case, hashes[req.name], exit_record['pid'])
-        require(supervised(control, digest, role) == before and closed_outputs(root) == hashes,
+        require(supervised(control, digest, role, binding=binding) == before and closed_outputs(root) == hashes,
                 'Changed package or output')
         verdict.update(result='Observed', pid=exit_record['pid'], hashes=hashes, semantic=result,
                        receipt=digest, runId=request['runId'])
@@ -188,17 +205,23 @@ def observe(root, case, control, digest):
     return verdict
 
 
-def run(root, control, digest, role, controls=False):
+def run(root, control, digest, role, controls=False, *, binding=None):
     require(root.parent == POOL and root.resolve() == root and not root.exists() and
             sys.platform == 'darwin', 'New Darwin task required')
     rows = cases(role, controls)
-    if role in (LAYOUT, CUMULATIVE, METHODS):
+    if binding is not None or role in (LOADS, DISABLED):
+        require(binding is not None and CORRECTED.get(role) == binding.role, 'Wrong modifier matrix')
+    if role in (LOADS, DISABLED):
+        import modifier_ordinary
+        stage = modifier_ordinary.target
+    elif role in (LAYOUT, CUMULATIVE, METHODS):
         import layout_controls as layout
         import role_sources
         if role == METHODS:
             import method_contracts
-            package = supervised(control, digest, role)
-            require(read(control/'supervised.json')['trial'] == str(POOL/role_sources.TRIAL) and
+            package = supervised(control, digest, role, binding=binding)
+            require(read(control/'supervised.json')['trial'] == (
+                    str(POOL/role_sources.TRIAL) if binding is None else binding.trial) and
                     len(package['files']) == 22, 'Wrong method package generation')
             for case in rows:
                 method_contracts.fixture(case['id'])
@@ -213,17 +236,19 @@ def run(root, control, digest, role, controls=False):
                 for case in rows:
                     layout.pair(case['id'])
                 stage = layout.target
-        role_sources.generation()
+        if binding is None:
+            role_sources.generation()
     root.mkdir(mode=0o700)
     sync(root.parent)
-    if role in (LAYOUT, CUMULATIVE, METHODS):
+    if role in (LAYOUT, CUMULATIVE, METHODS, LOADS, DISABLED):
         for case in rows:
-            stage(root/'fixtures', case['id'], create=True)
+            if role != DISABLED or case.get('ordinary'):
+                stage(root/'fixtures', case['id'], create=True)
     outcomes = []
     for case in rows:
         subprocess.run([sys.executable, '-B', str(HERE.parent/'Maintenance/space_policy.py'), 'plan',
                         str(POOL), '--peak-mib', '1024', '--growth-mib', '512'], check=True, stdout=sys.stderr)
-        result = observe(root/case['id'], case, control, digest)
+        result = observe(root/case['id'], case, control, digest, binding=binding)
         require(all(result['pid'] != row['pid'] and result['runId'] != row['runId'] for row in outcomes),
                 'Non-distinct process or run')
         outcomes.append(result)

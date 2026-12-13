@@ -203,7 +203,8 @@ def _sign(root, project, old, app, graph, record, index, image, linked, signs, p
 
 def verify(root, project, graph, record, index, sources):
     """Reconcile the sealed link through the three live-image file identities. No subprocess."""
-    old = Path(record['trial'])/'builds/candidate-release/R03Isolated.app'
+    old = Path(record['trial'])/'builds'/('candidate-off' if record.get('role') == 'candidate-off'
+                                         else 'candidate-release')/'R03Isolated.app'
     app = root/old.name
     files = build.inventory(app)
     original = build.inventory(old)

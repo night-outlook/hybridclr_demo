@@ -30,18 +30,29 @@ class Generation:
     deps: dict
     inputs: dict
     journal: str
+    binding: object = None
 
 
 def generation():
-    root = build.POOL/TRIAL
-    digest, payload = build.PINS[PROFILE]
+    return load(build.POOL/TRIAL, build.PINS[PROFILE][0], PROFILE, GENERATION)
+
+
+def load(root, digest, role, repositories):
+    original = role == PROFILE
+    if original:
+        require(root == build.POOL/TRIAL and digest == build.PINS[PROFILE][0] and repositories == GENERATION,
+                'Historical trial changed')
+    else:
+        require(role in ('candidate-methods', 'candidate-off'), 'Unknown corrected role')
+    editor = 'candidate-off' if role == 'candidate-off' else 'candidate-release'
     report = read(root/'trial.json')
     require(sha(root/'trial.json') == digest and
-            (sha(file(root/'prepared.json')), sha(file(root/'focused.cpp'))) == build.TAIL_INPUTS[PROFILE] and
+            (not original or (sha(file(root/'prepared.json')), sha(file(root/'focused.cpp'))) ==
+             build.TAIL_INPUTS[PROFILE]) and
             report['collector'] == 'CapturedForAnalysis' and report['storage']['state'] == 'Passed' and
-            report['role'] == 'candidate-release', 'Original focused generation changed')
+            report['role'] == editor, 'Generation role or capture changed')
     result = build.recheck(root)
-    require(result['trialSha256'] == digest and result['repositories'] == GENERATION and
+    require(result['trialSha256'] == digest and result['repositories'] == repositories and
             result['originalCollector'] == 'CapturedForAnalysis' and result['appFiles'] == 22 and
             all(result['counts'][k] == COUNTS[k] for k in ('compile', 'pch', 'link')),
             'Original generation or role differs')
@@ -60,12 +71,14 @@ def generation():
     actions = {r['index']: r for r in rows}
     require(len(rows) == len(actions) == 286 and deps['timing'] == 'post-build', 'Original Bee coverage drift')
     graph_path = file(coverage['graph'])
-    require(sha(graph_path) == coverage['graphSha256'] == DAG, 'Wrong original graph')
+    require(sha(graph_path) == coverage['graphSha256'] and
+            (not original or coverage['graphSha256'] == DAG), 'Wrong generation graph')
     graph = read(graph_path)
-    require(sha(file(graph['PayloadsFile'])) == payload and sha(file(build.TRACE)) == build.TRACE_SHA,
+    payload = sha(file(graph['PayloadsFile']))
+    require((not original or payload == build.PINS[PROFILE][1]) and sha(file(build.TRACE)) == build.TRACE_SHA,
             'Original graph payload or retained linker trace changed')
-    project = root/'projects/candidate-release'
-    old = root/'builds/candidate-release'
+    project = root/'projects'/editor
+    old = root/'builds'/editor
     receipt = read(old/'build-receipt.json')
     build.verify(old/'R03Isolated.app')
     links = project/'Library/Bee/artifacts/MacStandalonePlayerBuildProgram/ManagedStripped'
@@ -73,7 +86,11 @@ def generation():
     require(dlls and all(sha(file(links/k)) == v['sha256'] for k, v in dlls.items()), 'Stripped DLL drift')
     inputs = build.snapshot([graph_path, graph['PayloadsFile'], old/'build-receipt.json', build.TRACE,
                              root/'trial.json', root/'prepared.json', build.CODESIGN, *[links/p for p in dlls]])
-    return Generation(project, graph, actions, deps['files'], inputs, tip)
+    generation = Generation(project, graph, actions, deps['files'], inputs, tip)
+    if not original:
+        from modifier_binding import bind
+        generation.binding = bind(generation, role, digest, repositories, graph_path, payload, journal)
+    return generation
 
 
 def derive(root, project, role, node, args, deps):
@@ -120,10 +137,16 @@ def compile_plan(root, role, generation, index, sources):
     """Join each original compiler node to exactly one supervised invocation."""
     project, nodes = generation.project, generation.graph['Nodes']
     compiler = build.compiler
-    declared = read(root/'derivation.json')
+    binding = generation.binding
+    if binding is not None:
+        require(binding.role == role, 'Modifier compiler role mismatch')
+    nodes_to_derive = build.DERIVED_NODES.get(role, set())
+    require(nodes_to_derive or (binding is not None and role == 'candidate-off'
+            and not (root/'derivation.json').exists()), 'Missing or unexpected derivation')
+    declared = read(root/'derivation.json') if nodes_to_derive else {}
     actions = index['actions']
     exact(index['counts'], COUNTS, 'Action counts')
-    require(index['repositories'] == GENERATION and
+    require(index['repositories'] == (GENERATION if binding is None else binding.repositories) and
             Counter(row['kind'] for row in actions.values()) == COUNTS, 'Action coverage')
     plan = {i: build.bee_events.KINDS[n['Annotation'].split()[0]] for i, n in enumerate(nodes)
             if n['Annotation'].split()[0] in build.bee_events.KINDS}
@@ -150,9 +173,13 @@ def compile_plan(root, role, generation, index, sources):
                 sha(file(original)) == historical['outputSha256'], 'Original action output changed at '+key)
         deps = build.dependencies(project, dep)
         original_inputs.update(deps)
-        if i in build.DERIVED_NODES[role]:
+        if i in nodes_to_derive:
             argv, deps, derivations[key] = derive(root, project, role, i, argv, deps)
             extra.update(p for p in deps if p.parent == root)
+            if role == 'candidate-methods':
+                # The installed key header can be used only by the derived probe.
+                from method_contracts import header
+                extra.add(header(project))
         argv[argv.index('-o')+1] = str(out)
         pch = {}
         if '-include-pch' in argv:
@@ -173,7 +200,7 @@ def compile_plan(root, role, generation, index, sources):
         require(str(rel) not in artifacts and set(outputs) == {str(out), str(out.with_suffix('.d'))},
                 'Wrong supervised output path')
         artifacts[str(rel)] = outputs[str(out)]['sha256']
-    require(set(derivations) == set(map(str, build.DERIVED_NODES[role])) and derivations == declared,
+    require(set(derivations) == set(map(str, nodes_to_derive)) and derivations == declared,
             'Wrong diagnostic replacements')
     paths = set(map(str, original_inputs))
     require(all(p in generation.deps and generation.deps[p] ==
@@ -189,5 +216,10 @@ def compile_plan(root, role, generation, index, sources):
     require(set(sources) == paths | set(map(str, extra)) | tools, 'Wrong native input inventory')
     # Only the sealed output records survive for retired derived objects.
     exact(build.snapshot(sources), sources, 'Compiler input identity has changed')
+    if binding is not None:
+        from modifier_sources import verify_supervised
+        verify_supervised(project, root, binding.sourceActions)
+        require(build.fingerprint({k: sources[k] for k in paths | tools}) == binding.shared,
+                'Unmatched pre-build inputs')
     return dict(compilers=len(artifacts), originalInputs=len(paths), derived={k: build.fingerprint(v)
                 for k, v in derivations.items()}, sharedInputsSha256=build.fingerprint({k:sources[k] for k in paths | tools}))

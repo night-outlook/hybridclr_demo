@@ -175,7 +175,7 @@ CONTROLS = {
 }
 
 
-def supervised(root, digest, role):
+def supervised(root, digest, role, *, binding=None):
     from supervised_build import inventory, verify, verify_index, DERIVED_NODES, PINS
     from publication_boundary import FIRST_PACKAGE, SECOND_PACKAGE
     require(root.parent == POOL and root.resolve(strict=True) == root, 'Foreign control')
@@ -185,7 +185,9 @@ def supervised(root, digest, role):
     require(record['role'] == role and role in PINS and record['buildAccepted'] is False and
             record['runtimeAcceptance'] is False, 'Wrong terminal control')
     generation = read(root/'generation.json')
-    require(record['trialSha256'] == PINS[role][0] and
+    if binding is not None:
+        binding.require_trial(Path(record['trial']), record['trialSha256'], role)
+    require(record['trialSha256'] == (PINS[role][0] if binding is None else binding.digest) and
             all(generation[k] == record[k] for k in ('role', 'trial', 'trialSha256')), 'Generation drift')
     app = root/'R03Isolated.app'
     require(inventory(app) == record['files'] and
@@ -194,7 +196,7 @@ def supervised(root, digest, role):
             == record['records'], 'Control evidence drift')
     legacy_boundary = role == 'candidate-boundary' and digest in (FIRST_PACKAGE, SECOND_PACKAGE)
     indexed = 'action-index.json' in record['records']
-    require(indexed or role not in DERIVED_NODES or legacy_boundary, 'Missing supervised action index')
+    require(indexed or (binding is None and (role not in DERIVED_NODES or legacy_boundary)), 'Missing supervised action index')
     if indexed:
         verify_index(root, record)
     verify(app)

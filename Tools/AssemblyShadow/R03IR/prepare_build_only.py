@@ -37,7 +37,7 @@ def stage_editor_version(demo, project):
     (project / relative).write_bytes(data)
 
 
-def stage(snapshot, root, name, *, variants=False, focused=False):
+def stage(snapshot, root, name, *, variants=False, focused=False, modifier=False):
     require(name in ROLES, 'Unknown terminal build role')
     require(not variants or name == 'candidate-release', 'Variants require Release ON')
     require(not focused or (not variants and name != 'candidate-off'), 'Focused tail requires ordinary ON')
@@ -65,6 +65,11 @@ def stage(snapshot, root, name, *, variants=False, focused=False):
     if focused:
         from focused_tail import instrument_tail
         instrument_tail(project, config, root)
+    if modifier:
+        from modifier_ordinary import instrument as add_controls
+        require(not variants and ((name == 'candidate-release' and focused) or
+                (name == 'candidate-off' and not focused)), 'Wrong modifier campaign')
+        add_controls(project, config)
     instrument(project, config)
     actual = loads(config.read_text())
     require(loads((project / sources.PINS).read_text()) == pins and

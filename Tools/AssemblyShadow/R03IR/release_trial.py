@@ -47,7 +47,7 @@ def editor_command(c):
 
 def budget():
     subprocess.run([sys.executable, '-B', str(HERE.parent / 'Maintenance/space_policy.py'), 'plan',
-                    str(POOL), '--peak-mib', '24576', '--growth-mib', '6144'], check=True)
+                    str(POOL), '--peak-mib', '24576', '--growth-mib', '6144'], check=True, stdout=sys.stderr)
 
 
 def check_role(role, config):
@@ -57,12 +57,12 @@ def check_role(role, config):
             config['diagnosticsLevel'] == (2 if enabled else 0), 'Wrong build scope')
 
 
-def trial(snapshot, root, role=ROLE, *, variants=False, focused=False):
+def trial(snapshot, root, role=ROLE, *, variants=False, focused=False, modifier=False):
     require(role in ROLES, 'Unknown terminal role')
     require(root.parent == POOL and not root.exists() and root.resolve() == root, 'Unused task root required')
     require(UNITY.is_file() and UNITY.resolve() == UNITY, 'Pinned Editor missing')
     budget()
-    prepared = stage(snapshot, root, role, variants=variants, focused=focused)
+    prepared = stage(snapshot, root, role, variants=variants, focused=focused, modifier=modifier)
     c = Capture(root, role, sha(prepared))
     config = read(c.build / 'config.json')
     require(config['outputPath'] == str(c.app) and config['receiptPath'] == str(c.build / 'build-receipt.json'), 'Wrong build destination')

@@ -103,6 +103,27 @@ def verify_role(role, generation):
     return verify_package(role, generation, PINS[role])
 
 
+def audit(root, role, generation, record, package_sha):
+    """Join the signed images and complete compiler plan before launch and at replay."""
+    binding = generation.binding
+    trial = str(build.POOL/src.TRIAL) if binding is None else binding.trial
+    digest = build.PINS[role][0] if binding is None else binding.digest
+    require(record['role'] == role and record['trial'] == trial, 'Trial or package role mismatch')
+    exact(read(root/'generation.json'), dict(inputs=generation.inputs, trial=trial,
+          trialSha256=digest, role=role), 'Different generation inputs')
+    index = read(root/'action-index.json')
+    sources = read(root/'native-inputs.json')
+    require(index['packageSha256'] == package_sha, 'Wrong signed package')
+    plan = src.compile_plan(root, role, generation, index, sources)
+    result = package.verify(root, generation.project, generation.graph, record, index, sources)
+    require(result['appFiles'] == 22 and result['objects'] == 283 and result['retained'] == [package.PREFS],
+            'Different package size, objects or resource fallback')
+    if binding is not None:
+        require(build.fingerprint(read(root/'link-inputs.json')['libraries']) == binding.libraries,
+                'Different link materials')
+    return index, plan, result
+
+
 def verify_package(role, generation, pin, *, capture_finding=False):
     """Check a receipt and matrix. Only verify_role uses prior published commitments."""
     root, run = build.POOL/pin.build, build.POOL/pin.run
@@ -111,22 +132,14 @@ def verify_package(role, generation, pin, *, capture_finding=False):
              run/'matrix.json': pin.matrix}
     require(all(sha(file(p)) == value for p, value in paths.items()), 'Published digest changed')
     record = read(root/'supervised.json')
-    require(record['trial'] == str(build.POOL/src.TRIAL) and record['role'] == role and
-            record['records']['action-index.json'] == pin.index, 'Trial or action index mismatch')
+    require(record['records']['action-index.json'] == pin.index, 'Action index mismatch')
     # This also verifies the signature, full record roster, per-action snapshots,
     # held files, process lifetimes, raw semantics and output hashes.
     require(replay_focused.replay(run, pin.matrix, root, pin.supervised, role,
-                                  capture_finding=capture_finding) == len(pin.pids),
+                                  capture_finding=capture_finding, binding=generation.binding) == len(pin.pids),
             'Missing process coverage')
-    exact(read(root/'generation.json'), dict(inputs=generation.inputs, trial=record['trial'],
-          trialSha256=build.PINS[role][0], role=role), 'Different generation inputs')
-    index = read(root/'action-index.json')
-    sources = read(root/'native-inputs.json')
-    require(index['packageSha256'] == pin.package, 'Wrong signed package')
-    plan = src.compile_plan(root, role, generation, index, sources)
-    result = package.verify(root, generation.project, generation.graph, record, index, sources)
-    require(result['appFiles'] == 22 and result['objects'] == 283 and result['retained'] == [package.PREFS],
-            'Different package size, objects or resource fallback')
+    profile = role if generation.binding is None else generation.binding.role
+    index, plan, result = audit(root, profile, generation, record, pin.package)
     signed = result.pop('signedImages')
     observed = processes(root, run, role, signed, pin)
     require(all(sha(p) == value for p, value in paths.items()) and

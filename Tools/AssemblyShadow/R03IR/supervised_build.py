@@ -454,10 +454,12 @@ def verify(app):
     subprocess.run([CODESIGN, '--verify', '--deep', '--strict', str(app)], check=True, timeout=30)
 
 
-def build(root, trial, digest, role):
+def build(root, trial, digest, role, *, binding=None):
     require(root.parent == POOL and root.resolve() == root and not root.exists(), 'Fresh task required')
     require(trial.parent == POOL and trial.resolve() == trial and sha(file(trial/'trial.json')) == digest,
             'Unpinned generation')
+    if binding is not None:
+        binding.require_trial(trial, digest, role)
     report = read(trial/'trial.json')
     generation_role = {'candidate-variants': 'candidate-release', 'candidate-tailrelease': 'candidate-release',
                        'candidate-dispatch': 'candidate-release', 'candidate-methods': 'candidate-release',
@@ -465,7 +467,8 @@ def build(root, trial, digest, role):
                        'candidate-taildebug': 'candidate-debug'}.get(role, role)
     require(read(trial/'prepared.json').get('focused', False) is (role in TAIL_INPUTS), 'Wrong focused mode')
     if role in TAIL_INPUTS:
-        require((sha(file(trial/'prepared.json')), sha(file(trial/'focused.cpp'))) == TAIL_INPUTS[role],
+        require((sha(file(trial/'prepared.json')), sha(file(trial/'focused.cpp'))) == (
+                    TAIL_INPUTS[role] if binding is None else (binding.prepared, binding.overlay)),
                 'Focused input drift')
     # The original Release had a dependency-order parser failure. Only that
     # precise retained trial can use the corrected offline recheck below.
@@ -495,12 +498,19 @@ def build(root, trial, digest, role):
     path = file(coverage['graph'])
     require(sha(path) == coverage['graphSha256'], 'Wrong DAG')
     graph = read(path)
-    require((digest, sha(file(graph['PayloadsFile']))) == PINS[role], 'Wrong trial or payload')
+    pin = PINS[role] if binding is None else (binding.digest, binding.payload)
+    require((digest, sha(file(graph['PayloadsFile']))) == pin, 'Wrong trial or payload')
+    if binding is not None:
+        require(binding.repositories == baseline['repositories'] and binding.journal == baseline['journalTail']
+                and binding.dag == sha(path) and binding.prepared == sha(file(trial/'prepared.json')),
+                'Modifier generation drift')
     require(sha(file(TRACE)) == TRACE_SHA, 'Wrong retained linker trace')
     root.mkdir(mode=0o700)
     inputs = snapshot([path, graph['PayloadsFile'], old.parent/'build-receipt.json', TRACE,
                        trial/'trial.json', trial/'prepared.json',
                        CODESIGN, *[links/p['path'] for p in receipt['linkedDlls']]])
+    if binding is not None:
+        require(fingerprint(inputs) == binding.inputs, 'Modifier input drift')
     write(root/'generation.json', dict(inputs=inputs, trial=str(trial), trialSha256=digest, role=role))
     if role == 'candidate-dispatch':
         from dispatch_stack import target
