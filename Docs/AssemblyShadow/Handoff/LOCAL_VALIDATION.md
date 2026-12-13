@@ -1,3 +1,37 @@
+# R03-M07-VARIANTS-LV06 · 13 December 2026
+
+**Historical replay Reconciled. Eight protected packages Inventoried. Current N3/V3 preparation Verified. Native build Blocked by pool capacity. Current Player and replays NotRun.** [Phase results, commands, durations and hashes](../History/M07R/R03/variants-d6b08b39b811/RESULT.json).
+
+## Historical comparison
+
+Both [read-only replays](../History/M07R/R03/variants-d6b08b39b811/history.json) returned 0 and matched byte for byte at SHA-256 `81506e76a8a6082eb0b8de058a57984d2867b8a6205b78e2b0bb0d41c80065c4`. The historical control 794f1eea-980b-4a6c-a47b-b1056030cbe1 and run 31cd07f1-5053-4126-b051-5b81292ee7c9 supplied three distinct process records with normal exits and nine signed image samples. No historical app was launched. The report records currentNative=false.
+
+| Saved case | PID | Code / origin | Verified result |
+|---|---:|---|---|
+| Initializer control | 9938 | 0 / 0 | Bi4 linked, commit 0, state 6 ActiveShadow. Field 3, canary 1, 29 trace events. |
+| Initializer failure | 10020 | 19 / 2 | Commit returned 19 after publication. Field stayed 3 and canary stayed 1 through 31 trace events. Reflection stopped at RuntimeMethodInfo.Invoke. |
+| Captured generic | 10036 | 15 / 1 | After commit, the physical Methods argument R03.Node triggered the guard. Runtime::Invoke denied Touch on the Assembly-CSharp owner. Counter stayed 1. |
+
+Both failures remained published in state 9, RestartRequired. B1 and V1 agreed on the originating failure and reason. The producer lacks a request digest. Exact held inputs and launch records support the comparison without establishing independent V2 authentication, continuous mapping or a coherent VM epoch. No post-failure delegate observation or managed generic reflection claim.
+
+## Current preparation
+
+Verified the existing Mac workspace under its exclusive lock, all four clean mainline branches, origins, remote tips and S ancestry. Fast-forwarded demo to H6 `81ba0b8e0933d55b60440689e8ec95c9ee5dfd90`. Only the four specified documents changed from P6 `d6b08b39b811e4b3ce43e231575940cc09907345`, tree `217fab2e5d28d1f5cdc542951674e6b5998c5640`, parent LV05 `d3c4e9c0797276ff4c6247b0c29c7f1baf04e5b6`. [LV05 reconciliation](../History/M07R/R03/variants-d6b08b39b811/lv05.json) matched the pinned digest.
+
+Mac16,10 arm64, macOS 26.5.2 (25F84), /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 3.14.6, /Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app (7670c08855a9), /Library/Developer/CommandLineTools/usr/bin/clang++ 21.0.0, ld-1267, SDK 26.5, /usr/sbin/lsof 4.91 and /usr/bin/codesign SHA-256 `214d455584d19abc0d74d02b9cbc7d3da6bdcb0596c235e6156dd9ed2f4e1ba7`. Normal and optimized Python each passed 490 tests, storage 4 and Mac observer 14. Real host compiler and live observer checks ran with no skips.
+
+[Inspection](../History/M07R/R03/variants-d6b08b39b811/inspect.json) rechecked the [LV05 inventory](../History/M07R/R03/terminal-entry-650ba2c9e646/variant-inventory.json) and historical trial 36f5761d-7c90-46b6-8453-2b018e9e8100. All 44 linked DLLs, 22 app files and 2,466 dependencies matched. The Development arm64 Release ON plan binds diagnostics 2 and probe 1. It maps eight replacements plus the original Bi4 bridge at 193 and unchanged variant probe at 279. Both resolver and logical header map to 276. No methods derivation. The planned private stage contains 1,253 files estimated at 17,285,120 bytes within 48 MiB. These are input checks. No current compiler action ran.
+
+## Protected storage and decision
+
+[Holdings](../History/M07R/R03/variants-d6b08b39b811/holdings.json) verified all eight pre-index packages without errors. Their Library allocations total 1,643,016,192 bytes across 2,264 objects, 16 PCHs, eight unsigned link images and 2,280 preserved dependency files. There were 282 matching groups across 2953990d, 3b0fbf9c and 4980d331. The 320,884,056 logical bytes beyond one copy do not establish physical savings or historical compiler reads. All files remain protected. No cleanup credit or retirement authority.
+
+The [initial sample](../History/M07R/R03/variants-d6b08b39b811/initial.json) matched all 70 LV05 allocations. The 1,024 MiB peak and 16 MiB growth plan passed for lightweight work. The 6,144/640 MiB native plan lacked 105,402,368 pool bytes initially and 105,709,568 at [build admission](../History/M07R/R03/variants-d6b08b39b811/build-space.json). Both [settled native](../History/M07R/R03/variants-d6b08b39b811/closing-build.json) and [full-generation](../History/M07R/R03/variants-d6b08b39b811/closing-methods.json) checks exited 2. Free volume met the estimates. The pool rose from 16,614,182,912 to a sampled peak and final 16,614,498,304 bytes. Minimum sampled free space was 84,162,961,408 bytes and final free was 84,165,963,776. Only the new audit retained space, 315,392 bytes. All prior roots remained unchanged. The planned control and run paths were never created.
+
+Preserve evidence until PI reviews ownership, replay dependencies and retention. Ordinary logs follow 14 days or three batches, whichever comes first. No Editor, installation, signing, new generation, OFF, native tail, build or runtime acceptance. Both High findings and 5+1 gates remain open, H2 pending, M08A closed, X02 deferred and D5B/P01 execution closed.
+
+---
+
 # R03-M07-TERMINAL-ENTRY-LV05 · 13 December 2026
 
 **Terminal Reconciled. Variant inventory Reconciled independently.** Three fresh Release ON processes exited 0. The original cause stayed fixed after publication in all three. [Matrix](../History/M07R/R03/terminal-entry-650ba2c9e646/matrix.json) · [Read-only replay](../History/M07R/R03/terminal-entry-650ba2c9e646/first.json) · [Phase results and digests](../History/M07R/R03/terminal-entry-650ba2c9e646/RESULT.json).

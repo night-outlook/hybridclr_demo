@@ -1,3 +1,11 @@
+# R03-M07-VARIANTS-LV06 · 13 December 2026
+
+**Current build blocked by the 16 GiB pool cap.** The [settled plan](../History/M07R/R03/variants-d6b08b39b811/closing-build.json) leaves 565,370,880 bytes available against 671,088,640 required growth, a 105,717,760-byte deficit. Free volume passed. The Player estimate alone fits, but no current signed package exists. No current build, signing, launch or replay occurred. The [full-generation plan](../History/M07R/R03/variants-d6b08b39b811/closing-methods.json) lacks 7,487,692,800 pool bytes through M, 8,024,563,712 for ON and 8,561,434,624 for OFF. These deficits overlap.
+
+[Historical replay and N3/V3 inspection](LOCAL_VALIDATION.md) succeeded independently. Codes 0/19/15 belong to saved observations only. The [eight-package survey](../History/M07R/R03/variants-d6b08b39b811/holdings.json) found 282 matching groups across candidate-tailrelease 2953990d and candidate-boundary 3b0fbf9c and 4980d331. The 320,884,056 logical bytes beyond one copy are protected and carry zero capacity credit. PI review would need to establish ownership, replay dependencies, preservation and actual recoverable space before any retirement decision. No deletion or policy change was performed. A new comparison still requires separate passing build and Player checks.
+
+---
+
 # R03-M07-TERMINAL-ENTRY-LV05 · 13 December 2026
 
 **Terminal and inventory both reconciled.** The [Mac observations](LOCAL_VALIDATION.md) preserve first causes 21, 13 and 13. Reflection stopped at RuntimeMethodInfo.Invoke, while the delegate reached the Node.Keep entry guard. The native frame witness remains ObservedNotAccepted. Variant inventory is read-only. No new implementation contradiction was observed. Full log replay requires the local originals because Unity recorded host and network identifiers. [Paths, hashes and evidence limits](../History/M07R/R03/terminal-entry-650ba2c9e646/RESULT.json).

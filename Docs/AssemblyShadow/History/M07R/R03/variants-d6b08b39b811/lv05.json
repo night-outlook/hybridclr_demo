@@ -1,0 +1,97 @@
+{
+  "buildAccepted": false,
+  "coherentVmEpochProven": false,
+  "continuousMappingProven": false,
+  "firstFailures": [
+    21,
+    13,
+    13
+  ],
+  "fullGeneration": "Blocked",
+  "fullLogsReplayed": false,
+  "historicalCompilerReadsProven": false,
+  "logScope": "PublishedDiagnosticLinesOnly",
+  "matrixSha256": "d861687a6205db2bf4c88d291936f50cf8156eef4538733cb7e979dcde5c4d28",
+  "observations": {
+    "baseline-owner": {
+      "assemblies": 46,
+      "classes": 3352,
+      "counters": {
+        "finalCanaryCount": 1,
+        "finalShadowField": 2,
+        "preCanaryCount": 1,
+        "preShadowField": 2
+      },
+      "denials": {
+        "170": "Node.Keep",
+        "185": "Debug.IsLoggingEnabled",
+        "190": "RuntimeMethodInfo.Invoke",
+        "200": "Node.Keep",
+        "210": "RuntimeMethodInfo.Invoke"
+      }
+    },
+    "engine-unhandled": {
+      "completed": 11,
+      "elapsedMs": 133,
+      "exitMode": "NativeAtexit",
+      "fullShutdownProven": false,
+      "loggerCalls": 1,
+      "ownerQuitReturned": true,
+      "printed": 11,
+      "result": "ObservedNotAccepted"
+    },
+    "type-resolution": {
+      "assemblies": 46,
+      "classes": 3352,
+      "counters": {
+        "finalCanaryCount": 1,
+        "finalShadowField": 2,
+        "preCanaryCount": 1,
+        "preShadowField": 2
+      },
+      "denials": {
+        "185": "Debug.IsLoggingEnabled",
+        "190": "RuntimeMethodInfo.Invoke",
+        "200": "Node.Keep",
+        "210": "RuntimeMethodInfo.Invoke"
+      }
+    }
+  },
+  "off": "NotRun",
+  "ordinaryLoads": "NotRun",
+  "processReceiptsReplayed": false,
+  "processes": 3,
+  "replaySha256": "f47f9532112173d0d4d9f0669873be1937d78c2e56034d0c30ac7ddbe7bb3795",
+  "result": "Reconciled",
+  "resultSha256": "a73419489a446de0c1b3e95bb7a2aedaf318540885eea8e6feba5d31af10e047",
+  "returnCommit": "d3c4e9c0797276ff4c6247b0c29c7f1baf04e5b6",
+  "runtimeAcceptance": false,
+  "sampledMappings": 9,
+  "storage": {
+    "poolHeadroomBytes": 565686272,
+    "shortfalls": {
+      "methods": {
+        "freeShortfallBytes": 0,
+        "poolShortfallBytes": 7487377408
+      },
+      "off": {
+        "freeShortfallBytes": 0,
+        "poolShortfallBytes": 8561119232
+      },
+      "on": {
+        "freeShortfallBytes": 0,
+        "poolShortfallBytes": 8024248320
+      }
+    }
+  },
+  "variantInventory": {
+    "allocationBytes": 754745344,
+    "bridgeAction": 193,
+    "dependencies": 2466,
+    "executed": false,
+    "executionAuthorized": false,
+    "result": "Reconciled",
+    "trialSha256": "0fbe067c67e766f43fec0f30f71435b175c748e84525c48d8c837b6f4b5bc8e8"
+  },
+  "variantInventorySha256": "1ea7731cd3b33135e48b2a2250a98f8d0ff0bd429ee8dbf5ea130195b374fb1a"
+}
