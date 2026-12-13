@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[Critical Independent Review requested](../Handoff/WEB_TO_LOCAL.md)** · [Local Validation](../Handoff/LOCAL_VALIDATION.md) reported one lost modifier in 20 method observations. Five cumulative controls passed. PI [matched the records and reproduced M07](stages/R03-H2-evidence.md#m07-modifier-preservation) using the archived signatures. The [HybridCLR correction](https://github.com/night-outlook/hybridclr/commit/9f1ad6f1bffea17a3afe6df87ac531261b0dac08) preserves the count through both caches and rejects overflow in enabled builds. All 192 focused checks passed in each Python mode. The corrected Player has not run.
+**[Local Validation requested for corrected M07](../Handoff/WEB_TO_LOCAL.md)** · [Independent review](../History/M07R/R03/M07_MODIFIER_R01_INDEPENDENT_REVIEW/INDEPENDENT_REVIEW.md) passed the direct modifier repair at source scope. [PI prepared fresh builds and replay](stages/R03-H2-evidence.md#corrected-m07-validation) and passed 235 checks in each Python mode. The original Mac M07 failure and G pass stand. A new locked capacity sample and source preflight come first. Corrected Players have not run.
 
 **12 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · IR reviews the cache and decoder changes at source level. PI then prepares fresh Mac evidence for the reviewed native source. The retained app contains the old implementation.
+**Next** · LV measures available space and verifies the four pinned siblings. If admitted, build HybridCLR 9f1ad6f1 on the Mac and run the full M matrix followed by ordinary loads and a separately budgeted OFF control. If blocked, publish the measured deficit and ownership of retained outputs.
 
 ## What blocks H2
 
@@ -25,8 +25,8 @@
 
 ## Next checkpoints
 
-1. **IR** checks M07 modifier preservation, scope, overflow, ordinary loads and capacity. Report limitations of the host adapter and generic argument handling.
-2. **PI** resolves review findings and checks [storage](STORAGE_POLICY.md) before a fresh Mac build. The last pool sample fell 92,556 KiB short of the prior build allowance. Keep the failing reproducer. Variant calls, build roles and RC5 remain open.
+1. **LV** checks [storage](STORAGE_POLICY.md), runs the admitted phases and returns compact evidence. Keep the original M reproducer and the G results.
+2. **PI** reconciles the new build, process evidence and any storage conflict. Track the separate nested generic interning counterexample before widening RC3 coverage. Variant calls, build roles and RC5 remain open.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
 ## Evidence so far
