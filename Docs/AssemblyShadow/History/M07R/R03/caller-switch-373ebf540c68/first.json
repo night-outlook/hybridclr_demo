@@ -1,0 +1,1462 @@
+{
+  "binding": "48b9656cef4042780ca53930cc9488472770174cdc9a83de31e8d2ef3454fe5f",
+  "buildAccepted": false,
+  "continuousMappingProven": false,
+  "generation": {
+    "binding": {
+      "candidate": {
+        "hybridclr": "44dac41db5a110623f9cac7754eb2d3969628023",
+        "hybridclr_demo": "3adbe45ab2a2447cc6fd98839aced264122e1a8b",
+        "hybridclr_unity": "948c0e3b4f8891481301770115e8ba4945eea6de",
+        "il2cpp_plus": "ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe"
+      },
+      "dag": "94ba01876f56488523ecf9c376794725b0aa8545ae635384cc1a648053fd548e",
+      "digest": "433f38638b4876751b0ba57a7ca86a1619bc4ca8b6fdb4ac5d2ab08c38dfe121",
+      "images": {
+        "N301-size-req-seed": {
+          "mvid": "91a35d28-ecb2-5299-99fb-61eb04b584ff",
+          "sha256": "0fe89f77d457f62038ad309e5925120642ee74fa8c1508cf36842c5681486b3c"
+        },
+        "N302-size-req-keep": {
+          "mvid": "8f911405-c250-59b1-9159-3bb516acfeda",
+          "sha256": "097074650cfc7d0075c4d0d287bd286d3f3d06860c090c452e88f1804b13b6f7"
+        },
+        "N303-size-opt-seed": {
+          "mvid": "14927074-a023-57ef-8f68-df04e3ca9b3b",
+          "sha256": "dbb0dcb5ed3a1067905a1173615e8e0515f79ceed4ca80d4e4a25cdb61506fa7"
+        },
+        "N304-size-opt-keep": {
+          "mvid": "2e7d41cc-1eb3-5993-8893-0d29ea1eda81",
+          "sha256": "e7fdd04c99bbb7da6376536b503ff8013e222cc465117a3ad621a574ce4ed56b"
+        },
+        "N305-signed-req-seed": {
+          "mvid": "55a8b838-462a-5685-a692-026c2ccd5515",
+          "sha256": "bbd12501ca07f6f207f036b3a6b705c4c59f43ca77997830433f2dcaf1e62d92"
+        },
+        "N306-signed-req-keep": {
+          "mvid": "a344def6-f139-58c4-b50c-66bfd2f794aa",
+          "sha256": "bacf18bf52348258090042cac9fad1b12bb0579a104e055a5e5f80b9bb91c57a"
+        },
+        "N307-signed-opt-seed": {
+          "mvid": "3533673d-72ab-5c8b-aab4-661e83fd591c",
+          "sha256": "f1dfda539a1ef82147f6c5898a3381a0c77159a680c9954ff250902885bf0021"
+        },
+        "N308-signed-opt-keep": {
+          "mvid": "dc798dff-0a1e-5b61-8729-5fc100f7e29c",
+          "sha256": "4bcc5791c91d6166dc4efc636d721d9567de05b7ae47997a34186d45e8ccbc6c"
+        },
+        "N309-absent-req-seed": {
+          "mvid": "92367904-0f0a-5eae-b7f5-7d72f01a3bb8",
+          "sha256": "9e0519ae9b342821b518117901784aa84e65b922630f24fd3a7a4bfc4d56c846"
+        },
+        "N310-absent-req-keep": {
+          "mvid": "95a36600-26ef-55c5-87bf-107769812206",
+          "sha256": "560a79e0296e8f372db3b682448847178cda0fefbc894258cbdabba35f127356"
+        },
+        "N311-absent-opt-seed": {
+          "mvid": "7447f26b-462e-5155-923b-b3e7b08d65e6",
+          "sha256": "0d9a0bd659a391d8973e5ceb3d7159f76c64655c1f49bf996d59bed263a6e2eb"
+        },
+        "N312-absent-opt-keep": {
+          "mvid": "133bd4d1-041f-545b-b17d-ebf3e4716c1c",
+          "sha256": "4d893bc98f6dba93ab64af02fa4e5e9ec01d8c1a295631267c48d1128636c446"
+        },
+        "N313-present-req-seed": {
+          "mvid": "f96df04a-e931-502f-9f53-bbe326267288",
+          "sha256": "2f6eeb5f6c66fe70aef4ad56be9d2ebac6be36ff01afc7ff38cb2c4e8e7cd697"
+        },
+        "N314-present-req-keep": {
+          "mvid": "78e554da-6bc3-589a-8c43-257aeaadda8a",
+          "sha256": "5e7d27f1ab7363fb82ddc9459a78ed2e892b5e9438d0fb4f612a397b01446232"
+        },
+        "N315-present-opt-seed": {
+          "mvid": "45e9f561-ca65-551b-b995-84defec83f52",
+          "sha256": "b94ae39d33c2de0d51f5422f09becb3a8bdeedc46565b80e359d4f872c131c9c"
+        },
+        "N316-present-opt-keep": {
+          "mvid": "333b8cc7-22fe-559c-b029-363ab016ad92",
+          "sha256": "c4d983b37ffcd63e3c89a2b0fb32c7f9dd1a083197175a037e4430e6fcc13cfd"
+        },
+        "N317-equal-req-seed": {
+          "mvid": "a7857e4a-17d0-598b-90ed-f33bd6e54bdc",
+          "sha256": "d17a50af310d7c4f6facce1bc2906e1b3061a50f2e54aa65046dfca7af9ddc24"
+        },
+        "N318-equal-req-keep": {
+          "mvid": "c0e96053-0f5c-5d13-a999-30da55510595",
+          "sha256": "c5a9c4820ae032e3103ecf3cb99d2652e69f0ba82f19543d275a16a565757029"
+        },
+        "N319-equal-opt-seed": {
+          "mvid": "15518e05-dd55-5ec6-8df3-b0a83a8fe005",
+          "sha256": "33564d8192f140286099b14c1ccf718148418bb063e5a511a5e4385064406199"
+        },
+        "N320-equal-opt-keep": {
+          "mvid": "d5209dda-25aa-552c-ada1-e494fffa184b",
+          "sha256": "c27b78bb60203bbef4e09586d4269174e54c6bd7fc942ce1953f4797181c0937"
+        }
+      },
+      "inputs": "d2a6a9128e4f5b12c7edd8f87258940a8c7e37e4ebd85df3323086f981e9d2e3",
+      "instrumented": "405b84fa659983c2122c4ff25e8e851cadb28c26eebbd172b051eb90517e13af",
+      "journal": "ed8c7c30589750ab5bea2524956ff903e76a1a336ca2df02bbfbce6e3011074b",
+      "libraries": "275e38e7efbcfd593af7b377efd7a044879ac68c00265052a9b992c700a977a5",
+      "overlay": "11599267dcf3c68f056035a64657ab39b714c354a87b72bc56929292e1333a35",
+      "payload": "a8d6cf1c42e90ca9026e2f675687a0af24ce9af86f7cdd136378230777b09da0",
+      "prepared": "da6935039dc4402ca3ad7305b3a5c3c362870618a013dbd196733af4c54cec5c",
+      "repositories": {
+        "hybridclr": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+        "hybridclr_demo": "2ed3e0416eed384ce9d3776fdf2f3bba6f6871be",
+        "hybridclr_unity": "948c0e3b4f8891481301770115e8ba4945eea6de",
+        "il2cpp_plus": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3"
+      },
+      "role": "candidate-methods",
+      "shared": "b0fe11ad56635d33bbcc38a23904699b69d16bcb6896ed1f8abaa7448acf476f",
+      "sourceActions": {
+        "hybridclr/metadata/BlobReader.h": {
+          "compile": [
+            192,
+            193,
+            194,
+            195,
+            196,
+            197,
+            198,
+            207,
+            225,
+            226,
+            238,
+            272,
+            273,
+            275,
+            276,
+            279
+          ],
+          "pch": [],
+          "sha256": "bd37a703a8a0995b32f1f2658dca64f550db0d4c2fc06f04918b98f4759f4121"
+        },
+        "hybridclr/metadata/Image.cpp": {
+          "compile": [
+            197
+          ],
+          "pch": [],
+          "sha256": "95d84a6504b34a673c56df0772192f10d5c8b54bd84810f7a5f1a7c024f30d74"
+        },
+        "hybridclr/metadata/InterpreterImage.cpp": {
+          "compile": [
+            197
+          ],
+          "pch": [],
+          "sha256": "00e2fe56ce872dfc524b0fa94465b842a2bc9fa81aca3a534abf4010ad75632b"
+        },
+        "hybridclr/metadata/InterpreterImage.h": {
+          "compile": [
+            192,
+            194,
+            195,
+            196,
+            197,
+            198,
+            207,
+            225,
+            226,
+            238,
+            272,
+            273,
+            276,
+            279
+          ],
+          "pch": [],
+          "sha256": "dfa0353226fae16b76320ecac4595b01ce4011fcc5df6bd194c015187ef1a5f1"
+        },
+        "hybridclr/metadata/MetadataPool.cpp": {
+          "compile": [
+            197
+          ],
+          "pch": [],
+          "sha256": "4bf23ffe40eeb9fe32ac9b39518935ca7baabeb73152a9f1d9e05b81ef8625a7"
+        },
+        "hybridclr/metadata/MetadataUtil.h": {
+          "compile": [
+            192,
+            193,
+            194,
+            195,
+            196,
+            197,
+            198,
+            207,
+            225,
+            226,
+            237,
+            238,
+            272,
+            273,
+            275,
+            276,
+            277,
+            278,
+            279
+          ],
+          "pch": [],
+          "sha256": "3394ec13f2dd8fcab7438461bff04da6b18102a30d55e515f74a6cc5245a662f"
+        },
+        "vm/AssemblyShadowLogicalMethod.h": {
+          "compile": [
+            276,
+            279
+          ],
+          "pch": [],
+          "sha256": "4c72e696f3b5b1894abfcdf8dc3388177cc414272388ce67c4687deefdbdbf36"
+        },
+        "vm/AssemblyShadowTypeResolver.cpp": {
+          "compile": [
+            276
+          ],
+          "pch": [],
+          "sha256": "c5a0454045324d478565019b8c13e3b90a78dff9935a4d4d25fffee3d63ebe02"
+        }
+      },
+      "trial": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/ed30ac5a-6da5-499e-85e6-33fa514735d2"
+    },
+    "buildAccepted": false,
+    "installedCandidate": false,
+    "kind": "R03GenericMethodsV1",
+    "libraryList": "d3c0d0f9c890b500e6a7b6d2ef8c3322d6185c4a59782b68f836974ca058e7de",
+    "nestedImagesSha256": "14ae73579dbbb2b88369a317efda011e19300ebb1c462c70c2379cb2b0398e02",
+    "ordinaryLoads": false,
+    "originalSources": {
+      "hybridclr/metadata/BlobReader.h": "1610e5c60fe191fc4a03feeb2109d6530791e68e128d034e9104877fb09a9a8f",
+      "hybridclr/metadata/Image.cpp": "6e6159831d358c9e730cb19243fa836297d5dad3a18080a374a4904b292a7dfe",
+      "hybridclr/metadata/InterpreterImage.cpp": "b428d11a902c725af0f4f053e74ee743c20ba22254e4c818c8ce7bfc8a784085",
+      "hybridclr/metadata/InterpreterImage.h": "5964ba5c771232d05c5f1386eff29f9fc7e780e6c4b00971e5fd7bfef49749af",
+      "hybridclr/metadata/MetadataPool.cpp": "c4ca4b5e2e54ae29e0d67595c6f863d38a5ca6d905fd9c59955f5881e2d39b85",
+      "hybridclr/metadata/MetadataUtil.h": "4866c9e6d83d3a6198a2a11fcf05a5ee73428360a697152e6fd4d00048b56382",
+      "vm/AssemblyShadowLogicalMethod.h": "c1681487f51db527ecb82fb3179de82df5f7558400fb059fcb63b338348ba3c1",
+      "vm/AssemblyShadowTypeResolver.cpp": "825755a0379df3f83b6e7386adabc68538ac8c7b83912c2d4596812bd479284f"
+    },
+    "runtimeAcceptance": false
+  },
+  "graph": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3",
+  "graphSha256": "5b0d1d308d2758f1aedfaa0dd683836b1f4097619b21d106efbbc2b433adfdd5",
+  "historicalCompilerReadsProven": false,
+  "inspection": {
+    "audit": "ae544f5cc49352257f86f18517dd5f56731a57f3ee6f6d587540d6589756e563",
+    "binding": "48b9656cef4042780ca53930cc9488472770174cdc9a83de31e8d2ef3454fe5f",
+    "buildAccepted": false,
+    "buildCandidate": {
+      "hybridclr": "44dac41db5a110623f9cac7754eb2d3969628023",
+      "hybridclr_demo": "3adbe45ab2a2447cc6fd98839aced264122e1a8b",
+      "hybridclr_unity": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "il2cpp_plus": "ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe"
+    },
+    "control": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/553840e1-19b7-4793-90c6-169a8d435a1b",
+    "index": "2856d4c19376684b966310e16ee9d241f1a98aeb17520a9cc63b0640add88e70",
+    "installed": {
+      "metadataVersion": 31,
+      "path": "Contents/Resources/Data/il2cpp_data/Metadata/global-metadata.dat",
+      "referenceIndex": 1,
+      "references": {
+        "A": [
+          "mscorlib",
+          "B"
+        ],
+        "B": [
+          "mscorlib"
+        ]
+      },
+      "sha256": "dd2e7004c8f9746f49e6f16892724360c189d0b1a3850f1a2c8c29728799f1af"
+    },
+    "kind": "R03CallerInspectionV1",
+    "managedGeneration": {
+      "hybridclr": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+      "hybridclr_demo": "2ed3e0416eed384ce9d3776fdf2f3bba6f6871be",
+      "hybridclr_unity": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "il2cpp_plus": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3"
+    },
+    "package": "1d0d1c0dedc767c189eac2b81a0aad0846f5ffec31142d2efd507d0d1242267d",
+    "priorResultSha256": "3fb70015ed247ac35567dfc422d0f6cd24a3cc551aab93b7f8b276878d71cc45",
+    "priorReturn": "31936a465e0070bda2f740d196d9b656c07c24a0",
+    "runner": {
+      "hybridclr": "44dac41db5a110623f9cac7754eb2d3969628023",
+      "hybridclr_demo": "ed6b126c37be95dd888ceded7f932ccf6ed26abb",
+      "hybridclr_unity": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "il2cpp_plus": "ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe"
+    },
+    "runtimeAcceptance": false,
+    "supervised": "1f5561fb0d186933ad8fb46b3ed42c6f4a40e9fc4cc19773036044069a655bb8",
+    "workspaceSha256": "43ab965e16d37b2597f740ac24c86c222b118ec087f10cd316c2d22f68b49340"
+  },
+  "inspectionSha256": "23e9867db7b8c65df1699fbe4221977e68d0538539cda22628173c642e1087bc",
+  "joins": [
+    {
+      "case": "W00-installed-A",
+      "code": 0,
+      "delegate": 41,
+      "delivered": [],
+      "disposition": "BaselineUnselected",
+      "executionMode": "AotBaseline",
+      "invoke": "A",
+      "outcome": "baseline",
+      "planned": [],
+      "reflection": 41,
+      "roots": [],
+      "semanticHash": {
+        "A": "61d9204a577064147b07322f2124861eca1535c094c2e8384f0c90f5977d3e37",
+        "B": "28c685c5e3030063ae2017af3755764d07f29e0ff9753e6f4ae7dfec05d410e9"
+      },
+      "sha256": {},
+      "version": "baseline"
+    },
+    {
+      "case": "W01-installed-B",
+      "code": 0,
+      "delegate": 41,
+      "delivered": [],
+      "disposition": "BaselineUnselected",
+      "executionMode": "AotBaseline",
+      "invoke": "B",
+      "outcome": "baseline",
+      "planned": [],
+      "reflection": 41,
+      "roots": [],
+      "semanticHash": {
+        "A": "61d9204a577064147b07322f2124861eca1535c094c2e8384f0c90f5977d3e37",
+        "B": "28c685c5e3030063ae2017af3755764d07f29e0ff9753e6f4ae7dfec05d410e9"
+      },
+      "sha256": {},
+      "version": "baseline"
+    },
+    {
+      "case": "W02-caller-only",
+      "code": 0,
+      "delegate": 41,
+      "delivered": [
+        "A"
+      ],
+      "disposition": "ActiveShadow",
+      "executionMode": "InterpreterShadow",
+      "invoke": "A",
+      "outcome": "success",
+      "planned": [
+        "A"
+      ],
+      "reflection": 41,
+      "roots": [
+        "A"
+      ],
+      "semanticHash": {
+        "A": "563366c44ef9fcabd706bb4500b04b6fb6a7ba3e0caa7570df38f2b3d68e1fa9",
+        "B": "28c685c5e3030063ae2017af3755764d07f29e0ff9753e6f4ae7dfec05d410e9"
+      },
+      "sha256": {
+        "A": "4c2bc511bac8a3ab9e4d48aaf4809286f6cffdd0f58c3d5ad5a8e4111711e3d8"
+      },
+      "version": "a-only"
+    },
+    {
+      "case": "W03-instance",
+      "code": 0,
+      "delegate": 47,
+      "delivered": [
+        "B",
+        "A"
+      ],
+      "disposition": "ActiveShadow",
+      "executionMode": "InterpreterShadow",
+      "invoke": "A",
+      "outcome": "success",
+      "planned": [
+        "B",
+        "A"
+      ],
+      "reflection": 47,
+      "roots": [
+        "A",
+        "B"
+      ],
+      "semanticHash": {
+        "A": "563366c44ef9fcabd706bb4500b04b6fb6a7ba3e0caa7570df38f2b3d68e1fa9",
+        "B": "a707ca6574d5f820725051c62d3f80e50aa4a81e2cb6394e16b95ae6c1957561"
+      },
+      "sha256": {
+        "A": "4c2bc511bac8a3ab9e4d48aaf4809286f6cffdd0f58c3d5ad5a8e4111711e3d8",
+        "B": "7c49b62b3eb3f14288280d6a6b4625c235dc049128089f8beef9d69cc34f05c7"
+      },
+      "version": "instance"
+    },
+    {
+      "case": "W04-static",
+      "code": 0,
+      "delegate": 53,
+      "delivered": [
+        "B",
+        "A"
+      ],
+      "disposition": "ActiveShadow",
+      "executionMode": "InterpreterShadow",
+      "invoke": "A",
+      "outcome": "success",
+      "planned": [
+        "B",
+        "A"
+      ],
+      "reflection": 53,
+      "roots": [
+        "A",
+        "B"
+      ],
+      "semanticHash": {
+        "A": "fd5db8d591054d43a53597a71dd7f94b8098539d4ffbfdec45cfcfe9d083949d",
+        "B": "c1180827bfd6deefd9cd7164615c636c3307fa07b5bfcfb175eca4840b3a7bf6"
+      },
+      "sha256": {
+        "A": "9a9a6a89272656769cad2cb730171074f45a0e199d6885fb36a8487ad5790936",
+        "B": "a023b9f7431157307bfa18e98e87e4e6fbcfdeb77a5e562ba1b3b31177e4a6ae"
+      },
+      "version": "static"
+    },
+    {
+      "case": "W05-static-next",
+      "code": 0,
+      "delegate": 59,
+      "delivered": [
+        "B",
+        "A"
+      ],
+      "disposition": "ActiveShadow",
+      "executionMode": "InterpreterShadow",
+      "invoke": "A",
+      "outcome": "success",
+      "planned": [
+        "B",
+        "A"
+      ],
+      "reflection": 59,
+      "roots": [
+        "A",
+        "B"
+      ],
+      "semanticHash": {
+        "A": "fd5db8d591054d43a53597a71dd7f94b8098539d4ffbfdec45cfcfe9d083949d",
+        "B": "4f1a56ea5a823998db3c2abc482b6033e2cdb1acd3db2604cb7446c7899707a2"
+      },
+      "sha256": {
+        "A": "9a9a6a89272656769cad2cb730171074f45a0e199d6885fb36a8487ad5790936",
+        "B": "a5d64d8f248ef70682c9b6ebbb7357ccd1fb521b323a5b02d414a9521afbfdec"
+      },
+      "version": "static-next"
+    },
+    {
+      "case": "W06-unchanged-caller",
+      "code": 0,
+      "delegate": 41,
+      "delivered": [
+        "B",
+        "A"
+      ],
+      "disposition": "ActiveShadow",
+      "executionMode": "InterpreterShadow",
+      "invoke": "A",
+      "outcome": "success",
+      "planned": [
+        "B",
+        "A"
+      ],
+      "reflection": 41,
+      "roots": [
+        "B"
+      ],
+      "semanticHash": {
+        "A": "61d9204a577064147b07322f2124861eca1535c094c2e8384f0c90f5977d3e37",
+        "B": "a707ca6574d5f820725051c62d3f80e50aa4a81e2cb6394e16b95ae6c1957561"
+      },
+      "sha256": {
+        "A": "db2863edd481b49e007bf18d4a1a880445c5fb7ee13ea461b84fa0d5e27b8dd6",
+        "B": "7c49b62b3eb3f14288280d6a6b4625c235dc049128089f8beef9d69cc34f05c7"
+      },
+      "version": "b-only"
+    },
+    {
+      "case": "W07-changed-provider",
+      "code": 0,
+      "delegate": 47,
+      "delivered": [
+        "B",
+        "A"
+      ],
+      "disposition": "ActiveShadow",
+      "executionMode": "InterpreterShadow",
+      "invoke": "B",
+      "outcome": "success",
+      "planned": [
+        "B",
+        "A"
+      ],
+      "reflection": 47,
+      "roots": [
+        "B"
+      ],
+      "semanticHash": {
+        "A": "61d9204a577064147b07322f2124861eca1535c094c2e8384f0c90f5977d3e37",
+        "B": "a707ca6574d5f820725051c62d3f80e50aa4a81e2cb6394e16b95ae6c1957561"
+      },
+      "sha256": {
+        "A": "db2863edd481b49e007bf18d4a1a880445c5fb7ee13ea461b84fa0d5e27b8dd6",
+        "B": "7c49b62b3eb3f14288280d6a6b4625c235dc049128089f8beef9d69cc34f05c7"
+      },
+      "version": "b-only"
+    },
+    {
+      "case": "W08-consumer-first",
+      "code": 13,
+      "delegate": 0,
+      "delivered": [
+        "A",
+        "B"
+      ],
+      "disposition": "CorrectInputOrAbort",
+      "executionMode": null,
+      "invoke": "",
+      "outcome": "closure-reject",
+      "planned": [
+        "B",
+        "A"
+      ],
+      "reflection": 0,
+      "roots": [
+        "A",
+        "B"
+      ],
+      "semanticHash": {
+        "A": "fd5db8d591054d43a53597a71dd7f94b8098539d4ffbfdec45cfcfe9d083949d",
+        "B": "c1180827bfd6deefd9cd7164615c636c3307fa07b5bfcfb175eca4840b3a7bf6"
+      },
+      "sha256": {
+        "A": "9a9a6a89272656769cad2cb730171074f45a0e199d6885fb36a8487ad5790936",
+        "B": "a023b9f7431157307bfa18e98e87e4e6fbcfdeb77a5e562ba1b3b31177e4a6ae"
+      },
+      "version": "static"
+    },
+    {
+      "case": "W09-omitted-consumer",
+      "code": 14,
+      "delegate": 0,
+      "delivered": [
+        "B"
+      ],
+      "disposition": "CorrectInputOrAbort",
+      "executionMode": null,
+      "invoke": "",
+      "outcome": "closure-reject",
+      "planned": [
+        "B",
+        "A"
+      ],
+      "reflection": 0,
+      "roots": [
+        "B"
+      ],
+      "semanticHash": {
+        "A": "61d9204a577064147b07322f2124861eca1535c094c2e8384f0c90f5977d3e37",
+        "B": "a707ca6574d5f820725051c62d3f80e50aa4a81e2cb6394e16b95ae6c1957561"
+      },
+      "sha256": {
+        "B": "7c49b62b3eb3f14288280d6a6b4625c235dc049128089f8beef9d69cc34f05c7"
+      },
+      "version": "b-only"
+    }
+  ],
+  "kind": "R03CallerReplayV1",
+  "matrixRole": "caller-switch",
+  "processes": 10,
+  "profile": {
+    "compilation": {
+      "compilers": 285,
+      "derived": {
+        "279": "b06b5e3e6b6f8d818086ee51de67ae394729f4b4768fafd4bd7a8e4126c47d4f"
+      },
+      "originalInputs": 2464,
+      "sharedInputsSha256": "b0fe11ad56635d33bbcc38a23904699b69d16bcb6896ed1f8abaa7448acf476f"
+    },
+    "counts": {
+      "compile": 283,
+      "link": 1,
+      "pch": 2,
+      "sign": 3
+    },
+    "observations": [
+      {
+        "birth": [
+          1797152883,
+          362742
+        ],
+        "case": "W00-installed-A",
+        "exitSha256": "e6107713542fb029e9d1c5fb274927ef495a09a78cef2ff0969943163129194e",
+        "imagesSha256": "31b0e85170d363b7a4427fe683b52cf980b0d81a831a5fb05cea5c624db49052",
+        "pid": 71256,
+        "rawSha256": "fce9cf195617cf622438323ea871dcc3d5cb846ebc87054a66bd7676824e8ede",
+        "runId": "c3dcac534da340d9bfbc67568effe974",
+        "semantic": {
+          "baselineUses": [],
+          "commitOrder": [],
+          "delegate": 41,
+          "delivered": [],
+          "disposition": "BaselineUnselected",
+          "executionMode": "AotBaseline",
+          "generation": 0,
+          "invoke": "A",
+          "mvid": {},
+          "nativeCalls": 0,
+          "outcome": "baseline",
+          "reflection": 41,
+          "runtimeAcceptance": false,
+          "semanticRoots": [],
+          "sha256": {},
+          "version": "baseline"
+        }
+      },
+      {
+        "birth": [
+          1797152886,
+          131225
+        ],
+        "case": "W01-installed-B",
+        "exitSha256": "7d71a5912ae42f98a208f9b98afba1e9e39e0790b8e0c2b5c10d07139cd8aaf8",
+        "imagesSha256": "31b0e85170d363b7a4427fe683b52cf980b0d81a831a5fb05cea5c624db49052",
+        "pid": 71272,
+        "rawSha256": "75363a0029db4727f951b617cf588e45da9a911fb72018e6d5b1447a8814cbb0",
+        "runId": "ce774dc8ac8d4a0d9c7c7c67d79b320e",
+        "semantic": {
+          "baselineUses": [],
+          "commitOrder": [],
+          "delegate": 41,
+          "delivered": [],
+          "disposition": "BaselineUnselected",
+          "executionMode": "AotBaseline",
+          "generation": 0,
+          "invoke": "B",
+          "mvid": {},
+          "nativeCalls": 0,
+          "outcome": "baseline",
+          "reflection": 41,
+          "runtimeAcceptance": false,
+          "semanticRoots": [],
+          "sha256": {},
+          "version": "baseline"
+        }
+      },
+      {
+        "birth": [
+          1797152888,
+          664403
+        ],
+        "case": "W02-caller-only",
+        "exitSha256": "486e5cfcfea5ee03b33bde642b2f776c5c7676c35613c7d0da06651e6323103a",
+        "imagesSha256": "31b0e85170d363b7a4427fe683b52cf980b0d81a831a5fb05cea5c624db49052",
+        "pid": 71287,
+        "rawSha256": "7931782bf0be451e18236db73061290c2640cf21366ff8940c13398d3eca904c",
+        "runId": "34f97778728c43ecaa88636ed9909004",
+        "semantic": {
+          "baselineUses": [
+            "B"
+          ],
+          "commitOrder": [
+            "A"
+          ],
+          "delegate": 41,
+          "delivered": [
+            "A"
+          ],
+          "disposition": "ActiveShadow",
+          "executionMode": "InterpreterShadow",
+          "generation": 1,
+          "invoke": "A",
+          "mvid": {
+            "A": "a53b0842-2d03-569e-8040-807a5ede0798"
+          },
+          "outcome": "success",
+          "provider": {
+            "assemblyName": "B",
+            "isConstructedGeneric": false,
+            "isInterpreter": false,
+            "typeName": "R03.Node",
+            "usesStagedMetadata": false
+          },
+          "reflection": 41,
+          "runtimeAcceptance": false,
+          "semanticRoots": [
+            "A"
+          ],
+          "sha256": {
+            "A": "4c2bc511bac8a3ab9e4d48aaf4809286f6cffdd0f58c3d5ad5a8e4111711e3d8"
+          },
+          "state": 6,
+          "value": 41,
+          "version": "a-only",
+          "warmWindow": {
+            "broadColdEvents": [],
+            "broadCounterDelta": {
+              "admissionCacheHits": 10000,
+              "admissionCacheMisses": 0,
+              "admissionEntries": 0,
+              "admissionProofAttempts": 0,
+              "admissionProofRejections": 0,
+              "admissionRetainedBytes": 0,
+              "admissionUnready": 0,
+              "baselineStateChecks": 10000,
+              "fieldWorkspaceBuilds": 0,
+              "genericContextChecks": 0,
+              "interfaceWorkspaceBuilds": 0,
+              "layoutCheckCalls": 0
+            },
+            "exactLoopProofDelta": 0,
+            "ownerThread": 1,
+            "policy": "R03ExactAllocationWindowV1",
+            "producerFence": {
+              "acquired": true,
+              "admitted": 2,
+              "completed": 2,
+              "deferred": 1,
+              "deferredCompleted": 1,
+              "drained": true,
+              "elapsedMicros": 13214,
+              "expired": false,
+              "invalid": false,
+              "leaseMs": 5000,
+              "ownerOsThread": 8270503296,
+              "policy": "R03ArrayPoolFinalizerFenceV1",
+              "released": true,
+              "requested": true
+            },
+            "runtimeAcceptance": false,
+            "target": {
+              "assembly": "A",
+              "name": "Node",
+              "namespace": "R03",
+              "physical": "0x1198c5b30",
+              "typeKey": "type(1:a/3:R03/4:Node@0)"
+            }
+          }
+        }
+      },
+      {
+        "birth": [
+          1797152891,
+          177118
+        ],
+        "case": "W03-instance",
+        "exitSha256": "2d1acb04610e3dff92d01d8174d2fccc79fb99bbc74149b844473abbc7eeb890",
+        "imagesSha256": "31b0e85170d363b7a4427fe683b52cf980b0d81a831a5fb05cea5c624db49052",
+        "pid": 71302,
+        "rawSha256": "1c5c418d47cfad567bcaef7ddb16b3fa81337e9493767de2b7da241276c22d61",
+        "runId": "6503e4389dcc40f0823ef77283297d0a",
+        "semantic": {
+          "baselineUses": [],
+          "commitOrder": [
+            "B",
+            "A"
+          ],
+          "delegate": 47,
+          "delivered": [
+            "B",
+            "A"
+          ],
+          "disposition": "ActiveShadow",
+          "executionMode": "InterpreterShadow",
+          "generation": 1,
+          "invoke": "A",
+          "mvid": {
+            "A": "a53b0842-2d03-569e-8040-807a5ede0798",
+            "B": "545cd19c-1192-5b92-8175-80a450d24445"
+          },
+          "outcome": "success",
+          "provider": {
+            "assemblyName": "B",
+            "isConstructedGeneric": false,
+            "isInterpreter": true,
+            "typeName": "R03.Node",
+            "usesStagedMetadata": true
+          },
+          "reflection": 47,
+          "runtimeAcceptance": false,
+          "semanticRoots": [
+            "A",
+            "B"
+          ],
+          "sha256": {
+            "A": "4c2bc511bac8a3ab9e4d48aaf4809286f6cffdd0f58c3d5ad5a8e4111711e3d8",
+            "B": "7c49b62b3eb3f14288280d6a6b4625c235dc049128089f8beef9d69cc34f05c7"
+          },
+          "state": 6,
+          "value": 47,
+          "version": "instance",
+          "warmWindow": {
+            "broadColdEvents": [],
+            "broadCounterDelta": {
+              "admissionCacheHits": 10000,
+              "admissionCacheMisses": 0,
+              "admissionEntries": 0,
+              "admissionProofAttempts": 0,
+              "admissionProofRejections": 0,
+              "admissionRetainedBytes": 0,
+              "admissionUnready": 0,
+              "baselineStateChecks": 10000,
+              "fieldWorkspaceBuilds": 0,
+              "genericContextChecks": 0,
+              "interfaceWorkspaceBuilds": 0,
+              "layoutCheckCalls": 0
+            },
+            "exactLoopProofDelta": 0,
+            "ownerThread": 1,
+            "policy": "R03ExactAllocationWindowV1",
+            "producerFence": {
+              "acquired": true,
+              "admitted": 2,
+              "completed": 2,
+              "deferred": 1,
+              "deferredCompleted": 1,
+              "drained": true,
+              "elapsedMicros": 13640,
+              "expired": false,
+              "invalid": false,
+              "leaseMs": 5000,
+              "ownerOsThread": 8270503296,
+              "policy": "R03ArrayPoolFinalizerFenceV1",
+              "released": true,
+              "requested": true
+            },
+            "runtimeAcceptance": false,
+            "target": {
+              "assembly": "A",
+              "name": "Node",
+              "namespace": "R03",
+              "physical": "0x118246c70",
+              "typeKey": "type(1:a/3:R03/4:Node@0)"
+            }
+          }
+        }
+      },
+      {
+        "birth": [
+          1797152893,
+          751346
+        ],
+        "case": "W04-static",
+        "exitSha256": "3151f45212de110d410703ec0f1796fe83f5bfb37863699eca11c7b5b4e8ad51",
+        "imagesSha256": "31b0e85170d363b7a4427fe683b52cf980b0d81a831a5fb05cea5c624db49052",
+        "pid": 71317,
+        "rawSha256": "95713e7ffe7e773c2c3228d4bf423994b25678bbb5c718ccd77230935be3f0b4",
+        "runId": "43d520271d59443fb76ac20af9a26f8e",
+        "semantic": {
+          "baselineUses": [],
+          "commitOrder": [
+            "B",
+            "A"
+          ],
+          "delegate": 53,
+          "delivered": [
+            "B",
+            "A"
+          ],
+          "disposition": "ActiveShadow",
+          "executionMode": "InterpreterShadow",
+          "generation": 1,
+          "invoke": "A",
+          "mvid": {
+            "A": "642bc4e7-f799-5b7e-903b-0f954b0e3fca",
+            "B": "f331092e-f7b6-5687-a5d8-b153852b1600"
+          },
+          "outcome": "success",
+          "provider": {
+            "assemblyName": "B",
+            "isConstructedGeneric": false,
+            "isInterpreter": true,
+            "typeName": "R03.Node",
+            "usesStagedMetadata": true
+          },
+          "reflection": 53,
+          "runtimeAcceptance": false,
+          "semanticRoots": [
+            "A",
+            "B"
+          ],
+          "sha256": {
+            "A": "9a9a6a89272656769cad2cb730171074f45a0e199d6885fb36a8487ad5790936",
+            "B": "a023b9f7431157307bfa18e98e87e4e6fbcfdeb77a5e562ba1b3b31177e4a6ae"
+          },
+          "state": 6,
+          "value": 53,
+          "version": "static",
+          "warmWindow": {
+            "broadColdEvents": [],
+            "broadCounterDelta": {
+              "admissionCacheHits": 10000,
+              "admissionCacheMisses": 0,
+              "admissionEntries": 0,
+              "admissionProofAttempts": 0,
+              "admissionProofRejections": 0,
+              "admissionRetainedBytes": 0,
+              "admissionUnready": 0,
+              "baselineStateChecks": 10000,
+              "fieldWorkspaceBuilds": 0,
+              "genericContextChecks": 0,
+              "interfaceWorkspaceBuilds": 0,
+              "layoutCheckCalls": 0
+            },
+            "exactLoopProofDelta": 0,
+            "ownerThread": 1,
+            "policy": "R03ExactAllocationWindowV1",
+            "producerFence": {
+              "acquired": true,
+              "admitted": 2,
+              "completed": 2,
+              "deferred": 1,
+              "deferredCompleted": 1,
+              "drained": true,
+              "elapsedMicros": 13711,
+              "expired": false,
+              "invalid": false,
+              "leaseMs": 5000,
+              "ownerOsThread": 8270503296,
+              "policy": "R03ArrayPoolFinalizerFenceV1",
+              "released": true,
+              "requested": true
+            },
+            "runtimeAcceptance": false,
+            "target": {
+              "assembly": "A",
+              "name": "Node",
+              "namespace": "R03",
+              "physical": "0x11c746c60",
+              "typeKey": "type(1:a/3:R03/4:Node@0)"
+            }
+          }
+        }
+      },
+      {
+        "birth": [
+          1797152896,
+          237296
+        ],
+        "case": "W05-static-next",
+        "exitSha256": "5df4bb7517016cc8a801f32f37866db5e892fcdc658706f9dd4240607f0b235e",
+        "imagesSha256": "31b0e85170d363b7a4427fe683b52cf980b0d81a831a5fb05cea5c624db49052",
+        "pid": 71332,
+        "rawSha256": "0904aa699a2ad27c8b23dc3dad7ba8807ea81ed10e5c61fcde77ecc735ccbd39",
+        "runId": "c46df5003c3640d4a974d70e1d7918a6",
+        "semantic": {
+          "baselineUses": [],
+          "commitOrder": [
+            "B",
+            "A"
+          ],
+          "delegate": 59,
+          "delivered": [
+            "B",
+            "A"
+          ],
+          "disposition": "ActiveShadow",
+          "executionMode": "InterpreterShadow",
+          "generation": 1,
+          "invoke": "A",
+          "mvid": {
+            "A": "642bc4e7-f799-5b7e-903b-0f954b0e3fca",
+            "B": "889fd2ff-3ccc-536b-85fe-4ce126ca0bf7"
+          },
+          "outcome": "success",
+          "provider": {
+            "assemblyName": "B",
+            "isConstructedGeneric": false,
+            "isInterpreter": true,
+            "typeName": "R03.Node",
+            "usesStagedMetadata": true
+          },
+          "reflection": 59,
+          "runtimeAcceptance": false,
+          "semanticRoots": [
+            "A",
+            "B"
+          ],
+          "sha256": {
+            "A": "9a9a6a89272656769cad2cb730171074f45a0e199d6885fb36a8487ad5790936",
+            "B": "a5d64d8f248ef70682c9b6ebbb7357ccd1fb521b323a5b02d414a9521afbfdec"
+          },
+          "state": 6,
+          "value": 59,
+          "version": "static-next",
+          "warmWindow": {
+            "broadColdEvents": [],
+            "broadCounterDelta": {
+              "admissionCacheHits": 10000,
+              "admissionCacheMisses": 0,
+              "admissionEntries": 0,
+              "admissionProofAttempts": 0,
+              "admissionProofRejections": 0,
+              "admissionRetainedBytes": 0,
+              "admissionUnready": 0,
+              "baselineStateChecks": 10000,
+              "fieldWorkspaceBuilds": 0,
+              "genericContextChecks": 0,
+              "interfaceWorkspaceBuilds": 0,
+              "layoutCheckCalls": 0
+            },
+            "exactLoopProofDelta": 0,
+            "ownerThread": 1,
+            "policy": "R03ExactAllocationWindowV1",
+            "producerFence": {
+              "acquired": true,
+              "admitted": 2,
+              "completed": 2,
+              "deferred": 1,
+              "deferredCompleted": 1,
+              "drained": true,
+              "elapsedMicros": 12878,
+              "expired": false,
+              "invalid": false,
+              "leaseMs": 5000,
+              "ownerOsThread": 8270503296,
+              "policy": "R03ArrayPoolFinalizerFenceV1",
+              "released": true,
+              "requested": true
+            },
+            "runtimeAcceptance": false,
+            "target": {
+              "assembly": "A",
+              "name": "Node",
+              "namespace": "R03",
+              "physical": "0x11c046c60",
+              "typeKey": "type(1:a/3:R03/4:Node@0)"
+            }
+          }
+        }
+      },
+      {
+        "birth": [
+          1797152898,
+          750673
+        ],
+        "case": "W06-unchanged-caller",
+        "exitSha256": "e9ab5fae7ab63bf3be5621302c4888b7fa4510a7eb2c5ac06a59e157d214dccf",
+        "imagesSha256": "31b0e85170d363b7a4427fe683b52cf980b0d81a831a5fb05cea5c624db49052",
+        "pid": 71347,
+        "rawSha256": "d7106678b633c1217c9a216c6a9388b3d304f0f40edb6829266db31429dccbb5",
+        "runId": "8860b95257234e108638c43fc36e3790",
+        "semantic": {
+          "baselineUses": [],
+          "commitOrder": [
+            "B",
+            "A"
+          ],
+          "delegate": 41,
+          "delivered": [
+            "B",
+            "A"
+          ],
+          "disposition": "ActiveShadow",
+          "executionMode": "InterpreterShadow",
+          "generation": 1,
+          "invoke": "A",
+          "mvid": {
+            "A": "87d8b6bb-8c11-29e6-8ef2-dd9f2d044eeb",
+            "B": "545cd19c-1192-5b92-8175-80a450d24445"
+          },
+          "outcome": "success",
+          "reflection": 41,
+          "runtimeAcceptance": false,
+          "semanticRoots": [
+            "B"
+          ],
+          "sha256": {
+            "A": "db2863edd481b49e007bf18d4a1a880445c5fb7ee13ea461b84fa0d5e27b8dd6",
+            "B": "7c49b62b3eb3f14288280d6a6b4625c235dc049128089f8beef9d69cc34f05c7"
+          },
+          "state": 6,
+          "value": 41,
+          "version": "b-only",
+          "warmWindow": {
+            "broadColdEvents": [],
+            "broadCounterDelta": {
+              "admissionCacheHits": 10000,
+              "admissionCacheMisses": 0,
+              "admissionEntries": 0,
+              "admissionProofAttempts": 0,
+              "admissionProofRejections": 0,
+              "admissionRetainedBytes": 0,
+              "admissionUnready": 0,
+              "baselineStateChecks": 10000,
+              "fieldWorkspaceBuilds": 0,
+              "genericContextChecks": 0,
+              "interfaceWorkspaceBuilds": 0,
+              "layoutCheckCalls": 0
+            },
+            "exactLoopProofDelta": 0,
+            "ownerThread": 1,
+            "policy": "R03ExactAllocationWindowV1",
+            "producerFence": {
+              "acquired": true,
+              "admitted": 2,
+              "completed": 2,
+              "deferred": 1,
+              "deferredCompleted": 1,
+              "drained": true,
+              "elapsedMicros": 12685,
+              "expired": false,
+              "invalid": false,
+              "leaseMs": 5000,
+              "ownerOsThread": 8270503296,
+              "policy": "R03ArrayPoolFinalizerFenceV1",
+              "released": true,
+              "requested": true
+            },
+            "runtimeAcceptance": false,
+            "target": {
+              "assembly": "A",
+              "name": "Node",
+              "namespace": "R03",
+              "physical": "0x11b886c70",
+              "typeKey": "type(1:a/3:R03/4:Node@0)"
+            }
+          }
+        }
+      },
+      {
+        "birth": [
+          1797152901,
+          267172
+        ],
+        "case": "W07-changed-provider",
+        "exitSha256": "81b9f61ab5726b6591973d95fe38b3e6da21f92680d424ba6dad19bef04aa3d8",
+        "imagesSha256": "31b0e85170d363b7a4427fe683b52cf980b0d81a831a5fb05cea5c624db49052",
+        "pid": 71362,
+        "rawSha256": "3a204e44542ea45dfe1a10764f01d76aa354a51fe6458751983e66493593baa7",
+        "runId": "a4a47e20f330439786ae3c04ad9d4f5c",
+        "semantic": {
+          "baselineUses": [],
+          "commitOrder": [
+            "B",
+            "A"
+          ],
+          "delegate": 47,
+          "delivered": [
+            "B",
+            "A"
+          ],
+          "disposition": "ActiveShadow",
+          "executionMode": "InterpreterShadow",
+          "generation": 1,
+          "invoke": "B",
+          "mvid": {
+            "A": "87d8b6bb-8c11-29e6-8ef2-dd9f2d044eeb",
+            "B": "545cd19c-1192-5b92-8175-80a450d24445"
+          },
+          "outcome": "success",
+          "reflection": 47,
+          "runtimeAcceptance": false,
+          "semanticRoots": [
+            "B"
+          ],
+          "sha256": {
+            "A": "db2863edd481b49e007bf18d4a1a880445c5fb7ee13ea461b84fa0d5e27b8dd6",
+            "B": "7c49b62b3eb3f14288280d6a6b4625c235dc049128089f8beef9d69cc34f05c7"
+          },
+          "state": 6,
+          "value": 47,
+          "version": "b-only",
+          "warmWindow": {
+            "broadColdEvents": [],
+            "broadCounterDelta": {
+              "admissionCacheHits": 10000,
+              "admissionCacheMisses": 0,
+              "admissionEntries": 0,
+              "admissionProofAttempts": 0,
+              "admissionProofRejections": 0,
+              "admissionRetainedBytes": 0,
+              "admissionUnready": 0,
+              "baselineStateChecks": 10000,
+              "fieldWorkspaceBuilds": 0,
+              "genericContextChecks": 0,
+              "interfaceWorkspaceBuilds": 0,
+              "layoutCheckCalls": 0
+            },
+            "exactLoopProofDelta": 0,
+            "ownerThread": 1,
+            "policy": "R03ExactAllocationWindowV1",
+            "producerFence": {
+              "acquired": true,
+              "admitted": 2,
+              "completed": 2,
+              "deferred": 1,
+              "deferredCompleted": 1,
+              "drained": true,
+              "elapsedMicros": 13576,
+              "expired": false,
+              "invalid": false,
+              "leaseMs": 5000,
+              "ownerOsThread": 8270503296,
+              "policy": "R03ArrayPoolFinalizerFenceV1",
+              "released": true,
+              "requested": true
+            },
+            "runtimeAcceptance": false,
+            "target": {
+              "assembly": "B",
+              "name": "Node",
+              "namespace": "R03",
+              "physical": "0x11c6466d0",
+              "typeKey": "type(1:b/3:R03/4:Node@0)"
+            }
+          }
+        }
+      },
+      {
+        "birth": [
+          1797152903,
+          760948
+        ],
+        "case": "W08-consumer-first",
+        "exitSha256": "89e5af750e0fc0b04c466d709a88bad4e89ef9d693976892a3a666427fe9596a",
+        "imagesSha256": "31b0e85170d363b7a4427fe683b52cf980b0d81a831a5fb05cea5c624db49052",
+        "pid": 71377,
+        "rawSha256": "0bf36589e88d024f2700749d6dc10e9d0db495b88b3556f537b21206e32edeb5",
+        "runId": "5f19683f04d74d618859aa70cf1bf0a4",
+        "semantic": {
+          "code": 13,
+          "delegate": 0,
+          "delivered": [
+            "A",
+            "B"
+          ],
+          "disposition": "CorrectInputOrAbort",
+          "invoke": "",
+          "outcome": "closure-reject",
+          "reason": "Manifest load order is not provider-before-consumer: B -> A",
+          "reflection": 0,
+          "runtimeAcceptance": false,
+          "semanticRoots": [
+            "A",
+            "B"
+          ],
+          "sha256": {
+            "A": "9a9a6a89272656769cad2cb730171074f45a0e199d6885fb36a8487ad5790936",
+            "B": "a023b9f7431157307bfa18e98e87e4e6fbcfdeb77a5e562ba1b3b31177e4a6ae"
+          },
+          "state": 3,
+          "version": "static"
+        }
+      },
+      {
+        "birth": [
+          1797152906,
+          283688
+        ],
+        "case": "W09-omitted-consumer",
+        "exitSha256": "ded77dd37a3f49684020288aec30dc3efda3c91fddf81f6ec3eea6e4ef8e8bf1",
+        "imagesSha256": "31b0e85170d363b7a4427fe683b52cf980b0d81a831a5fb05cea5c624db49052",
+        "pid": 71392,
+        "rawSha256": "912a1e0e2f813334f0b2fd75aac3af01ea1018788753c7dc8c7f0534e6e75c47",
+        "runId": "01297710b02e4844b0cec89e3a2e0d9e",
+        "semantic": {
+          "code": 14,
+          "delegate": 0,
+          "delivered": [
+            "B"
+          ],
+          "disposition": "CorrectInputOrAbort",
+          "invoke": "",
+          "outcome": "closure-reject",
+          "reason": "ShadowClosureViolation Requester=A Provider=B ReferenceIndex=1 Path=A -> B Site=Validate.PhysicalAotAssemblyRef",
+          "reflection": 0,
+          "runtimeAcceptance": false,
+          "semanticRoots": [
+            "B"
+          ],
+          "sha256": {
+            "B": "7c49b62b3eb3f14288280d6a6b4625c235dc049128089f8beef9d69cc34f05c7"
+          },
+          "state": 3,
+          "version": "b-only"
+        }
+      }
+    ],
+    "package": {
+      "appFiles": 22,
+      "libraries": 47,
+      "mappedMembers": 4,
+      "objects": 283,
+      "packageSha256": "1d0d1c0dedc767c189eac2b81a0aad0846f5ffec31142d2efd507d0d1242267d",
+      "retained": [
+        "Contents/Resources/DefaultPreferences.plist"
+      ],
+      "tracedMembers": 288,
+      "unsignedSha256": "c0c82b6a3c362c650dbdf003762c4dff3f6852a8eaefd016f052735dc589182a"
+    },
+    "pins": {
+      "build": "553840e1-19b7-4793-90c6-169a8d435a1b",
+      "index": "2856d4c19376684b966310e16ee9d241f1a98aeb17520a9cc63b0640add88e70",
+      "matrix": "da43b6d8638f3f1afb47f26eb00bb983b1a36160726b855f57ecae1ad395aa56",
+      "package": "1d0d1c0dedc767c189eac2b81a0aad0846f5ffec31142d2efd507d0d1242267d",
+      "pids": [
+        71256,
+        71272,
+        71287,
+        71302,
+        71317,
+        71332,
+        71347,
+        71362,
+        71377,
+        71392
+      ],
+      "run": "a1336ff0-c7b4-4783-a5fc-d7cf72591195",
+      "supervised": "1f5561fb0d186933ad8fb46b3ed42c6f4a40e9fc4cc19773036044069a655bb8"
+    },
+    "signedSha256": {
+      "Contents/Frameworks/GameAssembly.dylib": "bfb60c208462f8987b9332b2e3ea0ce5452c0f7cff5cd71822c87661fd482789",
+      "Contents/Frameworks/UnityPlayer.dylib": "417339d1c2d2b7bff00e30ac0f7cf0f25ed8918e1511c2340ca756090bb92c5f",
+      "Contents/MacOS/R03Isolated": "bf2b1de0dd2ad885c9574c31207807c6dbfd696c293a648c8763e467da70fb5d"
+    }
+  },
+  "relativeStatic": {
+    "after": {
+      "A": "fd5db8d591054d43a53597a71dd7f94b8098539d4ffbfdec45cfcfe9d083949d",
+      "B": "4f1a56ea5a823998db3c2abc482b6033e2cdb1acd3db2604cb7446c7899707a2"
+    },
+    "before": {
+      "A": "fd5db8d591054d43a53597a71dd7f94b8098539d4ffbfdec45cfcfe9d083949d",
+      "B": "c1180827bfd6deefd9cd7164615c636c3307fa07b5bfcfb175eca4840b3a7bf6"
+    },
+    "closure": [
+      "A",
+      "B"
+    ],
+    "order": [
+      "B",
+      "A"
+    ],
+    "roots": [
+      "B"
+    ]
+  },
+  "result": "Reconciled",
+  "runtimeAcceptance": false,
+  "sampledMappings": 30,
+  "versions": {
+    "a-only": {
+      "after": {
+        "A": "563366c44ef9fcabd706bb4500b04b6fb6a7ba3e0caa7570df38f2b3d68e1fa9",
+        "B": "28c685c5e3030063ae2017af3755764d07f29e0ff9753e6f4ae7dfec05d410e9"
+      },
+      "before": {
+        "A": "61d9204a577064147b07322f2124861eca1535c094c2e8384f0c90f5977d3e37",
+        "B": "28c685c5e3030063ae2017af3755764d07f29e0ff9753e6f4ae7dfec05d410e9"
+      },
+      "closure": [
+        "A"
+      ],
+      "order": [
+        "A"
+      ],
+      "roots": [
+        "A"
+      ]
+    },
+    "b-only": {
+      "after": {
+        "A": "61d9204a577064147b07322f2124861eca1535c094c2e8384f0c90f5977d3e37",
+        "B": "a707ca6574d5f820725051c62d3f80e50aa4a81e2cb6394e16b95ae6c1957561"
+      },
+      "before": {
+        "A": "61d9204a577064147b07322f2124861eca1535c094c2e8384f0c90f5977d3e37",
+        "B": "28c685c5e3030063ae2017af3755764d07f29e0ff9753e6f4ae7dfec05d410e9"
+      },
+      "closure": [
+        "A",
+        "B"
+      ],
+      "order": [
+        "B",
+        "A"
+      ],
+      "roots": [
+        "B"
+      ]
+    },
+    "baseline": {
+      "after": {
+        "A": "61d9204a577064147b07322f2124861eca1535c094c2e8384f0c90f5977d3e37",
+        "B": "28c685c5e3030063ae2017af3755764d07f29e0ff9753e6f4ae7dfec05d410e9"
+      },
+      "before": {
+        "A": "61d9204a577064147b07322f2124861eca1535c094c2e8384f0c90f5977d3e37",
+        "B": "28c685c5e3030063ae2017af3755764d07f29e0ff9753e6f4ae7dfec05d410e9"
+      },
+      "closure": [],
+      "order": [],
+      "roots": []
+    },
+    "instance": {
+      "after": {
+        "A": "563366c44ef9fcabd706bb4500b04b6fb6a7ba3e0caa7570df38f2b3d68e1fa9",
+        "B": "a707ca6574d5f820725051c62d3f80e50aa4a81e2cb6394e16b95ae6c1957561"
+      },
+      "before": {
+        "A": "61d9204a577064147b07322f2124861eca1535c094c2e8384f0c90f5977d3e37",
+        "B": "28c685c5e3030063ae2017af3755764d07f29e0ff9753e6f4ae7dfec05d410e9"
+      },
+      "closure": [
+        "A",
+        "B"
+      ],
+      "order": [
+        "B",
+        "A"
+      ],
+      "roots": [
+        "A",
+        "B"
+      ]
+    },
+    "static": {
+      "after": {
+        "A": "fd5db8d591054d43a53597a71dd7f94b8098539d4ffbfdec45cfcfe9d083949d",
+        "B": "c1180827bfd6deefd9cd7164615c636c3307fa07b5bfcfb175eca4840b3a7bf6"
+      },
+      "before": {
+        "A": "61d9204a577064147b07322f2124861eca1535c094c2e8384f0c90f5977d3e37",
+        "B": "28c685c5e3030063ae2017af3755764d07f29e0ff9753e6f4ae7dfec05d410e9"
+      },
+      "closure": [
+        "A",
+        "B"
+      ],
+      "order": [
+        "B",
+        "A"
+      ],
+      "roots": [
+        "A",
+        "B"
+      ]
+    },
+    "static-next": {
+      "after": {
+        "A": "fd5db8d591054d43a53597a71dd7f94b8098539d4ffbfdec45cfcfe9d083949d",
+        "B": "4f1a56ea5a823998db3c2abc482b6033e2cdb1acd3db2604cb7446c7899707a2"
+      },
+      "before": {
+        "A": "61d9204a577064147b07322f2124861eca1535c094c2e8384f0c90f5977d3e37",
+        "B": "28c685c5e3030063ae2017af3755764d07f29e0ff9753e6f4ae7dfec05d410e9"
+      },
+      "closure": [
+        "A",
+        "B"
+      ],
+      "order": [
+        "B",
+        "A"
+      ],
+      "roots": [
+        "A",
+        "B"
+      ]
+    }
+  }
+}

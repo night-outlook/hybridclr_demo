@@ -1,3 +1,45 @@
+# R03-M07-CALLER-SWITCH-LV04 · 13 December 2026
+
+**Reconciled for the retained Release ON package.** A called the expected B after the instance-to-static change. A B-only change selected the unchanged consumer A. Validation refused reversed provider order and incomplete closure before publication. All seven [production graph comparisons](../History/M07R/R03/caller-switch-373ebf540c68/results.json) and ten [Player cases](../History/M07R/R03/caller-switch-373ebf540c68/matrix.json) matched. Both [read-only replays](../History/M07R/R03/caller-switch-373ebf540c68/first.json) matched byte for byte. [Phase exits, identities, paths and digests](../History/M07R/R03/caller-switch-373ebf540c68/RESULT.json).
+
+## What the Player observed
+
+| Case | Delivered | Reflection and delegate | Observation |
+|---|---|---|---|
+| W00 / W01 | None | 41 / 41 in each | Installed A and B respectively, AotBaseline |
+| W02 | A | 41 / 41 | Interpreter A used newobj and callvirt into AOT B. Baseline use recorded for B. |
+| W03 | B then A | 47 / 47 | Instance call into interpreter B |
+| W04 | B then A | 53 / 53 | Direct static call into interpreter B |
+| W05 | B then A | 59 / 59 | Same A bytes, second static B |
+| W06 | B then original A | 41 / 41 | Original A switched to the interpreter and returned its own constant |
+| W07 | B then original A | 47 / 47 | Independent invocation of updated B |
+| W08 | A then B | No invocation | Validate 13, reversed order |
+| W09 | B alone | No invocation | Validate 14, omitted A |
+
+Each positive process verified class identity, execution mode and 10,000 warm allocations. W02–W07 committed in state 6, generation 1, ActiveShadow. W06 demonstrates switching via a field reference. Only W02–W05 exercise calls from A into B.
+
+W08 and W09 stayed Staged in state 3, generation 0, CorrectInputOrAbort. Neither published, committed, exposed staged classes, initialized runtime metadata, invoked an entry or ran a warm window. The exact reasons were `Manifest load order is not provider-before-consumer: B -> A` and `ShadowClosureViolation Requester=A Provider=B ReferenceIndex=1 Path=A -> B Site=Validate.PhysicalAotAssemblyRef`.
+
+The installed baseline produced an empty plan. A alone selected A. B alone selected B then the exact original A. The instance update and both static updates each changed A and B relative to installation and selected B then A. Comparing static downloads separately changed only B and still required B then A. All ten replay joins matched the semantic roots, byte identities, delivery and decisions. All ten exited 0, including both refusals. Births, PIDs, run IDs, raw and exit hashes were distinct. The 30 samples matched launcher, UnityPlayer and GameAssembly. No native tail, relaunch or continuous-mapping claim.
+
+## Provenance
+
+Verified the four clean mainline trees, origins, remote heads and S history under the workspace lock. H4 `ed6b126c37be95dd888ceded7f932ccf6ed26abb` changed only the four specified documentation files over P4 `373ebf540c682f402bcf1d63192449d85499de7f`, tree `d3463e8631c789c0a11dc215077161b52d3758d6`, parent LV03 `31936a465e0070bda2f740d196d9b656c07c24a0`. [Inspection](../History/M07R/R03/caller-switch-373ebf540c68/inspect.json) distinguishes H4 runner, H3/N3/U/V3 native package and B managed generation. LV03 and S admission summaries matched the expected hashes. The prior 22-file audit and strict deep signature matched. All 285 dependency files remained and the retired outputs stayed absent. Signed version-31 metadata lists mscorlib and B for A, with B at index 1. B references only mscorlib.
+
+macOS 26.5.2 (25F84) arm64, /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 3.14.6, Unity 2022.3.62f2 (7670c08855a9), Mono 6.13.0 and csc 3.7.0-5.20367.1. [Graph inputs](../History/M07R/R03/caller-switch-373ebf540c68/inputs.json) pin the exact Unity tool paths, sibling dnlib.dll and production sources. Command Line Tools /Library/Developer/CommandLineTools/usr/bin/clang++ 21.0.0, ld-1267, SDK 26.5, /usr/bin/codesign and /usr/sbin/lsof 4.91. Both Python modes passed 333 tests each, policy 4 and Mac observer 14 with no skips. Only the standalone graph host was compiled.
+
+## Capacity and retention
+
+A tool-path grep exited 1 after the first successful console inventory and ended that shell. The lock stayed held. The first sample measured 75,354,857,472 free bytes. The [repeat before allocation](../History/M07R/R03/caller-switch-373ebf540c68/initial.json) matched all 65 previous root allocations, as did the first. No historical cleanup was eligible. The [graph](../History/M07R/R03/caller-switch-373ebf540c68/graph.json) passed the 256/16 MiB plan. [Player admission](../History/M07R/R03/caller-switch-373ebf540c68/player-space.json) passed 1,024/512 MiB separately, with 35,921,920 bytes beyond the allowance. [Capture](../History/M07R/R03/caller-switch-373ebf540c68/play.json) records per-launch checks.
+
+After replay one, lsof found no open handles in the graph, run or control roots. Verified both single-link regular files against their recorded digests and retired only the task's RetainedGraph.exe and dnlib.dll copies. Graph allocation fell from 1,306,624 to 77,824 bytes. Git flagged the terminal tabs on the three empty baseline fields. The [baseline stdout](../History/M07R/R03/caller-switch-373ebf540c68/streams/baseline.stdout.json) uses a lossless JSON string. Its decoded UTF-8 bytes match the original digest. Preserved all seven DLL fixtures, inputs and original streams, the signed package, dependency records, logs and launch receipts. Replay two used these without recompilation. Keep open evidence until verified succession and release. Ordinary logs follow 14 days or three batches, whichever comes first.
+
+[Settled inventory](../History/M07R/R03/caller-switch-373ebf540c68/final-space.json) includes the [closeout record](../History/M07R/R03/caller-switch-373ebf540c68/close.json). Initial, sampled peak and final pool bytes were 16,605,597,696 / 16,613,646,336 / 16,612,564,992. Minimum sampled free space was 75,334,967,296 bytes. All 65 prior allocations matched. LV04 retained 6,967,296 bytes across audit, graph and run roots.
+
+[Full generation remains blocked](RETURN_TO_WEB.md). No Editor, installation, native rebuild, signing, managed regeneration, ordinary ON or OFF. No build or runtime acceptance. Both High findings and the 5+1 human gates remain open, H2 pending, M08A closed, X02 deferred and D5B/P01 execution closed.
+
+---
+
 # R03-M07-GENERIC-MODIFIER-LV03 · 13 December 2026
 
 **Reconciled for the focused Release ON Player comparison.** One fresh native build and one launch sequence produced 40 distinct process births, PIDs, run IDs, raw hashes and exit hashes. All exited 0. Two independent replays of the [original matrix](../History/M07R/R03/generic-m-cff60f7962a9/matrix.json) matched byte for byte and verified 120 sampled image mappings across the launcher, UnityPlayer and GameAssembly. [Replay with physical definitions](../History/M07R/R03/generic-m-cff60f7962a9/first.json) · [Phase exits, external paths and hashes](../History/M07R/R03/generic-m-cff60f7962a9/RESULT.json).

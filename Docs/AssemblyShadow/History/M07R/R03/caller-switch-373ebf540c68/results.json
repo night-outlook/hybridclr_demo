@@ -1,0 +1,302 @@
+{
+  "commands": {
+    "a-only": {
+      "argv": [
+        "/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/MonoBleedingEdge/bin/mono",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/RetainedGraph.exe",
+        "normal",
+        "2",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/baseA.dll",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/baseB.dll",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/instanceA.dll",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/baseB.dll"
+      ],
+      "exitCode": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "a6b4f2cd714c57e475398a7d1838a24e38ab15d8dd8370dbf2786ce98d08206e"
+    },
+    "b-only": {
+      "argv": [
+        "/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/MonoBleedingEdge/bin/mono",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/RetainedGraph.exe",
+        "normal",
+        "2",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/baseA.dll",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/baseB.dll",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/baseA.dll",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/instanceB.dll"
+      ],
+      "exitCode": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "f3574ae8554f5970bf45c75c12070989c71ffa5c770c5bbaf73214e67632a280"
+    },
+    "baseline": {
+      "argv": [
+        "/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/MonoBleedingEdge/bin/mono",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/RetainedGraph.exe",
+        "normal",
+        "2",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/baseA.dll",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/baseB.dll",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/baseA.dll",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/baseB.dll"
+      ],
+      "exitCode": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "1df3eca587bb73fb6bcae4a0da50e950a506bc751e2a55a6770c260f62ce7fe7"
+    },
+    "compile": {
+      "argv": [
+        "/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/MonoBleedingEdge/bin/mono",
+        "/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/MonoBleedingEdge/lib/mono/4.5/csc.exe",
+        "-nologo",
+        "-out:/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/RetainedGraph.exe",
+        "-r:/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/dnlib.dll",
+        "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo/Tools/AssemblyShadow/R03IR/RetainedGraph.cs",
+        "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo/Tools/AssemblyShadow/R03/HostTests/EnvironmentBoundaries.cs",
+        "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Editor/AssemblyShadow/Model/ShadowConfiguration.cs",
+        "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Editor/AssemblyShadow/Hashing/AssemblySemanticHasher.cs",
+        "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Editor/AssemblyShadow/Hashing/CanonicalSignatureWriter.cs",
+        "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Editor/AssemblyShadow/Hashing/SemanticHashReport.cs",
+        "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Editor/AssemblyShadow/Hashing/SemanticHashSchema.cs",
+        "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Editor/AssemblyShadow/Metadata/AssemblyReferenceGraph.cs",
+        "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Editor/AssemblyShadow/Metadata/AssemblyDescriptor.cs",
+        "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Editor/AssemblyShadow/Metadata/AssemblyIdentityUtil.cs"
+      ],
+      "exitCode": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "instance": {
+      "argv": [
+        "/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/MonoBleedingEdge/bin/mono",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/RetainedGraph.exe",
+        "normal",
+        "2",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/baseA.dll",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/baseB.dll",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/instanceA.dll",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/instanceB.dll"
+      ],
+      "exitCode": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "4487514a9fc14ac8c3f22082a7fcafb997b0e76b14aac1b6d2b24e57f8de63e5"
+    },
+    "relative-static": {
+      "argv": [
+        "/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/MonoBleedingEdge/bin/mono",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/RetainedGraph.exe",
+        "normal",
+        "2",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/staticA.dll",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/staticB.dll",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/staticA.dll",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/staticB2.dll"
+      ],
+      "exitCode": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "c341618d75071647837bfb02cc1915388b1b659808120e3915f67a55e563611b"
+    },
+    "static": {
+      "argv": [
+        "/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/MonoBleedingEdge/bin/mono",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/RetainedGraph.exe",
+        "normal",
+        "2",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/baseA.dll",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/baseB.dll",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/staticA.dll",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/staticB.dll"
+      ],
+      "exitCode": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "fb0e36c404728e1a6e4a4816458fdb465b28bdefd0f46f67c68e720c1932830f"
+    },
+    "static-next": {
+      "argv": [
+        "/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/MonoBleedingEdge/bin/mono",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/RetainedGraph.exe",
+        "normal",
+        "2",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/baseA.dll",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/baseB.dll",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/staticA.dll",
+        "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3/staticB2.dll"
+      ],
+      "exitCode": 0,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "5c26761ac088a99e1bb096ca50e113cd4d340644b9086f9ad8cfdc3fe0ff76f8"
+    }
+  },
+  "executable": "ed8813dda584362e37e951cb12c902a6d5e878efd165a618ec67fa1fc6bc339f",
+  "images": {
+    "baseA": "db2863edd481b49e007bf18d4a1a880445c5fb7ee13ea461b84fa0d5e27b8dd6",
+    "baseB": "7aa63a4c814eacecbb633b06d687b9a28f97fc73ddb577e73bb6444ac2669a2b",
+    "instanceA": "4c2bc511bac8a3ab9e4d48aaf4809286f6cffdd0f58c3d5ad5a8e4111711e3d8",
+    "instanceB": "7c49b62b3eb3f14288280d6a6b4625c235dc049128089f8beef9d69cc34f05c7",
+    "staticA": "9a9a6a89272656769cad2cb730171074f45a0e199d6885fb36a8487ad5790936",
+    "staticB": "a023b9f7431157307bfa18e98e87e4e6fbcfdeb77a5e562ba1b3b31177e4a6ae",
+    "staticB2": "a5d64d8f248ef70682c9b6ebbb7357ccd1fb521b323a5b02d414a9521afbfdec"
+  },
+  "inputs": {
+    "/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/MonoBleedingEdge/bin/mono": "960bcc6a83274f04d10f06ffcbf8e55894f1f83b0c49a7283704765070e5a285",
+    "/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/MonoBleedingEdge/lib/mono/4.5/csc.exe": "7228085c2028c2426f8ae4272c9ba7efdcaa76b08b8ea8ea9168c203bb0bcb15",
+    "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo/Tools/AssemblyShadow/R03/HostTests/EnvironmentBoundaries.cs": "8bc0d3de3af31ebdcf1d5103ac51ff36cb1fbfd550d2d1ceba32bc3dd76ab54e",
+    "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo/Tools/AssemblyShadow/R03IR/RetainedGraph.cs": "03ac7678805da870aec8f4e71d81d253c3573ba532f0aadfdcba7053e536e54a",
+    "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Editor/AssemblyShadow/Hashing/AssemblySemanticHasher.cs": "8324d5afa0a4cff5f6a47ad11732646e774521443cf5f663bd94e0fc7fcd2109",
+    "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Editor/AssemblyShadow/Hashing/CanonicalSignatureWriter.cs": "f560c7742670bb2761b55acb5f778622eec48dee778712b4df82908baee8c6ac",
+    "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Editor/AssemblyShadow/Hashing/SemanticHashReport.cs": "2deabcd8ad94ce4310079a82586b09c33deca4eae3360bd44172182229097fdb",
+    "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Editor/AssemblyShadow/Hashing/SemanticHashSchema.cs": "23c9e0fd67716085690f01d5550deb52866b6f24ae9a5a8c1516b31b4653dac2",
+    "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Editor/AssemblyShadow/Metadata/AssemblyDescriptor.cs": "182358a925a922bcd0c22d3ec4b5c7a30245d2c5fa7b96ac70d92c9cc7ddf8f0",
+    "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Editor/AssemblyShadow/Metadata/AssemblyIdentityUtil.cs": "85993826bb07042f1b5e649ce14bcc0bebb99fe7e7b55b5fae194019aadfb35e",
+    "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Editor/AssemblyShadow/Metadata/AssemblyReferenceGraph.cs": "e19632f051306246bbb2aa713b88a957382c040635f2a72421236a5f48c211fd",
+    "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Editor/AssemblyShadow/Model/ShadowConfiguration.cs": "351014f1abf79313df5bbe20606db93c2c195f916fdfb3349389b99484a2a09d",
+    "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Plugins/dnlib.dll": "bb83dedc11d6ec41a4ae8f289cc1a35231be7e53e09fd7359c5c10dfbb9bfe5c"
+  },
+  "inputsSha256": "abc28f078bd18e74510d66d588276cac23eae70a6e6b79ff9e3b45b96dc27458",
+  "kind": "R03CallerGraphV1",
+  "relativeStatic": {
+    "after": {
+      "A": "fd5db8d591054d43a53597a71dd7f94b8098539d4ffbfdec45cfcfe9d083949d",
+      "B": "4f1a56ea5a823998db3c2abc482b6033e2cdb1acd3db2604cb7446c7899707a2"
+    },
+    "before": {
+      "A": "fd5db8d591054d43a53597a71dd7f94b8098539d4ffbfdec45cfcfe9d083949d",
+      "B": "c1180827bfd6deefd9cd7164615c636c3307fa07b5bfcfb175eca4840b3a7bf6"
+    },
+    "closure": [
+      "A",
+      "B"
+    ],
+    "order": [
+      "B",
+      "A"
+    ],
+    "roots": [
+      "B"
+    ]
+  },
+  "root": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/416f3c0a-62e8-4074-bf83-ff776b4c3de3",
+  "runtimeAcceptance": false,
+  "versions": {
+    "a-only": {
+      "after": {
+        "A": "563366c44ef9fcabd706bb4500b04b6fb6a7ba3e0caa7570df38f2b3d68e1fa9",
+        "B": "28c685c5e3030063ae2017af3755764d07f29e0ff9753e6f4ae7dfec05d410e9"
+      },
+      "before": {
+        "A": "61d9204a577064147b07322f2124861eca1535c094c2e8384f0c90f5977d3e37",
+        "B": "28c685c5e3030063ae2017af3755764d07f29e0ff9753e6f4ae7dfec05d410e9"
+      },
+      "closure": [
+        "A"
+      ],
+      "order": [
+        "A"
+      ],
+      "roots": [
+        "A"
+      ]
+    },
+    "b-only": {
+      "after": {
+        "A": "61d9204a577064147b07322f2124861eca1535c094c2e8384f0c90f5977d3e37",
+        "B": "a707ca6574d5f820725051c62d3f80e50aa4a81e2cb6394e16b95ae6c1957561"
+      },
+      "before": {
+        "A": "61d9204a577064147b07322f2124861eca1535c094c2e8384f0c90f5977d3e37",
+        "B": "28c685c5e3030063ae2017af3755764d07f29e0ff9753e6f4ae7dfec05d410e9"
+      },
+      "closure": [
+        "A",
+        "B"
+      ],
+      "order": [
+        "B",
+        "A"
+      ],
+      "roots": [
+        "B"
+      ]
+    },
+    "baseline": {
+      "after": {
+        "A": "61d9204a577064147b07322f2124861eca1535c094c2e8384f0c90f5977d3e37",
+        "B": "28c685c5e3030063ae2017af3755764d07f29e0ff9753e6f4ae7dfec05d410e9"
+      },
+      "before": {
+        "A": "61d9204a577064147b07322f2124861eca1535c094c2e8384f0c90f5977d3e37",
+        "B": "28c685c5e3030063ae2017af3755764d07f29e0ff9753e6f4ae7dfec05d410e9"
+      },
+      "closure": [],
+      "order": [],
+      "roots": []
+    },
+    "instance": {
+      "after": {
+        "A": "563366c44ef9fcabd706bb4500b04b6fb6a7ba3e0caa7570df38f2b3d68e1fa9",
+        "B": "a707ca6574d5f820725051c62d3f80e50aa4a81e2cb6394e16b95ae6c1957561"
+      },
+      "before": {
+        "A": "61d9204a577064147b07322f2124861eca1535c094c2e8384f0c90f5977d3e37",
+        "B": "28c685c5e3030063ae2017af3755764d07f29e0ff9753e6f4ae7dfec05d410e9"
+      },
+      "closure": [
+        "A",
+        "B"
+      ],
+      "order": [
+        "B",
+        "A"
+      ],
+      "roots": [
+        "A",
+        "B"
+      ]
+    },
+    "static": {
+      "after": {
+        "A": "fd5db8d591054d43a53597a71dd7f94b8098539d4ffbfdec45cfcfe9d083949d",
+        "B": "c1180827bfd6deefd9cd7164615c636c3307fa07b5bfcfb175eca4840b3a7bf6"
+      },
+      "before": {
+        "A": "61d9204a577064147b07322f2124861eca1535c094c2e8384f0c90f5977d3e37",
+        "B": "28c685c5e3030063ae2017af3755764d07f29e0ff9753e6f4ae7dfec05d410e9"
+      },
+      "closure": [
+        "A",
+        "B"
+      ],
+      "order": [
+        "B",
+        "A"
+      ],
+      "roots": [
+        "A",
+        "B"
+      ]
+    },
+    "static-next": {
+      "after": {
+        "A": "fd5db8d591054d43a53597a71dd7f94b8098539d4ffbfdec45cfcfe9d083949d",
+        "B": "4f1a56ea5a823998db3c2abc482b6033e2cdb1acd3db2604cb7446c7899707a2"
+      },
+      "before": {
+        "A": "61d9204a577064147b07322f2124861eca1535c094c2e8384f0c90f5977d3e37",
+        "B": "28c685c5e3030063ae2017af3755764d07f29e0ff9753e6f4ae7dfec05d410e9"
+      },
+      "closure": [
+        "A",
+        "B"
+      ],
+      "order": [
+        "B",
+        "A"
+      ],
+      "roots": [
+        "A",
+        "B"
+      ]
+    }
+  }
+}

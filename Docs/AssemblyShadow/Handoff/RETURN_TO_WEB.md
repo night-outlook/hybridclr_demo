@@ -1,3 +1,11 @@
+# R03-M07-CALLER-SWITCH-LV04 · 13 December 2026
+
+**Focused comparison reconciled.** The [Mac result](LOCAL_VALIDATION.md) records seven production graph comparisons, ten normal exits and two identical replays. Byte-identical A returned 53 then 59 from successive static providers. Changing B alone required the original A as a dependent. Reversed order and incomplete closure failed before publication with codes 13 and 14 respectively. No new implementation contradiction was observed.
+
+**Capacity remains blocked for fresh generation.** The [settled sample](../History/M07R/R03/caller-switch-373ebf540c68/final-space.json) leaves 567,304,192 pool bytes. The additional pool deficits are 7,485,759,488 bytes through M, 8,022,630,400 for full ON and 8,559,501,312 for separate OFF. All three also lack 4,105,990,144 bytes of free volume space. These deficits overlap. Fresh installation and ordinary ON/OFF still need separate admission and a suitable host. Preserve the existing evidence, storage limits and review gates.
+
+---
+
 # R03-M07-GENERIC-MODIFIER-LV03 · 13 December 2026
 
 **Focused comparison reconciled.** The [Mac result](LOCAL_VALIDATION.md) covers 20 original controls and 20 generic cases. Eight unproven Keep shapes and all 20 decorated Seed signatures were refused. Twelve Keep keys matched exactly. M07 retained its modifier. Both replays matched. No new implementation failure was observed.
