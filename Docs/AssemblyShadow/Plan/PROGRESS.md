@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[LV04 reconciled](../Handoff/LOCAL_VALIDATION.md) · [LV05 ready for Mac validation](../Handoff/WEB_TO_LOCAL.md)** · All seven graph comparisons and ten Player cases matched. The same caller reached two updated static providers and returned 53 then 59. A B-only change switched the original A to the interpreter. [LV05](stages/R03-H2-evidence.md#lv05-terminal-entry-and-recovery) checks where reflection and delegate calls stop after a committed update fails.
+**[LV05 reconciled](../Handoff/LOCAL_VALIDATION.md) · [LV06 awaiting Mac validation](../Handoff/WEB_TO_LOCAL.md)** · The original failures stayed at 21, 13 and 13. Reflection stopped at RuntimeMethodInfo.Invoke and the delegate reached the Node.Keep guard. The frame exit remains ObservedNotAccepted. [LV06](stages/R03-H2-evidence.md#lv06-initializer-and-captured-generic-variants) separates the historical initializer and generic results from a current native rebuild. The last measurement left the build 105,402,368 bytes short.
 
 **13 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · LV rechecks the signed LV03 app, runs three terminal cases if admitted and inventories the separate variants generation without executing it.
+**Next** · LV replays the three saved variant cases, inspects current compiler inputs and checks eight historical builds for matching intermediate files. Preserve all historical roots. Compile and run only after separate passing checks under the existing [storage policy](STORAGE_POLICY.md).
 
 ## What blocks H2
 
@@ -25,8 +25,8 @@
 
 ## Next checkpoints
 
-1. **LV** returns first-failure, entry, recovery and exit records, two matching replays and a separate variants inventory or the first blocker in each scope. Preserve the original M07 failure, G controls and LV01–LV04 records.
-2. **PI** reconciles the calls and native logs and uses the inventory to plan coverage for 19 and 15. LV04 left 567,304,192 pool bytes. Fresh installation and ordinary ON/OFF require a new managed host and capacity under the [storage policy](STORAGE_POLICY.md). Variant calls, build roles and RC5 remain open.
+1. **LV** returns the historical replay, current input comparison, storage inventory and separate admission decisions. Report the first blocker for each scope. The earlier signed package cannot supply a current result.
+2. **PI** reconciles the records and assesses preservation and capacity. Matching file digests grant no cleanup credit. Fresh installation, ordinary ON/OFF, additional managed calls and RC5 remain open.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
 ## Evidence so far

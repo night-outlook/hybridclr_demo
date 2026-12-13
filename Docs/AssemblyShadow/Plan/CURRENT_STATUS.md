@@ -1,6 +1,6 @@
-# M07R / R03 · LV04 reconciled, LV05 awaiting Mac validation · 2026-12-13
+# M07R / R03 · LV05 reconciled, LV06 awaiting Mac validation · 2026-12-13
 
-**[LV04 reconciled](../Handoff/LOCAL_VALIDATION.md) · [LV05 ready for Mac validation](../Handoff/WEB_TO_LOCAL.md)** · All seven graph comparisons and ten Player cases matched. The same caller reached two updated static providers and returned 53 then 59. A B-only change switched the original A to the interpreter. [LV05](stages/R03-H2-evidence.md#lv05-terminal-entry-and-recovery) checks where reflection and delegate calls stop after a committed update fails.
+**[LV05 reconciled](../Handoff/LOCAL_VALIDATION.md) · [LV06 awaiting Mac validation](../Handoff/WEB_TO_LOCAL.md)** · The original failures stayed at 21, 13 and 13. Reflection stopped at RuntimeMethodInfo.Invoke and the delegate reached the Node.Keep guard. The frame exit remains ObservedNotAccepted. [LV06](stages/R03-H2-evidence.md#lv06-initializer-and-captured-generic-variants) separates the historical initializer and generic results from a current native rebuild. The last measurement left the build 105,402,368 bytes short.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 

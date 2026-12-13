@@ -683,3 +683,84 @@ The [settled LV04 pool](../../History/M07R/R03/caller-switch-373ebf540c68/final-
 The retained app lacks the initializer and captured generic variant entries. Their earlier probes do not supply the entire post-failure reflection and delegate sequence. `variant_inventory.py` independently examines the actual retained variants generation, initializer Bi4 bridge, generated sources, compiler consumers and output sizes. It grants no rebuild or launch. Use the returned measurements to decide how to add coverage for 19 and 15 within the budget. Fresh installation and ordinary ON/OFF still require a suitable managed host and separate capacity.
 
 Keep IR-R03-01 and IR-R03-02 open. Historical compiler reads, continuous mapping, full role coverage and remaining RC5 correctness work remain outstanding within their agreed scope. Require final independent review before the human H2 gate. Preserve 5+1, M08A closed, X02 deferred and D5B/P01 BindingBlocked, adapter Unavailable and CLOSED_NO_LOCAL_EXECUTION. No build or runtime acceptance.
+
+## LV06 initializer and captured generic variants
+
+### LV05 reconciliation · 13 December 2026
+
+PI checked the [24 records and manifest](../../History/M07R/R03/terminal-entry-650ba2c9e646/RESULT.json) at `d3c4e9c0797276ff4c6247b0c29c7f1baf04e5b6`. The three [matrix](../../History/M07R/R03/terminal-entry-650ba2c9e646/matrix.json) entries and [replay](../../History/M07R/R03/terminal-entry-650ba2c9e646/first.json) agree with fresh semantic checks over the requests, raw results, two general sidecars and diagnostic excerpts. The reported second replay hash equals the first. Full logs, wrappers, launch records, held input records and exit originals remain on the Mac. PI checked their reported identities where available. PI did not repeat the Mac process replay.
+
+| Case | Evidence | Limit |
+|---|---|---|
+| Baseline owner, PID 76905 | Original Keep at token/slot 06000002/4 differed from active 06000003/5. Phase 170 caught the old owner and froze 21. | Only this case exercised the old guard. |
+| Type resolution, PID 76937 | The production failure boundary preserved 13. No old guard or baseline use. | The stimulus is synthetic. |
+| Frame, PID 76957 | The first report carried the run sentinel. Eleven reports completed in 133 ms. One native quit request returned, both lifecycle decisions stayed native and the exit hook flushed. | One recovery report agrees with the first-failure log. Keep ObservedNotAccepted. Full shutdown remains unproven. |
+
+All three reached generation 1, published state 9 and RestartRequired with GC mask 31. In the synchronous cases, healthy reflection and delegate calls returned 42. After failure, logging stopped at Debug.IsLoggingEnabled. Both reflected attempts stopped at the same physical RuntimeMethodInfo.Invoke within each process. Only the delegate reached the generated entry guard at Node.Keep. The shadow counter remained 2 and the AOT counter remained 1. First and final recovery bytes matched. Each general sidecar covered 46 assemblies and 3,352 classes. Neither this agreement nor the nine reported mapping samples proves continuous mapping or a coherent VM epoch.
+
+### LV06 decision
+
+The [separate inventory](../../History/M07R/R03/terminal-entry-650ba2c9e646/variant-inventory.json) covers the variant generation, 44 linked DLLs, the Bi4 bridge, 2,466 dependencies and 22 historical app files. That generation contains the managed entries for initializer and captured generic tests. The signed LV03 methods app lacks those entries. The old variants app lacks eight current native changes. Replaying its saved observations is useful for checking the verifier and preserving an explicit historical comparator.
+
+For the current candidate, use the historical managed generation and regenerate every native output under supervision, with a private copy of the current native files. Require the same bridge at action 193 and the original variant probe at 279. The logical method header and resolver belong at 276. The methods test adds a header at 279 and is incompatible with this probe. Compare actual compiler inputs against all ten file mappings. Retain every dependency file after linking. An input change, unexplained dependency or different signing route stops the comparison. Roll back by leaving the separate profile unused. No production runtime or installed SDK change is part of this task.
+
+| Case | Expected observation with diagnostics enabled | Coverage |
+|---|---|---|
+| Initializer control | Successful commit, state 6 ActiveShadow, code/origin 0/0. Healthy canary 1, field 3 and 29 trace events. | Working bridge and initializer. No failed-entry claim. |
+| Initializer failure | Commit 19, state 9, origin 2. Field remains 3, canary stays 1, 31 trace events. Post-failure reflection stops at RuntimeMethodInfo.Invoke. | Prewarmed AOT reflection. No delegate attempt in this entry. |
+| Captured generic | Commit succeeds first. The physical Methods argument triggers 15, origin 1, state 9. Runtime::Invoke denies Touch on the Assembly-CSharp owner and the counter stays 1. | Physical generic guard and runtime invocation. No managed reflection or delegate attempt in this entry. |
+
+Both failures require published RestartRequired with the originating B1 code and reason matching V1. The variant producer lacks a request digest. The driver checks the exact held request, DLL, launch arguments, nonce, PID, output identities and sidecars. B1 and V1 agreement cannot establish independent V2 authentication. Treat every current result as a diagnostic observation. Additional managed call coverage needs a new generation.
+
+### Storage decision
+
+The [LV05 settlement](../../History/M07R/R03/terminal-entry-650ba2c9e646/final-space.json) preserved 68 prior roots and added 1,617,920 bytes across two new roots. The 16 GiB pool has 565,686,272 bytes available. The native build needs 640 MiB, leaving a deficit of **105,402,368 bytes** before audit output. The 512 MiB Player plan fits the old sample by 28,815,360 bytes, but only a new package could supply current results. Each phase requires its own fresh measurement. Earlier LV03 observed a comparable build. The LV05 sizes for 283 objects, two PCHs, link output, 285 dependencies and app sum to 321,806,336 bytes before staging and other records. Retain the 6 GiB peak and 640 MiB growth checks, per-batch checks and 48 MiB private stage limit.
+
+Use the [LV01 roster](../../History/M07R/R03/modifier-3c2889b62a90/ROOTS.md) to examine eight older supervised builds. Their historical Library subtrees total 1,643,016,192 bytes. Exclude generation inputs, indexed profiles and two other link experiments. Compare completed command records with linker inputs, signing outputs and the retained signed packages. Keep per-root errors. A group of matching paths, modes, lengths and hashes on distinct single-link files contributes logical bytes beyond one copy. Files can share physical blocks and multiple matches can overlap. No byte is credited. No historical retirement is authorized. PI must evaluate ownership, replay dependencies and preservation with the returned evidence before deciding whether any change is justified.
+
+### Source and checks
+
+P6 `d6b08b39b811e4b3ce43e231575940cc09907345` has tree `217fab2e5d28d1f5cdc542951674e6b5998c5640` and sole parent LV05. H6 adds only the four handoff and plan edits named in [WEB_TO_LOCAL](../../Handoff/WEB_TO_LOCAL.md). Source changes are under `Tools/AssemblyShadow/R03IR`.
+
+- `terminal_return.py` verifies the LV05 record. `variant_space.py` checks the eight historical holdings without modifying them.
+- `variant_native.py` and `variant_validation.py` keep the historical and current paths separate. `variant_replay.py` checks the three closed case directories. The ordered receipt fingerprint covers the three diagnostic hashes and their package binding.
+- `modifier_binding.py`, `generic_sources.py`, `role_sources.py`, `supervised_build.py` and `release_player.py` share the existing native staging, compiler, signature and process checks with the variants profile.
+- Four new test modules cover the published LV05 evidence, the variants recipe and simulated native chain, historical V1 records with synthetic B1 and process data, and inventory calculations. Existing Mac observations are not rerun by these host tests.
+
+On Linux, both Python modes passed 490 tests each, including 48 new tests. The overlapping ASan/UBSan group passed 20 tests with leak detection disabled. Four policy checks and 12 portable observer checks passed. The retained Mac fixture and live lsof checks require Local Validation. The initial sparse checkout lacked historical test inputs. The complete runs used the corresponding pinned files and Git objects. Both staged content and whitespace checks passed for P6.
+
+~~~bash
+set -eo pipefail
+tests="test_modifier_cache test_method_contracts test_cumulative_player test_admission_inventory test_layout_controls test_layout_player test_role_package test_role_replay test_dispatch_matrix test_dispatch_generic test_dispatch_delegate test_dispatch_stack test_retained_handles test_reconcile_graph test_focused_player test_publication_boundary test_supervised_build test_bee_events test_release_trial test_resource_signing test_build_capture test_modifier_limits test_modifier_sources test_modifier_space test_modifier_ordinary test_modifier_validation test_modifier_native test_modifier_native_chain test_modifier_capacity_return test_modifier_native_return test_modifier_generic test_generic_methods test_generic_native test_generic_fixtures test_generic_sources test_generic_space test_generic_probe test_generic_native_return test_caller_fixtures test_caller_graph test_caller_player test_caller_validation test_caller_return test_terminal_contract test_terminal_stimulus_scope test_terminal_checks test_terminal_replay test_terminal_validation test_variant_inventory test_terminal_return test_variant_native test_variant_replay test_variant_space"
+python3 -B -m unittest $tests
+python3 -B -O -m unittest $tests
+ASAN_OPTIONS=detect_leaks=0 R03_SANITIZERS=1 python3 -B -m unittest test_modifier_cache test_modifier_limits test_modifier_generic test_generic_probe
+(cd ../Maintenance && python3 -B -m unittest test_space_policy)
+python3 -B - <<'PY'
+import unittest, test_release_player as obs
+suite=unittest.defaultTestLoader.loadTestsFromTestCase(obs.ObserverTests)
+tests=[t for t in suite if t.id().split('.')[-1] not in {'test_open_handle_blocks_settlement','test_fixture'}]
+if len(tests)!=12 or not unittest.TextTestRunner().run(unittest.TestSuite(tests)).wasSuccessful(): raise SystemExit(1)
+PY
+for script in terminal_return caller_return generic_native_return admission_inventory; do for opt in '' '-O'; do python3 -B $opt "$script.py" | sha256sum; done; done
+~~~
+
+| Report | SHA-256 in both modes |
+|---|---|
+| LV05 terminal_return | `357a5c9668f32994fd219997bb0573bb453467a1af8492ab4d11cc4d709e0e01` |
+| LV04 caller_return | `55e4c864fe8470a1dc49f3d4078729daa90c08ed45d720a5f709d3e18e55e8d5` |
+| LV03 generic_native_return | `4ca98d8e891e5326115ceec5f8902a3b99d135a9deb8d7ca78295bda3f6188ef` |
+| S admission_inventory | `e21d950443f4c34a8ffc888f051c4cd8ac6e5ff539e95fd30fc6ec24e3354dd6` |
+
+### Publication checks
+
+GitHub read and write permission and the unchanged-tree commit and readback test passed on each night-outlook repository. Base branch `codex/assembly-shadow-mainline`. Disposable branch `codex/smoke-pi-r03-20261213-e3165439e1` remains in each repository. The connector has no branch deletion operation and the separate Git transport could not authenticate deletion. These checks confer no product acceptance.
+
+| Repository | Initial SHA | Disposable readback SHA |
+|---|---|---|
+| hybridclr_demo | `d3c4e9c0797276ff4c6247b0c29c7f1baf04e5b6` | `bb576281589dea7ad6a1c921d9b15d010b9fc126` |
+| hybridclr | `44dac41db5a110623f9cac7754eb2d3969628023` | `a6a0af00ac31d5c1e6c0015ac69595efdb40a797` |
+| hybridclr_unity | `948c0e3b4f8891481301770115e8ba4945eea6de` | `7dac62eb9b0134cc39ede6aec51e8655f6272c89` |
+| il2cpp_plus | `ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe` | `d89d4aeb0315434fea7bdfc68b81e4b2c3c53d27` |
+
+Both High findings remain open. Fresh installation, ordinary ON/OFF, missing call paths, RC5 and the independent integrated review remain outstanding. Preserve 5+1, H2 pending, M08A closed, X02 deferred and D5B/P01 BindingBlocked, adapter Unavailable and CLOSED_NO_LOCAL_EXECUTION.

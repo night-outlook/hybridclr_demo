@@ -1,3 +1,154 @@
+# R03 · Local Validation · Initializer and captured generic variants · 13 December 2026
+
+**R03-M07-VARIANTS-LV06** · Recheck the three saved variants on the original Mac, inspect the N3/V3 compiler plan and measure matching intermediate files. The last sample blocks a new build. Preserve the independent read-only results even when compilation cannot start. Stop reading assignments at the first historical divider.
+
+Read [README](../README.md), this section, [progress](../Plan/PROGRESS.md), [migration](R03-MIGRATION.md), [storage policy](../Plan/STORAGE_POLICY.md), [LV05 return](LOCAL_VALIDATION.md), [capacity](RETURN_TO_WEB.md), [PI evidence and changes](../Plan/stages/R03-H2-evidence.md#lv06-initializer-and-captured-generic-variants), [LV05 inventory](../History/M07R/R03/terminal-entry-650ba2c9e646/variant-inventory.json) and [LV01 protected roots](../History/M07R/R03/modifier-3c2889b62a90/ROOTS.md).
+
+## Workspace and pins
+
+| Repository | Mac path | Branch | Revision |
+|---|---|---|---|
+| night-outlook/hybridclr_demo | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `codex/assembly-shadow-mainline` | Exact H6 from the prompt, direct child with sole parent P6 `d6b08b39b811e4b3ce43e231575940cc09907345` |
+| night-outlook/hybridclr | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | `codex/assembly-shadow-mainline` | `44dac41db5a110623f9cac7754eb2d3969628023` |
+| night-outlook/hybridclr_unity | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | `codex/assembly-shadow-mainline` | `948c0e3b4f8891481301770115e8ba4945eea6de` |
+| night-outlook/il2cpp_plus | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | `codex/assembly-shadow-mainline` | `ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe` |
+
+Hold the existing workspace lock for all phases. Verify the supplied H6 SHA and all sibling heads, branches, clean trees, `git remote -v`, `git ls-remote origin refs/heads/codex/assembly-shadow-mainline` and S ancestry. Fetch and fast-forward only. Stop on conflicting activity, tree or remote drift. Keep all trees clean until evidence collection ends. Refresh the external WORKSPACE.json with absolute workspaceRoot and repositories keyed by checkout directory with path, branch and sha. Export its absolute path as WORKSPACE. Preserve LV05. Record Mac, OS, Python 3.10+, Unity 2022.3.62f2 (7670c08855a9), arm64 Command Line Tools, SDK, codesign and lsof identities. No Editor launch or installation. Allow temporary host compiler fixtures.
+
+P6 adds LV05 reconciliation, variant build and replay tools, a storage survey and tests under Tools/AssemblyShadow/R03IR. H6 changes only the four documents checked below. N3, U and V3 remain fixed. Use variant trial `36f5761d-7c90-46b6-8453-2b018e9e8100`, trial digest `0fbe067c67e766f43fec0f30f71435b175c748e84525c48d8c837b6f4b5bc8e8`, DAG `bf52d8526ce822a892bf8d2514b9b6f4724498e2d5c40fb50082d040bd40c822`. The managed generation is demo `6560a4ef66e221b1a0eb41c93ea5a80a65df4982`, HybridCLR `c3c232023724cbad565b85e9b2c3beea8ce2789a`, the same U and IL2CPP `1268dd417ffe9090fcd9ea2d49542c97ed3cccb3`. Bind every file through the LV05 inventory SHA-256 `1ea7731cd3b33135e48b2a2250a98f8d0ff0bd429ee8dbf5ea130195b374fb1a`. Use Development arm64 Release ON, diagnostics 2, runtime probe 1, the generated Bi4 bridge and unmodified variants probe. No methods derivation, native tail, OFF control or new managed generation.
+
+## Locked preflight
+
+Run each block separately in Bash from the demo checkout and keep the variables. Record UTC times, exact commands, exits, stderr and SHA-256 values. Save the first console measurement externally before allocating audit space. Check every result before advancing.
+
+~~~bash
+set -euo pipefail
+H=$(git rev-parse HEAD)
+test "$(git show -s --format=%P HEAD)" = d6b08b39b811e4b3ce43e231575940cc09907345
+test "$(git rev-parse 'HEAD^^{tree}')" = 217fab2e5d28d1f5cdc542951674e6b5998c5640
+test "$(git show -s --format=%P HEAD^)" = d3c4e9c0797276ff4c6247b0c29c7f1baf04e5b6
+test "$(git diff --name-only HEAD^ HEAD)" = "$(printf '%s\n' Docs/AssemblyShadow/{Handoff/WEB_TO_LOCAL.md,Plan/CURRENT_STATUS.md,Plan/PROGRESS.md,Plan/stages/R03-H2-evidence.md})"
+git merge-base --is-ancestor fc55d8b8ce1738fda465c06cd97dc2a8f95ce34b HEAD
+cd Tools/AssemblyShadow/R03IR
+POOL=$(python3 -B -c 'from release_trial import POOL; print(POOL)')
+uuid_task() { python3 -B -c 'import uuid; print(uuid.uuid4())'; }
+digest() { shasum -a 256 "$1" | awk '{print $1}'; }
+field() { python3 -B -c 'import json,sys; print(json.load(open(sys.argv[1]))[sys.argv[2]])' "$1" "$2"; }
+initial=0
+python3 -B generic_space.py --phase build || initial=$?
+printf 'build preflight=%s H=%s workspace=%s\n' "$initial" "$H" "$(digest "$WORKSPACE")"
+~~~
+
+Compare all 70 prior roots with [settled LV05](../History/M07R/R03/terminal-entry-650ba2c9e646/final-space.json). Account for any difference. A complete sample with exit 2 and a positive shortfall blocks the build. It permits the lightweight checks below when their own inputs and space are available. An incomplete sample, lost lock, unknown growth or failed cleanup blocks affected writes. Under 15% or 100 GB free, first account for eligible scratch with its owner. All protected roots stay intact. Do not take cleanup credit, change the cap, move outputs, use another volume or remove historical material. Preserve the 16 GiB pool limit, 64 GiB initial free, 50 GiB at peak, stricter existing checks and the sole writer. Stream lightweight results if new audit allocation cannot fit. No build or launch without a complete audit.
+
+~~~bash
+python3 -B ../Maintenance/space_policy.py plan "$POOL" --peak-mib 1024 --growth-mib 16
+audit="$POOL/$(uuid_task)"
+mkdir -m 700 "$audit"
+control="$POOL/$(uuid_task)"
+run="$POOL/$(uuid_task)"
+base=(--demo "$H" --workspace "$WORKSPACE")
+candidate=("${base[@]}" --control "$control")
+printf 'audit=%s control=%s run=%s\n' "$audit" "$control" "$run"
+python3 -B terminal_return.py > "$audit/lv05.json"
+test "$(digest "$audit/lv05.json")" = 357a5c9668f32994fd219997bb0573bb453467a1af8492ab4d11cc4d709e0e01
+tests="test_modifier_cache test_method_contracts test_cumulative_player test_admission_inventory test_layout_controls test_layout_player test_role_package test_role_replay test_dispatch_matrix test_dispatch_generic test_dispatch_delegate test_dispatch_stack test_retained_handles test_reconcile_graph test_focused_player test_publication_boundary test_supervised_build test_bee_events test_release_trial test_resource_signing test_build_capture test_modifier_limits test_modifier_sources test_modifier_space test_modifier_ordinary test_modifier_validation test_modifier_native test_modifier_native_chain test_modifier_capacity_return test_modifier_native_return test_modifier_generic test_generic_methods test_generic_native test_generic_fixtures test_generic_sources test_generic_space test_generic_probe test_generic_native_return test_caller_fixtures test_caller_graph test_caller_player test_caller_validation test_caller_return test_terminal_contract test_terminal_stimulus_scope test_terminal_checks test_terminal_replay test_terminal_validation test_variant_inventory test_terminal_return test_variant_native test_variant_replay test_variant_space"
+python3 -B -m unittest $tests
+python3 -B -O -m unittest $tests
+(cd ../Maintenance && python3 -B -m unittest test_space_policy)
+python3 -B -m unittest test_release_player
+~~~
+
+Expect 490 tests per Python mode, four storage and 14 observer checks. Record compiler coverage and skips. Keep S evidence and fixtures, K original terminal records and the oneuse-09 variant host and Player JSON inputs available. Follow the sparse restoration policy for missing historical files. No archived package restoration. Keep compact outputs within the audit allowance. Recheck free and retained space between phases.
+
+## Three independent checks
+
+Run all three when their prerequisites hold. Keep separate results and first errors. A missing old log cannot establish a current build failure. Investigate any shared source, signature or trial drift before proceeding. No historical launch, relink, signing, cleanup or modification.
+
+~~~bash
+history=0
+python3 -B variant_validation.py history "${base[@]}" > "$audit/history.json" 2> "$audit/history.stderr" || history=$?
+printf 'historical replay=%s\n' "$history"
+if test "$history" -eq 0; then
+    python3 -B variant_validation.py history "${base[@]}" > "$audit/history-again.json" 2> "$audit/history-again.stderr"
+    cmp "$audit/history.json" "$audit/history-again.json"
+fi
+~~~
+
+Historical control `794f1eea-980b-4a6c-a47b-b1056030cbe1`, supervised SHA-256 `1439174ba6bcd50a2f521e424b7cc16ff765b0f39e05a4c15e1ea64196f59900`, saved observations `31cd07f1-5053-4126-b051-5b81292ee7c9`. Expect currentNative=false, three historical case directories, codes 0/19/15 and nine image samples. Record the first mismatched path and field if a newer verifier cannot reconcile a historical format. Do not alter the originals or approximate a missing value.
+
+~~~bash
+survey=0
+python3 -B variant_space.py > "$audit/holdings.json" 2> "$audit/holdings.stderr" || survey=$?
+printf 'historical holdings=%s\n' "$survey"
+~~~
+
+Expect eight protected pre-index packages. Exit 0 means complete inventory even when a capacity plan fails. Exit 2 means Incomplete or Unavailable. Save any valid per-root checks, errors, output and dependency summaries, matching path groups, logical bytes beyond one copy and before/after measurements. The report grants zero credit and no removal authority.
+
+~~~bash
+inspection=0
+python3 -B variant_validation.py inspect "${candidate[@]}" > "$audit/inspect.json" 2> "$audit/inspect.stderr" || inspection=$?
+printf 'current inspection=%s\n' "$inspection"
+space=0
+python3 -B generic_space.py --phase build > "$audit/build-space.json" || space=$?
+printf 'current build capacity=%s\n' "$space"
+~~~
+
+Inspect without creating control or run. Require the original 44 linked DLLs and all 22 app files, 2,466 dependencies, eight exact N3/V3 replacements and ten compiler input mappings. Confirm the generated bridge at 193, resolver and header at 276, unmodified variant probe at 279, and stage estimate within 48 MiB. Verify the fresh control path and both binding and inventory hashes. At LV05 settlement the build lacked **105,402,368 bytes** before audit growth. If still short, report build Blocked, current Player NotRun and proceed to closeout. An old signed image cannot substitute for the new build.
+
+## Conditional current comparison
+
+Only after successful current inspection, settled inputs, passing tests and fresh build capacity. Historical comparison and survey errors are independent unless they affect a shared input or storage integrity. Preserve failures and stop the affected work on the first contradiction. No automatic retry.
+
+~~~bash
+test "$inspection" -eq 0
+test "$space" -eq 0
+python3 -B ../Maintenance/space_policy.py plan "$POOL" --peak-mib 6144 --growth-mib 640
+binding=$(field "$audit/inspect.json" bindingSha256)
+inventory=$(field "$audit/inspect.json" inventorySha256)
+bound=("${candidate[@]}" --binding "$binding")
+python3 -B variant_validation.py build "${bound[@]}" --inventory "$inventory" > "$audit/build.json" 2> "$audit/build.stderr"
+package=$(digest "$control/supervised.json")
+test "$package" = "$(field "$audit/build.json" supervised)"
+signed=("${bound[@]}" --package "$package")
+python3 -B variant_validation.py audit "${signed[@]}" > "$audit/verified.json" 2> "$audit/verified.stderr"
+~~~
+
+Require two fresh PCHs, 283 fresh objects, 285 checked dependency files, one link and three signing actions. Preserve the 22-file signed app, SDK, all records, source and library identities, raw command streams and link map. After successful audit and verified absence of writers and open handles, LV may retire only this new task's 283 objects, two PCHs and unsigned linked image under the new control's Library/Bee, as in LV03. Match each path, device, inode and SHA-256 to the new action index and downstream receipts. Check that each file is regular and single-linked and record its length. Record the manifest, reason and measured change. Keep every .d file. Preserve uncertain or failed outputs. No directory-wide deletion. Stop further writes on unresolved cleanup.
+
+~~~bash
+python3 -B variant_validation.py audit "${signed[@]}" > "$audit/settled.json" 2> "$audit/settled.stderr"
+cmp "$audit/verified.json" "$audit/settled.json"
+python3 -B generic_space.py --phase player > "$audit/player-space.json"
+python3 -B ../Maintenance/space_policy.py plan "$POOL" --peak-mib 1024 --growth-mib 512
+~~~
+
+If Player admission fails, retain the successful build and return the exact reason. Otherwise run the new package once in the order below. The driver checks capacity before each process.
+
+~~~bash
+live=("${signed[@]}" --run "$run")
+python3 -B variant_validation.py play "${live[@]}" > "$audit/play.json" 2> "$audit/play.stderr"
+test Captured = "$(field "$audit/play.json" result)"
+matrix=$(field "$audit/play.json" matrix)
+python3 -B variant_validation.py replay "${live[@]}" --matrix "$matrix" > "$audit/first.json" 2> "$audit/first.stderr"
+~~~
+
+The matrix value fingerprints the ordered diagnostic receipts. Keep exactly three case directories under run. There is no separate matrix file. Require healthy initializer control 0/0 with 29 trace events, initializer failure 19/2 with 31 events and denial at RuntimeMethodInfo.Invoke, then captured generic 15/1 with denial at Runtime::Invoke on Touch. Check B1 and V1, state, side effects, signed mapping samples and three distinct normal exits against [PI evidence](../Plan/stages/R03-H2-evidence.md#lv06-initializer-and-captured-generic-variants). Check lsof under control and run for settled writers and no handles. Keep the originals unchanged between replays.
+
+~~~bash
+python3 -B variant_validation.py replay "${live[@]}" --matrix "$matrix" > "$audit/second.json" 2> "$audit/second.stderr"
+cmp "$audit/first.json" "$audit/second.json"
+~~~
+
+## Closeout for every outcome
+
+- Recheck `python3 -B generic_space.py --phase build` and `python3 -B modifier_space.py --phase methods` after settlement. Preserve both JSON outputs and statuses, including expected capacity exit 2. Record before, sampled peak, minimum free, final retained bytes per new root, prior-root comparison, retirement or protection reasons and review triggers. Follow ordinary log retention. Release the lock after settlement.
+- Keep original logs, full inputs, launch, exit, raw, diagnostics, B1 and V1, process observations, signatures and compiler evidence on the Mac. For each failed command preserve status, command, stderr, first differing field and expected/actual values. Do not publish host or network identifiers, binary objects or Player bundles.
+- Publish compact verified copies under `Docs/AssemblyShadow/History/M07R/R03/variants-d6b08b39b811/`. Include RESULT.json with task and status by phase, revisions, paths, commands, durations, exit codes, record digests, both replay digests when available and scope limits. Include initial and closing inventories, lv05.json, history.json, holdings.json, inspect.json, build-space.json and applicable build, audit, retirement, player-space, play and first replay results. Retain failure evidence even for partial results. Avoid duplicate blobs.
+- Update [LOCAL_VALIDATION](LOCAL_VALIDATION.md) and [RETURN_TO_WEB](RETURN_TO_WEB.md), commit and push the compact return to demo mainline and verify all four heads. Only bounded shell invocation or evidence formatting fixes are allowed. No code, fixture, profile, pin, verdict, storage limit or gate changes. Neither a historical replay nor a focused current observation establishes build or runtime acceptance. Preserve both High findings, 5+1, H2 pending, M08A closed, X02 deferred and D5B/P01 execution closed.
+
+---
+
 # R03 · Local Validation · Terminal entry and recovery · 13 December 2026
 
 **R03-M07-TERMINAL-ENTRY-LV05** · On the LV03 signed Release ON app, determine where calls stop after failure and whether the native owner retains the original restart reason. Independently inventory the separate generation for initializer and captured generic work. Stop at the first historical divider.
