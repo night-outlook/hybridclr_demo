@@ -14,7 +14,8 @@ from batch_contract import ContractError
 
 class ControlTests(unittest.TestCase):
     def test_distinct_derivations_reuse_only_focused_release(self):
-        self.assertEqual(build.DERIVED_NODES, {'candidate-boundary': {276, 279}, 'candidate-handles': {279}, 'candidate-dispatch': {279}})
+        self.assertEqual(build.DERIVED_NODES, {'candidate-boundary': {276, 279}, 'candidate-handles': {279}, 'candidate-dispatch': {279},
+                                                'candidate-methods': {279}})
         for role in build.DERIVED_NODES:
             for roster in (build.PINS, build.TAIL_INPUTS):
                 self.assertEqual(roster[role], roster['candidate-tailrelease'])
@@ -116,7 +117,11 @@ class ObservationTests(unittest.TestCase):
             else:
                 deps = 'prefix.h' if name == '0' else 'prefix.h ' + args[-1]
                 if args[-1].endswith('.lump.cpp'):
-                    deps += ' ' + str(root/'AssemblyShadowR03Probe.cpp')
+                    probe = root/'AssemblyShadowR03Probe.cpp'
+                    deps += ' ' + str(probe)
+                    if 'AssemblyShadowLogicalMethod.h' in probe.read_text():
+                        import method_contracts
+                        deps += ' ' + str(method_contracts.header(self.project))
                 out.with_suffix('.d').write_text(f'{self.dep_target or out}: {deps}\n')
         else:
             action = build.read(args[-1])[build.INFO]
@@ -235,9 +240,10 @@ class ObservationTests(unittest.TestCase):
 
     def build_receipt(self, role='candidate-handles'):
         trial = self.project
-        if role == 'candidate-dispatch':
+        if role in ('candidate-dispatch', 'candidate-methods'):
             import dispatch_stack
-            dispatch_stack.target(self.root, create=True)
+            if role == 'candidate-dispatch':
+                dispatch_stack.target(self.root, create=True)
             trial = self.root.parent/'trial'
             project = trial/'projects/candidate-release'
             project.parent.mkdir(parents=True)
@@ -246,8 +252,11 @@ class ObservationTests(unittest.TestCase):
         nodes = self.graph()
         vm = self.project/'HybridCLRData/LocalIl2CppData-OSXEditor/il2cpp/libil2cpp/vm'
         vm.mkdir(parents=True)
+        if role == 'candidate-methods':
+            header = 'AssemblyShadowLogicalMethod.h'
+            (vm/header).write_bytes((build.HERE.parents[3]/'il2cpp_plus/libil2cpp/vm'/header).read_bytes())
         probe = vm/'AssemblyShadowR03Probe.cpp'
-        if role == 'candidate-dispatch':
+        if role in ('candidate-dispatch', 'candidate-methods'):
             probe.write_text((build.HERE.parent/'R03/PlayerProject/AssemblyShadowR03Probe.cpp').read_text() +
                              '\n' + (build.HERE/'PlayerProject/R03FocusedTail.cpp').read_text())
         else:
@@ -259,7 +268,7 @@ class ObservationTests(unittest.TestCase):
         nodes[1:1] = [dict(Annotation='Other')] * 278
         with patch.object(retained_handles, 'instrument', return_value='diagnostic') as instrument:
             link = build.native(self.root, self.project, nodes, role, self.actions)
-        if role == 'candidate-dispatch':
+        if role in ('candidate-dispatch', 'candidate-methods'):
             instrument.assert_not_called()
         else:
             instrument.assert_called_once_with('probe')

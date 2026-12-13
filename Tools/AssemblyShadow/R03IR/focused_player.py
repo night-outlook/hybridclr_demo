@@ -17,10 +17,22 @@ from ir_original_fixtures import validate_inventory
 
 INVENTORY = 'bcb4fba174fdcf1368a66357d1220b83e8bcc7ba0825431be704bafd4b57071b'
 LAYOUT = 'candidate-layout'
+CUMULATIVE = 'candidate-cumulative'
+METHODS = 'candidate-methods'
 ROLES = {'candidate-release': 10, 'candidate-debug': 3, 'candidate-off': 1}
 
 
 def cases(role, controls=False):
+    if role == CUMULATIVE:
+        import cumulative_player
+        require(not controls, 'No producer on cumulative controls')
+        return cumulative_player.cases()
+    if role == METHODS:
+        import method_contracts
+        require(not controls, 'No producer on method controls')
+        template, = [r for r in cases('candidate-release') if r['id'] == 'C08-interface-change']
+        return [dict(template, id=label, methods=True, outcome='method-contract')
+                for label in method_contracts.CASES]
     if role == LAYOUT:
         import layout_controls as layout
         require(not controls, 'No producer on layout controls')
@@ -55,13 +67,23 @@ def request_for(case, fixtures, control=None, layout_folder=None):
         path = file(fixtures/name)
         require(sha(path) == row['sha256'], 'Fixture changed')
         dlls.append(dict(name=row['assembly'], path=str(path), sha256=row['sha256']))
-    if case.get('layout'):
+    if case.get('cumulative'):
+        import cumulative_player
+        require(layout_folder is not None and case['dlls'] == ['baseline/A.dll', 'baseline/B.dll'],
+                'Wrong cumulative template')
+        dlls = cumulative_player.targets(layout_folder, case['id'])
+    if case.get('layout') or case.get('methods'):
         import layout_controls as layout
         name = 'baseline/R03Contract.dll'
+        target = layout.target
+        outcome = 'admission-reject'
+        if case.get('methods'):
+            from method_contracts import target
+            outcome = 'method-contract'
         require(layout_folder is not None and case['dlls'] == ['interface/R03Contract.dll'] and
-                case['invoke'] == layout.OWNER and case['outcome'] == 'admission-reject' and
+                case['invoke'] == layout.OWNER and case['outcome'] == outcome and
                 sha(file(fixtures/name)) == layout.PLAYER_SHA == rows[name]['sha256'], 'Wrong layout template')
-        dlls = [layout.target(layout_folder, case['id'])]
+        dlls = [target(layout_folder, case['id'])]
     if case.get('dispatch'):
         require(control is not None and case['dlls'] == ['virtual-slot/Methods.dll'], 'Wrong dispatch template')
         dlls = [dispatch.target(control, case['id'])]
@@ -76,7 +98,7 @@ def request_for(case, fixtures, control=None, layout_folder=None):
 
 
 def tail_mode(case):
-    if case.get('boundary') or case.get('handles') or case.get('dispatch'):
+    if case.get('boundary') or case.get('handles') or case.get('dispatch') or case.get('methods'):
         return 'reject'
     if case['outcome'] == 'admission-reject':
         return 'reject'
@@ -100,6 +122,8 @@ def observe(root, case, control, digest):
             role = handles.ROLE
         if case.get('dispatch'):
             role = dispatch.ROLE
+        if case.get('methods'):
+            role = METHODS
         verdict.update(profile=role, nativeTail=mode)
         before = supervised(control, digest, role)
         seal = control/'supervised.json'
@@ -131,7 +155,13 @@ def observe(root, case, control, digest):
         hashes = closed_outputs(root)
         require(hashes[req.name] == pins[str(req)] and file(log).stat().st_size, 'Request or log mismatch')
         data = read(raw)
-        if case.get('layout'):
+        if case.get('methods'):
+            import method_contracts
+            result = method_contracts.observe(request, data, hashes[req.name], exit_record['pid'], file(log).read_bytes())
+        elif case.get('cumulative'):
+            import cumulative_player
+            result = cumulative_player.verify(request, data, case, hashes[req.name], exit_record['pid'])
+        elif case.get('layout'):
             import layout_controls as layout
             result = layout.verify(request, data, case, hashes[req.name], exit_record['pid'])
         elif case.get('dispatch'):
@@ -162,22 +192,37 @@ def run(root, control, digest, role, controls=False):
     require(root.parent == POOL and root.resolve() == root and not root.exists() and
             sys.platform == 'darwin', 'New Darwin task required')
     rows = cases(role, controls)
-    if role == LAYOUT:
+    if role in (LAYOUT, CUMULATIVE, METHODS):
         import layout_controls as layout
         import role_sources
-        layout.check_package(control, digest, supervised(control, digest, role_sources.PROFILE))
+        if role == METHODS:
+            import method_contracts
+            package = supervised(control, digest, role)
+            require(read(control/'supervised.json')['trial'] == str(POOL/role_sources.TRIAL) and
+                    len(package['files']) == 22, 'Wrong method package generation')
+            for case in rows:
+                method_contracts.fixture(case['id'])
+            stage = method_contracts.target
+        else:
+            layout.check_package(control, digest, supervised(control, digest, role_sources.PROFILE))
+            if role == CUMULATIVE:
+                import cumulative_player
+                cumulative_player.fixtures()
+                stage = cumulative_player.targets
+            else:
+                for case in rows:
+                    layout.pair(case['id'])
+                stage = layout.target
         role_sources.generation()
-        for case in rows:
-            layout.pair(case['id'])
     root.mkdir(mode=0o700)
     sync(root.parent)
-    if role == LAYOUT:
+    if role in (LAYOUT, CUMULATIVE, METHODS):
         for case in rows:
-            layout.target(root/'fixtures', case['id'], create=True)
+            stage(root/'fixtures', case['id'], create=True)
     outcomes = []
     for case in rows:
         subprocess.run([sys.executable, '-B', str(HERE.parent/'Maintenance/space_policy.py'), 'plan',
-                        str(POOL), '--peak-mib', '1024', '--growth-mib', '512'], check=True)
+                        str(POOL), '--peak-mib', '1024', '--growth-mib', '512'], check=True, stdout=sys.stderr)
         result = observe(root/case['id'], case, control, digest)
         require(all(result['pid'] != row['pid'] and result['runId'] != row['runId'] for row in outcomes),
                 'Non-distinct process or run')
@@ -186,7 +231,12 @@ def run(root, control, digest, role, controls=False):
     if controls:
         require(sum(r['semantic']['warmWindow']['identifiedLoopAdmissions'] for r in outcomes) > 0,
                 'No natural producer coverage')
+    if role == METHODS:
+        verdict = method_contracts.compare(outcomes)
     save(root/'matrix.json', dict(cases=outcomes, role=role, runtimeAcceptance=False))
+    if role == METHODS and verdict == 'ReturnRequired':
+        print('ReturnRequired M07RequiredModifierLost', file=sys.stderr)
+        raise SystemExit(2)
 
 
 if __name__ == '__main__':
@@ -194,7 +244,7 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--control', type=Path, required=True)
     parser.add_argument('--sha256', required=True)
-    parser.add_argument('--role', choices=[*ROLES, boundary.ROLE, handles.ROLE, dispatch.ROLE], required=True)
+    parser.add_argument('--role', choices=[*ROLES, boundary.ROLE, handles.ROLE, dispatch.ROLE, METHODS], required=True)
     parser.add_argument('--producer-controls', action='store_true')
     args = parser.parse_args()
     run(args.output, args.control, args.sha256, args.role, args.producer_controls)

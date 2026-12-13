@@ -41,7 +41,8 @@ PINS = {
 }
 
 
-DERIVED_NODES = {'candidate-boundary': {276, 279}, 'candidate-handles': {279}, 'candidate-dispatch': {279}}
+DERIVED_NODES = {'candidate-boundary': {276, 279}, 'candidate-handles': {279}, 'candidate-dispatch': {279},
+                 'candidate-methods': {279}}
 for roster in (TAIL_INPUTS, PINS):
     for derived_role in DERIVED_NODES:
         roster[derived_role] = roster['candidate-tailrelease']
@@ -131,6 +132,8 @@ def native(root, project, nodes, role, actions):
             if i in DERIVED_NODES.get(role, ()):
                 if role == 'candidate-handles':
                     from retained_handles import derive
+                elif role == 'candidate-methods':
+                    from method_contracts import derive
                 elif role == 'candidate-dispatch':
                     from dispatch_matrix import derive
                 else:
@@ -349,6 +352,9 @@ def verify_index(root, record, *, fresh=False):
     if role in DERIVED_NODES:
         derived = read(root/'derivation.json')
         check_derivation(role, derived, sources)
+        if role == 'candidate-methods':
+            from method_contracts import verify_build
+            verify_build(root, trial, records, derived['279'])
         if role == 'candidate-dispatch':
             from dispatch_matrix import verify_build
             verify_build(root, trial, records, derived['279'])
@@ -454,7 +460,7 @@ def build(root, trial, digest, role):
             'Unpinned generation')
     report = read(trial/'trial.json')
     generation_role = {'candidate-variants': 'candidate-release', 'candidate-tailrelease': 'candidate-release',
-                       'candidate-dispatch': 'candidate-release',
+                       'candidate-dispatch': 'candidate-release', 'candidate-methods': 'candidate-release',
                        'candidate-handles': 'candidate-release', 'candidate-boundary': 'candidate-release',
                        'candidate-taildebug': 'candidate-debug'}.get(role, role)
     require(read(trial/'prepared.json').get('focused', False) is (role in TAIL_INPUTS), 'Wrong focused mode')

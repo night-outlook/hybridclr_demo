@@ -72,7 +72,7 @@ def derive_lump(root, project, name, args, deps, transform):
 
 
 
-def publication_facts(cut):
+def publication_facts(cut, owner='Methods'):
     active = cut != 4
     kinds = ['candidates-registered', 'transaction-begun', 'metadata-budget-reserved',
              'skeleton-created', 'metadata-begin', 'metadata-ready', 'transaction-validated']
@@ -80,14 +80,14 @@ def publication_facts(cut):
         kinds.append('active-published')
     if not cut:
         kinds.extend(['initializer-begin', 'initializer-complete', 'transaction-committed'])
-    events = [dict(sequence=n, kind=kind, name='Methods' if n in (4,5,6,9,10) else '',
+    events = [dict(sequence=n, kind=kind, name=owner if n in (4,5,6,9,10) else '',
                    generation=int(n >= 8), stagedCount=int(n >= 4))
               for n, kind in enumerate(kinds, 1)]
     # The staged flag precedes active ownership. Even B04 has this flag set.
-    assembly = dict(name='Methods', mvid='2c609497-865f-93ff-1446-a9220d5740ae',
+    assembly = dict(name=owner, mvid='2c609497-865f-93ff-1446-a9220d5740ae',
                     skeletonBuilt=True, runtimeMetadataInitialized=True, published=True,
                     moduleInitializerAttempted=not cut, moduleInitializerRan=not cut)
-    return dict(assemblies=[assembly], events=events, commitOrder=[] if cut else ['Methods'],
+    return dict(assemblies=[assembly], events=events, commitOrder=[] if cut else [owner],
                 stableAotNames=['mscorlib'], enumerationGeneration=int(active),
                 classEnumerationGeneration=int(active), baselineUses=[])
 
@@ -129,7 +129,7 @@ def check_denial(label, log):
     require(len(lines) == 1 and re.fullmatch(pattern, lines[0]), 'Missing or ambiguous denial site')
 
 
-def verify_prior(request, data, digest, pid):
+def verify_prior(request, data, digest, pid, owner='Methods'):
     from batch_contract import RAW_FIELDS
     prior = data['prior']
     fields(prior, RAW_FIELDS, 'Before commit')
@@ -149,10 +149,10 @@ def verify_prior(request, data, digest, pid):
             prior['unityVersion'] == '2022.3.62f2' and prior['platform'] == 'OSXPlayer' and
             prior['il2cpp'] is True and prior['published'] is False and prior['acceptance'] is False and
             prior['steps'] == [dict(phase=p, code=0, state=s) for p,s in
-                [('Configure',1), ('Begin',2), ('Reserve',2), ('Stage:Methods',3)]], 'Boundary identity')
+                [('Configure',1), ('Begin',2), ('Reserve',2), ('Stage:' + owner,3)]], 'Boundary identity')
 
 
-def verify_visibility(diag, active, *, instantiated=False):
+def verify_visibility(diag, active, *, instantiated=False, owner='Methods'):
     ordinary = diag.get('ordinaryAssemblies')
     classes = diag.get('ordinaryClasses')
     require(type(ordinary) is list and ordinary and type(classes) is list and classes,
@@ -163,26 +163,26 @@ def verify_visibility(diag, active, *, instantiated=False):
         name = item['name']
         require(type(name) is str and name and type(item['isInterpreter']) is bool and
                 (name, item['isInterpreter']) not in owners and
-                (not item['isInterpreter'] or name == 'Methods'), 'Unexpected assembly')
+                (not item['isInterpreter'] or name == owner), 'Unexpected assembly')
         owners.add((name, item['isInterpreter']))
     nodes = 0
     for item in classes:
         fields(item, 'assemblyName typeName isInterpreter isConstructedGeneric usesStagedMetadata',
                'Class visibility')
-        if instantiated and item['assemblyName'] == 'Methods':
+        if instantiated and item['assemblyName'] == owner:
             require(active and item['typeName'] == 'R03.Node' and item['isInterpreter'] is True and
                     item['isConstructedGeneric'] is False and item['usesStagedMetadata'] is True,
                     'Expected the active interpreter Node')
             nodes += 1
             continue
         require(type(item['typeName']) is str and item['typeName'] and type(item['assemblyName']) is str and
-                (item['assemblyName'], False) in owners and item['assemblyName'] != 'Methods' and
+                (item['assemblyName'], False) in owners and item['assemblyName'] != owner and
                 item['isInterpreter'] is False and item['usesStagedMetadata'] is False and
                 type(item['isConstructedGeneric']) is bool, 'Unexpected class visibility')
     require(nodes == int(instantiated), 'Wrong Node multiplicity')
-    methods = [row['isInterpreter'] for row in diag['ordinaryAssemblies'] if row['name'] == 'Methods']
+    methods = [row['isInterpreter'] for row in diag['ordinaryAssemblies'] if row['name'] == owner]
     require(json.dumps(methods) == json.dumps([False] if not active else [False, True]),
-            'Methods enumeration mismatch')
+            'Owner enumeration mismatch')
     return classes
 
 

@@ -75,8 +75,7 @@ def images(app, signed, held, end):
     return build.fingerprint(signed)
 
 
-def processes(root, run, role, signed):
-    pin = PINS[role]
+def processes(root, run, role, signed, pin):
     rows = read(run/'matrix.json')['cases']
     exact([r['pid'] for r in rows], list(pin.pids), 'Published process roster')
     exact([r['case'] for r in rows], [c['id'] for c in replay_focused.cases(role)], 'Published cases')
@@ -101,7 +100,11 @@ def processes(root, run, role, signed):
 
 
 def verify_role(role, generation):
-    pin = PINS[role]
+    return verify_package(role, generation, PINS[role])
+
+
+def verify_package(role, generation, pin, *, capture_finding=False):
+    """Check a receipt and matrix. Only verify_role uses prior published commitments."""
     root, run = build.POOL/pin.build, build.POOL/pin.run
     require(root.resolve(strict=True) == root and run.resolve(strict=True) == run, 'Original task paths required')
     paths = {root/'supervised.json': pin.supervised, root/'action-index.json': pin.index,
@@ -112,7 +115,8 @@ def verify_role(role, generation):
             record['records']['action-index.json'] == pin.index, 'Trial or action index mismatch')
     # This also verifies the signature, full record roster, per-action snapshots,
     # held files, process lifetimes, raw semantics and output hashes.
-    require(replay_focused.replay(run, pin.matrix, root, pin.supervised, role) == len(pin.pids),
+    require(replay_focused.replay(run, pin.matrix, root, pin.supervised, role,
+                                  capture_finding=capture_finding) == len(pin.pids),
             'Missing process coverage')
     exact(read(root/'generation.json'), dict(inputs=generation.inputs, trial=record['trial'],
           trialSha256=build.PINS[role][0], role=role), 'Different generation inputs')
@@ -124,7 +128,7 @@ def verify_role(role, generation):
     require(result['appFiles'] == 22 and result['objects'] == 283 and result['retained'] == [package.PREFS],
             'Different package size, objects or resource fallback')
     signed = result.pop('signedImages')
-    observed = processes(root, run, role, signed)
+    observed = processes(root, run, role, signed, pin)
     require(all(sha(p) == value for p, value in paths.items()) and
             all(sha(file(root/p)) == value for p, value in record['records'].items()),
             'Receipt drift during comparison')

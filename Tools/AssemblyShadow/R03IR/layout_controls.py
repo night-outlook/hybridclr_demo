@@ -63,6 +63,10 @@ def pair(label):
 
 def target(folder, label, create=False):
     _, staged = pair(label)
+    return stage(folder, label, staged, create)
+
+
+def stage(folder, label, staged, create):
     folder = Path(folder)
     if create:
         canonical_path(folder.parent, directory=True)

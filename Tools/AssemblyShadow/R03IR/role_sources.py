@@ -88,6 +88,10 @@ def derive(root, project, role, node, args, deps):
         expected = publication_boundary.instrument(body, node)
     elif role == retained_handles.ROLE:
         expected = retained_handles.instrument(body)
+    elif role == 'candidate-methods':
+        import method_contracts
+        expected = method_contracts.instrument(body)
+        deps = deps | {method_contracts.header(project)}
     else:
         require(role == dispatch_matrix.ROLE, 'Unknown overlay')
         expected = dispatch_matrix.instrument(body)

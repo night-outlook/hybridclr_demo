@@ -28,7 +28,8 @@ class PlayerTests(unittest.TestCase):
         self.control, self.run = (pool/str(uuid.uuid4()) for _ in range(2))
         self.trial = pool/src.TRIAL
         self.fixtures = self.trial/'host/player-fixtures'
-        for item in ('inventory.json', 'interface/R03Contract.dll', 'baseline/R03Contract.dll'):
+        for item in ('inventory.json', 'interface/R03Contract.dll', 'baseline/R03Contract.dll',
+                     'baseline/A.dll', 'baseline/B.dll'):
             dst = self.fixtures/item
             dst.parent.mkdir(exist_ok=True, parents=True)
             dst.write_bytes(admission.git(admission.DEMO, 'cat-file', 'blob',
@@ -52,6 +53,7 @@ class PlayerTests(unittest.TestCase):
         stack.enter_context(patch.dict(src.build.PINS, {src.PROFILE:(self.package['trial'], 'unused')}))
         stack.enter_context(patch.object(src, 'generation'))
         stack.enter_context(patch.object(focused.sys, 'platform', 'darwin'))
+        self.roster = list(layout.CASES)
         self.launch = stack.enter_context(patch.object(focused, 'launch', side_effect=self.execute))
         real = subprocess.run
 
@@ -68,11 +70,24 @@ class PlayerTests(unittest.TestCase):
         stack.enter_context(redirect_stderr(io.StringIO()))
 
     def execute(self, root, argv, images):
-        pid = 200 + list(layout.CASES).index(root.name)
+        self.assertIn(root.name, self.roster)
+        pid = 200 + self.roster.index(root.name)
         req = read(root/'request.json')
-        self.assertEqual(argv[-2:], ['-r03NativeTail', 'reject'])
-        save(root/'raw.json', sample(req, pid, sha(root/'request.json')))
-        (root/'Player.log').write_text('synthetic')
+        digest = sha(root/'request.json')
+        log = b'synthetic\n'
+        if root.name.startswith('G'):
+            from test_cumulative_player import sample as graph_sample
+            self.assertNotIn('-r03NativeTail', argv)
+            raw = graph_sample(focused.cases(focused.CUMULATIVE)[pid-200], req, pid, digest)
+        else:
+            self.assertEqual(argv[-2:], ['-r03NativeTail', 'reject'])
+            if root.name.startswith('M'):
+                from test_method_contracts import sample as method_sample
+                raw, log = method_sample(req, pid, digest)
+            else:
+                raw = sample(req, pid, digest)
+        save(root/'raw.json', raw)
+        (root/'Player.log').write_bytes(log)
         for name in ('stdout.log', 'stderr.log'):
             (root/name).touch()
         start = 1000*pid
@@ -87,6 +102,56 @@ class PlayerTests(unittest.TestCase):
                    expired=False, remainingGroup=False)
         save(root/'exit.json', end)
         return end
+
+    def test_cumulative_replay(self):
+        import cumulative_player
+        self.roster = list(cumulative_player.CASES)
+        player.main(self.run, cumulative=True)
+        self.assertEqual(json.loads(self.out.getvalue())['replayed'], 5)
+        self.assertEqual(self.launch.call_count, 5)
+        matrix = read(self.run/'matrix.json')
+        self.assertEqual(matrix['role'], focused.CUMULATIVE)
+        self.assertEqual([v['semantic']['cumulative']['generation'] for v in matrix['cases']], [1, 1, 1, 0, 0])
+        with self.assertRaises(ContractError):
+            focused.cases(focused.CUMULATIVE, True)
+
+    def test_modifier_loss_requires_return_even_with_complete_replay(self):
+        import method_contracts as m
+        import test_method_contracts as fixtures
+        self.roster = list(m.CASES)
+        self.package['role'] = focused.METHODS
+        original = fixtures.sample
+
+        def collapsed(*args):
+            raw, log = original(*args)
+            if raw['handle']['mode'] == 207:
+                raw['handle']['active']['shape'] = m.definition(107, None, None)['shape']
+            return raw, log
+
+        with patch.object(fixtures, 'sample', side_effect=collapsed), self.assertRaises(SystemExit) as err:
+            focused.run(self.run, self.control, self.pin, focused.METHODS)
+        self.assertEqual(err.exception.code, 2)
+        self.assertEqual(m.compare(read(self.run/'matrix.json')['cases']), 'ReturnRequired')
+        args = (self.run, sha(self.run/'matrix.json'), self.control, self.pin, focused.METHODS)
+        with self.assertRaisesRegex(ContractError, 'ReturnRequired'):
+            replay_focused.replay(*args)
+        self.assertEqual(replay_focused.replay(*args, capture_finding=True), 20)
+        self.assertEqual(self.launch.call_count, 20)
+
+    def test_method_replay(self):
+        import method_contracts
+        self.roster = list(method_contracts.CASES)
+        self.package['role'] = focused.METHODS
+        focused.run(self.run, self.control, self.pin, focused.METHODS)
+        digest = sha(self.run/'matrix.json')
+        check = lambda: replay_focused.replay(self.run, digest, self.control, self.pin, focused.METHODS)
+        self.assertEqual(check(), 20)
+        self.assertEqual(self.launch.call_count, 20)
+        path = self.run/'fixtures/M07-target/R03Contract.dll'
+        path.chmod(0o600)
+        path.write_bytes(b'changed')
+        with self.assertRaises(ContractError):
+            check()
 
     def test_complete_and_changed_replay(self):
         player.main(self.run)
