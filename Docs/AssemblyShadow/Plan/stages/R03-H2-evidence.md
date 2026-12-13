@@ -361,3 +361,71 @@ Limit monitored batches to 16 with at most four workers. Check free space and co
 PI verified P after publication on Linux with Python 3.12.16 and GCC 14.2.0. The [handoff](../../Handoff/WEB_TO_LOCAL.md) contains the exact test list. Normal and optimized suites each passed 254/254, including 19 new tests. In addition, policy passed 4/4, the 12 portable observer checks passed, and `ASAN_OPTIONS=detect_leaks=0 R03_SANITIZERS=1 python3 -B -m unittest test_modifier_cache test_modifier_limits` passed 8/8. Mac writer-settlement and retained fixture checks remain Local. Staged size checks and whitespace checks passed.
 
 Both modes of `python3 -B modifier_capacity_return.py` produced SHA-256 `8b2964c793738807d35327fd717815003fded07bdfe1888ec16673e89ced0019`. Admission stdout remained `031c0777d62258e88c5cfae7e5ec340fa8cf14dfbaf9100e8429d222d9a76bf3`. Tests used the actual 1,028 native source entries with a synthetic journal, generated files and Bee lump. A real host compiler checked a small staged unit. The larger action and Player tests use simulated processes. Routine PI review found quoted includes crossing into il2cpp/external and added the authenticated dependency closure plus regression coverage. No real Mac trial, app, launch or retirement ran in PI. Build and runtime acceptance remain false.
+
+## Generic modifier identity
+
+12 December 2026 · R03-M07-GENERIC-MODIFIER-R01 · [Critical source review requested](../../Handoff/WEB_TO_LOCAL.md)
+
+### Disposition of the direct Mac comparison
+
+[LV02](../../Handoff/LOCAL_VALIDATION.md) returned demo `92f661f05f8d772614908d329eceed3c75a78c57` with tree `99e1b9fab76933627e5731dd597fa82f393228bb`. Its [published directory](../../History/M07R/R03/native-m-4bdfa804a5ca/) has tree `10e6c98b5ee464bed2333dfedebf0a002745fe4c`. The retained managed generation `ed30ac5a-6da5-499e-85e6-33fa514735d2` belongs to B. For this comparison LV rebuilt the native stage on N and V, including two PCHs, 283 compiles, link and three signing operations. The [phase record](../../History/M07R/R03/native-m-4bdfa804a5ca/RESULT.json) identifies the exact inputs and exclusions.
+
+PI checked the nine published files, the original B methods record, their hashes, action and binding data, the M oracle, all 20 fresh observations and the storage arithmetic using `modifier_native_return.py`. The two LV replay hashes agree with SHA-256 `ecdae00236b597b5fa5c7a1ab9d93bc5f894f151c1d42c9c653e084cd1439c62`. Only the first replay is in Git. The second replay and post-retirement audit are represented by recorded digests. The 60 mappings are samples. PI did no new Mac work.
+
+| Observation | Result |
+|---|---|
+| M07-baseline, mode 107 | Unchanged plain parameter, zero modifiers, original key and code 0. |
+| M07-target, mode 207 | B reported the plain shape. N preserved one modifier and refused the local key with code 13, empty key and `ShadowMethodSignatureUnsupported CustomModifierOrPinned`. Both M07 processes remained ActiveShadow at generation 1 without invocation. |
+| Other 18 cases | All stable semantic fields match B after accounting for process-local addresses. M01/M02/M15 returned 41 twice. M05 selected the new static definition, then an old instance lookup failed with `ShadowMethodNotFound`, state 9 and RestartRequired. No incompatible call occurred. |
+
+An updated DLL and its recompiled callers may change a method together. Ordinary replacement does not require an old-to-new method pair for every definition. A retained method reference still describes the old call. FindMethodDefinition filters name, argument count, generic shape and static flag before comparing method keys, then checks compatibility. This correction changes only what evidence a key can use. The local M07 diagnostic and M05's terminal failed remap are distinct outcomes. The original B failure and prior G result remain on record.
+
+### Why the nested case needs separate handling
+
+The [previous independent review](../../History/M07R/R03/M07_MODIFIER_R01_INDEPENDENT_REVIEW/INDEPENDENT_REVIEW.md#generic-argument-limitation-confirmed) found a collision below the direct M07 repair. For a generic argument, the vector encodings `1d 08` and `1d 1f 09 08` differ by a required modifier on the element. VM tuple equality ignores the count. Generic class equality also compares the tuple by value. Either lookup can return the first descriptor. A plain first writer can hide a modifier and a decorated first writer can make a plain signature appear unsupported. Changing global equality could split generic classes and their static storage.
+
+| Source | Change |
+|---|---|
+| HybridCLR N2 `b4a01098ad8409b4a67076e97329b28f78b24253` | BlobReader.h and Image.cpp record decorations on the reader that consumes the original signature, across the return and all recursive parameter reads. InterpreterImage.cpp initializes rows to Missing and stores a classification after successful MethodDef parsing. InterpreterImage.h checks the physical image, type and method handles, tokens, both decoded image indices, table bounds, parameter count and exact method pointer at the declaring type's method index. |
+| il2cpp_plus V2 `abd8adb01a3693a3d0ba85e54324c5899afd5b31` | AssemblyShadowTypeResolver.cpp supplies interpreter evidence. AssemblyShadowLogicalMethod.h uses it when constructing a logical method key. Decorated signatures refuse the key. Unproven rows refuse the key. TypeSpec through a separate reader and function pointers normalized to a native integer also refuse the key. |
+| Demo P `09d9b903f665592a1c963819621f8266481aff49` | Adds the LV02 comparison, generic fixture and regressions. Updates the shared direct host and four historical test modules to use pinned inputs. Historical native inventory checks verify the 1,028 original blob identities in a temporary directory. Production build recipes and old result pins remain intact. |
+| hybridclr_unity `948c0e3b4f8891481301770115e8ba4945eea6de` | Unchanged. |
+
+Only a proven plain interpreter definition can ignore a borrowed modifier count below a generic class. Leaf formatting clears it on a stack copy. Direct counts and pinned descriptors still reject. AOT and standalone shapes, including generic constraints, retain their descriptor checks. The runtime type comparers, caches, method key format, dispatch rules and failure transition are unchanged. The extra vector stores one byte per interpreter method plus container and allocation overhead when enabled. Reader layout also changes in enabled builds. A consistent native rebuild is required.
+
+### Reproducible source checks at P, N2 and V2
+
+Use the four sibling checkouts in [the request](../../Handoff/WEB_TO_LOCAL.md) and run from `hybridclr_demo/Tools/AssemblyShadow/R03IR`. Use full history including S and the earlier native pins. PI reran the following after publishing P on Linux, Python 3.12.16 and GCC 14.2.0.
+
+```sh
+tests="test_modifier_cache test_method_contracts test_cumulative_player test_admission_inventory test_layout_controls test_layout_player test_role_package test_role_replay test_dispatch_matrix test_dispatch_generic test_dispatch_delegate test_dispatch_stack test_retained_handles test_reconcile_graph test_focused_player test_publication_boundary test_supervised_build test_bee_events test_release_trial test_resource_signing test_build_capture test_modifier_limits test_modifier_sources test_modifier_space test_modifier_ordinary test_modifier_validation test_modifier_native test_modifier_native_chain test_modifier_capacity_return test_modifier_native_return test_modifier_generic"
+python3 -B -m unittest $tests
+python3 -B -O -m unittest $tests
+ASAN_OPTIONS=detect_leaks=0 R03_SANITIZERS=1 python3 -B -m unittest test_modifier_cache test_modifier_limits test_modifier_generic
+python3 -B modifier_native_return.py
+python3 -B -O modifier_native_return.py
+python3 -B admission_inventory.py
+python3 -B -O admission_inventory.py
+(cd ../Maintenance && python3 -B -m unittest test_space_policy)
+python3 -B - <<'PY'
+import unittest, test_release_player as obs
+suite = unittest.defaultTestLoader.loadTestsFromTestCase(obs.ObserverTests)
+tests = [t for t in suite if t.id().split('.')[-1] not in {'test_open_handle_blocks_settlement', 'test_fixture'}]
+if len(tests) != 12 or not unittest.TextTestRunner().run(unittest.TestSuite(tests)).wasSuccessful():
+    raise SystemExit(1)
+PY
+```
+
+Both focused suites passed 267/267. The 14 overlapping C++ checks passed under ASan and UBSan with leak detection disabled. All four policy tests and 12 portable observer checks passed. The live Mac settlement and fixture cases remain separate. The LV02 comparator produced identical stdout SHA-256 `b120d8871404f45086dde1d6e7aaedb7c711ac84dc91868bb605bfdfbd5b5d4e` in both modes. Admission stdout changed to `822a38bfcfaf008383c7db42305e5a9e00779cc8179c6ef824d4a9c3b91ac903` in both modes. All 70 DLLs and 35 archived results verified. Of the 17 compared paths, AssemblyShadow.cpp and the two V2 files differ from S. This comparison does not cover the full native source set.
+
+`test_modifier_generic.py` and `NativeDiagnostics/ModifierGenericHost.cpp` use the real type and signature readers, pool, image cache insertion, tuple and class lookup bodies, VM hashes and comparers, encoded index runtime, row getter, resolver helper and key builder. The adapter supplies a physical definition table under construction, matching method slots, token resolution, image routing, formatter, memory, counters, single-thread lock stand-ins and standard containers. It extracts the two row writes into the test adapter. It does not exercise full image setup, registration, actual VM publication, native SDK linking, the Player or call execution.
+
+The enabled matrix covers plain and decorated insertion in both orders, with no seed and with either kind of seed in the tuple set, class set or both. It covers required and optional modifiers, a generic argument, vector, ranked array and nested generic, and the return and both parameter positions. It requires one shared runtime identity per shape, demonstrates the first-writer effect with descriptor-only lookup, then checks a stable plain key and a rejected decorated key without shared mutation. OFF runs each order with a fresh pool. Negative controls include copies, wrong owners and handles, missing rows, count and token mismatches, direct and pinned modifiers, indirect TypeSpec and a normalized function pointer. Full AOT modifier recovery, arbitrary CLI shapes, bounds equivalence, generic constraints and field signatures remain outside this result.
+
+### Remaining work and storage
+
+After independent review PI must bind a new candidate and design the corresponding Mac controls. The existing recipe deliberately pins V's `AssemblyShadowLogicalMethod.h` SHA-256 `c1681487f51db527ecb82fb3179de82df5f7558400fb059fcb63b338348ba3c1`. V2 is `4c72e696f3b5b1894abfcdf8dc3388177cc414272388ce67c4687deefdbdbf36`. Keep the old validator and the signed reproducer. A separate package must cover the nested order cases, actual VM setup and direct M regressions. Ordinary Assembly.Load needs a fresh managed generation with that branch. Fresh installation, ordinary ON and separate OFF remain outstanding.
+
+The [last closeout](../../Handoff/RETURN_TO_WEB.md) leaves 783,036,416 bytes under the 16 GiB pool cap. Even the earlier 864 MiB standalone estimate would exceed this by 122,933,248 bytes. Full generation through M, full ON and separate OFF have pool deficits of 7,270,027,264, 7,806,898,176 and 8,343,769,088 bytes respectively. Each has a further free-volume deficit of 2,480,988,160 bytes. These constraints overlap. Recompute peaks under the shared lock before a new proposal. No credit for future deletion, no historical removal and no live reservation.
+
+Build identity IR-R03-01 and runtime behavior IR-R03-02 remain High and open. H2 remains pending. M08A stays closed and X02 deferred. Private D5B/P01 stays BindingBlocked, adapter Unavailable, CLOSED_NO_LOCAL_EXECUTION. No build or runtime acceptance follows from this source review request.

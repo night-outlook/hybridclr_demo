@@ -1,6 +1,6 @@
-# M07R / R03 · Native M07 comparison awaiting Mac validation · 2026-12-12
+# M07R / R03 · Direct M07 comparison reconciled, nested generic correction awaiting review · 2026-12-12
 
-**[LV02 requested for the M07 native comparison](../Handoff/WEB_TO_LOCAL.md)** · [LV01](../Handoff/LOCAL_VALIDATION.md) passed its preflights and stopped on capacity before either Editor generation. All 25 processes remain NotRun. [PI reconciled the return](stages/R03-H2-evidence.md#native-methods-comparison) and found zero verified reclaimable bytes. New tools isolate the three reviewed changes using the retained managed inputs and a fresh native build. PI passed 254 checks in each Python mode. The signed package and 20 M cases require separate Mac admissions. The original M07 finding and G pass stand.
+**[Critical source review requested](../Handoff/WEB_TO_LOCAL.md)** · [LV02](../Handoff/LOCAL_VALIDATION.md) ran 20 Release ON processes and replayed the matrix twice. Only M07-target changed from the old run after removing process addresses. It kept one modifier and refused the local key without invalidating the update. [PI corrected a separate nested generic collision](stages/R03-H2-evidence.md#generic-modifier-identity). The interpreter now records whether a method signature has modifiers before generic caching can obscure them. Both load orders passed on the source host. No Mac run covers these new sources.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 

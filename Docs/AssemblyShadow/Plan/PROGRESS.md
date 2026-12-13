@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[LV02 requested for the M07 native comparison](../Handoff/WEB_TO_LOCAL.md)** · [LV01](../Handoff/LOCAL_VALIDATION.md) passed its preflights and stopped on capacity before either Editor generation. All 25 processes remain NotRun. [PI reconciled the return](stages/R03-H2-evidence.md#native-methods-comparison) and found zero verified reclaimable bytes. New tools isolate the three reviewed changes using the retained managed inputs and a fresh native build. PI passed 254 checks in each Python mode. The signed package and 20 M cases require separate Mac admissions. The original M07 finding and G pass stand.
+**[Critical source review requested](../Handoff/WEB_TO_LOCAL.md)** · [LV02](../Handoff/LOCAL_VALIDATION.md) ran 20 Release ON processes and replayed the matrix twice. Only M07-target changed from the old run after removing process addresses. It kept one modifier and refused the local key without invalidating the update. [PI corrected a separate nested generic collision](stages/R03-H2-evidence.md#generic-modifier-identity). The interpreter now records whether a method signature has modifiers before generic caching can obscure them. Both load orders passed on the source host. No Mac run covers these new sources.
 
 **12 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · LV verifies the retained generation, then measures and audits one new methods-only build. If the settled pool admits a Player matrix, capture 20 fresh processes and replay twice. Preserve historical data. Fresh Unity installation, ON ordinary loads and OFF remain outstanding.
+**Next** · Independent Review checks the physical method lookup, the two cache orders and the limits of the LV02 evidence. Further Mac work requires distinct source pins and a new storage decision.
 
 ## What blocks H2
 
@@ -25,8 +25,8 @@
 
 ## Next checkpoints
 
-1. **LV** checks [storage](STORAGE_POLICY.md), runs the admitted phases and returns compact evidence. Keep the original M reproducer and the G results.
-2. **PI** reconciles the new build, process evidence and any storage conflict. Track the separate nested generic interning counterexample before widening RC3 coverage. Variant calls, build roles and RC5 remain open.
+1. **IR** returns a source verdict on the new production correction and the comparison of the two M runs. Preserve the original failure and G controls.
+2. **PI** addresses the review, then prepares new native and managed controls under the [storage policy](STORAGE_POLICY.md). The last sample leaves 783,036,416 pool bytes. Installation, ordinary ON loads and separate OFF are outstanding. Variant calls, build roles and RC5 remain open.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
 ## Evidence so far

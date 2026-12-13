@@ -1,3 +1,33 @@
+# R03 · Critical Independent Review · 12 December 2026
+
+**R03-M07-GENERIC-MODIFIER-R01** · Independently assess the new physical MethodDef checks and generic method-key correction. Reconcile the preceding LV02 direct comparison at its own pins. Only this section above the first divider is current. **No Local Validation assignment.**
+
+Read the [entry point](../README.md), [progress](../Plan/PROGRESS.md), [migration](R03-MIGRATION.md), [LV02 report](LOCAL_VALIDATION.md), [return](RETURN_TO_WEB.md), [earlier independent counterexample](../History/M07R/R03/M07_MODIFIER_R01_INDEPENDENT_REVIEW/INDEPENDENT_REVIEW.md#generic-argument-limitation-confirmed) and [PI analysis, commands and scope](../Plan/stages/R03-H2-evidence.md#generic-modifier-identity). Preserve the [storage policy](../Plan/STORAGE_POLICY.md) and [5+1 gates](../Plan/HUMAN_REVIEW_GATES.md).
+
+## Exact sources
+
+Use GitHub mainline `codex/assembly-shadow-mainline`. Take demo H from the prompt and verify its sole parent P and the four documentation files in H. The Web root is `/workspace/scratch/aa731e6a2c72` with these four sibling directory names. Remote commits define the review inputs. Mac paths in receipts belong to the earlier execution.
+
+| Repository | Source | Tree |
+|---|---|---|
+| night-outlook/hybridclr_demo | P `09d9b903f665592a1c963819621f8266481aff49` | `36657c6af4b03ea3a22b98cff50ff8a7485e0e2e` |
+| night-outlook/hybridclr | N2 `b4a01098ad8409b4a67076e97329b28f78b24253` | `ae54c92431fb650a73b7f6fb48a4a8ae1f4f3f81` |
+| night-outlook/hybridclr_unity | `948c0e3b4f8891481301770115e8ba4945eea6de` | `2e1d5e6e250810294914b6e32f5f21c5b1c9e5fa` |
+| night-outlook/il2cpp_plus | V2 `abd8adb01a3693a3d0ba85e54324c5899afd5b31` | `f9065e6ed08e0b8d0239efa49e8784f5421e6872` |
+
+H changes only this file, Plan/PROGRESS.md, Plan/CURRENT_STATUS.md and Plan/stages/R03-H2-evidence.md. Verify the single parents of P, N2 and V2 respectively against LV02 `92f661f05f8d772614908d329eceed3c75a78c57`, N `9f1ad6f1bffea17a3afe6df87ac531261b0dac08` and V `e8cf62aab9ccac7f65783c2a89cd40e0efd4cc44`. LV02 used N and V.
+
+## Review questions
+
+1. Compare the published LV02 receipts with the original B observations and the M oracle. Verify the sole semantic difference, the two replay digests, the limits of sampled mappings and M05's successful update followed by failed stale lookup. Distinguish the two native generations from the retained managed inputs. Challenge the new offline comparator and historical test bindings.
+2. Trace the actual MethodDef reader, row capture, publication and lookup. Check real loader and Class.cpp setup for token, owner, encoded index, slot and handle correspondence. Challenge missing or borrowed evidence, indirect signatures, pinned types, overflow and copies. Confirm that an ordinary update can change a method and that only eligible old references require remapping. Check for changes in ordinary execution or OFF.
+3. Reproduce the earlier nested loss and both directions of the new result. Test fresh and preseeded tuple and generic class lookups, nesting, return and parameter positions, competing images, plain-key stability and refusal with local code 13. Look for false positives or false negatives from ignoring a count below an interned generic. Verify unchanged global identities and constraint checks. Assess the AOT, TypeSpec, function pointer, array bounds and generic constraint limits separately. Inspect the source-host substitutes against actual VM bodies and propose additional counterexamples.
+4. Assess storage and allocation impact, remaining Mac coverage and the distinction between key refusal and terminal mapping failure. No predecessor recipe can select the new header. No historical package proves N2/V2 or ordinary ON/OFF loads.
+
+**Return to PI.** Publish a compact independent report and reproducible results under `Docs/AssemblyShadow/History/M07R/R03/M07_GENERIC_MODIFIER_R01_INDEPENDENT_REVIEW/` on demo mainline. Include exact inputs, command outcomes, findings with source locations, scope and remaining checks. Report **PassGenericModifierIdentitySourceOnly** or **ReturnRequired** with the remote-verified review commit. Leave implementation, canonical handoffs and prior records unchanged. No Mac or Unity work, removal, build admission, H2 decision or stage advancement.
+
+---
+
 # R03 · Local Validation · M07 native comparison · 12 December 2026
 
 **R03-M07-MODIFIER-LV02** · Build a fresh Release ON methods package with the reviewed HybridCLR sources on the retained managed generation. Verify the package independently of Player admission. If the measured pool permits, run M once and replay it twice. This is the only current assignment above the first divider.
