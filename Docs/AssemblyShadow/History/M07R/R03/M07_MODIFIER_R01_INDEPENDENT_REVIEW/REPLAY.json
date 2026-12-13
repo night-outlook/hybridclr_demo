@@ -1,0 +1,177 @@
+{
+  "S": {
+    "checkpointTree": "2acdcc0ec3c0f15dea11f99bc9c5d6d0f431de79",
+    "evidenceIndexSha256": "0685d23a40b581cc7d22abc543c7d9067e808a0f25fa0b3f2aea32966b22bd70",
+    "groups": {
+      "addedType": "L19",
+      "analysisWithoutLoading": "L20",
+      "differentKey": "M05 M06 M07 M12",
+      "layoutRejected": "L01 L02 L04 L05 L06 L07 L08 L09 L12 L13 L16 L17",
+      "layoutRequiresPrePublicationProof": "L03 L14 L15",
+      "layoutUnchangedAllocationProofRequired": "L10 L11 L18",
+      "methodCompatible": "M01 M02 M09 M11 M15",
+      "missingMethod": "M13",
+      "sameKeyIncompatible": "M03 M04 M08 M10 M14"
+    },
+    "hostResultSha256": "670086b015674336c69e3baf080a4b46dc0b44713cd81dd5605b3d480583a39b",
+    "indexedDlls": 70,
+    "nativeLayoutProof": "NotRun",
+    "nativeMethodInfoMapping": "NotRun",
+    "passed": 35,
+    "runtimeAcceptance": false,
+    "scope": "RetainedAdmissionHostOnly",
+    "sourceComparison": {
+      "allPairsSha256": "b94226c6c7128c35aa98d86c655b4672f37c5eca264ab3b18276933e1db27154",
+      "compared": 17,
+      "differentBlobsSAndHead": {
+        "il2cpp_plus/libil2cpp/vm/AssemblyShadow.cpp": [
+          "08fd924a91fbd9701b50ac45ea7846f0bedd9a8c",
+          "728acbc9e93857a5211b6f2ced12d21a42b16194"
+        ]
+      },
+      "dnlibBinaryCompared": false
+    },
+    "unityEditorRun": false,
+    "verifiedDllBytesAndIdentities": 70
+  },
+  "changes": {
+    "609cc85d99585c4fe27cb9b0b7d226233f55e630": {
+      "files": [
+        "M\tDocs/AssemblyShadow/Handoff/WEB_TO_LOCAL.md",
+        "M\tDocs/AssemblyShadow/Plan/CURRENT_STATUS.md",
+        "M\tDocs/AssemblyShadow/Plan/PROGRESS.md",
+        "M\tDocs/AssemblyShadow/Plan/stages/R03-H2-evidence.md"
+      ],
+      "parent": "7d81f7f8aca328f342a472a8447298e820529e01"
+    },
+    "7d81f7f8aca328f342a472a8447298e820529e01": {
+      "files": [
+        "A\tTools/AssemblyShadow/R03IR/NativeDiagnostics/ModifierCacheHost.cpp",
+        "A\tTools/AssemblyShadow/R03IR/test_modifier_cache.py"
+      ],
+      "parent": "b86fba6ed648d439562c86253cd8a8e3a1b91a35"
+    },
+    "9f1ad6f1bffea17a3afe6df87ac531261b0dac08": {
+      "files": [
+        "M\thybridclr/metadata/Image.cpp",
+        "M\thybridclr/metadata/MetadataPool.cpp",
+        "M\thybridclr/metadata/MetadataUtil.h"
+      ],
+      "parent": "c3c232023724cbad565b85e9b2c3beea8ce2789a"
+    }
+  },
+  "checks": {
+    "blob-compile": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": "",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "blob-run": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": "",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compiler": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stdoutSha256": "5f6798e87440f1e8b88bf6822c33bebe434f83374640a7f8ba967902ee1ea098"
+    },
+    "inventory": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": null,
+      "stdoutSha256": "031c0777d62258e88c5cfae7e5ec340fa8cf14dfbaf9100e8429d222d9a76bf3"
+    },
+    "observer": {
+      "exit": 0,
+      "stderr": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.005s\n\nOK\n",
+      "stdout": "",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "profiles": {
+      "exit": 0,
+      "stderr": "test_ordinary_metadata_off (test_modifier_cache.ModifierCacheTests.test_ordinary_metadata_off) ... ok\ntest_signature_and_cache_on (test_modifier_cache.ModifierCacheTests.test_signature_and_cache_on) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 2.830s\n\nOK\n",
+      "stdout": "Keep expected=0 return=0 argument=0 entries=1\nPassed Shadow=0\nKeep expected=0 return=0 argument=0 entries=1\nKeep expected=1 return=0 argument=1 entries=2\nPassed Shadow=1\n",
+      "stdoutSha256": "f011b93fca1cd7b149ce675e992322b25d7889be673f532db9f17472a2bc96a0"
+    },
+    "python": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": "Python 3.12.16\n",
+      "stdoutSha256": "9d0ae83e540febd225949f3df4aba97c7a9f79fcf745d6c835780f52a57b50cf"
+    },
+    "sanitizers": {
+      "exit": 0,
+      "stderr": "..\n----------------------------------------------------------------------\nRan 2 tests in 5.902s\n\nOK\n",
+      "stdout": "Keep expected=0 return=0 argument=0 entries=1\nPassed Shadow=0\nKeep expected=0 return=0 argument=0 entries=1\nKeep expected=1 return=0 argument=1 entries=2\nPassed Shadow=1\n",
+      "stdoutSha256": "f011b93fca1cd7b149ce675e992322b25d7889be673f532db9f17472a2bc96a0"
+    },
+    "space": {
+      "exit": 0,
+      "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.329s\n\nOK\n",
+      "stdout": "",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "suite": {
+      "exit": 0,
+      "stderr": "................................................................................................................................................................................................\n----------------------------------------------------------------------\nRan 192 tests in 9.234s\n\nOK\n",
+      "stdout": "Keep expected=0 return=0 argument=0 entries=1\nPassed Shadow=0\nKeep expected=0 return=0 argument=0 entries=1\nKeep expected=1 return=0 argument=1 entries=2\nPassed Shadow=1\n",
+      "stdoutSha256": "f011b93fca1cd7b149ce675e992322b25d7889be673f532db9f17472a2bc96a0"
+    },
+    "suite-O": {
+      "exit": 0,
+      "stderr": "................................................................................................................................................................................................\n----------------------------------------------------------------------\nRan 192 tests in 9.183s\n\nOK\n",
+      "stdout": "Keep expected=0 return=0 argument=0 entries=1\nPassed Shadow=0\nKeep expected=0 return=0 argument=0 entries=1\nKeep expected=1 return=0 argument=1 entries=2\nPassed Shadow=1\n",
+      "stdoutSha256": "f011b93fca1cd7b149ce675e992322b25d7889be673f532db9f17472a2bc96a0"
+    }
+  },
+  "modules": [
+    "test_modifier_cache",
+    "test_method_contracts",
+    "test_cumulative_player",
+    "test_admission_inventory",
+    "test_layout_controls",
+    "test_layout_player",
+    "test_role_package",
+    "test_role_replay",
+    "test_dispatch_matrix",
+    "test_dispatch_generic",
+    "test_dispatch_delegate",
+    "test_dispatch_stack",
+    "test_retained_handles",
+    "test_reconcile_graph",
+    "test_focused_player",
+    "test_publication_boundary",
+    "test_supervised_build",
+    "test_bee_events",
+    "test_release_trial",
+    "test_resource_signing",
+    "test_build_capture"
+  ],
+  "observer": [
+    "test_release_player.ObserverTests.test_matching_text",
+    "test_release_player.ObserverTests.test_open_file_is_not_mapping",
+    "test_release_player.ObserverTests.test_wrong_inode",
+    "test_release_player.ObserverTests.test_replaced_request",
+    "test_release_player.ObserverTests.test_same_inode_changed_bytes",
+    "test_release_player.ObserverTests.test_expired_survivor_and_missed_image",
+    "test_release_player.ObserverTests.test_reused_pid",
+    "test_release_player.ObserverTests.test_stale_task",
+    "test_release_player.ObserverTests.test_no_later_case_after_failure",
+    "test_release_player.ObserverTests.test_expired_during_launch_sync",
+    "test_release_player.ObserverTests.test_late_observation",
+    "test_release_player.ObserverTests.test_failed_directory_sync_stops_sequence"
+  ],
+  "trees": {
+    "609cc85d99585c4fe27cb9b0b7d226233f55e630": "1e75070c51c0ede0fc8686806a7788102adcba1a",
+    "7d81f7f8aca328f342a472a8447298e820529e01": "4d7a2f42fa8233f87fe8359667984fa894e3bbfc",
+    "948c0e3b4f8891481301770115e8ba4945eea6de": "2e1d5e6e250810294914b6e32f5f21c5b1c9e5fa",
+    "9f1ad6f1bffea17a3afe6df87ac531261b0dac08": "f8e8b4d49e18e67766b583bee6339e2c157d13eb",
+    "b86fba6ed648d439562c86253cd8a8e3a1b91a35": "71a2803982bedb7198ca6d0c5e105c473c3d5d93",
+    "c3c232023724cbad565b85e9b2c3beea8ce2789a": "49a93f813700f18e05151f0abbdb34c071c89b08",
+    "e8cf62aab9ccac7f65783c2a89cd40e0efd4cc44": "171386a5db98d6c25428bfe473ca79bf7e7b6c09"
+  }
+}

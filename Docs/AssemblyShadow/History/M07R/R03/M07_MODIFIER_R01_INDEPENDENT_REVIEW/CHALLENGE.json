@@ -1,0 +1,153 @@
+{
+  "controls": {
+    "B-on-original": {
+      "enabled": true,
+      "exit": 1,
+      "old": [
+        "Image.cpp",
+        "MetadataPool.cpp",
+        "MetadataUtil.h"
+      ],
+      "stderr": [
+        "M07 count lost"
+      ],
+      "stdout": [
+        "Keep expected=0 return=0 argument=0 entries=1",
+        "Keep expected=1 return=0 argument=0 entries=1"
+      ]
+    },
+    "N-caches-only": {
+      "enabled": true,
+      "exit": 1,
+      "old": [
+        "Image.cpp"
+      ],
+      "stderr": [
+        "modifier counter wrapped"
+      ],
+      "stdout": [
+        "Keep expected=0 return=0 argument=0 entries=1",
+        "Keep expected=1 return=0 argument=1 entries=2"
+      ]
+    },
+    "N-shallow-only": {
+      "enabled": true,
+      "exit": 1,
+      "old": [
+        "Image.cpp",
+        "MetadataPool.cpp"
+      ],
+      "stderr": [
+        "pool key"
+      ],
+      "stdout": [
+        "Keep expected=0 return=0 argument=0 entries=1",
+        "Keep expected=1 return=0 argument=1 entries=2"
+      ]
+    }
+  },
+  "probes": {
+    "B-off": {
+      "enabled": false,
+      "exit": 0,
+      "old": [
+        "Image.cpp",
+        "MetadataPool.cpp",
+        "MetadataUtil.h"
+      ],
+      "stderr": [],
+      "stdout": [
+        "baseline|1|0|0|-1||",
+        "target|1|0|0|-1||",
+        "reverse|1|1|1|-1||",
+        "optional|1|0|0|-1||",
+        "tokens=2 long optional,8 malformed; modified byref,class; attribute pairs=3",
+        "mixed31=1",
+        "mixed32=0"
+      ]
+    },
+    "B-on": {
+      "enabled": true,
+      "exit": 0,
+      "old": [
+        "Image.cpp",
+        "MetadataPool.cpp",
+        "MetadataUtil.h"
+      ],
+      "stderr": [],
+      "stdout": [
+        "baseline|1|0|0|0|LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:147:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)47:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)|",
+        "target|1|0|0|0|LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:147:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)47:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)|",
+        "reverse|1|1|1|13||ShadowMethodSignatureUnsupported CustomModifierOrPinned",
+        "optional|1|0|0|0|LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:147:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)47:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)|",
+        "tokens=2 long optional,8 malformed; modified byref,class; attribute pairs=3",
+        "mixed31=1",
+        "mixed32=0"
+      ]
+    },
+    "N-off": {
+      "enabled": false,
+      "exit": 0,
+      "old": [],
+      "stderr": [],
+      "stdout": [
+        "baseline|1|0|0|-1||",
+        "target|1|0|0|-1||",
+        "reverse|1|1|1|-1||",
+        "optional|1|0|0|-1||",
+        "tokens=2 long optional,8 malformed; modified byref,class; attribute pairs=3",
+        "mixed31=1",
+        "mixed32=0"
+      ]
+    },
+    "N-on": {
+      "enabled": true,
+      "exit": 0,
+      "old": [],
+      "stderr": [],
+      "stdout": [
+        "baseline|1|0|0|0|LogicalMethodKeyV1:35:type(11:r03contract/3:R03/4:Node@0)4:Keep:managed-default:0:0:147:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)47:t8:v1:r0:35:type(8:mscorlib/6:System/5:Int32@0)|",
+        "target|2|0|1|13||ShadowMethodSignatureUnsupported CustomModifierOrPinned",
+        "reverse|2|1|0|13||ShadowMethodSignatureUnsupported CustomModifierOrPinned",
+        "optional|2|0|1|13||ShadowMethodSignatureUnsupported CustomModifierOrPinned",
+        "tokens=2 long optional,8 malformed; modified byref,class; attribute pairs=3",
+        "mixed31=31",
+        "mixed32=Image::ReadType too many custom modifiers",
+        "1024 ordered count pairs; staged overflow before either token read passed",
+        "equal count REQD/OPT share and reject; ranked nested vector, pointer placement, 31+31 passed",
+        "tuple plain-first second lookup retained mods=0",
+        "tuple modified-first second lookup retained mods=1",
+        "offset=4093 lowEnd=4095 pages=1",
+        "offset=4094 lowEnd=4096 pages=1",
+        "offset=4095 lowEnd=4097 pages=2",
+        "offset=4095 PageLimit entries=1 chargedAfterAbort=1",
+        "offset=4094 lowEnd=8192 pages=2"
+      ]
+    }
+  },
+  "signatures": {
+    "baseline": {
+      "blob": "20010808",
+      "fileSha256": "cc22de19a80e3dbb28b3aa7a57b549a77fedf50b6995bafca09dccd1a1155691",
+      "lengthOffset": 1009,
+      "mvid": "f39e0753-2a65-4f48-b6cf-e3ad8c4cc339"
+    },
+    "target": {
+      "blob": "2001081f0908",
+      "fileSha256": "dba2ebe5432596d7be189485abcc9196dcc004e3ea7a4bd84f6dd6c906d7912b",
+      "lengthOffset": 1057,
+      "mvid": "ab3d8f5b-bd12-44f7-b56e-cc73e6718e78"
+    }
+  },
+  "sources": {
+    "9f1ad6f1bffea17a3afe6df87ac531261b0dac08:BlobReader.h": "1610e5c60fe191fc4a03feeb2109d6530791e68e128d034e9104877fb09a9a8f",
+    "9f1ad6f1bffea17a3afe6df87ac531261b0dac08:Image.cpp": "42d30b1f55ce5f23dd7c889f3c6c0fff7a1de3d6b1814055f367b83384f0f0ef",
+    "9f1ad6f1bffea17a3afe6df87ac531261b0dac08:InterpreterImage.cpp": "b428d11a902c725af0f4f053e74ee743c20ba22254e4c818c8ce7bfc8a784085",
+    "9f1ad6f1bffea17a3afe6df87ac531261b0dac08:InterpreterImage.h": "5964ba5c771232d05c5f1386eff29f9fc7e780e6c4b00971e5fd7bfef49749af",
+    "9f1ad6f1bffea17a3afe6df87ac531261b0dac08:MetadataPool.cpp": "4bf23ffe40eeb9fe32ac9b39518935ca7baabeb73152a9f1d9e05b81ef8625a7",
+    "9f1ad6f1bffea17a3afe6df87ac531261b0dac08:MetadataUtil.h": "3394ec13f2dd8fcab7438461bff04da6b18102a30d55e515f74a6cc5245a662f",
+    "c3c232023724cbad565b85e9b2c3beea8ce2789a:Image.cpp": "6e6159831d358c9e730cb19243fa836297d5dad3a18080a374a4904b292a7dfe",
+    "c3c232023724cbad565b85e9b2c3beea8ce2789a:MetadataPool.cpp": "c4ca4b5e2e54ae29e0d67595c6f863d38a5ca6d905fd9c59955f5881e2d39b85",
+    "c3c232023724cbad565b85e9b2c3beea8ce2789a:MetadataUtil.h": "4866c9e6d83d3a6198a2a11fcf05a5ee73428360a697152e6fd4d00048b56382"
+  }
+}
