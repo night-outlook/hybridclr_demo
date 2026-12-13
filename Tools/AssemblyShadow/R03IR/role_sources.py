@@ -44,6 +44,16 @@ def load(root, digest, role, repositories):
                 'Historical trial changed')
     else:
         require(role in ('candidate-methods', 'candidate-off'), 'Unknown corrected role')
+    generation, graph_path, payload, journal = read_generation(root, digest, role, repositories)
+    if not original:
+        from modifier_binding import bind
+        generation.binding = bind(generation, role, digest, repositories, graph_path, payload, journal)
+    return generation
+
+
+def read_generation(root, digest, role, repositories):
+    """Read the Editor inputs. Each caller must separately bind its native profile."""
+    original = role == PROFILE
     editor = 'candidate-off' if role == 'candidate-off' else 'candidate-release'
     report = read(root/'trial.json')
     require(sha(root/'trial.json') == digest and
@@ -86,11 +96,7 @@ def load(root, digest, role, repositories):
     require(dlls and all(sha(file(links/k)) == v['sha256'] for k, v in dlls.items()), 'Stripped DLL drift')
     inputs = build.snapshot([graph_path, graph['PayloadsFile'], old/'build-receipt.json', build.TRACE,
                              root/'trial.json', root/'prepared.json', build.CODESIGN, *[links/p for p in dlls]])
-    generation = Generation(project, graph, actions, deps['files'], inputs, tip)
-    if not original:
-        from modifier_binding import bind
-        generation.binding = bind(generation, role, digest, repositories, graph_path, payload, journal)
-    return generation
+    return Generation(project, graph, actions, deps['files'], inputs, tip), graph_path, payload, journal
 
 
 def derive(root, project, role, node, args, deps, *, binding=None):
@@ -141,14 +147,15 @@ def compile_plan(root, role, generation, index, sources):
     if binding is not None:
         require(binding.role == role, 'Modifier compiler role mismatch')
     native = getattr(binding, 'candidate', None) is not None
+    variants = native and role == 'candidate-variants' and getattr(binding, 'variants', False) is True
     source_project = project
     if native:
         import modifier_native
-        require(role == 'candidate-methods', 'Native rebuild is methods only')
+        require(role == 'candidate-methods' or variants, 'Unexpected native rebuild role')
         modifier_native.stage(root, project, binding, create=False)
         source_project = root/'candidate-release'
     nodes_to_derive = build.DERIVED_NODES.get(role, set())
-    require(nodes_to_derive or (binding is not None and role == 'candidate-off'
+    require(nodes_to_derive or (binding is not None and (role == 'candidate-off' or variants)
             and not (root/'derivation.json').exists()), 'Missing or unexpected derivation')
     declared = read(root/'derivation.json') if nodes_to_derive else {}
     actions = index['actions']
@@ -241,7 +248,9 @@ def compile_plan(root, role, generation, index, sources):
     # Only the sealed output records survive for retired derived objects.
     exact(build.snapshot(sources), sources, 'Compiler input identity has changed')
     if binding is not None:
-        if getattr(binding, 'generic', False):
+        if variants:
+            from variant_native import verify_supervised
+        elif getattr(binding, 'generic', False):
             from generic_sources import verify_supervised
         else:
             from modifier_sources import verify_supervised

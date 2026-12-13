@@ -210,7 +210,11 @@ def supervised(root, digest, role, *, binding=None):
 
 
 def run_case(root, stimulus, control=None, *, terminal_binding=None):
-    if terminal_binding is not None:
+    variants = getattr(terminal_binding, 'variants', False) is True
+    if variants:
+        require(control and control[2] == terminal_binding.role == 'candidate-variants' and
+                stimulus in VARIANTS, 'Expected a bound variant request')
+    elif terminal_binding is not None:
         require(control and control[2] == 'candidate-release' and stimulus in CASES and
                 terminal_binding.role == 'candidate-methods' and terminal_binding.generic is True,
                 'Terminal comparison requires the retained methods app')
@@ -285,7 +289,7 @@ def run_case(root, stimulus, control=None, *, terminal_binding=None):
         require(hashes[req.name] == pinned[str(req)]['sha256'], 'Request digest mismatch')
         if stimulus not in VARIANTS:
             require(report['requestSha256'] == hashes[req.name], 'Raw request digest mismatch')
-        if terminal_binding is not None:
+        if terminal_binding is not None and not variants:
             import terminal_checks
             semantic = terminal_checks.verify(report, request, observed, receipt_sha, raw, file(log).read_text())
         elif stimulus in VARIANTS:

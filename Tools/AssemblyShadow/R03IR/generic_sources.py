@@ -109,9 +109,15 @@ def verify_supervised(project, root, mapping):
     """Cross-check the recomputed mapping against staged identities and supervised compiler manifests."""
     require(project == root/'candidate-release', 'Wrong N3/V3 stage')
     _coverage(mapping)
+    return verify_consumers(project, root, mapping, FILES)
+
+
+def verify_consumers(project, root, mapping, digests):
+    """Join staged bytes to the compiler roster selected by the generation-specific verifier."""
+    require(mapping.keys() == digests.keys(), 'Different source and digest rosters')
     sources = read(root/'native-inputs.json')
     paths, expected = {}, {}
-    for name, digest in FILES.items():
+    for name, digest in digests.items():
         path = file(project/NATIVE_RELATIVE/name)
         stat = path.stat()
         require(sha(path) == digest and sources.get(str(path)) ==

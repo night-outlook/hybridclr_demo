@@ -112,7 +112,9 @@ def native(root, project, nodes, role, actions, *, rebuild=None):
     source_project = project
     if rebuild is not None:
         import modifier_native
-        require(role == 'candidate-methods', 'Native rebuild is methods only')
+        require(role == 'candidate-methods' or
+                (role == 'candidate-variants' and getattr(rebuild, 'variants', False) is True),
+                'Unexpected native rebuild role')
         modifier_native.stage(root, project, rebuild, create=True)
         progress = rebuild.check_progress
         source_project = root/'candidate-release'
@@ -535,7 +537,8 @@ def build(root, trial, digest, role, *, binding=None):
         target(root, create=True)
     actions = {}
     rebuild = binding if getattr(binding, 'candidate', None) is not None else None
-    link = native(root, project, graph['Nodes'], role if role in DERIVED_NODES else generation_role, actions,
+    native_role = role if rebuild is not None or role in DERIVED_NODES else generation_role
+    link = native(root, project, graph['Nodes'], native_role, actions,
                   rebuild=rebuild)
     if rebuild is not None:
         rebuild.check_progress(root, 192)

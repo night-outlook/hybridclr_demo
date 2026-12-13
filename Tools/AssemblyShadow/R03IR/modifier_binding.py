@@ -46,7 +46,8 @@ def check_inputs(workspace, demo, trial, role, expected, previous):
     from prepare_build_only import sources
     from focused_player import INVENTORY
     require(Path(read(workspace)['workspaceRoot']) == DEMO.parent, 'Wrong workspace')
-    actual = sources.local_pins(workspace, trial/'projects'/EDITOR[role])
+    editor = 'candidate-release' if role == 'candidate-variants' else EDITOR[role]
+    actual = sources.local_pins(workspace, trial/'projects'/editor)
     require({name: actual[key]['revision'] for key, name in sources.LOCAL_REPOS.items()} == expected,
             'Wrong candidate sources')
     parent, = git(DEMO, 'show', '-s', '--format=%P', demo).decode().split()
@@ -59,8 +60,13 @@ def check_inputs(workspace, demo, trial, role, expected, previous):
     entries = fixtures.validate_inventory(read(folder/'inventory.json'))
     require(all(sha(file(folder/k)) == v['sha256'] for k, v in entries.items()), 'Missing S fixture')
     require(sha(file(build.TRACE)) == build.TRACE_SHA, 'Missing retained library list')
-    for label in methods.CASES:
-        methods.fixture(label)
+    if role == 'candidate-variants':
+        from terminal_variants import VARIANTS, target
+        for stimulus in VARIANTS:
+            target(stimulus)
+    else:
+        for label in methods.CASES:
+            methods.fixture(label)
     return expected
 
 
