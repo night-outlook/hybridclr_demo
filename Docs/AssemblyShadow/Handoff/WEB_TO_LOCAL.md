@@ -1,3 +1,160 @@
+# R03 · Local Validation · M07 native comparison · 12 December 2026
+
+**R03-M07-MODIFIER-LV02** · Build a fresh Release ON methods package with the reviewed HybridCLR sources on the retained managed generation. Verify the package independently of Player admission. If the measured pool permits, run M once and replay it twice. This is the only current assignment above the first divider.
+
+Read the [entry point](../README.md), [dashboard](../Plan/PROGRESS.md), [migration](R03-MIGRATION.md), [storage policy](../Plan/STORAGE_POLICY.md), [LV01 result](LOCAL_VALIDATION.md), [capacity return](RETURN_TO_WEB.md) and [disposition, rationale and tested source](../Plan/stages/R03-H2-evidence.md#native-methods-comparison). LV01 stopped before Editor startup. No removal of old outputs is assigned. Keep the original M failure, G evidence, signed packages and trial inputs intact.
+
+## Source identity
+
+| Repository | Mac path | Branch | Required revision |
+|---|---|---|---|
+| night-outlook/hybridclr_demo | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `codex/assembly-shadow-mainline` | H, sole child in this handoff of P `4bdfa804a5ca9cdc5197c2ebac741a240262c303` |
+| night-outlook/hybridclr | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | `codex/assembly-shadow-mainline` | N `9f1ad6f1bffea17a3afe6df87ac531261b0dac08` |
+| night-outlook/hybridclr_unity | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | `codex/assembly-shadow-mainline` | `948c0e3b4f8891481301770115e8ba4945eea6de` |
+| night-outlook/il2cpp_plus | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | `codex/assembly-shadow-mainline` | `e8cf62aab9ccac7f65783c2a89cd40e0efd4cc44` |
+
+Take the full demo H from the handoff prompt. Verify remote mainline and the four-file documentation change from P. P tree `cefc6e779ee64cd1a1d91b843f9b5271ddfe5963` has sole parent LV01 `e1abd560a4d3ecc7c46f2e6dce8d4c1291740d79`. N tree `f8e8b4d49e18e67766b583bee6339e2c157d13eb` remains unchanged since [source review](../History/M07R/R03/M07_MODIFIER_R01_INDEPENDENT_REVIEW/INDEPENDENT_REVIEW.md). The retained disposable smoke branches supply no validation evidence.
+
+The existing workspace is the only writable four-repository set. Obtain exclusive access, check each origin with `git remote -v` and `git ls-remote origin refs/heads/codex/assembly-shadow-mainline`, fetch and fast-forward only. Verify clean status, branch, exact SHAs and available original S ancestry. Stop on dirty, divergent or changed inputs or an active writer. Do not clone a second workspace. Regenerate the machine-local WORKSPACE.json outside Git using absolute `workspaceRoot` and `repositories` keyed by directory name with `path`, `branch` and `sha`. Export its absolute path as WORKSPACE and record its hash. Keep the four trees clean until all planned runs and replays end.
+
+Use macOS arm64, Python 3.10+, Unity 2022.3.62f2 (7670c08855a9) installed under /Applications/Unity/Hub/Editor, original IL2CPP, Command Line Tools clang++ in /Library/Developer/CommandLineTools/usr/bin, ld, unchanged SDK, /usr/bin/codesign and /usr/sbin/lsof. Record paths and versions. No Unity Editor launch, installation or managed regeneration. Use the retained Development arm64 Release ON generation with diagnostics 2 and HYBRIDCLR_R03_RUNTIME_PROBE=1. Keep the real workspace and tools unchanged.
+
+- Mandatory base `ed30ac5a-6da5-499e-85e6-33fa514735d2`, trial SHA-256 `433f38638b4876751b0ba57a7ca86a1619bc4ca8b6fdb4ac5d2ab08c38dfe121`. It remains bound to B. Use the complete generation tuple and DAG in `role_sources.py`, payload, prepared, probe and retained link trace in `supervised_build.py`, JOURNAL and SHARED in `method_replay.py`. All 15 physical S fixtures and original history are required. Do not reconstruct missing evidence or reuse any original compiled object.
+- PI added `modifier_capacity_return.py`, `modifier_native.py` and their tests including `test_modifier_native_chain.py`. Changes to `modifier_binding.py`, `modifier_sources.py` and `modifier_space.py` cover ancestry, source comparisons and the isolated build estimate. `supervised_build.py`, `role_sources.py` and `method_contracts.py` bind staged compiler inputs. `release_player.py`, `focused_player.py` and `replay_focused.py` separate this profile from all old receipts and ordinary loads.
+- Select only this native comparison. It isolates the three-file production change with fixed managed inputs. New SDK material comes from the pinned siblings, plus original generated files, focused probe and authenticated SDK dependencies. No installer receipt is copied. Fresh PCHs and objects must name the staged paths even where bytes agree. Unknown paths, duplicate identities or unsupported commands stop the phase. Report the first difference and relevant dependency records. Never change flags or fall back to old headers to make the comparison run.
+
+## Locked preflight
+
+Use one Bash session from the demo root. Record commands, exits, stderr, times, free space and allocations. Run blocks separately and inspect results before continuing. Redirect outputs only to the new audit. Capture the console externally for the initial read-only sample. Exit 2 requires checking the reason. A valid blocked sample still permits read-only inspection and compact tests if their actual allocation fits. A failed measurement grants no admission.
+
+~~~bash
+set -euo pipefail
+H=$(git rev-parse HEAD)
+test "$(git show -s --format=%P HEAD)" = 4bdfa804a5ca9cdc5197c2ebac741a240262c303
+test "$(git rev-parse 'HEAD^^{tree}')" = cefc6e779ee64cd1a1d91b843f9b5271ddfe5963
+test "$(git show -s --format=%P HEAD^)" = e1abd560a4d3ecc7c46f2e6dce8d4c1291740d79
+git diff --name-only HEAD^ HEAD
+cd Tools/AssemblyShadow/R03IR
+POOL=$(python3 -B -c 'from release_trial import POOL; print(POOL)')
+uuid_task() { python3 -B -c 'import uuid; print(uuid.uuid4())'; }
+digest() { shasum -a 256 "$1" | awk '{print $1}'; }
+field() { python3 -B -c 'import json,sys; print(json.load(open(sys.argv[1]))[sys.argv[2]])' "$1" "$2"; }
+initial=0
+python3 -B modifier_space.py --phase native-m || initial=$?
+printf 'initial=%s H=%s workspace=%s\n' "$initial" "$H" "$(digest "$WORKSPACE")"
+~~~
+
+Inventory any changes since LV01. Below 100 GB or 15% free, reclaim verified eligible scratch with its owner first. PI verified zero eligible bytes among the LV01 holdings. Never infer eligibility from age or size. Keep the same pool, lock, 16 GiB cap, 64 GiB minimum initial free, 50 GiB remaining at peak, higher measured estimates where applicable and all stricter runtime checks. Stop new phases on pressure, unknown growth, cleanup failure or another writer. No cleanup credit. If a compact audit cannot fit, stream only the read-only reports and return the measured conflict.
+
+~~~bash
+audit="$POOL/$(uuid_task)"
+mkdir -m 700 "$audit"
+control="$POOL/$(uuid_task)"
+base=(--demo "$H" --workspace "$WORKSPACE" --control "$control")
+printf 'audit=%s control=%s\n' "$audit" "$control"
+python3 -B modifier_capacity_return.py > "$audit/lv01.json"
+test "$(digest "$audit/lv01.json")" = 8b2964c793738807d35327fd717815003fded07bdfe1888ec16673e89ced0019
+python3 -B admission_inventory.py > "$audit/admission.json"
+test "$(digest "$audit/admission.json")" = 031c0777d62258e88c5cfae7e5ec340fa8cf14dfbaf9100e8429d222d9a76bf3
+tests="test_modifier_cache test_method_contracts test_cumulative_player test_admission_inventory test_layout_controls test_layout_player test_role_package test_role_replay test_dispatch_matrix test_dispatch_generic test_dispatch_delegate test_dispatch_stack test_retained_handles test_reconcile_graph test_focused_player test_publication_boundary test_supervised_build test_bee_events test_release_trial test_resource_signing test_build_capture test_modifier_limits test_modifier_sources test_modifier_space test_modifier_ordinary test_modifier_validation test_modifier_native test_modifier_native_chain test_modifier_capacity_return"
+python3 -B -m unittest $tests
+python3 -B -O -m unittest $tests
+(cd ../Maintenance && python3 -B -m unittest test_space_policy)
+python3 -B -m unittest test_release_player
+python3 -B modifier_native.py inspect "${base[@]}" > "$audit/inspect.json" 2> "$audit/inspect.stderr"
+bound=$(field "$audit/inspect.json" bindingSha256)
+inventory=$(field "$audit/inspect.json" inventorySha256)
+common=("${base[@]}" --binding "$bound")
+printf 'binding=%s inventory=%s\n' "$bound" "$inventory"
+~~~
+
+Expect 254 tests in each Python mode, four storage checks and 14 Mac observer tests. Record skips separately. Require actual compiler and live observer coverage. Preserve any absent fixture or changed identity as a blocker. Check both generation and candidate tuples, the three expected source digests and their action IDs. Inspect creates no control. Keep its exact proposed UUID for the following build.
+
+## One standalone native build
+
+Measure again after audit writes. The separate 6144/864 MiB plan includes the entire private stage and all unretired intermediates. Preserve a compact, independently audited signed build even if Player admission later fails. Do not schedule both jobs from one measurement.
+
+~~~bash
+python3 -B modifier_space.py --phase native-m > "$audit/build-space.json"
+python3 -B ../Maintenance/space_policy.py plan "$POOL" --peak-mib 6144 --growth-mib 864
+python3 -B modifier_native.py build "${common[@]}" --inventory "$inventory" > "$audit/build.json" 2> "$audit/build.stderr"
+package=$(digest "$control/supervised.json")
+sealed=("${common[@]}" --package "$package")
+printf 'supervised=%s index=%s stage=%s\n' "$package" "$(digest "$control/action-index.json")" "$(digest "$control/native-rebuild.json")"
+python3 -B modifier_native.py audit "${sealed[@]}" > "$audit/verified.json" 2> "$audit/verified.stderr"
+~~~
+
+Require two fresh PCHs, 283 fresh compilations, one link and three sign operations. Check all action inputs, derivation 279, actual depfiles for the three N files, link selections, 22 app files, signatures and generation stability. Keep the original trial tuple B in the index and the distinct candidate tuple N in native-rebuild.json. Record hashes for both. Never launch the generation app or an old package.
+
+## Separate Player decision
+
+Measure the settled build. If the following Player budget is blocked, preserve the passed audit. Only when the indexed fresh build and all output hashes have been verified and its writers have exited may LV retire its own reproducible control/Library/Bee compiler and link intermediates, as in the prior M run. Never touch control/candidate-release, old trials, shared inputs, evidence needed to diagnose failures or any other Library. Record exact items and digests. After actual retirement require a byte-identical fresh audit against the same package and a new capacity sample. Use the following read-only check after any such retirement. Require the same package digest. Keep both reports.
+
+~~~bash
+python3 -B modifier_native.py audit "${sealed[@]}" > "$audit/settled.json" 2> "$audit/settled.stderr"
+cmp "$audit/verified.json" "$audit/settled.json"
+~~~
+
+The first admitted Player attempt is the only launch sequence. Rerun the read-only check above after any later authorized retirement as well. If still blocked, report build and Player separately. A failed build or interrupted launch cannot be retried.
+
+~~~bash
+player_status=0
+python3 -B modifier_space.py --phase player > "$audit/player-space.json" || player_status=$?
+printf 'player admission=%s\n' "$player_status"
+~~~
+
+Stop before launch on any nonzero status. Keep both samples under distinct filenames when measuring after eligible retirement. Only after a passing sample continue with the following block.
+
+~~~bash
+python3 -B ../Maintenance/space_policy.py plan "$POOL" --peak-mib 1024 --growth-mib 512
+run="$POOL/$(uuid_task)"
+selected=("${sealed[@]}" --run "$run")
+printf 'run=%s\n' "$run"
+capture=0
+python3 -B modifier_native.py play "${selected[@]}" > "$audit/play.json" 2> "$audit/play.stderr" || capture=$?
+if test "$capture" -ne 0; then
+  test "$capture" -eq 2
+  grep -Fx 'ReturnRequired M07RequiredModifierLost' "$audit/play.stderr"
+fi
+test -s "$run/matrix.json"
+matrix=$(digest "$run/matrix.json")
+printf 'capture=%s matrix=%s\n' "$capture" "$matrix"
+replay_methods() {
+  local tag="$1" rc=0
+  python3 -B modifier_native.py replay "${selected[@]}" --matrix "$matrix" > "$audit/$tag.json" 2> "$audit/$tag.stderr" || rc=$?
+  test "$rc" -eq "$capture"
+  printf '%s exit=%s digest=%s\n' "$tag" "$rc" "$(digest "$audit/$tag.json")"
+  python3 -B - "$audit/$tag.json" "$capture" <<'PY'
+import json, sys
+r = json.load(open(sys.argv[1]))
+expected = {'0':'Reconciled', '2':'ReturnRequired'}[sys.argv[2]]
+if (r['kind'], r['result'], r['processes'], r['sampledMappings']) != ('R03NativeMethodsReplayV1', expected, 20, 60):
+    raise SystemExit('Unexpected native replay')
+PY
+}
+replay_methods first
+~~~
+
+After the first replay, settle writers and follow the same retirement boundaries if applicable. Keep unique failing material. Perform the second read-only replay even for the exact recorded M07 finding.
+
+~~~bash
+replay_methods second
+cmp "$audit/first.json" "$audit/second.json"
+close=0
+python3 -B modifier_space.py --phase methods > "$audit/close.json" || close=$?
+printf 'full fresh generation through M plan exit=%s\n' "$close"
+~~~
+
+## Evidence and exit
+
+- Expect 20 distinct process births, PIDs, run IDs, raw and exit digests, with three matching image samples per case. M07 baseline and target commit in state 6, generation 1, no terminal failure, no invocation and no incompatible remapping. Baseline has zero modifiers and code 0. Target mode 207 has exactly one modifier, an empty key, code 13 and `ShadowMethodSignatureUnsupported CustomModifierOrPinned`. Preserve the physical definitions, count, key and rejection. Only the exact counterexample may return 2 with completed matrix and both matching replays. Record that as **ReturnRequired**.
+- M01/02/15 map twice and return 41 twice. M03/04 mismatches and M05/12/13 missing identities freeze error 13, origin 1, state 9, generation 1, RestartRequired without incompatible invocation. M06/08/09/10/11 retain byref, constraint, rename, In and relocation checks. Keep M14, nested generic interning, production error translation, timing and complete synchronization coverage outside the claim.
+- Preserve commands, versions, hashes and the first error even on interruption. Stop on any other failure. Record actual bytes, sampled peak, minimum free, roots, ownership changes, writer settlement, paths retained or retired and why, plus updated deficits for full ON and OFF. A blocked full plan at close does not invalidate a completed focused observation. Release the lock after closeout. No routine retry, deletion of historical material or storage-policy change.
+- Publish compact summaries and original matrix and replay evidence when present in `Docs/AssemblyShadow/History/M07R/R03/native-m-4bdfa804a5ca/`. Include external binding, stage, index, package, matrix and both replay hashes and separate status for each phase. Verify copies. Retain full logs, original dependency evidence, receipts, app, probe and generated units locally. Prepend facts to [LOCAL_VALIDATION.md](LOCAL_VALIDATION.md) and material issues to [RETURN_TO_WEB.md](RETURN_TO_WEB.md). Stage only the return, run `git diff --cached --check` and `python3 -B Tools/AssemblyShadow/Maintenance/space_policy.py staged` from the demo root, commit, push mainline and verify all four remote heads.
+- Bounded LV fixes cover shell paths and evidence formatting only. No changes to sources, controls, verdicts or pins. Preserve LV01 as Blocked. Fresh installation, ordinary loads and OFF remain outstanding. No production acceptance, human gate, M08A, X02 expansion or private D5B/P01 activity.
+
+---
+
 # R03 · Local Validation · Corrected M07 · 12 December 2026
 
 **Next action** — Measure current Mac capacity and verify the candidate sources under the workspace lock. Run the admitted phases of R03-M07-MODIFIER-LV01. The new installation must include HybridCLR N. Report a measured capacity conflict even if no Editor can start. Only this request above the first horizontal divider is current.

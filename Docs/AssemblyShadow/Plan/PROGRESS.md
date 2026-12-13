@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[Local Validation requested for corrected M07](../Handoff/WEB_TO_LOCAL.md)** · [Independent review](../History/M07R/R03/M07_MODIFIER_R01_INDEPENDENT_REVIEW/INDEPENDENT_REVIEW.md) passed the direct modifier repair at source scope. [PI prepared fresh builds and replay](stages/R03-H2-evidence.md#corrected-m07-validation) and passed 235 checks in each Python mode. The original Mac M07 failure and G pass stand. A new locked capacity sample and source preflight come first. Corrected Players have not run.
+**[LV02 requested for the M07 native comparison](../Handoff/WEB_TO_LOCAL.md)** · [LV01](../Handoff/LOCAL_VALIDATION.md) passed its preflights and stopped on capacity before either Editor generation. All 25 processes remain NotRun. [PI reconciled the return](stages/R03-H2-evidence.md#native-methods-comparison) and found zero verified reclaimable bytes. New tools isolate the three reviewed changes using the retained managed inputs and a fresh native build. PI passed 254 checks in each Python mode. The signed package and 20 M cases require separate Mac admissions. The original M07 finding and G pass stand.
 
 **12 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · LV measures available space and verifies the four pinned siblings. If admitted, build HybridCLR 9f1ad6f1 on the Mac and run the full M matrix followed by ordinary loads and a separately budgeted OFF control. If blocked, publish the measured deficit and ownership of retained outputs.
+**Next** · LV verifies the retained generation, then measures and audits one new methods-only build. If the settled pool admits a Player matrix, capture 20 fresh processes and replay twice. Preserve historical data. Fresh Unity installation, ON ordinary loads and OFF remain outstanding.
 
 ## What blocks H2
 
