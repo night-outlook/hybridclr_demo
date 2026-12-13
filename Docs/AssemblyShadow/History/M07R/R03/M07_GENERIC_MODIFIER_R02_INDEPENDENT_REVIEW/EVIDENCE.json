@@ -1,0 +1,109 @@
+{
+  "request": "R03-M07-GENERIC-MODIFIER-R02",
+  "verdict": "PassGenericModifierIdentitySourceOnly",
+  "finding": "GM-IR-01",
+  "disposition": "ClosedAtSourceContract",
+  "inputs": {
+    "H": "67e78441f6be1458db42612d35aa8b43a0d18356",
+    "P": "fe15369b1f6769d33c34b73c0fa0505a463f0f30",
+    "R01": "8122408734205877e970d452d63c3dd0c3f774e4",
+    "N3": "44dac41db5a110623f9cac7754eb2d3969628023",
+    "U": "948c0e3b4f8891481301770115e8ba4945eea6de",
+    "V3": "ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe",
+    "N2": "b4a01098ad8409b4a67076e97329b28f78b24253",
+    "V2": "abd8adb01a3693a3d0ba85e54324c5899afd5b31"
+  },
+  "environment": {
+    "os": "Linux",
+    "compiler": "GCC 14.2.0 Debian 14.2.0-19",
+    "python": "3.13.5",
+    "git": "2.47.3",
+    "siblingCheckoutsAvailable": false,
+    "gitTransportExit": 128,
+    "gitTransportError": "DNS resolution",
+    "sourceTransport": "immutable GitHub connector reads, normalized fragment transcription fingerprint checked"
+  },
+  "execution": {
+    "command": "python3 -B reproduce.py --prepared /tmp/r02ir",
+    "exit": 0,
+    "gitObjectMode": "NotRun",
+    "scope": "ReducedProductionFunctionBodyHostWithSubstitutes",
+    "historicalFalseMatchReproduced": true,
+    "historicalMissedMatchReproduced": true,
+    "currentBothRefusedCode13": true,
+    "matrix": [
+      {
+        "mode": "empty",
+        "cases": 864,
+        "refused": 432,
+        "preserved": 432
+      },
+      {
+        "mode": "tuple",
+        "cases": 1728,
+        "refused": 864,
+        "preserved": 864
+      },
+      {
+        "mode": "class",
+        "cases": 1728,
+        "refused": 864,
+        "preserved": 864
+      },
+      {
+        "mode": "both",
+        "cases": 1728,
+        "refused": 864,
+        "preserved": 864
+      }
+    ],
+    "matrixTotal": 6048,
+    "refused": 3024,
+    "preserved": 3024,
+    "signedWidth": {
+      "total": 16581,
+      "accepted": 16424,
+      "refused": 157,
+      "acceptedNumericalMismatch": 0,
+      "oneByte": 128,
+      "twoByte": 16384,
+      "fourByteSamples": 69
+    },
+    "offLegacyObservations": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "asanUbsan": "PassSameStdout",
+    "leakDetection": false
+  },
+  "sha256": {
+    "host.cpp": "00e116320902c0e4c87afe7e890e25516949072801d9a35f4dc784f9a7b08761",
+    "reproduce.py": "1e1957fb8e3bfccecd3b78d085f2a8942b530ab52bb278c7937c5ccb6fbbf88b",
+    "fragments.json": "b2f2bd141271266a525894717842b131de921c757669d230d2497c24f78ae2a7",
+    "wrapper.stdout": "80836ccf68d92585046c25d9a5920448ed5a45c367b8d4e77a27ad4bba18c7d5",
+    "current": "ff2793842705f27fe08c719793a9f089e4f4732482fcebeeaacc2397947489f5",
+    "historical": "982bd9c3141495a6063f9a722e11602cb9bd2ebbe51b49aeddc161006c57c8ad",
+    "off": "6bf251885a57dd9b699106f7a25a7df861e29713e9fb9e73ad770830d541ad4c"
+  },
+  "piOriginalSuiteIndependent": "NotRun",
+  "lv02": "PriorReconciledNativeMethodsOnlyUnchanged",
+  "stageAdvancement": false,
+  "localValidation": false,
+  "unityExecution": false,
+  "implementationEdits": false,
+  "storageRetirement": false,
+  "IR_R03_01": "HighOpen",
+  "IR_R03_02": "HighOpen",
+  "R03Accepted": false,
+  "H2Passed": false,
+  "ReadyForHumanReviewGate": false,
+  "M08A": "Closed",
+  "X02": "Deferred",
+  "D5B_P01": {
+    "binding": "BindingBlocked",
+    "adapter": "Unavailable",
+    "execution": "CLOSED_NO_LOCAL_EXECUTION"
+  }
+}
