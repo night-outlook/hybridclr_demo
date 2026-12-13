@@ -11,6 +11,17 @@ from batch_contract import fields, integer
 
 
 def process(root, app, request, mode, held):
+    images = [str(app/'Contents'/p) for p in ('MacOS/R03Isolated', 'Frameworks/UnityPlayer.dylib',
+                                             'Frameworks/GameAssembly.dylib')]
+    command = [images[0], '-batchmode', '-nographics', '-r03Request', str(root/'request.json'),
+               '-r03Output', str(root/'raw.json'), '-r03RunId', request['runId'], '-logFile', str(root/'Player.log')]
+    if mode:
+        command.extend(['-r03NativeTail', mode])
+    return check_process(root, app, images, command, held, [d['path'] for d in request['dlls']])
+
+
+def check_process(root, app, images, command, held, fixtures):
+    """Check the exact command, live Darwin process, three image mappings and held files."""
     launch, end = (read(root/name) for name in ('launch.json', 'exit.json'))
     fields(launch, 'command env cwd parent startNs deadlineNs runtimeAcceptance', 'Pre-launch record')
     fields(end, 'command env cwd parent startNs deadlineNs runtimeAcceptance pid observation exitCode '
@@ -19,12 +30,6 @@ def process(root, app, request, mode, held):
     require(integer(pid, 1) and integer(end['parent'], 1) and end['runtimeAcceptance'] is False and
             integer(end['exitCode']) and end['expired'] is end['remainingGroup'] is False,
             'Invalid exit fields')
-    images = [str(app/'Contents'/p) for p in ('MacOS/R03Isolated', 'Frameworks/UnityPlayer.dylib',
-                                             'Frameworks/GameAssembly.dylib')]
-    command = [images[0], '-batchmode', '-nographics', '-r03Request', str(root/'request.json'),
-               '-r03Output', str(root/'raw.json'), '-r03RunId', request['runId'], '-logFile', str(root/'Player.log')]
-    if mode:
-        command.extend(['-r03NativeTail', mode])
     require(end['command'] == command and end['cwd'] == str(root) and
             all(end[k] == v for k,v in launch.items()), 'Launch mismatch')
     handles.exact(launch, {k: end[k] for k in launch}, 'Launch field type mismatch')
@@ -44,7 +49,7 @@ def process(root, app, request, mode, held):
         require(row['n'] == path and row['f'] == 'txt' and int(row['D'],16) == held[path]['device']
                 and int(row['i']) == held[path]['inode'], 'Image binding')
     require(set(held) == {*images, str(root/'request.json'), str(app.parent/'supervised.json'),
-                          *(d['path'] for d in request['dlls'])}, 'Input roster')
+                          *fixtures}, 'Input roster')
     for path, record in held.items():
         with file(Path(path)).open('rb') as stream:
             require(binding(stream) == record, 'Input drift')

@@ -52,7 +52,11 @@ def workspace(args):
 
 
 def inspect(args):
-    runner = workspace(args)
+    return inspect_package(args, workspace(args))
+
+
+def inspect_package(args, runner):
+    # This rebuilds the LV03 identity only. Each caller checks its own runner ancestry.
     result, old, data = previous.read_archive()
     previous.reconcile(result, old, data)
     root = lv.build.POOL/CONTROL

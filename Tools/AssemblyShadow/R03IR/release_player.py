@@ -40,7 +40,8 @@ def save(path, data):
     sync(path.parent)
 
 
-def fixture(root):
+def fixture(root, trial=None):
+    trial = TRIAL if trial is None else trial
     for name, digest in [('Methods.dll', IR_TARGET_SHA256), ('ir-target.json', FIXTURE_RECEIPT)]:
         data = subprocess.check_output(['git', '-C', HERE.parents[2], 'show', FIXTURE + name], timeout=15)
         require(hashlib.sha256(data).hexdigest() == digest, 'Changed fixture ' + name)
@@ -54,7 +55,7 @@ def fixture(root):
             row['size'] == dll.stat().st_size and row['kind'] == 'R03IRSideEffectFixture' and
             row['expectedIncrementPerCall'] == 1 and row['sideEffectInstructionsVerified'] is True and
             row['layoutEditorAdmission'] == 'Passed' and row['runtimeAcceptance'] is False and
-            all(sha(file(TRIAL / 'host/player-fixtures' / folder / 'Methods.dll')) != IR_TARGET_SHA256
+            all(sha(file(trial / 'host/player-fixtures' / folder / 'Methods.dll')) != IR_TARGET_SHA256
                 for folder in ['baseline', 'virtual-slot']), 'Fixture binding failed')
     return dll
 
@@ -208,7 +209,11 @@ def supervised(root, digest, role, *, binding=None):
     return dict(role=role, files=record['files'], receipt=digest, trial=record['trialSha256'])
 
 
-def run_case(root, stimulus, control=None):
+def run_case(root, stimulus, control=None, *, terminal_binding=None):
+    if terminal_binding is not None:
+        require(control and control[2] == 'candidate-release' and stimulus in CASES and
+                terminal_binding.role == 'candidate-methods' and terminal_binding.generic is True,
+                'Terminal comparison requires the retained methods app')
     root.mkdir(mode=0o700)
     verdict = dict(result='Incomplete', stimulus=stimulus, runtimeAcceptance=False, buildAccepted=False)
     try:
@@ -227,6 +232,9 @@ def run_case(root, stimulus, control=None):
             app = folder/'R03Isolated.app'
             images = tuple(app/p.relative_to(BUILD/'R03Isolated.app') for p in IMAGES)
             def inspect():
+                if terminal_binding is not None:
+                    # The signed package role is independent of this managed request.
+                    return supervised(folder, receipt_sha, terminal_binding.role, binding=terminal_binding)
                 return supervised(*control)
         baseline = inspect()
         if control:
@@ -244,7 +252,7 @@ def run_case(root, stimulus, control=None):
             prefix += 'Captured' if stimulus == GENERIC else 'Initializer'
             baseline_id = ('R03CapturedGeneric-' if stimulus == GENERIC else 'R03Initializer-') + 'candidate-release'
         else:
-            dll = fixture(root)
+            dll = fixture(root, Path(terminal_binding.trial)) if terminal_binding is not None else fixture(root)
             digest = IR_TARGET_SHA256
         nonce = uuid.uuid4().hex
         request = dict(schemaVersion=1, runId=nonce, caseId=case,
@@ -277,7 +285,10 @@ def run_case(root, stimulus, control=None):
         require(hashes[req.name] == pinned[str(req)]['sha256'], 'Request digest mismatch')
         if stimulus not in VARIANTS:
             require(report['requestSha256'] == hashes[req.name], 'Raw request digest mismatch')
-        if stimulus in VARIANTS:
+        if terminal_binding is not None:
+            import terminal_checks
+            semantic = terminal_checks.verify(report, request, observed, receipt_sha, raw, file(log).read_text())
+        elif stimulus in VARIANTS:
             semantic = verify_variant(root, request, observed)
         elif stimulus == 'engine-unhandled':
             semantic = verify_engine(report, request, observed, file(log).read_text())
