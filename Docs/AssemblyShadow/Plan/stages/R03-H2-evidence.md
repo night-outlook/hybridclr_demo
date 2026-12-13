@@ -429,3 +429,94 @@ After independent review PI must bind a new candidate and design the correspondi
 The [last closeout](../../Handoff/RETURN_TO_WEB.md) leaves 783,036,416 bytes under the 16 GiB pool cap. Even the earlier 864 MiB standalone estimate would exceed this by 122,933,248 bytes. Full generation through M, full ON and separate OFF have pool deficits of 7,270,027,264, 7,806,898,176 and 8,343,769,088 bytes respectively. Each has a further free-volume deficit of 2,480,988,160 bytes. These constraints overlap. Recompute peaks under the shared lock before a new proposal. No credit for future deletion, no historical removal and no live reservation.
 
 Build identity IR-R03-01 and runtime behavior IR-R03-02 remain High and open. H2 remains pending. M08A stays closed and X02 deferred. Private D5B/P01 stays BindingBlocked, adapter Unavailable, CLOSED_NO_LOCAL_EXECUTION. No build or runtime acceptance follows from this source review request.
+
+## Generic array shape correction
+
+12 December 2026 · [R03-M07-GENERIC-MODIFIER-R02](../../Handoff/WEB_TO_LOCAL.md) · GM-IR-01 awaiting independent re-review
+
+### Finding and decision
+
+[Independent Review R01](../../History/M07R/R03/M07_GENERIC_MODIFIER_R01_INDEPENDENT_REVIEW/INDEPENDENT_REVIEW.md) returned **ReturnRequired** in demo `236bf78a9c8a323ebb7acfc1046fb91824a0db4b`. PI consumed the corrected script and kernel at `8122408734205877e970d452d63c3dd0c3f774e4`, tree `64ed9724c2cca0fa2576e1ebcc85ed838cdcc13d`. The direct LV02 result remains Reconciled / NativeMethodsOnly. No new Player observations were requested or obtained.
+
+A method declaring a generic argument containing an array of size 5 can share a runtime type with one containing an array of size 6. The two VM lookups ignore array sizes, lower bounds and modifier counts. In N2/V2 the original row could establish that the signature was plain, yet the cached size 6 could still flow into the plain key. The test now reproduces both an incorrect match to an old size-6 description and a missed match to the original size-5 description through the actual definition search on a C++ host.
+
+PI chose conservative refusal when interning loses any other relevant shape information. The existing proof that a method is plain remains necessary. A plain flag by itself cannot establish agreement. The update may still load and execute ordinary new callers. The new refusal occurs when a logical key is requested. An old reference can consequently fail to remap even to a correct definition if that definition's runtime type has already lost information. Recovering every such match would require a more complete original signature representation. No change to shared VM identities, static storage, method-key serialization or the established terminal policy is needed.
+
+### Production changes
+
+| File | Change |
+|---|---|
+| HybridCLR N3, hybridclr/metadata/BlobReader.h and InterpreterImage.cpp | Start classification only for the MethodDef reader. Other readers start Missing. A shape mismatch disqualifies the whole row. Subsequent successful reads cannot clear it. A later modifier still causes the existing decorated refusal. The one-byte record and physical row checks remain in place. |
+| HybridCLR N3, hybridclr/metadata/Image.cpp | At every recursive generic read compare the original base and arguments against the final class returned after both lookups. Check type kind, byref, value-type flag, handles, nested base and arguments, pointer/vector elements, array rank, size and bound counts and every value. Reject pinned substitutions. Identical type pointers take a fast path. The comparison is depth-limited and allocates no additional shape records. |
+| IL2CPP V3, libil2cpp/vm/AssemblyShadowTypeResolver.cpp | Refuse ShapeMismatch before using the logical formatter. Return local code 13 with `ShadowMethodSignatureUnsupported UnprovenTypeShape` and no key. Decorated, indirect and missing rows retain their own errors. |
+
+A retained modifier count alone can still be ignored below an interned generic when all other fields agree and the physical definition proves it is plain. The nested comparison runs before the outer class can reuse the nested descriptor. The returned class can differ even after a fresh tuple insertion. Attribute handling follows the previous logical-key and parameter compatibility checks. AOT and standalone generic constraints continue to use descriptors. The correction does not reconstruct erased AOT signatures or make TypeSpec, FNPTR or general CLI identity representable.
+
+The array decoder also detects rank or count narrowing, impossible count-to-rank relationships and a legacy signed lower-bound conversion that can collapse wide negatives onto narrower ones. For example, a two-byte encoding of −8192 can otherwise appear as −64. These losses also prevent keys for direct MethodDef arrays. Loading retains the legacy conversions. The comparison and classification are excluded in OFF. This work supplies no performance or installed runtime measurement.
+
+### Evidence from the definition search
+
+Demo P `fe15369b1f6769d33c34b73c0fa0505a463f0f30` adds NativeDiagnostics/ModifierBounds.inc and ModifierRemap.inc and updates ModifierGenericHost.cpp, ModifierCacheHost.cpp and test_modifier_generic.py under Tools/AssemblyShadow/R03IR. The historical control extracts the original HybridCLR reader sources and V2 resolver from Git into a temporary directory. It shares the unchanged method-key header, VM caches, comparers and the new host adapter with the corrected run.
+
+| Cache before the two definitions | Combinations | Plain row refused for inherited shape | Plain row preserved |
+|---|---:|---:|---:|
+| Empty | 864 | 432 | 432 |
+| Tuple only | 1,728 | 864 | 864 |
+| Class only | 1,728 | 864 | 864 |
+| Both | 1,728 | 864 | 864 |
+| Total | 6,048 | 3,024 | 3,024 |
+
+Each group covers both insertion orders, both size/bound directions, six shape pairs, four nesting forms, the return and two parameter positions, and required, optional or absent modifiers. Preseeded groups cover both seed values. Each case checks shared identity and retained modifier count. A conflicting plain row refuses both lookups. A preserved plain row maps only to the matching description. Another plain row with the retained shape still maps, including when its cached type carries a modifier. Decorated rows still refuse the key.
+
+Additional cases exercise a collision across return and parameters of one definition, malformed dimensions, signed-width loss, a decorated function-pointer seed whose normalized native integer has the wrong value-type flag, and a nested pin. Two real metadata index reservations with separate owners publish through the index runtime. Their simulated classes use TypeDef row 2 and a nonzero method start. A substituted encoded method start from the other image is rejected.
+
+The host extracts the real reader, two cache lookup bodies, comparers, logical-key provider, MethodSignature, FindMethodDefinition, Fail and compatibility check. It supplies synthetic MethodInfo and class slots, a single live target surrounded by unrelated families, stand-ins for image routing and type formatting, standard containers and single-threaded locks. Index publication does not exercise a Unity class installation or full Shadow transaction. No reflection invocation, Player execution, concurrent publication or restart was observed.
+
+### Replay of GM-IR-01
+
+Use the sibling repositories and immutable commits in the [R02 request](../../Handoff/WEB_TO_LOCAL.md). Run from the demo checkout's `Tools/AssemblyShadow/R03IR` directory in Bash on Linux with Python 3.10+ and a C++11 compiler. Keep S and the historical native Git objects available. The commands below work from P or the documentation-only H. Reviewers with sparse checkouts can read the R01 scripts from Git directly.
+
+```bash
+set -eo pipefail
+root=$(git rev-parse --show-toplevel)
+prior=8122408734205877e970d452d63c3dd0c3f774e4
+folder=Docs/AssemblyShadow/History/M07R/R03/M07_GENERIC_MODIFIER_R01_INDEPENDENT_REVIEW
+tmp=$(mktemp -d)
+trap 'rm -f "$tmp/run_kernel.py" "$tmp/exact_kernel.cpp" "$tmp/reconcile_lv02.py" "$tmp/EVIDENCE.json"; rmdir "$tmp"' EXIT
+for f in run_kernel.py exact_kernel.cpp reconcile_lv02.py EVIDENCE.json; do
+  git -C "$root" show "$prior:$folder/$f" > "$tmp/$f"
+done
+LSAN_OPTIONS=detect_leaks=0 python3 -B "$tmp/run_kernel.py" "$root/../il2cpp_plus" | sha256sum
+python3 -B "$tmp/reconcile_lv02.py" "$root" | sha256sum
+```
+
+PI reproduced both historical digests. The two kernel outputs together have SHA-256 `48056ff2d241874384a688f4c0d203244b41910efec0f36a2bd88d8ca0c7da08`. The independent LV02 comparator produced `660d2ad8374251e165014522f9692d2f98b95ae8d36bfaa6823ab9f09756d2a5`. The first replay attempt reproduced the kernel in normal mode, then LeakSanitizer failed during shutdown under ptrace. Disabling leak detection allowed the ASan/UBSan replay to finish. No leak-check claim follows.
+
+```bash
+tests="test_modifier_cache test_method_contracts test_cumulative_player test_admission_inventory test_layout_controls test_layout_player test_role_package test_role_replay test_dispatch_matrix test_dispatch_generic test_dispatch_delegate test_dispatch_stack test_retained_handles test_reconcile_graph test_focused_player test_publication_boundary test_supervised_build test_bee_events test_release_trial test_resource_signing test_build_capture test_modifier_limits test_modifier_sources test_modifier_space test_modifier_ordinary test_modifier_validation test_modifier_native test_modifier_native_chain test_modifier_capacity_return test_modifier_native_return test_modifier_generic"
+python3 -B -m unittest $tests
+python3 -B -O -m unittest $tests
+ASAN_OPTIONS=detect_leaks=0 R03_SANITIZERS=1 python3 -B -m unittest test_modifier_cache test_modifier_limits test_modifier_generic
+python3 -B modifier_native_return.py
+python3 -B -O modifier_native_return.py
+python3 -B admission_inventory.py
+python3 -B -O admission_inventory.py
+(cd ../Maintenance && python3 -B -m unittest test_space_policy)
+python3 -B - <<'PY'
+import unittest, test_release_player as obs
+suite = unittest.defaultTestLoader.loadTestsFromTestCase(obs.ObserverTests)
+tests = [t for t in suite if t.id().split('.')[-1] not in {'test_open_handle_blocks_settlement', 'test_fixture'}]
+if len(tests) != 12 or not unittest.TextTestRunner().run(unittest.TestSuite(tests)).wasSuccessful():
+    raise SystemExit(1)
+PY
+```
+
+Before editing, PI ran the previous 267 cases under both Python modes and 14 ASan/UBSan checks on the R01 return with N2/V2. After publishing P, PI reran the new version with N3 `44dac41db5a110623f9cac7754eb2d3969628023` and V3 `ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe`. Python 3.12.16 and GCC 14.2.0 passed 271/271 in each mode, 18 overlapping ASan/UBSan checks, four policy checks and 12 portable observer checks. R01's independent full-suite execution remains unavailable. These are PI results. The Mac-specific live writer and fixture tests were excluded.
+
+The LV02 comparator's stdout SHA-256 remains `b120d8871404f45086dde1d6e7aaedb7c711ac84dc91868bb605bfdfbd5b5d4e`. The admission report now has SHA-256 `e21d950443f4c34a8ffc888f051c4cd8ac6e5ff539e95fd30fc6ec24e3354dd6` because the selected resolver changed. Each digest matched in both modes. The old recipe remains pinned to its original header. The V3 header matches V2 at `4c72e696f3b5b1894abfcdf8dc3388177cc414272388ce67c4687deefdbdbf36`, but the new resolver SHA-256 is `c5a0454045324d478565019b8c13e3b90a78dff9935a4d4d25fffee3d63ebe02`. Do not infer matching builds from header identity.
+
+### Remaining decision
+
+GM-IR-01 remains open pending an independent verdict. After source review, PI must address any material return and prepare a distinct candidate for a fresh installation, direct M controls, nested cache orders, real image/owner and parameter handling, ordinary Assembly.Load ON and separate OFF. Preserve the original failure, LV02, G and all prior protected records. No data was retired. The last Mac sample left 783,036,416 pool bytes. Apply the [previous deficits](#remaining-work-and-storage) and [replan](../STORAGE_POLICY.md) under the workspace lock before any new build. This handoff grants no Local execution.
+
+IR-R03-01 and IR-R03-02 remain open. Build and runtime acceptance remain false. H2 is pending, M08A closed and X02 deferred. The 5+1 gates and D5B/P01 BindingBlocked, adapter Unavailable and CLOSED_NO_LOCAL_EXECUTION remain unchanged.

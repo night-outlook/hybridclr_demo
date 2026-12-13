@@ -1,5 +1,35 @@
 # R03 · Critical Independent Review · 12 December 2026
 
+**R03-M07-GENERIC-MODIFIER-R02** · Reassess GM-IR-01 on the new interpreter decoder, logical-key provider and mixed-shape definition search tests. Only the section above the first divider is current. No Mac execution is assigned.
+
+Read the [entry point](../README.md), [R01 return](../History/M07R/R03/M07_GENERIC_MODIFIER_R01_INDEPENDENT_REVIEW/INDEPENDENT_REVIEW.md), [progress](../Plan/PROGRESS.md), [PI disposition and test commands](../Plan/stages/R03-H2-evidence.md#generic-array-shape-correction), [LV02 report](LOCAL_VALIDATION.md) and [scope limits](RETURN_TO_WEB.md). Keep the [migration](R03-MIGRATION.md), [storage policy](../Plan/STORAGE_POLICY.md) and [5+1 gates](../Plan/HUMAN_REVIEW_GATES.md) in effect.
+
+## Review inputs
+
+Use `codex/assembly-shadow-mainline` in all four GitHub repositories. H is the remote demo commit supplied in the prompt. Check that H has sole parent P and only this file, Plan/PROGRESS.md, Plan/CURRENT_STATUS.md and Plan/stages/R03-H2-evidence.md changed. Paths identify the PI workspace. A separate reviewer may reproduce the same immutable inputs in four sibling directories under another root.
+
+| Repository | PI path | Source commit | Tree |
+|---|---|---|---|
+| night-outlook/hybridclr_demo | `/workspace/scratch/aa731e6a2c72/hybridclr_demo` | P `fe15369b1f6769d33c34b73c0fa0505a463f0f30` | `5084bca89a07633c1e46def332d95f224eb88aa2` |
+| night-outlook/hybridclr | `/workspace/scratch/aa731e6a2c72/hybridclr` | N3 `44dac41db5a110623f9cac7754eb2d3969628023` | `94e49c03bc866f055bbc9b0e1103f6fed62ae3fc` |
+| night-outlook/hybridclr_unity | `/workspace/scratch/aa731e6a2c72/hybridclr_unity` | `948c0e3b4f8891481301770115e8ba4945eea6de` | `2e1d5e6e250810294914b6e32f5f21c5b1c9e5fa` |
+| night-outlook/il2cpp_plus | `/workspace/scratch/aa731e6a2c72/il2cpp_plus` | V3 `ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe` | `0d4213302a8a9704a299c6db7681abc37f688821` |
+
+Verify P's sole parent `8122408734205877e970d452d63c3dd0c3f774e4` including the final R01 kernel correction. Verify N3 and V3 against their sole parents N2 `b4a01098ad8409b4a67076e97329b28f78b24253` and V2 `abd8adb01a3693a3d0ba85e54324c5899afd5b31`. The old signed reproducer and LV02 both predate these new inputs.
+
+## Questions for the reviewer
+
+1. Replay the size-5 and size-6 counterexample and inspect the definition search. Verify both the earlier incorrect match and the missing correct match. Can a new plain MethodDef still inherit an incorrect successful key when the returned class differs from the original tuple? Trace recursive generic arguments, pointers, vectors, ranked arrays, both counts, all sizes, signed lower bounds, value-type flags, owners and generic handles. Check whether a nested mismatch can be overwritten or missed.
+2. Verify both seed directions with empty, tuple-only, class-only and combined caches, including plain-versus-plain differences. Require unchanged compatible plain keys for identical bounds when only the modifier differs. Challenge altered counts, pinned data, signed-width loss, repeated positions, malformed input and the normalized function-pointer seed. Inspect method lookup on two encoded images with nonzero owner and method start. Report any difference between test substitutes and production.
+3. Check the correction's scope and cost. No VM comparer or shared descriptor should change. A method with unproven shape may still load. Only key construction refuses that row. Separate local code 13 from the outer terminal remap policy. Inspect OFF, AOT and constraint boundaries. Keep the prior direct LV02 reconciliation and the limitations of its old generation.
+4. Run the exact-source suite where supported. R01 lacked sibling checkouts. The [replay section](../Plan/stages/R03-H2-evidence.md#replay-of-gm-ir-01) includes portable sibling-relative commands and sparse Git extraction. The small R01 kernel calls a low-level formatter with a supplied classification. The correction is upstream of that call. Exercise the real reader, captured row, provider and definition search before judging closure. Record unavailable steps explicitly.
+
+**Return to PI.** Publish a compact report and supporting evidence under `Docs/AssemblyShadow/History/M07R/R03/M07_GENERIC_MODIFIER_R02_INDEPENDENT_REVIEW/` on demo mainline. Include exact inputs, commands, outcomes, source locations, scope and remaining Mac checks. Return **PassGenericModifierIdentitySourceOnly** or **ReturnRequired** with the verified review commit and an explicit GM-IR-01 disposition. Do not change implementation, existing reviews, canonical handoffs or Local records. No Local assignment, Unity build, removal of old data, stage acceptance or H2 decision.
+
+---
+
+# R03 · Critical Independent Review · 12 December 2026
+
 **R03-M07-GENERIC-MODIFIER-R01** · Independently assess the new physical MethodDef checks and generic method-key correction. Reconcile the preceding LV02 direct comparison at its own pins. Only this section above the first divider is current. **No Local Validation assignment.**
 
 Read the [entry point](../README.md), [progress](../Plan/PROGRESS.md), [migration](R03-MIGRATION.md), [LV02 report](LOCAL_VALIDATION.md), [return](RETURN_TO_WEB.md), [earlier independent counterexample](../History/M07R/R03/M07_MODIFIER_R01_INDEPENDENT_REVIEW/INDEPENDENT_REVIEW.md#generic-argument-limitation-confirmed) and [PI analysis, commands and scope](../Plan/stages/R03-H2-evidence.md#generic-modifier-identity). Preserve the [storage policy](../Plan/STORAGE_POLICY.md) and [5+1 gates](../Plan/HUMAN_REVIEW_GATES.md).

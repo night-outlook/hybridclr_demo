@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[Critical source review requested](../Handoff/WEB_TO_LOCAL.md)** · [LV02](../Handoff/LOCAL_VALIDATION.md) ran 20 Release ON processes and replayed the matrix twice. Only M07-target changed from the old run after removing process addresses. It kept one modifier and refused the local key without invalidating the update. [PI corrected a separate nested generic collision](stages/R03-H2-evidence.md#generic-modifier-identity). The interpreter now records whether a method signature has modifiers before generic caching can obscure them. Both load orders passed on the source host. No Mac run covers these new sources.
+**[GM-IR-01 ready for source re-review](../Handoff/WEB_TO_LOCAL.md)** · [Independent Review](../History/M07R/R03/M07_GENERIC_MODIFIER_R01_INDEPENDENT_REVIEW/INDEPENDENT_REVIEW.md) confirmed the LV02 direct result and returned a mixed generic-array mismatch. PI reproduced a false size-5 to size-6 match using the production definition search on a source host. [The correction](stages/R03-H2-evidence.md#generic-array-shape-correction) refuses keys when either generic cache loses a signature field. All 6,048 mixed cases passed. This source finding awaits independent closure. No Mac result covers the correction.
 
 **12 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · Independent Review checks the physical method lookup, the two cache orders and the limits of the LV02 evidence. Further Mac work requires distinct source pins and a new storage decision.
+**Next** · Independent Review checks the corrected MethodDef reader and definition search. The review includes array sizes, signed lower bounds and two physical image identities. No Mac assignment.
 
 ## What blocks H2
 
@@ -25,7 +25,7 @@
 
 ## Next checkpoints
 
-1. **IR** returns a source verdict on the new production correction and the comparison of the two M runs. Preserve the original failure and G controls.
+1. **IR** reassesses GM-IR-01 on the new commits. The [direct M07 result](../Handoff/LOCAL_VALIDATION.md) retains its original scope. Preserve the original failure and G controls.
 2. **PI** addresses the review, then prepares new native and managed controls under the [storage policy](STORAGE_POLICY.md). The last sample leaves 783,036,416 pool bytes. Installation, ordinary ON loads and separate OFF are outstanding. Variant calls, build roles and RC5 remain open.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
