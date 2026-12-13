@@ -1,3 +1,80 @@
+# R03 native method contracts and cumulative targets · 12 December 2026
+
+**M ReturnRequired · G passed independently.** M07 lost its required modifier. All 20 M Players exited 0, but capture and both complete replays exited 2 for the [specific counterexample](RETURN_TO_WEB.md). [Method matrix](../History/M07R/R03/contracts-17ae69d6c450/method-matrix.json) · [Indexed replay](../History/M07R/R03/contracts-17ae69d6c450/methods.json) · [Cumulative matrix](../History/M07R/R03/contracts-17ae69d6c450/cumulative-matrix.json). No omitted cases or retries.
+
+## Source and admission
+
+Verified clean full-history night-outlook siblings under /Users/ah/GitHub/hybridclr/assembly_shadow_h1r on codex/assembly-shadow-mainline under exclusive lock. Refreshed all four heads, fast-forwarded demo from df94d2dd and checked the sibling Unity package binding. H has sole parent 17ae69d6c4507184448bb7a33dcbf04b23576474, parent tree 017c968a7c9f4f761f29c7b2bd5e03654dbb566b and the four listed documentation changes.
+
+| Repository | Validated SHA |
+|---|---|
+| hybridclr | c3c232023724cbad565b85e9b2c3beea8ce2789a |
+| hybridclr_demo | b97e9e81a72bee1d3a18368e2235ce30dd50bbdc |
+| hybridclr_unity | 948c0e3b4f8891481301770115e8ba4945eea6de |
+| il2cpp_plus | e8cf62aab9ccac7f65783c2a89cd40e0efd4cc44 |
+
+macOS 26.5.2 (25F84) arm64, Python 3.14.6 at /Library/Frameworks/Python.framework/Versions/3.14/bin/python3. Unity 2022.3.62f2 (7670c08855a9) with MacOS/Unity and il2cpp/build/deploy/il2cpp under /Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents. Apple clang 21.0.0 (2100.1.1.101) at usr/bin/clang++ and SDK 26.5 at SDKs/MacOSX.sdk under /Library/Developer/CommandLineTools. Verified /usr/bin/codesign and /usr/sbin/lsof 4.91.
+
+[Handoff](WEB_TO_LOCAL.md) local-pins, 190 focused tests and 14 Mac tests passed. Admission and generation recheck exited 0. Verified 35 S cases and 70 DLLs. Only il2cpp_plus/libil2cpp/vm/AssemblyShadow.cpp differed among 17 source pairs. Archived dnlib unavailable. All eight retained hashes matched. Trial ed30ac5a-6da5-499e-85e6-33fa514735d2 SHA-256 433f38638b4876751b0ba57a7ca86a1619bc4ca8b6fdb4ac5d2ab08c38dfe121 records demo 2ed3e0416eed384ce9d3776fdf2f3bba6f6871be, il2cpp_plus 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3 and the same HybridCLR pins.
+
+## M · candidate-methods
+
+One supervised Release ON diagnostic build exited 0. Only node 279 changed. Its input record includes installed vm/AssemblyShadowLogicalMethod.h SHA-256 c1681487f51db527ecb82fb3179de82df5f7558400fb059fcb63b338348ba3c1. Verified derived sources, snapshots, link map and trace, all 22 app files, original DefaultPreferences.plist fallback and strict deep signature. Two PCH, 283 compile, one link and three signing actions all exited 0. Package fingerprint 5f4e2cf3f770253748f579cc1b97ee0c73bf87f2268dc6f76603b32f08a33271. Verified 20 unique process births and run IDs, 60 sampled mappings, held inputs, logs and raw records. Both replays returned byte-identical ReturnRequired reports.
+
+| Cases | Observed result |
+|---|---|
+| M01, M02, M15 | Both explicit mappings selected active Keep. Retained invocations returned 41 twice, state 6. M01 moved token row 2 → 3 and slot 4 → 5. M02 and M15 implementation flags changed to 8 and 832. |
+| M03, M04 | Private and nonvirtual targets gave ShadowMethodCompatibilityMismatch. |
+| M05, M12, M13 | Static, Int64 return and removed targets gave ShadowMethodNotFound. |
+| M06, M08 | Byref changed the key with valuetype 0. Generic constraint changed the contract while preserving the key. |
+| M09, M10, M11 | Rename preserved the key. In changed parameter attributes. Nested generic relocation changed the token while retaining the key. |
+| M07 | Distinct DLLs and MVIDs yielded identical shapes, zero modifiers and successful equal keys. Only M07-target recorded a finding. |
+
+The five guarded mismatches froze first failure 13, origin 1, state 9, generation 1 and RestartRequired without incompatible invocation. The six definition pairs remained in state 6 and did not invoke Keep. M14 was outside scope. Diagnostic exit leaves ordinary shutdown unmeasured. Sampled mappings and action records cannot prove continuous identity or historical compiler reads.
+
+## G · candidate-tailrelease
+
+layout_player.py --cumulative exited 0, Observed, replayed 5/5. Unique retained package 2953990d-b4b8-49f8-9ed9-5994d5bab95e, supervised SHA-256 7e3437d1287f79c78f21fdd088f0c3db04635fdd2390de0955c649725f8b62b1, predates indexing. Five fresh processes exited 0 with distinct run IDs, held inputs, 15 matching sampled mappings and 10,000 warm allocations each.
+
+| Case / PID | Target and invocation | Generation and binding | Reflection / delegate |
+|---|---|---|---|
+| G00 / 50762 | v1 A only, B unchanged, invoke A | 1 interpreter | 42 / 42 |
+| G01 / 50775 | v2 B then A, invoke A | 1 interpreter | 42 / 42 |
+| G02 / 50793 | v2 B then A, invoke B | 1 interpreter | 42 / 42 |
+| G03 / 50807 | Clean installation, invoke A | 0 AOT | 41 / 41 |
+| G04 / 50820 | Clean installation, invoke B | 0 AOT | 41 / 41 |
+
+A used the static provider-field adaptation with preserved MVID and SHA-256 f509fd38dbf8e3269f204e29c784972cf52549e4673d7253729f6a6ce2ef5af6. Archived B SHA-256 4d827dae67e7d664410a746da819d1436701072a4e2614be96106a53680272b9. Each launch compared a complete target against installation. No live rollback or timing claim.
+
+## Evidence and storage
+
+Under /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs, audit b0cebc9c-339b-4fbb-b42b-fc9da9711949 retains WORKSPACE.json, tool and command records, statuses, stderr, digests, reports and samples. M build 94267389-1047-4b2e-8976-5560609dc078, M run 64240fe3-e520-493b-b376-a42777926e3f, G run 835f9b91-45e2-43b6-9613-111563db788d. Retained signed app, fixtures, requests, process records, raw observations and logs. All three committed files match the originals.
+
+| Evidence | SHA-256 |
+|---|---|
+| Workspace | e1c109285fc26f8f7655a693bc37f87f68451b05831b4e932a3869797b5150c3 |
+| Admission inventory | 031c0777d62258e88c5cfae7e5ec340fa8cf14dfbaf9100e8429d222d9a76bf3 |
+| Generation recheck | 9b298584083bb5c82af45ce4b3cb88e23d57cd5d6aaba798910638bee7cb1ff6 |
+| generation.json | a5fe46c485abe9dea8e3dd26fecdcb9d9f18c26ccb4cd07281b3d35b527545ca |
+| derivation.json | 1c986ba00036db8bb299860b92766688408ab08a981d4e25c0c17bb053bca814 |
+| AssemblyShadowR03Probe.cpp | a4f6b3389fdf400dded121cc018fdc62b80f16b76b46520544b3428fd9173a74 |
+| 6xs25jatswsi7.lump.cpp | 7151e7d12ce53bdaf5beb60d4a71cdb1a4cab2b2aeeb41ad9afac267af97c7b7 |
+| native-inputs.json | 50d44ff3b66b2a4a095c547e36b616d5510de35448c93a8f722ab1c148d20d34 |
+| action-index.json | 239cd26edea867de058a0b9fd325d01f9357580a5a54c2a1031d26a8ec65bdd2 |
+| selection.json | be8b16d7fd19501d3df437fde43e7020d2b2f3a36c802c48f1de93b3c4793f3f |
+| link.map | 3ff5e48fd53c2030d347aa783377a94b335c59fbe6049d6be9142c51ca493c97 |
+| link.log | 477dac99bfe9107f9be9443ec5bdfdc903a2b7fdd7937c7472e3e3194cb99612 |
+| supervised.json | 3101c816b727e59e335c875af016e6c4df9395641e45286d6dde099976257937 |
+| method-matrix.json | 9b75c3a0fe3fb1be7dd6e62852e36953b057432ec8e0497be165a4d87e3a99c8 |
+| methods.json and retired.json | ce0a3574987f45c365ae3bdcf7a6ad1acaf81a2855ae919aad966d5bec2ae1a5 |
+| cumulative-matrix.json | 9d979307d4ced124b85f35a6f51a02abe11fa33d289fc9bbd0d6d769d891628c |
+
+No eligible prior scratch below the 100 GB target. Plans of 6,144/1,024 MiB for build and 1,024/512 MiB for each Player phase passed without future cleanup credit. Initial / sampled minimum / final free KiB were 76,780,120 / 76,355,764 / 76,593,240. Pool initial / sampled peak / final KiB were 15,661,912 / 16,043,080 / 15,821,196. Retired 225,152 KiB of verified M Library intermediates after writer settlement and first replay. Growth reconciles to 163,106,816 allocated bytes across audit, build, M and G (236 / 143,540 / 12,328 / 3,180 KiB). Remaining 956,020 KiB cannot admit another 1,024 MiB growth plan. Recheck before scheduling.
+
+Keep M as an open reproducer, retain the two prior successful diagnostics and protect distinct open evidence. Rotate only verified replacements. Retire ordinary logs at 14 days or three batches, whichever comes first. Both High findings remain open. buildAccepted and runtimeAcceptance remain false. Independent review, H2 and 5+1 gates remain pending. No Editor, new generation, H/B/J/K relaunch, production edit, X02 expansion, M08A or D5B/P01 activity.
+
+---
+
 # R03 indexed replay and layout controls · Local Validation · 12 December 2026
 
 **PASS within the requested scope.** [H/B/J receipts](../History/M07R/R03/layout-c44f1415b368/roles.json) reconciled three profiles, 867 recorded actions, 14 existing launches and 42 sampled mappings. [K matrix](../History/M07R/R03/layout-c44f1415b368/matrix.json) captured five expected layout rejections and replayed 5/5. No material issue for RETURN_TO_WEB. No Editor, build, signing, H/B/J relaunch, production edit or retry.

@@ -1,3 +1,25 @@
+# R03 · M07RequiredModifierLost · 12 December 2026
+
+**ReturnRequired.** On arm64 Release ON, the required-modifier target and plain Int32 baseline produced identical active Keep shapes and the same nonempty LogicalMethodKeyV1. The target should expose one modifier and fail local key construction with code 13, empty key and reason `ShadowMethodSignatureUnsupported CustomModifierOrPinned`. Instead both returned code 0, empty reason and parameter `type=8 valuetype=1 byref=0 attrs=0 pinned=0 mods=0`. The full key and both physical definitions are in the final two [replay observations](../History/M07R/R03/contracts-17ae69d6c450/methods.json) and [matrix cases](../History/M07R/R03/contracts-17ae69d6c450/method-matrix.json).
+
+| Case | PID | MVID | DLL SHA-256 | Raw SHA-256 | Exit SHA-256 |
+|---|---:|---|---|---|---|
+| M07-baseline | 50343 | f39e0753-2a65-4f48-b6cf-e3ad8c4cc339 | cc22de19a80e3dbb28b3aa7a57b549a77fedf50b6995bafca09dccd1a1155691 | ad29f612aa9aa01cc05adfc6594a39ff3c7d52ff998f58131bfbe52792dfd147 | 44e574e42b1b6856a3de55ca106f3b1adf57007644dca2882b2ee21b2f746bea |
+| M07-target | 50360 | ab3d8f5b-bd12-44f7-b56e-cc73e6718e78 | dba2ebe5432596d7be189485abcc9196dcc004e3ea7a4bd84f6dd6c906d7912b | 58fbfb980a6f05adbf04836c9dc4c2b214aed819775ddc63c6d67c8f52a358bf | 9e9b6cd2949b8e299ff499318f4e3eba9ac370d246ae1b59abda2415456f1372 |
+
+The first discrepancy was M07-target, mode 207, run f39707e780a34109aab1961022bb815a. Baseline mode 107 used run d356ab1cc696416394d06ee75f155565. Both Players exited 0, state 6, generation 1, ActiveShadow, with no terminal failure. These launches observed separate active definitions. Neither invoked Keep or requested physical remapping. This demonstrates loss of the distinction at the native observation point. It does not isolate the cache as the cause or demonstrate an incompatible call.
+
+Handoff b97e9e81a72bee1d3a18368e2235ce30dd50bbdc, source 17ae69d6c4507184448bb7a33dcbf04b23576474. From Tools/AssemblyShadow/R03IR the completed commands were
+
+```bash
+python3 -B focused_player.py --role candidate-methods --control /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/94267389-1047-4b2e-8976-5560609dc078 --sha256 3101c816b727e59e335c875af016e6c4df9395641e45286d6dde099976257937 --output /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/64240fe3-e520-493b-b376-a42777926e3f
+python3 -B method_replay.py /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/64240fe3-e520-493b-b376-a42777926e3f 9b75c3a0fe3fb1be7dd6e62852e36953b057432ec8e0497be165a4d87e3a99c8 /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/94267389-1047-4b2e-8976-5560609dc078 3101c816b727e59e335c875af016e6c4df9395641e45286d6dde099976257937
+```
+
+Capture emitted `ReturnRequired M07RequiredModifierLost` and exited 2. Replay exited 2 before and after compiler scratch retirement with identical reports. Preserve the original runs. PI should trace required modifiers through metadata decoding, type reuse and key construction, then verify that the plain parameter still succeeds while the modified parameter is explicitly rejected. G passed independently. See [Local validation](LOCAL_VALIDATION.md) for package and storage records.
+
+---
+
 # Successor S4 return to Primary
 
 **ReturnRequired.** Independent source-only review returns S4-R01 and S4-R02 on tested source `dcfe119e801c6be5696152e6c04bd26c49c3aac2`, tree `49f03b441459abef2144326bfddc948bed2cb3a3`. Primary evidence `09ddf0eb8b7af9b6561a449a096a99cff42181ef`, tree `c871f242b5f43324a962a6942fa604288092261f`, is its sole-parent documentation child. [Independent review](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_CONFIGURATION_IDENTITY_2026-12-01/INDEPENDENT_REVIEW.md) · [Machine evidence](../History/M07R/R03/IR_Remediation/POST_B1_PASS12_2026-11-10/D5B_SUCCESSOR_S4_CONFIGURATION_IDENTITY_2026-12-01/INDEPENDENT_EVIDENCE.json) · [Local verdict](LOCAL_VALIDATION.md#successor-s4-independent-source-only-verdict)

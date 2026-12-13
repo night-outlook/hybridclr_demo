@@ -1,0 +1,362 @@
+{
+  "cases": [
+    {
+      "case": "G00-v1-A",
+      "hashes": {
+        "Player.log": "b0ac51eb6ef1057e4d6666e2ba010565e917fa772eefa6e475e5331498b0dc28",
+        "exit.json": "1749aa378f87ad086bfefe1be86daebea9d47894c527fe97a69c084c612683f3",
+        "inputs.json": "858da82583254369eab7ab962f085ad260ebfa87d42147c40e6803267fa0f380",
+        "launch.json": "c48759632c6b93ddfe599755e5fca0cefb3fc0f3c96fa22899dbb2eb3668263d",
+        "raw.json": "b426100ca4c46ffad85b17fdc61e3c7ccd4700d4014bb3d65bf709640f75ac2d",
+        "request.json": "7173299f84857491c1bbfe2932e0d78d27e762328b22b5c88464fc5bfcb7fa29",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "0dab381f23c1188c205e6f8554a36db3052f89d9617138eccaa73c9bf91518e6"
+      },
+      "nativeTail": null,
+      "pid": 50762,
+      "profile": "candidate-tailrelease",
+      "receipt": "7e3437d1287f79c78f21fdd088f0c3db04635fdd2390de0955c649725f8b62b1",
+      "result": "Observed",
+      "role": "candidate-release",
+      "runId": "25006c092f3647e5a1e9fdbf70250971",
+      "runtimeAcceptance": false,
+      "semantic": {
+        "cumulative": {
+          "baselineUses": [
+            "B"
+          ],
+          "commitOrder": [
+            "A"
+          ],
+          "delegate": 42,
+          "disposition": "ActiveShadow",
+          "executionMode": "InterpreterShadow",
+          "generation": 1,
+          "invoke": "A",
+          "mvid": {
+            "A": "8339c617-514e-fe4c-5126-66741bb48564"
+          },
+          "reflection": 42,
+          "runtimeAcceptance": false,
+          "targetSha256": {
+            "A": "f509fd38dbf8e3269f204e29c784972cf52549e4673d7253729f6a6ce2ef5af6"
+          },
+          "version": "v1"
+        },
+        "outcome": "success",
+        "state": 6,
+        "value": 42,
+        "warmWindow": {
+          "broadColdEvents": [],
+          "broadCounterDelta": {
+            "admissionCacheHits": 10000,
+            "admissionCacheMisses": 0,
+            "admissionEntries": 0,
+            "admissionProofAttempts": 0,
+            "admissionProofRejections": 0,
+            "admissionRetainedBytes": 0,
+            "admissionUnready": 0,
+            "baselineStateChecks": 10000,
+            "fieldWorkspaceBuilds": 0,
+            "genericContextChecks": 0,
+            "interfaceWorkspaceBuilds": 0,
+            "layoutCheckCalls": 0
+          },
+          "exactLoopProofDelta": 0,
+          "ownerThread": 1,
+          "policy": "R03ExactAllocationWindowV1",
+          "producerFence": {
+            "acquired": true,
+            "admitted": 2,
+            "completed": 2,
+            "deferred": 1,
+            "deferredCompleted": 1,
+            "drained": true,
+            "elapsedMicros": 12755,
+            "expired": false,
+            "invalid": false,
+            "leaseMs": 5000,
+            "ownerOsThread": 8270503296,
+            "policy": "R03ArrayPoolFinalizerFenceV1",
+            "released": true,
+            "requested": true
+          },
+          "runtimeAcceptance": false,
+          "target": {
+            "assembly": "A",
+            "name": "Node",
+            "namespace": "R03",
+            "physical": "0x119b05b30",
+            "typeKey": "type(1:a/3:R03/4:Node@0)"
+          }
+        }
+      }
+    },
+    {
+      "case": "G01-v2-A",
+      "hashes": {
+        "Player.log": "41cf14f250f9be8a969c3b0501bfbd6e167195305e80ec4e93d2d1d73b5e4521",
+        "exit.json": "4153cdf7252ce64553ce4b651503c025a451d3bcd75634db55cdfa6dd9ac7c6a",
+        "inputs.json": "6611f1d69b89988738b98b5e1f6eedf43c1558c46a722a799fa90b153d7996fe",
+        "launch.json": "5b2f6677a0a0c47a779f6a1b511061038c0e7d61fbf47d5007091452c5d599db",
+        "raw.json": "d6a5510dee0cbd1c4a82d1411b892404f2ff552a0b5f06940ea12d5213ad886c",
+        "request.json": "44476d7679534174d4e8beda02d0162c9735482d146d8a252b4337c4ca33ac11",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "0dab381f23c1188c205e6f8554a36db3052f89d9617138eccaa73c9bf91518e6"
+      },
+      "nativeTail": null,
+      "pid": 50775,
+      "profile": "candidate-tailrelease",
+      "receipt": "7e3437d1287f79c78f21fdd088f0c3db04635fdd2390de0955c649725f8b62b1",
+      "result": "Observed",
+      "role": "candidate-release",
+      "runId": "d911bd52c0d34bc0b2bfe1092879b813",
+      "runtimeAcceptance": false,
+      "semantic": {
+        "cumulative": {
+          "baselineUses": [],
+          "commitOrder": [
+            "B",
+            "A"
+          ],
+          "delegate": 42,
+          "disposition": "ActiveShadow",
+          "executionMode": "InterpreterShadow",
+          "generation": 1,
+          "invoke": "A",
+          "mvid": {
+            "A": "8339c617-514e-fe4c-5126-66741bb48564",
+            "B": "c852dcae-f8c3-6362-4cd4-60b2f446ac70"
+          },
+          "reflection": 42,
+          "runtimeAcceptance": false,
+          "targetSha256": {
+            "A": "f509fd38dbf8e3269f204e29c784972cf52549e4673d7253729f6a6ce2ef5af6",
+            "B": "4d827dae67e7d664410a746da819d1436701072a4e2614be96106a53680272b9"
+          },
+          "version": "v2"
+        },
+        "outcome": "success",
+        "state": 6,
+        "value": 42,
+        "warmWindow": {
+          "broadColdEvents": [],
+          "broadCounterDelta": {
+            "admissionCacheHits": 10000,
+            "admissionCacheMisses": 0,
+            "admissionEntries": 0,
+            "admissionProofAttempts": 0,
+            "admissionProofRejections": 0,
+            "admissionRetainedBytes": 0,
+            "admissionUnready": 0,
+            "baselineStateChecks": 10000,
+            "fieldWorkspaceBuilds": 0,
+            "genericContextChecks": 0,
+            "interfaceWorkspaceBuilds": 0,
+            "layoutCheckCalls": 0
+          },
+          "exactLoopProofDelta": 0,
+          "ownerThread": 1,
+          "policy": "R03ExactAllocationWindowV1",
+          "producerFence": {
+            "acquired": true,
+            "admitted": 2,
+            "completed": 2,
+            "deferred": 1,
+            "deferredCompleted": 1,
+            "drained": true,
+            "elapsedMicros": 13056,
+            "expired": false,
+            "invalid": false,
+            "leaseMs": 5000,
+            "ownerOsThread": 8270503296,
+            "policy": "R03ArrayPoolFinalizerFenceV1",
+            "released": true,
+            "requested": true
+          },
+          "runtimeAcceptance": false,
+          "target": {
+            "assembly": "A",
+            "name": "Node",
+            "namespace": "R03",
+            "physical": "0x1199c6c70",
+            "typeKey": "type(1:a/3:R03/4:Node@0)"
+          }
+        }
+      }
+    },
+    {
+      "case": "G02-v2-B",
+      "hashes": {
+        "Player.log": "26a30f9c16adf9cf48ba5aab844bf0a601914154cb6b4b594d1b917dd4b88576",
+        "exit.json": "360321b47be00505e5735b5e7918c1a4fbf679ec092cad4606c62595242af58e",
+        "inputs.json": "afe08b2e616bc4dada3d6326211c3b71b03c5169c44b80eb71c09556d70ab647",
+        "launch.json": "879b53689410591d2941a4dc81a449c653871d749ae594a608994d3e439e991f",
+        "raw.json": "f0e5b6c48646442c7ffa42c305ec4185b226caaa28397ee138a5ed6996a761c7",
+        "request.json": "101f554fab6cce651a01f6d7c0c8ee30b5a4e5b2b173a98788742384a125fafe",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "0dab381f23c1188c205e6f8554a36db3052f89d9617138eccaa73c9bf91518e6"
+      },
+      "nativeTail": null,
+      "pid": 50793,
+      "profile": "candidate-tailrelease",
+      "receipt": "7e3437d1287f79c78f21fdd088f0c3db04635fdd2390de0955c649725f8b62b1",
+      "result": "Observed",
+      "role": "candidate-release",
+      "runId": "2200d46687da4dafb8c3c47a9740a74c",
+      "runtimeAcceptance": false,
+      "semantic": {
+        "cumulative": {
+          "baselineUses": [],
+          "commitOrder": [
+            "B",
+            "A"
+          ],
+          "delegate": 42,
+          "disposition": "ActiveShadow",
+          "executionMode": "InterpreterShadow",
+          "generation": 1,
+          "invoke": "B",
+          "mvid": {
+            "A": "8339c617-514e-fe4c-5126-66741bb48564",
+            "B": "c852dcae-f8c3-6362-4cd4-60b2f446ac70"
+          },
+          "reflection": 42,
+          "runtimeAcceptance": false,
+          "targetSha256": {
+            "A": "f509fd38dbf8e3269f204e29c784972cf52549e4673d7253729f6a6ce2ef5af6",
+            "B": "4d827dae67e7d664410a746da819d1436701072a4e2614be96106a53680272b9"
+          },
+          "version": "v2"
+        },
+        "outcome": "success",
+        "state": 6,
+        "value": 42,
+        "warmWindow": {
+          "broadColdEvents": [],
+          "broadCounterDelta": {
+            "admissionCacheHits": 10000,
+            "admissionCacheMisses": 0,
+            "admissionEntries": 0,
+            "admissionProofAttempts": 0,
+            "admissionProofRejections": 0,
+            "admissionRetainedBytes": 0,
+            "admissionUnready": 0,
+            "baselineStateChecks": 10000,
+            "fieldWorkspaceBuilds": 0,
+            "genericContextChecks": 0,
+            "interfaceWorkspaceBuilds": 0,
+            "layoutCheckCalls": 0
+          },
+          "exactLoopProofDelta": 0,
+          "ownerThread": 1,
+          "policy": "R03ExactAllocationWindowV1",
+          "producerFence": {
+            "acquired": true,
+            "admitted": 2,
+            "completed": 2,
+            "deferred": 1,
+            "deferredCompleted": 1,
+            "drained": true,
+            "elapsedMicros": 13821,
+            "expired": false,
+            "invalid": false,
+            "leaseMs": 5000,
+            "ownerOsThread": 8270503296,
+            "policy": "R03ArrayPoolFinalizerFenceV1",
+            "released": true,
+            "requested": true
+          },
+          "runtimeAcceptance": false,
+          "target": {
+            "assembly": "B",
+            "name": "Node",
+            "namespace": "R03",
+            "physical": "0x1198c66d0",
+            "typeKey": "type(1:b/3:R03/4:Node@0)"
+          }
+        }
+      }
+    },
+    {
+      "case": "G03-restored-A",
+      "hashes": {
+        "Player.log": "e8c1defdae6287f524b25926082203ecda1da0b74f68ed18396223f627b51003",
+        "exit.json": "d1eabdd8016898d07ebfdc2c7b77ff326c0971ecb6c163e4a42bb0f535497562",
+        "inputs.json": "b942459bfc7541fb187709288878309a16342638fb22ca1b7b4bd839c6c684d2",
+        "launch.json": "6cf2b56753197d4c41ae103205d5d19ee4b6b55a5edd9b61530db05c317338cd",
+        "raw.json": "accfd8bd428fc22256516bd7a55384adc5ed7619bedf17b4b7c15000d6500676",
+        "request.json": "8a01a48149a595f500ff837eb2cc5c94175cc045811debdcd8e2b2d799324020",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "0dab381f23c1188c205e6f8554a36db3052f89d9617138eccaa73c9bf91518e6"
+      },
+      "nativeTail": null,
+      "pid": 50807,
+      "profile": "candidate-tailrelease",
+      "receipt": "7e3437d1287f79c78f21fdd088f0c3db04635fdd2390de0955c649725f8b62b1",
+      "result": "Observed",
+      "role": "candidate-release",
+      "runId": "2bdb53db20fb4ab8a6805688c5388846",
+      "runtimeAcceptance": false,
+      "semantic": {
+        "cumulative": {
+          "baselineUses": [],
+          "commitOrder": [],
+          "delegate": 41,
+          "disposition": "BaselineUnselected",
+          "executionMode": "AotBaseline",
+          "generation": 0,
+          "invoke": "A",
+          "mvid": {},
+          "reflection": 41,
+          "runtimeAcceptance": false,
+          "targetSha256": {},
+          "version": "rollback"
+        },
+        "nativeCalls": 0,
+        "outcome": "baseline"
+      }
+    },
+    {
+      "case": "G04-restored-B",
+      "hashes": {
+        "Player.log": "f550cef0f2a73ebad1e8c969b2c0cd0e94d9ed04bf50d23f1bc9c60e1055ee22",
+        "exit.json": "1c4675ad3fef224eab2c9cab6a1d746acb87f1ea9828f3ca311da6720dbe2c30",
+        "inputs.json": "2a66aac70e2ddcb23d2eacea4764c6f8bb37500e3be3d57cca83edc049022d49",
+        "launch.json": "e8328d812d39f0042e781f6726fbfa213f00c962362778ff3a82f46c937b7d67",
+        "raw.json": "0be31afe458819158324802e6a8f30f11c91816bbbc39761c6dc96f5194f7091",
+        "request.json": "3716369fb2703cb0971fcfdf7aeb3dbe1879696eb5b2304cc12d99b4d23c05a2",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "0dab381f23c1188c205e6f8554a36db3052f89d9617138eccaa73c9bf91518e6"
+      },
+      "nativeTail": null,
+      "pid": 50820,
+      "profile": "candidate-tailrelease",
+      "receipt": "7e3437d1287f79c78f21fdd088f0c3db04635fdd2390de0955c649725f8b62b1",
+      "result": "Observed",
+      "role": "candidate-release",
+      "runId": "bb8f1cf89a51439b987eb178438f1a2f",
+      "runtimeAcceptance": false,
+      "semantic": {
+        "cumulative": {
+          "baselineUses": [],
+          "commitOrder": [],
+          "delegate": 41,
+          "disposition": "BaselineUnselected",
+          "executionMode": "AotBaseline",
+          "generation": 0,
+          "invoke": "B",
+          "mvid": {},
+          "reflection": 41,
+          "runtimeAcceptance": false,
+          "targetSha256": {},
+          "version": "rollback"
+        },
+        "nativeCalls": 0,
+        "outcome": "baseline"
+      }
+    }
+  ],
+  "role": "candidate-cumulative",
+  "runtimeAcceptance": false
+}
