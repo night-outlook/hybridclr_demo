@@ -1,3 +1,43 @@
+# R03-M07-TERMINAL-ENTRY-LV05 · 13 December 2026
+
+**Terminal Reconciled. Variant inventory Reconciled independently.** Three fresh Release ON processes exited 0. The original cause stayed fixed after publication in all three. [Matrix](../History/M07R/R03/terminal-entry-650ba2c9e646/matrix.json) · [Read-only replay](../History/M07R/R03/terminal-entry-650ba2c9e646/first.json) · [Phase results and digests](../History/M07R/R03/terminal-entry-650ba2c9e646/RESULT.json).
+
+## Where execution stopped
+
+| Stimulus | PID | First failure | Observation |
+|---|---:|---:|---|
+| baseline-owner | 76905 | 21 | Captured AOT Node.Keep guard caught at 170. Token/slot 06000002/4 differed from active 06000003/5. The active owner and cache identity stayed stable. |
+| type-resolution | 76937 | 13 | Synthetic stimulus at the production failure boundary. No old-owner guard or baseline use. |
+| engine-unhandled | 76957 | 13 | Frame callback after the synthetic failure. The run-specific sentinel was the first report. |
+
+Each case showed GC mask 31, generation 1, state 9 FailedAfterCommit, published and RestartRequired. The two synchronous cases returned 42 through reflection and delegate before failure. Both retained shadow counter 2 and AOT count 1 through the failed calls. Logging stopped at Debug.IsLoggingEnabled in phase 185. Reflection in 190 and 210 stopped at the same physical RuntimeMethodInfo.Invoke wrapper within each process. The phase 200 delegate reached Generated.NativeToManaged for Node.Keep and was denied there. The general sidecars each covered 46 assemblies and 3,352 classes. General and execution records agreed with the frozen recovery. A coherent VM epoch remains unproven.
+
+The frame case completed 11 reports in 133 ms within the 500 ms window. Printed sequence 1–11, managed logger count fixed at one, one returned native quit request, one native wants-to-quit response and one native quit notification. Neither lifecycle body ran in managed code. NativeAtexit witnessed the flush. Preserve **ObservedNotAccepted**. Full Unity shutdown remains unproven.
+
+## Identity and replay
+
+Verified clean mainline trees, origins, remote tips, S ancestry and the documentation-only H5 delta under the existing lock. H5 `01c285d0da4bf5e4e78231d0e26b6644e142d86e` follows P5 `650ba2c9e6469ab1b385e184e5b65249683c494b`, tree `ede71d41b3e50207ddd1d4c20f0ac80456397ac8`, parent LV04 `682caa838bf1f2d3c7bc2a9e4102a68b42afe27d`. [Inspection](../History/M07R/R03/terminal-entry-650ba2c9e646/inspect.json) records the H5 runner, H3/N3/U/V3 native tuple, B managed generation, terminal player and frame dispatcher sources, Methods.dll, workspace and signed image identities. LV04, LV03 and S admission hashes matched. The retained Development arm64 Release ON candidate-methods app matched its 22-file audit, strict deep signature and version-31 metadata. All 285 depfiles remained. Only the managed request used candidate-release. No native tail.
+
+macOS 26.5.2 (25F84) arm64, /Library/Frameworks/Python.framework/Versions/3.14/bin/python3 3.14.6, /Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app (7670c08855a9), /Library/Developer/CommandLineTools/usr/bin/clang++ 21.0.0, ld-1267, SDK 26.5, /usr/bin/codesign and /usr/sbin/lsof 4.91. Both Python modes passed 442 tests each, policy 4 and observer 14 with real compiler and live observer coverage, no skips.
+
+Distinct births, PIDs, run IDs, raw and exit hashes matched. Nine samples covered the launcher, UnityPlayer and GameAssembly. Both replays produced SHA-256 `f47f9532112173d0d4d9f0669873be1937d78c2e56034d0c30ac7ddbe7bb3795` and compared byte for byte. No continuous mapping claim. Between replays lsof found no handles under the control or run roots (exit 1, empty streams). Nothing retired.
+
+## Independent inventory
+
+[Variant inventory](../History/M07R/R03/terminal-entry-650ba2c9e646/variant-inventory.json) verified trial 36f5761d-7c90-46b6-8453-2b018e9e8100, its historical revisions, Bi4 bridge with __InternalDynamic at compiler action 193, initializer targets, 44 linked DLLs, 2,466 dependencies, source consumer IDs and 22 app files. The two PCHs, 283 compilations, 285 depfiles and link output are historical. Trial allocation matched LV04 at 754,745,344 bytes, including the 109,699,072-byte app. Subtotals overlap. No variant execution, initializer or captured-generic runtime finding, code 19 or 15 coverage, or claim about historical compiler reads.
+
+## Evidence and capacity
+
+Original requests, raw records and both general sidecars are in the case directories. Unity connection lines identify the local host and network. Git contains only diagnostic excerpts of the logs. Full Player.log and byte-exact Player.log.utf8.json wrappers remain local at the paths and SHA-256 values in RESULT.json. Full log replay requires those originals. All launch, input, exit, diagnostic and stream evidence remains on the Mac.
+
+A shell syntax error in the host version command ended the first shell after the console sample (71,017,168,896 free bytes). The lock remained held. Verified tools and [resampled before allocation](../History/M07R/R03/terminal-entry-650ba2c9e646/initial.json). Both inventories matched all 68 historical roots. No cleanup credit or historical removal. [Player admission](../History/M07R/R03/terminal-entry-650ba2c9e646/player-space.json) passed 1,024/512 MiB separately. [Capture](../History/M07R/R03/terminal-entry-650ba2c9e646/play.json) checked before each launch.
+
+Pool allocation rose from 16,612,564,992 to a sampled peak and final 16,614,182,912 bytes. Audit retained 335,872 and run retained 1,282,048 bytes. Free space ranged from a sampled minimum of 71,016,919,040 to 84,076,085,248 at settlement. All prior allocations remained unchanged. Preserve originals through PI replay and evidence release. Ordinary logs follow 14 days or three batches, whichever comes first.
+
+[Full-generation capacity remains blocked](RETURN_TO_WEB.md). No build, Editor launch, signing, installation, graph run or ordinary ON/OFF campaign. No build or runtime acceptance. Both High findings and 5+1 gates remain open, H2 pending, M08A closed, X02 deferred and D5B/P01 execution closed.
+
+---
+
 # R03-M07-CALLER-SWITCH-LV04 · 13 December 2026
 
 **Reconciled for the retained Release ON package.** A called the expected B after the instance-to-static change. A B-only change selected the unchanged consumer A. Validation refused reversed provider order and incomplete closure before publication. All seven [production graph comparisons](../History/M07R/R03/caller-switch-373ebf540c68/results.json) and ten [Player cases](../History/M07R/R03/caller-switch-373ebf540c68/matrix.json) matched. Both [read-only replays](../History/M07R/R03/caller-switch-373ebf540c68/first.json) matched byte for byte. [Phase exits, identities, paths and digests](../History/M07R/R03/caller-switch-373ebf540c68/RESULT.json).

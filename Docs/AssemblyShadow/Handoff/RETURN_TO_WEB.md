@@ -1,3 +1,11 @@
+# R03-M07-TERMINAL-ENTRY-LV05 · 13 December 2026
+
+**Terminal and inventory both reconciled.** The [Mac observations](LOCAL_VALIDATION.md) preserve first causes 21, 13 and 13. Reflection stopped at RuntimeMethodInfo.Invoke, while the delegate reached the Node.Keep entry guard. The native frame witness remains ObservedNotAccepted. Variant inventory is read-only. No new implementation contradiction was observed. Full log replay requires the local originals because Unity recorded host and network identifiers. [Paths, hashes and evidence limits](../History/M07R/R03/terminal-entry-650ba2c9e646/RESULT.json).
+
+**Pool capacity still blocks full generation.** [Closeout](../History/M07R/R03/terminal-entry-650ba2c9e646/close.json) and the [settled inventory](../History/M07R/R03/terminal-entry-650ba2c9e646/final-space.json) both returned 2. Free volume space met the estimate at settlement. The 16 GiB pool has 565,686,272 bytes available. Generation through M lacks 7,487,377,408 pool bytes, full ON lacks 8,024,248,320 and separate OFF lacks 8,561,119,232. The deficits overlap. Preserve historical evidence, existing limits and review gates.
+
+---
+
 # R03-M07-CALLER-SWITCH-LV04 · 13 December 2026
 
 **Focused comparison reconciled.** The [Mac result](LOCAL_VALIDATION.md) records seven production graph comparisons, ten normal exits and two identical replays. Byte-identical A returned 53 then 59 from successive static providers. Changing B alone required the original A as a dependent. Reversed order and incomplete closure failed before publication with codes 13 and 14 respectively. No new implementation contradiction was observed.
