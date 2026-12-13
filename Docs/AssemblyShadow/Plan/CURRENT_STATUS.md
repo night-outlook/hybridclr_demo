@@ -1,6 +1,6 @@
-# M07R / R03 · Mac local handoff · 2026-12-12
+# M07R / R03 · Critical source review · 2026-12-12
 
-**[Local Validation request](../Handoff/WEB_TO_LOCAL.md)** · [Mac return](https://github.com/night-outlook/hybridclr_demo/blob/df94d2dd4ba53058932fdc68aed03dfcd1e08782/Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md) reconciled 867 actions across H/B/J, 14 launches and 42 image samples. Five K controls rejected as expected. PI [checked the committed evidence](stages/R03-H2-evidence.md#indexed-return-and-method-contracts) and prepared 20 method and five cumulative observations. A source-host model suggests possible M07 modifier loss. Mac verification pending.
+**[Critical Independent Review requested](../Handoff/WEB_TO_LOCAL.md)** · [Local Validation](../Handoff/LOCAL_VALIDATION.md) reported one lost modifier in 20 method observations. Five cumulative controls passed. PI [matched the records and reproduced M07](stages/R03-H2-evidence.md#m07-modifier-preservation) using the archived signatures. The [HybridCLR correction](https://github.com/night-outlook/hybridclr/commit/9f1ad6f1bffea17a3afe6df87ac531261b0dac08) preserves the count through both caches and rejects overflow in enabled builds. All 192 focused checks passed in each Python mode. The corrected Player has not run.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 

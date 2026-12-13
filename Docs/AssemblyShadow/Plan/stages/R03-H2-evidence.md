@@ -225,3 +225,63 @@ At [tested source P](https://github.com/night-outlook/hybridclr_demo/commit/17ae
 **Source checks at P** — 190 focused tests passed in each of normal and optimized Python, plus 12 portable observer and four storage checks. Simulated capture exercises both complete M07 outcomes, drift rejection and G replay. A C++11 syntax check with extracted declarations and a synthetic descriptor exercise agreed with the 20 expected shapes before the cache experiment. These checks exclude Apple compilation, signing, real metadata and Player execution.
 
 **Disposition** — Await [Mac validation](../../Handoff/WEB_TO_LOCAL.md). PI will compare the records, address any modifier finding, and assess remaining variant reflection and delegate paths after initializer 19 and captured-generic 15, role coverage and RC5 impact checks. IR-R03-01 and IR-R03-02 remain open. Independent re-review precedes human H2. Preserve the 5+1 gates, earlier failed warm certificates, observational timing, X02 deferral, M08A hold and D5B/P01 CLOSED_NO_LOCAL_EXECUTION.
+
+## M07 modifier preservation
+
+12 Dec 2026 · **R03-M07-MODIFIER-R01** · Critical Independent Review requested. [Current request and exact pins](../../Handoff/WEB_TO_LOCAL.md). Mac validation of the change has not run.
+
+### Mac result and PI reconciliation
+
+Local Validation returned [M07RequiredModifierLost](../../Handoff/RETURN_TO_WEB.md) at [demo b86fba6ed648](https://github.com/night-outlook/hybridclr_demo/commit/b86fba6ed648d439562c86253cd8a8e3a1b91a35). The failing Player used HybridCLR `c3c232023724cbad565b85e9b2c3beea8ce2789a`. Keep the [Local report](../../Handoff/LOCAL_VALIDATION.md) and its original run unchanged. All 20 Player processes reportedly exited zero. Capture and both indexed replays exited 2.
+
+| Committed evidence | SHA-256 | PI check |
+|---|---|---|
+| [Method matrix](../../History/M07R/R03/contracts-17ae69d6c450/method-matrix.json) | `9b75c3a0fe3fb1be7dd6e62852e36953b057432ec8e0497be165a4d87e3a99c8` | 20 ordered cases matched the archived S DLL digests and MVIDs. Three remaps returned 41 twice. Five mismatches froze code 13 with state 9. The remaining six pairs observed separate definitions. |
+| [Indexed report](../../History/M07R/R03/contracts-17ae69d6c450/methods.json) | `ce0a3574987f45c365ae3bdcf7a6ad1acaf81a2855ae919aad966d5bec2ae1a5` | All 20 cases matched by ID, PID, run ID, semantic record, raw and exit hashes. Distinct births. The report records 285 compiler actions, one link, three signing actions, 22 files and 60 sampled mappings. Reapplying method_contracts.compare returns ReturnRequired for M07-target alone. |
+| [Cumulative matrix](../../History/M07R/R03/contracts-17ae69d6c450/cumulative-matrix.json) | `9d979307d4ced124b85f35a6f51a02abe11fa33d289fc9bbd0d6d769d891628c` | G00–02 returned 42 by reflection and delegate at generation 1. G03–04 returned 41 at generation 0. Order, invoked owners, target hashes and the earlier K receipt agree. All 25 M/G PIDs and run IDs are distinct. |
+
+The compact files do not contain the Mac source snapshots, original action streams, live samples, exit files or second replay. Only the first three G summaries contain warm-window counters. Keep G as bounded evidence on its earlier package. No continuous mapping, historical compiler read, timing, build acceptance or runtime acceptance claim follows.
+
+### Why the target reused the return
+
+The archived MethodDef row 2 in R03Contract has signature bytes `20 01 08 08` for the baseline and `20 01 08 1f 09 08` for the target. The coded TypeRef resolves to System.Runtime.CompilerServices.IsVolatile. Both Keep definitions return Int32. Only the target parameter carries modreq. Neither Mac observation invoked Keep or attempted remapping on this pair.
+
+1. [ReadType](https://github.com/night-outlook/hybridclr/blob/c3c232023724cbad565b85e9b2c3beea8ce2789a/hybridclr/metadata/Image.cpp#L245-L437) counts the required modifier. IsVolatile adds no parameter attribute. The primitive pool returns its singleton for the plain Int32. The modified descriptor takes the general pool path.
+2. [ReadMethodDefSig](https://github.com/night-outlook/hybridclr/blob/c3c232023724cbad565b85e9b2c3beea8ce2789a/hybridclr/metadata/InterpreterImage.cpp#L3050-L3066) indexes the return first. Both the original shallow hash and equality ignore num_mods. The insertion helper returns the first index on a hit. The stored parameter therefore points to the plain descriptor. This mechanism reproduces the observation on the source host. The original Mac capture did not instrument the individual cache hit.
+3. [LogicalMethodKey](https://github.com/night-outlook/il2cpp_plus/blob/e8cf62aab9ccac7f65783c2a89cd40e0efd4cc44/libil2cpp/vm/AssemblyShadowLogicalMethod.h#L24-L33) already rejects any nonzero modifier count. Losing the count made both signatures look ordinary. The native descriptor cannot distinguish required from optional modifiers or identify modifier types.
+
+### Correction and scope
+
+[HybridCLR 9f1ad6f1bffe](https://github.com/night-outlook/hybridclr/commit/9f1ad6f1bffea17a3afe6df87ac531261b0dac08) changes three files. In Shadow-enabled builds MetadataUtil.h includes the count in image hashing and equality. MetadataPool.cpp does the same for pooled descriptors, including pointer and array elements. The full pool is a separate issue for two nonzero counts or attributed types. It does not cause this plain versus modified singleton pair. Image.cpp handles required and optional prefixes together and raises a bad-image error before a 32nd prefix can wrap Unity 2022's five-bit field. Optional tokens are consumed without resolution. Required tokens still use the existing attribute processing.
+
+The compile-time flag covers every image in an enabled build, including non-Shadow loads. The pool is shared, so a per-staging comparison rule would make stored keys depend on current execution state. Disabled builds retain the prior cache comparisons and count behavior. No change to MethodInfo, managed signatures, ABI, key format, compatibility policy, installer, original fixtures or the Mac observation oracle.
+
+**Residual risks for review.** More descriptor entries can increase metadata use and shift subsequent indices. Assess enabled ordinary loads and the capacity boundary before acceptance. The host tests cover direct parameters and selected recursive element shapes. They do not prove preservation through generic interning. In particular, [ReadGenericClass](https://github.com/night-outlook/hybridclr/blob/9f1ad6f1bffea17a3afe6df87ac531261b0dac08/hybridclr/metadata/Image.cpp#L228-L243) delegates to GetGenericInst. [Generic argument comparison](https://github.com/night-outlook/il2cpp_plus/blob/e8cf62aab9ccac7f65783c2a89cd40e0efd4cc44/libil2cpp/metadata/Il2CppGenericInstCompare.cpp) uses [VM type equality](https://github.com/night-outlook/il2cpp_plus/blob/e8cf62aab9ccac7f65783c2a89cd40e0efd4cc44/libil2cpp/metadata/Il2CppTypeCompare.cpp), which omits the modifier count. Review that boundary separately before extending any claim to constructed signatures. This correction does not change global VM equality.
+
+### Reproducible source checks
+
+Tested [demo 7d81f7f8aca3](https://github.com/night-outlook/hybridclr_demo/commit/7d81f7f8aca328f342a472a8447298e820529e01) tree `4d7a2f42fa8233f87fe8359667984fa894e3bbfc` with HybridCLR tree `f8e8b4d49e18e67766b583bee6339e2c157d13eb` and the two unchanged pins in the handoff. Linux, Python 3.12.16, GCC 14.2.0, C++11. [Python driver](../../../../Tools/AssemblyShadow/R03IR/test_modifier_cache.py) reads the actual S signature blobs using the indexed archive and independently checks the CLI shapes. [C++ fixture](../../../../Tools/AssemblyShadow/R03IR/NativeDiagnostics/ModifierCacheHost.cpp) compiles the original BlobReader, ReadType, ReadMethodDefSig, pool and shallow comparer bodies, real insertion helper and enabled logical method header with the IL2CPP types. Standard containers, a host allocator, raw indices, the TypeRef resolver, class identity and type text stand in for Unity services. The fixture excludes locking, the installed sparsehash containers, publication and Player execution.
+
+From Tools/AssemblyShadow/R03IR in the four sibling checkouts, keep S objects available including the physical evidence index and referenced files. No implicit Git downloads occur in the inventory.
+
+```bash
+set -eu
+python3 -B admission_inventory.py
+python3 -B -m unittest -v test_modifier_cache
+ASAN_OPTIONS=detect_leaks=0 R03_SANITIZERS=1 python3 -B -m unittest test_modifier_cache
+tests="test_modifier_cache test_method_contracts test_cumulative_player test_admission_inventory test_layout_controls test_layout_player test_role_package test_role_replay test_dispatch_matrix test_dispatch_generic test_dispatch_delegate test_dispatch_stack test_retained_handles test_reconcile_graph test_focused_player test_publication_boundary test_supervised_build test_bee_events test_release_trial test_resource_signing test_build_capture"
+python3 -B -m unittest $tests
+python3 -B -O -m unittest $tests
+(cd ../Maintenance && python3 -B -m unittest test_space_policy)
+```
+
+- The inventory verified 35 cases and 70 DLLs. Its stdout SHA-256 was `031c0777d62258e88c5cfae7e5ec340fa8cf14dfbaf9100e8429d222d9a76bf3`. Its 17 source pairs exclude HybridCLR. Use the native commit and tree above for this change.
+- **192/192 in each Python mode**, including both new host profiles. OFF checks ordinary reuse, byref and required/optional decoding. ON gives one baseline entry, two target entries, count one, no target key and error 13 with `ShadowMethodSignatureUnsupported CustomModifierOrPinned`. Cases include reverse order, equal copies, attributes, pinned, modified return, pointer and array elements, counts 0–31 and overflow for both prefixes. ASan and UBSan passed both profiles. LeakSanitizer could not run under host tracing and was disabled for the repeat.
+- **Negative controls.** With the same driver and old source bodies from `c3c232023724cbad565b85e9b2c3beea8ce2789a` in temporary input directories, restoring all three files yielded `M07 count lost` with one entry. Restoring only MetadataPool.cpp and Image.cpp yielded `pool key`. Restoring Image.cpp alone yielded `modifier counter wrapped`. Each executable failed as expected.
+- **Additional checks.** 12 portable ObserverTests passed, excluding test_fixture and test_open_handle_blocks_settlement. Four space-policy tests passed. From the HybridCLR root, `g++ -std=c++11 -O2 -Wall -Wextra -Werror -I. tests/metadata/BlobReaderBoundsTests.cpp -o ../blob_test && ../blob_test` passed. Source trees matched their published commits. Git whitespace checks passed.
+
+### Remaining work
+
+Independent source review comes first. A favorable result returns to PI for a separately prepared Mac validation. The old generation embeds HybridCLR c3c232023724. It cannot verify this repair. Bind a new installation and compilation to the changed native files, record role-specific inputs and update replay expectations separately. Preserve the failing package and the G controls. Last pool headroom was 956,020 KiB, **92,556 KiB short** of the earlier 1,024 MiB growth estimate even before budgeting a generation. Recheck under lock, apply the [storage policy](../STORAGE_POLICY.md) and account for all simultaneous outputs. Do not assume future retirement credit.
+
+IR-R03-01 and IR-R03-02 remain open. Variant reflection and delegate coverage after initializer 19 and captured-generic 15, build-role reconciliation, RC5 and independent stage review still precede human H2. Retain the earlier failed warm certificates, X02 deferral, observational timing, M08A hold and controlled D5B/P01 restrictions.

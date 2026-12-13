@@ -1,3 +1,57 @@
+# R03 · Critical Independent Review · 12 December 2026
+
+**R03-M07-MODIFIER-R01** · Review the production metadata correction and its host regression. **No Local Validation assignment.** The previous Mac assignment ended with M07RequiredModifierLost. G passed at its original scope. Only this section above the divider is current.
+
+Read [README](../README.md), this request, [progress](../Plan/PROGRESS.md), the [migration checkpoint](R03-MIGRATION.md), [Local report](LOCAL_VALIDATION.md), [return](RETURN_TO_WEB.md) and [PI reconciliation, source trace and replay commands](../Plan/stages/R03-H2-evidence.md#m07-modifier-preservation). Preserve the [storage policy](../Plan/STORAGE_POLICY.md) and [5+1 human review gates](../Plan/HUMAN_REVIEW_GATES.md).
+
+## Exact inputs
+
+Use the remote demo handoff commit H from the prompt. Verify sole parent P and a documentation-only delta limited to this file, Plan/PROGRESS.md, Plan/CURRENT_STATUS.md and Plan/stages/R03-H2-evidence.md. P contains the two tests. Its parent is the [Mac return](https://github.com/night-outlook/hybridclr_demo/commit/b86fba6ed648d439562c86253cd8a8e3a1b91a35). Compare native N with its parent `c3c232023724cbad565b85e9b2c3beea8ce2789a`. Use the unchanged pins directly.
+
+| Repository | Reference Mac sibling | Branch | Tested source |
+|---|---|---|---|
+| night-outlook/hybridclr_demo | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `codex/assembly-shadow-mainline` | P `7d81f7f8aca328f342a472a8447298e820529e01` |
+| night-outlook/hybridclr | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | `codex/assembly-shadow-mainline` | N `9f1ad6f1bffea17a3afe6df87ac531261b0dac08` |
+| night-outlook/hybridclr_unity | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | `codex/assembly-shadow-mainline` | `948c0e3b4f8891481301770115e8ba4945eea6de` |
+| night-outlook/il2cpp_plus | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | `codex/assembly-shadow-mainline` | `e8cf62aab9ccac7f65783c2a89cd40e0efd4cc44` |
+
+Web source workspace for this cycle was `/workspace/scratch/aa731e6a2c72` with the four directory names above. For Web review use the immutable commits in sibling checkouts. Mac paths identify the original workspace only. Never rewrite embedded paths in evidence.
+
+| Tree | SHA |
+|---|---|
+| P | `4d7a2f42fa8233f87fe8359667984fa894e3bbfc` |
+| N | `f8e8b4d49e18e67766b583bee6339e2c157d13eb` |
+| Incoming compact Mac evidence directory | `523dd82b25160466317496e4ff8d288623863e99` |
+
+## Questions for Independent Review
+
+1. Trace the two archived M07 Keep signatures from Image.cpp through MetadataPool.cpp, MetadataUtil.h, InterpreterImage.cpp and InterpreterTypeCacheInsertion.h to the production MethodInfo and AssemblyShadowLogicalMethod.h. Determine whether the repair prevents both directions of plain/modified reuse, including order, equal copies and recursive pool keys. Compare the unchanged ABI and native error contract to the managed contract.
+2. Assess required versus optional token handling, preservation of attributes, five-bit overflow and the bad-image failure path. Check the effects on feature-off builds, ordinary loads with Shadow enabled, type indices and capacity. Evaluate the [generic interning limitation](../Plan/stages/R03-H2-evidence.md#correction-and-scope) explicitly. Identify any material loss within the proposed scope and separate further coverage needs.
+3. Inspect Tools/AssemblyShadow/R03IR/test_modifier_cache.py and NativeDiagnostics/ModifierCacheHost.cpp. Rerun the portable tests from the [source checks](../Plan/stages/R03-H2-evidence.md#reproducible-source-checks) where available. Distinguish original production bodies, host substitutes and the unchanged negative Mac evidence. Establish that the old implementation fails and the new one preserves the plain key while rejecting the modified shape with local error 13, an empty key and `ShadowMethodSignatureUnsupported CustomModifierOrPinned`. Propose additional counterexamples as needed.
+
+**Return to Primary Implementation.** Publish a source-only assessment under Docs/AssemblyShadow/History/M07R/R03/M07_MODIFIER_R01_INDEPENDENT_REVIEW/ in the demo mainline. Record exact commits, commands, results, missing coverage, findings with source locations and remaining Mac checks. Return **PassModifierPreservationSourceOnly** or **ReturnRequired** with the verified review commit. Do not edit implementation or the three canonical handoff records as reviewer.
+
+## Holds and next validation
+
+The original Mac used Unity 2022.3.62f2 (7670c08855a9), arm64 Development, Release ON, diagnostics 2 and the R03 probe. The retained generation `ed30ac5a-6da5-499e-85e6-33fa514735d2`, trial SHA-256 `433f38638b4876751b0ba57a7ca86a1619bc4ca8b6fdb4ac5d2ab08c38dfe121`, and signed M app predate N. [Existing report](LOCAL_VALIDATION.md) identifies the exact tool, build and file pins. The historical replay checks the old inputs. Do not repin those records or use that app as proof of N.
+
+After review PI must prepare an installation and evidence path for N, a capacity plan and a separate Local assignment. Require a fresh native build with complete source-to-action records, the 20-case M matrix, distinct baseline and target processes in state 6, no incompatible invocation, unchanged positive and terminal controls, and feature-off and capacity regression checks. Preserve the first failure and all original evidence. A rollback would restore the prior native commit in a separate revision and reopen M07. Do not suppress the finding, change expected keys or adjust the pool cap.
+
+No Mac run, new generation, production edits, evidence deletion or private access in this review. Both High findings remain open. H2 is pending, M08A closed, X02 deferred, timing observational. The D5B/P01 path remains BindingBlocked, adapter Unavailable and CLOSED_NO_LOCAL_EXECUTION.
+
+## Publication verification
+
+The four bases were verified for read and write. On each repository the connector created an unchanged-tree commit on the previously absent disposable branch `codex/smoke-r03-m07-aa731e6a2c72` and read back the exact tip. These refs remain. Connector deletion was unavailable. Automatic review rejected remote branch deletion on destructive-action grounds and the Git transport lacked authenticated deletion access. These commits are transport checks only.
+
+| Repository | Base | Disposable tip |
+|---|---|---|
+| night-outlook/hybridclr_demo | `b86fba6ed648d439562c86253cd8a8e3a1b91a35` | `1ef6d243568544488d414bc81d585c97cf1a4d0e` |
+| night-outlook/hybridclr | `c3c232023724cbad565b85e9b2c3beea8ce2789a` | `1a54cc764b26bb52ff1343908a6efa210a08889e` |
+| night-outlook/hybridclr_unity | `948c0e3b4f8891481301770115e8ba4945eea6de` | `fe2e3719ee7d561f30443fe803694cb94fbac61c` |
+| night-outlook/il2cpp_plus | `e8cf62aab9ccac7f65783c2a89cd40e0efd4cc44` | `f94c7a1332eb8a2a2fb1f7a14ba44018bdcd6bdc` |
+
+---
+
 # R03 · Local Validation request · 12 December 2026 · Methods and cumulative updates
 
 **Next action** — On the original Mac build one diagnostic Release package from the retained generation, then capture and replay 20 method observations. Run five independent cumulative controls on the retained K package. Keep the sequences separate. Only this section above the historical divider is current.
