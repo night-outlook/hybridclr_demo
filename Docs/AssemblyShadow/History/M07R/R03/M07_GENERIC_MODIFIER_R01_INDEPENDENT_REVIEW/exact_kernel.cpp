@@ -46,5 +46,5 @@ int main(){Il2CppType base(IL2CPP_TYPE_CLASS),p(IL2CPP_TYPE_I4),d(IL2CPP_TYPE_I4
   int s5=5,s6=6;Il2CppArrayType a5{&p,1,1,0,&s5,nullptr},a6{&d,1,1,0,&s6,nullptr},a6p{&p,1,1,0,&s6,nullptr};Il2CppType t5(IL2CPP_TYPE_ARRAY),t6(IL2CPP_TYPE_ARRAY),t6p(IL2CPP_TYPE_ARRAY);t5.data.array=&a5;t6.data.array=&a6;t6p.data.array=&a6p;
   Cache c;auto seed=c.intern(&base,&t6);auto actual=c.intern(&base,&t5);assert(seed==actual);Cache clean,old;auto isolated=clean.intern(&base,&t5);auto old6=old.intern(&base,&t6p);
   auto bad=key(actual,S::PlainDefinition),good=key(isolated,S::PlainDefinition),previous=key(actual,S::Descriptor);assert(previous.find("13:")==0);assert(bad!=good&&bad==key(old6,S::PlainDefinition));cout<<"mixed bounds: previous="<<previous<<"\nborrowed="<<bad<<"\nisolated="<<good<<"\nequals-plain-size6=yes\n";
-  Il2CppType pinned=p; pinned.pinned=1;Il2CppType pv=pa;pv.data.type=&pinned;Cache pin;pin.intern(&base,&pv);assert(key(pin.intern(&base,&pa),S::PlainDefinition).find("13:")==0);cout<<"nested pinned seed: conservative refusal\n";
+  Il2CppType pinned=p; pinned.pinned=1; Il2CppType pv=pa;pv.data.type=&pinned;Cache pin;pin.intern(&base,&pv);assert(key(pin.intern(&base,&pa),S::PlainDefinition).find("13:")==0);cout<<"nested pinned seed: conservative refusal\n";
 }
