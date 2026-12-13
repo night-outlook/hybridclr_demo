@@ -1,6 +1,6 @@
 # M07R / R03 · Mac local handoff · 2026-12-12
 
-**[Local Validation request](../Handoff/WEB_TO_LOCAL.md)** · [Mac results](https://github.com/night-outlook/hybridclr_demo/blob/64dcc503c74a2a452982d31533aaaf1bcad8d188/Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md) matched all six J cases. PI checked the original matrix and recorded the [scope and limits](stages/R03-H2-evidence.md#dispatch-return-and-layout-follow-up). [Source c44f1415](https://github.com/night-outlook/hybridclr_demo/commit/c44f1415b368f1de749c6ed405f32651b0a48b6e) passed 172 focused tests in both Python modes. Next on the original Mac, reconcile H/B/J against signed images and run K00–K04 with the retained Release package. No new build.
+**[Local Validation request](../Handoff/WEB_TO_LOCAL.md)** · [Mac return](https://github.com/night-outlook/hybridclr_demo/blob/df94d2dd4ba53058932fdc68aed03dfcd1e08782/Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md) reconciled 867 actions across H/B/J, 14 launches and 42 image samples. Five K controls rejected as expected. PI [checked the committed evidence](stages/R03-H2-evidence.md#indexed-return-and-method-contracts) and prepared 20 method and five cumulative observations. A source-host model suggests possible M07 modifier loss. Mac verification pending.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 

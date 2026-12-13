@@ -1,12 +1,12 @@
-# R03 · Local Validation request · 12 December 2026
+# R03 · Local Validation request · 12 December 2026 · Methods and cumulative updates
 
-**Next action** — On the original Mac reconcile the three indexed Release packages and 14 existing launches. Then run five isolated layout controls K00–K04 on the retained focused Release package and replay their results. No new Editor session, build, signing operation or H/B/J launch. This section is the only current request.
+**Next action** — On the original Mac build one diagnostic Release package from the retained generation, then capture and replay 20 method observations. Run five independent cumulative controls on the retained K package. Keep the sequences separate. Only this section above the historical divider is current.
 
-Read [README](../README.md), this request, [progress](../Plan/PROGRESS.md), [the migration checkpoint](R03-MIGRATION.md), [evidence and limits](../Plan/stages/R03-H2-evidence.md#dispatch-return-and-layout-follow-up), [the Mac return](https://github.com/night-outlook/hybridclr_demo/blob/64dcc503c74a2a452982d31533aaaf1bcad8d188/Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md) and [storage policy](../Plan/STORAGE_POLICY.md). PI handles routine review. Both High findings require independent review before H2. Preserve the 5+1 gates. Exclude production changes, D5B/P01, private evidence, X02 expansion and M08A.
+Read [README](../README.md), this request, [progress](../Plan/PROGRESS.md), [the migration checkpoint](R03-MIGRATION.md), [evidence and limits](../Plan/stages/R03-H2-evidence.md#indexed-return-and-method-contracts), [the Mac return](https://github.com/night-outlook/hybridclr_demo/blob/df94d2dd4ba53058932fdc68aed03dfcd1e08782/Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md) and [storage policy](../Plan/STORAGE_POLICY.md). PI handles routine review. Both High findings require independent review before H2. Preserve the 5+1 gates, X02 deferral, M08A hold and D5B/P01 CLOSED_NO_LOCAL_EXECUTION. No Editor session, new generation, production change, private evidence or rerun of H/B/J/K.
 
-**Implementation** — Under Tools/AssemblyShadow/R03IR, role_sources.py reconstructs the original and derived compiler inputs. role_package.py checks linking, staging and signing. role_replay.py joins those results to sampled process images and raw replay. admission_inventory.py checks the S host input pairs. layout_controls.py and layout_player.py use the existing focused_player.py and replay_focused.py with a new rejection profile. The matching test modules cover these paths and test_supervised_build.py now models the full command record. No Unity or VM sources changed.
+**Implementation** — In Tools/AssemblyShadow/R03IR, supervised_build.py and role_sources.py add a single diagnostic overlay for node 279. PlayerProject/R03MethodContracts.inc and method_contracts.py use the existing physical lookup helpers on R03Contract. The focused runner, layout staging, publication checks and replay code share the existing launch and observation protocol. method_replay.py joins M records to original inputs, compile, link, signing and process evidence. cumulative_player.py and layout_player.py reuse the unchanged candidate-tailrelease app for G. Space plans from each launch now go to stderr to keep the G summary valid JSON. The new tests are source and synthetic checks.
 
-**Choice** — The indexed H, B and J packages have original per-action records. Use them only for the corresponding archived observations. For K use the separate signed focused Release ON package, which already has the native rejection reporter and the correct R03Contract baseline. Its earlier build predates that index. Do not replace it with an instrumented profile or a rebuilt app. A missing retained package blocks the dependent work. Stop using the new profile to roll back. No changes to retained inputs are needed.
+**Selection** — Only the M profile reads both physical definitions and the production logical key. Use it only with the exact installed header and archived S targets. The original signed K app already supports both business paths needed for G. Its build predates per-action indexing. Neither app substitutes for the other.
 
 ## Exact source and workspace
 
@@ -14,12 +14,12 @@ Use the single existing sibling workspace. These are the last recorded Mac paths
 
 | GitHub | Reference Mac checkout | Branch | Source commit |
 |---|---|---|---|
-| night-outlook/hybridclr_demo | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `codex/assembly-shadow-mainline` | `c44f1415b368f1de749c6ed405f32651b0a48b6e` |
+| night-outlook/hybridclr_demo | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo` | `codex/assembly-shadow-mainline` | `17ae69d6c4507184448bb7a33dcbf04b23576474` |
 | night-outlook/hybridclr | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr` | `codex/assembly-shadow-mainline` | `c3c232023724cbad565b85e9b2c3beea8ce2789a` |
 | night-outlook/hybridclr_unity | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity` | `codex/assembly-shadow-mainline` | `948c0e3b4f8891481301770115e8ba4945eea6de` |
 | night-outlook/il2cpp_plus | `/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus` | `codex/assembly-shadow-mainline` | `e8cf62aab9ccac7f65783c2a89cd40e0efd4cc44` |
 
-The demo checkout must be the **published handoff commit H** in the Local Validation prompt. Its only parent is the tested source P in the table, tree `f1793330f80b192eee04a71d25ac85384bf79d37`. H changes only this handoff, Plan/PROGRESS.md, Plan/CURRENT_STATUS.md and Plan/stages/R03-H2-evidence.md. Use the full H SHA in WORKSPACE.json and result records. Verify the parent and delta before running. For the other repositories use the listed SHAs directly.
+The demo checkout must be the **published handoff commit H** in the Local Validation prompt. Its only parent is the tested source P in the table, tree `017c968a7c9f4f761f29c7b2bd5e03654dbb566b`. H changes only this handoff, Plan/PROGRESS.md, Plan/CURRENT_STATUS.md and Plan/stages/R03-H2-evidence.md. Use the full H SHA in WORKSPACE.json and result records. Verify the parent and delta before running. For the other repositories use the listed SHAs directly.
 
 1. Obtain exclusive workspace access. Refresh the four branch refs, verify origin, branch, clean status, expected remote heads and full history for fixture extraction. Keep the archived S Git objects available locally. The inventory disables implicit Git downloads. Fast-forward only. On local divergence, uncommitted work, changed remote tips or an active writer, preserve state and report it. Do not reuse old queue entries, locks or PIDs.
 2. Verify macOS arm64, Python 3.10+, Unity 2022.3.62f2 (7670c08855a9), IL2CPP, Apple Command Line Tools, `/Library/Developer/CommandLineTools/usr/bin/clang++`, SDK path and version, `/usr/bin/codesign` and `/usr/sbin/lsof`. Record actual versions and paths. Recreate the machine-local WORKSPACE.json outside Git with absolute workspaceRoot and repositories keyed by directory name, each with path, branch and sha. Export WORKSPACE as its absolute file path. Do not change the local package binding to hybridclr_unity.
@@ -27,8 +27,8 @@ The demo checkout must be the **published handoff commit H** in the Local Valida
 
 ```bash
 set -euo pipefail
-test "$(git rev-parse HEAD^)" = c44f1415b368f1de749c6ed405f32651b0a48b6e
-test "$(git rev-parse HEAD^^{tree})" = f1793330f80b192eee04a71d25ac85384bf79d37
+test "$(git rev-parse HEAD^)" = 17ae69d6c4507184448bb7a33dcbf04b23576474
+test "$(git rev-parse HEAD^^{tree})" = 017c968a7c9f4f761f29c7b2bd5e03654dbb566b
 git diff --name-only HEAD^ HEAD
 cd Tools/AssemblyShadow/R03IR
 POOL=$(python3 -B -c 'from release_trial import POOL; print(POOL)')
@@ -37,12 +37,12 @@ digest() { shasum -a 256 "$1" | awk '{print $1}'; }
 budget() { python3 -B ../Maintenance/space_policy.py plan "$POOL" --peak-mib "$1" --growth-mib "$2"; }
 budget 1024 512
 python3 -B ../shadow_tools.py local-pins --workspace "$WORKSPACE" --project "$POOL/$(uuid_task)" --json
-python3 -B -m unittest test_admission_inventory test_layout_controls test_layout_player test_role_package test_role_replay test_dispatch_matrix test_dispatch_generic test_dispatch_delegate test_dispatch_stack test_retained_handles test_reconcile_graph test_focused_player test_publication_boundary test_supervised_build test_bee_events test_release_trial test_resource_signing test_build_capture
+python3 -B -m unittest test_method_contracts test_cumulative_player test_admission_inventory test_layout_controls test_layout_player test_role_package test_role_replay test_dispatch_matrix test_dispatch_generic test_dispatch_delegate test_dispatch_stack test_retained_handles test_reconcile_graph test_focused_player test_publication_boundary test_supervised_build test_bee_events test_release_trial test_resource_signing test_build_capture
 ```
 
 Run `python3 -B -m unittest test_release_player` separately for the two Mac-dependent checks as well. The legacy fixture test uses the original ordinary Release trial `b96d1146-b719-4320-bb8b-4114b257f89d`. If that unrelated fixture is absent record its coverage gap separately. Do not reconstruct it from another trial. Real writer settlement and live mapping are required for the new matrix.
 
-**Capacity** — The Mac closed the previous task with 82,433,160 KiB free and 15,647,212 KiB in the pool. Only 1,130,004 KiB remained under its cap. No eligible prior scratch was identified then. Check again under the lock. Plan 1,024 MiB peak and 512 MiB retained growth or the larger measured values. If space is insufficient after eligible cleanup, return Blocked with measurements. Reserve no credit for future rotation. Keep the latest two successful diagnostic builds B and J and the distinct H profile protected for independent replay. Retain the original generation, focused package and all unresolved evidence. Do not create another working copy.
+**Capacity** — The last Mac return reported 76,779,716 KiB free and 15,661,912 KiB allocated in the pool. That leaves 1,115,304 KiB under 16 GiB, only 66,728 KiB above the M build growth allowance. Recheck under lock. Inventory eligible scratch below the 100 GB target. Never count future retirements. Keep at least 64 GiB free initially and 50 GiB at peak, plus stricter existing checks. Use 6,144 MiB peak and 1,024 MiB growth for M build and 1,024/512 MiB for each Player phase, or higher measured requirements. Monitor during execution. A failed budget blocks that phase. Report actual figures and leave protected data in place.
 
 ## Shared retained inputs
 
@@ -59,59 +59,109 @@ Use the existing **focused Release ON** generation, Unity Development, diagnosti
 | Git side-effect Methods.dll | `8d0b28cbca4d889801883ad436c51c215b913f1645055590980f902f1e80fffd` |
 | DAG | `94ba01876f56488523ecf9c376794725b0aa8545ae635384cc1a648053fd548e` |
 
-Use the existing trial `ed30ac5a-6da5-499e-85e6-33fa514735d2`. Both commands that use it call release_trial.recheck and verify the original app. The recheck uses temporary comparison files only. Any shared generation drift blocks both uses. Never repair an archived input or repoint a path.
-
-## Reconcile the existing observations
-
-Continue in the same Bash shell. Use direct redirection to a fresh audit directory. Preserve each return code and stderr. The following script keeps the H/B/J result separate so a missing profile alone does not silently discard other evidence.
+Use the existing trial `ed30ac5a-6da5-499e-85e6-33fa514735d2`. Preserve all eight inputs above. In the same shell record commands, paths, external digests, stderr and exit status in a fresh audit directory. Keep large data in its original location. A shared source, host, lock or generation discrepancy blocks both phases.
 
 ```bash
 budget 1024 512
 audit="$POOL/$(uuid_task)"
 mkdir -m 700 "$audit"
 printf 'audit=%s\n' "$audit"
+TRIAL="$POOL/ed30ac5a-6da5-499e-85e6-33fa514735d2"
+PIN=433f38638b4876751b0ba57a7ca86a1619bc4ca8b6fdb4ac5d2ab08c38dfe121
+test "$(digest "$TRIAL/trial.json")" = "$PIN"
 python3 -B admission_inventory.py > "$audit/admission.json"
 test "$(digest "$audit/admission.json")" = 031c0777d62258e88c5cfae7e5ec340fa8cf14dfbaf9100e8429d222d9a76bf3
-role_status=0
-python3 -B role_replay.py > "$audit/roles.json" 2> "$audit/roles.stderr" || role_status=$?
-printf 'role_status=%s roles_sha=%s\n' "$role_status" "$(digest "$audit/roles.json")"
+python3 -B release_trial.py --recheck --output "$TRIAL" > "$audit/generation.json"
 ```
 
-- The admission result covers 35 historical host cases and 70 Git DLLs. Of 17 selected source blobs, only il2cpp_plus/libil2cpp/vm/AssemblyShadow.cpp changed. The archived dnlib binary identity is unavailable. This is a byte and scope check. Stop K on an inventory or source discrepancy.
-- role_replay.py pins the exact build and run UUIDs, action index, package fingerprint, supervised receipt, original matrix and PID roster from the [H/B return](https://github.com/night-outlook/hybridclr_demo/blob/0f2369c398bcb6b5ecb2ae6bf296c69ebb9fd4b6/Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md) and [J return](https://github.com/night-outlook/hybridclr_demo/blob/64dcc503c74a2a452982d31533aaaf1bcad8d188/Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md). It reconstructs the recipes in memory. Never execute commands from the archive. Expect exit 0, Reconciled, 3 profiles, 867 supervised actions, 14 processes and 42 sampled image bindings. Each profile must cover 2 PCH, 283 compile, 1 link and 3 sign actions, all 22 app files and the recorded DefaultPreferences.plist fallback. The only permitted derived nodes are 279 for H/J and 276 plus 279 for B.
-- If role_status is nonzero, inspect roles.stderr and any partial result before proceeding. Exit 2 reports incomplete profiles. Keep completed observations separate. Only an isolated H/B/J evidence discrepancy permits proceeding independently to K after confirming all K prerequisites. Stop on shared source, storage, tool or generation problems. No inferred passes. Do not recover retired intermediate objects.
+Confirm 35 archived host cases and 70 DLLs. Of 17 selected source blobs, only il2cpp_plus/libil2cpp/vm/AssemblyShadow.cpp changed since S. The archived dnlib binary remains unavailable. The checks establish byte identity and scope.
 
-## Five fresh Release ON processes
+## M · One indexed package and 20 processes
 
-Use the existing signed candidate-tailrelease receipt `7e3437d1287f79c78f21fdd088f0c3db04635fdd2390de0955c649725f8b62b1`. The command finds exactly one matching supervised.json under the ordinary UUID pool children, checks all receipt files and the signature, stages the five exact S targets under the new run root, launches each case once and replays the closed matrix. Capture both printed paths and the matrix hash. An absent or ambiguous package blocks launch.
+Only node 279 changes. The installed vm/AssemblyShadowLogicalMethod.h must hash to `c1681487f51db527ecb82fb3179de82df5f7558400fb059fcb63b338348ba3c1` and appear in the compiler inputs. Capture any dependency discrepancy verbatim. Do not relax the depfile comparison. A successful build has two PCHs, 283 compilations, one link, three signing actions, 22 app files and the retained DefaultPreferences.plist fallback. Verify the deep strict signature, index, input snapshots and derivation before launching.
+
+```bash
+role=candidate-methods
+build="$POOL/$(uuid_task)"
+run="$POOL/$(uuid_task)"
+printf 'role=%s build=%s run=%s\n' "$role" "$build" "$run"
+budget 6144 1024
+python3 -B supervised_build.py --trial "$TRIAL" --sha256 "$PIN" --role "$role" --output "$build"
+pkg=$(digest "$build/supervised.json")
+printf 'supervised=%s actions=%s\n' "$pkg" "$(digest "$build/action-index.json")"
+test "$(digest "$build/AssemblyShadowR03Probe.cpp")" = a4f6b3389fdf400dded121cc018fdc62b80f16b76b46520544b3428fd9173a74
+```
+
+All 20 cases need distinct fresh processes and run IDs. Capture the package digest before starting. Verify the matrix digest immediately on writer exit. The native reporter exits directly. Check each process exit, birth and three sampled image identities, request, held files, logs, raw observations and diagnostic. Keep the original failures. The result covers neither ordinary shutdown nor continuous image identity.
 
 ```bash
 budget 1024 512
-run="$POOL/$(uuid_task)"
-printf 'run=%s\n' "$run"
-python3 -B layout_player.py --output "$run" > "$audit/layout.json" 2> "$audit/layout.stderr"
-cat "$audit/layout.json"
-printf 'matrix=%s\n' "$(digest "$run/matrix.json")"
+m_status=0
+python3 -B focused_player.py --role "$role" --control "$build" --sha256 "$pkg" --output "$run" 2> "$audit/m.stderr" || m_status=$?
+printf 'capture=%s\n' "$m_status"
+if [ "$m_status" -eq 2 ]; then
+  grep -Fx 'ReturnRequired M07RequiredModifierLost' "$audit/m.stderr"
+else
+  test "$m_status" -eq 0
+fi
+matrix=$(digest "$run/matrix.json")
+printf 'matrix=%s\n' "$matrix"
+m_replay() {
+  replay_status=0
+  python3 -B method_replay.py "$run" "$matrix" "$build" "$pkg" > "$audit/$1.json" 2> "$audit/$1.stderr" || replay_status=$?
+  printf '%s exit=%s sha=%s\n' "$1" "$replay_status" "$(digest "$audit/$1.json")"
+  test "$replay_status" -eq "$m_status"
+  python3 -B -c 'import json,sys
+r=json.load(open(sys.argv[1]))
+expected={0:"Reconciled",2:"ReturnRequired"}[int(sys.argv[2])]
+if (r["result"],r["processes"],r["sampledMappings"]) != (expected,20,60): sys.exit(1)
+print(expected)' "$audit/$1.json" "$replay_status"
+}
+m_replay methods
 ```
 
-Expect exit 0, Observed and replayed 5. Compare the printed matrix hash to layout.json. Require five independent PIDs and run IDs, matching held inputs, process birth, three live image mappings, settled outputs and zero exits. Each case must reach Validate, fail with 16 in state 8, keep generation 0 and RestartRequired through the short buffer and two full reads, and perform no publication or business invocation. A parse failure or an unrelated code 16 fails the case.
+| Ordered cases | Required observations |
+|---|---|
+| M01, M02, M15 | Keep moves from token 2 to 3 and slot 4 to 5 in M01. M02 and M15 change implementation flags. Invoke the retained pointer twice and verify both explicit mappings to the active method. Both bodies return 41. Identity and owner checks matter. |
+| M03, M04 | Private or nonvirtual target. Require ShadowMethodCompatibilityMismatch. |
+| M05, M12, M13 | Static target, Int64 return or removed method. Require ShadowMethodNotFound. |
+| M06, M08, M09, M10, M11 | Separate baseline then target for each. Compare byref shape, generic constraint, parameter rename, In attribute and nested generic relocation respectively. M06 byref uses valuetype 0. M08 changes the generic contract. M09 keeps the key. M10 changes attributes. M11 keeps the key across relocation. |
+| M07 | Compare the ordinary and modified Int32 parameter last. Require one modifier and local key failure 13 with ShadowMethodSignatureUnsupported CustomModifierOrPinned. No process terminal failure expected. |
 
-| Case | S input | Expected rejection evidence |
-|---|---|---|
-| K00-private-object | L01 | Private object appended. Node field mismatch with reference storage. |
-| K01-private-string | L02 | Private string appended. Distinguish the exact target DLL and MVID. |
-| K02-public-primitive | L04 | Public primitive appended. Record actual offsets. Visibility and padding effects may overlap. |
-| K03-field-type | L08 | One field widened from Int32 to Int64. Check target storage width 8. |
-| K04-explicit-layout | L16 | Node declaration rejected before the Node row. Only the module row is retained. |
+The first eight use the installed physical baseline. M03/M04/M05/M12/M13 must report a single frozen 13, origin 1, state 9, generation 1 and RestartRequired without invoking an incompatible method. The other three stay in state 6. The six subsequent pairs observe each active definition separately in state 6. They never invoke Keep or map the unrelated installed signature. M14 changes declaring type and remains outside this batch.
 
-These are predictions for this pinned arm64 release. Preserve contradictory observations. Distinguish the diagnostic type from proof of the failing row. The diagnostic reporter exits directly. It cannot establish normal shutdown or final memory.
+**M07 exception reporting** — A source-host simulation showed that the shallow interpreter cache may reuse a plain Int32 entry for a modified parameter. The exact zero-modifier, equal-key counterexample produces a complete matrix with `M07RequiredModifierLost` and exit 2 from both capture and replay. Report **ReturnRequired** even if all 20 Player processes exited zero. Preserve both shapes and the DLL, raw and exit digests. Other discrepancies stop that sequence at the first failure. Never reinterpret a partial matrix or an arbitrary exit 2 as this finding.
+
+When original writers have exited and all indexed records and results have been verified, retire only the reproducible, task-owned intermediates under this new build's Library as allowed by policy. Protect the minimal failing reproducer. Preserve unique inputs and the complete signed package. Repeat the read-only replay against the same two captured hashes after retirement. Do not rebuild or launch again. If a failure needs these objects, retain them and record the reason.
+
+```bash
+m_replay retired
+cmp "$audit/methods.json" "$audit/retired.json"
+```
+
+## G · Five independent cumulative controls
+
+Use the same Mac and retained signed candidate-tailrelease package as K, UUID `2953990d-b4b8-49f8-9ed9-5994d5bab95e`, supervised digest `7e3437d1287f79c78f21fdd088f0c3db04635fdd2390de0955c649725f8b62b1`. Require a unique match. G may proceed after an isolated M finding or a blocked M build only when shared prerequisites still hold, writers are settled, growth is accounted for and G passes its own budget. Keep the same verified shell variables or restore them from the audit. Never repeat a dispatched phase.
+
+```bash
+budget 1024 512
+graph="$POOL/$(uuid_task)"
+printf 'graph=%s\n' "$graph"
+python3 -B layout_player.py --cumulative --output "$graph" > "$audit/cumulative.json" 2> "$audit/cumulative.stderr"
+cat "$audit/cumulative.json"
+printf 'cumulative_matrix=%s\n' "$(digest "$graph/matrix.json")"
+```
+
+Expect exit 0, Observed, replayed 5 and matching matrix SHA-256. Record five distinct processes and run IDs, 15 image samples and held inputs. G00 patches only A in v1 with B unchanged. G01 and G02 each publish the complete v2 target in B then A order and invoke A and B respectively. Expect generation 1, interpreter binding and 42 from reflection and delegate. G03 and G04 start clean without a patch and invoke A and B respectively at generation 0, AOT, returning 41. Require 10,000 warm allocations in every process. This compares complete targets to the installation on each launch. It makes no live rollback or timing claim.
+
+The test harness derives A from the archived cumulative target with only its provider field changed to static to match the installed Player fixture. It preserves the target MVID. Use the actual SHA-256 `f509fd38dbf8e3269f204e29c784972cf52549e4673d7253729f6a6ce2ef5af6`. B is the archived v2 target `4d827dae67e7d664410a746da819d1436701072a4e2614be96106a53680272b9`. Do not modify either input.
 
 ## Return evidence to Web PI
 
-- Keep WORKSPACE.json, commands, tool versions, pin checks, audit paths, output bytes, stderr and all original process records on the Mac. Record each phase and digest, per-role counts, copied preferences, package and image joins, five case results, rejection reasons, PIDs, run IDs, raw digests, recovery and replay result. Keep buildAccepted and runtimeAcceptance false.
-- Stop a failing sequence at its first failure. Preserve the first discrepant record, exit, trace, complete or partial diagnostics, available raw outputs and hashes. Mark unstarted cases NotRun. No automatic retries. Local fixes are limited to correcting a shell variable or a path to the verified workspace before dispatch. No edits to contracts, fixtures, pins, retained data, build outputs, player or production code.
-- After writers exit and outputs settle, remove only eligible disposable scratch. Record initial, peak and final free and pool usage, retained bytes, retirement triggers and any unexplained growth. Apply the existing two-build rotation after verified succession and the ordinary log limit of 14 days or three batches, whichever comes first. Protect open evidence. No new build needs rotation in this task.
-- Prepend the factual report to [LOCAL_VALIDATION.md](LOCAL_VALIDATION.md). Record material issues in [RETURN_TO_WEB.md](RETURN_TO_WEB.md). For successful phases include the compact, unmodified roles.json on full three-role reconciliation and matrix.json on complete five-case replay under `Docs/AssemblyShadow/History/M07R/R03/layout-c44f1415b368/`. Check their SHA-256 values against the originals. Do not commit logs, apps, DLLs, workspace snapshots or partial evidence dumps.
+- Keep WORKSPACE.json, versions, checks, commands, exits, stderr, monitored space, original records and digests on the Mac. Record each UUID, generation and package identity, native inputs, derived files, action and signing evidence, matrix hashes, case outcomes and both M replay results. Keep buildAccepted and runtimeAcceptance false.
+- Stop each failed sequence. Keep the exact first failure, full command, failed checkpoint, compiler or Player output, recovery, PID and available hashes. Mark remaining cases NotRun. No automatic retry. Local corrections are limited to a shell variable or verified workspace path before dispatch. Do not edit production code, checkers, fixtures, retained data, packages or pins.
+- Record initial, peak and final free and pool usage, retained bytes, cleanup and retirement triggers. Apply two-build rotation after checking the successor, preserving all distinct open evidence. Retain ordinary logs for at most 14 days or three batches, whichever comes first. Unresolved growth blocks further large tasks.
+- Prepend the factual outcome to [LOCAL_VALIDATION.md](LOCAL_VALIDATION.md) and material issues to [RETURN_TO_WEB.md](RETURN_TO_WEB.md). Use `Docs/AssemblyShadow/History/M07R/R03/contracts-17ae69d6c450/`. For a complete verified M replay include the unchanged audit methods.json and run matrix.json as `methods.json` and `method-matrix.json`, including on the precise ReturnRequired branch. For a complete verified G replay include its unchanged matrix.json as `cumulative-matrix.json`. Verify digests against originals. No partial dumps, raw logs, DLLs, apps or workspace snapshots in Git.
 - From the demo root stage only those compact records. Run `git diff --cached --check` and `python3 -B Tools/AssemblyShadow/Maintenance/space_policy.py staged`. Verify H is still the remote tip. Commit and push to the same mainline, verify all four remote heads, release the workspace lock and return the exact SHAs. Never force push or update another branch.
 
 ---

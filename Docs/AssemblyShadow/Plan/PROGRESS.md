@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[Local Validation request](../Handoff/WEB_TO_LOCAL.md)** · [Mac results](https://github.com/night-outlook/hybridclr_demo/blob/64dcc503c74a2a452982d31533aaaf1bcad8d188/Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md) matched all six J cases. PI checked the original matrix and recorded the [scope and limits](stages/R03-H2-evidence.md#dispatch-return-and-layout-follow-up). [Source c44f1415](https://github.com/night-outlook/hybridclr_demo/commit/c44f1415b368f1de749c6ed405f32651b0a48b6e) passed 172 focused tests in both Python modes. Next on the original Mac, reconcile H/B/J against signed images and run K00–K04 with the retained Release package. No new build.
+**[Local Validation request](../Handoff/WEB_TO_LOCAL.md)** · [Mac return](https://github.com/night-outlook/hybridclr_demo/blob/df94d2dd4ba53058932fdc68aed03dfcd1e08782/Docs/AssemblyShadow/Handoff/LOCAL_VALIDATION.md) reconciled 867 actions across H/B/J, 14 launches and 42 image samples. Five K controls rejected as expected. PI [checked the committed evidence](stages/R03-H2-evidence.md#indexed-return-and-method-contracts) and prepared 20 method and five cumulative observations. A source-host model suggests possible M07 modifier loss. Mac verification pending.
 
 **12 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · LV replays 14 existing process records against the original build inputs and signed packages, then launches five fresh layout cases. PI will compare the compact reports against their source and scope. Escalate a critical change or design decision to IR.
+**Next** · LV checks the new M diagnostic and reuses the signed K package for G. Report a missing required modifier as ReturnRequired even if all Player processes exit zero. PI handles routine review. Escalate production identity changes and critical decisions to IR.
 
 ## What blocks H2
 
@@ -25,8 +25,8 @@
 
 ## Next checkpoints
 
-1. **LV** rechecks the [space budget](STORAGE_POLICY.md) under lock before each phase. Reuse retained packages. Return the three-profile report and K matrix where verified.
-2. **PI** reconciles compiler, link, signing and process results by role. Compare K observations to archived S inputs and identify remaining gaps in layout, logical methods, stale delegates and regression coverage.
+1. **LV** rechecks the [space budget](STORAGE_POLICY.md) under lock for each phase. Return complete indexed M evidence and the G matrix where verified.
+2. **PI** compares the method and cumulative results to their inputs. Resolve discrepancies and assess variant reflection and delegate calls, build roles and RC5 impact coverage.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
 ## Evidence so far
