@@ -1,3 +1,13 @@
+# R03-M07-MODIFIER-LV01 · Capacity disposition requested · 12 December 2026
+
+**Blocked before generation.** PI should identify and assign eligible retirement to the owners of the [retained roots](../History/M07R/R03/modifier-3c2889b62a90/ROOTS.md). LV has zero verified reclaimable bytes. Ten older Library subtrees total 1,891,373,056 independently measured bytes. Even that entire allocation would be insufficient. The largest resource root da2848f1 holds 6,526,038,016 bytes with original graph, build and restoration dependencies. Neither estimate is cleanup credit.
+
+At [closeout](../History/M07R/R03/modifier-3c2889b62a90/capacity.json), the methods-only plan needed 7,074,336,768 more bytes of pool headroom and 1,417,891,840 more free bytes on the volume. Full ON needed 7,611,207,680 more pool bytes. OFF separately needed 8,148,078,592 more. Reclamation inside the pool can affect both measures. Do not add the deficits together. Recheck both under lock after verified retirement, then plan ON first and OFF separately. Keep the cap, original signed M reproducer, G, trace, earlier failures, baselines and other unique evidence intact.
+
+[Source and host checks](LOCAL_VALIDATION.md) passed. The old generation embeds B. No N installation or runtime evidence was produced. The original M07 finding remains ReturnRequired. No new implementation failure was observed.
+
+---
+
 # R03 · M07RequiredModifierLost · 12 December 2026
 
 **ReturnRequired.** On arm64 Release ON, the required-modifier target and plain Int32 baseline produced identical active Keep shapes and the same nonempty LogicalMethodKeyV1. The target should expose one modifier and fail local key construction with code 13, empty key and reason `ShadowMethodSignatureUnsupported CustomModifierOrPinned`. Instead both returned code 0, empty reason and parameter `type=8 valuetype=1 byref=0 attrs=0 pinned=0 mods=0`. The full key and both physical definitions are in the final two [replay observations](../History/M07R/R03/contracts-17ae69d6c450/methods.json) and [matrix cases](../History/M07R/R03/contracts-17ae69d6c450/method-matrix.json).

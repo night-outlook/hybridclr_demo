@@ -1,0 +1,260 @@
+{
+  "H2": "Pending",
+  "audit": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/fed83cd5-977f-4e29-a573-8a09215297f2",
+  "buildAccepted": false,
+  "checks": {
+    "admission": {
+      "command": "python3 -B admission_inventory.py ",
+      "endUTC": "Sun Dec 13 02:42:00 UTC 2026",
+      "exit": 0,
+      "startUTC": "Sun Dec 13 02:42:00 UTC 2026",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "031c0777d62258e88c5cfae7e5ec340fa8cf14dfbaf9100e8429d222d9a76bf3"
+    },
+    "close": {
+      "command": "python3 -B modifier_space.py --phase methods ",
+      "endUTC": "Sun Dec 13 02:43:42 UTC 2026",
+      "exit": 2,
+      "startUTC": "Sun Dec 13 02:43:41 UTC 2026",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "6a2a854703a268c03984cfc50de605b31d7439789b86980c422bb864b0ddbbc1"
+    },
+    "final_sources": {
+      "command": "git -C /Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo status --porcelain ",
+      "endUTC": "Sun Dec 13 02:43:39 UTC 2026",
+      "exit": 0,
+      "startUTC": "Sun Dec 13 02:43:38 UTC 2026",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "host": {
+      "command": "host_checks ",
+      "endUTC": "Sun Dec 13 02:42:28 UTC 2026",
+      "exit": 0,
+      "startUTC": "Sun Dec 13 02:42:28 UTC 2026",
+      "stderrSha256": "be8101397946854e2cb55d53b8cd529ea19110ae32dfff3e4b7ce17563ade2e8",
+      "stdoutSha256": "663418330ef44526f6d7e5257d0f47d9959af3da0cec1fe4ea5bfb02d7a820f4"
+    },
+    "initial": {
+      "command": "python3 -B modifier_space.py --phase on ",
+      "endUTC": "Sun Dec 13 02:41:22 UTC 2026",
+      "exit": 2,
+      "startUTC": "Sun Dec 13 02:41:19 UTC 2026",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "cc4c9e223a7b824f6ea0db02c09700b775cd9d0f71a719917e624987bd2b6ee7"
+    },
+    "metadata": {
+      "command": "python3 -B -c $'from test_modifier_cache import ExecutionMetadata,fixture\\nfor side in (\"baseline\",\"target\"):\\n t=ExecutionMetadata(fixture(\"M07\",side)[\"data\"]).tables\\n row=t.row(6,2)\\n print(side,t.string(row[3]),t.blob(row[4]).hex(),row[5],list(vars(t)))\\n print(\"Param\",t.row(8,row[5]),t.string(t.row(8,row[5])[2]))\\n if side==\"target\":\\n  a=t.row(1,2);print(\"TypeRef2\",a,t.string(a[2]),t.string(a[1]))' ",
+      "endUTC": "Sun Dec 13 02:43:00 UTC 2026",
+      "exit": 1,
+      "scope": "Auxiliary read of nonexistent Param row 1. See table_counts. No test or launch retried.",
+      "startUTC": "Sun Dec 13 02:43:00 UTC 2026",
+      "stderrSha256": "b4deaf79feb48ee24142a337482b3bd16ef68305c460a172beb4f0530888bfd4",
+      "stdoutSha256": "9da48da8aed7d5c05788aca574fee0f64e81f8baf69468c6a22f28450e0e612f"
+    },
+    "methods-space": {
+      "command": "python3 -B modifier_space.py --phase methods ",
+      "endUTC": "Sun Dec 13 02:42:47 UTC 2026",
+      "exit": 2,
+      "startUTC": "Sun Dec 13 02:42:46 UTC 2026",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "2632934fc2c195539c19a462ab3f19a7845c31d11bea69ca7a5d56ab629ea3f7"
+    },
+    "normal": {
+      "command": "python3 -B -m unittest test_modifier_cache test_method_contracts test_cumulative_player test_admission_inventory test_layout_controls test_layout_player test_role_package test_role_replay test_dispatch_matrix test_dispatch_generic test_dispatch_delegate test_dispatch_stack test_retained_handles test_reconcile_graph test_focused_player test_publication_boundary test_supervised_build test_bee_events test_release_trial test_resource_signing test_build_capture test_modifier_limits test_modifier_sources test_modifier_space test_modifier_ordinary test_modifier_validation ",
+      "endUTC": "Sun Dec 13 02:42:13 UTC 2026",
+      "exit": 0,
+      "passed": 235,
+      "startUTC": "Sun Dec 13 02:42:00 UTC 2026",
+      "stderrSha256": "7306209bd6a65dad0eb0de4fafb2d8f08196d1964fe8250e93b7f18b1d3bbe9c",
+      "stdoutSha256": "66b97aad525502bddd225df5465ee4649de0a4bd3b70125a9a9ec58d865c5561"
+    },
+    "observer": {
+      "command": "python3 -B -m unittest test_release_player ",
+      "endUTC": "Sun Dec 13 02:42:26 UTC 2026",
+      "exit": 0,
+      "passed": 14,
+      "startUTC": "Sun Dec 13 02:42:26 UTC 2026",
+      "stderrSha256": "f184ecc132481b5ea5925c9bc973e458d9c286ee0a6eb23fc123963b74d41d0d",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "off-preflight": {
+      "command": "python3 -B modifier_validation.py preflight --profile off --workspace /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/fed83cd5-977f-4e29-a573-8a09215297f2/WORKSPACE.json --demo 524c45a0953b10940cb1f3fcba5bd12e0f29bd74 --trial /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/a36d479d-f7f2-426d-bc1e-7dde02c7f064 ",
+      "endUTC": "Sun Dec 13 02:42:46 UTC 2026",
+      "exit": 0,
+      "startUTC": "Sun Dec 13 02:42:42 UTC 2026",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "32407b1999514f70bb793ebe3127bf1c083b2fb7cb2e91632a2b59c4da946ddb"
+    },
+    "off-space": {
+      "command": "python3 -B modifier_space.py --phase off ",
+      "endUTC": "Sun Dec 13 02:42:48 UTC 2026",
+      "exit": 2,
+      "startUTC": "Sun Dec 13 02:42:47 UTC 2026",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "46816917267a749d9e11d919d6daaf240654413ec857fc41e5b292380726b6ca"
+    },
+    "on-preflight": {
+      "command": "python3 -B modifier_validation.py preflight --profile on --workspace /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/fed83cd5-977f-4e29-a573-8a09215297f2/WORKSPACE.json --demo 524c45a0953b10940cb1f3fcba5bd12e0f29bd74 --trial /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/602a1a4d-f469-4511-bc0b-ba9ccff21cb9 ",
+      "endUTC": "Sun Dec 13 02:42:00 UTC 2026",
+      "exit": 0,
+      "startUTC": "Sun Dec 13 02:41:56 UTC 2026",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "32407b1999514f70bb793ebe3127bf1c083b2fb7cb2e91632a2b59c4da946ddb"
+    },
+    "optimized": {
+      "command": "python3 -B -O -m unittest test_modifier_cache test_method_contracts test_cumulative_player test_admission_inventory test_layout_controls test_layout_player test_role_package test_role_replay test_dispatch_matrix test_dispatch_generic test_dispatch_delegate test_dispatch_stack test_retained_handles test_reconcile_graph test_focused_player test_publication_boundary test_supervised_build test_bee_events test_release_trial test_resource_signing test_build_capture test_modifier_limits test_modifier_sources test_modifier_space test_modifier_ordinary test_modifier_validation ",
+      "endUTC": "Sun Dec 13 02:42:25 UTC 2026",
+      "exit": 0,
+      "passed": 235,
+      "startUTC": "Sun Dec 13 02:42:13 UTC 2026",
+      "stderrSha256": "91a64bef1da7c372339ba887e7253972c78d039594798decc177d8d98213bc62",
+      "stdoutSha256": "66b97aad525502bddd225df5465ee4649de0a4bd3b70125a9a9ec58d865c5561"
+    },
+    "policy": {
+      "command": "python3 -B -m unittest test_space_policy ",
+      "endUTC": "Sun Dec 13 02:42:26 UTC 2026",
+      "exit": 0,
+      "passed": 4,
+      "startUTC": "Sun Dec 13 02:42:25 UTC 2026",
+      "stderrSha256": "cd65071a14f17114a7e9ed200279523c7be74892e26745512c34a7b5cd4b37bb",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "policy-generation": {
+      "command": "python3 -B ../Maintenance/space_policy.py plan /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs --peak-mib 24576 --growth-mib 6144 ",
+      "endUTC": "Sun Dec 13 02:42:48 UTC 2026",
+      "exit": 1,
+      "startUTC": "Sun Dec 13 02:42:48 UTC 2026",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "f9844be5fd804c9ebed1c39fcdf61a940cf50094b893722a1506b5da1785ec10"
+    },
+    "review_sizes": {
+      "command": "du -Psk /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/2953990d-b4b8-49f8-9ed9-5994d5bab95e/Library /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/3b0fbf9c-6813-487b-ab49-f786842f4ac1/Library /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/4980d331-d06d-4442-b223-1025d619490a/Library /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/775fdf14-4284-4d9f-bbdf-05948261f50d/Library /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/794f1eea-980b-4a6c-a47b-b1056030cbe1/Library /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/7c4a1829-03e2-4008-bb91-5dcedeb0cb9f/Library /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/85b34d9a-9fe7-4615-8ba2-3ecbe364456d/Library /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/c0c5a198-c2ca-44ce-a7c7-32f59722eb50/Library /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/c5ddcd6d-de71-40e5-8fe9-c40d4f295527/Library /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/d5065aba-858a-4806-ac62-fb619f9ef43f/Library /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/da2848f1-d730-46f1-83a7-ef02ad1163ad/projects/resource-complete/Library /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/da2848f1-d730-46f1-83a7-ef02ad1163ad/projects/resource-complete/_temp /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/da2848f1-d730-46f1-83a7-ef02ad1163ad/projects/resource-complete/Builds /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/da2848f1-d730-46f1-83a7-ef02ad1163ad/projects/resource-complete/HybridCLRData ",
+      "endUTC": "Sun Dec 13 02:43:37 UTC 2026",
+      "exit": 0,
+      "startUTC": "Sun Dec 13 02:43:37 UTC 2026",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "952cacfb5c4f610d4017170605b1b78990076d96d5765813278f9ddf93f5ed37"
+    },
+    "small": {
+      "command": "python3 -B ../Maintenance/space_policy.py plan /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs --peak-mib 1024 --growth-mib 512 ",
+      "endUTC": "Sun Dec 13 02:41:34 UTC 2026",
+      "exit": 0,
+      "startUTC": "Sun Dec 13 02:41:34 UTC 2026",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "c5a9eaef3f043d088eda69a6859d62231ccc3db102763c730fc85775eb9489dc"
+    },
+    "table_counts": {
+      "command": "python3 -B -c $'from test_modifier_cache import ExecutionMetadata,fixture\\nfor side in (\"baseline\",\"target\"):\\n t=ExecutionMetadata(fixture(\"M07\",side)[\"data\"]).tables\\n row=t.row(6,2)\\n print(side,t.string(row[3]),t.blob(row[4]).hex(),\"ParamList\",row[5],\"ParamRows\",t.counts[8])\\n for i in range(1,t.counts[1]+1):\\n  a=t.row(1,i); print(\"TypeRef\",i,t.string(a[2]),t.string(a[1]))' ",
+      "endUTC": "Sun Dec 13 02:43:06 UTC 2026",
+      "exit": 0,
+      "startUTC": "Sun Dec 13 02:43:06 UTC 2026",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "63aaefc6be3bb872ab15b8263deedfed6a6cd5311ddf066be775e97a224fa38f"
+    },
+    "tool_identity": {
+      "command": "shasum -a 256 /usr/bin/codesign /usr/sbin/lsof /usr/bin/clang++ /Library/Developer/CommandLineTools/usr/bin/clang++ /Library/Developer/CommandLineTools/usr/bin/ld ",
+      "endUTC": "Sun Dec 13 02:43:38 UTC 2026",
+      "exit": 0,
+      "startUTC": "Sun Dec 13 02:43:37 UTC 2026",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSha256": "eb45a1837c14aa39757a08e106564090bfbbc635df1c63275af095d4074214f4"
+    }
+  },
+  "eligibleBytes": 0,
+  "originalG": "Passed",
+  "originalM07": "ReturnRequired",
+  "profiles": {
+    "off": {
+      "admission": "Blocked",
+      "binding": null,
+      "generation": "NotRun",
+      "inspection": "NotRun",
+      "matrices": {
+        "disabled": {
+          "capture": "NotRun",
+          "launched": 0,
+          "matrix": null,
+          "planned": 3,
+          "replays": [
+            "NotRun",
+            "NotRun"
+          ]
+        }
+      },
+      "package": null,
+      "preflight": "Passed",
+      "supervisedBuild": "NotRun",
+      "trial": null
+    },
+    "on": {
+      "admission": "Blocked",
+      "binding": null,
+      "generation": "NotRun",
+      "inspection": "NotRun",
+      "matrices": {
+        "loads": {
+          "capture": "NotRun",
+          "launched": 0,
+          "matrix": null,
+          "planned": 2,
+          "replays": [
+            "NotRun",
+            "NotRun"
+          ]
+        },
+        "methods": {
+          "capture": "NotRun",
+          "launched": 0,
+          "matrix": null,
+          "planned": 20,
+          "replays": [
+            "NotRun",
+            "NotRun"
+          ]
+        }
+      },
+      "package": null,
+      "preflight": "Passed",
+      "supervisedBuild": "NotRun",
+      "trial": null
+    }
+  },
+  "reason": "Free space and allocated pool limits",
+  "records": {
+    "ROOTS.md": "acc82f28070505407670114e60493583cbd811379b26286436e7385c2642e493",
+    "capacity.json": "6a2a854703a268c03984cfc50de605b31d7439789b86980c422bb864b0ddbbc1",
+    "initial.json": "cc4c9e223a7b824f6ea0db02c09700b775cd9d0f71a719917e624987bd2b6ee7",
+    "off-preflight.json": "32407b1999514f70bb793ebe3127bf1c083b2fb7cb2e91632a2b59c4da946ddb",
+    "on-preflight.json": "32407b1999514f70bb793ebe3127bf1c083b2fb7cb2e91632a2b59c4da946ddb"
+  },
+  "repositories": {
+    "hybridclr": {
+      "branch": "codex/assembly-shadow-mainline",
+      "path": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr",
+      "sha": "9f1ad6f1bffea17a3afe6df87ac531261b0dac08"
+    },
+    "hybridclr_demo": {
+      "branch": "codex/assembly-shadow-mainline",
+      "path": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo",
+      "sha": "524c45a0953b10940cb1f3fcba5bd12e0f29bd74"
+    },
+    "hybridclr_unity": {
+      "branch": "codex/assembly-shadow-mainline",
+      "path": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity",
+      "sha": "948c0e3b4f8891481301770115e8ba4945eea6de"
+    },
+    "il2cpp_plus": {
+      "branch": "codex/assembly-shadow-mainline",
+      "path": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus",
+      "sha": "e8cf62aab9ccac7f65783c2a89cd40e0efd4cc44"
+    }
+  },
+  "result": "Blocked",
+  "retainedAuditBytes": 237568,
+  "runtimeAcceptance": false,
+  "runtimeCoverage": "NoCoverage",
+  "sourceControl": "Passed",
+  "task": "R03-M07-MODIFIER-LV01",
+  "workspaceSha256": "b0b193b66b5f99543f26fb1ee01c918b08a6e40e1aef3c48f34eeed02ed1abf8"
+}

@@ -1,3 +1,47 @@
+# R03-M07-MODIFIER-LV01 · 12 December 2026
+
+**Blocked by storage.** Both source preflights and all requested host suites passed. Neither corrected generation was admitted. No Editor, inspection, supervised compilation, signing or Player launch occurred. The 20 methods, two ON loads and three OFF controls including O01 and both replays per matrix are **NotRun**. No new trial, binding, package or matrix identity exists. The prior M07 ReturnRequired and independent G pass stand.
+
+[Status, commands, times and digests](../History/M07R/R03/modifier-3c2889b62a90/RESULT.json) · [Initial sample](../History/M07R/R03/modifier-3c2889b62a90/initial.json) · [Closeout](../History/M07R/R03/modifier-3c2889b62a90/capacity.json) · [All roots](../History/M07R/R03/modifier-3c2889b62a90/ROOTS.md) · [PI disposition requested](RETURN_TO_WEB.md)
+
+## Source and host checks
+
+Used the existing clean full-history night-outlook siblings at /Users/ah/GitHub/hybridclr/assembly_shadow_h1r on codex/assembly-shadow-mainline. Verified remote URLs and tips, fetched under exclusive lock and fast-forwarded demo and HybridCLR. Demo H has sole parent 3c2889b62a909a515ecdda8042d9dd4a8d4e8d6b with tree f00cc5633df72157153b56f682d07a1dcdd6b3c9 and sole parent e283f168354ad92ae4ffed651f02df3ec7a22fbb. H changes only the four handoff and plan files. N tree f8e8b4d49e18e67766b583bee6339e2c157d13eb and all three N source hashes matched the PI table. The sibling UPM binding stayed unchanged.
+
+| Repository | Checked SHA |
+|---|---|
+| hybridclr_unity | 948c0e3b4f8891481301770115e8ba4945eea6de |
+| il2cpp_plus | e8cf62aab9ccac7f65783c2a89cd40e0efd4cc44 |
+| hybridclr | 9f1ad6f1bffea17a3afe6df87ac531261b0dac08 |
+| hybridclr_demo | 524c45a0953b10940cb1f3fcba5bd12e0f29bd74 |
+
+macOS 26.5.2 (25F84) arm64. Python 3.14.6 at /Library/Frameworks/Python.framework/Versions/3.14/bin/python3. Unity 2022.3.62f2 (7670c08855a9) with MacOS/Unity and il2cpp/build/deploy/il2cpp under /Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents. Host tests selected /usr/bin/clang++ (CXX unset), Apple clang 21.0.0 (2100.1.1.101), C++11 -O2. Verified /Library/Developer/CommandLineTools/usr/bin/clang++, ld-1267 and SDKs/MacOSX.sdk 26.5 under the same CLT installation. Recorded /usr/bin/codesign and /usr/sbin/lsof 4.91 identities.
+
+- [ON](../History/M07R/R03/modifier-3c2889b62a90/on-preflight.json) and [OFF](../History/M07R/R03/modifier-3c2889b62a90/off-preflight.json) read-only checks exited 0. Verified S ancestry fc55d8b8ce1738fda465c06cd97dc2a8f95ce34b, original 15 DLLs, inventory and retained library list. Admission digest matched for 35 cases and 70 DLLs. One of 17 selected source blobs differed as expected, il2cpp_plus/libil2cpp/vm/AssemblyShadow.cpp. Archived dnlib identity remains unavailable.
+- Normal and optimized Python each passed 235/235, including two modifier-cache and six limit tests. Policy passed 4/4 and Mac observers 14/14 including the legacy fixture and open-handle check. The actual M07 Keep signatures were 20010808 and 2001081f0908. TypeRef 2 on the target is System.Runtime.CompilerServices.IsVolatile. An auxiliary row lookup raised a bounds error because ParamList 1 is an end marker. The table counts confirmed zero Param rows in both inputs.
+- The enabled host decoder and caches kept plain count 0 and modified count 1 with two entries. The modified key was refused locally. Enabled count 31 survived. Required and optional prefix 32 failed before token consumption through ordinary BadImage and staged StagedMetadataFailure adapters. OFF retained historical reuse and wrap. The 4,095/4,096/4,097 boundaries, floor, sparse allocation, denied growth and abort accounting passed.
+- These host adapters use standard containers and VM stand-ins. No installed-container, real VM TypeRef resolution, nonempty Param, installed lock, production error translation, Player capacity or native method-count observation is credited. Nested generic interning remains a separate open issue.
+
+## Locked capacity
+
+The volume totals 494,384,795,648 bytes. Initial free space was 78,036,992,000 bytes and closeout free space was 78,039,003,136 bytes. The lowest sampled free reading including admission was 78,036,992,000 bytes. Generation requires 79,456,894,976 free bytes for 24 GiB additional peak with 50 GiB remaining. Whole-pool allocation went from 16,200,904,704 to a sampled peak and final 16,201,142,272 bytes under the 17,179,869,184-byte cap. Remaining pool headroom was 978,726,912 bytes. Deficits below use the final whole-pool sample and no cleanup credit.
+
+| Plan | Peak MiB | Growth MiB | Free deficit bytes | Pool deficit bytes |
+|---|---:|---:|---:|---:|
+| Generation alone | 24,576 | 6,144 | 1,417,891,840 | 5,463,724,032 |
+| ON through M | 24,576 | 7,680 | 1,417,891,840 | 7,074,336,768 |
+| Full ON | 24,576 | 8,192 | 1,417,891,840 | 7,611,207,680 |
+| Separate OFF | 24,576 | 8,704 | 1,417,891,840 | 8,148,078,592 |
+| ON build alone | 6,144 | 1,024 | 0 | 95,014,912 |
+| OFF build alone | 6,144 | 2,048 | 0 | 1,168,756,736 |
+| Single matrix alone | 1,024 | 512 | 0 | 0 |
+
+Both resource checks must pass. The standalone Player allowance supplies no corrected package. The plans are independent. Combined ON and OFF growth would exceed the cap even with an empty pool. Only the new audit fed83cd5-977f-4e29-a573-8a09215297f2 under /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs was added (237,568 allocated bytes). WORKSPACE.json SHA-256 b0b193b66b5f99543f26fb1ee01c918b08a6e40e1aef3c48f34eeed02ed1abf8. The audit preserves the prior checks, stdout, stderr, timing and monitor samples. The final read-only measurement is published separately to avoid changing its own pool measurement. No old root changed allocation, no verified disposable task scratch remained and no build rotation was due. Retain the audit for PI reconciliation. Apply the 14-day or three-batch ordinary log limit, whichever comes first, preserving open evidence.
+
+No gate change. Both High findings, independent review and H2 remain open. Build and runtime acceptance remain false. M08A stays closed, X02 deferred and D5B/P01 excluded.
+
+---
+
 # R03 native method contracts and cumulative targets · 12 December 2026
 
 **M ReturnRequired · G passed independently.** M07 lost its required modifier. All 20 M Players exited 0, but capture and both complete replays exited 2 for the [specific counterexample](RETURN_TO_WEB.md). [Method matrix](../History/M07R/R03/contracts-17ae69d6c450/method-matrix.json) · [Indexed replay](../History/M07R/R03/contracts-17ae69d6c450/methods.json) · [Cumulative matrix](../History/M07R/R03/contracts-17ae69d6c450/cumulative-matrix.json). No omitted cases or retries.
