@@ -1,0 +1,509 @@
+{
+  "buildAccepted": false,
+  "continuousMappingProven": false,
+  "dagSha256": "94ba01876f56488523ecf9c376794725b0aa8545ae635384cc1a648053fd548e",
+  "historicalCompilerReadsProven": false,
+  "journal": "ed8c7c30589750ab5bea2524956ff903e76a1a336ca2df02bbfbce6e3011074b",
+  "kind": "R03IndexedProfileReplayV1",
+  "profiles": {
+    "candidate-boundary": {
+      "compilation": {
+        "compilers": 285,
+        "derived": {
+          "276": "8c9b90841be82c3b8271340aa02a899c82a64ebe2f29f0d064515adada0cc1b9",
+          "279": "a35cc83f847957fa176befec9c4f7cf19b57dd714c9e5930dd292fc9d03aacd7"
+        },
+        "originalInputs": 2464,
+        "sharedInputsSha256": "b0fe11ad56635d33bbcc38a23904699b69d16bcb6896ed1f8abaa7448acf476f"
+      },
+      "counts": {
+        "compile": 283,
+        "link": 1,
+        "pch": 2,
+        "sign": 3
+      },
+      "observations": [
+        {
+          "birth": [
+            1797114815,
+            69678
+          ],
+          "case": "B00-positive",
+          "exitSha256": "98f423f535dddceecb750051ca1f365a6a9ffe1050edf7089e4d4501751af5b4",
+          "imagesSha256": "8d271e240a8a36be36d35c4e2b356f7b2e364fa92dd229d62db87ce7e9270a04",
+          "pid": 44648,
+          "rawSha256": "70f83a6238fe40c6158131a3dfd234ccb5a22ff2a60597df57a55d9fc18e28c3",
+          "runId": "a3eb6acf88dd40f491d4d3c5997a0421",
+          "semantic": {
+            "classInventory": {
+              "distinctProjections": 1029,
+              "projectionSha256": "dcfe9dd3a963d2de4e1be0f494b3e3a14b0b9d96fab3245179c78ac6fa4c497f",
+              "rows": 3367,
+              "wholeVmCensus": false
+            },
+            "cut": 0,
+            "disposition": "ActiveShadow",
+            "first": null,
+            "state": 6
+          }
+        },
+        {
+          "birth": [
+            1797114817,
+            989289
+          ],
+          "case": "B04-interrupt",
+          "exitSha256": "4250c281213eedd06af8b12c9ff4d89578fe70e9576022e7f818ec7c7c2f6ae4",
+          "imagesSha256": "8d271e240a8a36be36d35c4e2b356f7b2e364fa92dd229d62db87ce7e9270a04",
+          "pid": 44738,
+          "rawSha256": "8e4de6920bfb60465c7aec05e5c9c44096161d5dd80dcce4ad73821e23e41e46",
+          "runId": "24db4715c7a045d6ba127e8844f4d1cb",
+          "semantic": {
+            "classInventory": {
+              "distinctProjections": 1029,
+              "projectionSha256": "dcfe9dd3a963d2de4e1be0f494b3e3a14b0b9d96fab3245179c78ac6fa4c497f",
+              "rows": 3367,
+              "wholeVmCensus": false
+            },
+            "cut": 4,
+            "disposition": "RestartRequired",
+            "first": {
+              "code": 20,
+              "origin": 5,
+              "reason": "Unexpected native publication exit before UsageLock release; restart required."
+            },
+            "state": 8
+          }
+        },
+        {
+          "birth": [
+            1797114819,
+            815135
+          ],
+          "case": "B05-interrupt",
+          "exitSha256": "806d5c06e1441c8d0b329839e2d6f95ebb13e900a669c5fca07f806232143094",
+          "imagesSha256": "8d271e240a8a36be36d35c4e2b356f7b2e364fa92dd229d62db87ce7e9270a04",
+          "pid": 44751,
+          "rawSha256": "5429691e1ff9732d1a5c7ed2cbb2e94323791f58e3af9397dbfd3d8931624f65",
+          "runId": "b9b0e69cd2d24d61b31151d8ca784fb6",
+          "semantic": {
+            "classInventory": {
+              "distinctProjections": 1029,
+              "projectionSha256": "dcfe9dd3a963d2de4e1be0f494b3e3a14b0b9d96fab3245179c78ac6fa4c497f",
+              "rows": 3367,
+              "wholeVmCensus": false
+            },
+            "cut": 5,
+            "disposition": "RestartRequired",
+            "first": {
+              "code": 20,
+              "origin": 5,
+              "reason": "Unexpected post-active publication exit; restart required."
+            },
+            "state": 9
+          }
+        }
+      ],
+      "package": {
+        "appFiles": 22,
+        "libraries": 47,
+        "mappedMembers": 4,
+        "objects": 283,
+        "packageSha256": "e00b55daaf7b7eabb8b6498104709f13018ddcd0b74459d63616d48ea44e9de5",
+        "retained": [
+          "Contents/Resources/DefaultPreferences.plist"
+        ],
+        "tracedMembers": 288,
+        "unsignedSha256": "014e65cdf686ee3fd801b5233987bcb4102d75f4d3f742a1fb25f00085849361"
+      },
+      "pins": {
+        "build": "ff028d2e-cfc0-462b-b4a5-fa0438e206b0",
+        "index": "53b584d45ffe7162b031dd693f7510e661283d2b4db816feced90247f2e9c5a9",
+        "matrix": "792487897f434d39938d3ac0150684b78eff5d537e40e1c782ac83089c99a1e0",
+        "package": "e00b55daaf7b7eabb8b6498104709f13018ddcd0b74459d63616d48ea44e9de5",
+        "pids": [
+          44648,
+          44738,
+          44751
+        ],
+        "run": "a1d1708a-2ee1-4151-a50e-04c6a82d9fe3",
+        "supervised": "28e267988f0d7053f8570fbc90d375dc708647e05d9946fae6b8929b2a555e1b"
+      },
+      "signedSha256": {
+        "Contents/Frameworks/GameAssembly.dylib": "6788f863e79541e5a068e4f229fd9d3f4aa6632df4be13344376a10881fcc93a",
+        "Contents/Frameworks/UnityPlayer.dylib": "417339d1c2d2b7bff00e30ac0f7cf0f25ed8918e1511c2340ca756090bb92c5f",
+        "Contents/MacOS/R03Isolated": "31ebb300764bc28baad30fbf79df8ac62e0e46e6d88827131e8975c262c8e8ec"
+      }
+    },
+    "candidate-dispatch": {
+      "compilation": {
+        "compilers": 285,
+        "derived": {
+          "279": "3b73b253e83ffa4af9731fa4f7fd21513727f89cb4c86a80c8e32b7068222428"
+        },
+        "originalInputs": 2464,
+        "sharedInputsSha256": "b0fe11ad56635d33bbcc38a23904699b69d16bcb6896ed1f8abaa7448acf476f"
+      },
+      "counts": {
+        "compile": 283,
+        "link": 1,
+        "pch": 2,
+        "sign": 3
+      },
+      "observations": [
+        {
+          "birth": [
+            1797116475,
+            726916
+          ],
+          "case": "J00-list-interface",
+          "exitSha256": "2d16fc8ed6859fd142c1a2be98b414a4a06f19d31d061c5588489c23d1469e58",
+          "imagesSha256": "bfc9afc6b01908fdb218b26f3b60c29fddfa8f1df458b3293053a3dc19cebaa1",
+          "pid": 46424,
+          "rawSha256": "7b6028ef9800baa2e8f631b6ad2925ae9fa3a44d2205e085c913397fdc974901",
+          "runId": "58fc796fd1d043bda892a53adc4fef34",
+          "semantic": {
+            "activeEffects": 1,
+            "detail": {
+              "addSlot": 11,
+              "getSlot": 4,
+              "operation": "List<Node>",
+              "result": 42
+            },
+            "disposition": "ActiveShadow",
+            "mode": 0,
+            "state": 6
+          }
+        },
+        {
+          "birth": [
+            1797116478,
+            648763
+          ],
+          "case": "J01-generic-method",
+          "exitSha256": "fb31b5ac7de9386696fc73f813eec060da6fb74cc45ddc7cec8950696f61bb9d",
+          "imagesSha256": "bfc9afc6b01908fdb218b26f3b60c29fddfa8f1df458b3293053a3dc19cebaa1",
+          "pid": 46518,
+          "rawSha256": "9128b93bee58a216874cc7e41d951ece268213b157d42a26a2ea1ba6b19d5834",
+          "runId": "d8d8691adc784a1f83be7255790569f3",
+          "semantic": {
+            "activeEffects": 0,
+            "detail": {
+              "length": 0,
+              "operation": "Array.Empty<Node>"
+            },
+            "disposition": "ActiveShadow",
+            "mode": 1,
+            "state": 6
+          }
+        },
+        {
+          "birth": [
+            1797116480,
+            486612
+          ],
+          "case": "J02-delegate",
+          "exitSha256": "ea8a4e09b7c9bbdf13d9968f4d6b70c7f8f20eff421e64fd2590d538a2fcdeef",
+          "imagesSha256": "bfc9afc6b01908fdb218b26f3b60c29fddfa8f1df458b3293053a3dc19cebaa1",
+          "pid": 46531,
+          "rawSha256": "183594be70a95f1a184a8b5221edf5ae2868f611163ff4536b6342dfbdd68826",
+          "runId": "b5b65fb1cf3e4353a53b2cbfd3119f49",
+          "semantic": {
+            "activeEffects": 1,
+            "detail": {
+              "bound": "active",
+              "commitCode": -1,
+              "disposition": "RestartRequired",
+              "first": {
+                "code": 15,
+                "origin": 3,
+                "reason": "ShadowBaselineUse Assembly=Methods Type=type(7:methods/3:R03/4:Node@0) Kind=VTable Site=Object::GetVirtualMethod.owner"
+              },
+              "result": 42
+            },
+            "disposition": "RestartRequired",
+            "mode": 2,
+            "state": 9
+          }
+        },
+        {
+          "birth": [
+            1797116482,
+            432024
+          ],
+          "case": "J03-active-stack",
+          "exitSha256": "a1dec452dd92a619ab9d6a2741d79dd67f3638126556def66321c13e32f90698",
+          "imagesSha256": "bfc9afc6b01908fdb218b26f3b60c29fddfa8f1df458b3293053a3dc19cebaa1",
+          "pid": 46549,
+          "rawSha256": "e8d8cbb9e5a3ac3b3e82845ed931b32c4ddf2249bb6190deed61a1087302b2c4",
+          "runId": "17724cf26c2b4884bb10e51835a8c2ed",
+          "semantic": {
+            "activeEffects": 1,
+            "detail": {
+              "activeIndex": 0,
+              "depth": 2,
+              "exception": "System.DivideByZeroException",
+              "representation": "StackFrame"
+            },
+            "disposition": "ActiveShadow",
+            "mode": 3,
+            "state": 6
+          }
+        },
+        {
+          "birth": [
+            1797116484,
+            265560
+          ],
+          "case": "J04-remapped-stack",
+          "exitSha256": "64dde2fcf145bd6fc56bf46086fd78d7da95197a69aad790504afa9dcd0c95bf",
+          "imagesSha256": "bfc9afc6b01908fdb218b26f3b60c29fddfa8f1df458b3293053a3dc19cebaa1",
+          "pid": 46562,
+          "rawSha256": "be6d1aa91d16baab66c87190d2a7db5dd76c39f426601b155249c5413a257b80",
+          "runId": "2b4f24c4e09749d59061cd18fb176b91",
+          "semantic": {
+            "activeEffects": 1,
+            "detail": {
+              "activeIndex": 0,
+              "depth": 2,
+              "exception": "System.DivideByZeroException",
+              "representation": "StackFrame"
+            },
+            "disposition": "ActiveShadow",
+            "mode": 4,
+            "state": 6
+          }
+        },
+        {
+          "birth": [
+            1797116486,
+            95265
+          ],
+          "case": "J05-held-baseline",
+          "exitSha256": "ef7f416245b3c4acf6b617373b6de976f96394c74b43dba9dacf16389a832afb",
+          "imagesSha256": "bfc9afc6b01908fdb218b26f3b60c29fddfa8f1df458b3293053a3dc19cebaa1",
+          "pid": 46575,
+          "rawSha256": "04917fe4b041a352deb4e9ac7d01060420244a606e27bc5e1856e9f9d476aa95",
+          "runId": "6284731bce904051a70d336588e67557",
+          "semantic": {
+            "activeEffects": null,
+            "detail": {
+              "baselineAfter": 0,
+              "baselineBefore": 0,
+              "bound": "baseline",
+              "commitCode": 15,
+              "disposition": "AbortRequired",
+              "first": null,
+              "result": -1
+            },
+            "disposition": "AbortRequired",
+            "mode": 5,
+            "state": 4
+          }
+        }
+      ],
+      "package": {
+        "appFiles": 22,
+        "libraries": 47,
+        "mappedMembers": 4,
+        "objects": 283,
+        "packageSha256": "1287c4699941983a90ba5583c9c47f7ff83939fb2b5f5adca2acb19ee0a45825",
+        "retained": [
+          "Contents/Resources/DefaultPreferences.plist"
+        ],
+        "tracedMembers": 288,
+        "unsignedSha256": "5995d405adfe7addd844dbe117c56f535af0c93a1c41aa3f94e725e805f9ea53"
+      },
+      "pins": {
+        "build": "3a3e5ede-cb57-45ae-bcae-9f67362b2a38",
+        "index": "f2f5cbe537f02e9eb4b5afed11b8d4f55d01201c13ba006b51b5c16b28b4798e",
+        "matrix": "0739db0fd7952ce23fdb5c75ad646967fd145116a4e5111b8175dbb86e3d5b59",
+        "package": "1287c4699941983a90ba5583c9c47f7ff83939fb2b5f5adca2acb19ee0a45825",
+        "pids": [
+          46424,
+          46518,
+          46531,
+          46549,
+          46562,
+          46575
+        ],
+        "run": "1b7dab1e-4f2d-40cf-a6f7-dc0a53fd87a4",
+        "supervised": "03f1257808e00b17e0ff729162226237e98d8f4ce0ebef47320a67be36b93028"
+      },
+      "signedSha256": {
+        "Contents/Frameworks/GameAssembly.dylib": "f28d745bcdd88179a1f7893370c1d38c6793bbef2217ef7e63390f9bb558cdb6",
+        "Contents/Frameworks/UnityPlayer.dylib": "417339d1c2d2b7bff00e30ac0f7cf0f25ed8918e1511c2340ca756090bb92c5f",
+        "Contents/MacOS/R03Isolated": "ec4a751d5ab1e18091addf5414d6d65c38f0ab0101d4ed8eae0da0d9cd0a0e7e"
+      }
+    },
+    "candidate-handles": {
+      "compilation": {
+        "compilers": 285,
+        "derived": {
+          "279": "6c21dbdb8bf8f4fff28cca2da81474e5b328f1e79c5ee93dddde3191fbac2b51"
+        },
+        "originalInputs": 2464,
+        "sharedInputsSha256": "b0fe11ad56635d33bbcc38a23904699b69d16bcb6896ed1f8abaa7448acf476f"
+      },
+      "counts": {
+        "compile": 283,
+        "link": 1,
+        "pch": 2,
+        "sign": 3
+      },
+      "observations": [
+        {
+          "birth": [
+            1797114667,
+            326395
+          ],
+          "case": "H00-active",
+          "exitSha256": "39f6712fb0f0f4d1221ff7227474e9e23605182766df2ce5737fd8ee47701c5e",
+          "imagesSha256": "7f74eac60d6963515ff00e1de68f5b32c0fac03f4807de1c63b7b629ad3c7c80",
+          "pid": 43706,
+          "rawSha256": "a442298e8c69c457e09c4b5e8c76f30f6ca1c7ed51023cde292f00e8cd56c62c",
+          "runId": "6144248f8116448fa0c2f8b9fdafe4d4",
+          "semantic": {
+            "disposition": "ActiveShadow",
+            "first": null,
+            "increments": 1,
+            "mode": 0,
+            "state": 6
+          }
+        },
+        {
+          "birth": [
+            1797114670,
+            221545
+          ],
+          "case": "H01-reflection",
+          "exitSha256": "3cadfec614779e534ffeafdeedddf401893f8738e82f8b82f4455de126a7b544",
+          "imagesSha256": "7f74eac60d6963515ff00e1de68f5b32c0fac03f4807de1c63b7b629ad3c7c80",
+          "pid": 43802,
+          "rawSha256": "cf72c66015f40b0441114d6b1a340bf3afa93829255083cde7d45de31a64a0fb",
+          "runId": "18cde293c638441a85a4e783f7e67d04",
+          "semantic": {
+            "disposition": "ActiveShadow",
+            "first": null,
+            "increments": 2,
+            "mode": 1,
+            "state": 6
+          }
+        },
+        {
+          "birth": [
+            1797114672,
+            34756
+          ],
+          "case": "H02-remapped-virtual",
+          "exitSha256": "ce36b4c5bbaf485a86191db4d6920bfc57bb581fcaa74dc5f6532a6053cc0cca",
+          "imagesSha256": "7f74eac60d6963515ff00e1de68f5b32c0fac03f4807de1c63b7b629ad3c7c80",
+          "pid": 43818,
+          "rawSha256": "837235dd1b126a72f4ced282fca7471fd1d3629e28042822fcedaaae32d1ec18",
+          "runId": "7bca0293615545ed9b8f49140f394164",
+          "semantic": {
+            "disposition": "ActiveShadow",
+            "first": null,
+            "increments": 1,
+            "mode": 2,
+            "state": 6
+          }
+        },
+        {
+          "birth": [
+            1797114673,
+            837614
+          ],
+          "case": "H03-old-virtual",
+          "exitSha256": "04d725b2b9db6d794ebe351d620a19997ccc6ab2b02b2528bec1a62ee409eecb",
+          "imagesSha256": "7f74eac60d6963515ff00e1de68f5b32c0fac03f4807de1c63b7b629ad3c7c80",
+          "pid": 43831,
+          "rawSha256": "4263fa13186395693e51e16f767a9b4ab54c7b0bf61bea1ea042b0dab9aad4e1",
+          "runId": "1200df07c781425abd32a9f52d2d115d",
+          "semantic": {
+            "disposition": "RestartRequired",
+            "first": {
+              "code": 15,
+              "origin": 3,
+              "reason": "ShadowBaselineUse Assembly=Methods Type=type(7:methods/3:R03/4:Node@0) Kind=VTable Site=Object::GetVirtualMethod.owner"
+            },
+            "increments": 1,
+            "mode": 3,
+            "state": 9
+          }
+        },
+        {
+          "birth": [
+            1797114675,
+            643682
+          ],
+          "case": "H04-old-direct",
+          "exitSha256": "3d57af302b2d250314bf7848eb246249235012f9e54f0ed5c08e195fdf80f964",
+          "imagesSha256": "7f74eac60d6963515ff00e1de68f5b32c0fac03f4807de1c63b7b629ad3c7c80",
+          "pid": 43856,
+          "rawSha256": "cc9b5740dbdca8e5cf3b31621eac7b97c0e6aa055c1e46ce7f74dd66a3590c42",
+          "runId": "400db7ae4c97430e86edf6865b7a001b",
+          "semantic": {
+            "disposition": "RestartRequired",
+            "first": {
+              "code": 21,
+              "origin": 1,
+              "reason": "ShadowBaselineMethodExecution Assembly=Methods Type=R03.Node Method=Keep Site=Runtime::InvokeWithThrow"
+            },
+            "increments": 1,
+            "mode": 4,
+            "state": 9
+          }
+        }
+      ],
+      "package": {
+        "appFiles": 22,
+        "libraries": 47,
+        "mappedMembers": 4,
+        "objects": 283,
+        "packageSha256": "773ffe8ef15356e9648e1ca5d1eab6cd20369b7efa27f71242d3fa56d446ebf5",
+        "retained": [
+          "Contents/Resources/DefaultPreferences.plist"
+        ],
+        "tracedMembers": 288,
+        "unsignedSha256": "c098055e2d1148c8dc16d2c5934e994f823971a0d5c9dd482319783bf076814f"
+      },
+      "pins": {
+        "build": "8a05dfca-79a2-4385-8c04-ea3d625e3014",
+        "index": "2ed7d143e665fedb54f88706be40481b2fe32afdc2ebde8f4852e0c50dd61a71",
+        "matrix": "7d5760e65499dc661e09bd462df343fb447d33586c2ab0b36ac4dceb616c7a8c",
+        "package": "773ffe8ef15356e9648e1ca5d1eab6cd20369b7efa27f71242d3fa56d446ebf5",
+        "pids": [
+          43706,
+          43802,
+          43818,
+          43831,
+          43856
+        ],
+        "run": "9e9e3044-573c-4764-b132-45897896e0b2",
+        "supervised": "ebdfee8d1215c59c1f8b4e9a013436a18af9cf22d22a5221b59911ed5b10671b"
+      },
+      "signedSha256": {
+        "Contents/Frameworks/GameAssembly.dylib": "8460b23d8f91d205b97596c49f39cef1456f9b3d449299db5f027d33545530c2",
+        "Contents/Frameworks/UnityPlayer.dylib": "417339d1c2d2b7bff00e30ac0f7cf0f25ed8918e1511c2340ca756090bb92c5f",
+        "Contents/MacOS/R03Isolated": "6da524d76f7d17e6bb882810b352fe67d2963760c46c2f22a560ba2bce36e178"
+      }
+    }
+  },
+  "repositories": {
+    "hybridclr": "c3c232023724cbad565b85e9b2c3beea8ce2789a",
+    "hybridclr_demo": "2ed3e0416eed384ce9d3776fdf2f3bba6f6871be",
+    "hybridclr_unity": "948c0e3b4f8891481301770115e8ba4945eea6de",
+    "il2cpp_plus": "1268dd417ffe9090fcd9ea2d49542c97ed3cccb3"
+  },
+  "result": "Reconciled",
+  "runtimeAcceptance": false,
+  "totals": {
+    "mappings": 42,
+    "processes": 14,
+    "profiles": 3,
+    "supervisedActions": 867
+  },
+  "trial": "ed30ac5a-6da5-499e-85e6-33fa514735d2",
+  "trialSha256": "433f38638b4876751b0ba57a7ca86a1619bc4ca8b6fdb4ac5d2ab08c38dfe121"
+}

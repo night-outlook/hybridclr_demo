@@ -1,0 +1,261 @@
+{
+  "cases": [
+    {
+      "case": "K00-private-object",
+      "hashes": {
+        "Player.log": "239aead316c07a3636e4baea2364a3c037f510fa10c7b000704426cf22682c4d",
+        "exit.json": "d8435a6f127a31d635a01617427edadc0a542c8c211d16cb200a564449918a02",
+        "inputs.json": "bf2149f4219598849c46efe111cda0d23bee36af1298769e195680b60b643e46",
+        "launch.json": "671ad2d1976fee500d8469b39ca6e10f57aa7ef4f9937d2e4ed004a7cb861902",
+        "raw.json": "f3d74ef24f9ef947be236e4a8a10c9888cbb2de418ed5e4c358546513e1f9909",
+        "request.json": "9ea8ae5123dc3238fee65adaeab67e91549db594120b403ef81ad08c69420098",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "0dab381f23c1188c205e6f8554a36db3052f89d9617138eccaa73c9bf91518e6"
+      },
+      "nativeTail": "reject",
+      "pid": 47835,
+      "profile": "candidate-tailrelease",
+      "receipt": "7e3437d1287f79c78f21fdd088f0c3db04635fdd2390de0955c649725f8b62b1",
+      "result": "Observed",
+      "role": "candidate-release",
+      "runId": "1cac092713c44b77a7c433e22ba82fd0",
+      "runtimeAcceptance": false,
+      "semantic": {
+        "code": 16,
+        "layout": {
+          "capturedNode": true,
+          "detail": "R03Contract: NativeLayoutAdmissionV1: ShadowFieldLayoutMismatch type(11:r03contract/3:R03/4:Node@0) Site=NativeLayoutAdmissionV1:Validate",
+          "hostBaselineSha256": "421db2422501e9e8aeacdde141eb9d6918f3778f837c44fce1ecfeb1fbb25964",
+          "playerBaselineSha256": "7627f977735e56e029d1d823bea46d2362134bd9f01c3086cca9c1afd7c9096e",
+          "runtimeAcceptance": false,
+          "source": "L01-private-reference-append",
+          "targetMvid": "51fc6709-8c2f-44df-8f7a-f00e4bc4a093",
+          "targetSha256": "adcbe3097218db347b57bfcbef62669f43a9cdc256d34f456fea87c0444b6376"
+        },
+        "outcome": "admission-reject",
+        "rejectionObservation": {
+          "capacityControl": -2,
+          "captures": 4,
+          "failingRowIdentified": false,
+          "fullReadHashes": [
+            "03541d3d0ea6cb259c1536592c5013458436a6953da05f6fdd9bf2a201213b74",
+            "03541d3d0ea6cb259c1536592c5013458436a6953da05f6fdd9bf2a201213b74"
+          ],
+          "fullReads": 2,
+          "layoutIdentityPolicy": "R03OwnedLayoutIdentityV1",
+          "layoutRows": 2,
+          "policy": "R03RejectedProbeNonMutationV1",
+          "terminalFailureCode": 16,
+          "terminalUnchanged": true
+        },
+        "state": 8
+      }
+    },
+    {
+      "case": "K01-private-string",
+      "hashes": {
+        "Player.log": "182b03b60204591cbc6d6c28f74d2bac8cf229087633ae224f542564b5d84535",
+        "exit.json": "5b50b3bfb126e458436403f20275f5c9f1171a12688370266ee0e8549bd21502",
+        "inputs.json": "67c0479a69004a27794d4ea6680108c3994f56d8a6d188e84167ab326e9e52e9",
+        "launch.json": "d26c9d39fc6b04f2cda5301eecb61a878a612c9ff84a84ca7b9b382d94984c23",
+        "raw.json": "16849e6e5fe7a943575932f142d7a9897a90da9e9868f8a290e134ffbd2239a6",
+        "request.json": "9d73de94565c64af7232ea470ba5e21785f745e1539dbb35aabb552fa19ee80d",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "0dab381f23c1188c205e6f8554a36db3052f89d9617138eccaa73c9bf91518e6"
+      },
+      "nativeTail": "reject",
+      "pid": 47853,
+      "profile": "candidate-tailrelease",
+      "receipt": "7e3437d1287f79c78f21fdd088f0c3db04635fdd2390de0955c649725f8b62b1",
+      "result": "Observed",
+      "role": "candidate-release",
+      "runId": "a7e88f29b1a84a5cab13722d2eca9436",
+      "runtimeAcceptance": false,
+      "semantic": {
+        "code": 16,
+        "layout": {
+          "capturedNode": true,
+          "detail": "R03Contract: NativeLayoutAdmissionV1: ShadowFieldLayoutMismatch type(11:r03contract/3:R03/4:Node@0) Site=NativeLayoutAdmissionV1:Validate",
+          "hostBaselineSha256": "64abe33f5d5e3cde0e93f303496e45175da6ca45f6a131a801b2ccca27fcd482",
+          "playerBaselineSha256": "7627f977735e56e029d1d823bea46d2362134bd9f01c3086cca9c1afd7c9096e",
+          "runtimeAcceptance": false,
+          "source": "L02-private-string-append",
+          "targetMvid": "2aff9b1f-af45-4fff-a0ae-d86fbd1cc942",
+          "targetSha256": "c1465f0ecebe077b71911675b43449cbe10576a90775a4fc2ad49e9e062f7cb1"
+        },
+        "outcome": "admission-reject",
+        "rejectionObservation": {
+          "capacityControl": -2,
+          "captures": 4,
+          "failingRowIdentified": false,
+          "fullReadHashes": [
+            "19bb03689ae3305b79d2f44d8fc0c7f47ebbaeceb7c4dc326b63d37a250f1011",
+            "19bb03689ae3305b79d2f44d8fc0c7f47ebbaeceb7c4dc326b63d37a250f1011"
+          ],
+          "fullReads": 2,
+          "layoutIdentityPolicy": "R03OwnedLayoutIdentityV1",
+          "layoutRows": 2,
+          "policy": "R03RejectedProbeNonMutationV1",
+          "terminalFailureCode": 16,
+          "terminalUnchanged": true
+        },
+        "state": 8
+      }
+    },
+    {
+      "case": "K02-public-primitive",
+      "hashes": {
+        "Player.log": "414f334dea96cf3081e68d88aa3709af9e278778c1706a3a4728232d40b67913",
+        "exit.json": "016cb8eddfee145e1165042fb32ab706addee4db81d91f3f28029a0e648127b8",
+        "inputs.json": "1e99253a082fa0906842594a6f57de0fa225a77d9449511e5d37390ba046a2d5",
+        "launch.json": "e3003bdcc6b33c86aa9c1e77c270fd5216a0a5fd02640a0d0511d4f014638030",
+        "raw.json": "aa343f0e208d0f0acb10e4f3e4ffd1eff5738fce545c68c5d3fe3a7552c5b0e4",
+        "request.json": "d5aaae492a49c1f783bdccabef15ef91562469a374c8d83a3420f8e03f848b9f",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "0dab381f23c1188c205e6f8554a36db3052f89d9617138eccaa73c9bf91518e6"
+      },
+      "nativeTail": "reject",
+      "pid": 47866,
+      "profile": "candidate-tailrelease",
+      "receipt": "7e3437d1287f79c78f21fdd088f0c3db04635fdd2390de0955c649725f8b62b1",
+      "result": "Observed",
+      "role": "candidate-release",
+      "runId": "e2ee5a0ba8d54190aa74f91247c2a561",
+      "runtimeAcceptance": false,
+      "semantic": {
+        "code": 16,
+        "layout": {
+          "capturedNode": true,
+          "detail": "R03Contract: NativeLayoutAdmissionV1: ShadowFieldLayoutMismatch type(11:r03contract/3:R03/4:Node@0) Site=NativeLayoutAdmissionV1:Validate",
+          "hostBaselineSha256": "54a0b062995460db5842bf9e1da0c514afdbd2654aee34d080e17e32a2f6aa07",
+          "playerBaselineSha256": "7627f977735e56e029d1d823bea46d2362134bd9f01c3086cca9c1afd7c9096e",
+          "runtimeAcceptance": false,
+          "source": "L04-public-primitive-append",
+          "targetMvid": "18e21789-44f0-44ed-b83b-8b2c454e0f4c",
+          "targetSha256": "8264e205c2369774ad3bc49c359cd6b7cb13d51303bb1c594a13845fca589588"
+        },
+        "outcome": "admission-reject",
+        "rejectionObservation": {
+          "capacityControl": -2,
+          "captures": 4,
+          "failingRowIdentified": false,
+          "fullReadHashes": [
+            "46ef42db76d5674d78bdfb2c877c02c1d0381279e2edb434ee1719d2e4656694",
+            "46ef42db76d5674d78bdfb2c877c02c1d0381279e2edb434ee1719d2e4656694"
+          ],
+          "fullReads": 2,
+          "layoutIdentityPolicy": "R03OwnedLayoutIdentityV1",
+          "layoutRows": 2,
+          "policy": "R03RejectedProbeNonMutationV1",
+          "terminalFailureCode": 16,
+          "terminalUnchanged": true
+        },
+        "state": 8
+      }
+    },
+    {
+      "case": "K03-field-type",
+      "hashes": {
+        "Player.log": "24fc4b6f9bc0115105e78bdefc8910de95fe007de3269061785f915610424ef4",
+        "exit.json": "bb2d792df0cd0f558bca8be20d73837ec3d21466cb1c05d6c029e26472155f11",
+        "inputs.json": "589ab32257890a06b9d4e11e487b78fdcd924422c8d6f47b3ea7d5083febcb45",
+        "launch.json": "5f6c68883c6c49f2550dc122ce427897d8241dc38dd756c0cee65cc1ed0a6147",
+        "raw.json": "86f1562487593119c223f1b7abcb697f2d249ee5aa84e07b6668c9ba5bd8a3d7",
+        "request.json": "50d4505113d56cbadbbe82cd9ac22057e2d4350ac0c58c76d995b5befddf08bf",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "0dab381f23c1188c205e6f8554a36db3052f89d9617138eccaa73c9bf91518e6"
+      },
+      "nativeTail": "reject",
+      "pid": 47879,
+      "profile": "candidate-tailrelease",
+      "receipt": "7e3437d1287f79c78f21fdd088f0c3db04635fdd2390de0955c649725f8b62b1",
+      "result": "Observed",
+      "role": "candidate-release",
+      "runId": "11727661e38e4ef4abc635355eb6a93e",
+      "runtimeAcceptance": false,
+      "semantic": {
+        "code": 16,
+        "layout": {
+          "capturedNode": true,
+          "detail": "R03Contract: NativeLayoutAdmissionV1: ShadowFieldLayoutMismatch type(11:r03contract/3:R03/4:Node@0) Site=NativeLayoutAdmissionV1:Validate",
+          "hostBaselineSha256": "4474118e939db1a93a2ba76c1774cd2c14efb1de384a02d487af90c3b4c443f5",
+          "playerBaselineSha256": "7627f977735e56e029d1d823bea46d2362134bd9f01c3086cca9c1afd7c9096e",
+          "runtimeAcceptance": false,
+          "source": "L08-instance-field-type-change",
+          "targetMvid": "5cbaf538-a921-4588-b336-51d74baddcb9",
+          "targetSha256": "605ef6898e5027c030d1d66612944a243cdc848027496517c0e42b6bfb21a244"
+        },
+        "outcome": "admission-reject",
+        "rejectionObservation": {
+          "capacityControl": -2,
+          "captures": 4,
+          "failingRowIdentified": false,
+          "fullReadHashes": [
+            "b3c83076a710bd264c7d8a0ca281aaad59f1fb9c78d8d4acd50327efca1d7f4e",
+            "b3c83076a710bd264c7d8a0ca281aaad59f1fb9c78d8d4acd50327efca1d7f4e"
+          ],
+          "fullReads": 2,
+          "layoutIdentityPolicy": "R03OwnedLayoutIdentityV1",
+          "layoutRows": 2,
+          "policy": "R03RejectedProbeNonMutationV1",
+          "terminalFailureCode": 16,
+          "terminalUnchanged": true
+        },
+        "state": 8
+      }
+    },
+    {
+      "case": "K04-explicit-layout",
+      "hashes": {
+        "Player.log": "daee61f602f53ce9e0c1a395395b16ba99276068afebeec58b52866e4667b741",
+        "exit.json": "08db15dc011dcb0dcdfe42cf167cc905ba052b85094123e031ea24145ffedde8",
+        "inputs.json": "c30a1e59486f389fc7fbaaa294f34a9e621c4bd010b2cda371bc506b990658fb",
+        "launch.json": "d53f31546dd276bd33f606c7d9d015e127fd1c0354d0da759049a5ad645811e3",
+        "raw.json": "cd80de668dc3d07c24e9a66fa28d8296f9af787a7a191a522a2ad0f50b712359",
+        "request.json": "1f90778fac0f645ad873174953064da3d8c07eb8de8dc8bedafec74e273e60e2",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "0dab381f23c1188c205e6f8554a36db3052f89d9617138eccaa73c9bf91518e6"
+      },
+      "nativeTail": "reject",
+      "pid": 47897,
+      "profile": "candidate-tailrelease",
+      "receipt": "7e3437d1287f79c78f21fdd088f0c3db04635fdd2390de0955c649725f8b62b1",
+      "result": "Observed",
+      "role": "candidate-release",
+      "runId": "6e1c913f68694d7e8eeca29b99afde3c",
+      "runtimeAcceptance": false,
+      "semantic": {
+        "code": 16,
+        "layout": {
+          "capturedNode": false,
+          "detail": "R03Contract: NativeLayoutAdmissionV1: NativeLayoutIncompatible type(11:r03contract/3:R03/4:Node@0) DeclarationOrInterfaceContract",
+          "hostBaselineSha256": "d9413ba0808a0203940e33580a2e2466b0c2f239b368869cc735105131ce2a47",
+          "playerBaselineSha256": "7627f977735e56e029d1d823bea46d2362134bd9f01c3086cca9c1afd7c9096e",
+          "runtimeAcceptance": false,
+          "source": "L16-layout-kind-change",
+          "targetMvid": "0bba6df7-9e13-4096-9a0f-7c0006c1dc13",
+          "targetSha256": "56af63552d210d50efea4ccd17c753ef075601e9fb41e535f4dcc8a09da2010e"
+        },
+        "outcome": "admission-reject",
+        "rejectionObservation": {
+          "capacityControl": -2,
+          "captures": 4,
+          "failingRowIdentified": false,
+          "fullReadHashes": [
+            "30f657f3be3b289d693b57aca2092762f16b25beff12307b5322d449b236c30f",
+            "30f657f3be3b289d693b57aca2092762f16b25beff12307b5322d449b236c30f"
+          ],
+          "fullReads": 2,
+          "layoutIdentityPolicy": "R03OwnedLayoutIdentityV1",
+          "layoutRows": 1,
+          "policy": "R03RejectedProbeNonMutationV1",
+          "terminalFailureCode": 16,
+          "terminalUnchanged": true
+        },
+        "state": 8
+      }
+    }
+  ],
+  "role": "candidate-layout",
+  "runtimeAcceptance": false
+}

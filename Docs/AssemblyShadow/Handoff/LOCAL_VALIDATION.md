@@ -1,3 +1,71 @@
+# R03 indexed replay and layout controls · Local Validation · 12 December 2026
+
+**PASS within the requested scope.** [H/B/J receipts](../History/M07R/R03/layout-c44f1415b368/roles.json) reconciled three profiles, 867 recorded actions, 14 existing launches and 42 sampled mappings. [K matrix](../History/M07R/R03/layout-c44f1415b368/matrix.json) captured five expected layout rejections and replayed 5/5. No material issue for RETURN_TO_WEB. No Editor, build, signing, H/B/J relaunch, production edit or retry.
+
+## Workspace and admission
+
+Used the existing /Users/ah/GitHub/hybridclr/assembly_shadow_h1r siblings under exclusive lock. Verified clean full-history checkouts, night-outlook origins, branch codex/assembly-shadow-mainline, fetched heads and unchanged local Unity package binding. Fast-forwarded demo from 64dcc503. Verified H has sole parent c44f1415b368f1de749c6ed405f32651b0a48b6e, parent tree f1793330f80b192eee04a71d25ac85384bf79d37 and the four listed documentation changes. A terminal paste truncated the initial snapshot helper before it wrote anything. Created and verified WORKSPACE.json before dispatch.
+
+| Repository | Validated SHA |
+|---|---|
+| hybridclr | c3c232023724cbad565b85e9b2c3beea8ce2789a |
+| hybridclr_demo | aa6d7c33d9cbb3b9f719a497909b9c18312a3597 |
+| hybridclr_unity | 948c0e3b4f8891481301770115e8ba4945eea6de |
+| il2cpp_plus | e8cf62aab9ccac7f65783c2a89cd40e0efd4cc44 |
+
+macOS 26.5.2 (25F84) arm64, Python 3.14.6 at /Library/Frameworks/Python.framework/Versions/3.14/bin/python3, Unity 2022.3.62f2 (7670c08855a9) with MacOS/Unity and il2cpp/build/deploy/il2cpp under /Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents. Apple clang 21.0.0 (2100.1.1.101) at usr/bin/clang++ and SDK 26.5 at SDKs/MacOSX.sdk under /Library/Developer/CommandLineTools. Verified /usr/bin/codesign and /usr/sbin/lsof 4.91.
+
+Ran the [handoff](WEB_TO_LOCAL.md) local-pins check, 172 focused tests and 14 test_release_player checks successfully. All eight retained pins matched for trial ed30ac5a-6da5-499e-85e6-33fa514735d2 and related inputs. The retained generation has demo 2ed3e0416eed384ce9d3776fdf2f3bba6f6871be and il2cpp_plus 1268dd417ffe9090fcd9ea2d49542c97ed3cccb3 with both HybridCLR pins above.
+
+admission_inventory.py exited 0. All 35 archived host cases and 70 Git DLLs matched. Only il2cpp_plus/libil2cpp/vm/AssemblyShadow.cpp differed across 17 source pairs. The archived dnlib binary was unavailable. This comparison establishes archived bytes and scope only.
+
+## Indexed packages
+
+role_replay.py exited 0 (Reconciled). Each profile had 2 PCH, 283 compile, 1 link and 3 signing records covering 22 app files with the original Contents/Resources/DefaultPreferences.plist fallback. Each joined the launcher, UnityPlayer and GameAssembly identities to its own observations. The three unsigned images, signed GameAssembly images and package fingerprints were distinct. The linked roles file includes the original pins, hashes and process joins. Historical compiler reads and continuous mapping identity remain unproven.
+
+| Profile | Derived nodes | Actions | Processes | Image samples |
+|---|---|---:|---:|---:|
+| H handles | 279 | 289 | 5 | 15 |
+| B boundary | 276, 279 | 289 | 3 | 9 |
+| J dispatch | 279 | 289 | 6 | 18 |
+
+## Fresh layout controls
+
+layout_player.py --output /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/9783e586-0157-4bd2-acf9-7cb4e1f36095 exited 0 (Observed). Used the unique signed candidate-tailrelease package 2953990d-b4b8-49f8-9ed9-5994d5bab95e, receipt 7e3437d1287f79c78f21fdd088f0c3db04635fdd2390de0955c649725f8b62b1. This earlier package predates the action index. Five distinct PIDs and run IDs, held inputs, matching birth records, 15 sampled image bindings, settled outputs and five zero exits verified.
+
+| Case / S | PID | Run ID | Raw SHA-256 |
+|---|---:|---|---|
+| K00 / L01 | 47835 | 1cac092713c44b77a7c433e22ba82fd0 | f3d74ef24f9ef947be236e4a8a10c9888cbb2de418ed5e4c358546513e1f9909 |
+| K01 / L02 | 47853 | a7e88f29b1a84a5cab13722d2eca9436 | 16849e6e5fe7a943575932f142d7a9897a90da9e9868f8a290e134ffbd2239a6 |
+| K02 / L04 | 47866 | e2ee5a0ba8d54190aa74f91247c2a561 | aa343f0e208d0f0acb10e4f3e4ffd1eff5738fce545c68c5d3fe3a7552c5b0e4 |
+| K03 / L08 | 47879 | 11727661e38e4ef4abc635355eb6a93e | 86f1562487593119c223f1b7abcb697f2d249ee5aa84e07b6668c9ba5bd8a3d7 |
+| K04 / L16 | 47897 | 6e1c913f68694d7e8eeca29b99afde3c | cd80de668dc3d07c24e9a66fa28d8296f9af787a7a191a522a2ad0f50b712359 |
+
+All five reached Validate, returned 16 and retained Failed state 8, generation 0 and RestartRequired through the short read (−2) and both full reads. No publication, module initialization or business invocation occurred. K00–K03 reported ShadowFieldLayoutMismatch for R03.Node at NativeLayoutAdmissionV1:Validate. The baseline field offset was 16 and size of the object was 24 bytes.
+
+- K00 private object and K01 private string both produced offsets 16, 24 and size 32 with reference storage. Their distinct DLL hashes and MVIDs are in the matrix.
+- K02 public primitive produced offsets 16, 20 and size 24. Padding reuse and visibility effects cannot be isolated from this result.
+- K03 widened Int32 to Int64 at offset 16, storage width 8 and size 24.
+- K04 explicit layout reported NativeLayoutIncompatible for Node, DeclarationOrInterfaceContract. Rejection preceded the Node row. Only the module row was captured.
+
+Diagnostic type attribution does not prove the failing row. Direct diagnostic exit leaves normal shutdown and final memory unmeasured. buildAccepted and runtimeAcceptance remain false. Both High findings remain open, independent review and H2 are pending, the 5+1 gates remain unchanged, M08A stays closed and D5B/P01 is excluded.
+
+## Retained evidence and storage
+
+Pool /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs. Audit fd648f77-e427-4a88-b6e4-945a36051a45 holds the snapshot, command list, tool and pin records, tests, status, output bytes, stderr and samples. Run 9783e586-0157-4bd2-acf9-7cb4e1f36095 holds staged targets, inputs, requests, launches, exits, diagnostics, raw reports and logs. The layout stdout file contains five space checks followed by the JSON summary. Its final line, stderr and independent matrix digest agree. Both published files are byte-identical to the originals.
+
+| Record | SHA-256 |
+|---|---|
+| WORKSPACE.json | ef36287aa654cb0f77eddb5c522478b9f75e72c6d941b07025e56f8faad9e28d |
+| admission.json | 031c0777d62258e88c5cfae7e5ec340fa8cf14dfbaf9100e8429d222d9a76bf3 |
+| roles.json | 5c173282f65b6f3cd770424a5dd01104e600db45a711f256f574940a256af077 |
+| layout.json (full stdout) | 94d0c5463824a75614f74be584db9e4f6a78464371982a0a779de61239ac2a6c |
+| matrix.json | 3ab9e9c7daeeb1f273ee88783b449762a35f43d271a3d575996a5c2f9cfc9736 |
+
+No eligible prior scratch below the 100 GB target. The 1,024 MiB peak / 512 MiB growth plan fit before each phase and at closeout. Free space in KiB started at 76,788,996 and reached its observed minimum of 76,779,716 at closeout. Pool allocation rose from 15,647,212 to 15,661,912 KiB at peak and close. Growth equals 69,632 audit bytes plus 14,983,168 run bytes. No unresolved growth or disposable scratch remained. Preserve staged inputs for replay, B/J and protected H, the original generation and focused package. No build rotation due. Retire ordinary logs after 14 days or three batches, whichever comes first, preserving open evidence.
+
+---
+
 # R03 RC3 dispatch · Local Validation · 12 December 2026
 
 **PASS for J00–J05.** One supervised candidate-dispatch build, six fresh processes and six verified observations. replay_focused.py returned **6 before and 6 after** intermediate retirement with the same external supervised and matrix hashes. [Unmodified matrix](../History/M07R/R03/dispatch-f5dbec97a65a/matrix.json). No material implementation issue for RETURN_TO_WEB.
