@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[LV05 reconciled](../Handoff/LOCAL_VALIDATION.md) · [LV06 awaiting Mac validation](../Handoff/WEB_TO_LOCAL.md)** · The original failures stayed at 21, 13 and 13. Reflection stopped at RuntimeMethodInfo.Invoke and the delegate reached the Node.Keep guard. The frame exit remains ObservedNotAccepted. [LV06](stages/R03-H2-evidence.md#lv06-initializer-and-captured-generic-variants) separates the historical initializer and generic results from a current native rebuild. The last measurement left the build 105,402,368 bytes short.
+**[LV06 reconciled](../Handoff/LOCAL_VALIDATION.md) · [Capacity decision pending](stages/R03-capacity-decision-LV06.md)** · Historical 0/19/15 results and current preparation verified. No current compilation or Player run. The settled pool lacks 105,717,760 bytes for the focused build. PI recommends a task-scoped 17 GiB cap subject to explicit owner approval; current 16 GiB limit and all protected evidence remain unchanged.
 
 **13 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · LV replays the three saved variant cases, inspects current compiler inputs and checks eight historical builds for matching intermediate files. Preserve all historical roots. Compile and run only after separate passing checks under the existing [storage policy](STORAGE_POLICY.md).
+**Next** · Owner selects the capacity disposition. PI preserves historical evidence and prepares only the reviewed successor policy and source-bound validation after that decision. No active Local assignment.
 
 ## What blocks H2
 
@@ -25,8 +25,8 @@
 
 ## Next checkpoints
 
-1. **LV** returns the historical replay, current input comparison, storage inventory and separate admission decisions. Report the first blocker for each scope. The earlier signed package cannot supply a current result.
-2. **PI** reconciles the records and assesses preservation and capacity. Matching file digests grant no cleanup credit. Fresh installation, ordinary ON/OFF, additional managed calls and RC5 remain open.
+1. **Owner + PI** resolve the capacity decision; historical replay and current input checks are complete. No repeated LV06 read-only cycle.
+2. **PI** implements and reviews the selected bounded capacity/retention path, then issues exact-source LV continuation only when admitted. Fresh installation, ordinary ON/OFF, additional managed calls and RC5 remain open.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
 ## Evidence so far

@@ -1,3 +1,11 @@
+# R03 · LV06 reconciled · capacity decision pending · 13 December 2026
+
+**No active Local Validation assignment.** LV06 historical replay, protected holdings and current input inspection reconciled; current native build remains Blocked (settled shortfall 105,717,760 bytes) and current Player NotRun. See [Local return](LOCAL_VALIDATION.md), [capacity decision](../Plan/stages/R03-capacity-decision-LV06.md), [PI evidence](../History/M07R/R03/variants-d6b08b39b811/PI_RECONCILIATION.json) and [progress](../Plan/PROGRESS.md).
+
+The 16 GiB cap remains in force. No new build, Player, removal, relocation or cap change is authorized by this checkpoint. Preserve all historical roots and previously accepted evidence. Await explicit owner selection of a capacity disposition; PI will prepare the exact successor binding and checks before a new handoff. Earlier LV06 instructions below are historical; do not rerun them. Both High findings, H2 and 5+1 remain open. M08A closed; X02 deferred; D5B/P01 execution closed.
+
+---
+
 # R03 · Local Validation · Initializer and captured generic variants · 13 December 2026
 
 **R03-M07-VARIANTS-LV06** · Recheck the three saved variants on the original Mac, inspect the N3/V3 compiler plan and measure matching intermediate files. The last sample blocks a new build. Preserve the independent read-only results even when compilation cannot start. Stop reading assignments at the first historical divider.

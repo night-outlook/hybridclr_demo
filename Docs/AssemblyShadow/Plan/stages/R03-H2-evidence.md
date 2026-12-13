@@ -764,3 +764,7 @@ GitHub read and write permission and the unchanged-tree commit and readback test
 | il2cpp_plus | `ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe` | `d89d4aeb0315434fea7bdfc68b81e4b2c3c53d27` |
 
 Both High findings remain open. Fresh installation, ordinary ON/OFF, missing call paths, RC5 and the independent integrated review remain outstanding. Preserve 5+1, H2 pending, M08A closed, X02 deferred and D5B/P01 BindingBlocked, adapter Unavailable and CLOSED_NO_LOCAL_EXECUTION.
+
+## LV06 return and capacity disposition · 13 December 2026
+
+The Mac [return](../../Handoff/LOCAL_VALIDATION.md) at `40d8707e283351bc87368ec6a14101a7ea7c0157` reconciled both historical replays, all eight protected holdings and current preparation. Normal and optimized suites each passed 490 tests; four policy and 14 Mac observer checks passed, no skips. PI verified eight published record digests, report-level case identities and arithmetic, including 70 unchanged prior allocation rows. See [PI reconciliation](../../History/M07R/R03/variants-d6b08b39b811/PI_RECONCILIATION.json) and [capacity decision](R03-capacity-decision-LV06.md). No current compiler or Player ran. Historical observations stay historical. The settled focused-build pool deficit is 105,717,760 bytes. The 282 matched intermediate groups carry no cleanup credit. Await explicit capacity disposition; no executable Local assignment. Both High findings and all gates remain unchanged.

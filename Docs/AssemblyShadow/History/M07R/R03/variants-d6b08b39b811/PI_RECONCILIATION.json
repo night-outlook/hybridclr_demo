@@ -1,0 +1,113 @@
+{
+  "kind": "R03LV06PrimaryReconciliationV1",
+  "returnCommit": "40d8707e283351bc87368ec6a14101a7ea7c0157",
+  "returnTree": "033e9c822bb1234e1dd940c416b6f393a43530c9",
+  "validatedHandoff": "81ba0b8e0933d55b60440689e8ec95c9ee5dfd90",
+  "testedSource": "d6b08b39b811e4b3ce43e231575940cc09907345",
+  "result": "PublishedRecordsReconciled",
+  "manifestSha256": "44332b37c4e7987a1b2dc46a1e1331ea27dbc416ea32c3e588959682e3745eb4",
+  "records": {
+    "build-space.json": "b770e249287101a20f37201273c76efec5b3e16ea88138f5363e4e1022b7986c",
+    "closing-build.json": "a58916dce8153f03efe340d453ca844974faaef85f6a2a037f1fe59dad3e2ede",
+    "closing-methods.json": "f94cb3d544db0a642d0109b06f24c9557cdf65f2890d2bc32120139106c18df8",
+    "history.json": "81506e76a8a6082eb0b8de058a57984d2867b8a6205b78e2b0bb0d41c80065c4",
+    "holdings.json": "a1810c6cda0f61156db1b452d6c301368210a725f44c5845cc4d17fdf9311bb1",
+    "initial.json": "594c93a5530d181bce139b464fb8574ef7029e19953488baa681b837e5153ed0",
+    "inspect.json": "6149e701df53b2506f0c53965c117447b2258ac8ef65b0d655ee1c9dfc94164b",
+    "lv05.json": "357a5c9668f32994fd219997bb0573bb453467a1af8492ab4d11cc4d709e0e01"
+  },
+  "checks": {
+    "returnSoleParentIsH6": true,
+    "returnChangedFileRosterMatches": true,
+    "recordSha256Matches": true,
+    "phaseStdoutSha256Matches": true,
+    "sha256KnownVectorsPassed": true,
+    "allFourRemoteIdentitiesVerified": true,
+    "initialRootAllocationsMatchLV05": true,
+    "all70PriorAllocationRowsUnchanged": true,
+    "settledRoots": 71,
+    "auditGrowthBytes": 315392,
+    "allGenericAndMethodsPlansRecomputed": true,
+    "historicalResultBindingVerified": true,
+    "firstFailureCodes": [
+      0,
+      19,
+      15
+    ],
+    "origins": [
+      0,
+      2,
+      1
+    ],
+    "stateCodes": [
+      6,
+      9,
+      9
+    ],
+    "distinctProcessRecords": 3,
+    "reportedImageSamples": 9,
+    "initializerTraceCounts": [
+      29,
+      31
+    ],
+    "historicalSideEffectsMatched": true,
+    "dualReplayDigestsMatch": true,
+    "inspectionBindingSha256": "28812c233eceb38bd670ace21931ef45156a02f53b91802abcb7c6dd953bc94f",
+    "inspectionBindingRecomputed": true,
+    "inspectionInventorySha256": "bcabd37a1143bda8e6b86f6d282a9b24900cf12ea7933c4e75298b3ce2d9c8b3",
+    "stageFiles": 1253,
+    "stageEstimatedBytes": 17285120,
+    "sourceActionMappings": 10,
+    "surveyPackages": 8,
+    "libraryAllocatedBytes": 1643016192,
+    "matchingObjectGroups": 280,
+    "matchingPchGroups": 2,
+    "matchingGroupMembers": 3,
+    "logicalBytesBeyondOneCopy": 320884056,
+    "reportedAllocatedBytesBeyondOneCopy": 322052096
+  },
+  "storage": {
+    "capBytes": 17179869184,
+    "retainedBytes": 16614498304,
+    "freeBytes": 84165963776,
+    "poolHeadroomBytes": 565370880,
+    "focusedBuildShortfallBytes": 105717760,
+    "methodsShortfallBytes": 7487692800,
+    "onShortfallBytes": 8024563712,
+    "offShortfallBytes": 8561434624,
+    "combinedOnOffVolumeShortfallBytes": 3880865792,
+    "cleanupCreditBytes": 0,
+    "retirementAuthorized": false,
+    "proposal": {
+      "status": "AwaitingOwnerDecision",
+      "effectiveCapBytes": 17179869184,
+      "focusedProposedCapBytes": 18253611008,
+      "additionalAuditAllowanceMiB": 16,
+      "buildGrowthMiB": 640,
+      "playerGrowthMiB": 512,
+      "projectedRetainedBytes": 17839235072,
+      "projectedHeadroomBytes": 414375936,
+      "projectedFreeBytes": 82941227008,
+      "methodsAfterFocusedBytes": 25892298752,
+      "onAfterFocusedBytes": 26429169664,
+      "offAfterFocusedBytes": 26966040576,
+      "combinedOnOffAfterFocusedBytes": 35555975168,
+      "combinedOnOffAfterFocusedRequiredFreeBytes": 89271566336,
+      "combinedOnOffAfterFocusedFreeShortfallBytes": 5105602560
+    }
+  },
+  "limits": [
+    "Web rechecked published bytes and report-level semantics only, not Mac originals or live measurements.",
+    "No source tests rerun this cycle; Mac test counts are reported LV evidence.",
+    "No present compiler action or current Player execution.",
+    "Unknown historical task owners and replay dependencies remain protected.",
+    "Duplicate logical and allocated lengths are not measured physical savings."
+  ],
+  "buildAccepted": false,
+  "runtimeAcceptance": false,
+  "R03Accepted": false,
+  "H2Passed": false,
+  "ReadyForHumanReviewGate": false,
+  "localAssignment": "None",
+  "D5BLocalExecution": "CLOSED_NO_LOCAL_EXECUTION"
+}

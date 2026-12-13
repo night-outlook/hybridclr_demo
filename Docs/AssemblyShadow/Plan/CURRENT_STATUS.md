@@ -1,6 +1,6 @@
-# M07R / R03 · LV05 reconciled, LV06 awaiting Mac validation · 2026-12-13
+# M07R / R03 · LV06 reconciled, capacity decision pending · 2026-12-13
 
-**[LV05 reconciled](../Handoff/LOCAL_VALIDATION.md) · [LV06 awaiting Mac validation](../Handoff/WEB_TO_LOCAL.md)** · The original failures stayed at 21, 13 and 13. Reflection stopped at RuntimeMethodInfo.Invoke and the delegate reached the Node.Keep guard. The frame exit remains ObservedNotAccepted. [LV06](stages/R03-H2-evidence.md#lv06-initializer-and-captured-generic-variants) separates the historical initializer and generic results from a current native rebuild. The last measurement left the build 105,402,368 bytes short.
+**[LV06 reconciled](../Handoff/LOCAL_VALIDATION.md) · [Capacity decision pending](stages/R03-capacity-decision-LV06.md)** · Historical 0/19/15 results and current preparation verified. No current compilation or Player run. The settled pool lacks 105,717,760 bytes for the focused build. PI recommends a task-scoped 17 GiB cap subject to explicit owner approval; current 16 GiB limit and all protected evidence remain unchanged.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 
