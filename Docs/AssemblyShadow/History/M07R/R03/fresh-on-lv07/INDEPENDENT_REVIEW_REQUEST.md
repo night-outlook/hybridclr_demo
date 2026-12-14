@@ -1,0 +1,34 @@
+# R03-M07-FRESH-ON-GENERATION-R01 — critical independent source review
+
+**Return PassFreshOnGenerationSourceOnly or ReturnRequired.** Owner-approved Option B, next narrowly scoped generation phase. No Local assignment or new executable release. Prior LV06-B current variant comparison reconciled; both High findings and H2 remain open.
+
+## Exact basis
+
+LV06-B return `6ad69e8ae27cf8d265c0cbcb31e3f339cfeccd0b`, tree `c002fa0525c4c2766d6472f369571387ecaaaae9`; [published records](../capacity-lv06-b/LV06-B/RESULT.json), [PI reconciliation](LV06_B_RECONCILIATION.json), [owner decision](../../../../Plan/stages/R03-capacity-decision-LV06.md). P9 `c5a5986d874ac7bc587d7bcf5b309414d3a6f6ec`, tree `6757e8a19c7440e7cac1a9cd5ba9cb4212463477`, sole child of return; exactly four source/test paths. This publication is documentation-only. [PRIMARY_EVIDENCE.json](PRIMARY_EVIDENCE.json) lists all source blobs and three unchanged sibling revisions. Read current WEB_TO_LOCAL and the reviewed LV06-B release/return first.
+
+## Objective and why a generation-only increment
+
+Fresh installation, ordinary Assembly.Load ON/OFF and broader current-generation role integration remain unverified. The previous modifier_validation / modifier_binding path is bound to earlier N and V, and generic_native reuses historical generation B. Neither may be repinned by changing a digest. Start one fresh Development arm64 Release ON generation with N3/U/V3, focused managed host and the existing ordinary-load metadata fixture. Use the original S fixtures, current installation source inventory, existing Unity checkpoints and Bee capture. No supervised rebuild or Player dispatch in this increment. The new generation inspection establishes actual compiler graph and source consumer identities for the next source-bound method/ordinary-load runner. Existing role_sources.read_generation's 286 native actions (283 compile/2 PCH/1 link), 22 app files and strict signature are compatibility prerequisites: if fresh output differs, retain actual first failure and graph, not an invented match. Fresh generation is not fresh supervised-build acceptance.
+
+## Review obligations
+
+1. Review fresh_on_capacity.py and the narrow release_trial.py changes. The fixed 23 GiB cap is only for audit + fresh generation on the existing canonical Mac pool. Audit 16 MiB growth / 1024 MiB peak; generation 6144 MiB growth / 24576 MiB peak. Use the common free-volume formula without altering default 16 GiB or prior 17 GiB variant paths. Maintain 74 GiB admission both before staging and again before Editor, existing three-location StorageSession checks, 50 GiB operating floor, 24 GiB peak estimate, sole workspace writer and latched scope failure. 25 GiB is non-executable full-ON projection; 26 GiB future ceiling. No generalized cap option. Recalculate using settled 16,994,193,408 pool bytes and 83,659,034,624 free: generation projected 23,453,421,568 retained and 1,242,640,384 headroom; full ON projection 25,600,905,216 retained under 25 GiB, same headroom. Required initial free including audit is 79,473,672,192. Samples not reservations or in-flight hard limits. Preserve prior root allocation rows, reject other roots and individual excess even if aggregate fits, do not sum independent allocation rows. No evidence retirement or credit.
+2. Verify the actual call chain: only the opt-in fresh ON scope uses the new lifecycle calls; legacy release_trial budget calls and old profile behavior remain default. Verify admission before stage, fresh full-growth plan after stage, exactly four checkpoints (pre-Editor plus three installation/generated barriers), retained trial completion, read-only inspection, rechecked release/workspace/preflight and final settlement. A failed or incomplete generation may retain trial.json and partial artifacts but may not produce a successful outer report. Existing listener and StorageSession handle failures as before. Verify order, no repeat dispatch, fixed root and same pool/task identity, and the absence of Player or supervised build invocation.
+3. Review fresh_on_generation.py exact release Git conventions, source/marker/ancestry checks, fixed scope and sibling pins, preflight before audit creation, and immediate successful preflight digest binding. Mac uses the actual locked preflight exit and preserves exact stdout in the named audit root. No review marker or release exists yet. The convention is not process authentication or a replacement for external lock/human authority. The final result must be source-bound. The actual preflight uses sources.local_pins with a prospective fresh isolated project, not a historical trial. For standalone snippets explicitly establish Tools/AssemblyShadow in PYTHONPATH or import release_trial first; LV06-B's import-only failure remains historical.
+4. Inspect current-source evidence path and actual producer/consumer shapes. Check role_sources.read_generation on freshly installed N3/U/V3; prepared flags and ordinary host instrumentation; eight native byte identities across beforeInstall/installed/generated/actual files and dependency records; dynamically recompute each compiler consumer from authenticated depfiles, require current resolver consumes logical header and exactly one actual focused probe consumer. No old action ID asserted or extra derived header edge invented. Do not treat preparatory C# fixture or generated native app as ordinary load runtime evidence. Review old compatibility assumptions (counts, overlay, signing, source inventory and graph) and precise stop conditions.
+5. Run test_fresh_on_capacity normal and optimized using real repo imports when available. PI verified exact source copies and ran 15/15 each mode in an isolated Linux environment with explicit dependency stand-ins; no Unity invocation or real release_trial integration. Independently check integration, positive/negative phase lifecycle, predecessor identity, source mapping and any material issue. Use [test evidence](PRIMARY_EVIDENCE.json). Retain limitations and test actual full 531 expected methods (prior 516 + 15), policy 4 and observer 14 later on Mac when a release is approved.
+
+## Stop and return
+
+If accepted, publish exact REVIEW.json at this packet root:
+```json
+{
+  "kind": "R03FreshOnGenerationReviewV1",
+  "source": "c5a5986d874ac7bc587d7bcf5b309414d3a6f6ec",
+  "tree": "6757e8a19c7440e7cac1a9cd5ba9cb4212463477",
+  "verdict": "PassFreshOnGenerationSourceOnly",
+  "materialFindings": []
+}
+```
+
+Do not publish RELEASE.json. PI alone prepares the subsequent released LV07 plan and exact commands (preflight, record/seal, create named audit, fresh generation, inspection and closeout). No new local execution, deletion, generalized cap activation, or stage advancement. IR-R03-01 and IR-R03-02 remain open, H2 pending, M08A closed, X02 deferred, 5+1 preserved, D5B/P01 BindingBlocked / adapter Unavailable / CLOSED_NO_LOCAL_EXECUTION.

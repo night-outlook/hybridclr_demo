@@ -1,0 +1,107 @@
+{
+  "kind": "R03FreshOnGenerationPrimaryEvidenceV1",
+  "task": "R03-M07-FRESH-ON-GENERATION-R01",
+  "base": "6ad69e8ae27cf8d265c0cbcb31e3f339cfeccd0b",
+  "baseTree": "c002fa0525c4c2766d6472f369571387ecaaaae9",
+  "source": "c5a5986d874ac7bc587d7bcf5b309414d3a6f6ec",
+  "tree": "6757e8a19c7440e7cac1a9cd5ba9cb4212463477",
+  "sourceBlobs": {
+    "Tools/AssemblyShadow/R03IR/fresh_on_capacity.py": "de235904bfc2e62a24747de38bddc9f91ada5326",
+    "Tools/AssemblyShadow/R03IR/fresh_on_generation.py": "cf4d5e3dc6fdf1f1a53b69f14a06ceaf8de6328e",
+    "Tools/AssemblyShadow/R03IR/release_trial.py": "f372664a46dfa65f76e20d48da83ef686854a2f7",
+    "Tools/AssemblyShadow/R03IR/test_fresh_on_capacity.py": "4181c8ff965753a2420465b0a9b3a374ce0b996c"
+  },
+  "siblings": {
+    "hybridclr": "44dac41db5a110623f9cac7754eb2d3969628023",
+    "hybridclr_unity": "948c0e3b4f8891481301770115e8ba4945eea6de",
+    "il2cpp_plus": "ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe"
+  },
+  "sourceDeltaVerified": true,
+  "ownerDecision": "B: phased 26 GiB ceiling; separate measured phase plan and review",
+  "scope": "R03-M07-FRESH-ON-LV07",
+  "activeGiBOnReviewedRelease": 23,
+  "onPlanningGiB": 25,
+  "ceilingGiB": 26,
+  "defaultGiB": 16,
+  "roots": {
+    "audit": "4f229ca4-4c2e-4e5f-a715-1a4f820bd305",
+    "trial": "105ae4bd-934c-493e-a92c-08093184d5d9"
+  },
+  "budgetsMiB": {
+    "audit": [
+      1024,
+      16
+    ],
+    "generation": [
+      24576,
+      6144
+    ]
+  },
+  "startingRetainedBytes": 16994193408,
+  "startingFreeBytes": 83659034624,
+  "protectedRoots": 74,
+  "priorInventorySha256": "9d463b9eda1102bc9ffcfa38fe80210ed92615f22914502f6fc28168dff6810a",
+  "generationProjectedRetainedBytes": 23453421568,
+  "generationProjectedHeadroomBytes": 1242640384,
+  "generationProjectedRequiredFreeBytes": 79473672192,
+  "onProjectedRetainedBytes": 25600905216,
+  "onProjectedHeadroomBytes": 1242640384,
+  "onProjectedRequiredFreeBytes": 79473672192,
+  "decisions": [
+    "Use 23 GiB for generation-only: 22 GiB would leave little margin for existing second full-growth check after staging. 25 GiB full ON is a projection, not a selectable current cap.",
+    "Use one current-source Release ON generation to establish the actual installation, linked DLL and Bee compiler roster before preparing supervised method/ordinary-load binding. Existing modifier_binding is pinned to N/V1 and existing generic native path is tied to historical B.",
+    "Preserve the 74 roots, including new LV06-B intermediates; no retirement or projected savings.",
+    "No change to the general or LV06-B planning code. Only opt-in fresh-on lifecycle checks added to release_trial; retain existing 74 GiB admission and 50 GiB operating floor, original StorageSession and ownership."
+  ],
+  "tests": {
+    "environment": "Linux Python 3.13.5, Git 2.47.3; no direct Git access (DNS); manually transferred connector blobs with git hash-object verification",
+    "exactLocalBlobs": {
+      "fresh_on_capacity.py": "de235904bfc2e62a24747de38bddc9f91ada5326",
+      "fresh_on_generation.py": "cf4d5e3dc6fdf1f1a53b69f14a06ceaf8de6328e",
+      "test_fresh_on_capacity.py": "4181c8ff965753a2420465b0a9b3a374ce0b996c",
+      "Maintenance/space_policy.py": "f0d3ab36ea59e5aa0276b3d3a0f01462c854db11"
+    },
+    "normal": {
+      "command": "python3 -B -m unittest -v test_fresh_on_capacity",
+      "passed": 15,
+      "exit": 0,
+      "combinedSha256": "31b8ab3a8900f00b379747d3ef7558308ce099ef890f0b027c6d187c791522f3"
+    },
+    "optimized": {
+      "command": "python3 -B -O -m unittest -v test_fresh_on_capacity",
+      "passed": 15,
+      "exit": 0,
+      "combinedSha256": "cc5b93061dbb5282a91f235e8a83b572aa8080286ddca5a1688293e761751f2b"
+    },
+    "standIns": [
+      "release_trial.POOL/trial/recheck (fail closed unless test mocks trial)",
+      "admission_inventory.DEMO/git",
+      "build_capture canonical file/read/sha/require and synthetic NATIVE_RELATIVE/OVERLAY",
+      "prepare_build_only.sources",
+      "generic_sources, modifier_sources (mapping fixtures patched in tests)",
+      "modifier_ordinary, ir_original_fixtures, role_sources, supervised_build, retained_handles.exact"
+    ],
+    "notRun": [
+      "modified real release_trial trial/Editor/checkpoint integration",
+      "real role_sources, build_capture, compiler dependency and modifier_ordinary integration",
+      "full 516-method prior suite or Mac tests in this cycle",
+      "Unity/native/Player"
+    ]
+  },
+  "connector": {
+    "allFourReadWriteVerified": true,
+    "priorSmokeReadbackVerified": true,
+    "remainingSmokeBranch": "codex/smoke-pi-r03-20261213-e3165439e1"
+  },
+  "releasePublished": false,
+  "independentReview": "Pending",
+  "localAssignment": "None",
+  "cleanupCreditBytes": 0,
+  "retirementAuthorized": false,
+  "buildAccepted": false,
+  "runtimeAcceptance": false,
+  "R03Accepted": false,
+  "H2Passed": false,
+  "ReadyForHumanReviewGate": false,
+  "D5BLocalExecution": "CLOSED_NO_LOCAL_EXECUTION"
+}

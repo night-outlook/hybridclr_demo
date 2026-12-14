@@ -1,0 +1,164 @@
+{
+  "kind": "R03LV06BPrimaryReconciliationV1",
+  "task": "R03-M07-VARIANTS-LV06-B",
+  "returnCommit": "6ad69e8ae27cf8d265c0cbcb31e3f339cfeccd0b",
+  "returnTree": "c002fa0525c4c2766d6472f369571387ecaaaae9",
+  "releaseHead": "117cb6afc76b98a837f06cf2b296e291bb0e86d8",
+  "releaseSha256": "cab7fc33b2380c751b08778c7df20b94239a00a9a81a10902bd7a00676d6159f",
+  "manifestBlob": "b2c6997b976115b9b35c1b41d546661602ff7f54",
+  "records": {
+    "audit.json": "87aabbba1708bee69655bd0ab131a70cc301da9417a088929a25ebe45b4732da",
+    "build-space.json": "295c80812222da30bdd6cf0bda6673f0093444e106d8897eca4a51081eddecfa",
+    "build.json": "2c19f5771bc2f8c89b97422ffaf3c27cda6cd7050591c2dfdbe9da4bd82102d2",
+    "closing-default-build.json": "46f38eaff7a1d4c3d79df340946550fb77c60d7e00f4a87176b1752aea35de90",
+    "closing-methods.json": "f1ae4175bee300f1021c30a2233acd928152395720c7965c43170a969de9ea6a",
+    "closing-scope.json": "5ef8f52d490cccf45dbf427db52d02fe3118af94ad9fa78bf016634bb849f07e",
+    "closing-scoped-build.json": "5cc3655f7e78db2ed31f660416fefcc0c5b080a962f90900a7700922d618bfe6",
+    "closing-scoped-player.json": "d2aaa62cf3ede3ffddbb71eefd00a3e570099fc1d50d10a8672173216440220e",
+    "final-inventory.json": "9d463b9eda1102bc9ffcfa38fe80210ed92615f22914502f6fc28168dff6810a",
+    "final-scope.json": "bef07e941a7464e07a26849d5392eecbdf5c8dee01101416ce2afbdc76e6be9f",
+    "initial.json": "8cacf752a9f68ba98bbe0743ec3a5dbf7c6f24402b22e479eac18946f469252b",
+    "inspect.json": "bc3c1f069030eb88aac07c850f9fbec06f9cad4dd2cbc9db8a89cd5d37e8ad57",
+    "play.json": "cb8f5ba26fa0b14300981332c712219e5c94f2dc37224a7d35d68eb05e7698ea",
+    "player-space.json": "a8d7fe7bf00bfa04e2569c74506695e267fd4be41b8453aace1dc20e31f92e3a",
+    "post-regression-space.json": "1de674a94a3fbe4b9e12194b4c776e5f1bad23d60d8f1cc44a4e2c54aabd2db3",
+    "projection.json": "762384504fe9705782535e6e11520b7c6856b347a42ae2660f0940873f75402e",
+    "replay-comparison.json": "5d7d19cbeea316009887f5c72326854272bca531903461ea75aafc0607087c80",
+    "replay-first.json": "943437f2de9aef710f47618954dd0789954dadb26a92bd045e4a9e00df2ac2e2",
+    "replay-second.json": "0cbcd881f0ac70f032bd84dc9d01ec0b22b9236848464b42c583b1a7d1992b1b"
+  },
+  "result": "ReconciledPublishedRecords",
+  "checks": {
+    "sha256KnownVectorsPassed": true,
+    "recordDigestCount": 19,
+    "releaseReviewPlanDigestsVerified": true,
+    "returnSingleParentAnd22FileRosterVerified": true,
+    "successfulPhaseChain": [
+      "inspect",
+      "build",
+      "audit",
+      "play",
+      "replay-first",
+      "replay-second"
+    ],
+    "phaseReportExitsAndSealsMatched": true,
+    "inspectionBindingRecomputed": true,
+    "orderedReceiptMatrixRecomputed": true,
+    "buildAuditCaptureReplayIdentityMatched": true,
+    "buildCounts": {
+      "compile": 283,
+      "pch": 2,
+      "link": 1,
+      "sign": 3
+    },
+    "signedAppFiles": 22,
+    "monitorCheckpointsRecomputed": 26,
+    "phaseScopeAndRootAllowancesMatched": true,
+    "replayEqualityExcept": [
+      "capacityBefore",
+      "capacityAfter"
+    ],
+    "currentScope": "current-N3/V3",
+    "processes": 3,
+    "firstFailureCodes": [
+      0,
+      19,
+      15
+    ],
+    "firstOrigins": [
+      0,
+      2,
+      1
+    ],
+    "states": [
+      6,
+      9,
+      9
+    ],
+    "distinctPidsBirthsRunIdsRawExitDigests": true,
+    "receiptJoinsAndSideEffectsMatched": true,
+    "sampledMappings": 9,
+    "priorRootRowsUnchanged": 71,
+    "finalRoots": 74,
+    "defaultPlansRecomputed": true
+  },
+  "storage": {
+    "allowances": {
+      "0ba6c9c5-8157-4c15-8575-886d0cbceaf9": 536870912,
+      "43f26493-75a3-4c2e-9133-e3ef83fde527": 671088640,
+      "960c459b-fd83-43e9-95cc-7e888eaa172b": 16777216
+    },
+    "cleanupCreditBytes": 0,
+    "finalFreeBytes": 83659034624,
+    "finalPoolBytes": 16994193408,
+    "futureCeilingActive": false,
+    "historicalRootsUnchanged": 71,
+    "initialFreeBytes": 84071440384,
+    "initialPoolBytes": 16614498304,
+    "minimumSampledFreeBytes": 83659034624,
+    "newRootBytes": {
+      "0ba6c9c5-8157-4c15-8575-886d0cbceaf9": 180224,
+      "43f26493-75a3-4c2e-9133-e3ef83fde527": 378695680,
+      "960c459b-fd83-43e9-95cc-7e888eaa172b": 819200
+    },
+    "ordinaryCapGiB": 16,
+    "ordinaryHeadroomBytes": 185675776,
+    "peakSampledPoolBytes": 17012314112,
+    "remainingScopedBytes": 1259417600,
+    "retainedGrowthBytes": 379695104,
+    "retired": [],
+    "scopeGiB": 17
+  },
+  "testsReportedByLV": {
+    "observer": {
+      "count": 14,
+      "skips": 0,
+      "summary": [
+        "Ran 14 tests in 0.314s",
+        "",
+        "OK"
+      ]
+    },
+    "optimized": {
+      "count": 516,
+      "skips": 0,
+      "summary": [
+        "Ran 516 tests in 32.607s",
+        "",
+        "OK"
+      ]
+    },
+    "policy": {
+      "count": 4,
+      "skips": 0,
+      "summary": [
+        "Ran 4 tests in 0.366s",
+        "",
+        "OK"
+      ]
+    },
+    "tests": {
+      "count": 516,
+      "skips": 0,
+      "summary": [
+        "Ran 516 tests in 35.025s",
+        "",
+        "OK"
+      ]
+    }
+  },
+  "package": "18a19322328aa279530061f39dd4434b22b8c4e06a20471feeeb54e120ab1c34",
+  "packageFingerprint": "fcdbec9f35da3ae02e100f9217efd4491912aeaded7fe7f2793546e8654c016d",
+  "firstError": "Stopped before inspection. User authorized continuation with checkout-local PYTHONPATH for the two settlement snippets only. Failed snippet was not rerun. Verified the roster via scoped generic_space before inspection.",
+  "scopeLimits": [
+    "Published report reconciliation only; no replay of unpublished Mac logs, native action streams or actual process observations in PI.",
+    "The supplemental console import failure remains recorded; LV's user-authorized checkout-local import path adjustment did not change source.",
+    "No evidence retirement or cleanup credit. Preserve all 74 roots for the next generation.",
+    "No build or runtime acceptance, historical compiler-read proof, continuous mappings, V2 authentication, coherent VM epoch or additional call-path coverage."
+  ],
+  "buildAccepted": false,
+  "runtimeAcceptance": false,
+  "R03Accepted": false,
+  "H2Passed": false,
+  "ReadyForHumanReviewGate": false
+}

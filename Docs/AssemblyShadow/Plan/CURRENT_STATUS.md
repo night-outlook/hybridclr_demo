@@ -1,6 +1,6 @@
-# M07R / R03 · VC-IR-01 source closed; LV06-B awaiting Mac · 2026-12-13
+# M07R / R03 · LV06-B reconciled; LV07 source review pending · 2026-12-14
 
-**[VC-IR-01 Closed_SourceOnly](../History/M07R/R03/capacity-lv06-b/R02/INDEPENDENT_REVIEW.md) · [LV06-B ready for locked Mac admission](../Handoff/WEB_TO_LOCAL.md)** · Independent R02 passed; PI published the reviewed 17 GiB scoped release for one current variant build and three cases plus replays. The default 16 GiB and future ceiling of 26 GiB remain distinct. No current native or Player execution yet.
+**[LV06-B reconciled](../History/M07R/R03/fresh-on-lv07/LV06_B_RECONCILIATION.json) · [LV07 fresh ON generation source review](../History/M07R/R03/fresh-on-lv07/INDEPENDENT_REVIEW_REQUEST.md)** · Current N3/V3 native variant build, three Player cases and two read-only replays passed at their bounded scopes. Ordinary 16 GiB policy restored; 74 roots retained. New fixed 23 GiB generation-only scope is pending independent source review and a separate release. Full ON 25 GiB is a non-executable projection; owner B ceiling 26 GiB.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 

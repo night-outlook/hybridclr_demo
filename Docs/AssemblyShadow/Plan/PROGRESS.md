@@ -1,8 +1,8 @@
 # Assembly Shadow progress
 
-**[VC-IR-01 Closed_SourceOnly](../History/M07R/R03/capacity-lv06-b/R02/INDEPENDENT_REVIEW.md) · [LV06-B ready for locked Mac admission](../Handoff/WEB_TO_LOCAL.md)** · Independent R02 passed; PI published the reviewed 17 GiB scoped release for one current variant build and three cases plus replays. The default 16 GiB and future ceiling of 26 GiB remain distinct. No current native or Player execution yet.
+**[LV06-B reconciled](../History/M07R/R03/fresh-on-lv07/LV06_B_RECONCILIATION.json) · [LV07 fresh ON generation source review](../History/M07R/R03/fresh-on-lv07/INDEPENDENT_REVIEW_REQUEST.md)** · Current N3/V3 native variant build, three Player cases and two read-only replays passed at their bounded scopes. Ordinary 16 GiB policy restored; 74 roots retained. New fixed 23 GiB generation-only scope is pending independent source review and a separate release. Full ON 25 GiB is a non-executable projection; owner B ceiling 26 GiB.
 
-**13 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
+**14 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
 **[Resource campaign](stages/R03-H2-evidence.md#production-resource-generation-and-replay)** · 755 Editor tests passed. LV completed integration and 36 Player runs, including six expected negative exits. R00 timing is observational. IR reconciled the derived packages, settings restoration, integration and all 36 Player receipts. IR replayed both P4/P5 packages. The second confirmed unchanged recovery across each canary call. Graph and class inventory checks have documented limits.
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · LV executes the reviewed scoped continuation only after fresh passing admission. Preserve original LV06 results and all protected roots.
+**Next** · Independent Review of the LV07 fixed fresh-generation source; no build until accepted and separately released. Preserve LV06-B evidence and all 74 protected roots.
 
 ## What blocks H2
 
@@ -25,8 +25,8 @@
 
 ## Next checkpoints
 
-1. **LV** returns the current variants build, audit, three Player observations and two read-only replays, or exact blocker, under the scoped capacity release.
-2. **PI** reconciles LV06-B and measured settled storage before preparing the next phase. Fresh installation, ordinary ON/OFF, additional managed calls and RC5 remain open.
+1. **IR** reviews P9 generation-only policy, predecessor and fresh-installation identity checks. Return PassFreshOnGenerationSourceOnly or ReturnRequired.
+2. **PI** prepares the separate locked LV07 release after IR, then reconciles the actual fresh generation graph and settles storage before preparing supervised ordinary ON work. OFF, additional managed calls and RC5 remain open.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
 ## Evidence so far

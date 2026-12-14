@@ -1,5 +1,7 @@
 # R03 capacity decision after LV06 · 13 December 2026
 
+**Current disposition (14 Dec 2026 addendum): LV06-B reconciled; ordinary cap restored.** Owner option B remains approved. The [LV06-B reconciliation](../../History/M07R/R03/fresh-on-lv07/LV06_B_RECONCILIATION.json) records 74 protected roots and 16,994,193,408 retained bytes. PI proposes separately reviewed [LV07 generation-only 23 GiB source](../../History/M07R/R03/fresh-on-lv07/INDEPENDENT_REVIEW_REQUEST.md); full ON 25 GiB projection is non-executable; 26 GiB future ceiling. No activation or Local assignment pending review and release. No retirement or gate promotion.
+
 **Current disposition (addendum): Owner approved B; VC-IR-01 Closed_SourceOnly.** PI published the [reviewed first-phase release](../../History/M07R/R03/capacity-lv06-b/RELEASE.json) and [LV06-B plan](../../History/M07R/R03/capacity-lv06-b/LOCAL_VALIDATION_PLAN.md). Only the named 17 GiB task after locked live admission is assigned; ordinary 16 GiB and future 26 GiB ceiling remain distinct. No retirement or gate promotion. The proposal, choices and stop state below are preserved historical decision context.
 
 ## Exact basis and reconciliation

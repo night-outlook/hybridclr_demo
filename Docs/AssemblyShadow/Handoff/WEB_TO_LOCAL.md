@@ -1,3 +1,13 @@
+# R03 · LV07 fresh ON generation · Independent Review R01
+
+**R03-M07-FRESH-ON-GENERATION-R01 — Independently Review.** PI reconciled LV06-B exact return `6ad69e8ae27cf8d265c0cbcb31e3f339cfeccd0b`. Read [README](../README.md), [LV06-B reconciliation](../History/M07R/R03/fresh-on-lv07/LV06_B_RECONCILIATION.json), [primary evidence](../History/M07R/R03/fresh-on-lv07/PRIMARY_EVIDENCE.json) and **[independent review request](../History/M07R/R03/fresh-on-lv07/INDEPENDENT_REVIEW_REQUEST.md)**. Review exact source P9 `c5a5986d874ac7bc587d7bcf5b309414d3a6f6ec`, tree `6757e8a19c7440e7cac1a9cd5ba9cb4212463477`, and the four source changes against LV06-B. Documentation-only handoff follows P9. Preserve N3/U/V3 pins.
+
+Review fixed Option B 23 GiB generation-only admission, individual and whole-pool capacity accounting, fresh installation inputs, predecessor binding, generation checkpoint integration and actual compiler/depfile identity collection. Full ON 25 GiB is a non-executable projection; ceiling 26 GiB, ordinary cap 16 GiB. No retirement or cleanup credit; retain all 74 roots. PI tested 15 synthetic cases per normal and optimized Python with dependency stand-ins; actual Editor, installation, generation and full suite remain untested here. Return `PassFreshOnGenerationSourceOnly` or `ReturnRequired` with exact evidence and findings.
+
+**No Local Validation assignment or execution release.** Do not create a release, build, launch Player, install, or run OFF. Both High findings and H2 remain open; 5+1 preserved, M08A closed, X02 deferred, D5B/P01 execution closed. Stop reading assignments at the first divider.
+
+---
+
 # R03 · Reviewed Option B release · LV06-B current variants
 
 **R03-M07-VARIANTS-LV06-B — Local Validation.** Owner option B is approved and independent R02 returned PassFocusedVariantCapacitySourceOnly; VC-IR-01 Closed_SourceOnly. This documentation-only release binds exact corrected P8 `50a8b889f6892fcb680bf9e3cde610ecc59f50f5`, tree `aea1b350757d2dc1368e3c726c37ab1c141b5336`, to independent publication `3afe78a74d530aa0fab93d85e6752072e0152d8f`. Read [README](../README.md), [review](../History/M07R/R03/capacity-lv06-b/R02/INDEPENDENT_REVIEW.md), [release](../History/M07R/R03/capacity-lv06-b/RELEASE.json) and **[complete Local Validation plan](../History/M07R/R03/capacity-lv06-b/LOCAL_VALIDATION_PLAN.md)** before any action. Release SHA-256 `cab7fc33b2380c751b08778c7df20b94239a00a9a81a10902bd7a00676d6159f`. Use exact latest demo HEAD from the handoff; preserve the three sibling pins.
