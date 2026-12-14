@@ -1,3 +1,13 @@
+# R03 · LV07 exact allocation accounting · Independent Review R01
+
+**R03-M07-LV07-ALLOCATION-ACCOUNTING-R01 — Independently Review.** Custody return `d616ee407361c847ab9326ed74cbc8a02f66fcd1`: 3,017 sealed files matched, zero unbound; one old allocation row remains 897,024 bytes lower. PI reconciled the return and prepared exact source P10 `2ff700831ea18aa460b18d77eb6a058fcf407982`, tree `78043cf219499612457da96a25ddca7585c4a8f0`. Read [README](../README.md), [custody reconciliation](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/CUSTODY_RECONCILIATION.json), [primary evidence](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/PRIMARY_EVIDENCE.json) and **[independent review request](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/INDEPENDENT_REVIEW_REQUEST.md)**. The three siblings are unchanged.
+
+Review one fixed allocation disposition: exact fresh custody observation at each sample, one exact diagnosed allocation row, all other rows unchanged, independent measured total plus 897,024-byte charge, no cleanup credit. Original strict route and historical release preserved. New explicit review/release required, same 23 GiB generation-only scope, ordinary 16 GiB, 25/26 GiB planning only. PI's 15 focused tests per mode passed with synthetic dependency stand-ins. Return PassLV07AllocationAccountingSourceOnly or ReturnRequired. No RELEASE.json, Local assignment, generation, retirement, general tolerance or acceptance.
+
+Both High findings and H2 remain open; 5+1 preserved, M08A closed, X02 deferred, D5B/P01 execution closed. Stop reading assignments at the first divider.
+
+---
+
 # R03 · LV07 protected allocation discrepancy · read-only Local Validation
 
 **R03-M07-FRESH-ON-LV07-CUSTODY.** LV07 returned Blocked before admission at `9b66227009c06ccb23421a7bd36dbb1b65bd29a6`. One LV06-B control allocation fell by 897,024 bytes; the reported indexed hashes and identities matched. PI reconciled the records and prepared a read-only diagnostic at `4a9c9d84bfedd798f77fc4f87e7771c2cc504838`, tree `f15a6c05b3938657d15a0fce876c714482bf5173`. Read [README](../README.md), [LV07 result](../History/M07R/R03/fresh-on-lv07/LV07/RESULT.json), [PI evidence](../History/M07R/R03/fresh-on-lv07/CUSTODY/PRIMARY_EVIDENCE.json) and **[current Local plan](../History/M07R/R03/fresh-on-lv07/CUSTODY/LOCAL_VALIDATION_PLAN.md)**. Exact demo HEAD is in the prompt; three siblings unchanged.

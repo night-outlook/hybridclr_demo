@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[LV07 blocked before admission](../History/M07R/R03/fresh-on-lv07/LV07/RESULT.json) · [Targeted custody audit](../History/M07R/R03/fresh-on-lv07/CUSTODY/LOCAL_VALIDATION_PLAN.md)** · One LV06-B root allocation decreased by 897,024 bytes; all 74 roots remain present. Cause unknown. PI reconciled five published record digests and added a read-only sealed-file roster audit with 12 synthetic tests per mode. No rebaseline, credit or cap activation. Fresh installation and generation NotRun.
+**[LV07 custody reconciled](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/CUSTODY_RECONCILIATION.json) · [Accounting source review](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/INDEPENDENT_REVIEW_REQUEST.md)** · 3,017 sealed files matched, zero unbound files, signature and fixture/trace checks passed. The sole allocation difference of 897,024 bytes persists; cause unknown. PI proposes one exact observation-bound disposition with the original conservative charge. No rebaseline, credit or new generation authorization.
 
 **14 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · Local completes the targeted read-only custody check. PI reviews the actual result before proposing any separately reviewed accounting correction. Do not retry generation.
+**Next** · Critical independent review of P10's fixed accounting disposition. Generation is not authorized; preserve all 74 historical roots.
 
 ## What blocks H2
 
@@ -25,8 +25,8 @@
 
 ## Next checkpoints
 
-1. **LV** returns exact sealed-file custody and fixture/trace results for the allocation discrepancy, without writing any pool root.
-2. **PI** reconciles custody and prepares a separately reviewed accounting disposition before any fresh ON generation. Full ON/OFF, additional calls and RC5 remain open.
+1. **IR** reviews the exact P10 accounting correction and returns source-only verdict.
+2. **PI** prepares a separate LV07-R02 release only after a passing review. Actual fresh generation, full ON/OFF, additional calls and RC5 remain open.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
 ## Evidence so far

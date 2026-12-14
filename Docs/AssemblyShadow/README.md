@@ -1,6 +1,6 @@
 > **[Progress dashboard](Plan/PROGRESS.md)** · [Detailed status](Plan/CURRENT_STATUS.md). Earlier Web handoffs below are historical.
 
-**Current R03 assignment:** [LV07 allocation custody diagnostic](Handoff/WEB_TO_LOCAL.md). Generation blocked; read-only Local Validation only. The older D5B requests below are historical and execution stays closed.
+**Current R03 assignment:** [LV07 exact allocation accounting independent source review](Handoff/WEB_TO_LOCAL.md). Custody audit reconciled; generation remains blocked pending separate reviewed release. The older D5B requests below are historical and execution stays closed.
 
 # G2 preparation · Critical decision on the supervisor’s parent
 

@@ -1,0 +1,76 @@
+{
+  "kind": "R03LV07CustodyPIReconciliationV1",
+  "return": "d616ee407361c847ab9326ed74cbc8a02f66fcd1",
+  "returnTree": "de4f931d71d83aec4bf4287263952db3a912e35a",
+  "previousHead": "f6048ff79f068aeb846be98246b246e04fbb5016",
+  "resultSha256": "cf5463fb819d7e1dd30aa89a92ae97bdc6b37ab27724a91b3c946beb20b3d5c5",
+  "verifiedPublishedCopies": 11,
+  "commandRecords": 12,
+  "exactCopiesAndReportedSealsMatched": true,
+  "returnScope": {
+    "files": 14,
+    "documentationOnly": true,
+    "soleParentVerified": true
+  },
+  "archivedOriginalStderr": {
+    "status": "Both reported matched",
+    "scope": "PI rehashed published streams.json and matched expected/observed commitments to LV07 RESULT. Mac raw stderr not published; no PI rehash of these raw originals."
+  },
+  "custody": {
+    "sealedFiles": 3017,
+    "currentFiles": 3017,
+    "unboundFiles": 0,
+    "stageFiles": 1253,
+    "appFiles": 22,
+    "records": 1170,
+    "actions": 289,
+    "outputs": 576,
+    "localCompilerInputs": 1205,
+    "externalCompilerInputsNotRead": 2466,
+    "signature": "PassedReported",
+    "normalTests": 12,
+    "optimizedTests": 12,
+    "fixtures": 15,
+    "trace": "MatchedReported",
+    "currentObservationSha256": "8a5d6950ba6d08e7767698d3fb05ff070e7d22243756ab533ee0c143d7d239ed",
+    "sealedIdentitySha256": "e9c25cca0054869adde78c6721f8bc712f984a6e6c8d807099868ee05eb1e380",
+    "directoryRosterSha256": "483ff996aa8eb06055135dd23bfd6d9b4624e460f4967bb8b78438b217578fda"
+  },
+  "disposition": {
+    "kind": "LV07ExactAllocationReconciliationV1",
+    "custodyReturn": "d616ee407361c847ab9326ed74cbc8a02f66fcd1",
+    "custodySha256": "156225cac91b42ffd4031854e83b25bb0f11b2f3b4af33e70802a8b159c8d06f",
+    "observedInventorySha256": "e1ed547936e96612a96c564f6a129dbfdc668de6635b6bbc311e54e15533b039",
+    "originalInventorySha256": "9d463b9eda1102bc9ffcfa38fe80210ed92615f22914502f6fc28168dff6810a",
+    "root": "43f26493-75a3-4c2e-9133-e3ef83fde527",
+    "pinnedBytes": 378695680,
+    "observedBytes": 377798656,
+    "chargeAdjustmentBytes": 897024,
+    "allocationCause": "Unknown"
+  },
+  "storage": {
+    "protectedRoots": 74,
+    "unchangedRows": 73,
+    "onlyChangedRoot": "43f26493-75a3-4c2e-9133-e3ef83fde527",
+    "oldBytes": 378695680,
+    "observedBytes": 377798656,
+    "deltaBytes": -897024,
+    "measuredRetainedBytes": 16993296384,
+    "chargedRetainedBytes": 16994193408,
+    "freeBeforeBytes": 83686203392,
+    "freeAfterBytes": 83685609472,
+    "newRoots": [],
+    "retiredRoots": [],
+    "cleanupCreditBytes": 0
+  },
+  "decision": "Separate accounting disposition proposed; no baseline replacement, capacity credit or general tolerance. Gate stays closed pending critical independent source review and a separate release.",
+  "limits": [
+    "The exact sealed roster and sampled metadata match current report; historical per-file allocation, unsealed contents, continuous custody and cause are not established.",
+    "No actual fresh generation or supervised build/Player; previous failed attempt remains Blocked.",
+    "No rebaseline or retrospective proof promotion."
+  ],
+  "buildAccepted": false,
+  "runtimeAcceptance": false,
+  "H2Passed": false,
+  "R03Accepted": false
+}

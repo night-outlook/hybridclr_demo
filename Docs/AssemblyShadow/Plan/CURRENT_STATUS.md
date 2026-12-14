@@ -1,6 +1,6 @@
-# M07R / R03 · LV07 admission blocked; custody audit · 2026-12-14
+# M07R / R03 · LV07 custody matched; accounting review pending · 2026-12-14
 
-**[LV07 blocked before admission](../History/M07R/R03/fresh-on-lv07/LV07/RESULT.json) · [Targeted custody audit](../History/M07R/R03/fresh-on-lv07/CUSTODY/LOCAL_VALIDATION_PLAN.md)** · One LV06-B root allocation decreased by 897,024 bytes; all 74 roots remain present. Cause unknown. PI reconciled five published record digests and added a read-only sealed-file roster audit with 12 synthetic tests per mode. No rebaseline, credit or cap activation. Fresh installation and generation NotRun.
+**[LV07 custody reconciled](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/CUSTODY_RECONCILIATION.json) · [Accounting source review](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/INDEPENDENT_REVIEW_REQUEST.md)** · 3,017 sealed files matched, zero unbound files, signature and fixture/trace checks passed. The sole allocation difference of 897,024 bytes persists; cause unknown. PI proposes one exact observation-bound disposition with the original conservative charge. No rebaseline, credit or new generation authorization.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 

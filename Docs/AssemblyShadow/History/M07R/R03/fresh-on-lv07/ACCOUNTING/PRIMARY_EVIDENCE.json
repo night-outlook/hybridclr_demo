@@ -1,0 +1,83 @@
+{
+  "kind": "R03LV07AccountingPrimaryEvidenceV1",
+  "task": "R03-M07-LV07-ALLOCATION-ACCOUNTING-R01",
+  "base": "d616ee407361c847ab9326ed74cbc8a02f66fcd1",
+  "baseTree": "de4f931d71d83aec4bf4287263952db3a912e35a",
+  "source": "2ff700831ea18aa460b18d77eb6a058fcf407982",
+  "tree": "78043cf219499612457da96a25ddca7585c4a8f0",
+  "sourceBlobs": {
+    "Tools/AssemblyShadow/R03IR/lv07_accounting.py": "ada8e226491272bd185366cd07bd88e2f9dab560",
+    "Tools/AssemblyShadow/R03IR/fresh_on_capacity.py": "80ed78d22e68cbc1a3040c7d69cfce0e2a678c55",
+    "Tools/AssemblyShadow/R03IR/fresh_on_generation.py": "991e1014267e3e1a6edefd6659aec19c37d58300",
+    "Tools/AssemblyShadow/R03IR/test_lv07_accounting.py": "03de91be7b3bb1e0393f2c7264e902c79f51c75f"
+  },
+  "unchangedPolicyBlob": "f0d3ab36ea59e5aa0276b3d3a0f01462c854db11",
+  "unchangedCustodyBlob": "d45e233ae5044cfc658fbcdc5f19a99d93614594",
+  "siblings": {
+    "hybridclr": "44dac41db5a110623f9cac7754eb2d3969628023",
+    "hybridclr_unity": "948c0e3b4f8891481301770115e8ba4945eea6de",
+    "il2cpp_plus": "ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe"
+  },
+  "disposition": {
+    "kind": "LV07ExactAllocationReconciliationV1",
+    "custodyReturn": "d616ee407361c847ab9326ed74cbc8a02f66fcd1",
+    "custodySha256": "156225cac91b42ffd4031854e83b25bb0f11b2f3b4af33e70802a8b159c8d06f",
+    "observedInventorySha256": "e1ed547936e96612a96c564f6a129dbfdc668de6635b6bbc311e54e15533b039",
+    "originalInventorySha256": "9d463b9eda1102bc9ffcfa38fe80210ed92615f22914502f6fc28168dff6810a",
+    "root": "43f26493-75a3-4c2e-9133-e3ef83fde527",
+    "pinnedBytes": 378695680,
+    "observedBytes": 377798656,
+    "chargeAdjustmentBytes": 897024,
+    "allocationCause": "Unknown"
+  },
+  "tests": {
+    "environment": "Linux Python 3.13.5, Git 2.47.3; direct Git DNS unavailable",
+    "sourceTransfer": "Exact connector text copies checked with git hash-object (all four changed sources and unchanged space_policy.py match).",
+    "normal": {
+      "command": "python3 -B run_focused.py",
+      "passed": 15,
+      "exit": 0,
+      "combinedSha256": "6752a97b0b0bdd93af2858d1c6c7d8dd6b1edb803e7c8ea8d822069580840bd6"
+    },
+    "optimized": {
+      "command": "python3 -B -O run_focused.py",
+      "passed": 15,
+      "exit": 0,
+      "combinedSha256": "1fa4edeec9b0eb2ed61738bcd7dce504946b615f2a42b2062fb6123745e2096f"
+    },
+    "fixtureStubsSha256": "805c5a76fe3e46445795ea0abee8e974efcc16d96045bd01d14ef354d598a0ea",
+    "runnerSha256": "4002b6883d96374382de39c33b6688300ea9a6953a50053b681b44210531a6c5",
+    "syntaxAndTrailingWhitespace": "Passed",
+    "standIns": [
+      "lv07_custody constants and fail-closed audit; synthetic observations injected in tests",
+      "release_trial trial/POOL/recheck",
+      "admission_inventory Git and DEMO; build_capture read/file/hash/require",
+      "preparer and generation inspection dependencies"
+    ],
+    "scope": "Actual changed accounting, capacity, generation wrapper and focused test code; real temporary Git for release tests; synthetic lifecycle and observation inputs. No actual Mac custody, full prior suite, Editor, installation or compiler/Player run."
+  },
+  "projection": {
+    "actualRetainedBytes": 16993296384,
+    "chargedRetainedBytes": 16994193408,
+    "latestFreeBytes": 83685609472,
+    "ordinaryConservativeHeadroomBytes": 185675776,
+    "generationCapGiB": 23,
+    "generationProjectedRetainedBytes": 23453421568,
+    "projectedHeadroomBytes": 1242640384,
+    "requiredFreeBytes": 79473672192,
+    "freeMarginBytes": 4211937280,
+    "onPlanningGiB": 25,
+    "futureCeilingGiB": 26,
+    "cleanupCreditBytes": 0
+  },
+  "sourceRosterVerified": true,
+  "releasePublished": false,
+  "localAssignment": "None",
+  "independentReview": "Pending",
+  "buildAccepted": false,
+  "runtimeAcceptance": false,
+  "R03Accepted": false,
+  "H2Passed": false,
+  "ReadyForHumanReviewGate": false,
+  "D5BLocalExecution": "CLOSED_NO_LOCAL_EXECUTION"
+}
