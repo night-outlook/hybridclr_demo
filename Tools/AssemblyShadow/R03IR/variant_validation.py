@@ -83,6 +83,8 @@ def observe(args, generation, *, variant=False):
 def execute(args):
     phase = args.phase
     variant = getattr(args, 'capacity_release', False)
+    require(variant or getattr(args, 'previous_sha256', None) is None,
+            'Predecessor is only valid for scoped LV06')
     if phase == 'history':
         require(not variant, 'Historical replay cannot select LV06 capacity release')
         return history(args)
@@ -90,6 +92,10 @@ def execute(args):
         require(sys.platform == 'darwin', 'Mac required')
     released = capacity.release(args, build.POOL) if variant else None
     before = capacity.storage(build.POOL) if variant else None
+    if variant:
+        capacity.check_phase_roster(phase, before)
+        workspace_sha = sha(file(args.workspace))
+        previous = capacity.previous_result(args, build.POOL, released, workspace_sha)
     root = args.control
     mb.task(root, fresh=phase in ('inspect', 'build'))
     generation = native.load(args)
@@ -113,8 +119,13 @@ def execute(args):
     require(native.load(args) == generation, 'Workspace or generation changed during '+phase)
     if variant:
         exact(capacity.release(args, build.POOL), released, 'Capacity release changed')
+        exact(sha(file(args.workspace)), workspace_sha, 'LV06 workspace record changed')
+        exact(capacity.previous_result(args, build.POOL, released, workspace_sha), previous,
+              'LV06 predecessor changed')
+        after = capacity.storage(build.POOL)
+        capacity.check_phase_roster(phase, after, completed=True)
         result.update(capacityReleaseSha256=released['releaseSha256'], capacityBefore=before,
-                      capacityAfter=capacity.storage(build.POOL))
+                      capacityAfter=after, phaseCompleted=True, previousPhaseSha256=previous)
     return dict(result, kind='R03VariantValidationV1', phase=phase, workspaceSha256=sha(file(args.workspace)),
                 historicalCompilerReadsProven=False, buildAccepted=False, runtimeAcceptance=False)
 
@@ -130,6 +141,8 @@ def parse(argv):
             cmd.add_argument('--control', type=Path, required=True)
             cmd.add_argument('--capacity-release', action='store_true',
                              help='Use only the published, independently reviewed LV06 successor')
+            cmd.add_argument('--previous-sha256',
+                             help='Digest of successful preceding scoped phase JSON')
         if phase in ('history', 'inspect'):
             continue
         cmd.add_argument('--binding', required=True)
