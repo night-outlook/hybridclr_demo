@@ -1,6 +1,6 @@
 > **[Progress dashboard](Plan/PROGRESS.md)** · [Detailed status](Plan/CURRENT_STATUS.md). Earlier Web handoffs below are historical.
 
-**Current R03 assignment:** [VC-IR-01 capacity source re-review R02](Handoff/WEB_TO_LOCAL.md). No Local assignment. The older D5B requests below are historical and execution stays closed.
+**Current R03 assignment:** [LV06-B reviewed scoped continuation](Handoff/WEB_TO_LOCAL.md). Local Validation only after locked live admission. The older D5B requests below are historical and execution stays closed.
 
 # G2 preparation · Critical decision on the supervisor’s parent
 

@@ -1,6 +1,6 @@
-# M07R / R03 · VC-IR-01 corrected; independent re-review pending · 2026-12-13
+# M07R / R03 · VC-IR-01 source closed; LV06-B awaiting Mac · 2026-12-13
 
-**[LV06 reconciled](../Handoff/LOCAL_VALIDATION.md) · [VC-IR-01 corrected; independent re-review pending](../History/M07R/R03/capacity-lv06-b/R02/INDEPENDENT_REVIEW_REQUEST.md)** · R01 returned inconsistent individual settlement bounds. PI corrected the scoped checks and successful predecessor-result chain; both old probe discrepancies now refuse. The 16 GiB default remains operative; 17 GiB pending reviewed release, 26 GiB future ceiling. No current compiler or Player run.
+**[VC-IR-01 Closed_SourceOnly](../History/M07R/R03/capacity-lv06-b/R02/INDEPENDENT_REVIEW.md) · [LV06-B ready for locked Mac admission](../Handoff/WEB_TO_LOCAL.md)** · Independent R02 passed; PI published the reviewed 17 GiB scoped release for one current variant build and three cases plus replays. The default 16 GiB and future ceiling of 26 GiB remain distinct. No current native or Player execution yet.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 

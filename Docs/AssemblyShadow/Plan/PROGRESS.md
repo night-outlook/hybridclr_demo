@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[LV06 reconciled](../Handoff/LOCAL_VALIDATION.md) · [VC-IR-01 corrected; independent re-review pending](../History/M07R/R03/capacity-lv06-b/R02/INDEPENDENT_REVIEW_REQUEST.md)** · R01 returned inconsistent individual settlement bounds. PI corrected the scoped checks and successful predecessor-result chain; both old probe discrepancies now refuse. The 16 GiB default remains operative; 17 GiB pending reviewed release, 26 GiB future ceiling. No current compiler or Player run.
+**[VC-IR-01 Closed_SourceOnly](../History/M07R/R03/capacity-lv06-b/R02/INDEPENDENT_REVIEW.md) · [LV06-B ready for locked Mac admission](../Handoff/WEB_TO_LOCAL.md)** · Independent R02 passed; PI published the reviewed 17 GiB scoped release for one current variant build and three cases plus replays. The default 16 GiB and future ceiling of 26 GiB remain distinct. No current native or Player execution yet.
 
 **13 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · Focused independent re-review of VC-IR-01. PI prepares the exact successor release only after a pass. No active Local assignment.
+**Next** · LV executes the reviewed scoped continuation only after fresh passing admission. Preserve original LV06 results and all protected roots.
 
 ## What blocks H2
 
@@ -25,8 +25,8 @@
 
 ## Next checkpoints
 
-1. **IR** reviews VC-IR-01 correction and predecessor results. No repeated LV06 historical read-only cycle.
-2. **PI** consumes the independent source verdict and publishes an exact LV06 successor release only if accepted. Fresh installation, ordinary ON/OFF, additional managed calls and RC5 remain open.
+1. **LV** returns the current variants build, audit, three Player observations and two read-only replays, or exact blocker, under the scoped capacity release.
+2. **PI** reconciles LV06-B and measured settled storage before preparing the next phase. Fresh installation, ordinary ON/OFF, additional managed calls and RC5 remain open.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
 ## Evidence so far

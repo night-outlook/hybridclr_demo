@@ -1,3 +1,13 @@
+# R03 · Reviewed Option B release · LV06-B current variants
+
+**R03-M07-VARIANTS-LV06-B — Local Validation.** Owner option B is approved and independent R02 returned PassFocusedVariantCapacitySourceOnly; VC-IR-01 Closed_SourceOnly. This documentation-only release binds exact corrected P8 `50a8b889f6892fcb680bf9e3cde610ecc59f50f5`, tree `aea1b350757d2dc1368e3c726c37ab1c141b5336`, to independent publication `3afe78a74d530aa0fab93d85e6752072e0152d8f`. Read [README](../README.md), [review](../History/M07R/R03/capacity-lv06-b/R02/INDEPENDENT_REVIEW.md), [release](../History/M07R/R03/capacity-lv06-b/RELEASE.json) and **[complete Local Validation plan](../History/M07R/R03/capacity-lv06-b/LOCAL_VALIDATION_PLAN.md)** before any action. Release SHA-256 `cab7fc33b2380c751b08778c7df20b94239a00a9a81a10902bd7a00676d6159f`. Use exact latest demo HEAD from the handoff; preserve the three sibling pins.
+
+Hold the original Mac workspace lock. Verify all 71 prior roots unchanged and the three fixed new UUIDs absent. Scoped 17 GiB applies only after passing live admission; all other work retains 16 GiB, 26 GiB remains future ceiling. Run the specified 516-method normal and optimized regressions, policy and observer checks, inspect, one current N3/V3 native variants build, audit, three Player cases and two read-only replays. Preserve every predecessor report and actual command exit/digest. No historical replay rerun, Editor, installation, full generation, OFF, native tail, retirement, cleanup credit or retry. Compare replay semantics separately from live capacity samples. Publish the compact LV06-B return as instructed.
+
+Both High findings and H2 remain open; 5+1 preserved, M08A closed, X02 deferred, D5B/P01 execution closed. No product acceptance. Stop reading assignments at the first divider.
+
+---
+
 # R03 · VC-IR-01 corrected · Independent re-review R02
 
 **R03-M07-VARIANT-CAPACITY-R02** · Review scoped phase settlement limits and predecessor-result continuity. [R01 independent return](../History/M07R/R03/capacity-lv06-b/INDEPENDENT_REVIEW.md) · [R02 review request](../History/M07R/R03/capacity-lv06-b/R02/INDEPENDENT_REVIEW_REQUEST.md) · [primary evidence](../History/M07R/R03/capacity-lv06-b/R02/PRIMARY_EVIDENCE.json). Corrected P8 `50a8b889f6892fcb680bf9e3cde610ecc59f50f5`, tree `aea1b350757d2dc1368e3c726c37ab1c141b5336`; this publication is documentation-only. The original IR probes reproduce both R01 discrepancies; R02 has zero mismatches. 10 new synthetic tests passed in both Python modes with explicitly limited dependency fixtures.

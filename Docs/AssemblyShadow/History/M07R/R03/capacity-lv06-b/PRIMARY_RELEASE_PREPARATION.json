@@ -1,0 +1,94 @@
+{
+  "kind": "R03VariantCapacityPIReleasePreparationV1",
+  "task": "R03-M07-VARIANTS-LV06-B",
+  "verdictConsumed": "PassFocusedVariantCapacitySourceOnly",
+  "finding": "VC-IR-01",
+  "disposition": "Closed_SourceOnly",
+  "approvedCheckpoint": "672b18b5a6e373fcc16a36b1804857ab0bb2f11f",
+  "reviewedSource": "50a8b889f6892fcb680bf9e3cde610ecc59f50f5",
+  "reviewedTree": "aea1b350757d2dc1368e3c726c37ab1c141b5336",
+  "independentPublication": "3afe78a74d530aa0fab93d85e6752072e0152d8f",
+  "independentTree": "4269be343ba6093b88884b349fdc4f676e61e9eb",
+  "reviewMarkerBlob": "24e788781a4e45267e0a37a3c5578f9ff3ec7698",
+  "releaseBlob": "be9957730c74a3dd550c0ebf1039b40ff5b4adcb",
+  "releaseSha256": "cab7fc33b2380c751b08778c7df20b94239a00a9a81a10902bd7a00676d6159f",
+  "localPlanBlob": "24218fcc040b75b416aee03e5c5d16fdd4df4b46",
+  "sourceBlobs": {
+    "Tools/AssemblyShadow/Maintenance/space_policy.py": "f0d3ab36ea59e5aa0276b3d3a0f01462c854db11",
+    "Tools/AssemblyShadow/R03IR/modifier_space.py": "82fbe64c52498f78028bac31416eaaa6888c5782",
+    "Tools/AssemblyShadow/R03IR/generic_space.py": "12ac539ecde9ca17c6f2e5eb0b53efe0c81860b8",
+    "Tools/AssemblyShadow/R03IR/variant_capacity.py": "b271d1e90b1954cf9ae0578efb917564a7e0eaae",
+    "Tools/AssemblyShadow/R03IR/modifier_binding.py": "7574b6f55309cda2982dcac54aed3bfd8b57a4e5",
+    "Tools/AssemblyShadow/R03IR/variant_native.py": "2e5bf45010187066498d8a87b34484f6e7650209",
+    "Tools/AssemblyShadow/R03IR/variant_validation.py": "fd40cec7ac0e64a842a530f86af28aeb40926a6e",
+    "Tools/AssemblyShadow/R03IR/test_variant_capacity.py": "e7846f99f286af3df84c054575199439588e9ed1",
+    "Tools/AssemblyShadow/R03IR/test_variant_settlement.py": "41f4a25d068b0071e40e597e553018eab7dc6d14"
+  },
+  "verified": {
+    "sourceRoster": 9,
+    "reviewDeltaDocsOnly": true,
+    "sourceAncestry": true,
+    "markerAndReportsAgree": true,
+    "priorClosingBlob": "233b9eccb29c08c0704972d9cbeb70941216c1e7",
+    "independentTestsPerMode": 26,
+    "boundaryComparisons": 9,
+    "plannerComparisons": 18,
+    "driverChecks": 11,
+    "settlementContradictions": 0
+  },
+  "previousRetainedBytes": 16614498304,
+  "previousFreeBytes": 84165980160,
+  "protectedRoots": 71,
+  "plannedGrowthMiB": {
+    "audit": 16,
+    "build": 640,
+    "player": 512
+  },
+  "plannedPeakMiB": {
+    "audit": 1024,
+    "build": 6144,
+    "player": 1024
+  },
+  "projectedRetainedBytes": 17839235072,
+  "projectedHeadroomBytes": 414375936,
+  "defaultCapGiB": 16,
+  "focusedCapGiB": 17,
+  "futureCeilingGiB": 26,
+  "scope": "R03-M07-VARIANTS-LV06-B",
+  "releaseActivation": "ScopedOnlyAfterLiveAdmission",
+  "retirementAuthorized": false,
+  "cleanupCreditBytes": 0,
+  "decisions": [
+    "Keep new control intermediates and all evidence until PI consumes the LV06-B return; no projected cleanup credit.",
+    "Use a conservative serial audit/build/Player capacity projection as additional preflight; fresh phase checks remain mandatory.",
+    "Run prior 490 regression methods plus 26 new methods per mode and the separate storage/observer suites on Mac.",
+    "Compare two full replay records except only the live capacityBefore and capacityAfter fields."
+  ],
+  "validation": {
+    "mode": "Connector metadata, source-blob and record-level reconciliation; release JSON serialized and SHA-256 checked separately",
+    "newSourceTestsRun": false,
+    "localCheckoutVerified": false,
+    "actualMacCapacityMeasured": false,
+    "nativeBuildRun": false,
+    "playerRun": false,
+    "limitations": "Independent reported synthetic checks consumed; full Mac regression, lock, custody and live capacity remain LV obligations. Passing source review is not build/runtime acceptance."
+  },
+  "connector": {
+    "readWriteVerifiedAllFour": true,
+    "priorSmokeRefsVerified": true,
+    "remainingSmokeBranch": "codex/smoke-pi-r03-20261213-e3165439e1",
+    "newSmokeBranchesCreated": false
+  },
+  "siblingPins": {
+    "hybridclr": "44dac41db5a110623f9cac7754eb2d3969628023",
+    "hybridclr_unity": "948c0e3b4f8891481301770115e8ba4945eea6de",
+    "il2cpp_plus": "ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe"
+  },
+  "buildAccepted": false,
+  "runtimeAcceptance": false,
+  "R03Accepted": false,
+  "H2Passed": false,
+  "ReadyForHumanReviewGate": false,
+  "D5BLocalExecution": "CLOSED_NO_LOCAL_EXECUTION",
+  "next": "LV06-B after published exact release and locked admission"
+}
