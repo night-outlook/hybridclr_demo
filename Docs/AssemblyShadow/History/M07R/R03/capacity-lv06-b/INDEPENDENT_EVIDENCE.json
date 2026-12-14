@@ -1,0 +1,132 @@
+{
+  "kind": "R03VariantCapacityIndependentEvidenceV1",
+  "task": "R03-M07-VARIANT-CAPACITY-R01",
+  "source": "8acfeab4332a636cf909c20054209ea6fa48ac7c",
+  "tree": "b905773fbc3dffd84dfd44b799080e74d9d6e5dd",
+  "incomingHead": "650ca9b15865eb105504e1847e492849b01e122c",
+  "approvedCheckpoint": "672b18b5a6e373fcc16a36b1804857ab0bb2f11f",
+  "verdict": "ReturnRequired",
+  "materialFindings": [
+    {
+      "id": "VC-IR-01",
+      "status": "Open",
+      "severity": "Material",
+      "subject": "Fixed-phase settlement allowance inconsistency",
+      "sourceLocations": [
+        "Tools/AssemblyShadow/R03IR/variant_capacity.py:103-119",
+        "Tools/AssemblyShadow/R03IR/generic_space.py:108-126",
+        "Tools/AssemblyShadow/R03IR/variant_validation.py:execute"
+      ],
+      "liveClose": "Refused",
+      "boundary": "Accepted",
+      "scope": "Synthetic accounting only; actual Mac behavior not observed"
+    }
+  ],
+  "sourceBlobs": {
+    "Tools/AssemblyShadow/Maintenance/space_policy.py": "f0d3ab36ea59e5aa0276b3d3a0f01462c854db11",
+    "Tools/AssemblyShadow/R03IR/modifier_space.py": "82fbe64c52498f78028bac31416eaaa6888c5782",
+    "Tools/AssemblyShadow/R03IR/generic_space.py": "12ac539ecde9ca17c6f2e5eb0b53efe0c81860b8",
+    "Tools/AssemblyShadow/R03IR/variant_capacity.py": "0dbd2db6e4c844f000c38e02f4cec0cd9f415a68",
+    "Tools/AssemblyShadow/R03IR/modifier_binding.py": "7574b6f55309cda2982dcac54aed3bfd8b57a4e5",
+    "Tools/AssemblyShadow/R03IR/variant_native.py": "2e5bf45010187066498d8a87b34484f6e7650209",
+    "Tools/AssemblyShadow/R03IR/variant_validation.py": "02463836899a6dd326b57fa21f9e8dc4f71f5b7c",
+    "Tools/AssemblyShadow/R03IR/test_variant_capacity.py": "e7846f99f286af3df84c054575199439588e9ed1"
+  },
+  "additionalExactTestBlobs": {
+    "Tools/AssemblyShadow/R03IR/test_modifier_space.py": "6bf4d8bcac796379e8c89c8b9d87eeef8f8cda01",
+    "Tools/AssemblyShadow/Maintenance/test_space_policy.py": "1c26613c81376df08141113290bc41984be6e5c6"
+  },
+  "environment": {
+    "os": "Linux",
+    "python": "3.13.5",
+    "git": "2.47.3",
+    "directGit": "DNS resolution failed",
+    "checkout": "Absent",
+    "transport": "Immutable connector reads; four modules and three test files matched exact Git blobs",
+    "standIn": "release_trial.POOL only"
+  },
+  "runs": [
+    {
+      "test": "test_variant_capacity",
+      "normal": 16,
+      "optimized": 16,
+      "normalExit": 0,
+      "optimizedExit": 0,
+      "normalStdoutSha256": "2f6cd56c4a64626f217fed730fb7087e8534bdac7464fdb0809d33a2778830dc",
+      "optimizedStdoutSha256": "2ba055c81f38ffe1a0921a8108db07f4f7a42e84ce2d3306511e4e30ddbdb151"
+    },
+    {
+      "test": "test_modifier_space",
+      "normal": 7,
+      "optimized": 7,
+      "normalExit": 0,
+      "optimizedExit": 0,
+      "normalStdoutSha256": "fd49aba5f35c938be43436424bc3c2f9f2397a091da4f7e2a3cf10e5b4ba5abf",
+      "optimizedStdoutSha256": "55c443882838af1a647fbd8c514e974fa1fc55b0f5546ea5d7e5f0d11fdd0998"
+    },
+    {
+      "test": "Maintenance/test_space_policy",
+      "normal": 4,
+      "optimized": 4,
+      "normalExit": 0,
+      "optimizedExit": 0,
+      "normalStdoutSha256": "472618d3b146b591f34bb281993dde7046f9535a387e7fbc131d4256928e59c6",
+      "optimizedStdoutSha256": "348ef8267cc8bbf38b2b54354da4ca2ca272768a63150272b5133a3fd5d466cd"
+    }
+  ],
+  "probes": [
+    {
+      "script": "independent_probe.py",
+      "sha256": "e3d9cb880c559edf9541ad71edb634a25261b918926e0d56a2ce7b5b6aae1088",
+      "result": "boundary-results.json",
+      "resultSha256": "55f912ffce2182ecefaf4a3ef02b85777f12085c900d98df977755b99b25efcb",
+      "normalOptimizedCmpExit": 0,
+      "boundaryCases": 9,
+      "mismatches": 2,
+      "plannerAgreementCases": 18
+    },
+    {
+      "script": "settlement_monitor_probe.py",
+      "sha256": "a104b532b138265b4747ff14c088ef035f9c39d2c22241879265d531c15f69e4",
+      "result": "settlement-results.json",
+      "resultSha256": "92bd3d1f3ea08195be2f0c448f7e51c684fef4855b3ac1b4922af5ee831efd45",
+      "normalOptimizedCmpExit": 0,
+      "cases": 2
+    }
+  ],
+  "notRun": [
+    "Full repository suite",
+    "test_generic_space",
+    "test_variant_native",
+    "test_variant_space",
+    "real variant_validation and modifier_binding integration",
+    "Mac and Unity",
+    "native build",
+    "Player"
+  ],
+  "prior": {
+    "blob": "233b9eccb29c08c0704972d9cbeb70941216c1e7",
+    "unchangedAtApprovedP7H": true,
+    "roots": 71,
+    "retainedBytes": 16614498304,
+    "freeBytes": 84165980160,
+    "projectedRetainedBytes": 17839235072,
+    "projectedHeadroomBytes": 414375936
+  },
+  "defaultCapGiB": 16,
+  "focusedCapGiB": 17,
+  "futureCeilingGiB": 26,
+  "activation": "BlockedPendingCorrectionAndReview",
+  "cleanupCreditBytes": 0,
+  "retirementAuthorized": false,
+  "releasePublished": false,
+  "passMarkerPublished": false,
+  "localAssignment": "None",
+  "implementationEdits": false,
+  "buildAccepted": false,
+  "runtimeAcceptance": false,
+  "R03Accepted": false,
+  "H2Passed": false,
+  "ReadyForHumanReviewGate": false,
+  "D5BLocalExecution": "CLOSED_NO_LOCAL_EXECUTION"
+}
