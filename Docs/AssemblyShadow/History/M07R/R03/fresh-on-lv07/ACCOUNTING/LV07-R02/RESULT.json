@@ -1,0 +1,488 @@
+{
+  "task": "R03-M07-FRESH-ON-LV07-R02",
+  "status": "ReturnRequired",
+  "releaseHead": "5ddcf157f5fe92d0adfd1f2245b386fca5bdde99",
+  "source": "2ff700831ea18aa460b18d77eb6a058fcf407982",
+  "tree": "78043cf219499612457da96a25ddca7585c4a8f0",
+  "review": "0fd411078b5ff9ae2c4ce29c06e045e77be49c74",
+  "releaseSha256": "96cff61bae3fe5c49cdd33a3aba19bfd7a2d96c812c8c7ae4c44e55aac0a9b97",
+  "workspace": {
+    "workspaceRoot": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r",
+    "repositories": {
+      "hybridclr_demo": {
+        "path": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo",
+        "branch": "codex/assembly-shadow-mainline",
+        "sha": "5ddcf157f5fe92d0adfd1f2245b386fca5bdde99"
+      },
+      "hybridclr": {
+        "path": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr",
+        "branch": "codex/assembly-shadow-mainline",
+        "sha": "44dac41db5a110623f9cac7754eb2d3969628023"
+      },
+      "hybridclr_unity": {
+        "path": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity",
+        "branch": "codex/assembly-shadow-mainline",
+        "sha": "948c0e3b4f8891481301770115e8ba4945eea6de"
+      },
+      "il2cpp_plus": {
+        "path": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus",
+        "branch": "codex/assembly-shadow-mainline",
+        "sha": "ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe"
+      }
+    }
+  },
+  "workspaceSha256": "1615aa70577cdc671ab14dc067ed76b46fea83d19370e605df5a839e8e145cca",
+  "remotePinsMatched": true,
+  "lock": {
+    "path": "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/LOCKS/workspace",
+    "owner": "83520D36-1195-4239-8761-BD53CCBB86F7 LV07-R02",
+    "archive": "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/LOCKS/83520d36-1195-4239-8761-bd53ccbb86f7"
+  },
+  "tools": "tools.txt",
+  "unity": "/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app",
+  "roots": {
+    "pool": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs",
+    "audit": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/4f229ca4-4c2e-4e5f-a715-1a4f820bd305",
+    "trial": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/105ae4bd-934c-493e-a92c-08093184d5d9",
+    "external": "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/LV07-R02-preflight-4f229ca4-4c2e-4e5f-a715-1a4f820bd305"
+  },
+  "phases": {
+    "workspace": "Passed",
+    "custody": "Passed",
+    "retainedSignature": "Passed",
+    "fixtureTrace": "Passed",
+    "preflight": "Passed",
+    "auditAdmission": "Passed",
+    "normal": "Failed",
+    "optimized": "NotRun",
+    "policy": "NotRun",
+    "observer": "NotRun",
+    "generationAdmission": "Blocked",
+    "staging": "NotRun",
+    "installation": "NotRun",
+    "editorGeneration": "NotRun",
+    "compilerInspection": "NotRun",
+    "freshSignature": "NotRun",
+    "settlement": "Passed"
+  },
+  "firstError": {
+    "test": "test_lv07_accounting.Driver.test_corrected_predecessor_rejects_raw_projection",
+    "expected": "ValueError matching preflight projection",
+    "actual": "batch_contract.ContractError: Wrong reconciled preflight projection",
+    "traceback": "tests.stderr",
+    "cause": "Real build_capture.require raises ContractError, a RuntimeError subclass. The synthetic build_capture stand-in raises ValueError. The invalid predecessor was rejected."
+  },
+  "regressions": {
+    "normal": {
+      "ran": 558,
+      "errors": 1,
+      "failures": 0,
+      "skipped": 0
+    },
+    "optimized": null,
+    "policy": null,
+    "observer": null,
+    "hostFixtureOutput": "tests.txt"
+  },
+  "commandDirectory": "Tools/AssemblyShadow/R03IR",
+  "commands": {
+    "WORKSPACE": {
+      "locations": [
+        "lock"
+      ],
+      "command": "python3 -B -c $'\\nfrom pathlib import Path\\nimport subprocess,json\\nroot=Path.cwd().parent\\nrepos={}\\nfor k,v in {\"hybridclr_demo\":\"5ddcf157f5fe92d0adfd1f2245b386fca5bdde99\",\"hybridclr\":\"44dac41db5a110623f9cac7754eb2d3969628023\",\"hybridclr_unity\":\"948c0e3b4f8891481301770115e8ba4945eea6de\",\"il2cpp_plus\":\"ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe\"}.items():\\n p=root/k\\n assert subprocess.check_output([\"git\",\"rev-parse\",\"HEAD\"],cwd=p,text=True).strip()==v and not subprocess.check_output([\"git\",\"status\",\"--porcelain\"],cwd=p)\\n repos[k]=dict(path=str(p),branch=\"codex/assembly-shadow-mainline\",sha=v)\\nprint(json.dumps(dict(workspaceRoot=str(root),repositories=repos),indent=2))' ",
+      "startUTC": "2026-12-14T12:45:50Z",
+      "endUTC": "2026-12-14T12:45:52Z",
+      "exit": 0,
+      "stdout": "WORKSPACE.json",
+      "sha256": {
+        "WORKSPACE.json": "1615aa70577cdc671ab14dc067ed76b46fea83d19370e605df5a839e8e145cca",
+        "WORKSPACE.command": "a797c01cd04e136f341898f3881b0dc9c5a88e0226f01b895bc219928fa48f07",
+        "WORKSPACE.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "WORKSPACE.start": "7aa92517d1c04351ac0a23a42c61297fd95d87d1d4ad4b505c8379d3dda34d0c",
+        "WORKSPACE.end": "aaa6dbb5467053b1512ddf8a56fe7b2f695a7b63b0a1423e2dfb41ea789ceeb1",
+        "WORKSPACE.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "sealSha256": "c7f717262172b7f8fece680a70617cf90573cc940d90fbc8e145ec854dc84f6b"
+    },
+    "preliminary": {
+      "locations": [
+        "lock"
+      ],
+      "command": "python3 -B -c $'\\nimport json\\nfrom release_trial import POOL\\nfrom admission_inventory import DEMO,git\\nimport fresh_on_capacity as c,lv07_accounting as a\\nhead=git(DEMO,\"rev-parse\",\"HEAD\").decode().strip()\\nctx=a.Context(head,DEMO,git)\\nv=c.physical_sample(POOL,ctx.prior,(),accounting=ctx)\\nprojection=c.project(dict(v,freeBytes=max(0,v[\"freeBytes\"]-c.M)))\\nprint(json.dumps(dict(sample=v,projection=projection),sort_keys=True,indent=2))\\nc.require(projection[\"fits\"],\"LV07-R02 capacity blocked before external record\")\\n' ",
+      "startUTC": "2026-12-14T12:45:54Z",
+      "endUTC": "2026-12-14T12:45:58Z",
+      "exit": 0,
+      "stdout": "preliminary.json",
+      "sha256": {
+        "preliminary.json": "dfeb373098f1d5ebe209cb4bebcfbc9a1246fb1a6032f5344a69ad90b9cb12ec",
+        "preliminary.command": "42773e2afa323dbc979afaca52b17aa95855ad22bc5adc2d3783b63c638682aa",
+        "preliminary.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preliminary.start": "f3f0d6ad1a037fc48a8cf4db6605e982a6aae8ce7f853a9267bbf370f380a396",
+        "preliminary.end": "d9d673485ad7935e4e9f88b355add0ff7cf6d2d289bfe06e3d3caf483ee0e7c0",
+        "preliminary.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "sealSha256": "bc2955ed35c6ce8fb7ce82bd3f2a4f8f762ba09b8ff76f3aa4e95a17fc98e4b1"
+    },
+    "tools": {
+      "locations": [
+        "lock"
+      ],
+      "command": "/bin/bash -ec sw_vers\\;\\ uname\\ -m\\;\\ which\\ python3\\;\\ python3\\ -V\\;\\ git\\ --version\\;\\ which\\ clang++\\;\\ clang++\\ --version\\;\\ xcode-select\\ -p\\;\\ xcrun\\ --show-sdk-path\\;\\ xcrun\\ --show-sdk-version\\;\\ plutil\\ -p\\ /Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Info.plist\\ \\|\\ grep\\ 7670c08855a9\\;\\ /usr/sbin/lsof\\ -v\\ 2\\>\\&1\\ \\|\\ head\\ -2\\;\\ shasum\\ -a\\ 256\\ /usr/bin/codesign\\ /usr/sbin/lsof\\;\\ df\\ -k\\ .\\ ../../.assembly-shadow-outputs\\ ../../.assembly-shadow-coordination\\ \\\"\\$TMPDIR\\\" ",
+      "startUTC": "2026-12-14T12:45:52Z",
+      "endUTC": "2026-12-14T12:45:52Z",
+      "exit": 0,
+      "stdout": "tools.txt",
+      "sha256": {
+        "tools.txt": "b0d461239e589904ca28d58b9ff2996aab737b913a31163c821d10917135b63f",
+        "tools.command": "14b441fc83ca10f040eaae302e96fa655ab489125bf6bb833feacbc317183496",
+        "tools.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tools.start": "aaa6dbb5467053b1512ddf8a56fe7b2f695a7b63b0a1423e2dfb41ea789ceeb1",
+        "tools.end": "aaa6dbb5467053b1512ddf8a56fe7b2f695a7b63b0a1423e2dfb41ea789ceeb1",
+        "tools.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "sealSha256": "abbf9712d7d74a37e8ea0bece32a5f67a093c7bc385410826e21076ae55e5914"
+    },
+    "audit-admission": {
+      "locations": [
+        "external",
+        "audit"
+      ],
+      "command": "python3 -B -c $'\\nimport json\\nfrom release_trial import POOL\\nfrom admission_inventory import DEMO,git\\nimport fresh_on_capacity as c,lv07_accounting as a\\nctx=a.Context(git(DEMO,\"rev-parse\",\"HEAD\").decode().strip(),DEMO,git)\\nv=c.physical_sample(POOL,ctx.prior,(),accounting=ctx)\\np=c.project(v)\\nprint(json.dumps(dict(sample=v,projection=p),sort_keys=True,indent=2))\\nc.require(p[\"fits\"],\"LV07-R02 audit/generation admission blocked\")\\n' ",
+      "startUTC": "2026-12-14T12:46:17Z",
+      "endUTC": "2026-12-14T12:46:19Z",
+      "exit": 0,
+      "stdout": "audit-admission.json",
+      "sha256": {
+        "audit-admission.json": "406e6f23c757a29d72c763e6e926d50d40d693ff8b34dc7fc1dbfde4b02448ff",
+        "audit-admission.command": "95f17d96f126437233cadbb6b26d48be5015229509e4d781238cde4f22a82baa",
+        "audit-admission.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "audit-admission.start": "4c26317f747df9d4a23b893d179f62428bb6866f2f29bcab72d87ccc16cbc986",
+        "audit-admission.end": "1f24da36b17a47c5f1cc352e3ba8a7ac45adebaf5d205db9bc531da3ec9e6daa",
+        "audit-admission.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "sealSha256": "c7871051b2cfc8c3f4798a9f6260ed6332be3d3b57b83d7241fbbf645c943022"
+    },
+    "audit-handles": {
+      "locations": [
+        "external"
+      ],
+      "command": "/usr/sbin/lsof -nP +D /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/4f229ca4-4c2e-4e5f-a715-1a4f820bd305 ",
+      "startUTC": "2026-12-14T12:47:18Z",
+      "endUTC": "2026-12-14T12:47:18Z",
+      "exit": 1,
+      "stdout": "audit-handles.txt",
+      "sha256": {
+        "audit-handles.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "audit-handles.command": "254a1f5e2d16dd68eb54919943f8179ded1f9a625d6bbeccdf04ae9629ee5559",
+        "audit-handles.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "audit-handles.start": "8e9494ef476597d5174a94742fdc8cc3cc43bd2a353ea04d308f108a6992bf39",
+        "audit-handles.end": "8e9494ef476597d5174a94742fdc8cc3cc43bd2a353ea04d308f108a6992bf39",
+        "audit-handles.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      "sealSha256": "a90d762d74ef71ba5c1987cd85a04c9b21db34f9afaeb86fd92b2891be8cbade"
+    },
+    "custody": {
+      "locations": [
+        "external",
+        "audit"
+      ],
+      "command": "python3 -B lv07_custody.py ",
+      "startUTC": "2026-12-14T12:46:00Z",
+      "endUTC": "2026-12-14T12:46:00Z",
+      "exit": 0,
+      "stdout": "custody.json",
+      "sha256": {
+        "custody.json": "156225cac91b42ffd4031854e83b25bb0f11b2f3b4af33e70802a8b159c8d06f",
+        "custody.command": "511987194c724b4ff4f905beaca56dfa51205f680b1ad26a299e818d81adde59",
+        "custody.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "custody.start": "2051cf0ad2a413dfca22f63ec64b3a0a5bdededcff1aee645107f4106ab308ca",
+        "custody.end": "2051cf0ad2a413dfca22f63ec64b3a0a5bdededcff1aee645107f4106ab308ca",
+        "custody.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "sealSha256": "75ab1bef7da9c480aa5e05e709bdf16d3cc13b21c6ff85d774c08c70502e88f6"
+    },
+    "fixture-trace": {
+      "locations": [
+        "external",
+        "audit"
+      ],
+      "command": "python3 -B - ",
+      "startUTC": "2026-12-14T12:46:00Z",
+      "endUTC": "2026-12-14T12:46:01Z",
+      "exit": 0,
+      "stdout": "fixture-trace.json",
+      "sha256": {
+        "fixture-trace.json": "a9480f99cb2ec647e1a55dab9f0885ec6e08d3ec33de5a6475b713a328f3b829",
+        "fixture-trace.command": "adde88285981e0ed70a6c015b0caa9ab4bad2e1773490b925b731a0eb5ad9e02",
+        "fixture-trace.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixture-trace.start": "2051cf0ad2a413dfca22f63ec64b3a0a5bdededcff1aee645107f4106ab308ca",
+        "fixture-trace.end": "3465a4d2b0233bf25f7d6d6fdcc68ceba8ebc5ad672d4442f93b90b934b0f493",
+        "fixture-trace.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "sealSha256": "822544629e949717adc253f10a645c423a4a7812891a110ded4fc13d09b1623d"
+    },
+    "initial": {
+      "locations": [
+        "external",
+        "audit"
+      ],
+      "command": "python3 -B -c import\\ json\\,modifier_space\\ as\\ s\\;\\ print\\(json.dumps\\(s.sample\\(\\\"native-m\\\"\\,inventory=True\\)\\,sort_keys=True\\,indent=2\\)\\) ",
+      "startUTC": "2026-12-14T12:45:58Z",
+      "endUTC": "2026-12-14T12:46:00Z",
+      "exit": 0,
+      "stdout": "initial.json",
+      "sha256": {
+        "initial.json": "7c374e7f7d785e52e0d4029dee25d207c0b4dcdf2004d38096d3ba0ed0223e92",
+        "initial.command": "bd9c3b3994a9ee069b7f148eca0434eddaee37f2730ae4f0b6a449113bcf630f",
+        "initial.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "initial.start": "d9d673485ad7935e4e9f88b355add0ff7cf6d2d289bfe06e3d3caf483ee0e7c0",
+        "initial.end": "2051cf0ad2a413dfca22f63ec64b3a0a5bdededcff1aee645107f4106ab308ca",
+        "initial.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "sealSha256": "215b85f45e418addc8703c30dac09bcb3e2bd57baf09b477a1f34256838d42f7"
+    },
+    "preflight": {
+      "locations": [
+        "external",
+        "audit"
+      ],
+      "command": "python3 -B fresh_on_generation.py preflight --demo 5ddcf157f5fe92d0adfd1f2245b386fca5bdde99 --workspace /Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/LOCKS/workspace/WORKSPACE.json --trial /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/105ae4bd-934c-493e-a92c-08093184d5d9 --accounting-release ",
+      "startUTC": "2026-12-14T12:46:01Z",
+      "endUTC": "2026-12-14T12:46:17Z",
+      "exit": 0,
+      "stdout": "preflight.json",
+      "sha256": {
+        "preflight.json": "d8aa1b325df9c7f7afc3ddd2000d9dacab27ae2b112c1e5bad869a924536141c",
+        "preflight.command": "5778e739f3211b4e7b3fd3bd22dc09c42bde85d819f63d0f5d9ddc72c03e0d9b",
+        "preflight.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "preflight.start": "3465a4d2b0233bf25f7d6d6fdcc68ceba8ebc5ad672d4442f93b90b934b0f493",
+        "preflight.end": "4c26317f747df9d4a23b893d179f62428bb6866f2f29bcab72d87ccc16cbc986",
+        "preflight.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "sealSha256": "8251ae8bd9eb5821b0f13a6a7d334af3050b44f13648bf6a95e109fe70a6e74a"
+    },
+    "retained-handles": {
+      "locations": [
+        "external",
+        "audit"
+      ],
+      "command": "/usr/sbin/lsof -nP +D /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/43f26493-75a3-4c2e-9133-e3ef83fde527 ",
+      "startUTC": "2026-12-14T12:46:01Z",
+      "endUTC": "2026-12-14T12:46:01Z",
+      "exit": 1,
+      "stdout": "retained-handles.txt",
+      "sha256": {
+        "retained-handles.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "retained-handles.command": "67d0ff4492250dab831b30823d3937d823bb9fe396a781d98c7c700cd71406cf",
+        "retained-handles.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "retained-handles.start": "3465a4d2b0233bf25f7d6d6fdcc68ceba8ebc5ad672d4442f93b90b934b0f493",
+        "retained-handles.end": "3465a4d2b0233bf25f7d6d6fdcc68ceba8ebc5ad672d4442f93b90b934b0f493",
+        "retained-handles.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      "sealSha256": "e18007ca5dc9b87021fa2f311235779b87245f01100fa4b1b402c7cb626fce74"
+    },
+    "retained-signature": {
+      "locations": [
+        "external",
+        "audit"
+      ],
+      "command": "/usr/bin/codesign --verify --deep --strict /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/43f26493-75a3-4c2e-9133-e3ef83fde527/R03Isolated.app ",
+      "startUTC": "2026-12-14T12:46:00Z",
+      "endUTC": "2026-12-14T12:46:00Z",
+      "exit": 0,
+      "stdout": "retained-signature.txt",
+      "sha256": {
+        "retained-signature.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "retained-signature.command": "c20c2219ffe269cf669837996801fd0e79b76d5a2709cb478affdd53b4280526",
+        "retained-signature.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "retained-signature.start": "2051cf0ad2a413dfca22f63ec64b3a0a5bdededcff1aee645107f4106ab308ca",
+        "retained-signature.end": "2051cf0ad2a413dfca22f63ec64b3a0a5bdededcff1aee645107f4106ab308ca",
+        "retained-signature.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "sealSha256": "d2376b3bd5d9be5c0215a9e3a29080c0278606eabb71db5b16161038085bafb7"
+    },
+    "sealed-final-inventory": {
+      "locations": [
+        "external"
+      ],
+      "command": "python3 -B -c import\\ json\\,modifier_space\\ as\\ s\\;\\ print\\(json.dumps\\(s.sample\\(\\\"native-m\\\"\\,inventory=True\\)\\,sort_keys=True\\,indent=2\\)\\) ",
+      "startUTC": "2026-12-14T12:47:18Z",
+      "endUTC": "2026-12-14T12:47:19Z",
+      "exit": 0,
+      "stdout": "sealed-final-inventory.json",
+      "sha256": {
+        "sealed-final-inventory.json": "db04c3571c7b2557dcaecba123652a1cda77cc3075d51409bc422db661507645",
+        "sealed-final-inventory.command": "bd9c3b3994a9ee069b7f148eca0434eddaee37f2730ae4f0b6a449113bcf630f",
+        "sealed-final-inventory.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sealed-final-inventory.start": "8e9494ef476597d5174a94742fdc8cc3cc43bd2a353ea04d308f108a6992bf39",
+        "sealed-final-inventory.end": "d610d65cfa3bd3d40c44ead028c1b2fbca90f9335b4e23df4c1e17b00b71e1ac",
+        "sealed-final-inventory.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "sealSha256": "50157608b92ebe68164f807df5389ad83a56b3185fbecdfb125584d5baa2a765"
+    },
+    "sealed-final-scope": {
+      "locations": [
+        "external"
+      ],
+      "command": "python3 -B -c $'\\nimport json\\nfrom release_trial import POOL\\nfrom admission_inventory import DEMO,git\\nimport fresh_on_capacity as c,lv07_accounting as a\\nctx=a.Context(git(DEMO,\"rev-parse\",\"HEAD\").decode().strip(),DEMO,git)\\nv=c.physical_sample(POOL,ctx.prior,(\"audit\",),accounting=ctx)\\nprint(json.dumps(v,sort_keys=True,indent=2))\\n' ",
+      "startUTC": "2026-12-14T12:47:19Z",
+      "endUTC": "2026-12-14T12:47:21Z",
+      "exit": 0,
+      "stdout": "sealed-final-scope.json",
+      "sha256": {
+        "sealed-final-scope.json": "220b488a5a390f044e21a5ea5b83eb303b21f97aad5107722c3c387a6b65bb7d",
+        "sealed-final-scope.command": "68b8b0dc11d884a2c56cc13da59e4ba397faf1dd1f9a2520ab0291d1cd71c254",
+        "sealed-final-scope.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sealed-final-scope.start": "d610d65cfa3bd3d40c44ead028c1b2fbca90f9335b4e23df4c1e17b00b71e1ac",
+        "sealed-final-scope.end": "7c0b0a6be407ea3beef260bc541db4ee3337f3b4fe1e01c775a136792396142b",
+        "sealed-final-scope.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "sealSha256": "112a9902771c80219cf643f93296cdb5e7e34213682a612208f4add44676bf0e"
+    },
+    "tests": {
+      "locations": [
+        "audit"
+      ],
+      "command": "env PYTHONPATH=/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo/Tools/AssemblyShadow python3 -B -m unittest test_modifier_cache test_method_contracts test_cumulative_player test_admission_inventory test_layout_controls test_layout_player test_role_package test_role_replay test_dispatch_matrix test_dispatch_generic test_dispatch_delegate test_dispatch_stack test_retained_handles test_reconcile_graph test_focused_player test_publication_boundary test_supervised_build test_bee_events test_release_trial test_resource_signing test_build_capture test_modifier_limits test_modifier_sources test_modifier_space test_modifier_ordinary test_modifier_validation test_modifier_native test_modifier_native_chain test_modifier_capacity_return test_modifier_native_return test_modifier_generic test_generic_methods test_generic_native test_generic_fixtures test_generic_sources test_generic_space test_generic_probe test_generic_native_return test_caller_fixtures test_caller_graph test_caller_player test_caller_validation test_caller_return test_terminal_contract test_terminal_stimulus_scope test_terminal_checks test_terminal_replay test_terminal_validation test_variant_inventory test_terminal_return test_variant_native test_variant_replay test_variant_space test_variant_capacity test_variant_settlement test_fresh_on_capacity test_lv07_custody test_lv07_accounting ",
+      "startUTC": "2026-12-14T12:46:19Z",
+      "endUTC": "2026-12-14T12:46:58Z",
+      "exit": 1,
+      "stdout": "tests.txt",
+      "sha256": {
+        "tests.txt": "d8aa4d317903c3ce2e62958d079139f10bbe4369f8d6ea7e3b73ae9fc58d196c",
+        "tests.command": "a28d90d557eafe341e63761f80a39455b0b17db3f2bb1d212e4f57c340a83d85",
+        "tests.stderr": "5d27066d775d9c584d19f2957a22937a538eb4b98dfc977605675f4487feb44b",
+        "tests.start": "1f24da36b17a47c5f1cc352e3ba8a7ac45adebaf5d205db9bc531da3ec9e6daa",
+        "tests.end": "d2e62ed39fb34a671edd3508fe828d20af978c6e638fc9d0572aee9fbdd439e0",
+        "tests.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      "sealSha256": "b6885693ec443ea51b4a946ddc271f8238ee0823c4225ecac544ac63ea8a4e6d"
+    }
+  },
+  "exactCopies": {
+    "WORKSPACE.json": "1615aa70577cdc671ab14dc067ed76b46fea83d19370e605df5a839e8e145cca",
+    "preliminary.json": "dfeb373098f1d5ebe209cb4bebcfbc9a1246fb1a6032f5344a69ad90b9cb12ec",
+    "tools.txt": "b0d461239e589904ca28d58b9ff2996aab737b913a31163c821d10917135b63f",
+    "audit-admission.json": "406e6f23c757a29d72c763e6e926d50d40d693ff8b34dc7fc1dbfde4b02448ff",
+    "custody.json": "156225cac91b42ffd4031854e83b25bb0f11b2f3b4af33e70802a8b159c8d06f",
+    "fixture-trace.json": "a9480f99cb2ec647e1a55dab9f0885ec6e08d3ec33de5a6475b713a328f3b829",
+    "initial.json": "7c374e7f7d785e52e0d4029dee25d207c0b4dcdf2004d38096d3ba0ed0223e92",
+    "preflight.json": "d8aa1b325df9c7f7afc3ddd2000d9dacab27ae2b112c1e5bad869a924536141c",
+    "sealed-final-inventory.json": "db04c3571c7b2557dcaecba123652a1cda77cc3075d51409bc422db661507645",
+    "sealed-final-scope.json": "220b488a5a390f044e21a5ea5b83eb303b21f97aad5107722c3c387a6b65bb7d",
+    "tests.txt": "d8aa4d317903c3ce2e62958d079139f10bbe4369f8d6ea7e3b73ae9fc58d196c",
+    "tests.stderr": "5d27066d775d9c584d19f2957a22937a538eb4b98dfc977605675f4487feb44b"
+  },
+  "fixtureStdin": {
+    "path": "Docs/AssemblyShadow/History/M07R/R03/fresh-on-lv07/CUSTODY/LV/fixture-trace.stdin",
+    "sha256": "3568e88ee2b1ca8f25bd4c8a7bd5daf4c24253f09f53f227e357ae9656609ae8"
+  },
+  "fixtureResult": {
+    "executionAuthorized": false,
+    "fixtureCount": 15,
+    "inventory": "bcb4fba174fdcf1368a66357d1220b83e8bcc7ba0825431be704bafd4b57071b",
+    "kind": "LV07FixtureTraceReadOnlyV1",
+    "traceSha256": "d3c0d0f9c890b500e6a7b6d2ef8c3322d6185c4a59782b68f836974ca058e7de"
+  },
+  "custodySha256": "156225cac91b42ffd4031854e83b25bb0f11b2f3b4af33e70802a8b159c8d06f",
+  "preflightSha256": "d8aa1b325df9c7f7afc3ddd2000d9dacab27ae2b112c1e5bad869a924536141c",
+  "preflightCopyVerified": true,
+  "accountingRelease": true,
+  "generationSha256": null,
+  "trialCreated": false,
+  "editorInvocations": 0,
+  "lifecycleSamples": [],
+  "compilerEvidence": null,
+  "storage": {
+    "initial": {
+      "accountingReconciliation": {
+        "allocationCause": "Unknown",
+        "chargeAdjustmentBytes": 897024,
+        "custodyReturn": "d616ee407361c847ab9326ed74cbc8a02f66fcd1",
+        "custodySha256": "156225cac91b42ffd4031854e83b25bb0f11b2f3b4af33e70802a8b159c8d06f",
+        "kind": "LV07ExactAllocationReconciliationV1",
+        "observedBytes": 377798656,
+        "observedInventorySha256": "e1ed547936e96612a96c564f6a129dbfdc668de6635b6bbc311e54e15533b039",
+        "originalInventorySha256": "9d463b9eda1102bc9ffcfa38fe80210ed92615f22914502f6fc28168dff6810a",
+        "pinnedBytes": 378695680,
+        "root": "43f26493-75a3-4c2e-9133-e3ef83fde527"
+      },
+      "capBytes": 24696061952,
+      "cleanupCreditBytes": 0,
+      "custodyObservationSha256": "8a5d6950ba6d08e7767698d3fb05ff070e7d22243756ab533ee0c143d7d239ed",
+      "executionAuthorized": false,
+      "freeBytes": 85791494144,
+      "measuredRetainedBytes": 16993296384,
+      "newRootBytes": {},
+      "protectedRoots": 74,
+      "retainedBytes": 16994193408,
+      "scope": "R03-M07-FRESH-ON-LV07"
+    },
+    "admission": {
+      "accountingReconciliation": {
+        "allocationCause": "Unknown",
+        "chargeAdjustmentBytes": 897024,
+        "custodyReturn": "d616ee407361c847ab9326ed74cbc8a02f66fcd1",
+        "custodySha256": "156225cac91b42ffd4031854e83b25bb0f11b2f3b4af33e70802a8b159c8d06f",
+        "kind": "LV07ExactAllocationReconciliationV1",
+        "observedBytes": 377798656,
+        "observedInventorySha256": "e1ed547936e96612a96c564f6a129dbfdc668de6635b6bbc311e54e15533b039",
+        "originalInventorySha256": "9d463b9eda1102bc9ffcfa38fe80210ed92615f22914502f6fc28168dff6810a",
+        "pinnedBytes": 378695680,
+        "root": "43f26493-75a3-4c2e-9133-e3ef83fde527"
+      },
+      "capBytes": 24696061952,
+      "cleanupCreditBytes": 0,
+      "custodyObservationSha256": "8a5d6950ba6d08e7767698d3fb05ff070e7d22243756ab533ee0c143d7d239ed",
+      "executionAuthorized": false,
+      "freeBytes": 85790793728,
+      "measuredRetainedBytes": 16993296384,
+      "newRootBytes": {},
+      "protectedRoots": 74,
+      "retainedBytes": 16994193408,
+      "scope": "R03-M07-FRESH-ON-LV07"
+    },
+    "final": {
+      "accountingReconciliation": {
+        "allocationCause": "Unknown",
+        "chargeAdjustmentBytes": 897024,
+        "custodyReturn": "d616ee407361c847ab9326ed74cbc8a02f66fcd1",
+        "custodySha256": "156225cac91b42ffd4031854e83b25bb0f11b2f3b4af33e70802a8b159c8d06f",
+        "kind": "LV07ExactAllocationReconciliationV1",
+        "observedBytes": 377798656,
+        "observedInventorySha256": "e1ed547936e96612a96c564f6a129dbfdc668de6635b6bbc311e54e15533b039",
+        "originalInventorySha256": "9d463b9eda1102bc9ffcfa38fe80210ed92615f22914502f6fc28168dff6810a",
+        "pinnedBytes": 378695680,
+        "root": "43f26493-75a3-4c2e-9133-e3ef83fde527"
+      },
+      "capBytes": 24696061952,
+      "cleanupCreditBytes": 0,
+      "custodyObservationSha256": "8a5d6950ba6d08e7767698d3fb05ff070e7d22243756ab533ee0c143d7d239ed",
+      "executionAuthorized": false,
+      "freeBytes": 85791465472,
+      "measuredRetainedBytes": 16993492992,
+      "newRootBytes": {
+        "4f229ca4-4c2e-4e5f-a715-1a4f820bd305": 196608
+      },
+      "protectedRoots": 74,
+      "retainedBytes": 16994390016,
+      "scope": "R03-M07-FRESH-ON-LV07"
+    },
+    "rawFinalFreeBytes": 85791543296,
+    "rawFinalRetainedBytes": 16993492992,
+    "originalExactRows": 73,
+    "exactDiagnosedRows": 1,
+    "protectedRowsUnchanged": 74,
+    "auditBytes": 196608,
+    "externalBytes": 241664,
+    "scopeClosed": true,
+    "ordinaryCapBytes": 17179869184,
+    "ordinaryChargedHeadroomBytes": 185479168,
+    "cleanupCreditBytes": 0,
+    "retirementBytes": 0
+  },
+  "handles": "Retained control and audit each returned lsof exit 1 with empty streams. No owned writers remained.",
+  "buildAccepted": false,
+  "runtimeAcceptance": false
+}

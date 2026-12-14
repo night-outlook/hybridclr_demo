@@ -1,3 +1,17 @@
+# R03-M07-FRESH-ON-LV07-R02 · 14 December 2026
+
+**Return required.** The reviewed accounting preflight and audit admission passed. The normal Mac suite ran 558 tests and exited 1 with one error. Dispatch stopped before optimized, policy and observer tests or generation admission. No trial, installation, Editor generation, compiler inspection or fresh app exists. [Result and command seals](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R02/RESULT.json) · [Original traceback](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R02/tests.stderr) · [Preflight](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R02/preflight.json).
+
+**Align the negative test with the real exception type.** [test_lv07_accounting.py line 341](../../../Tools/AssemblyShadow/R03IR/test_lv07_accounting.py#L341) expects ValueError. [The predecessor guard](../../../Tools/AssemblyShadow/R03IR/fresh_on_generation.py#L134) rejected the intentionally invalid projection with the expected message. [build_capture](../../../Tools/AssemblyShadow/R03IR/build_capture.py#L17) imports [batch_contract.require](../../../Tools/AssemblyShadow/R03/batch_contract.py#L7), which raises ContractError derived from RuntimeError. The [synthetic helper](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/fixture_stubs.py#L20) raises ValueError. Match the real contract in both the test and stand-in, keeping the rejection and message assertion intact. The actual preflight succeeded.
+
+**Reconcile occupied paths before any new release.** The fixed audit root and LV07-R02 external directory now contain protected evidence. The existing freshness checks would reject reuse. Preserve them and account for their allocations in any separately reviewed follow-up. No local source change or retry occurred.
+
+Read-only [settlement](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R02/sealed-final-scope.json) passed with the audit root alone. All 74 prior rows remained unchanged, including the exact diagnosed control. Audit allocation was 196,608 bytes and the external record used 241,664 bytes. The pool measured 16,993,492,992 bytes and carried a 16,994,390,016-byte charge after adding 897,024. Both handle checks found no open files. No owned writers remained. Ordinary 16 GiB policy resumed with zero credit or retirement.
+
+The original LV07 block stands. No supervised rebuild, Player, ordinary loads, OFF or gate change. IR-R03-01/02 remain High/open, H2 pending, M08A closed, X02 deferred and 5+1 preserved. D5B/P01 remains BindingBlocked with adapter Unavailable and CLOSED_NO_LOCAL_EXECUTION.
+
+---
+
 # R03-M07-FRESH-ON-LV07-CUSTODY · 14 December 2026
 
 **Sealed roster matched. Generation remains blocked.** [Diagnostic result and command seals](../History/M07R/R03/fresh-on-lv07/CUSTODY/LV/RESULT.json) · [Custody](../History/M07R/R03/fresh-on-lv07/CUSTODY/LV/custody.json) · [Before](../History/M07R/R03/fresh-on-lv07/CUSTODY/LV/before.json) · [After](../History/M07R/R03/fresh-on-lv07/CUSTODY/LV/after.json).

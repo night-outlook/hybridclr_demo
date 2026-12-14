@@ -1,3 +1,17 @@
+# R03-M07-FRESH-ON-LV07-R02 · 14 December 2026
+
+**Return required.** The reviewed accounting preflight and audit admission passed. The normal Mac suite ran 558 tests and exited 1 with one error. Dispatch stopped before optimized, policy and observer tests or generation admission. No trial, installation, Editor generation, compiler inspection or fresh app exists. [Result and command seals](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R02/RESULT.json) · [Original traceback](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R02/tests.stderr) · [Preflight](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R02/preflight.json).
+
+All four clean remote pins matched under the workspace lock. Demo `5ddcf157f5fe92d0adfd1f2245b386fca5bdde99` ran P10 through the explicit accounting release. The exact 3,017-file custody report, retained deep strict signature, 15 S fixtures and linker trace passed. The external preflight and audit copy both hashed to `d8aa1b325df9c7f7afc3ddd2000d9dacab27ae2b112c1e5bad869a924536141c`.
+
+The negative test `test_corrected_predecessor_rejects_raw_projection` expected ValueError. The real checker rejected the synthetic raw projection with `batch_contract.ContractError: Wrong reconciled preflight projection`. See [PI handoff](RETURN_TO_WEB.md) and [host fixture output](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R02/tests.txt).
+
+Read-only [settlement](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R02/sealed-final-scope.json) passed with the audit root alone. All 74 prior rows remained unchanged, including the exact diagnosed control. Audit allocation was 196,608 bytes and the external record used 241,664 bytes. The pool measured 16,993,492,992 bytes and carried a 16,994,390,016-byte charge after adding 897,024. Both handle checks found no open files. No owned writers remained. Ordinary 16 GiB policy resumed with zero credit or retirement.
+
+The original LV07 block stands. No supervised rebuild, Player, ordinary loads, OFF or gate change. IR-R03-01/02 remain High/open, H2 pending, M08A closed, X02 deferred and 5+1 preserved. D5B/P01 remains BindingBlocked with adapter Unavailable and CLOSED_NO_LOCAL_EXECUTION.
+
+---
+
 # R03-M07-FRESH-ON-LV07-CUSTODY · 14 December 2026
 
 **Sealed roster matched. Generation remains blocked.** [Diagnostic result and command seals](../History/M07R/R03/fresh-on-lv07/CUSTODY/LV/RESULT.json) · [Custody](../History/M07R/R03/fresh-on-lv07/CUSTODY/LV/custody.json) · [Before](../History/M07R/R03/fresh-on-lv07/CUSTODY/LV/before.json) · [After](../History/M07R/R03/fresh-on-lv07/CUSTODY/LV/after.json).

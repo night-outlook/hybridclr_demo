@@ -1,0 +1,21 @@
+........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................E.....
+======================================================================
+ERROR: test_corrected_predecessor_rejects_raw_projection (test_lv07_accounting.Driver.test_corrected_predecessor_rejects_raw_projection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo/Tools/AssemblyShadow/R03IR/test_lv07_accounting.py", line 342, in test_corrected_predecessor_rejects_raw_projection
+    d.predecessor(args,pool,released,'c'*64,c.PINS)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo/Tools/AssemblyShadow/R03IR/fresh_on_generation.py", line 134, in predecessor
+    require(value['projection']==capacity.project(value['capacityBefore']) and
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            capacity.project(value['capacityAfter'])['fits'],'Wrong reconciled preflight projection')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo/Tools/AssemblyShadow/R03/batch_contract.py", line 13, in require
+    raise ContractError(message)
+batch_contract.ContractError: Wrong reconciled preflight projection
+
+----------------------------------------------------------------------
+Ran 558 tests in 38.567s
+
+FAILED (errors=1)
