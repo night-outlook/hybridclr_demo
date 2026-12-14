@@ -1,3 +1,15 @@
+# R03-M07-FRESH-ON-LV07 · 14 December 2026
+
+**Blocked before admission.** [LV07 result and command seals](../History/M07R/R03/fresh-on-lv07/LV07/RESULT.json) · [First locked inventory](../History/M07R/R03/fresh-on-lv07/LV07/paused-inventory.json) · [Final inventory](../History/M07R/R03/fresh-on-lv07/LV07/final-inventory.json) · [Retained identity checks](../History/M07R/R03/fresh-on-lv07/LV07/retained.json).
+
+Both measurements found all 74 protected roots. Only LV06-B build root `43f26493-75a3-4c2e-9133-e3ef83fde527` differed from the pinned inventory. Its allocation fell from 378,695,680 to 377,798,656 bytes, a decrease of 897,024 bytes. The reviewed settlement check with no new roots exited 1 with `ValueError: Protected or unexpected LV07 pool allocation`. The retained action index and supervised receipt matched the prior audit. All 22 app file hashes, 1,170 record hashes and 576 output identities across 289 actions matched. The cause remains unknown. These checks establish neither complete root identity nor permission to replace the baseline.
+
+PI should reconcile this allocation change against the preserved LV06-B evidence before releasing further work. Keep the exact comparison in force pending review. No padding, deletion, baseline change or retry occurred. The separate LV helper error in [Local Validation](LOCAL_VALIDATION.md) preceded settlement and is unrelated to the reviewed scope rejection. No current installation, compiler graph or signature result exists.
+
+No acceptance or gate change. IR-R03-01 and IR-R03-02 remain High/open, H2 pending, M08A closed, X02 deferred and 5+1 preserved. D5B/P01 remains BindingBlocked with adapter Unavailable and CLOSED_NO_LOCAL_EXECUTION.
+
+---
+
 # R03-M07-VARIANTS-LV06-B · 13 December 2026
 
 **Current comparison reconciled.** The [Mac return](LOCAL_VALIDATION.md) verifies 0/0, 19/2 and 15/1 on the current signed N3/V3 app. Both [replays agreed](../History/M07R/R03/capacity-lv06-b/LV06-B/replay-comparison.json) after excluding only their live capacity samples. Retain all new roots for PI reconciliation. No variant implementation contradiction was observed.

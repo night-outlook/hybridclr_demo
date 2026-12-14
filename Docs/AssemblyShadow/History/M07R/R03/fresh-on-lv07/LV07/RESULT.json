@@ -1,0 +1,194 @@
+{
+  "task": "R03-M07-FRESH-ON-LV07",
+  "status": "Blocked",
+  "releaseHead": "c836dd8022580fce1e3b1444c391d705202b0850",
+  "source": "c5a5986d874ac7bc587d7bcf5b309414d3a6f6ec",
+  "tree": "6757e8a19c7440e7cac1a9cd5ba9cb4212463477",
+  "review": "450f0db2c92961fc00380e1b27512abe4391ce1a",
+  "releaseSha256": "995b769103b22cb0ec40e2fa1a5f6c4733ca7e1e1e886809af0c4a99f5165757",
+  "workspaceSha256": "38825fd402f9421d23085b22e619b2a8e6dd52818821d151df73af3827decfe0",
+  "workspace": {
+    "workspaceRoot": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r",
+    "repositories": {
+      "hybridclr_demo": {
+        "path": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo",
+        "branch": "codex/assembly-shadow-mainline",
+        "sha": "c836dd8022580fce1e3b1444c391d705202b0850"
+      },
+      "hybridclr": {
+        "path": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr",
+        "branch": "codex/assembly-shadow-mainline",
+        "sha": "44dac41db5a110623f9cac7754eb2d3969628023"
+      },
+      "hybridclr_unity": {
+        "path": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity",
+        "branch": "codex/assembly-shadow-mainline",
+        "sha": "948c0e3b4f8891481301770115e8ba4945eea6de"
+      },
+      "il2cpp_plus": {
+        "path": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus",
+        "branch": "codex/assembly-shadow-mainline",
+        "sha": "ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe"
+      }
+    }
+  },
+  "lock": {
+    "path": "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/LOCKS/workspace",
+    "owner": "A5A9765D-4517-4D37-A1ED-26DABC5583D1 LV07 95665",
+    "archive": "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/LOCKS/a5a9765d-4517-4d37-a1ed-26dabc5583d1",
+    "heldThroughPublication": true
+  },
+  "pool": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs",
+  "absentRoots": {
+    "audit": "4f229ca4-4c2e-4e5f-a715-1a4f820bd305",
+    "trial": "105ae4bd-934c-493e-a92c-08093184d5d9"
+  },
+  "externalPreflightCreated": false,
+  "unity": "/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app",
+  "tools": "tools.txt",
+  "commands": {
+    "final-inventory": {
+      "command": "python3 -B -c import\\ json\\,modifier_space\\ as\\ s\\;\\ print\\(json.dumps\\(s.sample\\(\\\"native-m\\\"\\,inventory=True\\)\\,sort_keys=True\\,indent=2\\)\\) ",
+      "startUtc": "2026-12-14T10:31:36Z",
+      "endUtc": "2026-12-14T10:31:37Z",
+      "exit": 0,
+      "stderr": "",
+      "stdout": "final-inventory.json",
+      "sealSha256": "f3db3746764b204b2c27051e94cd1a3652b07c157b18f0b97bc3373c2f9da4ce",
+      "sha256": {
+        "final-inventory.json": "5056114d5858a85bfb838d456c7f5ee8e65b29f08f0021932a1aad5e0a8da903",
+        "final-inventory.command": "bd9c3b3994a9ee069b7f148eca0434eddaee37f2730ae4f0b6a449113bcf630f",
+        "final-inventory.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "final-inventory.start": "4b87d8f852695d3a7559154a549f4191e9e9b0158638adf0fd082110e6b21e06",
+        "final-inventory.end": "79d51b33aeb52594dcbbd82572c55e6b80a668da5d64e2441b06003a062ab55f",
+        "final-inventory.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    "final-scope": {
+      "command": "python3 -B -c $'\\nimport json\\nfrom release_trial import POOL\\nfrom admission_inventory import DEMO, git\\nimport fresh_on_capacity as c\\nv=c.physical_sample(POOL,c.prior_inventory(DEMO,git),())\\nprint(json.dumps(v,sort_keys=True,indent=2))\\n' ",
+      "startUtc": "2026-12-14T10:31:37Z",
+      "endUtc": "2026-12-14T10:31:39Z",
+      "exit": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 6, in <module>\n    v=c.physical_sample(POOL,c.prior_inventory(DEMO,git),())\n  File \"/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo/Tools/AssemblyShadow/R03IR/fresh_on_capacity.py\", line 158, in physical_sample\n    return snapshot(space.sample('native-m',inventory=True),prior,present)\n  File \"/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo/Tools/AssemblyShadow/R03IR/fresh_on_capacity.py\", line 129, in snapshot\n    require(len(old)==74 and not (old.keys() & set(ROOTS.values())) and\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            actual.keys()==old.keys() | names and all(actual[k]==v for k,v in old.items()),\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            'Protected or unexpected LV07 pool allocation')\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo/Tools/AssemblyShadow/R03IR/fresh_on_capacity.py\", line 38, in require\n    raise ValueError(message)\nValueError: Protected or unexpected LV07 pool allocation",
+      "stdout": "final-scope.json",
+      "sealSha256": "73b32fd0f512ed89d2992ccd8192b7365f986d059a9911742b8096b0c41b57d3",
+      "sha256": {
+        "final-scope.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "final-scope.command": "0dccd4a0bf475c941feb06c452ed4754e30ce41013b435bd8ace140e9b1a4ed0",
+        "final-scope.stderr": "91c2047e731efd9ce787103dbef6e4b453032e1531805fd234b6eae7d1ba0825",
+        "final-scope.start": "79d51b33aeb52594dcbbd82572c55e6b80a668da5d64e2441b06003a062ab55f",
+        "final-scope.end": "4592448f384b676204271abffc616079e0f8f3e109ec2bd04fb9dd710f3aaa14",
+        "final-scope.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      }
+    },
+    "inputs": {
+      "command": "python3 -B -c $'\\nfrom release_trial import POOL\\nfrom admission_inventory import DEMO\\nimport ir_original_fixtures as f,supervised_build as b,json\\np=DEMO/f.S_RELATIVE_ROOT\\nentries=f.validate_inventory(json.loads((p/\"inventory.json\").read_bytes()))\\nprint(len(entries), all(f.file_sha256(p/k)==v[\"sha256\"] for k,v in entries.items()), b.TRACE, b.sha(b.TRACE)==b.TRACE_SHA)' ",
+      "startUtc": "2026-12-14T10:26:32Z",
+      "endUtc": "2026-12-14T10:26:32Z",
+      "exit": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n    print(len(entries), all(f.file_sha256(p/k)==v[\"sha256\"] for k,v in entries.items()), b.TRACE, b.sha(b.TRACE)==b.TRACE_SHA)\n                        ^^^\n  File \"<string>\", line 7, in <genexpr>\n    print(len(entries), all(f.file_sha256(p/k)==v[\"sha256\"] for k,v in entries.items()), b.TRACE, b.sha(b.TRACE)==b.TRACE_SHA)\n                            ^^^^^^^^^^^^^\nAttributeError: module 'ir_original_fixtures' has no attribute 'file_sha256'",
+      "stdout": "inputs.txt",
+      "sealSha256": "2dcd231c90dfc599b0e143c8f0deb09367993e2fa223ef6bfd82497f9f8f5aa7",
+      "sha256": {
+        "inputs.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "inputs.command": "3d4263af00483b73bb0c2d190f6604ae0cb3b382846ad220e4ec43252d324f28",
+        "inputs.stderr": "57f8e8ded41293faed5317ced424253f90f764e72c34cdea88c8f31dfbb05b6c",
+        "inputs.start": "f643a05905eb6dfbfd94b2d4cace18b803fbead010636f978452cd8bb94ea31b",
+        "inputs.end": "f643a05905eb6dfbfd94b2d4cace18b803fbead010636f978452cd8bb94ea31b",
+        "inputs.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      }
+    },
+    "paused-inventory": {
+      "command": "python3 -B -c import\\ json\\,modifier_space\\ as\\ s\\;\\ print\\(json.dumps\\(s.sample\\(\\\"native-m\\\"\\,inventory=True\\)\\,sort_keys=True\\,indent=2\\)\\) ",
+      "startUtc": "2026-12-14T10:31:05Z",
+      "endUtc": "2026-12-14T10:31:08Z",
+      "exit": 0,
+      "stderr": "",
+      "stdout": "paused-inventory.json",
+      "sealSha256": "dc270a7f67f02235cf972ca4919bab7453cc0dce21b1964f5ad65e807c9f4613",
+      "sha256": {
+        "paused-inventory.json": "3a6288d636a142a6cc2433e52b29c415617971398c9e50fe7415325b989cacef",
+        "paused-inventory.command": "bd9c3b3994a9ee069b7f148eca0434eddaee37f2730ae4f0b6a449113bcf630f",
+        "paused-inventory.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "paused-inventory.start": "722106bb6c3274f906a528723109878317a5d9968b23638d858ee0022c050352",
+        "paused-inventory.end": "609d4b0f0d1cc9afc7e51ce2d3c5330ed78f660f50328dcac6080817c1158206",
+        "paused-inventory.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    },
+    "retained": {
+      "command": "python3 -B -c $'\\nfrom pathlib import Path\\nimport json,hashlib\\nB=Path(\"/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/43f26493-75a3-4c2e-9133-e3ef83fde527\")\\nd=Path(\"../../../Docs/AssemblyShadow/History/M07R/R03/capacity-lv06-b/LV06-B\")\\ndef sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()\\ndef read(p):return json.loads(p.read_bytes())\\naudit=read(d/\"audit.json\")\\nerrors=[]\\ndef check(p,h):\\n if not (p.is_relative_to(B) and p.resolve()==p and p.is_file() and sha(p)==h):errors.append(str(p.relative_to(B)))\\ncheck(B/\"action-index.json\",audit[\"index\"])\\ncheck(B/\"supervised.json\",audit[\"supervised\"])\\nif errors:raise ValueError(errors)\\nidx=read(B/\"action-index.json\")[\"actions\"]\\nsup=read(B/\"supervised.json\")\\nfor k,h in sup[\"files\"].items(): check(B/\"R03Isolated.app\"/k,h)\\nfor k,h in sup[\"records\"].items(): check(B/k,h)\\nn=0\\nfor row in idx.values():\\n for k,v in row[\"outputs\"].items():\\n  p=Path(k)\\n  check(p,v[\"sha256\"])\\n  if p.exists() and (p.stat().st_ino!=v[\"inode\"] or p.stat().st_dev!=v[\"device\"] or str(p.resolve())!=v[\"resolved\"]):errors.append(\"identity \"+str(p.relative_to(B)))\\n  n+=1\\nprint(json.dumps(dict(root=B.name,index=audit[\"index\"],supervised=audit[\"supervised\"],appFiles=len(sup[\"files\"]),records=len(sup[\"records\"]),actions=len(idx),outputIdentities=n,mismatches=errors),indent=2))' ",
+      "startUtc": "2026-12-14T10:31:27Z",
+      "endUtc": "2026-12-14T10:31:28Z",
+      "exit": 0,
+      "stderr": "",
+      "stdout": "retained.json",
+      "sealSha256": "c0649788d89ba39136676fc780d49eeef9ff9c7f28ac90e4fd07a10be48776c6",
+      "sha256": {
+        "retained.json": "43430e9e11885a6145ac05ffc684b6e00c393fe49d7cb7d040f5b85cb3152fff",
+        "retained.command": "fb32cbef8d52d990e7ae30f3447b48bd60317e934dd0f10cdd312a222acc7536",
+        "retained.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "retained.start": "82177742002034d7fb079ce3a6fbc2d31ca613da1dd629ffb1c73e5780ca64bf",
+        "retained.end": "4577c38ef32af892eb290bc8e94678f99c9af12b3f1915cd8a654742bc753a47",
+        "retained.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      }
+    }
+  },
+  "exactCopies": {
+    "paused-inventory.json": "3a6288d636a142a6cc2433e52b29c415617971398c9e50fe7415325b989cacef",
+    "final-inventory.json": "5056114d5858a85bfb838d456c7f5ee8e65b29f08f0021932a1aad5e0a8da903",
+    "retained.json": "43430e9e11885a6145ac05ffc684b6e00c393fe49d7cb7d040f5b85cb3152fff",
+    "WORKSPACE.json": "38825fd402f9421d23085b22e619b2a8e6dd52818821d151df73af3827decfe0",
+    "tools.txt": "616a31b4470e6e295f4e15a78ec4484d1e43e3abb3e4436752719496e4b7c0ce"
+  },
+  "firstError": "AttributeError: module 'ir_original_fixtures' has no attribute 'file_sha256'",
+  "firstErrorContext": "Extra LV input helper before admission. Fixture inventory parsed, DLL and linker trace digests unconfirmed. No retry.",
+  "blocker": "ValueError: Protected or unexpected LV07 pool allocation",
+  "phases": {
+    "workspace": "Passed",
+    "supplementalInputCheck": "Failed",
+    "admission": "Blocked",
+    "preflight": "NotRun",
+    "regressions": "NotRun",
+    "staging": "NotRun",
+    "installation": "NotRun",
+    "editorGeneration": "NotRun",
+    "collection": "NotRun",
+    "compilerInspection": "NotRun",
+    "signature": "NotRun",
+    "retainedIndexCheck": "Passed",
+    "settlementInventory": "Passed",
+    "settlementScope": "Failed"
+  },
+  "testsRun": 0,
+  "editorInvocations": 0,
+  "preflightSha256": null,
+  "generationSha256": null,
+  "storage": {
+    "priorInventorySha256": "9d463b9eda1102bc9ffcfa38fe80210ed92615f22914502f6fc28168dff6810a",
+    "priorRetainedBytes": 16994193408,
+    "observedRoots": 74,
+    "equalRows": 73,
+    "changedRows": [
+      {
+        "root": "43f26493-75a3-4c2e-9133-e3ef83fde527",
+        "pinnedBytes": 378695680,
+        "observedBytes": 377798656,
+        "deltaBytes": -897024
+      }
+    ],
+    "initialFreeBytes": 83665543168,
+    "finalFreeBytes": 83665448960,
+    "retainedBytes": 16993296384,
+    "ordinaryCapBytes": 17179869184,
+    "ordinaryHeadroomBytes": 186572800,
+    "scopedCapActivated": false,
+    "cleanupCreditBytes": 0,
+    "retiredRoots": [],
+    "newRoots": [],
+    "ownedWritersRemaining": 0,
+    "measurement": "Two whole-pool measurements during failure settlement. Embedded native-m plans are ordinary policy output only. No LV07 projection or allocation."
+  },
+  "limits": "LV06-B indexed identity checks only. Cause of allocation drift unknown. No fresh compiler or runtime evidence.",
+  "buildAccepted": false,
+  "runtimeAcceptance": false
+}

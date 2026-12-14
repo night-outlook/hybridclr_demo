@@ -1,3 +1,17 @@
+# R03-M07-FRESH-ON-LV07 · 14 December 2026
+
+**Blocked before admission.** [LV07 result and command seals](../History/M07R/R03/fresh-on-lv07/LV07/RESULT.json) · [First locked inventory](../History/M07R/R03/fresh-on-lv07/LV07/paused-inventory.json) · [Final inventory](../History/M07R/R03/fresh-on-lv07/LV07/final-inventory.json) · [Retained identity checks](../History/M07R/R03/fresh-on-lv07/LV07/retained.json).
+
+Both measurements found all 74 protected roots. Only LV06-B build root `43f26493-75a3-4c2e-9133-e3ef83fde527` differed from the pinned inventory. Its allocation fell from 378,695,680 to 377,798,656 bytes, a decrease of 897,024 bytes. The reviewed settlement check with no new roots exited 1 with `ValueError: Protected or unexpected LV07 pool allocation`. The retained action index and supervised receipt matched the prior audit. All 22 app file hashes, 1,170 record hashes and 576 output identities across 289 actions matched. The cause remains unknown. These checks establish neither complete root identity nor permission to replace the baseline.
+
+The four clean mainline checkouts matched their remote pins under the workspace lock. Demo `c836dd8022580fce1e3b1444c391d705202b0850` passed release, ancestry, P9 tree and documentation-only checks. The first error was in LV's supplemental input check. It called an unavailable module attribute `ir_original_fixtures.file_sha256` after parsing the inventory. LV stopped dispatch and did not repeat the check. Fixture and trace verification remains incomplete. Read-only failure settlement independently established the allocation blocker.
+
+The pool retained 16,993,296,384 bytes with 83,665,448,960 bytes free on the volume at final inventory. Ordinary 16 GiB headroom is 186,572,800 bytes. No eligible scratch, retirement or cleanup credit was applied. The 23 GiB scope never activated. Neither pool root nor external preflight directory was created. No owned writer remains. Preflight, regression suites, installation, Editor generation, compiler inspection and signature verification did not run.
+
+No acceptance or gate change. IR-R03-01 and IR-R03-02 remain High/open, H2 pending, M08A closed, X02 deferred and 5+1 preserved. D5B/P01 remains BindingBlocked with adapter Unavailable and CLOSED_NO_LOCAL_EXECUTION.
+
+---
+
 # R03-M07-VARIANTS-LV06-B · 13 December 2026
 
 **Reconciled for the current N3/V3 Release ON variants.** One new supervised native build, an independent signed-package audit and three fresh Mac processes completed under the reviewed 17 GiB scope. Both read-only replays agreed on every field except their two live capacity observations. [Result, commands and seals](../History/M07R/R03/capacity-lv06-b/LV06-B/RESULT.json) · [First replay](../History/M07R/R03/capacity-lv06-b/LV06-B/replay-first.json) · [Second replay](../History/M07R/R03/capacity-lv06-b/LV06-B/replay-second.json) · [Comparison](../History/M07R/R03/capacity-lv06-b/LV06-B/replay-comparison.json).
