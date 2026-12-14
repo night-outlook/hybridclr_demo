@@ -1,3 +1,13 @@
+# R03 · LV07 reviewed fresh ON generation · Local Validation
+
+**R03-M07-FRESH-ON-LV07 — Local Validation.** Independent R01 returned PassFreshOnGenerationSourceOnly for P9 `c5a5986d874ac7bc587d7bcf5b309414d3a6f6ec`, tree `6757e8a19c7440e7cac1a9cd5ba9cb4212463477`, at publication `450f0db2c92961fc00380e1b27512abe4391ce1a`. PI publishes the exact reviewed generation-only release in this documentation-only child. Read [README](../README.md), [independent review](../History/M07R/R03/fresh-on-lv07/INDEPENDENT_REVIEW.md), [release](../History/M07R/R03/fresh-on-lv07/RELEASE.json) and **[complete Local Validation plan](../History/M07R/R03/fresh-on-lv07/LOCAL_VALIDATION_PLAN.md)** first. Release SHA-256 `995b769103b22cb0ec40e2fa1a5f6c4733ca7e1e1e886809af0c4a99f5165757`. Use exact latest demo HEAD from the PI prompt and the three unchanged sibling pins.
+
+Hold original Mac workspace lock, preserve the 74 prior roots, and require fresh fixed audit/trial paths. Scoped 23 GiB applies only after locked live admission. Run preflight before audit allocation, preserve its original stdout, successful exit and digest, check 531 regression methods per mode plus four policy and fourteen observer tests, perform one fresh current-source Release ON installation/Editor generation and read-only inspection, and settle. Retain actual graph, linked DLL, eight native-source and dynamic depfile-consumer identities. Preserve 74 GiB initial / 50 GiB barrier checks and existing periodic observer; samples are not reservations. No Player, ordinary-load execution, supervised rebuild, OFF, retirement, cleanup credit, repeat attempt or source change. Full ON 25 GiB is non-executable planning, 26 GiB ceiling, ordinary 16 GiB. Publish compact return to the specified LV07 folder.
+
+Both High findings and H2 remain open; 5+1 preserved, M08A closed, X02 deferred, D5B/P01 execution closed. No acceptance. Stop reading assignments at the first divider.
+
+---
+
 # R03 · LV07 fresh ON generation · Independent Review R01
 
 **R03-M07-FRESH-ON-GENERATION-R01 — Independently Review.** PI reconciled LV06-B exact return `6ad69e8ae27cf8d265c0cbcb31e3f339cfeccd0b`. Read [README](../README.md), [LV06-B reconciliation](../History/M07R/R03/fresh-on-lv07/LV06_B_RECONCILIATION.json), [primary evidence](../History/M07R/R03/fresh-on-lv07/PRIMARY_EVIDENCE.json) and **[independent review request](../History/M07R/R03/fresh-on-lv07/INDEPENDENT_REVIEW_REQUEST.md)**. Review exact source P9 `c5a5986d874ac7bc587d7bcf5b309414d3a6f6ec`, tree `6757e8a19c7440e7cac1a9cd5ba9cb4212463477`, and the four source changes against LV06-B. Documentation-only handoff follows P9. Preserve N3/U/V3 pins.

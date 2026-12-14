@@ -1,0 +1,114 @@
+{
+  "kind": "R03FreshOnGenerationPIReleasePreparationV1",
+  "task": "R03-M07-FRESH-ON-LV07",
+  "source": "c5a5986d874ac7bc587d7bcf5b309414d3a6f6ec",
+  "tree": "6757e8a19c7440e7cac1a9cd5ba9cb4212463477",
+  "independentPublication": "450f0db2c92961fc00380e1b27512abe4391ce1a",
+  "independentTree": "a9937f154248a8445ddafa6968dd877ce2d59943",
+  "verdictConsumed": "PassFreshOnGenerationSourceOnly",
+  "materialFindings": [],
+  "reviewMarkerBlob": "7a3eb0ab9b86ee71bcd25e98381e9d633c14c6a5",
+  "reviewMarkerSha256": "ea30783c552c056804e05a0e50db6974c3c32e72de53088bf277a21dc832311f",
+  "releaseBlob": "94fc9863e29209fe2d877b7e88a2e49586a3e3ed",
+  "releaseSha256": "995b769103b22cb0ec40e2fa1a5f6c4733ca7e1e1e886809af0c4a99f5165757",
+  "localPlanBlob": "a760e627b4d012e8b8d95e6d71b0640e08a53490",
+  "localPlanSha256": "fcc1532d6d01154cb7223466c3355772b15e5c28d17ab505543db61101ddb8a4",
+  "release": {
+    "kind": "R03FreshOnGenerationReleaseV1",
+    "option": "B",
+    "scope": "R03-M07-FRESH-ON-LV07",
+    "activeGiB": 23,
+    "onPlanningGiB": 25,
+    "ceilingGiB": 26,
+    "previous": "6ad69e8ae27cf8d265c0cbcb31e3f339cfeccd0b",
+    "approvedCheckpoint": "672b18b5a6e373fcc16a36b1804857ab0bb2f11f",
+    "role": "candidate-release",
+    "roots": {
+      "audit": "4f229ca4-4c2e-4e5f-a715-1a4f820bd305",
+      "trial": "105ae4bd-934c-493e-a92c-08093184d5d9"
+    },
+    "siblings": {
+      "hybridclr": "44dac41db5a110623f9cac7754eb2d3969628023",
+      "hybridclr_unity": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "il2cpp_plus": "ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe"
+    },
+    "source": "c5a5986d874ac7bc587d7bcf5b309414d3a6f6ec",
+    "tree": "6757e8a19c7440e7cac1a9cd5ba9cb4212463477",
+    "review": "450f0db2c92961fc00380e1b27512abe4391ce1a"
+  },
+  "sourceBlobs": {
+    "Tools/AssemblyShadow/R03IR/fresh_on_capacity.py": "de235904bfc2e62a24747de38bddc9f91ada5326",
+    "Tools/AssemblyShadow/R03IR/fresh_on_generation.py": "cf4d5e3dc6fdf1f1a53b69f14a06ceaf8de6328e",
+    "Tools/AssemblyShadow/R03IR/release_trial.py": "f372664a46dfa65f76e20d48da83ef686854a2f7",
+    "Tools/AssemblyShadow/R03IR/test_fresh_on_capacity.py": "4181c8ff965753a2420465b0a9b3a374ce0b996c",
+    "Tools/AssemblyShadow/Maintenance/space_policy.py": "f0d3ab36ea59e5aa0276b3d3a0f01462c854db11"
+  },
+  "verified": {
+    "sourceAncestryAndFourFileRoster": true,
+    "sourceAndPolicyBlobsMatched": 5,
+    "postSourceDocumentationOnly": true,
+    "reviewArtifactsSha256Matched": 6,
+    "independentNativeSourceBlobIdentitiesMatched": 8,
+    "archivedInventorySha256Verified": true,
+    "reportedTestsPerMode": 15,
+    "reportedLifecycleCasesPerMode": 13,
+    "reportedSuccessfulSyntheticChains": 1,
+    "reportedExpectedRefusals": 12
+  },
+  "historical": {
+    "inventoryBlob": "af4445b3102f0c69b91a09cd241aab4bacac73c7",
+    "sha256": "9d463b9eda1102bc9ffcfa38fe80210ed92615f22914502f6fc28168dff6810a",
+    "unchangedAtH": true,
+    "priorRoots": 71,
+    "priorRowsUnchanged": true,
+    "protectedRoots": 74,
+    "retainedBytes": 16994193408,
+    "inventoryFreeBytes": 83659046912,
+    "conservativePlanFreeBytes": 83659034624,
+    "freeDifferenceBytes": 12288,
+    "cleanupCreditBytes": 0
+  },
+  "projection": {
+    "defaultGiB": 16,
+    "scopedGenerationGiB": 23,
+    "onPlanningGiB": 25,
+    "futureCeilingGiB": 26,
+    "auditPeakMiB": 1024,
+    "auditGrowthMiB": 16,
+    "generationPeakMiB": 24576,
+    "generationGrowthMiB": 6144,
+    "requiredFreeBytes": 79473672192,
+    "generationRetainedBytes": 23453421568,
+    "onRetainedBytes": 25600905216,
+    "headroomBytes": 1242640384
+  },
+  "conservativeHistoricalFreeMarginBytes": 4185362432,
+  "decisions": [
+    "No source changes after reviewed P9; exact review-bound release only.",
+    "Retain all 74 existing roots and both new roots until PI reconciliation. No new build retirement or capacity credit.",
+    "Preserve preflight output outside pool first in fixed task-owned coordination directory bounded to 1 MiB, then byte-identical copy to named audit after fresh admission. Charge external record to volume; preserve exact original and seals.",
+    "Explicit checkout-local PYTHONPATH only for regression commands; standalone snippets import release_trial first. No source modification or global environment change.",
+    "Separate first Editor generation from later supervised build and Player matrices; do not assume old graph/consumer IDs or compatibility."
+  ],
+  "limits": [
+    "Review report reconciliation and source/record identity checks only. No newly executed source tests, real dependency integration, Mac capacity or lock check, Unity installation, compiler/Player run in PI.",
+    "Shell plan checked against reviewed CLI and record fields; actual Mac execution remains necessary.",
+    "Original 50 GiB barrier/sample floor distinct from existing periodic 20 GiB sidecar floor; no reservation or continuous pressure bound.",
+    "Inventory freeBytes differs from conservative final LV06-B value by 12288 bytes; retain both exact observations."
+  ],
+  "connector": {
+    "allFourReadWriteVerified": true,
+    "priorSmokeRefsVerified": true,
+    "remainingSmokeBranch": "codex/smoke-pi-r03-20261213-e3165439e1",
+    "newSmokeBranchesCreated": false
+  },
+  "scopeActivation": "Only after locked live admission",
+  "retirementAuthorized": false,
+  "cleanupCreditBytes": 0,
+  "buildAccepted": false,
+  "runtimeAcceptance": false,
+  "R03Accepted": false,
+  "H2Passed": false,
+  "ReadyForHumanReviewGate": false,
+  "D5BLocalExecution": "CLOSED_NO_LOCAL_EXECUTION"
+}

@@ -1,6 +1,6 @@
-# M07R / R03 · LV06-B reconciled; LV07 source review pending · 2026-12-14
+# M07R / R03 · LV07 reviewed release awaiting Mac · 2026-12-14
 
-**[LV06-B reconciled](../History/M07R/R03/fresh-on-lv07/LV06_B_RECONCILIATION.json) · [LV07 fresh ON generation source review](../History/M07R/R03/fresh-on-lv07/INDEPENDENT_REVIEW_REQUEST.md)** · Current N3/V3 native variant build, three Player cases and two read-only replays passed at their bounded scopes. Ordinary 16 GiB policy restored; 74 roots retained. New fixed 23 GiB generation-only scope is pending independent source review and a separate release. Full ON 25 GiB is a non-executable projection; owner B ceiling 26 GiB.
+**[LV06-B reconciled](../History/M07R/R03/fresh-on-lv07/LV06_B_RECONCILIATION.json) · [LV07 reviewed fresh ON generation](../Handoff/WEB_TO_LOCAL.md)** · Independent R01 passed exact P9 at source scope. PI published a generation-only 23 GiB release for one current N3/U/V3 Editor installation/build and read-only inspection after locked live admission. Preserve all 74 prior roots. Ordinary cap 16 GiB; full ON 25 GiB planning-only; 26 GiB future ceiling. No current fresh installation or supervised build/Player acceptance yet.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 
