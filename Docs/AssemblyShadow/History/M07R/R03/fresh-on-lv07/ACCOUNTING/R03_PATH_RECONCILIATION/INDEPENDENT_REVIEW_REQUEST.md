@@ -1,0 +1,5 @@
+# R03-M07-LV07-R03-PRESERVED-PATHS-R01 · Independent Review request
+
+Review the exact PI commit named in the handoff, based on return 0e7c088f3cbf0bbc3e5f4b9329326197873b53ed, tree e4b90c0d31a457243e0a496e2c235712904a9868. Read [disposition](DESIGN.md), [reconciliation](RECONCILIATION.json), [LV07-R02 result](../LV07-R02/RESULT.json), original sealed inventory/scope and traceback, and the focused correction.
+
+Return **PassLV07PreservedPathsDesignOnly** or **ReturnRequired**. Assess exception correction and actual contract parity, original evidence preservation, 74+1 row comparison, measured-versus-charged accounting, external-volume distinction, proposed fresh paths, and whether retained evidence is sufficient for a later executable successor. Determine whether a separately authorized read-only inventory is necessary. The focused runner and full Mac suite remain unrun; isolated reproduction limitations are documented. No Local assignment, release, live admission, execution or acceptance. Ordinary 16 GiB and all existing gates remain.

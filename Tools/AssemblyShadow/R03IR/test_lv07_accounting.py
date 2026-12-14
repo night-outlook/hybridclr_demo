@@ -324,6 +324,7 @@ class Driver(unittest.TestCase):
 
     def test_corrected_predecessor_rejects_raw_projection(self):
         import fresh_on_generation as d
+        from batch_contract import ContractError
         with TemporaryDirectory() as folder:
             pool=Path(folder).resolve()
             audit=pool/c.ROOTS['audit']
@@ -338,7 +339,12 @@ class Driver(unittest.TestCase):
             path=audit/'preflight.json'
             path.write_text(json.dumps(value))
             args.preflight_sha256=sha256(path.read_bytes()).hexdigest()
-            with self.assertRaisesRegex(ValueError,'preflight projection'):
+            with self.assertRaisesRegex(ContractError,r'^Wrong reconciled preflight projection                d.predecessor(args,pool,released,'c'*64,c.PINS)
+
+
+if __name__=='__main__':
+    unittest.main()
+):
                 d.predecessor(args,pool,released,'c'*64,c.PINS)
 
 

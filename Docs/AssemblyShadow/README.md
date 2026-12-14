@@ -1,6 +1,6 @@
 > **[Progress dashboard](Plan/PROGRESS.md)** · [Detailed status](Plan/CURRENT_STATUS.md). Earlier Web handoffs below are historical.
 
-**Current R03 assignment:** [LV07-R02 reviewed fresh ON generation](Handoff/WEB_TO_LOCAL.md). Exact accounting source review passed; Local Validation only after locked live admission. The original blocked LV07 and older D5B requests below remain historical; D5B execution stays closed.
+**Current R03 assignment:** [LV07-R02 return reconciliation and preserved-path design](Handoff/WEB_TO_LOCAL.md). The normal Mac regression returned one exception-type mismatch; PI corrected the test and prepared a critical design review. No Local assignment or execution release. Earlier LV07 and D5B requests below are historical; D5B execution stays closed.
 
 # G2 preparation · Critical decision on the supervisor’s parent
 

@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[LV07 custody reconciled](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/CUSTODY_RECONCILIATION.json) · [LV07-R02 reviewed release](../Handoff/WEB_TO_LOCAL.md)** · Independent review passed exact P10 with no material findings. The fixed 897,024-byte accounting reconciliation preserves the original charge, all 74 protected roots and zero credit. One fresh Release ON generation after exact live custody and capacity admission; 23 GiB scope only. No current fresh generation or runtime acceptance yet.
+**[LV07-R02 return reconciled](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/R03_PATH_RECONCILIATION/RECONCILIATION.json) · [preserved-path design review](../Handoff/WEB_TO_LOCAL.md)** · Normal Mac suite 558 tests, one exception assertion error; production rejection correct. PI corrected test and successor fixture. The 75 pool roots and occupied external record are protected. No fresh generation or Local assignment. Ordinary 16 GiB; zero credit.
 
 **14 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · LV verifies fresh exact custody and charged capacity, runs real regressions and performs one ON installation/Editor generation after admission. No Player or supervised build in LV07-R02.
+**Next** · Independent review the exact preserved-path disposition; resolve retained evidence identity before preparing a distinct successor source release. No current Local assignment.
 
 ## What blocks H2
 
@@ -25,7 +25,7 @@
 
 ## Next checkpoints
 
-1. **LV** returns the separately released LV07-R02 installation, generation, compiler inspection and settlement or first exact blocker.
+1. **IR / PI** review the preserved-path disposition, then prepare and review an exact successor source release if supported. Only then may LV run required regressions and generation after admission.
 2. **PI** reconciles the actual graph and conservative storage charge before preparing supervised ordinary ON validation. Full ON/OFF, additional calls and RC5 remain open.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 

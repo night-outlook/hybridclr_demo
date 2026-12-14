@@ -1,0 +1,95 @@
+{
+  "kind": "LV07R02PreservedReturnReconciliationV1",
+  "task": "R03-M07-FRESH-ON-LV07-R02",
+  "returnCommit": "0e7c088f3cbf0bbc3e5f4b9329326197873b53ed",
+  "returnTree": "e4b90c0d31a457243e0a496e2c235712904a9868",
+  "recordBlobShas": {
+    "Docs/AssemblyShadow/History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R02/RESULT.json": "3dd0eb31aa90dd504a0a2ecb2a5352a2521c670c",
+    "Docs/AssemblyShadow/History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R02/sealed-final-inventory.json": "0a3315ce7216f8ec7bcb8660826dce92640cb0cc",
+    "Docs/AssemblyShadow/History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R02/sealed-final-scope.json": "8e8c4a813c0e7ca0bdee5a4f9806572db8472c1d",
+    "Docs/AssemblyShadow/History/M07R/R03/capacity-lv06-b/LV06-B/final-inventory.json": "af4445b3102f0c69b91a09cd241aab4bacac73c7",
+    "Docs/AssemblyShadow/History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R02/tests.stderr": "5f47c3e3caece3d4ec946b450ea3f44c9b435f57"
+  },
+  "comparison": {
+    "method": "Direct structured comparison of committed GitHub records by PI; no fresh Mac measurement or rehash of external files.",
+    "originalRootCount": 74,
+    "originalExactRows": 73,
+    "originalDiagnosedRows": 1,
+    "diagnosedRoot": "43f26493-75a3-4c2e-9133-e3ef83fde527",
+    "originalPinnedBytes": 378695680,
+    "observedBytes": 377798656,
+    "onlyAdditionalRoot": "4f229ca4-4c2e-4e5f-a715-1a4f820bd305",
+    "onlyAdditionalRootBytes": 196608,
+    "finalRootCount": 75,
+    "trialAbsentFromInventory": true,
+    "scopeEqualsResultFinal": true,
+    "independentWholePoolMatchesScope": true,
+    "originalChargePreserved": true
+  },
+  "retained": {
+    "measuredBytes": 16993492992,
+    "chargeAdjustmentBytes": 897024,
+    "conservativeBytes": 16994390016,
+    "ordinaryCapBytes": 17179869184,
+    "ordinaryChargedHeadroomBytes": 185479168,
+    "conservativeHistoricalFreeBytes": 85791465472
+  },
+  "occupied": {
+    "audit": {
+      "path": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/4f229ca4-4c2e-4e5f-a715-1a4f820bd305",
+      "allocatedBytes": 196608,
+      "disposition": "ProtectAndReverify"
+    },
+    "external": {
+      "path": "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/LV07-R02-preflight-4f229ca4-4c2e-4e5f-a715-1a4f820bd305",
+      "allocatedBytes": 241664,
+      "disposition": "ProtectAndReverifyOutsidePool"
+    },
+    "trial": {
+      "path": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/105ae4bd-934c-493e-a92c-08093184d5d9",
+      "disposition": "RecordedNotCreated; RequireAbsentInSuccessor"
+    }
+  },
+  "proposal": {
+    "status": "DesignOnlyPendingIndependentReview",
+    "newAuditId": "27171b7e-8ca9-5946-809b-fa957eeab763",
+    "newTrialId": "a87a6d55-c70f-50ee-a133-e9e149e4c043",
+    "newExternalDirectory": "LV07-R03-preflight-27171b7e-8ca9-5946-809b-fa957eeab763",
+    "newAuditGrowthBytes": 16777216,
+    "newGenerationGrowthBytes": 6442450944,
+    "newExternalBudgetBytes": 1048576,
+    "proposedCapBytes": 24696061952,
+    "projectedRetainedBytes": 23453618176,
+    "projectedHeadroomBytes": 1242443776,
+    "requiredHistoricalFreeIncludingNewExternalBytes": 79474720768,
+    "historicalFreeMarginBytes": 6316744704,
+    "notLiveAdmission": true
+  },
+  "regression": {
+    "returnedNormalTests": 558,
+    "returnedErrors": 1,
+    "actualException": "batch_contract.ContractError: Wrong reconciled preflight projection",
+    "correction": "Exact ContractError and message; successor stand-in imports actual batch_contract.require.",
+    "isolatedReproduction": {
+      "normalPassed": 3,
+      "optimizedPassed": 3,
+      "scope": "Linux Python 3.13.5; copied predecessor body and ContractError/require definitions, minimal stand-ins for other dependencies; old assertion mismatch, corrected rejection, valid corrected projection. Not the full repository suite or exact-source release evidence."
+    },
+    "fullFocusedReplay": "NotRun",
+    "fullMacNormal": "FailedHistorical",
+    "fullMacOptimized": "NotRun",
+    "policy": "NotRun",
+    "observer": "NotRun"
+  },
+  "scopeClosed": true,
+  "cleanupCreditBytes": 0,
+  "retiredRoots": [],
+  "generation": "NotRun",
+  "localAssignment": "None",
+  "executionAuthorized": false,
+  "buildAccepted": false,
+  "runtimeAcceptance": false,
+  "R03Accepted": false,
+  "H2Passed": false,
+  "ReadyForHumanReviewGate": false
+}

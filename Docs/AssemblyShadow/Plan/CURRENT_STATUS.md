@@ -1,6 +1,6 @@
-# M07R / R03 · LV07-R02 reviewed release awaiting Mac · 2026-12-14
+# M07R / R03 · LV07-R02 returned; preserved-path design review · 2026-12-14
 
-**[LV07 custody reconciled](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/CUSTODY_RECONCILIATION.json) · [LV07-R02 reviewed release](../Handoff/WEB_TO_LOCAL.md)** · Independent review passed exact P10 with no material findings. The fixed 897,024-byte accounting reconciliation preserves the original charge, all 74 protected roots and zero credit. One fresh Release ON generation after exact live custody and capacity admission; 23 GiB scope only. No current fresh generation or runtime acceptance yet.
+**[LV07-R02 return reconciled](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/R03_PATH_RECONCILIATION/RECONCILIATION.json) · [design review](../Handoff/WEB_TO_LOCAL.md)** · One Mac regression error in 558 tests: expected ValueError, real ContractError. PI corrected the test and successor fixture. The original 74 roots, new R02 audit and separately allocated external record remain protected; no new generation, release or Local assignment. Critical review pending.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 
