@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 from release_trial import POOL
-from Maintenance.space_policy import GIB, MIB, plan
+from Maintenance.space_policy import DEFAULT_CAP, GIB, MIB, plan
 
 
 # Additional peak and worst-case retained growth in MiB. The OFF control
@@ -24,7 +24,7 @@ ON = METHODS + ('player',)  # Separate ordinary-load matrix after the 20 methods
 OFF = ('generation', 'off-build', 'player')
 PLANS = {**{name: (name,) for name in PHASES}, 'methods': METHODS,
          'on': ON, 'off': OFF, 'on-off': ON + OFF}
-CAP = 16 * GIB
+CAP = DEFAULT_CAP
 
 
 def estimate(free, retained, phases):

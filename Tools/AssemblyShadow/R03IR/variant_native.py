@@ -5,6 +5,7 @@ from pathlib import Path
 import generic_native as lv
 import generic_sources as delta
 import variant_inventory as inventory
+import variant_capacity as capacity
 from build_capture import OVERLAY, file, require, sha
 from generic_native_return import read_record
 from retained_handles import exact
@@ -86,6 +87,10 @@ class VariantBinding(mb.Binding):
 def workspace(args):
     trial = Path(original()['trial'])
     mb.task(trial)
+    if getattr(args, 'capacity_release', False):
+        released = capacity.release(args, build.POOL)
+        return mb.check_inputs(args.workspace, args.demo, trial, ROLE, lv.pins(args.demo), PREVIOUS,
+                               variant_release=released)
     return mb.check_inputs(args.workspace, args.demo, trial, ROLE, lv.pins(args.demo), PREVIOUS)
 
 

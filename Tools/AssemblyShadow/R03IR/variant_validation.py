@@ -6,6 +6,7 @@ import sys
 
 import release_player as player
 import variant_native as native
+import variant_capacity as capacity
 import variant_replay
 from build_capture import file, read, require, sha
 from retained_handles import exact
@@ -57,14 +58,14 @@ def capture(run, root, package, binding):
     return receipts(run, binding, package)
 
 
-def observe(args, generation):
+def observe(args, generation, *, variant=False):
     phase, root, run = args.phase, args.control, args.run
     binding = generation.binding
     mb.task(run, fresh=phase == 'play')
     require(len({root, run, Path(binding.trial)}) == 3, 'Overlapping variant tasks')
     audit = lv.campaign.audit(root, args.package, generation)
     if phase == 'play':
-        with lv.space.monitor('player', run) as job:
+        with lv.space.monitor('player', run, variant=variant) as job:
             records = capture(run, root, args.package, binding)
         output = dict(result='Captured', storage=job.report())
     else:
@@ -81,10 +82,14 @@ def observe(args, generation):
 
 def execute(args):
     phase = args.phase
+    variant = getattr(args, 'capacity_release', False)
     if phase == 'history':
+        require(not variant, 'Historical replay cannot select LV06 capacity release')
         return history(args)
     if phase in ('build', 'play'):
         require(sys.platform == 'darwin', 'Mac required')
+    released = capacity.release(args, build.POOL) if variant else None
+    before = capacity.storage(build.POOL) if variant else None
     root = args.control
     mb.task(root, fresh=phase in ('inspect', 'build'))
     generation = native.load(args)
@@ -97,15 +102,19 @@ def execute(args):
     elif phase == 'build':
         inspection = lv.native.inspect(generation, root)
         require(args.inventory == inspection['inventorySha256'], 'Variant stage or path changed')
-        with lv.space.monitor('build', root) as job:
+        with lv.space.monitor('build', root, variant=variant) as job:
             build.build(root, Path(binding.trial), binding.digest, native.ROLE, binding=binding)
             result = lv.campaign.audit(root, sha(file(root/'supervised.json')), generation)
         result.update(storage=job.report(), stageSha256=sha(file(root/'native-rebuild.json')))
     elif phase == 'audit':
         result = lv.campaign.audit(root, args.package, generation)
     else:
-        result = observe(args, generation)
+        result = observe(args, generation, variant=variant)
     require(native.load(args) == generation, 'Workspace or generation changed during '+phase)
+    if variant:
+        exact(capacity.release(args, build.POOL), released, 'Capacity release changed')
+        result.update(capacityReleaseSha256=released['releaseSha256'], capacityBefore=before,
+                      capacityAfter=capacity.storage(build.POOL))
     return dict(result, kind='R03VariantValidationV1', phase=phase, workspaceSha256=sha(file(args.workspace)),
                 historicalCompilerReadsProven=False, buildAccepted=False, runtimeAcceptance=False)
 
@@ -119,6 +128,8 @@ def parse(argv):
         cmd.add_argument('--demo', required=True)
         if phase != 'history':
             cmd.add_argument('--control', type=Path, required=True)
+            cmd.add_argument('--capacity-release', action='store_true',
+                             help='Use only the published, independently reviewed LV06 successor')
         if phase in ('history', 'inspect'):
             continue
         cmd.add_argument('--binding', required=True)

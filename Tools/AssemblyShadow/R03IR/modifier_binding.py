@@ -42,7 +42,7 @@ def check_workspace(workspace, demo, trial, role, *, generic=False):
     return check_inputs(workspace, demo, trial, role, expected, previous)
 
 
-def check_inputs(workspace, demo, trial, role, expected, previous):
+def check_inputs(workspace, demo, trial, role, expected, previous, *, variant_release=None):
     from prepare_build_only import sources
     from focused_player import INVENTORY
     require(Path(read(workspace)['workspaceRoot']) == DEMO.parent, 'Wrong workspace')
@@ -50,10 +50,16 @@ def check_inputs(workspace, demo, trial, role, expected, previous):
     actual = sources.local_pins(workspace, trial/'projects'/editor)
     require({name: actual[key]['revision'] for key, name in sources.LOCAL_REPOS.items()} == expected,
             'Wrong candidate sources')
-    parent, = git(DEMO, 'show', '-s', '--format=%P', demo).decode().split()
-    require(git(DEMO, 'show', '-s', '--format=%P', parent).decode().strip() == previous and
-            set(git(DEMO, 'diff', '--name-only', parent, demo).decode().splitlines()) == HANDOFF,
-            'Wrong review ancestry or handoff delta')
+    if variant_release is None:
+        parent, = git(DEMO, 'show', '-s', '--format=%P', demo).decode().split()
+        require(git(DEMO, 'show', '-s', '--format=%P', parent).decode().strip() == previous and
+                set(git(DEMO, 'diff', '--name-only', parent, demo).decode().splitlines()) == HANDOFF,
+                'Wrong review ancestry or handoff delta')
+    else:
+        import variant_capacity as capacity
+        require(role == capacity.ROLE and previous == capacity.PREVIOUS and
+                capacity.verify_release(demo, DEMO, git) == variant_release,
+                'Wrong independently reviewed variant capacity release')
     git(DEMO, 'merge-base', '--is-ancestor', fixtures.S_PUBLICATION, demo)
     folder = DEMO/fixtures.S_RELATIVE_ROOT
     require(sha(file(folder/'inventory.json')) == INVENTORY, 'Different S inventory')
