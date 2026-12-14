@@ -1,0 +1,78 @@
+{
+  "checks": [
+    {
+      "actual": "ContractError escaped ValueError assertion",
+      "case": "historical assertion",
+      "expected": "historical error reproduced"
+    },
+    {
+      "actual": "Passed",
+      "case": "corrected assertion",
+      "expected": "exact ContractError caught"
+    },
+    {
+      "actual": "Accepted",
+      "case": "valid charged projection",
+      "expected": "Accepted"
+    },
+    {
+      "actual": "ContractError: Wrong LV07 successful preflight",
+      "case": "wrong workspace",
+      "expected": "Refused"
+    },
+    {
+      "actual": "ValueError: Wrong reconciled preflight accounting",
+      "case": "wrong charge",
+      "expected": "Refused"
+    },
+    {
+      "actual": "ContractError: Wrong reconciled preflight projection",
+      "case": "closing capacity",
+      "expected": "Refused"
+    }
+  ],
+  "fragments": {
+    "accounting": {
+      "fnv1a32": "a0878e8d",
+      "length": 3761,
+      "sha256": "46ce84241fde6e0bb413ec68eb0951cac21b10f0727711d4fa93e4b624641477"
+    },
+    "capacity": {
+      "fnv1a32": "3780c1ea",
+      "length": 4677,
+      "sha256": "7479475f5f7d5b1461dd3195a0dd81cd8ae3845ee3caceb970488068dc98582e"
+    },
+    "contract": {
+      "fnv1a32": "d47e11f7",
+      "length": 137,
+      "sha256": "0a5431efd0de4c3dec1179c72734d3011e13463deae297bba92b3124a633144c"
+    },
+    "driver": {
+      "fnv1a32": "79e18e13",
+      "length": 2034,
+      "sha256": "ea33bf9e1d9a238cf63033f916277b996789a3b463205760c4fd7832a95c0e3e"
+    },
+    "policy": {
+      "fnv1a32": "39f7c237",
+      "length": 1275,
+      "sha256": "279b15ac2f97e527dd140d832cf1f72761e063b3cb714f515ebe23ecd496f747"
+    },
+    "test_helpers": {
+      "fnv1a32": "1b181b30",
+      "length": 1114,
+      "sha256": "7b6c9c176345ec521592a56d11798eab4ff2310ff58ffa7cefe4a82a45322e45"
+    },
+    "test_new": {
+      "fnv1a32": "f1498f66",
+      "length": 1183,
+      "sha256": "cc2a84e729829b6429f6063773292cc5bd1d65365a8142d2b05cf244dffcd03a"
+    },
+    "test_old": {
+      "fnv1a32": "206da2ca",
+      "length": 1111,
+      "sha256": "56c53cd578d54d711c7920cd7806c8e8ee5abc37c2e9114e72d9887bc9f12da0"
+    }
+  },
+  "kind": "LV07PreservedPathsContractFragmentProbeV1",
+  "scope": "PinnedExtractedFunctionsAndSyntheticDependenciesOnly"
+}
