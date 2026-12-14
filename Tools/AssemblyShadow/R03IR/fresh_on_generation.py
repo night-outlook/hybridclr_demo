@@ -126,6 +126,13 @@ def predecessor(args,pool,released,workspace_sha,repositories):
                 row.get('protectedRoots')==74 and row.get('newRootBytes')=={} and
                 row.get('cleanupCreditBytes')==0 and row.get('executionAuthorized') is False,
                 'Wrong LV07 preflight storage scope')
+    if getattr(args,'accounting_release',False):
+        import lv07_accounting as accounting
+        require(released.get('kind')==accounting.KIND,'Wrong reconciled release kind')
+        for key in ('capacityBefore','capacityAfter'):
+            accounting.validate_summary(value[key])
+        require(value['projection']==capacity.project(value['capacityBefore']) and
+                capacity.project(value['capacityAfter'])['fits'],'Wrong reconciled preflight projection')
     return digest
 
 
@@ -134,11 +141,23 @@ def execute(args):
     pool = release_trial.POOL
     root = pool/capacity.ROOTS['trial']
     require(args.trial==root,'Wrong LV07 trial')
-    released = capacity.verify_release(args.demo,DEMO,git)
-    prior = capacity.prior_inventory(DEMO,git)
+    context = None
+    verify = capacity.verify_release
+    if getattr(args,'accounting_release',False):
+        import lv07_accounting as accounting
+        context = accounting.Context(args.demo,DEMO,git)
+        verify = accounting.verify_release
+        released,prior = context.release,context.prior
+    else:
+        released = verify(args.demo,DEMO,git)
+        prior = capacity.prior_inventory(DEMO,git)
+    def measure(present):
+        if context is None:
+            return capacity.physical_sample(pool,prior,present)
+        return capacity.physical_sample(pool,prior,present,accounting=context)
     workspace_sha = sha(file(args.workspace))
     repositories = workspace(args,root)
-    before = capacity.physical_sample(pool,prior,() if args.phase=='preflight' else ('audit',))
+    before = measure(() if args.phase=='preflight' else ('audit',))
     previous = predecessor(args,pool,released,workspace_sha,repositories)
     if args.phase=='preflight':
         projection = capacity.project(before)
@@ -148,16 +167,17 @@ def execute(args):
         require(sys.platform=='darwin','Mac generation required')
         # The external owner holds the workspace lock, records a successful
         # preflight exit and creates only the named audit before this call.
-        scope = capacity.GenerationScope(pool,prior)
+        scope = (capacity.GenerationScope(pool,prior) if context is None else
+                 capacity.GenerationScope(pool,prior,accounting=context))
         release_trial.trial(args.workspace,root,capacity.ROLE,focused=True,modifier=True,
                             fresh_on=scope)
         result = dict(inspection=inspect(root,repositories))
     exact(workspace(args,root),repositories,'Workspace pins changed')
     require(sha(file(args.workspace))==workspace_sha,'Workspace record changed')
-    exact(capacity.verify_release(args.demo,DEMO,git),released,'LV07 release changed')
+    exact(verify(args.demo,DEMO,git),released,'LV07 release changed')
     exact(predecessor(args,pool,released,workspace_sha,repositories),previous,'LV07 preflight changed')
     if args.phase=='preflight':
-        after = capacity.physical_sample(pool,prior,())
+        after = measure(())
         require(capacity.project(after)['fits'],'LV07 closing preflight projection blocked')
     else:
         after = scope.finish(root)
@@ -176,6 +196,8 @@ def parse(argv):
     parser.add_argument('--workspace',type=Path,required=True)
     parser.add_argument('--trial',type=Path,required=True)
     parser.add_argument('--preflight-sha256')
+    parser.add_argument('--accounting-release',action='store_true',
+                        help='Use the separately reviewed fixed LV07-R02 release only')
     return parser.parse_args(argv)
 
 

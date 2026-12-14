@@ -144,7 +144,7 @@ def snapshot(sample, prior, present):
                 cleanupCreditBytes=0, executionAuthorized=False)
 
 
-def physical_sample(pool, prior, present):
+def physical_sample(pool, prior, present, *, accounting=None):
     import modifier_space as space
     policy.check_variant_pool(pool)
     require(pool==space.POOL, 'Different LV07 pool')
@@ -155,13 +155,18 @@ def physical_sample(pool, prior, present):
                     root.stat().st_dev==pool.stat().st_dev, 'Wrong LV07 root '+name)
         else:
             require(not root.exists() and not root.is_symlink(), 'LV07 root not fresh: '+name)
+    if accounting is not None:
+        from lv07_accounting import Context
+        require(type(accounting) is Context, 'Wrong LV07 accounting context')
+        return accounting.sample(pool,prior,present,space)
     return snapshot(space.sample('native-m',inventory=True),prior,present)
 
 
 class GenerationScope:
     """Only the reviewed fresh Release ON wrapper uses these lifecycle checks."""
-    def __init__(self,pool,prior):
+    def __init__(self,pool,prior,*,accounting=None):
         self.pool,self.root,self.prior = pool,pool/ROOTS['trial'],prior
+        self.accounting = accounting
         self.samples = []
         self.failed = False
         self.done = False
@@ -171,7 +176,8 @@ class GenerationScope:
     def measure(self, label, root, present):
         try:
             require(not self.failed and not self.done and root==self.root, 'Wrong LV07 generation scope')
-            value = physical_sample(self.pool,self.prior,present)
+            value = (physical_sample(self.pool,self.prior,present) if self.accounting is None else
+                     physical_sample(self.pool,self.prior,present,accounting=self.accounting))
             st = self.pool.stat()
             identity = (st.st_dev,st.st_ino)
             require(self.pool_id in (None,identity), 'LV07 pool replaced')
@@ -223,7 +229,11 @@ class GenerationScope:
 
     def report(self):
         require(self.done and not self.failed,'LV07 generation scope incomplete')
-        return dict(kind='R03FreshOnGenerationStorageV1', scope=SCOPE, samples=self.samples,
-                    peakSampledPoolBytes=max(r['sample']['retainedBytes'] for r in self.samples),
-                    minimumSampledFreeBytes=min(r['sample']['freeBytes'] for r in self.samples),
-                    cleanupCreditBytes=0, executionAuthorized=False)
+        report = dict(kind='R03FreshOnGenerationStorageV1', scope=SCOPE, samples=self.samples,
+                      peakSampledPoolBytes=max(r['sample']['retainedBytes'] for r in self.samples),
+                      minimumSampledFreeBytes=min(r['sample']['freeBytes'] for r in self.samples),
+                      cleanupCreditBytes=0, executionAuthorized=False)
+        if self.accounting is not None:
+            report['peakSampledMeasuredPoolBytes'] = max(r['sample']['measuredRetainedBytes'] for r in self.samples)
+            report['accountingReconciliation'] = self.accounting.release['reconciliation']
+        return report
