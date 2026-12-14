@@ -57,11 +57,18 @@ def check_role(role, config):
             config['diagnosticsLevel'] == (2 if enabled else 0), 'Wrong build scope')
 
 
-def trial(snapshot, root, role=ROLE, *, variants=False, focused=False, modifier=False):
+def trial(snapshot, root, role=ROLE, *, variants=False, focused=False, modifier=False, fresh_on=None):
     require(role in ROLES, 'Unknown terminal role')
     require(root.parent == POOL and not root.exists() and root.resolve() == root, 'Unused task root required')
     require(UNITY.is_file() and UNITY.resolve() == UNITY, 'Pinned Editor missing')
-    budget()
+    if fresh_on is None:
+        budget()
+    else:
+        from fresh_on_capacity import GenerationScope
+        require(type(fresh_on) is GenerationScope and role == ROLE and
+                focused is True and modifier is True and variants is False,
+                'Wrong scoped fresh ON generation')
+        fresh_on.admit(root)
     prepared = stage(snapshot, root, role, variants=variants, focused=focused, modifier=modifier)
     c = Capture(root, role, sha(prepared))
     config = read(c.build / 'config.json')
@@ -71,7 +78,10 @@ def trial(snapshot, root, role=ROLE, *, variants=False, focused=False, modifier=
     builder = (c.project / 'Assets/Editor/R03Build.cs').read_text()
     require(builder.count('BuildPipeline.BuildPlayer(') == 1 and 'AutoRunPlayer' not in builder and
             builder.count('R03Checkpoint.Wait(') == 3, 'Unexpected build dispatch')
-    budget()
+    if fresh_on is None:
+        budget()
+    else:
+        fresh_on.staged(root)
     paths = {'output': root, 'temporary': Path('/private/tmp'), 'workspace': HERE.parents[3]}
     space = storage.StorageSession(root / 'storage', paths)
     result = dict(role=role, editor='NotStarted', collector='NotStarted', buildAccepted=False,
@@ -90,6 +100,8 @@ def trial(snapshot, root, role=ROLE, *, variants=False, focused=False, modifier=
             space.before('build-only')
             storage.capacity_ok(space.observe('barrier'), 50 * storage.GIB, space.devices)
             require(not stopped.is_set(), 'Editor completed before checkpoint')
+            if fresh_on is not None:
+                fresh_on.checkpoint(root)
         with ThreadPoolExecutor(max_workers=1) as pool:
             listener = pool.submit(serve, c, snapshot, stopped=stopped, check=check)
             try:
@@ -126,6 +138,7 @@ def trial(snapshot, root, role=ROLE, *, variants=False, focused=False, modifier=
         write(root / 'trial.json', result)
     require(result['editor'] == 'ExitedCleanly' and result['collector'] == 'CapturedForAnalysis'
             and result['storage']['state'] == 'Passed', 'Partial trial, inspect trial.json and originals')
+    # The scoped wrapper settles after its read-only installation inspection.
 
 
 def recheck(root):
