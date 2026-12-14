@@ -1,5 +1,7 @@
 > **[Progress dashboard](Plan/PROGRESS.md)** · [Detailed status](Plan/CURRENT_STATUS.md). Earlier Web handoffs below are historical.
 
+**Current R03 assignment:** [option B capacity source review](Handoff/WEB_TO_LOCAL.md). No Local assignment. The older D5B requests below are historical and execution stays closed.
+
 # G2 preparation · Critical decision on the supervisor’s parent
 
 **D5B-P01-PARENT-DECISION-R01** · 2026-12-11 · Awaiting Independent Review

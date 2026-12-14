@@ -15,6 +15,10 @@ python3 -B Tools/AssemblyShadow/Maintenance/space_policy.py plan "$POOL" --peak-
 - Require at least 64 GiB free initially and 50 GiB remaining at peak. The pool plus planned growth must fit 16 GiB. Old scratch left by interruptions counts against this cap. These are local starting budgets. Keep stricter existing R03Storage checks and runtime monitoring. A sample reserves no space. For in-flight pressure, stop launching new phases, preserve failures and follow the approved shutdown path. No automatic retry.
 - Aim for 20% free. Under 15% or 100 GB, reclaim eligible data before scheduling. Apply retention on every task regardless of free space. Lightweight source work can continue.
 
+## R03 option B · bounded first phase (source review pending)
+
+The owner approved the [phased ceiling](stages/R03-capacity-decision-LV06.md). The [capacity implementation](../History/M07R/R03/capacity-lv06-b/INDEPENDENT_REVIEW_REQUEST.md) names one focused LV06 successor with a 17 GiB cap, fixed audit/build/Player budgets and fixed task roots on the canonical Mac pool. It requires a separate independently reviewed Git release before execution. This publication does not activate that scope. Other plans and monitors retain 16 GiB, and 26 GiB is only a future planning ceiling; no unrestricted numeric override. Preserve volume floors, existing stricter checks, lock, phase-specific remeasurement, all protected evidence and zero cleanup credit. If retained data exceeds the default cap after the scoped task, block new ordinary large writes rather than deleting evidence to force restoration. Future phase increases require a separate measured plan and reviewed source release.
+
 ## Finish every task, including failures
 
 1. Capture the minimal reproducible record before cleanup. Keep input and output digests, versions, flags, process and load identity, compact compile/link records, assertions, first failure, recovery outcome and relevant logs. Verify retained files against the record. Link identical content by digest instead of storing source, extracted copies and transport archives together.

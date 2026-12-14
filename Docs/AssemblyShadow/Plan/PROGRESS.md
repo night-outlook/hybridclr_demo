@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[LV06 reconciled](../Handoff/LOCAL_VALIDATION.md) · [Capacity decision pending](stages/R03-capacity-decision-LV06.md)** · Historical 0/19/15 results and current preparation verified. No current compilation or Player run. The settled pool lacks 105,717,760 bytes for the focused build. PI recommends a task-scoped 17 GiB cap subject to explicit owner approval; current 16 GiB limit and all protected evidence remain unchanged.
+**[LV06 reconciled](../Handoff/LOCAL_VALIDATION.md) · [Option B approved; focused capacity source review pending](../History/M07R/R03/capacity-lv06-b/INDEPENDENT_REVIEW_REQUEST.md)** · 17 GiB is implemented for the named focused release only; activation awaits independent review and a subsequent PI release. General 16 GiB policy unchanged. 26 GiB is a future R03 planning ceiling. No current compiler or Player run.
 
 **13 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · Owner selects the capacity disposition. PI preserves historical evidence and prepares only the reviewed successor policy and source-bound validation after that decision. No active Local assignment.
+**Next** · Independent Review of the scoped capacity source. PI consumes the verdict, then prepares a source-bound Local continuation only if admitted. No active Local assignment.
 
 ## What blocks H2
 
@@ -25,8 +25,8 @@
 
 ## Next checkpoints
 
-1. **Owner + PI** resolve the capacity decision; historical replay and current input checks are complete. No repeated LV06 read-only cycle.
-2. **PI** implements and reviews the selected bounded capacity/retention path, then issues exact-source LV continuation only when admitted. Fresh installation, ordinary ON/OFF, additional managed calls and RC5 remain open.
+1. **IR** reviews option B's scoped source and preserves all prior evidence. No repeated LV06 read-only cycle.
+2. **PI** consumes the independent source verdict and publishes an exact LV06 successor release only if accepted. Fresh installation, ordinary ON/OFF, additional managed calls and RC5 remain open.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
 ## Evidence so far

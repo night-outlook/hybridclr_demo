@@ -1,6 +1,6 @@
-# M07R / R03 · LV06 reconciled, capacity decision pending · 2026-12-13
+# M07R / R03 · Option B source implemented; independent review pending · 2026-12-13
 
-**[LV06 reconciled](../Handoff/LOCAL_VALIDATION.md) · [Capacity decision pending](stages/R03-capacity-decision-LV06.md)** · Historical 0/19/15 results and current preparation verified. No current compilation or Player run. The settled pool lacks 105,717,760 bytes for the focused build. PI recommends a task-scoped 17 GiB cap subject to explicit owner approval; current 16 GiB limit and all protected evidence remain unchanged.
+**[LV06 reconciled](../Handoff/LOCAL_VALIDATION.md) · [Option B approved; focused capacity source review pending](../History/M07R/R03/capacity-lv06-b/INDEPENDENT_REVIEW_REQUEST.md)** · 17 GiB is implemented for the named focused release only; activation awaits independent review and a subsequent PI release. General 16 GiB policy unchanged. 26 GiB is a future R03 planning ceiling. No current compiler or Player run.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 

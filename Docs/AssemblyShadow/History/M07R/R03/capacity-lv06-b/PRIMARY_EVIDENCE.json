@@ -1,0 +1,94 @@
+{
+  "kind": "R03VariantCapacityPrimaryEvidenceV1",
+  "task": "R03-M07-VARIANT-CAPACITY-R01",
+  "ownerApproval": {
+    "option": "B",
+    "text": "Approve option B. Continue Primary Implementation under the documented capacity decision and preserve all existing review gates.",
+    "decisionCheckpoint": "672b18b5a6e373fcc16a36b1804857ab0bb2f11f"
+  },
+  "source": "8acfeab4332a636cf909c20054209ea6fa48ac7c",
+  "tree": "b905773fbc3dffd84dfd44b799080e74d9d6e5dd",
+  "pins": {
+    "hybridclr_demo": "8acfeab4332a636cf909c20054209ea6fa48ac7c",
+    "hybridclr": "44dac41db5a110623f9cac7754eb2d3969628023",
+    "hybridclr_unity": "948c0e3b4f8891481301770115e8ba4945eea6de",
+    "il2cpp_plus": "ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe"
+  },
+  "sourceBlobs": {
+    "Tools/AssemblyShadow/Maintenance/space_policy.py": "f0d3ab36ea59e5aa0276b3d3a0f01462c854db11",
+    "Tools/AssemblyShadow/R03IR/modifier_space.py": "82fbe64c52498f78028bac31416eaaa6888c5782",
+    "Tools/AssemblyShadow/R03IR/generic_space.py": "12ac539ecde9ca17c6f2e5eb0b53efe0c81860b8",
+    "Tools/AssemblyShadow/R03IR/variant_capacity.py": "0dbd2db6e4c844f000c38e02f4cec0cd9f415a68",
+    "Tools/AssemblyShadow/R03IR/modifier_binding.py": "7574b6f55309cda2982dcac54aed3bfd8b57a4e5",
+    "Tools/AssemblyShadow/R03IR/variant_native.py": "2e5bf45010187066498d8a87b34484f6e7650209",
+    "Tools/AssemblyShadow/R03IR/variant_validation.py": "02463836899a6dd326b57fa21f9e8dc4f71f5b7c",
+    "Tools/AssemblyShadow/R03IR/test_variant_capacity.py": "e7846f99f286af3df84c054575199439588e9ed1"
+  },
+  "sourceScopeVerified": true,
+  "defaultCapGiB": 16,
+  "focusedCapGiB": 17,
+  "futureCeilingGiB": 26,
+  "scope": "R03-M07-VARIANTS-LV06-B",
+  "activation": "AwaitingIndependentReviewAndRelease",
+  "roots": {
+    "audit": "960c459b-fd83-43e9-95cc-7e888eaa172b",
+    "control": "43f26493-75a3-4c2e-9133-e3ef83fde527",
+    "run": "0ba6c9c5-8157-4c15-8575-886d0cbceaf9"
+  },
+  "peakGrowthMiB": {
+    "audit": [
+      1024,
+      16
+    ],
+    "build": [
+      6144,
+      640
+    ],
+    "player": [
+      1024,
+      512
+    ]
+  },
+  "projectedRetainedBytes": 17839235072,
+  "projectedHeadroomBytes": 414375936,
+  "tests": {
+    "environment": "Linux Python 3.13.5, isolated exact-blob copies with synthetic release_trial.POOL import stand-in; no repository checkout in container",
+    "newNormal": 16,
+    "newOptimized": 16,
+    "legacyStorageNormal": 4,
+    "legacyStorageOptimized": 4,
+    "initialTestFixtureFailure": "Player full-headroom test originally reached aggregate growth check first; corrected its starting retained sample to 17 GiB minus 530 MiB; all 16 tests then pass in both modes.",
+    "legacyStorageTestBlob": "1c26613c81376df08141113290bc41984be6e5c6",
+    "exactLocalCopies": [
+      "Maintenance/space_policy.py",
+      "R03IR/modifier_space.py",
+      "R03IR/generic_space.py",
+      "R03IR/variant_capacity.py",
+      "R03IR/variant_native.py",
+      "R03IR/variant_validation.py",
+      "R03IR/test_variant_capacity.py"
+    ],
+    "notExecuted": [
+      "full repository regression suite",
+      "real variant_validation execution and modifier_binding integration",
+      "Mac volume and lsof checks",
+      "native build and Player"
+    ]
+  },
+  "connector": {
+    "directGit": "Unavailable: DNS resolution of github.com failed",
+    "priorSmokeReadback": "All four prior disposable smoke refs matched their recorded commits; no new smoke branches created",
+    "remainingSmokeBranch": "codex/smoke-pi-r03-20261213-e3165439e1"
+  },
+  "cleanupCreditBytes": 0,
+  "retirementAuthorized": false,
+  "releasePublished": false,
+  "independentReview": "Pending",
+  "localAssignment": "None",
+  "buildAccepted": false,
+  "runtimeAcceptance": false,
+  "R03Accepted": false,
+  "H2Passed": false,
+  "ReadyForHumanReviewGate": false,
+  "D5BLocalExecution": "CLOSED_NO_LOCAL_EXECUTION"
+}

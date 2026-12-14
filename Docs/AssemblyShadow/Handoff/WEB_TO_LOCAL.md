@@ -1,3 +1,11 @@
+# R03 · Option B capacity implementation · Independent Review · 13 December 2026
+
+**R03-M07-VARIANT-CAPACITY-R01** · Independently review the first scoped 17 GiB capacity implementation and exact-source evidence. Read [README](../README.md), [review request](../History/M07R/R03/capacity-lv06-b/INDEPENDENT_REVIEW_REQUEST.md), [primary evidence](../History/M07R/R03/capacity-lv06-b/PRIMARY_EVIDENCE.json), and [storage policy](../Plan/STORAGE_POLICY.md). Review P7 `8acfeab4332a636cf909c20054209ea6fa48ac7c`, tree `b905773fbc3dffd84dfd44b799080e74d9d6e5dd`; this publication changes documentation only. Three sibling pins are unchanged. Return PassFocusedVariantCapacitySourceOnly or ReturnRequired. Do not publish a release or run Local validation.
+
+Owner approved B; 26 GiB remains a future ceiling. Default cap stays 16 GiB and 17 GiB executable scope awaits independent pass and a subsequent exact PI release. No historical retirement, cleanup credit, new Local assignment or acceptance. Both High findings, H2 and 5+1 remain open. M08A closed, X02 deferred, D5B/P01 execution closed.
+
+---
+
 # R03 · LV06 reconciled · capacity decision pending · 13 December 2026
 
 **No active Local Validation assignment.** LV06 historical replay, protected holdings and current input inspection reconciled; current native build remains Blocked (settled shortfall 105,717,760 bytes) and current Player NotRun. See [Local return](LOCAL_VALIDATION.md), [capacity decision](../Plan/stages/R03-capacity-decision-LV06.md), [PI evidence](../History/M07R/R03/variants-d6b08b39b811/PI_RECONCILIATION.json) and [progress](../Plan/PROGRESS.md).
