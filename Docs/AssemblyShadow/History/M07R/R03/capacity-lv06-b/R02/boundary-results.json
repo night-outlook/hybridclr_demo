@@ -1,0 +1,97 @@
+{
+  "boundaryCases": [
+    {
+      "actual": "Accepted",
+      "bytes": 16776192,
+      "deltaBytes": -1024,
+      "expected": "Accepted",
+      "limitBytes": 16777216,
+      "plannerNextPlayerFits": true,
+      "role": "audit",
+      "wholePoolBytes": 16631274496
+    },
+    {
+      "actual": "Accepted",
+      "bytes": 16777216,
+      "deltaBytes": 0,
+      "expected": "Accepted",
+      "limitBytes": 16777216,
+      "plannerNextPlayerFits": true,
+      "role": "audit",
+      "wholePoolBytes": 16631275520
+    },
+    {
+      "actual": "Refused",
+      "bytes": 16778240,
+      "deltaBytes": 1024,
+      "expected": "Refused",
+      "limitBytes": 16777216,
+      "plannerNextPlayerFits": true,
+      "role": "audit",
+      "wholePoolBytes": 16631276544
+    },
+    {
+      "actual": "Accepted",
+      "bytes": 671087616,
+      "deltaBytes": -1024,
+      "expected": "Accepted",
+      "limitBytes": 671088640,
+      "plannerNextPlayerFits": true,
+      "role": "build",
+      "wholePoolBytes": 17289780224
+    },
+    {
+      "actual": "Accepted",
+      "bytes": 671088640,
+      "deltaBytes": 0,
+      "expected": "Accepted",
+      "limitBytes": 671088640,
+      "plannerNextPlayerFits": true,
+      "role": "build",
+      "wholePoolBytes": 17289781248
+    },
+    {
+      "actual": "Refused",
+      "bytes": 671089664,
+      "deltaBytes": 1024,
+      "expected": "Refused",
+      "limitBytes": 671088640,
+      "plannerNextPlayerFits": true,
+      "role": "build",
+      "wholePoolBytes": 17289782272
+    },
+    {
+      "actual": "Accepted",
+      "bytes": 536869888,
+      "deltaBytes": -1024,
+      "expected": "Accepted",
+      "limitBytes": 536870912,
+      "plannerNextPlayerFits": true,
+      "role": "player",
+      "wholePoolBytes": 17558215680
+    },
+    {
+      "actual": "Accepted",
+      "bytes": 536870912,
+      "deltaBytes": 0,
+      "expected": "Accepted",
+      "limitBytes": 536870912,
+      "plannerNextPlayerFits": true,
+      "role": "player",
+      "wholePoolBytes": 17558216704
+    },
+    {
+      "actual": "Refused",
+      "bytes": 536871936,
+      "deltaBytes": 1024,
+      "expected": "Refused",
+      "limitBytes": 536870912,
+      "plannerNextPlayerFits": true,
+      "role": "player",
+      "wholePoolBytes": 17558217728
+    }
+  ],
+  "mismatches": [],
+  "plannerAgreementCases": 18,
+  "scope": "SyntheticAccountingOnly"
+}

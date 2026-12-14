@@ -1,0 +1,8 @@
+{
+  "variant_native.py": "\"\"\"Review-only dependency stand-in. All real operations forbidden.\"\"\"\nfrom types import SimpleNamespace\nfrom release_trial import POOL\nimport generic_space\nROLE = 'candidate-variants'\ndef unavailable(*args, **kwargs):\n    raise RuntimeError('review-only native dependency')\nload = workspace = original = unavailable\nmb = SimpleNamespace(task=unavailable)\nbuild = SimpleNamespace(POOL=POOL, build=unavailable, fingerprint=unavailable)\nlv = SimpleNamespace(space=generic_space, native=SimpleNamespace(inspect=unavailable), campaign=SimpleNamespace(audit=unavailable))\n",
+  "release_player.py": "\"\"\"Review-only dependency stand-in.\"\"\"\nfrom variant_native import unavailable\nrun_case = sync = unavailable\nVARIANTS = ('initializer-control', 'initializer-failure', 'captured-generic')\n",
+  "release_trial.py": "from pathlib import Path\nPOOL = Path('/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs')\n",
+  "variant_replay.py": "from variant_native import unavailable\nreplay = unavailable\n",
+  "build_capture.py": "\"\"\"Review-only value and file helpers; no build tools.\"\"\"\nfrom hashlib import sha256\nimport json\ndef require(ok, message):\n    if not ok:\n        raise ValueError(message)\ndef file(path):\n    require(path.is_file() and not path.is_symlink() and path.resolve(strict=True) == path, 'not canonical file')\n    return path\ndef read(path):\n    return json.loads(file(path).read_bytes())\ndef sha(path):\n    return sha256(path.read_bytes()).hexdigest()\n",
+  "retained_handles.py": "from build_capture import require\ndef exact(a, b, message):\n    require(a == b, message)\n"
+}

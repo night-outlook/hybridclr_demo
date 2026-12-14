@@ -1,0 +1,130 @@
+{
+  "kind": "R03VariantCapacityIndependentCorrectionEvidenceV1",
+  "task": "R03-M07-VARIANT-CAPACITY-R02",
+  "verdict": "PassFocusedVariantCapacitySourceOnly",
+  "finding": "VC-IR-01",
+  "disposition": "Closed_SourceOnly",
+  "materialFindings": [],
+  "source": "50a8b889f6892fcb680bf9e3cde610ecc59f50f5",
+  "tree": "aea1b350757d2dc1368e3c726c37ab1c141b5336",
+  "incomingHead": "6ea493161d05a08d50785fd49ec1c00e82f2de57",
+  "incomingReturn": "265dc3bc42764b5f6f4108515a5a4b8363820c14",
+  "approvedCheckpoint": "672b18b5a6e373fcc16a36b1804857ab0bb2f11f",
+  "sourceBlobs": {
+    "Tools/AssemblyShadow/Maintenance/space_policy.py": "f0d3ab36ea59e5aa0276b3d3a0f01462c854db11",
+    "Tools/AssemblyShadow/R03IR/modifier_space.py": "82fbe64c52498f78028bac31416eaaa6888c5782",
+    "Tools/AssemblyShadow/R03IR/generic_space.py": "12ac539ecde9ca17c6f2e5eb0b53efe0c81860b8",
+    "Tools/AssemblyShadow/R03IR/variant_capacity.py": "b271d1e90b1954cf9ae0578efb917564a7e0eaae",
+    "Tools/AssemblyShadow/R03IR/modifier_binding.py": "7574b6f55309cda2982dcac54aed3bfd8b57a4e5",
+    "Tools/AssemblyShadow/R03IR/variant_native.py": "2e5bf45010187066498d8a87b34484f6e7650209",
+    "Tools/AssemblyShadow/R03IR/variant_validation.py": "fd40cec7ac0e64a842a530f86af28aeb40926a6e",
+    "Tools/AssemblyShadow/R03IR/test_variant_capacity.py": "e7846f99f286af3df84c054575199439588e9ed1",
+    "Tools/AssemblyShadow/R03IR/test_variant_settlement.py": "41f4a25d068b0071e40e597e553018eab7dc6d14"
+  },
+  "independentLocalExactCurrentBlobs": [
+    "Tools/AssemblyShadow/Maintenance/space_policy.py",
+    "Tools/AssemblyShadow/R03IR/modifier_space.py",
+    "Tools/AssemblyShadow/R03IR/generic_space.py",
+    "Tools/AssemblyShadow/R03IR/variant_capacity.py",
+    "Tools/AssemblyShadow/R03IR/variant_validation.py",
+    "Tools/AssemblyShadow/R03IR/test_variant_capacity.py",
+    "Tools/AssemblyShadow/R03IR/test_variant_settlement.py"
+  ],
+  "oldCapacityBlob": "0dbd2db6e4c844f000c38e02f4cec0cd9f415a68",
+  "environment": {
+    "os": "Linux",
+    "python": "3.13.5",
+    "git": "2.47.3",
+    "directGitExit": 128,
+    "directGitError": "Could not resolve host: github.com",
+    "siblingCheckout": "Unavailable",
+    "transport": "Manual immutable connector text transfer, exact Git blob hash verification",
+    "standInsFile": "STAND_INS.json",
+    "noNativeOperations": true
+  },
+  "tests": [
+    {
+      "module": "test_variant_settlement",
+      "normalPassed": 10,
+      "optimizedPassed": 10,
+      "normalExit": 0,
+      "optimizedExit": 0,
+      "normalCombinedSha256": "0718879fff4e7cb5b5497fbcba99393e7bb1326e927b4a0ca176bb794f3236a9",
+      "optimizedCombinedSha256": "87f1ae458e6d1d46a428078a154fbbcad6bac4f7263c5eff0ec3464055fbb84c"
+    },
+    {
+      "module": "test_variant_capacity",
+      "normalPassed": 16,
+      "optimizedPassed": 16,
+      "normalExit": 0,
+      "optimizedExit": 0,
+      "normalCombinedSha256": "c49a14e459b3316d3ada8d9b917c10c6690d2f7b82b80681d53ebb6c61c2c700",
+      "optimizedCombinedSha256": "aef5bfd6fb0242d2ba2102f1e3ea332d347d6b136c38ba82499c5fdc6a4160ab"
+    }
+  ],
+  "probeReplay": [
+    {
+      "script": "../independent_probe.py",
+      "scriptSha256": "e3d9cb880c559edf9541ad71edb634a25261b918926e0d56a2ce7b5b6aae1088",
+      "oldSha256": "55f912ffce2182ecefaf4a3ef02b85777f12085c900d98df977755b99b25efcb",
+      "correctedSha256": "8ed78a577ecdbace9a912c2a740c714e5e60fe74755f4e73d483fb1b5b6ec7fd",
+      "oldMismatches": 2,
+      "newMismatches": 0,
+      "plannerAgreementCases": 18,
+      "boundaryCases": 9,
+      "normalOptimizedIdentical": true
+    },
+    {
+      "script": "../settlement_monitor_probe.py",
+      "scriptSha256": "a104b532b138265b4747ff14c088ef035f9c39d2c22241879265d531c15f69e4",
+      "oldSha256": "92bd3d1f3ea08195be2f0c448f7e51c684fef4855b3ac1b4922af5ee831efd45",
+      "correctedSha256": "52605d80938cd66adfd4418e3e0d3102ff77f51395f2595ab1bdd1b9a95bf033",
+      "normalOptimizedIdentical": true,
+      "bothOldDiscrepanciesReproduced": true,
+      "bothCorrectedRefuse": true
+    }
+  ],
+  "driverProbe": {
+    "script": "driver_chain_probe.py",
+    "scriptSha256": "ce6ba15e0b5a7f6a4a7a3a046c3b88302e6c85eec1bae10306a4213a24b74b05",
+    "outputSha256": "31d87fd44e15cf063362f8514849ec7c7472eab32338889fda6d7f4f2fad8d1f",
+    "checks": 11,
+    "normalExit": 0,
+    "optimizedExit": 0,
+    "normalOptimizedIdentical": true,
+    "scope": "SyntheticDriverOnly"
+  },
+  "historicalPreservation": {
+    "r01ReviewFilesUnchanged": 6,
+    "priorClosingBlob": "233b9eccb29c08c0704972d9cbeb70941216c1e7",
+    "roots": 71,
+    "retainedBytes": 16614498304,
+    "projectedRetainedBytes": 17839235072,
+    "projectedHeadroomBytes": 414375936
+  },
+  "notRun": [
+    "full repository regression suite",
+    "fixture-dependent test_generic_space/test_variant_native/test_variant_space",
+    "test_modifier_space and Maintenance/test_space_policy in this review increment",
+    "real modifier_binding integration",
+    "actual Mac volume/lock/custody",
+    "Unity/native build/Player"
+  ],
+  "defaultCapGiB": 16,
+  "focusedCapGiB": 17,
+  "futureCeilingGiB": 26,
+  "activation": "AwaitingSeparatePIReleaseAndLocalAdmission",
+  "releasePublished": false,
+  "localAssignment": "None",
+  "cleanupCreditBytes": 0,
+  "retirementAuthorized": false,
+  "implementationEdits": false,
+  "buildAccepted": false,
+  "runtimeAcceptance": false,
+  "R03Accepted": false,
+  "H2Passed": false,
+  "ReadyForHumanReviewGate": false,
+  "IR_R03_01": "High_Open",
+  "IR_R03_02": "High_Open",
+  "D5BLocalExecution": "CLOSED_NO_LOCAL_EXECUTION"
+}
