@@ -1,0 +1,165 @@
+{
+  "kind": "R03FreshOnGenerationIndependentEvidenceV1",
+  "task": "R03-M07-FRESH-ON-GENERATION-R01",
+  "source": "c5a5986d874ac7bc587d7bcf5b309414d3a6f6ec",
+  "tree": "6757e8a19c7440e7cac1a9cd5ba9cb4212463477",
+  "incomingHead": "c263d6612c68fb1336cbd81362ffa270f804a207",
+  "base": "6ad69e8ae27cf8d265c0cbcb31e3f339cfeccd0b",
+  "verdict": "PassFreshOnGenerationSourceOnly",
+  "materialFindings": [],
+  "sourceBlobs": {
+    "Tools/AssemblyShadow/R03IR/fresh_on_capacity.py": "de235904bfc2e62a24747de38bddc9f91ada5326",
+    "Tools/AssemblyShadow/R03IR/fresh_on_generation.py": "cf4d5e3dc6fdf1f1a53b69f14a06ceaf8de6328e",
+    "Tools/AssemblyShadow/R03IR/release_trial.py": "f372664a46dfa65f76e20d48da83ef686854a2f7",
+    "Tools/AssemblyShadow/R03IR/test_fresh_on_capacity.py": "4181c8ff965753a2420465b0a9b3a374ce0b996c",
+    "Tools/AssemblyShadow/Maintenance/space_policy.py": "f0d3ab36ea59e5aa0276b3d3a0f01462c854db11"
+  },
+  "exactSourceLocalVerification": true,
+  "siblings": {
+    "hybridclr": "44dac41db5a110623f9cac7754eb2d3969628023",
+    "hybridclr_unity": "948c0e3b4f8891481301770115e8ba4945eea6de",
+    "il2cpp_plus": "ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe"
+  },
+  "nativeSourceHashVerification": {
+    "scope": "Pinned source blobs only; not installed bytes",
+    "sha256KnownVectorsPassed": true,
+    "rows": [
+      {
+        "path": "hybridclr/metadata/BlobReader.h",
+        "blob": "9049c1ece6fc53ec4f0eb7151c6a43b23b9cf71e",
+        "sha256": "bd37a703a8a0995b32f1f2658dca64f550db0d4c2fc06f04918b98f4759f4121",
+        "match": true
+      },
+      {
+        "path": "hybridclr/metadata/Image.cpp",
+        "blob": "24baffc77f5762124cf10f165cebba6d3ab5fc3d",
+        "sha256": "95d84a6504b34a673c56df0772192f10d5c8b54bd84810f7a5f1a7c024f30d74",
+        "match": true
+      },
+      {
+        "path": "hybridclr/metadata/InterpreterImage.cpp",
+        "blob": "60c41ee6b157abc762a82c50522cb4e7d2edf88a",
+        "sha256": "00e2fe56ce872dfc524b0fa94465b842a2bc9fa81aca3a534abf4010ad75632b",
+        "match": true
+      },
+      {
+        "path": "hybridclr/metadata/InterpreterImage.h",
+        "blob": "bdc12c76884c6e0bd4e8b85d30dfa85423887666",
+        "sha256": "dfa0353226fae16b76320ecac4595b01ce4011fcc5df6bd194c015187ef1a5f1",
+        "match": true
+      },
+      {
+        "path": "hybridclr/metadata/MetadataPool.cpp",
+        "blob": "75c5d003a22ca62c8cd62eb9a50235bc94ff53c1",
+        "sha256": "4bf23ffe40eeb9fe32ac9b39518935ca7baabeb73152a9f1d9e05b81ef8625a7",
+        "match": true
+      },
+      {
+        "path": "hybridclr/metadata/MetadataUtil.h",
+        "blob": "6048b985ceded319097132317decf884e432a32a",
+        "sha256": "3394ec13f2dd8fcab7438461bff04da6b18102a30d55e515f74a6cc5245a662f",
+        "match": true
+      },
+      {
+        "path": "libil2cpp/vm/AssemblyShadowLogicalMethod.h",
+        "blob": "6acf43ac53cbd22f5bf43124d0078ec01206cfc3",
+        "sha256": "4c72e696f3b5b1894abfcdf8dc3388177cc414272388ce67c4687deefdbdbf36",
+        "match": true
+      },
+      {
+        "path": "libil2cpp/vm/AssemblyShadowTypeResolver.cpp",
+        "blob": "1bd7bd20cbd78caf4b4d1e93db9604f638bd414e",
+        "sha256": "c5a0454045324d478565019b8c13e3b90a78dff9935a4d4d25fffee3d63ebe02",
+        "match": true
+      }
+    ]
+  },
+  "historical": {
+    "inventoryBlob": "af4445b3102f0c69b91a09cd241aab4bacac73c7",
+    "sha256": "9d463b9eda1102bc9ffcfa38fe80210ed92615f22914502f6fc28168dff6810a",
+    "unchangedAtH": true,
+    "priorRoots": 71,
+    "priorRowsUnchanged": true,
+    "protectedRoots": 74,
+    "retainedBytes": 16994193408,
+    "inventoryFreeBytes": 83659046912,
+    "conservativePlanFreeBytes": 83659034624,
+    "freeDifferenceBytes": 12288,
+    "cleanupCreditBytes": 0
+  },
+  "projection": {
+    "defaultGiB": 16,
+    "scopedGenerationGiB": 23,
+    "onPlanningGiB": 25,
+    "futureCeilingGiB": 26,
+    "auditPeakMiB": 1024,
+    "auditGrowthMiB": 16,
+    "generationPeakMiB": 24576,
+    "generationGrowthMiB": 6144,
+    "requiredFreeBytes": 79473672192,
+    "generationRetainedBytes": 23453421568,
+    "onRetainedBytes": 25600905216,
+    "headroomBytes": 1242640384
+  },
+  "environment": {
+    "os": "Linux",
+    "python": "3.13.5",
+    "git": "2.47.3",
+    "directGitExit": 128,
+    "directGitError": "Could not resolve host: github.com",
+    "siblingCheckouts": "Unavailable",
+    "transport": "Manual immutable connector text transfer; git hash-object verified all five files",
+    "dependencyFixtures": "fixture_stubs.py",
+    "workDirectory": "/tmp/lv07-ir"
+  },
+  "focused": {
+    "normal": {
+      "command": "python3 -B run_focused.py",
+      "passed": 15,
+      "exit": 0,
+      "combinedSha256": "b8899fc8ac9c9d1ba05db71d8423b6070dac8a5267248486106f98dfa97fd240"
+    },
+    "optimized": {
+      "command": "python3 -B -O run_focused.py",
+      "passed": 15,
+      "exit": 0,
+      "combinedSha256": "4ee0d7f2ee176bd910811863d9ec41ac6b4949f9e58ad75dc944c9cd89407694"
+    }
+  },
+  "lifecycle": {
+    "scope": "ExactDriverAndTrialWithSyntheticDependencies",
+    "normalCommand": "python3 -B lifecycle_probe.py",
+    "optimizedCommand": "python3 -B -O lifecycle_probe.py",
+    "cases": 13,
+    "successfulChains": 1,
+    "expectedRefusals": 12,
+    "normalExit": 0,
+    "optimizedExit": 0,
+    "cmpExit": 0,
+    "scriptSha256": "a03a5d8c3263c2197411af042702716a6edc7e379e5ee12130242888ace40b8e",
+    "outputSha256": "a95640de12a43863207035afb66cdd9c37112eaa71a484a612e7ba8f13f02bf7",
+    "fixturesSha256": "427ab37c7525b7754582ac271ba90343b45fa780383a60bde6447d155ebb4dc7",
+    "runnerSha256": "bf5334a56e7e9731ccec470b6e08529206e33b4ca25afc65f642fe152251f11e"
+  },
+  "notRun": [
+    "Full 531 expected methods, storage 4 and observer 14",
+    "Real Mac filesystem measurements and lock/custody",
+    "Actual preparer, StorageSession, checkpoint listener, installation, Editor and Bee collection",
+    "Actual full role_sources and compiler-depfile integration",
+    "Unity, native compilation, supervised build, Player, ordinary load and OFF"
+  ],
+  "releasePublished": false,
+  "capActivated": false,
+  "localAssignment": "None",
+  "implementationEdits": false,
+  "retirementAuthorized": false,
+  "cleanupCreditBytes": 0,
+  "buildAccepted": false,
+  "runtimeAcceptance": false,
+  "R03Accepted": false,
+  "H2Passed": false,
+  "ReadyForHumanReviewGate": false,
+  "IR_R03_01": "High_Open",
+  "IR_R03_02": "High_Open",
+  "D5BLocalExecution": "CLOSED_NO_LOCAL_EXECUTION"
+}

@@ -1,0 +1,214 @@
+{
+  "cases": [
+    {
+      "error": null,
+      "mode": "success",
+      "operations": {
+        "barriers": 3,
+        "editor": 1,
+        "inspection": 1,
+        "stage": 1
+      },
+      "outcome": "Completed",
+      "trialRetained": true,
+      "volumeChecks": {
+        "50": 4,
+        "74": 1
+      }
+    },
+    {
+      "error": "Changed LV07 preflight record",
+      "mode": "bad-predecessor",
+      "operations": {
+        "barriers": 0,
+        "editor": 0,
+        "inspection": 0,
+        "stage": 0
+      },
+      "outcome": "Refused",
+      "trialRetained": false,
+      "volumeChecks": {
+        "50": 0,
+        "74": 0
+      }
+    },
+    {
+      "error": "LV07 generation capacity blocked",
+      "mode": "admission-pressure",
+      "operations": {
+        "barriers": 0,
+        "editor": 0,
+        "inspection": 0,
+        "stage": 0
+      },
+      "outcome": "Refused",
+      "trialRetained": false,
+      "volumeChecks": {
+        "50": 0,
+        "74": 0
+      }
+    },
+    {
+      "error": "LV07 generation capacity blocked",
+      "mode": "staging-pressure",
+      "operations": {
+        "barriers": 0,
+        "editor": 0,
+        "inspection": 0,
+        "stage": 1
+      },
+      "outcome": "Refused",
+      "trialRetained": false,
+      "volumeChecks": {
+        "50": 0,
+        "74": 0
+      }
+    },
+    {
+      "error": "fixture volume blocked",
+      "mode": "three-location-pressure",
+      "operations": {
+        "barriers": 0,
+        "editor": 0,
+        "inspection": 0,
+        "stage": 1
+      },
+      "outcome": "Refused",
+      "trialRetained": true,
+      "volumeChecks": {
+        "50": 0,
+        "74": 1
+      }
+    },
+    {
+      "error": "Partial trial, inspect trial.json and originals",
+      "mode": "barrier-pressure",
+      "operations": {
+        "barriers": 2,
+        "editor": 1,
+        "inspection": 0,
+        "stage": 1
+      },
+      "outcome": "Refused",
+      "trialRetained": true,
+      "volumeChecks": {
+        "50": 3,
+        "74": 1
+      }
+    },
+    {
+      "error": "Incomplete LV07 generation checkpoints",
+      "mode": "missing-barrier",
+      "operations": {
+        "barriers": 2,
+        "editor": 1,
+        "inspection": 1,
+        "stage": 1
+      },
+      "outcome": "Refused",
+      "trialRetained": true,
+      "volumeChecks": {
+        "50": 3,
+        "74": 1
+      }
+    },
+    {
+      "error": "Partial trial, inspect trial.json and originals",
+      "mode": "extra-barrier",
+      "operations": {
+        "barriers": 4,
+        "editor": 1,
+        "inspection": 0,
+        "stage": 1
+      },
+      "outcome": "Refused",
+      "trialRetained": true,
+      "volumeChecks": {
+        "50": 5,
+        "74": 1
+      }
+    },
+    {
+      "error": "Partial trial, inspect trial.json and originals",
+      "mode": "editor-failure",
+      "operations": {
+        "barriers": 3,
+        "editor": 1,
+        "inspection": 0,
+        "stage": 1
+      },
+      "outcome": "Refused",
+      "trialRetained": true,
+      "volumeChecks": {
+        "50": 4,
+        "74": 1
+      }
+    },
+    {
+      "error": "Partial trial, inspect trial.json and originals",
+      "mode": "collector-failure",
+      "operations": {
+        "barriers": 3,
+        "editor": 1,
+        "inspection": 0,
+        "stage": 1
+      },
+      "outcome": "Refused",
+      "trialRetained": true,
+      "volumeChecks": {
+        "50": 4,
+        "74": 1
+      }
+    },
+    {
+      "error": "Partial trial, inspect trial.json and originals",
+      "mode": "storage-finish-failure",
+      "operations": {
+        "barriers": 3,
+        "editor": 1,
+        "inspection": 0,
+        "stage": 1
+      },
+      "outcome": "Refused",
+      "trialRetained": true,
+      "volumeChecks": {
+        "50": 4,
+        "74": 1
+      }
+    },
+    {
+      "error": "Changed LV07 preflight record",
+      "mode": "predecessor-drift",
+      "operations": {
+        "barriers": 3,
+        "editor": 1,
+        "inspection": 1,
+        "stage": 1
+      },
+      "outcome": "Refused",
+      "trialRetained": true,
+      "volumeChecks": {
+        "50": 4,
+        "74": 1
+      }
+    },
+    {
+      "error": "LV07 generation storage pressure",
+      "mode": "final-pressure",
+      "operations": {
+        "barriers": 3,
+        "editor": 1,
+        "inspection": 1,
+        "stage": 1
+      },
+      "outcome": "Refused",
+      "trialRetained": true,
+      "volumeChecks": {
+        "50": 4,
+        "74": 1
+      }
+    }
+  ],
+  "kind": "R03LV07IndependentLifecycleProbeV1",
+  "scope": "ExactDriverAndTrialWithSyntheticDependencies"
+}
