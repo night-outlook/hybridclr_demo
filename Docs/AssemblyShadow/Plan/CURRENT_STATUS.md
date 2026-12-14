@@ -1,6 +1,6 @@
-# M07R / R03 · LV07 reviewed release awaiting Mac · 2026-12-14
+# M07R / R03 · LV07 admission blocked; custody audit · 2026-12-14
 
-**[LV06-B reconciled](../History/M07R/R03/fresh-on-lv07/LV06_B_RECONCILIATION.json) · [LV07 reviewed fresh ON generation](../Handoff/WEB_TO_LOCAL.md)** · Independent R01 passed exact P9 at source scope. PI published a generation-only 23 GiB release for one current N3/U/V3 Editor installation/build and read-only inspection after locked live admission. Preserve all 74 prior roots. Ordinary cap 16 GiB; full ON 25 GiB planning-only; 26 GiB future ceiling. No current fresh installation or supervised build/Player acceptance yet.
+**[LV07 blocked before admission](../History/M07R/R03/fresh-on-lv07/LV07/RESULT.json) · [Targeted custody audit](../History/M07R/R03/fresh-on-lv07/CUSTODY/LOCAL_VALIDATION_PLAN.md)** · One LV06-B root allocation decreased by 897,024 bytes; all 74 roots remain present. Cause unknown. PI reconciled five published record digests and added a read-only sealed-file roster audit with 12 synthetic tests per mode. No rebaseline, credit or cap activation. Fresh installation and generation NotRun.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 

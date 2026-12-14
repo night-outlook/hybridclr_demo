@@ -1,0 +1,87 @@
+{
+  "kind": "R03LV07CustodyPrimaryReconciliationV1",
+  "task": "R03-M07-FRESH-ON-LV07-CUSTODY",
+  "returnCommit": "9b66227009c06ccb23421a7bd36dbb1b65bd29a6",
+  "returnTree": "9b3405cf9687a18a7ccc957a1a81dd62172f8d5b",
+  "releaseHead": "c836dd8022580fce1e3b1444c391d705202b0850",
+  "priorReviewedSource": "c5a5986d874ac7bc587d7bcf5b309414d3a6f6ec",
+  "priorReview": "450f0db2c92961fc00380e1b27512abe4391ce1a",
+  "returnManifestBlob": "3d15258b4f0cecd4ee1a9488d4dda26dd5a550ae",
+  "returnDeltaFiles": 8,
+  "returnStatus": "BlockedBeforeAdmission",
+  "exactCopiesVerified": {
+    "paused-inventory.json": "3a6288d636a142a6cc2433e52b29c415617971398c9e50fe7415325b989cacef",
+    "final-inventory.json": "5056114d5858a85bfb838d456c7f5ee8e65b29f08f0021932a1aad5e0a8da903",
+    "retained.json": "43430e9e11885a6145ac05ffc684b6e00c393fe49d7cb7d040f5b85cb3152fff",
+    "WORKSPACE.json": "38825fd402f9421d23085b22e619b2a8e6dd52818821d151df73af3827decfe0",
+    "tools.txt": "616a31b4470e6e295f4e15a78ec4484d1e43e3abb3e4436752719496e4b7c0ce"
+  },
+  "releaseAndWorkspaceDigestsVerified": true,
+  "stderrLimit": "The two nonempty embedded stderr excerpts (inputs and final-scope) do not reproduce the sealed original stream digests, even after replacing displayed escaped newlines/quotes. Empty streams match. Need raw archived streams if present; do not infer exact stderr bytes from excerpts. Does not negate the two independently hashed inventories.",
+  "firstError": "AttributeError: module 'ir_original_fixtures' has no attribute 'file_sha256'",
+  "blocker": "Protected or unexpected LV07 pool allocation",
+  "allocation": {
+    "oldRoots": 74,
+    "observedRoots": 74,
+    "equalRows": 73,
+    "root": "43f26493-75a3-4c2e-9133-e3ef83fde527",
+    "oldBytes": 378695680,
+    "observedBytes": 377798656,
+    "deltaBytes": -897024,
+    "pinnedWholePool": 16994193408,
+    "currentWholePool": 16993296384,
+    "currentFree": 83665448960,
+    "ordinaryHeadroom": 186572800,
+    "priorAllocationConservativeProjection": 23453421568,
+    "cause": "Unknown",
+    "cleanupCreditBytes": 0
+  },
+  "reportedRetainedChecks": {
+    "appFiles": 22,
+    "records": 1170,
+    "actions": 289,
+    "outputIdentities": 576,
+    "mismatches": 0,
+    "scope": "Reported LV checks joined to prior audit; no new Mac read in PI"
+  },
+  "source": "4a9c9d84bfedd798f77fc4f87e7771c2cc504838",
+  "tree": "f15a6c05b3938657d15a0fce876c714482bf5173",
+  "sourceBlobs": {
+    "Tools/AssemblyShadow/R03IR/lv07_custody.py": "d45e233ae5044cfc658fbcdc5f19a99d93614594",
+    "Tools/AssemblyShadow/R03IR/test_lv07_custody.py": "02189d4e4d7ce549265fb1c45070a801bbe77e03"
+  },
+  "tests": {
+    "environment": "Linux Python 3.13.5 Git 2.47.3, standalone standard-library code with synthetic temporary sealed-control fixtures; no real repository dependencies or retained Mac files",
+    "normal": {
+      "command": "python3 -B -m unittest -v test_lv07_custody",
+      "passed": 12,
+      "combinedSha256": "f00f962be5726169f90164cb482af162e37d9f91493d419b65afb38a22738365"
+    },
+    "optimized": {
+      "command": "python3 -B -O -m unittest -v test_lv07_custody",
+      "passed": 12,
+      "combinedSha256": "565301fb1362c31180fd564304e03353653d5cab4d2450bc39bd63b64e96a4ed"
+    },
+    "localGitBlobMatchesConnector": true
+  },
+  "decisions": [
+    "Do not relax reviewed snapshot or replace its baseline. The observed lower allocation is not a capacity credit or proof of content preservation.",
+    "Read-only targeted audit of the affected control, adding all 1253 staged files, app modes, local compiler input identities and exact sealed-file union versus current directory roster. No external compiler inputs read by new tool; unknown historical unsealed entries cannot be reconstructed.",
+    "Fix supplemental fixture command using actual build_capture.file/read/sha and validated S inventory; no source change to prior reviewed generation.",
+    "Keep generation blocked pending actual audit and separate reviewed disposition. If sealed roster matches, consider fixed accounting-only remeasurement with conservative old charge and explicit residual historical-custody limitation; no automatic rebaseline."
+  ],
+  "connector": {
+    "allFourReadWritePermissionsVerified": true,
+    "existingSmokeRefsVerified": true,
+    "remainingSmokeBranch": "codex/smoke-pi-r03-20261213-e3165439e1"
+  },
+  "generationScopeActive": false,
+  "retirementAuthorized": false,
+  "cleanupCreditBytes": 0,
+  "buildAccepted": false,
+  "runtimeAcceptance": false,
+  "R03Accepted": false,
+  "H2Passed": false,
+  "ReadyForHumanReviewGate": false,
+  "D5BLocalExecution": "CLOSED_NO_LOCAL_EXECUTION"
+}

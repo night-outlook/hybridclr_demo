@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[LV06-B reconciled](../History/M07R/R03/fresh-on-lv07/LV06_B_RECONCILIATION.json) · [LV07 reviewed fresh ON generation](../Handoff/WEB_TO_LOCAL.md)** · Independent R01 passed exact P9 at source scope. PI published a generation-only 23 GiB release for one current N3/U/V3 Editor installation/build and read-only inspection after locked live admission. Preserve all 74 prior roots. Ordinary cap 16 GiB; full ON 25 GiB planning-only; 26 GiB future ceiling. No current fresh installation or supervised build/Player acceptance yet.
+**[LV07 blocked before admission](../History/M07R/R03/fresh-on-lv07/LV07/RESULT.json) · [Targeted custody audit](../History/M07R/R03/fresh-on-lv07/CUSTODY/LOCAL_VALIDATION_PLAN.md)** · One LV06-B root allocation decreased by 897,024 bytes; all 74 roots remain present. Cause unknown. PI reconciled five published record digests and added a read-only sealed-file roster audit with 12 synthetic tests per mode. No rebaseline, credit or cap activation. Fresh installation and generation NotRun.
 
 **14 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · LV runs the reviewed generation-only continuation after locked fresh admission. Preserve the actual new graph and all protected roots. No supervised rebuild or Player in LV07.
+**Next** · Local completes the targeted read-only custody check. PI reviews the actual result before proposing any separately reviewed accounting correction. Do not retry generation.
 
 ## What blocks H2
 
@@ -25,8 +25,8 @@
 
 ## Next checkpoints
 
-1. **LV** returns the actual fresh installation, one ON Editor generation, read-only inspection and settlement, or the first exact blocker.
-2. **PI** reconciles the actual graph and measured storage before preparing supervised ordinary ON validation. OFF, additional managed calls and RC5 remain open.
+1. **LV** returns exact sealed-file custody and fixture/trace results for the allocation discrepancy, without writing any pool root.
+2. **PI** reconciles custody and prepares a separately reviewed accounting disposition before any fresh ON generation. Full ON/OFF, additional calls and RC5 remain open.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
 ## Evidence so far
