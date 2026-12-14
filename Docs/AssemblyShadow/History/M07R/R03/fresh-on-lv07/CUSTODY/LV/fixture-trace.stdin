@@ -1,0 +1,16 @@
+import json
+from build_capture import file, read, require, sha
+from admission_inventory import DEMO
+import ir_original_fixtures as fixtures
+import supervised_build as build
+from focused_player import INVENTORY
+folder = DEMO/fixtures.S_RELATIVE_ROOT
+require(sha(file(folder/'inventory.json')) == INVENTORY, 'Wrong S inventory')
+entries = fixtures.validate_inventory(read(folder/'inventory.json'))
+for name, row in sorted(entries.items()):
+    p = file(folder/name)
+    require(p.stat().st_size == row['size'] and sha(p) == row['sha256'], 'Wrong S fixture: '+name)
+require(sha(file(build.TRACE)) == build.TRACE_SHA, 'Wrong retained linker trace')
+print(json.dumps(dict(kind='LV07FixtureTraceReadOnlyV1',inventory=INVENTORY,
+                      fixtureCount=len(entries),traceSha256=build.TRACE_SHA,
+                      executionAuthorized=False),sort_keys=True,indent=2))

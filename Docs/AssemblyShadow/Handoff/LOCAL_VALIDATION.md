@@ -1,3 +1,17 @@
+# R03-M07-FRESH-ON-LV07-CUSTODY · 14 December 2026
+
+**Sealed roster matched. Generation remains blocked.** [Diagnostic result and command seals](../History/M07R/R03/fresh-on-lv07/CUSTODY/LV/RESULT.json) · [Custody](../History/M07R/R03/fresh-on-lv07/CUSTODY/LV/custody.json) · [Before](../History/M07R/R03/fresh-on-lv07/CUSTODY/LV/before.json) · [After](../History/M07R/R03/fresh-on-lv07/CUSTODY/LV/after.json).
+
+All 74 allocation rows matched both LV07 failure inventories before and after the audit. Only LV06-B control `43f26493-75a3-4c2e-9133-e3ef83fde527` differs from the older baseline. Its 377,798,656 allocated bytes remain 897,024 below 378,695,680. The 3,017 sealed files account for the current allocation. No unbound files or signature errors were found. The [historical fields examined](../History/M07R/R03/fresh-on-lv07/CUSTODY/LV/historical.json) do not establish earlier per-file block allocations. The cause and historical unsealed contents remain unknown.
+
+Under the original workspace lock, demo `f6048ff79f068aeb846be98246b246e04fbb5016` and all siblings matched their remote pins. Both Python modes passed 12/12. The single audit checked 1,253 staged files, 22 app files and modes, 1,170 records, 289 actions, 576 outputs and 1,205 local compiler inputs. It excluded 2,466 external inputs. Deep strict signature verification exited 0. The [S inventory, 15 DLLs and linker trace](../History/M07R/R03/fresh-on-lv07/CUSTODY/LV/fixture-trace.json) passed. Both [archived error streams](../History/M07R/R03/fresh-on-lv07/CUSTODY/LV/streams.json) matched their original seals.
+
+The pool retained 16,993,296,384 bytes throughout. Volume free space went from 83,686,203,392 to 83,685,609,472 bytes. The control had no open handles reported by lsof. No owned writer remained. Both LV07 roots and the external preflight directory stayed absent.
+
+Ordinary 16 GiB policy remains active. No rebaseline, retirement, preflight retry, installation, build, Editor or Player execution occurred. IR-R03-01/02 remain High/open, H2 pending, M08A closed, X02 deferred, 5+1 preserved and D5B/P01 execution closed.
+
+---
+
 # R03-M07-FRESH-ON-LV07 · 14 December 2026
 
 **Blocked before admission.** [LV07 result and command seals](../History/M07R/R03/fresh-on-lv07/LV07/RESULT.json) · [First locked inventory](../History/M07R/R03/fresh-on-lv07/LV07/paused-inventory.json) · [Final inventory](../History/M07R/R03/fresh-on-lv07/LV07/final-inventory.json) · [Retained identity checks](../History/M07R/R03/fresh-on-lv07/LV07/retained.json).

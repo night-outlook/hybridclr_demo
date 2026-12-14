@@ -1,3 +1,15 @@
+# R03-M07-FRESH-ON-LV07-CUSTODY · 14 December 2026
+
+**Sealed roster matched. Generation remains blocked.** [Diagnostic result and command seals](../History/M07R/R03/fresh-on-lv07/CUSTODY/LV/RESULT.json) · [Custody](../History/M07R/R03/fresh-on-lv07/CUSTODY/LV/custody.json) · [Before](../History/M07R/R03/fresh-on-lv07/CUSTODY/LV/before.json) · [After](../History/M07R/R03/fresh-on-lv07/CUSTODY/LV/after.json).
+
+All 74 allocation rows matched both LV07 failure inventories before and after the audit. Only LV06-B control `43f26493-75a3-4c2e-9133-e3ef83fde527` differs from the older baseline. Its 377,798,656 allocated bytes remain 897,024 below 378,695,680. The 3,017 sealed files account for the current allocation. No unbound files or signature errors were found. The [historical fields examined](../History/M07R/R03/fresh-on-lv07/CUSTODY/LV/historical.json) do not establish earlier per-file block allocations. The cause and historical unsealed contents remain unknown.
+
+PI can now assess accounting separately. Keep the conservative 16,994,193,408-byte charge and zero cleanup credit. Any admission change requires separate critical independent review. Both original archived stderr digests matched, and the corrected fixture and trace check passed. The prior failed attempt stands. No continuous custody or generation readiness follows from this result.
+
+Ordinary 16 GiB policy remains active. No rebaseline, retirement, preflight retry, installation, build, Editor or Player execution occurred. IR-R03-01/02 remain High/open, H2 pending, M08A closed, X02 deferred, 5+1 preserved and D5B/P01 execution closed.
+
+---
+
 # R03-M07-FRESH-ON-LV07 · 14 December 2026
 
 **Blocked before admission.** [LV07 result and command seals](../History/M07R/R03/fresh-on-lv07/LV07/RESULT.json) · [First locked inventory](../History/M07R/R03/fresh-on-lv07/LV07/paused-inventory.json) · [Final inventory](../History/M07R/R03/fresh-on-lv07/LV07/final-inventory.json) · [Retained identity checks](../History/M07R/R03/fresh-on-lv07/LV07/retained.json).

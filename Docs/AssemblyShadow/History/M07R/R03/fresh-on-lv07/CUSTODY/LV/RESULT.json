@@ -1,0 +1,310 @@
+{
+  "task": "R03-M07-FRESH-ON-LV07-CUSTODY",
+  "status": "SealedRosterMatched",
+  "generation": "Blocked",
+  "firstBlocker": "LV06-B protected allocation remains 897024 bytes below the pinned row. Cause unknown.",
+  "workspace": {
+    "workspaceRoot": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r",
+    "branch": "codex/assembly-shadow-mainline",
+    "repositories": {
+      "hybridclr_demo": "f6048ff79f068aeb846be98246b246e04fbb5016",
+      "hybridclr": "44dac41db5a110623f9cac7754eb2d3969628023",
+      "hybridclr_unity": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "il2cpp_plus": "ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe"
+    },
+    "source": "4a9c9d84bfedd798f77fc4f87e7771c2cc504838",
+    "tree": "f15a6c05b3938657d15a0fce876c714482bf5173",
+    "freshPathsAbsent": true
+  },
+  "verifiedRemoteHeadsAtStart": true,
+  "lock": {
+    "owner": "3F504A6E-A56D-4E07-927B-DC1E38C71CB8 LV07-CUSTODY",
+    "path": "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/LOCKS/workspace",
+    "archive": "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/LOCKS/3f504a6e-a56d-4e07-927b-dc1e38c71cb8"
+  },
+  "commandDirectory": "Tools/AssemblyShadow/R03IR",
+  "commands": {
+    "after": {
+      "command": "python3 -B -c import\\ json\\,modifier_space\\ as\\ s\\;\\ print\\(json.dumps\\(s.sample\\(\\\"native-m\\\"\\,inventory=True\\)\\,sort_keys=True\\,indent=2\\)\\) ",
+      "startUTC": "2026-12-14T11:07:36Z",
+      "endUTC": "2026-12-14T11:07:37Z",
+      "exit": 0,
+      "stdout": "after.json",
+      "sha256": {
+        "after.json": "e1ed547936e96612a96c564f6a129dbfdc668de6635b6bbc311e54e15533b039",
+        "after.command": "bd9c3b3994a9ee069b7f148eca0434eddaee37f2730ae4f0b6a449113bcf630f",
+        "after.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after.start": "4db650f0707ca4efeae076d249c772087a072ce04fa6c390f043c03d60a0a467",
+        "after.end": "f323b05df18f6c361440bfc1c1eab492bec0427b2af1b33e0406d562e7a144f5",
+        "after.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "sealSha256": "1c06922217f249cb39952f8bd2b6ad86e1ea2de576013724e7c0d11c7bdcbe05"
+    },
+    "before": {
+      "command": "python3 -B -c import\\ json\\,modifier_space\\ as\\ s\\;\\ print\\(json.dumps\\(s.sample\\(\\\"native-m\\\"\\,inventory=True\\)\\,sort_keys=True\\,indent=2\\)\\) ",
+      "startUTC": "2026-12-14T11:07:17Z",
+      "endUTC": "2026-12-14T11:07:21Z",
+      "exit": 0,
+      "stdout": "before.json",
+      "sha256": {
+        "before.json": "288909f382af04efe62879be39017cde555ddb822ff0545cadbb62cfa9b7c088",
+        "before.command": "bd9c3b3994a9ee069b7f148eca0434eddaee37f2730ae4f0b6a449113bcf630f",
+        "before.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "before.start": "8c941f4297a93fe3372cc22605a5f6a227081ee6777858e615524c2a69971a8c",
+        "before.end": "a09802da8bde6723127a29deb809dc53b336d064a390d82f5da251cee0fe33b4",
+        "before.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "sealSha256": "db9878d619f463cf629a3e082c61ea0e8dc707b6322dfbf7f1a30a2fd7d69127"
+    },
+    "custody": {
+      "command": "python3 -B lv07_custody.py ",
+      "startUTC": "2026-12-14T11:07:21Z",
+      "endUTC": "2026-12-14T11:07:22Z",
+      "exit": 0,
+      "stdout": "custody.json",
+      "sha256": {
+        "custody.json": "156225cac91b42ffd4031854e83b25bb0f11b2f3b4af33e70802a8b159c8d06f",
+        "custody.command": "511987194c724b4ff4f905beaca56dfa51205f680b1ad26a299e818d81adde59",
+        "custody.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "custody.start": "a09802da8bde6723127a29deb809dc53b336d064a390d82f5da251cee0fe33b4",
+        "custody.end": "8ea82e52f5dff791ed282c973b737dbf417cea28d75a44bca4e78b0c2ec78039",
+        "custody.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "sealSha256": "5d0d1a8f56c2db89e4d6fe66aaf074bcad75165c426ac28b6c0499efd8f8dff7"
+    },
+    "fixture-trace": {
+      "command": "python3 -B - ",
+      "startUTC": "2026-12-14T11:07:36Z",
+      "endUTC": "2026-12-14T11:07:36Z",
+      "exit": 0,
+      "stdout": "fixture-trace.json",
+      "sha256": {
+        "fixture-trace.json": "a9480f99cb2ec647e1a55dab9f0885ec6e08d3ec33de5a6475b713a328f3b829",
+        "fixture-trace.command": "adde88285981e0ed70a6c015b0caa9ab4bad2e1773490b925b731a0eb5ad9e02",
+        "fixture-trace.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixture-trace.start": "4db650f0707ca4efeae076d249c772087a072ce04fa6c390f043c03d60a0a467",
+        "fixture-trace.end": "4db650f0707ca4efeae076d249c772087a072ce04fa6c390f043c03d60a0a467",
+        "fixture-trace.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "sealSha256": "de72e9d94cb48fcfb13754c5d260fed28c55931761effa833fae8c441f1d3120"
+    },
+    "handles": {
+      "command": "/usr/sbin/lsof -nP +D /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/43f26493-75a3-4c2e-9133-e3ef83fde527 ",
+      "startUTC": "2026-12-14T11:07:36Z",
+      "endUTC": "2026-12-14T11:07:36Z",
+      "exit": 1,
+      "stdout": "handles.txt",
+      "sha256": {
+        "handles.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "handles.command": "67d0ff4492250dab831b30823d3937d823bb9fe396a781d98c7c700cd71406cf",
+        "handles.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "handles.start": "4db650f0707ca4efeae076d249c772087a072ce04fa6c390f043c03d60a0a467",
+        "handles.end": "4db650f0707ca4efeae076d249c772087a072ce04fa6c390f043c03d60a0a467",
+        "handles.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      "sealSha256": "0e072f8610c252383ecf07f1a20b7060d52144b8f013807114e66bb1f6eadcb5"
+    },
+    "historical": {
+      "command": "python3 -B -c $'\\nimport json,hashlib,os\\nfrom pathlib import Path\\nroot=Path(\"/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/43f26493-75a3-4c2e-9133-e3ef83fde527\")\\np=Path(\"../../../Docs/AssemblyShadow/History/M07R/R03/fresh-on-lv07/../capacity-lv06-b/LV06-B\")\\ndef read(name,h):\\n f=root/name\\n assert f.resolve()==f\\n raw=f.read_bytes()\\n assert hashlib.sha256(raw).hexdigest()==h\\n return json.loads(raw)\\nrec=read(\"supervised.json\",json.loads((p/\"audit.json\").read_bytes())[\"supervised\"])\\nidx,stage,inputs=[read(k,rec[\"records\"][k]) for k in [\"action-index.json\",\"native-rebuild.json\",\"native-inputs.json\"]]\\ndef keys(rows):return sorted(set().union(*(r.keys() for r in rows)))\\na=\"4f229ca4-4c2e-4e5f-a715-1a4f820bd305\"\\nfor f in [root.parent/a,root.parent/\"105ae4bd-934c-493e-a92c-08093184d5d9\",root.parents[1]/\".assembly-shadow-coordination\"/(\"LV07-preflight-\"+a)]:assert not os.path.lexists(f)\\nprint(json.dumps(dict(localInputs=sum(Path(k).is_relative_to(root) for k in inputs),inputFields=keys(inputs.values()),outputFields=keys(v for r in idx[\"actions\"].values() for v in r[\"outputs\"].values()),stageFields=keys(stage[\"files\"]),receiptFields=sorted(rec),freshPathsStillAbsent=True),indent=2))' ",
+      "startUTC": "2026-12-14T11:07:58Z",
+      "endUTC": "2026-12-14T11:07:58Z",
+      "exit": 0,
+      "stdout": "historical.json",
+      "sha256": {
+        "historical.json": "1e31b5e02ecc85f45d9144bb85f39086c18bc862f946c8ede04ebafc134d8591",
+        "historical.command": "de71c22b12d436939781dbf3f1c44425bbb5a4f08884f26e494ca9015489e52b",
+        "historical.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "historical.start": "7d5391864caabacc890f28d82b70d293b52651384ef971ee37893c53403afad2",
+        "historical.end": "7d5391864caabacc890f28d82b70d293b52651384ef971ee37893c53403afad2",
+        "historical.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "sealSha256": "81112d6ddadfab4cc1d0383a825071ed32a2a5c86cdbe79aa9da17fc9c3a9aa9"
+    },
+    "normal": {
+      "command": "python3 -B -m unittest -v test_lv07_custody ",
+      "startUTC": "2026-12-14T11:07:21Z",
+      "endUTC": "2026-12-14T11:07:21Z",
+      "exit": 0,
+      "stdout": "normal.txt",
+      "sha256": {
+        "normal.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "normal.command": "213e9e8a764c029ca845cecc7cf5b2b740eacbf38c6ea19f98f280e0a274e53a",
+        "normal.stderr": "52f4c08111f927df10650c57363c61780e9597c54c7f3fd491ba243557e28361",
+        "normal.start": "a09802da8bde6723127a29deb809dc53b336d064a390d82f5da251cee0fe33b4",
+        "normal.end": "a09802da8bde6723127a29deb809dc53b336d064a390d82f5da251cee0fe33b4",
+        "normal.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "sealSha256": "7a291aba452aa99833b0bbea62ccf45a4cd9db0a91609f29a3b6ad2b52cf4107"
+    },
+    "optimized": {
+      "command": "python3 -B -O -m unittest -v test_lv07_custody ",
+      "startUTC": "2026-12-14T11:07:21Z",
+      "endUTC": "2026-12-14T11:07:21Z",
+      "exit": 0,
+      "stdout": "optimized.txt",
+      "sha256": {
+        "optimized.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "optimized.command": "8cbe080bf9c83a3f5e2abc2e2a3562357a73beb2d6e35b5dc569ecc8c3db4d1e",
+        "optimized.stderr": "734a7f259c8c608ef243fdf2d516ef208e2c6bfa69e16a2fe73c7d04ab4ab1cb",
+        "optimized.start": "a09802da8bde6723127a29deb809dc53b336d064a390d82f5da251cee0fe33b4",
+        "optimized.end": "a09802da8bde6723127a29deb809dc53b336d064a390d82f5da251cee0fe33b4",
+        "optimized.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "sealSha256": "8b5d5c111e1f773c8267c50a494ffe1a03ba7fc5dfcc7e9b1cdcb53e4bd87c04"
+    },
+    "signature": {
+      "command": "/usr/bin/codesign --verify --deep --strict /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/43f26493-75a3-4c2e-9133-e3ef83fde527/R03Isolated.app ",
+      "startUTC": "2026-12-14T11:07:35Z",
+      "endUTC": "2026-12-14T11:07:36Z",
+      "exit": 0,
+      "stdout": "signature.txt",
+      "sha256": {
+        "signature.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "signature.command": "c20c2219ffe269cf669837996801fd0e79b76d5a2709cb478affdd53b4280526",
+        "signature.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "signature.start": "4fadfd816eea5680ee1804917241eb71de932827698f9e171e3b7197bcda3bdd",
+        "signature.end": "4db650f0707ca4efeae076d249c772087a072ce04fa6c390f043c03d60a0a467",
+        "signature.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "sealSha256": "aa87b061b57119ce2bde1fa4f2a3619e7788ca760ec197b0a68b74dcecd5bd60"
+    },
+    "streams": {
+      "command": "python3 -B -c $'\\nimport json,hashlib,pathlib\\nr=json.loads(pathlib.Path(\"../../../Docs/AssemblyShadow/History/M07R/R03/fresh-on-lv07/LV07/RESULT.json\").read_bytes())\\nfolder=pathlib.Path(r[\"lock\"][\"archive\"])\\nout={}\\nfor k in [\"inputs\",\"final-scope\"]:\\n name=k+\".stderr\"\\n f=folder/name\\n expected=r[\"commands\"][k][\"sha256\"][name]\\n h=hashlib.sha256(f.read_bytes()).hexdigest() if f.resolve()==f and f.is_file() else None\\n out[name]=dict(expected=expected,observed=h,status=\"Unavailable\" if h is None else \"Matched\" if h==expected else \"Mismatch\")\\nprint(json.dumps(out,indent=2))' ",
+      "startUTC": "2026-12-14T11:07:36Z",
+      "endUTC": "2026-12-14T11:07:36Z",
+      "exit": 0,
+      "stdout": "streams.json",
+      "sha256": {
+        "streams.json": "85384abeb5837010053e25dd55402a362e88c49c775d61af14fc658d6a36702d",
+        "streams.command": "9d1fe8c94122617ba8879982d6e40b46404f229aa14ca108538cd3f0b8828ca1",
+        "streams.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streams.start": "4db650f0707ca4efeae076d249c772087a072ce04fa6c390f043c03d60a0a467",
+        "streams.end": "4db650f0707ca4efeae076d249c772087a072ce04fa6c390f043c03d60a0a467",
+        "streams.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "sealSha256": "d5d0af0f2c86286e8a7da61dd23bc81b1418618cb9eb5203b5425a7cde198d0a"
+    },
+    "tools": {
+      "command": "/bin/bash -c sw_vers\\;\\ uname\\ -m\\;\\ which\\ python3\\;\\ python3\\ -V\\;\\ git\\ --version\\;\\ shasum\\ -a\\ 256\\ /usr/bin/codesign\\ /usr/sbin/lsof\\;\\ df\\ -k\\ .\\ /Users/ah/GitHub/hybridclr/.assembly-shadow-outputs ",
+      "startUTC": "2026-12-14T11:07:17Z",
+      "endUTC": "2026-12-14T11:07:17Z",
+      "exit": 0,
+      "stdout": "tools.txt",
+      "sha256": {
+        "tools.txt": "4d1db5c38b97b0bae9600e28f1eb321882b72a3c2bf9696350df791d3eb5938d",
+        "tools.command": "c41cc04c002b25e71c8af34e21415a6098c7c940f1fd3c0b108e1572b9899774",
+        "tools.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tools.start": "8c941f4297a93fe3372cc22605a5f6a227081ee6777858e615524c2a69971a8c",
+        "tools.end": "8c941f4297a93fe3372cc22605a5f6a227081ee6777858e615524c2a69971a8c",
+        "tools.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "sealSha256": "a0348636524b9cec13cef5fecc74cb205695c82ee347d9e9383dd68a4b136c59"
+    },
+    "workspace": {
+      "command": "python3 -B -c $'\\nimport subprocess as s,json,pathlib,os\\nroot=pathlib.Path.cwd().parents[3]\\nassert str(root)==\"/Users/ah/GitHub/hybridclr/assembly_shadow_h1r\"\\nrepos={}\\nfor name,rev in {\"hybridclr_demo\":\"f6048ff79f068aeb846be98246b246e04fbb5016\",\"hybridclr\":\"44dac41db5a110623f9cac7754eb2d3969628023\",\"hybridclr_unity\":\"948c0e3b4f8891481301770115e8ba4945eea6de\",\"il2cpp_plus\":\"ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe\"}.items():\\n p=root/name\\n def git(*args):return s.check_output([\"git\",*args],cwd=p,text=True).strip()\\n assert p.resolve()==p and git(\"rev-parse\",\"HEAD\")==git(\"rev-parse\",\"FETCH_HEAD\")==rev and not git(\"status\",\"--porcelain\")\\n assert git(\"remote\",\"get-url\",\"origin\")==\"git@github.com:night-outlook/\"+name+\".git\" and git(\"branch\",\"--show-current\")==\"codex/assembly-shadow-mainline\"\\n repos[name]=rev\\np=root/\"hybridclr_demo\"\\nsrc=\"4a9c9d84bfedd798f77fc4f87e7771c2cc504838\"\\nassert git(\"show\",\"-s\",\"--format=%P\",\"HEAD\")==src and git(\"show\",\"-s\",\"--format=%P\",src)==\"9b66227009c06ccb23421a7bd36dbb1b65bd29a6\"\\nassert git(\"rev-parse\",src+\"^{tree}\")==\"f15a6c05b3938657d15a0fce876c714482bf5173\"\\nassert not git(\"diff\",\"--name-only\",src,\"HEAD\",\"--\",\".\",\":!Docs/AssemblyShadow\")\\npool=root.parent/\".assembly-shadow-outputs\"\\nassert pool.resolve()==pool\\na=\"4f229ca4-4c2e-4e5f-a715-1a4f820bd305\"\\nfor f in [pool/a,pool/\"105ae4bd-934c-493e-a92c-08093184d5d9\",root.parent/\".assembly-shadow-coordination\"/(\"LV07-preflight-\"+a)]:assert not os.path.lexists(f)\\nprint(json.dumps(dict(workspaceRoot=str(root),branch=git(\"branch\",\"--show-current\"),repositories=repos,source=src,tree=git(\"rev-parse\",src+\"^{tree}\"),freshPathsAbsent=True),indent=2))' ",
+      "startUTC": "2026-12-14T11:07:16Z",
+      "endUTC": "2026-12-14T11:07:17Z",
+      "exit": 0,
+      "stdout": "workspace.json",
+      "sha256": {
+        "workspace.json": "b86fb625f2ba1191966dcdbeaf99ae7b404aba248d3dd8d7df0fdb5679676610",
+        "workspace.command": "3771dee2347d8cf81ee2965479107ffcdf37e6bdadfd5679d7ed1a6c5662c85d",
+        "workspace.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "workspace.start": "1da45918d843b9e13afc290b49b41ecf3f4b76e9e3da444c3d31c29f7ed84c2c",
+        "workspace.end": "8c941f4297a93fe3372cc22605a5f6a227081ee6777858e615524c2a69971a8c",
+        "workspace.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "sealSha256": "ba82eafb10dd3f162b847bc1a185276d9e23d62ee03ab1eaead22604434ff463"
+    }
+  },
+  "fixtureStdin": "fixture-trace.stdin",
+  "exactCopies": {
+    "workspace.json": "b86fb625f2ba1191966dcdbeaf99ae7b404aba248d3dd8d7df0fdb5679676610",
+    "tools.txt": "4d1db5c38b97b0bae9600e28f1eb321882b72a3c2bf9696350df791d3eb5938d",
+    "custody.json": "156225cac91b42ffd4031854e83b25bb0f11b2f3b4af33e70802a8b159c8d06f",
+    "fixture-trace.json": "a9480f99cb2ec647e1a55dab9f0885ec6e08d3ec33de5a6475b713a328f3b829",
+    "streams.json": "85384abeb5837010053e25dd55402a362e88c49c775d61af14fc658d6a36702d",
+    "before.json": "288909f382af04efe62879be39017cde555ddb822ff0545cadbb62cfa9b7c088",
+    "after.json": "e1ed547936e96612a96c564f6a129dbfdc668de6635b6bbc311e54e15533b039",
+    "historical.json": "1e31b5e02ecc85f45d9144bb85f39086c18bc862f946c8ede04ebafc134d8591",
+    "fixture-trace.stdin": "3568e88ee2b1ca8f25bd4c8a7bd5daf4c24253f09f53f227e357ae9656609ae8",
+    "normal.stderr": "52f4c08111f927df10650c57363c61780e9597c54c7f3fd491ba243557e28361",
+    "optimized.stderr": "734a7f259c8c608ef243fdf2d516ef208e2c6bfa69e16a2fe73c7d04ab4ab1cb"
+  },
+  "tests": {
+    "normal": 12,
+    "optimized": 12,
+    "skipped": 0
+  },
+  "custody": {
+    "allocationCause": "Unknown",
+    "cleanupCreditBytes": 0,
+    "counts": {
+      "actions": 289,
+      "appFiles": 22,
+      "currentFiles": 3017,
+      "directories": 136,
+      "externalCompilerInputsNotRead": 2466,
+      "outputs": 576,
+      "records": 1170,
+      "stageFiles": 1253,
+      "uniqueSealedFiles": 3017
+    },
+    "currentObservationSha256": "8a5d6950ba6d08e7767698d3fb05ff070e7d22243756ab533ee0c143d7d239ed",
+    "directoryRosterSha256": "483ff996aa8eb06055135dd23bfd6d9b4624e460f4967bb8b78438b217578fda",
+    "executionAuthorized": false,
+    "historicalUnsealedCustodyProven": false,
+    "kind": "R03LV07ControlCustodyV1",
+    "result": "SealedRosterMatched",
+    "root": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/43f26493-75a3-4c2e-9133-e3ef83fde527",
+    "sealedAllocatedSumBytes": 377798656,
+    "sealedIdentitySha256": "e9c25cca0054869adde78c6721f8bc712f984a6e6c8d807099868ee05eb1e380",
+    "unboundCount": 0,
+    "unboundNames": [],
+    "unboundNamesSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "wholePoolAdmissionProven": false
+  },
+  "localCompilerInputs": 1205,
+  "signature": "Passed",
+  "fixturesAndTrace": {
+    "executionAuthorized": false,
+    "fixtureCount": 15,
+    "inventory": "bcb4fba174fdcf1368a66357d1220b83e8bcc7ba0825431be704bafd4b57071b",
+    "kind": "LV07FixtureTraceReadOnlyV1",
+    "traceSha256": "d3c0d0f9c890b500e6a7b6d2ef8c3322d6185c4a59782b68f836974ca058e7de"
+  },
+  "originalStderr": "Both archived streams matched original seals",
+  "openHandles": "No matches, lsof exit 1 with empty streams",
+  "ownedWritersRemaining": 0,
+  "storage": {
+    "inventoriesSha256": {
+      "final-inventory.json": "5056114d5858a85bfb838d456c7f5ee8e65b29f08f0021932a1aad5e0a8da903",
+      "paused-inventory.json": "3a6288d636a142a6cc2433e52b29c415617971398c9e50fe7415325b989cacef",
+      "before.json": "288909f382af04efe62879be39017cde555ddb822ff0545cadbb62cfa9b7c088",
+      "after.json": "e1ed547936e96612a96c564f6a129dbfdc668de6635b6bbc311e54e15533b039"
+    },
+    "protectedRoots": 74,
+    "unchangedDuringAudit": 74,
+    "matchingEachLV07Inventory": 74,
+    "matchingLV06B": 73,
+    "root": "43f26493-75a3-4c2e-9133-e3ef83fde527",
+    "pinnedBytes": 378695680,
+    "observedBytes": 377798656,
+    "deltaBytes": -897024,
+    "conservativeRetainedChargeBytes": 16994193408,
+    "measuredRetainedBytes": 16993296384,
+    "ordinaryCapBytes": 17179869184,
+    "conservativeHeadroomBytes": 185675776,
+    "freeBeforeBytes": 83686203392,
+    "freeAfterBytes": 83685609472,
+    "newRoots": [],
+    "retiredRoots": [],
+    "cleanupCreditBytes": 0,
+    "baselineChanged": false
+  },
+  "limitations": "Sealed records inspected do not establish previous per-file block allocations, historical unsealed contents or continuous custody. External compiler inputs were not read. Ordinary inventory plans do not authorize generation.",
+  "executionAuthorized": false,
+  "buildAccepted": false,
+  "runtimeAcceptance": false,
+  "publicationNote": "A draft packaging assertion expected 11 command records. All 12 were verified and included. No validation command was repeated."
+}
