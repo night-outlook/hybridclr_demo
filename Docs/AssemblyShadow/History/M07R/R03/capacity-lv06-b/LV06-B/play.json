@@ -1,0 +1,230 @@
+{
+  "audit": {
+    "binding": "d852f679351f852c64900a66cefd06ddb602d4d2ed3fd4dae97ac4e605cc80bb",
+    "buildAccepted": false,
+    "compilation": {
+      "compilers": 285,
+      "derived": {},
+      "originalInputs": 2464,
+      "sharedInputsSha256": "1bc2f4fe56ae04d8ffc40179f12332e97611280749a8b82bb64b058e05934732"
+    },
+    "control": "43f26493-75a3-4c2e-9133-e3ef83fde527",
+    "counts": {
+      "compile": 283,
+      "link": 1,
+      "pch": 2,
+      "sign": 3
+    },
+    "index": "633ed358c60ce6d07ab7985494f9fbe5f71606ecb34005f9b9dd8daafa8ea921",
+    "package": {
+      "appFiles": 22,
+      "libraries": 47,
+      "mappedMembers": 4,
+      "objects": 283,
+      "packageSha256": "fcdbec9f35da3ae02e100f9217efd4491912aeaded7fe7f2793546e8654c016d",
+      "retained": [
+        "Contents/Resources/DefaultPreferences.plist"
+      ],
+      "signedImages": {
+        "Contents/Frameworks/GameAssembly.dylib": {
+          "device": 16777231,
+          "inode": 48132627,
+          "resolved": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/43f26493-75a3-4c2e-9133-e3ef83fde527/R03Isolated.app/Contents/Frameworks/GameAssembly.dylib",
+          "sha256": "9962bfc3883f8af9ddba07321e3600d4a13f9a32c8fcb7f0ffa2f441eaceb2bf"
+        },
+        "Contents/Frameworks/UnityPlayer.dylib": {
+          "device": 16777231,
+          "inode": 48132637,
+          "resolved": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/43f26493-75a3-4c2e-9133-e3ef83fde527/R03Isolated.app/Contents/Frameworks/UnityPlayer.dylib",
+          "sha256": "417339d1c2d2b7bff00e30ac0f7cf0f25ed8918e1511c2340ca756090bb92c5f"
+        },
+        "Contents/MacOS/R03Isolated": {
+          "device": 16777231,
+          "inode": 48132647,
+          "resolved": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/43f26493-75a3-4c2e-9133-e3ef83fde527/R03Isolated.app/Contents/MacOS/R03Isolated",
+          "sha256": "8f5247634bdd7cf7f08321192a92247fcffc1a06834cfc1938e9125d48deba9d"
+        }
+      },
+      "tracedMembers": 288,
+      "unsignedSha256": "b996460a1d75eda9be2ac5983bbdd2b935a7a50ecde1761dce2c94c96d0c40e4"
+    },
+    "runtimeAcceptance": false,
+    "supervised": "18a19322328aa279530061f39dd4434b22b8c4e06a20471feeeb54e120ab1c34"
+  },
+  "buildAccepted": false,
+  "capacityAfter": {
+    "capBytes": 18253611008,
+    "capacityScope": "R03-M07-VARIANTS-LV06-B",
+    "ceilingBytes": 27917287424,
+    "cleanupCreditBytes": 0,
+    "executionAuthorized": false,
+    "freeBytes": 83662852096,
+    "newRootBytes": {
+      "0ba6c9c5-8157-4c15-8575-886d0cbceaf9": 180224,
+      "43f26493-75a3-4c2e-9133-e3ef83fde527": 378695680,
+      "960c459b-fd83-43e9-95cc-7e888eaa172b": 376832
+    },
+    "protectedRoots": 71,
+    "retainedBytes": 16993751040
+  },
+  "capacityBefore": {
+    "capBytes": 18253611008,
+    "capacityScope": "R03-M07-VARIANTS-LV06-B",
+    "ceilingBytes": 27917287424,
+    "cleanupCreditBytes": 0,
+    "executionAuthorized": false,
+    "freeBytes": 83676192768,
+    "newRootBytes": {
+      "43f26493-75a3-4c2e-9133-e3ef83fde527": 384942080,
+      "960c459b-fd83-43e9-95cc-7e888eaa172b": 372736
+    },
+    "protectedRoots": 71,
+    "retainedBytes": 16999813120
+  },
+  "capacityReleaseSha256": "cab7fc33b2380c751b08778c7df20b94239a00a9a81a10902bd7a00676d6159f",
+  "historicalCompilerReadsProven": false,
+  "kind": "R03VariantValidationV1",
+  "matrix": "ec79778c7634781e882d7ad5ec01e04cd8227af6d111cba13aa0a76288db5a82",
+  "phase": "play",
+  "phaseCompleted": true,
+  "previousPhaseSha256": "87aabbba1708bee69655bd0ab131a70cc301da9417a088929a25ebe45b4732da",
+  "receipts": {
+    "binding": "d852f679351f852c64900a66cefd06ddb602d4d2ed3fd4dae97ac4e605cc80bb",
+    "cases": [
+      {
+        "diagnosticSha256": "805696105cbeacfec1e5dd63806ac73628c4847d796aa6e3e9e2e59c410ddb01",
+        "pid": 92714,
+        "runId": "9667a0e5f8794ee6814862398b2282e3",
+        "stimulus": "initializer-control"
+      },
+      {
+        "diagnosticSha256": "87919af270fa1d54c918beac312f50911cbf8f627cf1224e76a2d0b96858de14",
+        "pid": 92810,
+        "runId": "98e96ed4382d4827a78c48e2f0c43486",
+        "stimulus": "initializer-failure"
+      },
+      {
+        "diagnosticSha256": "dbdcb623af8677f776941d3fd7ef8cd234cd3abcd629a3be599dd3c6782ec6ad",
+        "pid": 92832,
+        "runId": "b578c26381ab4a0dab48ea0a75bce903",
+        "stimulus": "captured-generic"
+      }
+    ],
+    "supervised": "18a19322328aa279530061f39dd4434b22b8c4e06a20471feeeb54e120ab1c34"
+  },
+  "result": "Captured",
+  "run": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/0ba6c9c5-8157-4c15-8575-886d0cbceaf9",
+  "runtimeAcceptance": false,
+  "storage": {
+    "after": {
+      "belowFreeTarget": true,
+      "capBytes": 18253611008,
+      "capacityScope": "R03-M07-VARIANTS-LV06-B",
+      "ceilingBytes": 27917287424,
+      "cleanupCreditBytes": 0,
+      "executionAuthorized": false,
+      "fits": true,
+      "freeBytes": 83679731712,
+      "kind": "R03GenericSpaceV1",
+      "phase": "player",
+      "plans": {
+        "build": {
+          "fits": true,
+          "freeShortfallBytes": 0,
+          "growthMiB": 640,
+          "peakMiB": 6144,
+          "poolShortfallBytes": 0,
+          "requiredFreeBytes": 68719476736,
+          "retainedAfterBytes": 17664839680
+        },
+        "player": {
+          "fits": true,
+          "freeShortfallBytes": 0,
+          "growthMiB": 512,
+          "peakMiB": 1024,
+          "poolShortfallBytes": 0,
+          "requiredFreeBytes": 68719476736,
+          "retainedAfterBytes": 17530621952
+        }
+      },
+      "pool": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs",
+      "reclaimEligibleBeforeScheduling": true,
+      "retainedBytes": 16993751040,
+      "totalBytes": 494384795648
+    },
+    "before": {
+      "belowFreeTarget": true,
+      "capBytes": 18253611008,
+      "capacityScope": "R03-M07-VARIANTS-LV06-B",
+      "ceilingBytes": 27917287424,
+      "cleanupCreditBytes": 0,
+      "executionAuthorized": false,
+      "fits": true,
+      "freeBytes": 83682033664,
+      "kind": "R03GenericSpaceV1",
+      "phase": "player",
+      "plans": {
+        "build": {
+          "fits": true,
+          "freeShortfallBytes": 0,
+          "growthMiB": 640,
+          "peakMiB": 6144,
+          "poolShortfallBytes": 0,
+          "requiredFreeBytes": 68719476736,
+          "retainedAfterBytes": 17664655360
+        },
+        "player": {
+          "fits": true,
+          "freeShortfallBytes": 0,
+          "growthMiB": 512,
+          "peakMiB": 1024,
+          "poolShortfallBytes": 0,
+          "requiredFreeBytes": 68719476736,
+          "retainedAfterBytes": 17530437632
+        }
+      },
+      "pool": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs",
+      "reclaimEligibleBeforeScheduling": true,
+      "retainedBytes": 16993566720,
+      "totalBytes": 494384795648
+    },
+    "checkpoints": [
+      {
+        "freeBytes": 83682025472,
+        "reserveMiB": 8,
+        "retainedBytes": 16993570816,
+        "taskBytes": 0
+      },
+      {
+        "freeBytes": 83681017856,
+        "reserveMiB": 8,
+        "retainedBytes": 16993636352,
+        "taskBytes": 65536
+      },
+      {
+        "freeBytes": 83679834112,
+        "reserveMiB": 8,
+        "retainedBytes": 16993701888,
+        "taskBytes": 131072
+      },
+      {
+        "freeBytes": 83679731712,
+        "reserveMiB": 0,
+        "retainedBytes": 16993751040,
+        "taskBytes": 180224
+      }
+    ],
+    "cleanupCreditBytes": 0,
+    "executionAuthorized": false,
+    "kind": "R03GenericStorageObservationsV1",
+    "minimumSampledFreeBytes": 83679731712,
+    "peakSampledPoolBytes": 16993751040,
+    "phase": "player",
+    "reserveCounts": {
+      "0": 1,
+      "8": 3
+    },
+    "root": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/0ba6c9c5-8157-4c15-8575-886d0cbceaf9"
+  },
+  "workspaceSha256": "730248bf800e07b859fd4c3181b5483131d6668a9c7affd231b918e520eb35dc"
+}

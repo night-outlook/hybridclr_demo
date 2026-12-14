@@ -1,3 +1,13 @@
+# R03-M07-VARIANTS-LV06-B · 13 December 2026
+
+**Current comparison reconciled.** The [Mac return](LOCAL_VALIDATION.md) verifies 0/0, 19/2 and 15/1 on the current signed N3/V3 app. Both [replays agreed](../History/M07R/R03/capacity-lv06-b/LV06-B/replay-comparison.json) after excluding only their live capacity samples. Retain all new roots for PI reconciliation. No variant implementation contradiction was observed.
+
+**Standalone settlement command needs its parent import path.** A supplemental invocation of the final console snippet before inspection exited 1 with `ModuleNotFoundError: No module named 'Maintenance'`. It imported variant_capacity before release_trial could establish the parent path. LV stopped and preserved the first error. The user authorized continuation with PYTHONPATH set to the checkout's Tools/AssemblyShadow only for the two settlement snippets. The scoped planner independently checked post-test allocations. The original inspection, build, audit, play and replay commands ran unchanged. Both settlement snippets passed with that local environment. For future handoffs, set the path explicitly for those snippets or import release_trial first. No reviewed file was changed.
+
+**Default policy restored.** Remaining headroom is 185,675,776 bytes under 16 GiB. The [ordinary native projection](../History/M07R/R03/capacity-lv06-b/LV06-B/closing-default-build.json) and [full generation projection](../History/M07R/R03/capacity-lv06-b/LV06-B/closing-methods.json) exited 2 for pool capacity. At those samples the shortfalls were 485,146,624 bytes for native, 7,867,150,336 through M, 8,404,021,248 for full ON and 8,940,892,160 for separate OFF. These estimates overlap and precede final audit sealing. Both scoped estimates fit. No further allocation or execution is authorized by this result.
+
+---
+
 # R03-M07-VARIANTS-LV06 · 13 December 2026
 
 **Current build blocked by the 16 GiB pool cap.** The [settled plan](../History/M07R/R03/variants-d6b08b39b811/closing-build.json) leaves 565,370,880 bytes available against 671,088,640 required growth, a 105,717,760-byte deficit. Free volume passed. The Player estimate alone fits, but no current signed package exists. No current build, signing, launch or replay occurred. The [full-generation plan](../History/M07R/R03/variants-d6b08b39b811/closing-methods.json) lacks 7,487,692,800 pool bytes through M, 8,024,563,712 for ON and 8,561,434,624 for OFF. These deficits overlap.

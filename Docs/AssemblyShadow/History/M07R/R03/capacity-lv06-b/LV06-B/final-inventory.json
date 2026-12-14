@@ -1,0 +1,212 @@
+{
+  "belowFreeTarget": true,
+  "capBytes": 17179869184,
+  "cleanupCreditBytes": 0,
+  "executionAuthorized": false,
+  "fits": false,
+  "freeBytes": 83659046912,
+  "phase": "native-m",
+  "plans": {
+    "build": {
+      "fits": false,
+      "freeShortfallBytes": 0,
+      "growthMiB": 1024,
+      "peakMiB": 6144,
+      "phases": [
+        "build"
+      ],
+      "poolShortfallBytes": 888066048,
+      "requiredFreeBytes": 68719476736,
+      "retainedAfterBytes": 18067935232
+    },
+    "generation": {
+      "fits": false,
+      "freeShortfallBytes": 0,
+      "growthMiB": 6144,
+      "peakMiB": 24576,
+      "phases": [
+        "generation"
+      ],
+      "poolShortfallBytes": 6256775168,
+      "requiredFreeBytes": 79456894976,
+      "retainedAfterBytes": 23436644352
+    },
+    "methods": {
+      "fits": false,
+      "freeShortfallBytes": 0,
+      "growthMiB": 7680,
+      "peakMiB": 24576,
+      "phases": [
+        "generation",
+        "build",
+        "player"
+      ],
+      "poolShortfallBytes": 7867387904,
+      "requiredFreeBytes": 79456894976,
+      "retainedAfterBytes": 25047257088
+    },
+    "native-m": {
+      "fits": false,
+      "freeShortfallBytes": 0,
+      "growthMiB": 864,
+      "peakMiB": 6144,
+      "phases": [
+        "native-m"
+      ],
+      "poolShortfallBytes": 720293888,
+      "requiredFreeBytes": 68719476736,
+      "retainedAfterBytes": 17900163072
+    },
+    "off": {
+      "fits": false,
+      "freeShortfallBytes": 0,
+      "growthMiB": 8704,
+      "peakMiB": 24576,
+      "phases": [
+        "generation",
+        "off-build",
+        "player"
+      ],
+      "poolShortfallBytes": 8941129728,
+      "requiredFreeBytes": 79456894976,
+      "retainedAfterBytes": 26120998912
+    },
+    "off-build": {
+      "fits": false,
+      "freeShortfallBytes": 0,
+      "growthMiB": 2048,
+      "peakMiB": 6144,
+      "phases": [
+        "off-build"
+      ],
+      "poolShortfallBytes": 1961807872,
+      "requiredFreeBytes": 68719476736,
+      "retainedAfterBytes": 19141677056
+    },
+    "on": {
+      "fits": false,
+      "freeShortfallBytes": 0,
+      "growthMiB": 8192,
+      "peakMiB": 24576,
+      "phases": [
+        "generation",
+        "build",
+        "player",
+        "player"
+      ],
+      "poolShortfallBytes": 8404258816,
+      "requiredFreeBytes": 79456894976,
+      "retainedAfterBytes": 25584128000
+    },
+    "on-off": {
+      "fits": false,
+      "freeShortfallBytes": 4387782656,
+      "growthMiB": 16896,
+      "peakMiB": 32768,
+      "phases": [
+        "generation",
+        "build",
+        "player",
+        "player",
+        "generation",
+        "off-build",
+        "player"
+      ],
+      "poolShortfallBytes": 17531064320,
+      "requiredFreeBytes": 88046829568,
+      "retainedAfterBytes": 34710933504
+    },
+    "player": {
+      "fits": false,
+      "freeShortfallBytes": 0,
+      "growthMiB": 512,
+      "peakMiB": 1024,
+      "phases": [
+        "player"
+      ],
+      "poolShortfallBytes": 351195136,
+      "requiredFreeBytes": 68719476736,
+      "retainedAfterBytes": 17531064320
+    }
+  },
+  "pool": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs",
+  "reclaimEligibleBeforeScheduling": true,
+  "retainedBytes": 16994193408,
+  "rootAllocatedBytes": {
+    "00df9baa-a899-4340-a18a-ba2a4affee94": 2658304,
+    "033e0c9f-f165-434e-9c8c-c969e4f4d2eb": 46858240,
+    "089f47e3-a81c-46b1-9baf-d73becadb6ad": 182538240,
+    "0a60ea67-455f-4feb-be34-aa73033d251f": 360448,
+    "0ba6c9c5-8157-4c15-8575-886d0cbceaf9": 180224,
+    "0db9de39-7554-41e1-b2fa-0b44b3096be3": 593920,
+    "1578287d-954d-483f-accb-a68f35be4fb1": 1306624,
+    "1b7dab1e-4f2d-40cf-a6f7-dc0a53fd87a4": 3751936,
+    "1def4ee3-8757-466b-b6ea-fbd35a4d40d0": 94208,
+    "2319ea61-e269-42f9-ad29-9f352dd5c049": 25387008,
+    "2953990d-b4b8-49f8-9ed9-5994d5bab95e": 358158336,
+    "31cd07f1-5053-4126-b051-5b81292ee7c9": 180224,
+    "328c7451-d7de-4d3a-8f71-683fc1841d3b": 335872,
+    "357a4aa8-b13c-42fb-8a10-1dbe478b724a": 1871872,
+    "3624090a-e343-4600-85d2-753a770534d3": 262144,
+    "36f5761d-7c90-46b6-8453-2b018e9e8100": 754745344,
+    "3a3e5ede-cb57-45ae-bcae-9f67362b2a38": 147030016,
+    "3b0fbf9c-6813-487b-ab49-f786842f4ac1": 358494208,
+    "3fe06d44-5527-463f-968a-00d78de4d968": 24797184,
+    "40b93793-05d4-4dc0-8113-8b671682b9e1": 69632,
+    "416f3c0a-62e8-4074-bf83-ff776b4c3de3": 77824,
+    "43f26493-75a3-4c2e-9133-e3ef83fde527": 378695680,
+    "4980d331-d06d-4442-b223-1025d619490a": 358490112,
+    "4f7d549e-baef-4de0-8046-c9c2cf7530c0": 4276224,
+    "54862a72-06f5-4fcc-9bbe-960438f6d5e3": 45056,
+    "553840e1-19b7-4793-90c6-169a8d435a1b": 182583296,
+    "564da54f-9431-41f2-a81d-5c5e5e13f746": 315392,
+    "616d3c15-d099-4506-8bfa-79690ea2732a": 8916992,
+    "64240fe3-e520-493b-b376-a42777926e3f": 12623872,
+    "6d399cdd-6290-4024-9744-589f2c7e556e": 675840,
+    "6d623c31-4f45-4e74-9b7a-7de41e5a0b94": 12623872,
+    "775fdf14-4284-4d9f-bbdf-05948261f50d": 230162432,
+    "794f1eea-980b-4a6c-a47b-b1056030cbe1": 358477824,
+    "7c4a1829-03e2-4008-bb91-5dcedeb0cb9f": 55279616,
+    "7ceaff07-2bb5-44ed-a046-59d68838945e": 1871872,
+    "7efae044-c140-4253-a79f-3ee8b80c8eee": 528384,
+    "835f9b91-45e2-43b6-9613-111563db788d": 3256320,
+    "845b7294-cabd-478d-ac23-f2bb37749edb": 15740928,
+    "85b34d9a-9fe7-4615-8ba2-3ecbe364456d": 342024192,
+    "87620291-fefc-4b0c-91ed-994640bafd1f": 5922816,
+    "8869322f-2233-4307-9da9-fbda7fd06823": 86016,
+    "8a05dfca-79a2-4385-8c04-ea3d625e3014": 146972672,
+    "8db4c0b4-8023-4a2e-b12b-1c083ad32a2c": 739266560,
+    "8f3aa952-f684-41b3-a44a-841b43e07fbe": 20480,
+    "94267389-1047-4b2e-8976-5560609dc078": 146984960,
+    "95383e9d-08dd-4bd9-b4a6-f9eb5f196297": 713535488,
+    "960c459b-fd83-43e9-95cc-7e888eaa172b": 819200,
+    "9783e586-0157-4bd2-acf9-7cb4e1f36095": 14983168,
+    "9e9e3044-573c-4764-b132-45897896e0b2": 3121152,
+    "a1336ff0-c7b4-4783-a5fc-d7cf72591195": 6529024,
+    "a1d1708a-2ee1-4151-a50e-04c6a82d9fe3": 2641920,
+    "b0cebc9c-339b-4fbb-b42b-fc9da9711949": 241664,
+    "b96d1146-b719-4320-bb8b-4114b257f89d": 1785581568,
+    "bdc84ef8-b5f5-408d-987a-ab88fc387a4c": 111501312,
+    "be643f23-4120-4159-994f-f3a80e227076": 173215744,
+    "c0c5a198-c2ca-44ce-a7c7-32f59722eb50": 358014976,
+    "c2c51bf7-ab59-4ec3-bdcd-bdc5248800b1": 49152,
+    "c38bff37-4882-4df8-9df4-849bae3e4c3c": 15826944,
+    "c5ddcd6d-de71-40e5-8fe9-c40d4f295527": 361316352,
+    "cd9d73a1-2fe5-427e-88be-f004109d77f2": 748875776,
+    "d4988512-b771-46f7-90e2-b4cfddf723ce": 1241088,
+    "d5065aba-858a-4806-ac62-fb619f9ef43f": 361283584,
+    "d9842dd6-8fc3-409f-98bd-c81630d52968": 4096,
+    "da2848f1-d730-46f1-83a7-ef02ad1163ad": 6526038016,
+    "e0b33749-9b20-4afc-a015-50fad62c473d": 45056,
+    "e1976396-c380-4248-bc54-70a12d24e6f7": 1282048,
+    "e5ec2ee6-1747-4db3-97ca-0fbc9a10712b": 794624,
+    "ecaf7051-71a9-4c82-8383-70b7cbc91268": 1282048,
+    "ed30ac5a-6da5-499e-85e6-33fa514735d2": 740450304,
+    "f5d70aee-8d90-4f9d-8a6a-faabb64a9278": 1236992,
+    "fd648f77-e427-4a88-b6e4-945a36051a45": 69632,
+    "fed83cd5-977f-4e29-a573-8a09215297f2": 237568,
+    "fef1b40f-ec83-44c8-89bc-9308c1bad649": 1253376,
+    "ff028d2e-cfc0-462b-b4a5-fa0438e206b0": 147128320
+  },
+  "totalBytes": 494384795648
+}

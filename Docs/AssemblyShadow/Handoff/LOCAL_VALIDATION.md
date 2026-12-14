@@ -1,3 +1,41 @@
+# R03-M07-VARIANTS-LV06-B · 13 December 2026
+
+**Reconciled for the current N3/V3 Release ON variants.** One new supervised native build, an independent signed-package audit and three fresh Mac processes completed under the reviewed 17 GiB scope. Both read-only replays agreed on every field except their two live capacity observations. [Result, commands and seals](../History/M07R/R03/capacity-lv06-b/LV06-B/RESULT.json) · [First replay](../History/M07R/R03/capacity-lv06-b/LV06-B/replay-first.json) · [Second replay](../History/M07R/R03/capacity-lv06-b/LV06-B/replay-second.json) · [Comparison](../History/M07R/R03/capacity-lv06-b/LV06-B/replay-comparison.json).
+
+## Current observations
+
+| Stimulus | PID | Code / origin | Result |
+|---|---:|---|---|
+| Initializer control | 92714 | 0 / 0 | Bi4 linked, commit 0, state 6 ActiveShadow. Field 3, canary 1, 29 events. |
+| Initializer failure | 92810 | 19 / 2 | Commit returned 19 after publication, state 9 RestartRequired. Field 3, canary 1, 31 events. Post-failure reflection stopped at RuntimeMethodInfo.Invoke. |
+| Captured generic | 92832 | 15 / 1 | After commit the physical Methods argument R03.Node triggered the guard. Runtime::Invoke denied Touch on the independent Assembly-CSharp owner. State 9 RestartRequired, counter unchanged at 1. |
+
+All three exited 0. Births, PIDs, run IDs, raw and exit digests were distinct. Nine signed image samples covered the launcher, UnityPlayer and GameAssembly. B1 and V1 agreed on first code, origin and exact reason. The [capture](../History/M07R/R03/capacity-lv06-b/LV06-B/play.json) fingerprints three ordered diagnostic receipts, with no separate matrix file. The two raw replay digests differ. Only capacityBefore and capacityAfter were excluded from equality. The earlier historical result remains separate and was not rerun.
+
+## Release and execution
+
+Verified the original four clean mainline checkouts, origins, remote pins, S ancestry and sole workspace writer. H6-B `117cb6afc76b98a837f06cf2b296e291bb0e86d8` follows independent publication `3afe78a74d530aa0fab93d85e6752072e0152d8f`. No non-documentation changes followed P8 `50a8b889f6892fcb680bf9e3cde610ecc59f50f5`. The [release](../History/M07R/R03/capacity-lv06-b/RELEASE.json) matched SHA-256 `cab7fc33b2380c751b08778c7df20b94239a00a9a81a10902bd7a00676d6159f`. The three fixed paths were absent before allocation. The locked [initial inventory](../History/M07R/R03/capacity-lv06-b/LV06-B/initial.json) and [combined projection](../History/M07R/R03/capacity-lv06-b/LV06-B/projection.json) left 414,375,936 bytes beyond planned growth. No eligible historical cleanup was assigned.
+
+macOS 26.5.2 arm64, Python 3.14.6, Unity 2022.3.62f2 (7670c08855a9), Apple clang 21.0.0, ld-1267 and SDK 26.5. Normal and optimized suites passed 516 tests each, policy 4 and Mac observer 14 with real host compiler fixtures, live observer coverage and no skips. An extra console probe after regression stopped at import before measuring. The [PI return](RETURN_TO_WEB.md) records the user-authorized path correction. No failed command, test or execution phase was retried.
+
+[Inspection](../History/M07R/R03/capacity-lv06-b/LV06-B/inspect.json) authenticated the LV05 inventory, 44 linked DLLs, 22 original app files and 2,466 dependencies. The private stage estimate was 17,285,120 bytes for 1,253 files. All ten actual consumer sets matched the eight native replacements, generated Bi4 bridge at 193 and unchanged variant probe at 279. The resolver and logical header were at 276. No methods derivation or native tail.
+
+[Build](../History/M07R/R03/capacity-lv06-b/LV06-B/build.json) used Development arm64 Release ON, diagnostics 2 and probe 1. All 289 actions exited 0. Verified two PCHs, 283 objects, 285 depfiles, one link and three signing actions. [Audit](../History/M07R/R03/capacity-lv06-b/LV06-B/audit.json) matched the binding, compilation, stage and package evidence. Strict deep signature and 22 signed app files passed. Checked predecessor exits and original seals before dependent work. Independent build and Player admissions passed. The monitor checked capacity before each launch and both monitors closed successfully. No open handles remained after build audit, capture or replay.
+
+## Settlement
+
+| Root | Retained bytes | Limit bytes |
+|---|---:|---:|
+| Audit | 819,200 | 16,777,216 |
+| Control | 378,695,680 | 671,088,640 |
+| Run | 180,224 | 536,870,912 |
+
+[Final inventory](../History/M07R/R03/capacity-lv06-b/LV06-B/final-inventory.json) and [scoped measurement](../History/M07R/R03/capacity-lv06-b/LV06-B/final-scope.json) preserved all 71 prior allocations. The whole pool started at 16,614,498,304 bytes, reached a sampled peak of 17,012,314,112 and settled at 16,994,193,408. Minimum sampled free space was 83,659,034,624 bytes. Control allocation declined from 397,520,896 bytes at monitor close. No files were retired or credited. All indexed output identities and hashes were reverified after replay. Preserve all three new roots, intermediates, logs and receipts until PI reconciliation. Other work returns to 16 GiB. The 26 GiB ceiling remains inactive.
+
+No Editor launch, installation, full generation, ordinary ON/OFF, post-failure delegate or managed generic reflection coverage. The local predecessor convention and sampled mappings do not prove continuous custody, V2 authentication, a coherent VM epoch or historical compiler reads. No build or runtime acceptance. IR-R03-01 and IR-R03-02 remain High and open, H2 pending, 5+1 unchanged, M08A closed, X02 deferred and D5B/P01 execution closed.
+
+---
+
 # R03-M07-VARIANTS-LV06 · 13 December 2026
 
 **Historical replay Reconciled. Eight protected packages Inventoried. Current N3/V3 preparation Verified. Native build Blocked by pool capacity. Current Player and replays NotRun.** [Phase results, commands, durations and hashes](../History/M07R/R03/variants-d6b08b39b811/RESULT.json).
