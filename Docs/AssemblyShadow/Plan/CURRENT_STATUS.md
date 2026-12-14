@@ -1,6 +1,6 @@
-# M07R / R03 · LV07 custody matched; accounting review pending · 2026-12-14
+# M07R / R03 · LV07-R02 reviewed release awaiting Mac · 2026-12-14
 
-**[LV07 custody reconciled](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/CUSTODY_RECONCILIATION.json) · [Accounting source review](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/INDEPENDENT_REVIEW_REQUEST.md)** · 3,017 sealed files matched, zero unbound files, signature and fixture/trace checks passed. The sole allocation difference of 897,024 bytes persists; cause unknown. PI proposes one exact observation-bound disposition with the original conservative charge. No rebaseline, credit or new generation authorization.
+**[LV07 custody reconciled](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/CUSTODY_RECONCILIATION.json) · [LV07-R02 reviewed release](../Handoff/WEB_TO_LOCAL.md)** · Independent review passed exact P10 with no material findings. The fixed 897,024-byte accounting reconciliation preserves the original charge, all 74 protected roots and zero credit. One fresh Release ON generation after exact live custody and capacity admission; 23 GiB scope only. No current fresh generation or runtime acceptance yet.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 

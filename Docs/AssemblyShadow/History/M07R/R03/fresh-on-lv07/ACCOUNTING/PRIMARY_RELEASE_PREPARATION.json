@@ -1,0 +1,120 @@
+{
+  "kind": "R03LV07AccountingPIReleasePreparationV1",
+  "task": "R03-M07-FRESH-ON-LV07-R02",
+  "source": "2ff700831ea18aa460b18d77eb6a058fcf407982",
+  "tree": "78043cf219499612457da96a25ddca7585c4a8f0",
+  "independentPublication": "0fd411078b5ff9ae2c4ce29c06e045e77be49c74",
+  "independentTree": "d015ac3ed4b3b03051fb5d460620ae0f7b860f6a",
+  "verdictConsumed": "PassLV07AllocationAccountingSourceOnly",
+  "materialFindings": [],
+  "reviewMarkerBlob": "8349419454452cdc5ba69610e6f021008de41ed2",
+  "reviewMarkerSha256": "24d8c5744ee9392ffdbf90d23152783fedffea02de5126549311b99481585f7f",
+  "releaseBlob": "d23b089368d77e54ebadc592e33655e35866e790",
+  "releaseSha256": "96cff61bae3fe5c49cdd33a3aba19bfd7a2d96c812c8c7ae4c44e55aac0a9b97",
+  "localPlanBlob": "42326b085843a62331831ad103fd6cffea5df41f",
+  "localPlanSha256": "5fba43dfec087b5b3437e97496aeeefdcde0cde7ed7a248cca60de9a94b54f7b",
+  "release": {
+    "kind": "R03FreshOnGenerationAccountingReleaseV1",
+    "option": "B",
+    "scope": "R03-M07-FRESH-ON-LV07",
+    "attempt": "LV07-R02",
+    "activeGiB": 23,
+    "onPlanningGiB": 25,
+    "ceilingGiB": 26,
+    "previous": "d616ee407361c847ab9326ed74cbc8a02f66fcd1",
+    "originalRelease": "c836dd8022580fce1e3b1444c391d705202b0850",
+    "originalSource": "c5a5986d874ac7bc587d7bcf5b309414d3a6f6ec",
+    "approvedCheckpoint": "672b18b5a6e373fcc16a36b1804857ab0bb2f11f",
+    "role": "candidate-release",
+    "roots": {
+      "audit": "4f229ca4-4c2e-4e5f-a715-1a4f820bd305",
+      "trial": "105ae4bd-934c-493e-a92c-08093184d5d9"
+    },
+    "siblings": {
+      "hybridclr": "44dac41db5a110623f9cac7754eb2d3969628023",
+      "hybridclr_unity": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "il2cpp_plus": "ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe"
+    },
+    "reconciliation": {
+      "kind": "LV07ExactAllocationReconciliationV1",
+      "custodyReturn": "d616ee407361c847ab9326ed74cbc8a02f66fcd1",
+      "custodySha256": "156225cac91b42ffd4031854e83b25bb0f11b2f3b4af33e70802a8b159c8d06f",
+      "observedInventorySha256": "e1ed547936e96612a96c564f6a129dbfdc668de6635b6bbc311e54e15533b039",
+      "originalInventorySha256": "9d463b9eda1102bc9ffcfa38fe80210ed92615f22914502f6fc28168dff6810a",
+      "root": "43f26493-75a3-4c2e-9133-e3ef83fde527",
+      "pinnedBytes": 378695680,
+      "observedBytes": 377798656,
+      "chargeAdjustmentBytes": 897024,
+      "allocationCause": "Unknown"
+    },
+    "source": "2ff700831ea18aa460b18d77eb6a058fcf407982",
+    "tree": "78043cf219499612457da96a25ddca7585c4a8f0",
+    "review": "0fd411078b5ff9ae2c4ce29c06e045e77be49c74"
+  },
+  "sourceBlobs": {
+    "Tools/AssemblyShadow/R03IR/lv07_accounting.py": "ada8e226491272bd185366cd07bd88e2f9dab560",
+    "Tools/AssemblyShadow/R03IR/fresh_on_capacity.py": "80ed78d22e68cbc1a3040c7d69cfce0e2a678c55",
+    "Tools/AssemblyShadow/R03IR/fresh_on_generation.py": "991e1014267e3e1a6edefd6659aec19c37d58300",
+    "Tools/AssemblyShadow/R03IR/test_lv07_accounting.py": "03de91be7b3bb1e0393f2c7264e902c79f51c75f",
+    "Tools/AssemblyShadow/Maintenance/space_policy.py": "f0d3ab36ea59e5aa0276b3d3a0f01462c854db11",
+    "Tools/AssemblyShadow/R03IR/lv07_custody.py": "d45e233ae5044cfc658fbcdc5f19a99d93614594",
+    "Tools/AssemblyShadow/R03IR/test_lv07_custody.py": "02189d4e4d7ce549265fb1c45070a801bbe77e03"
+  },
+  "verified": {
+    "sourceDirectParentAndFourFileDelta": true,
+    "sourceAndUnchangedBlobs": 7,
+    "postSourceDocsOnly": true,
+    "independentArtifactHashes": 6,
+    "archivedBasisHashes": 6,
+    "reviewMarkerMatched": true,
+    "compositionCases": 8,
+    "reportedSuccessfulChains": 1,
+    "reportedExpectedRefusals": 7,
+    "reportedAuditInventoryPairs": 10,
+    "reportedTestsPerMode": 27,
+    "allFourRemotePinsVerified": true
+  },
+  "storage": {
+    "measuredRetainedBytes": 16993296384,
+    "chargedRetainedBytes": 16994193408,
+    "freeBeforeBytes": 83686203392,
+    "freeAfterBytes": 83685609472,
+    "projectedGenerationRetainedBytes": 23453421568,
+    "projectedHeadroomBytes": 1242640384,
+    "requiredInitialFreeBytes": 79473672192,
+    "historicalFreeMarginBytes": 4211937280,
+    "ordinaryConservativeHeadroomBytes": 185675776,
+    "protectedRoots": 74,
+    "defaultCapGiB": 16,
+    "scopedGenerationGiB": 23,
+    "onPlanningGiB": 25,
+    "futureCeilingGiB": 26,
+    "cleanupCreditBytes": 0
+  },
+  "decisions": [
+    "No source changes; preserve original failed LV07 and all 74 roots; no credit, no general tolerance.",
+    "New separately reviewed LV07-R02 generation only, fixed 23 GiB after actual admission; 25/26 GiB planning only.",
+    "Preserve measured and charged totals separately, fresh exact custody report at every accounting sample; prior observed difference charged back.",
+    "Distinct bounded 1 MiB external preflight transcript, exact prior fixture-trace stdin, retained signature and fresh read-only custody; no overwrites.",
+    "558 expected regressions per mode plus four policy and fourteen observer tests; one actual generation and no Player or supervised build."
+  ],
+  "limits": [
+    "PI reverified published report and source identities; no fresh tests or real Mac lock/capacity/custody/Unity run in this increment.",
+    "The Local shell commands have not been executed on Mac; real repeated custody audit timing and installation/graph compatibility remain unverified.",
+    "Allocation cause, historical unsealed contents and continuous custody unproven; no claim of continuous 50 GiB floor."
+  ],
+  "connector": {
+    "allFourReadWriteVerified": true,
+    "priorSmokeRefsVerified": true,
+    "remainingSmokeBranch": "codex/smoke-pi-r03-20261213-e3165439e1",
+    "newSmokeBranchesCreated": false
+  },
+  "scopeActivation": "Only after locked live admission",
+  "buildAccepted": false,
+  "runtimeAcceptance": false,
+  "R03Accepted": false,
+  "H2Passed": false,
+  "ReadyForHumanReviewGate": false,
+  "D5BLocalExecution": "CLOSED_NO_LOCAL_EXECUTION",
+  "cleanupCreditBytes": 0
+}

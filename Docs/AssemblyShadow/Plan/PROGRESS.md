@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[LV07 custody reconciled](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/CUSTODY_RECONCILIATION.json) · [Accounting source review](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/INDEPENDENT_REVIEW_REQUEST.md)** · 3,017 sealed files matched, zero unbound files, signature and fixture/trace checks passed. The sole allocation difference of 897,024 bytes persists; cause unknown. PI proposes one exact observation-bound disposition with the original conservative charge. No rebaseline, credit or new generation authorization.
+**[LV07 custody reconciled](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/CUSTODY_RECONCILIATION.json) · [LV07-R02 reviewed release](../Handoff/WEB_TO_LOCAL.md)** · Independent review passed exact P10 with no material findings. The fixed 897,024-byte accounting reconciliation preserves the original charge, all 74 protected roots and zero credit. One fresh Release ON generation after exact live custody and capacity admission; 23 GiB scope only. No current fresh generation or runtime acceptance yet.
 
 **14 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · Critical independent review of P10's fixed accounting disposition. Generation is not authorized; preserve all 74 historical roots.
+**Next** · LV verifies fresh exact custody and charged capacity, runs real regressions and performs one ON installation/Editor generation after admission. No Player or supervised build in LV07-R02.
 
 ## What blocks H2
 
@@ -25,8 +25,8 @@
 
 ## Next checkpoints
 
-1. **IR** reviews the exact P10 accounting correction and returns source-only verdict.
-2. **PI** prepares a separate LV07-R02 release only after a passing review. Actual fresh generation, full ON/OFF, additional calls and RC5 remain open.
+1. **LV** returns the separately released LV07-R02 installation, generation, compiler inspection and settlement or first exact blocker.
+2. **PI** reconciles the actual graph and conservative storage charge before preparing supervised ordinary ON validation. Full ON/OFF, additional calls and RC5 remain open.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
 ## Evidence so far
