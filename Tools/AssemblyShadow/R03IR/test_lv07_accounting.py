@@ -339,12 +339,7 @@ class Driver(unittest.TestCase):
             path=audit/'preflight.json'
             path.write_text(json.dumps(value))
             args.preflight_sha256=sha256(path.read_bytes()).hexdigest()
-            with self.assertRaisesRegex(ContractError,r'^Wrong reconciled preflight projection                d.predecessor(args,pool,released,'c'*64,c.PINS)
-
-
-if __name__=='__main__':
-    unittest.main()
-):
+            with self.assertRaisesRegex(ContractError,r'^Wrong reconciled preflight projection$'):
                 d.predecessor(args,pool,released,'c'*64,c.PINS)
 
 
