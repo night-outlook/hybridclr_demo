@@ -1,0 +1,171 @@
+{
+  "kind": "R03LV07AccountingIndependentEvidenceV1",
+  "task": "R03-M07-LV07-ALLOCATION-ACCOUNTING-R01",
+  "verdict": "PassLV07AllocationAccountingSourceOnly",
+  "materialFindings": [],
+  "source": "2ff700831ea18aa460b18d77eb6a058fcf407982",
+  "tree": "78043cf219499612457da96a25ddca7585c4a8f0",
+  "incomingHead": "d4f62f5f16734067a16ac9b905ec4334855cd511",
+  "base": "d616ee407361c847ab9326ed74cbc8a02f66fcd1",
+  "baseTree": "de4f931d71d83aec4bf4287263952db3a912e35a",
+  "sourceBlobs": {
+    "Tools/AssemblyShadow/R03IR/lv07_accounting.py": "ada8e226491272bd185366cd07bd88e2f9dab560",
+    "Tools/AssemblyShadow/R03IR/fresh_on_capacity.py": "80ed78d22e68cbc1a3040c7d69cfce0e2a678c55",
+    "Tools/AssemblyShadow/R03IR/fresh_on_generation.py": "991e1014267e3e1a6edefd6659aec19c37d58300",
+    "Tools/AssemblyShadow/R03IR/test_lv07_accounting.py": "03de91be7b3bb1e0393f2c7264e902c79f51c75f",
+    "Tools/AssemblyShadow/Maintenance/space_policy.py": "f0d3ab36ea59e5aa0276b3d3a0f01462c854db11",
+    "Tools/AssemblyShadow/R03IR/lv07_custody.py": "d45e233ae5044cfc658fbcdc5f19a99d93614594",
+    "Tools/AssemblyShadow/R03IR/test_lv07_custody.py": "02189d4e4d7ce549265fb1c45070a801bbe77e03"
+  },
+  "allSevenLocalExactBlobVerified": true,
+  "siblings": {
+    "hybridclr": "44dac41db5a110623f9cac7754eb2d3969628023",
+    "hybridclr_unity": "948c0e3b4f8891481301770115e8ba4945eea6de",
+    "il2cpp_plus": "ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe"
+  },
+  "reconciliation": {
+    "kind": "LV07ExactAllocationReconciliationV1",
+    "custodyReturn": "d616ee407361c847ab9326ed74cbc8a02f66fcd1",
+    "custodySha256": "156225cac91b42ffd4031854e83b25bb0f11b2f3b4af33e70802a8b159c8d06f",
+    "observedInventorySha256": "e1ed547936e96612a96c564f6a129dbfdc668de6635b6bbc311e54e15533b039",
+    "originalInventorySha256": "9d463b9eda1102bc9ffcfa38fe80210ed92615f22914502f6fc28168dff6810a",
+    "root": "43f26493-75a3-4c2e-9133-e3ef83fde527",
+    "pinnedBytes": 378695680,
+    "observedBytes": 377798656,
+    "chargeAdjustmentBytes": 897024,
+    "allocationCause": "Unknown"
+  },
+  "historical": {
+    "verifiedSha256Records": 17,
+    "allUnchangedAtH": true,
+    "knownVectorsPassed": true,
+    "exactCustodyCopies": 11,
+    "commandRecordsInspected": 12,
+    "reportedExitZero": 11,
+    "reportedLsofExitOne": 1,
+    "originalReleaseSha256": "995b769103b22cb0ec40e2fa1a5f6c4733ca7e1e1e886809af0c4a99f5165757",
+    "priorRows": 74,
+    "matchingOriginalRows": 73,
+    "beforeAfterRowsIdentical": true,
+    "custodyResultMatches": true,
+    "counts": {
+      "uniqueSealedFiles": 3017,
+      "currentFiles": 3017,
+      "unbound": 0,
+      "stageFiles": 1253,
+      "records": 1170,
+      "actions": 289,
+      "outputs": 576,
+      "appFiles": 22,
+      "directories": 136,
+      "localCompilerInputs": 1205,
+      "externalCompilerInputsNotRead": 2466
+    },
+    "currentObservationSha256": "8a5d6950ba6d08e7767698d3fb05ff070e7d22243756ab533ee0c143d7d239ed",
+    "sealedIdentitySha256": "e9c25cca0054869adde78c6721f8bc712f984a6e6c8d807099868ee05eb1e380",
+    "directoryRosterSha256": "483ff996aa8eb06055135dd23bfd6d9b4624e460f4967bb8b78438b217578fda",
+    "originalStderrCommitmentsMatch": true,
+    "rawUnpublishedMacStreamsRead": false,
+    "originalGeneration": "Blocked"
+  },
+  "storage": {
+    "measuredRetainedBytes": 16993296384,
+    "chargedRetainedBytes": 16994193408,
+    "freeBeforeBytes": 83686203392,
+    "freeAfterBytes": 83685609472,
+    "projectedGenerationRetainedBytes": 23453421568,
+    "projectedHeadroomBytes": 1242640384,
+    "requiredInitialFreeBytes": 79473672192,
+    "historicalFreeMarginBytes": 4211937280,
+    "ordinaryConservativeHeadroomBytes": 185675776,
+    "protectedRoots": 74,
+    "defaultCapGiB": 16,
+    "scopedGenerationGiB": 23,
+    "onPlanningGiB": 25,
+    "futureCeilingGiB": 26,
+    "cleanupCreditBytes": 0
+  },
+  "environment": {
+    "os": "Linux",
+    "python": "3.13.5",
+    "git": "2.47.3",
+    "workDirectory": "/tmp/lv07-accounting-ir",
+    "directGitExit": 128,
+    "directGitError": "Could not resolve host: github.com",
+    "siblingCheckout": "Unavailable",
+    "transport": "Manual connector text transfer checked with git hash-object"
+  },
+  "tests": [
+    {
+      "module": "test_lv07_accounting",
+      "normal": {
+        "command": "python3 -B run_focused.py",
+        "passed": 15,
+        "exit": 0,
+        "sha256": "e7b83d9469db2191176158b2cd24b5f87eee76e09fb6c5d581f9821d9f081feb"
+      },
+      "optimized": {
+        "command": "python3 -B -O run_focused.py",
+        "passed": 15,
+        "exit": 0,
+        "sha256": "07a1ec4fa4e50eb23ad142f4efb8900fbdbf23638ea2bd90fce374da4cef1968"
+      },
+      "fixtureStubsBlob": "eb3e05f9007223a764016179d263499d21121efe",
+      "runnerBlob": "560d320b39a1eca4a8affabfe66b8c6860d8cd43",
+      "scope": "Exact source with published fail-closed dependency stubs; temporary Git fixtures"
+    },
+    {
+      "module": "test_lv07_custody",
+      "normal": {
+        "command": "python3 -B -m unittest -v test_lv07_custody",
+        "passed": 12,
+        "exit": 0,
+        "sha256": "2fe942f72dff0a52fd6cbc11f075092853c6d1f4f130918b7ae3e2b39070062d"
+      },
+      "optimized": {
+        "command": "python3 -B -O -m unittest -v test_lv07_custody",
+        "passed": 12,
+        "exit": 0,
+        "sha256": "c7f92daa3bb1f355c79be8cfe8229cd9daad2df9825cc206e5d5a758f8f972ac"
+      },
+      "scope": "Actual unchanged reader on temporary sealed files; no custody stub"
+    }
+  ],
+  "composition": {
+    "script": "ir_composition_probe.py",
+    "scriptSha256": "bd756597337cbc946d024e183227720916bd50bf6ee9ad5ea5d5e9ffdd2fd301",
+    "output": "ir-composition-results.json",
+    "outputSha256": "f447ded7d686161953f7d116185e5030cf1cf30fd2567cc890b3d17a205c289b",
+    "normalCommand": "python3 -B ir_composition_probe.py",
+    "optimizedCommand": "python3 -B -O ir_composition_probe.py",
+    "normalExit": 0,
+    "optimizedExit": 0,
+    "cmpExit": 0,
+    "cases": 8,
+    "success": 1,
+    "expectedRefusals": 7,
+    "successfulAuditInventoryPairs": 10,
+    "scope": "Real Context, physical_sample, GenerationScope and execute; synthetic pinned Git data, live observations, allocation and generation callbacks"
+  },
+  "notRun": [
+    "Full prior repository regression suite",
+    "Actual Mac pool and custody re-audits",
+    "Actual repeated audit timing and checkpoint integration",
+    "Actual generation, Unity, installation, compiler and Player",
+    "Actual release invocation, Local Validation or lock"
+  ],
+  "releasePublished": false,
+  "capActivated": false,
+  "localAssignment": "None",
+  "implementationEdits": false,
+  "retirementAuthorized": false,
+  "cleanupCreditBytes": 0,
+  "buildAccepted": false,
+  "runtimeAcceptance": false,
+  "R03Accepted": false,
+  "H2Passed": false,
+  "ReadyForHumanReviewGate": false,
+  "IR_R03_01": "High_Open",
+  "IR_R03_02": "High_Open",
+  "D5BLocalExecution": "CLOSED_NO_LOCAL_EXECUTION"
+}

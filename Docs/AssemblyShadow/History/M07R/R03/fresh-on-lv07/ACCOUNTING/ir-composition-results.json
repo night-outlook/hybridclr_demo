@@ -1,0 +1,77 @@
+{
+  "cases": [
+    {
+      "audits": 10,
+      "case": "success",
+      "inspections": 1,
+      "inventories": 10,
+      "launches": 1,
+      "outcome": "Completed",
+      "reason": null
+    },
+    {
+      "audits": 3,
+      "case": "predecessor-drift",
+      "inspections": 0,
+      "inventories": 3,
+      "launches": 0,
+      "outcome": "Refused",
+      "reason": "Changed LV07 preflight record"
+    },
+    {
+      "audits": 3,
+      "case": "entry-custody-drift",
+      "inspections": 0,
+      "inventories": 3,
+      "launches": 0,
+      "outcome": "Refused",
+      "reason": "Fresh custody observation differs"
+    },
+    {
+      "audits": 3,
+      "case": "other-root-drift",
+      "inspections": 0,
+      "inventories": 3,
+      "launches": 0,
+      "outcome": "Refused",
+      "reason": "Protected or unexpected LV07 pool allocation"
+    },
+    {
+      "audits": 3,
+      "case": "lower-total",
+      "inspections": 0,
+      "inventories": 3,
+      "launches": 0,
+      "outcome": "Refused",
+      "reason": "Unreconciled protected allocation"
+    },
+    {
+      "audits": 8,
+      "case": "directory-drift",
+      "inspections": 0,
+      "inventories": 8,
+      "launches": 1,
+      "outcome": "Refused",
+      "reason": "Fresh custody observation differs"
+    },
+    {
+      "audits": 8,
+      "case": "aggregate-pressure",
+      "inspections": 0,
+      "inventories": 8,
+      "launches": 1,
+      "outcome": "Refused",
+      "reason": "LV07 generation storage pressure"
+    },
+    {
+      "audits": 10,
+      "case": "settlement-drift",
+      "inspections": 1,
+      "inventories": 10,
+      "launches": 1,
+      "outcome": "Refused",
+      "reason": "Fresh custody observation differs"
+    }
+  ],
+  "scope": "SyntheticContextPhysicalSampleLifecycleOnly"
+}
