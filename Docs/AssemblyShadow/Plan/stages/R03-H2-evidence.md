@@ -772,3 +772,7 @@ The Mac [return](../../Handoff/LOCAL_VALIDATION.md) at `40d8707e283351bc87368ec6
 ## Option B · scoped capacity source review
 
 Owner approved a phased R03 ceiling of 26 GiB, first phase 17 GiB only. P7 `8acfeab4332a636cf909c20054209ea6fa48ac7c` (tree `b905773fbc3dffd84dfd44b799080e74d9d6e5dd`) implements the scoped policy and exact reviewed-release requirement; [review request](../../History/M07R/R03/capacity-lv06-b/INDEPENDENT_REVIEW_REQUEST.md) and [evidence](../../History/M07R/R03/capacity-lv06-b/PRIMARY_EVIDENCE.json). 16 new tests and four existing storage tests each passed in both Python modes in an isolated synthetic environment. No full repository or Mac rerun. No release marker, current compiler, Player or acceptance. Default cap remains 16 GiB. No historical retirement. Both High findings and H2 remain open; preserve 5+1 and D5B/P01 execution closed.
+
+## VC-IR-01 · Option B R02 correction
+
+Independent R01 returned two synthetic settlement inconsistencies. P8 `50a8b889f6892fcb680bf9e3cde610ecc59f50f5` uses the existing phase growth limits for every present named root, verifies the phase roster and requires the preceding successful scoped report before further work. Both original probe discrepancies are reproduced on R01 and refused on P8; 10 new tests passed in each Python mode with mocked dependencies. [R02 packet](../../History/M07R/R03/capacity-lv06-b/R02/INDEPENDENT_REVIEW_REQUEST.md). No fresh full suite, Mac build or Player evidence. No release marker or capacity activation; both High findings and human gates remain open.

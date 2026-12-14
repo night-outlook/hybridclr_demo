@@ -1,6 +1,6 @@
-# M07R / R03 · Option B source implemented; independent review pending · 2026-12-13
+# M07R / R03 · VC-IR-01 corrected; independent re-review pending · 2026-12-13
 
-**[LV06 reconciled](../Handoff/LOCAL_VALIDATION.md) · [Option B approved; focused capacity source review pending](../History/M07R/R03/capacity-lv06-b/INDEPENDENT_REVIEW_REQUEST.md)** · 17 GiB is implemented for the named focused release only; activation awaits independent review and a subsequent PI release. General 16 GiB policy unchanged. 26 GiB is a future R03 planning ceiling. No current compiler or Player run.
+**[LV06 reconciled](../Handoff/LOCAL_VALIDATION.md) · [VC-IR-01 corrected; independent re-review pending](../History/M07R/R03/capacity-lv06-b/R02/INDEPENDENT_REVIEW_REQUEST.md)** · R01 returned inconsistent individual settlement bounds. PI corrected the scoped checks and successful predecessor-result chain; both old probe discrepancies now refuse. The 16 GiB default remains operative; 17 GiB pending reviewed release, 26 GiB future ceiling. No current compiler or Player run.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 

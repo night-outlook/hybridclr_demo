@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[LV06 reconciled](../Handoff/LOCAL_VALIDATION.md) · [Option B approved; focused capacity source review pending](../History/M07R/R03/capacity-lv06-b/INDEPENDENT_REVIEW_REQUEST.md)** · 17 GiB is implemented for the named focused release only; activation awaits independent review and a subsequent PI release. General 16 GiB policy unchanged. 26 GiB is a future R03 planning ceiling. No current compiler or Player run.
+**[LV06 reconciled](../Handoff/LOCAL_VALIDATION.md) · [VC-IR-01 corrected; independent re-review pending](../History/M07R/R03/capacity-lv06-b/R02/INDEPENDENT_REVIEW_REQUEST.md)** · R01 returned inconsistent individual settlement bounds. PI corrected the scoped checks and successful predecessor-result chain; both old probe discrepancies now refuse. The 16 GiB default remains operative; 17 GiB pending reviewed release, 26 GiB future ceiling. No current compiler or Player run.
 
 **13 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · Independent Review of the scoped capacity source. PI consumes the verdict, then prepares a source-bound Local continuation only if admitted. No active Local assignment.
+**Next** · Focused independent re-review of VC-IR-01. PI prepares the exact successor release only after a pass. No active Local assignment.
 
 ## What blocks H2
 
@@ -25,7 +25,7 @@
 
 ## Next checkpoints
 
-1. **IR** reviews option B's scoped source and preserves all prior evidence. No repeated LV06 read-only cycle.
+1. **IR** reviews VC-IR-01 correction and predecessor results. No repeated LV06 historical read-only cycle.
 2. **PI** consumes the independent source verdict and publishes an exact LV06 successor release only if accepted. Fresh installation, ordinary ON/OFF, additional managed calls and RC5 remain open.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 

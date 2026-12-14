@@ -1,3 +1,11 @@
+# R03 · VC-IR-01 corrected · Independent re-review R02
+
+**R03-M07-VARIANT-CAPACITY-R02** · Review scoped phase settlement limits and predecessor-result continuity. [R01 independent return](../History/M07R/R03/capacity-lv06-b/INDEPENDENT_REVIEW.md) · [R02 review request](../History/M07R/R03/capacity-lv06-b/R02/INDEPENDENT_REVIEW_REQUEST.md) · [primary evidence](../History/M07R/R03/capacity-lv06-b/R02/PRIMARY_EVIDENCE.json). Corrected P8 `50a8b889f6892fcb680bf9e3cde610ecc59f50f5`, tree `aea1b350757d2dc1368e3c726c37ab1c141b5336`; this publication is documentation-only. The original IR probes reproduce both R01 discrepancies; R02 has zero mismatches. 10 new synthetic tests passed in both Python modes with explicitly limited dependency fixtures.
+
+Return PassFocusedVariantCapacitySourceOnly or ReturnRequired. Do not publish RELEASE.json. No Local assignment. Default cap 16 GiB remains operative, 17 GiB pending reviewed release, 26 GiB future ceiling only. No historical removal or cleanup credit; preserve both High findings, H2, 5+1, M08A closed, X02 deferred, and D5B/P01 execution closed. Earlier assignments below are historical.
+
+---
+
 # R03 · Option B capacity implementation · Independent Review · 13 December 2026
 
 **R03-M07-VARIANT-CAPACITY-R01** · Independently review the first scoped 17 GiB capacity implementation and exact-source evidence. Read [README](../README.md), [review request](../History/M07R/R03/capacity-lv06-b/INDEPENDENT_REVIEW_REQUEST.md), [primary evidence](../History/M07R/R03/capacity-lv06-b/PRIMARY_EVIDENCE.json), and [storage policy](../Plan/STORAGE_POLICY.md). Review P7 `8acfeab4332a636cf909c20054209ea6fa48ac7c`, tree `b905773fbc3dffd84dfd44b799080e74d9d6e5dd`; this publication changes documentation only. Three sibling pins are unchanged. Return PassFocusedVariantCapacitySourceOnly or ReturnRequired. Do not publish a release or run Local validation.

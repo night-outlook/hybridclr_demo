@@ -1,0 +1,116 @@
+{
+  "kind": "R03VariantCapacityCorrectionEvidenceV1",
+  "task": "R03-M07-VARIANT-CAPACITY-R02",
+  "finding": "VC-IR-01",
+  "disposition": "CorrectedInSourcePendingIndependentReview",
+  "incomingReturn": "265dc3bc42764b5f6f4108515a5a4b8363820c14",
+  "incomingTree": "e77ccbed0053bea37beae0c412b9ff1bb7d9c401",
+  "reviewedR01": "8acfeab4332a636cf909c20054209ea6fa48ac7c",
+  "source": "50a8b889f6892fcb680bf9e3cde610ecc59f50f5",
+  "tree": "aea1b350757d2dc1368e3c726c37ab1c141b5336",
+  "siblingPins": {
+    "hybridclr": "44dac41db5a110623f9cac7754eb2d3969628023",
+    "hybridclr_unity": "948c0e3b4f8891481301770115e8ba4945eea6de",
+    "il2cpp_plus": "ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe"
+  },
+  "sourceBlobs": {
+    "Tools/AssemblyShadow/Maintenance/space_policy.py": "f0d3ab36ea59e5aa0276b3d3a0f01462c854db11",
+    "Tools/AssemblyShadow/R03IR/modifier_space.py": "82fbe64c52498f78028bac31416eaaa6888c5782",
+    "Tools/AssemblyShadow/R03IR/generic_space.py": "12ac539ecde9ca17c6f2e5eb0b53efe0c81860b8",
+    "Tools/AssemblyShadow/R03IR/variant_capacity.py": "b271d1e90b1954cf9ae0578efb917564a7e0eaae",
+    "Tools/AssemblyShadow/R03IR/modifier_binding.py": "7574b6f55309cda2982dcac54aed3bfd8b57a4e5",
+    "Tools/AssemblyShadow/R03IR/variant_native.py": "2e5bf45010187066498d8a87b34484f6e7650209",
+    "Tools/AssemblyShadow/R03IR/variant_validation.py": "fd40cec7ac0e64a842a530f86af28aeb40926a6e",
+    "Tools/AssemblyShadow/R03IR/test_variant_capacity.py": "e7846f99f286af3df84c054575199439588e9ed1",
+    "Tools/AssemblyShadow/R03IR/test_variant_settlement.py": "41f4a25d068b0071e40e597e553018eab7dc6d14"
+  },
+  "changedBlobs": {
+    "Tools/AssemblyShadow/R03IR/variant_capacity.py": "b271d1e90b1954cf9ae0578efb917564a7e0eaae",
+    "Tools/AssemblyShadow/R03IR/variant_validation.py": "fd40cec7ac0e64a842a530f86af28aeb40926a6e",
+    "Tools/AssemblyShadow/R03IR/test_variant_settlement.py": "41f4a25d068b0071e40e597e553018eab7dc6d14"
+  },
+  "tests": {
+    "normal": {
+      "command": "python3 -B -m unittest -v test_variant_settlement",
+      "count": 10,
+      "exit": 0,
+      "combinedStreamSha256": "0718879fff4e7cb5b5497fbcba99393e7bb1326e927b4a0ca176bb794f3236a9"
+    },
+    "optimized": {
+      "command": "python3 -B -O -m unittest test_variant_settlement",
+      "count": 10,
+      "exit": 0,
+      "combinedStreamSha256": "6ebfdfd4b3c00fc8d529c9d9843a65a06a2c956847a10a8789c0a9c804012d92"
+    },
+    "environment": "Linux Python 3.13.5; exact copies of corrected modules, new test, original policy/monitor modules and original IR probe scripts. Temporary fixtures only; no direct Git access.",
+    "standIns": [
+      "release_trial.POOL",
+      "variant_native module (dependency stand-in; native load mocked)",
+      "release_player and variant_replay (no real execution)",
+      "build_capture.file/read/require/sha",
+      "retained_handles.exact"
+    ],
+    "notRun": [
+      "full repository suite",
+      "test_variant_capacity/test_generic_space/test_modifier_space/test_variant_native/test_variant_space and Maintenance/test_space_policy in this increment",
+      "real modifier_binding integration",
+      "actual Mac pool, native build, Player"
+    ]
+  },
+  "probeReplay": [
+    {
+      "script": "independent_probe.py",
+      "scriptSha256": "e3d9cb880c559edf9541ad71edb634a25261b918926e0d56a2ce7b5b6aae1088",
+      "oldSha256": "55f912ffce2182ecefaf4a3ef02b85777f12085c900d98df977755b99b25efcb",
+      "correctedSha256": "8ed78a577ecdbace9a912c2a740c714e5e60fe74755f4e73d483fb1b5b6ec7fd",
+      "oldMismatches": 2,
+      "correctedMismatches": 0,
+      "boundaryCases": 9,
+      "plannerAgreementCases": 18,
+      "normalOptimizedIdentical": true
+    },
+    {
+      "script": "settlement_monitor_probe.py",
+      "scriptSha256": "a104b532b138265b4747ff14c088ef035f9c39d2c22241879265d531c15f69e4",
+      "oldSha256": "92bd3d1f3ea08195be2f0c448f7e51c684fef4855b3ac1b4922af5ee831efd45",
+      "correctedSha256": "52605d80938cd66adfd4418e3e0d3102ff77f51395f2595ab1bdd1b9a95bf033",
+      "corrected": [
+        {
+          "phase": "build",
+          "limitBytes": 671088640,
+          "observedBytes": 671089664,
+          "liveClose": "Refused",
+          "boundary": "Refused"
+        },
+        {
+          "phase": "player",
+          "limitBytes": 536870912,
+          "observedBytes": 536871936,
+          "liveClose": "Refused",
+          "boundary": "Refused"
+        }
+      ],
+      "normalOptimizedIdentical": true
+    }
+  ],
+  "connector": {
+    "readWritePermissionsVerified": true,
+    "previousSmokeBranchesVerified": true,
+    "remainingSmokeBranch": "codex/smoke-pi-r03-20261213-e3165439e1",
+    "directGit": "DNS resolution failed"
+  },
+  "defaultCapGiB": 16,
+  "focusedCapGiB": 17,
+  "futureCeilingGiB": 26,
+  "cleanupCreditBytes": 0,
+  "retirementAuthorized": false,
+  "releasePublished": false,
+  "independentReview": "Pending",
+  "localAssignment": "None",
+  "buildAccepted": false,
+  "runtimeAcceptance": false,
+  "R03Accepted": false,
+  "H2Passed": false,
+  "ReadyForHumanReviewGate": false,
+  "D5BLocalExecution": "CLOSED_NO_LOCAL_EXECUTION"
+}
