@@ -47,3 +47,25 @@ class LV08(TestCase):
         self.assertIsNone(getattr(a.Installed,'candidate',None))
         with self.assertRaises(ContractError):
             a.build.native(a.CONTROL,None,[],a.ROLE,{},installed=object())
+
+    def test_peak(self):
+        a.volume(74*a.G,68*a.G,0,0)
+        for free,reserve in [(67*a.G,256),(68*a.G,1),(50*a.G,256)]:
+            with self.assertRaises(ContractError):
+                a.volume(74*a.G,free,reserve,0)
+
+    def test_latch(self):
+        self.assertFalse(a.latch(False,False))
+        self.assertTrue(a.latch(False,True))
+        with self.assertRaises(ContractError):
+            a.latch(True,False)
+
+    def test_foreign_workspace(self):
+        with self.assertRaises(ContractError):
+            a.workspace(dict(workspaceRoot='/other',repositories=a.PINS),'a'*40)
+
+    def test_failed_regression(self):
+        for failed in ([],['normal']):
+            with self.assertRaises(ContractError):
+                a.regression(dict(taskId='x',failed=failed,hostCoverage='host',
+                    logs=str(a.prev.COORD/'RESULTS/x.logs'),suites=[]))

@@ -3,6 +3,8 @@ from copy import deepcopy
 from dataclasses import dataclass, asdict
 from pathlib import Path
 import json
+import os
+import tempfile
 import sys
 
 import generic_methods
@@ -151,16 +153,14 @@ def authorize(task,head):
                 row['taskId']==digest['id'] and row['status']=='COMPLETED' and
                 row['actualSHA']==dict(PINS,hybridclr_demo=source),'Wrong review or regression')
         if key=='review':
+            require(row['source']==source and row['tree']==git('rev-parse',source+'^{tree}'),'Wrong review target')
             require(row['verdict']=='PassLV08SourceOnly' and row['materialFindings']==[],'Unresolved review')
+        else:
+            regression(row)
     queue=read(prev.COORD/'QUEUE'/(task+'.json'))
     require(queue['lv08ReleaseSha256']==prev.sha256(raw).hexdigest() and
             queue['workspace']==read(prev.COORD/'WORKSPACE.json'),'Wrong task release')
-    for name,repo in queue['workspace']['repositories'].items():
-        path=Path(repo['path'])
-        require(not prev.git(path,'status','--porcelain') and
-                prev.git(path,'rev-parse','HEAD').decode().strip()==repo['sha']==
-                dict(PINS,hybridclr_demo=head)[name],'Workspace drift')
-    require(set(queue['workspace']['repositories'])==set(PINS),'Incomplete runner quartet')
+    workspace(queue['workspace'],head)
 
 
 class Guard(prev.Context):
@@ -174,9 +174,15 @@ class Guard(prev.Context):
         self.predecessor_sha=PREFLIGHT
         self.rows=pinned('settlement-raw.stdout',RAW)['rootAllocatedBytes']
         self.samples=[]
+        self.seen=False
+        self.logs=prev.COORD/'RESULTS'/(task+'.logs')
+        self.temp=Path(tempfile.gettempdir()).resolve()
+        for folder in (self.logs,self.temp,MAIN):
+            self.directory(folder)
 
     def measure(self,present,reserve=0,full=False):
         self.check_lease()
+        self.seen=latch(self.seen,present)
         if present:
             self.directory(CONTROL)
         else:
@@ -190,7 +196,14 @@ class Guard(prev.Context):
             for name in self.rows:
                 self.directory(prev.POOL/name)
         raw=prev.space.sample('native-m',inventory=True)
-        self.samples.append(budget(raw,self.rows,present,reserve))
+        for folder in (self.logs,self.temp,MAIN):
+            self.directory(folder)
+        logs=prev.space.allocated(self.logs)
+        free=raw['freeBytes']
+        start=self.samples[0]['free'] if self.samples else free
+        volume(start,free,reserve,logs)
+        self.samples.append(dict(budget(raw,self.rows,present,reserve),logs=logs,
+                                 device=self.device,temp=str(self.temp)))
         if full:
             self.check(('audit','trial'))
         self.check_lease()
@@ -206,17 +219,19 @@ def main():
     global _guard
     require(sys.platform=='darwin' and len(sys.argv)==3,'Expected task and runner head')
     _guard=Guard(*sys.argv[1:])
+    built=False
     try:
         _guard.measure(False,1024,True)
         generation=load()
         require(generation.binding.fingerprint()==BINDING,'Changed binding')
         build.build(CONTROL,TRIAL,DIGEST,ROLE,binding=generation.binding)
+        built=True
         _guard.measure(True,0,True)
         audit=validation.audit(CONTROL,sha(file(CONTROL/'supervised.json')),generation)
         require(load().binding.fingerprint()==BINDING,'Generation changed')
     finally:
         try:
-            _guard.measure(prev.os.path.lexists(CONTROL),0,True)
+            _guard.measure(built or _guard.seen or os.path.lexists(CONTROL),0,True)
         finally:
             print(json.dumps(dict(samples=_guard.samples,lease=_guard.lease)),file=sys.stderr)
             _guard=None
@@ -224,3 +239,63 @@ def main():
 
 
 _guard=None
+
+
+MAIN = Path('/Users/ah/GitHub/hybridclr/assembly_shadow_h1r')
+SUITES = {
+    'focused':(15,'8c9acd548294a1599696fc800c209beaf9b06b9e1f280e3b16e413294ce96cff'),
+    'focused_optimized':(15,'da23c9564d28076acf07e221b76810d182d04fa7164c7f1adcb04492b9ca6f30'),
+    'normal':(576,'1b921cbf81660b4025d594a641ac27201d113cefe062a5fe1a4bf95135997bd9'),
+    'optimized':(576,'ba8cf2ff59a5de5ac1f4da6108c2ae118f36aa2bbd27d08e8e7ba8afa79a96aa'),
+    'policy':(4,'68acdbcda882f7c720d96b2dd8332da372f4e301f5294a90c4c09f03fdef6064'),
+    'observer':(14,'43f1f50549d910b816e366b3446fc4b738cb0efd933f23912d796a29bfacaf52')
+}
+
+
+def regression(row):
+    folder=prev.COORD/'RESULTS'/(row['taskId']+'.logs')
+    require(row['failed']==[] and row['hostCoverage'] and row['logs']==str(folder) and
+            [s['name'] for s in row['suites']]==list(SUITES),'Incomplete regression')
+    for s in row['suites']:
+        name=s['name']
+        count,expected=SUITES[name]
+        def get(suffix,digest):
+            data=prev.checked_bytes(folder/(name+suffix),prev.POOL.stat().st_dev,2*M)
+            require(prev.sha256(data).hexdigest()==digest,'Wrong command receipt')
+            return data
+        cmd=prev.c.loads(get('.json',s['receiptSha256']))
+        require(cmd['name']==name and cmd['passed'] is True and cmd['noSkips'] is True and
+                cmd['error'] is None and cmd['exitCode']==s['exit']==0 and
+                cmd['expectedCount']==s['count']==count and cmd['observedSummaries']==[str(count)] and
+                cmd['sha256']==s['outputSha256'] and
+                build.fingerprint([cmd[k] for k in ('argv','cwd','pythonPath','pythonDontWriteBytecode')])==expected,
+                'Wrong regression command')
+        get('.stdout',cmd['sha256'][name+'.stdout'])
+        err=get('.stderr',cmd['sha256'][name+'.stderr']).decode()
+        require(prev.re.findall(r'^Ran (\d+) tests in .*s$',err,prev.re.M)==[str(count)]
+                and err.rstrip().endswith('\nOK'),'Skipped or failed regression')
+
+
+def workspace(data,head):
+    require(data['workspaceRoot']==str(MAIN) and prev.DEMO==MAIN/'hybridclr_demo' and
+            Path(__file__).resolve()==prev.DEMO/'Tools/AssemblyShadow/R03IR/lv08.py' and
+            set(data['repositories'])==set(PINS),'Wrong workspace')
+    branch='codex/assembly-shadow-mainline'
+    for name,repo in data['repositories'].items():
+        path=MAIN/name
+        require(path.resolve(strict=True)==path and repo['path']==str(path) and
+                prev.git(path,'rev-parse','--show-toplevel').decode().strip()==str(path) and
+                repo['branch']==branch==prev.git(path,'branch','--show-current').decode().strip() and
+                not prev.git(path,'status','--porcelain') and
+                prev.git(path,'rev-parse','HEAD').decode().strip()==repo['sha']==
+                dict(PINS,hybridclr_demo=head)[name],'Workspace drift')
+
+
+def volume(start,free,reserve,logs):
+    require(0<=logs<=8*M and free>=50*G+reserve*M and
+            start-free+reserve*M<=6*G+logs,'LV08 peak or floor exceeded')
+
+
+def latch(seen,present):
+    require(not seen or present,'LV08 control disappeared')
+    return seen or present
