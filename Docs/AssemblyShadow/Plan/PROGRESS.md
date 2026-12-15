@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · [IR reconciled the 59 launches and checked graph evidence](stages/R03-reuse.md). IR closed the documentation gap for 72 untimed observations. Current execution evidence is still required. Current resource builds still need compiler-to-process evidence. LV13 remains paused with the previous workspace lock preserved.
+**Next** · [IR reconciled the 59 launches and checked graph evidence](stages/R03-reuse.md). IR closed the documentation gap for 72 untimed observations. Current execution evidence is still required. Current resource builds still need compiler-to-process evidence. [PI archived the stale lock and verified the ten-file backup](stages/R03-resource-capacity.md). The workspace is unlocked. LV13 remains paused.
 
 ## What blocks H2
 
@@ -26,7 +26,7 @@
 ## Next checkpoints
 
 1. **PI** retains M06 statics, delegates and exceptions as separate correctness requirements across all four R00 profiles.
-2. **PI and LV** need traceable resource builds and remaining runtime checks. No execution is scheduled while the prior lock and storage limits remain.
+2. **PI and LV** need traceable resource builds and remaining runtime checks. The 16 GiB cap blocks ordinary builds. A resource-only allowance requires a reviewed implementation, free space and a separate release.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
 ## Evidence so far

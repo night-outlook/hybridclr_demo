@@ -2,7 +2,7 @@
 
 **[LV12R · IR reconciled three OFF observations](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV12R_RESULT.md)** · The baseline and two ordinary metadata loads completed. LV12 remains a separate failed attempt. Keep 86 roots and four holds. Ordinary large writes remain blocked.
 
-See the [case-by-case evidence review](stages/R03-reuse.md) for the 59 archived launches, Mac graph replay and separate M06 requirements across 12 R00 runs. IR receipt `a78ffeff-b7f3-4f0b-8353-65278b755c10` closed IR-R03-REUSE-01 at documentation scope on `dff1cdab6`. The four profiles still need replacement execution evidence. Both resource packages still need action-time provenance. LV13 is paused with the previous workspace lock preserved. Both High findings remain open and H2 is pending.
+See the [case-by-case evidence review](stages/R03-reuse.md) for the 59 archived launches, Mac graph replay and separate M06 requirements across 12 R00 runs. IR receipt `a78ffeff-b7f3-4f0b-8353-65278b755c10` closed IR-R03-REUSE-01 at documentation scope on `dff1cdab6`. The four profiles still need replacement execution evidence. Both resource packages still need action-time provenance. [Administrative recovery](stages/R03-resource-capacity.md) is complete. The old lock is archived and the recovery lock is released. LV13 stays paused. The 86 retained roots and four holds leave no ordinary capacity. Both High findings remain open and H2 is pending.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 
