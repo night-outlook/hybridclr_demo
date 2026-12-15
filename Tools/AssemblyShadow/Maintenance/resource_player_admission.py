@@ -288,7 +288,13 @@ def attach(state,image,path,records,size,shadow=None,readonly=False):
 
 def attach_all(state):
     attach(state,IMAGE,OUTER,devices,SIZE)
-    require(shutil.disk_usage(OUTER).free>=512*MIB,'runtime workspace')
+    # 20 MiB per case including inputs, receipts, logs and scratch, 36 MiB
+    # shared descriptors and metadata. The 128 MiB launch reserve includes
+    # the 64 MiB live stop floor. The image bounds actual aggregate writes.
+    usage=shutil.disk_usage(OUTER)
+    required=(len(cases.remaining())*20+36+128)*MIB
+    require(required<=usage.free<=usage.total<=SIZE,'runtime workspace')
+    state.log('workspace',total=usage.total,free=usage.free,required=required)
     for image,path,records,size,shadow in SOURCES:
         attach(state,image,path,records,size,shadow,readonly=True)
     verify_stack(state)

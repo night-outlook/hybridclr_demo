@@ -29,6 +29,24 @@ class NativeTests(unittest.TestCase):
         self.assertRaises(ValueError,n.live_floor,n.SIZE+8*n.MIB+1)
         self.assertLessEqual(n.RAW+n.signed.cold.HELD+n.LIMIT,38*n.GIB)
 
+    def test_formatted_volume(self):
+        floor=384*n.MIB
+        state=n.SimpleNamespace(log=lambda *args,**kwargs:None)
+        for total,free,ok in [(480*n.MIB,450*n.MIB,True),(480*n.MIB,floor,True),
+                              (480*n.MIB,floor-1,False),(floor-1,floor,False),
+                              (n.SIZE+1,floor,False)]:
+            volume=n.SimpleNamespace(total=total,free=free)
+            with patch.object(n,'attach') as mount, patch.object(n,'verify_stack') as verify, \
+                 patch.object(n.shutil,'disk_usage',return_value=volume):
+                if ok:
+                    n.attach_all(state)
+                    self.assertEqual(mount.call_count,1+len(n.SOURCES))
+                    verify.assert_called_once_with(state)
+                else:
+                    self.assertRaisesRegex(ValueError,'runtime workspace',n.attach_all,state)
+                    mount.assert_called_once_with(state,n.IMAGE,n.OUTER,n.devices,n.SIZE)
+                    verify.assert_not_called()
+
     def test_redirect(self):
         layer=n.SimpleNamespace(records=lambda:[{'shadow-path':'/wrong'}],shadow=n.source.SHADOW)
         self.assertRaisesRegex(ValueError,'overlay binding',n.inspect_layer,layer)
