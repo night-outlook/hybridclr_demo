@@ -245,16 +245,28 @@ MAIN = Path('/Users/ah/GitHub/hybridclr/assembly_shadow_h1r')
 SUITES = {
     'focused':(15,'8c9acd548294a1599696fc800c209beaf9b06b9e1f280e3b16e413294ce96cff'),
     'focused_optimized':(15,'da23c9564d28076acf07e221b76810d182d04fa7164c7f1adcb04492b9ca6f30'),
-    'normal':(576,'1b921cbf81660b4025d594a641ac27201d113cefe062a5fe1a4bf95135997bd9'),
-    'optimized':(576,'ba8cf2ff59a5de5ac1f4da6108c2ae118f36aa2bbd27d08e8e7ba8afa79a96aa'),
+    'normal':(577,'1b921cbf81660b4025d594a641ac27201d113cefe062a5fe1a4bf95135997bd9'),
+    'optimized':(577,'ba8cf2ff59a5de5ac1f4da6108c2ae118f36aa2bbd27d08e8e7ba8afa79a96aa'),
     'policy':(4,'68acdbcda882f7c720d96b2dd8332da372f4e301f5294a90c4c09f03fdef6064'),
     'observer':(14,'43f1f50549d910b816e366b3446fc4b738cb0efd933f23912d796a29bfacaf52')
 }
 
 
+HOST = dict(system='Darwin',machine='arm64',checkoutImports=True,hostFixtures=True,
+            observerRealFiles=True,observerMocks=True,focusedStandins=True)
+NOT_RUN = ['Live custody inventory','Generation or admission','Unity Editor, application build, Player',
+           'Scope activation or release','Private, D5B/P01, remote writes or retries']
+
+
+def host_evidence(row):
+    exact(row.get('hostCoverage'),HOST,'Wrong regression host or coverage')
+    exact(row.get('notRun'),NOT_RUN,'Contradictory regression scope')
+
+
 def regression(row):
+    host_evidence(row)
     folder=prev.COORD/'RESULTS'/(row['taskId']+'.logs')
-    require(row['failed']==[] and row['hostCoverage'] and row['logs']==str(folder) and
+    require(row['failed']==[] and row['logs']==str(folder) and
             [s['name'] for s in row['suites']]==list(SUITES),'Incomplete regression')
     for s in row['suites']:
         name=s['name']
@@ -264,6 +276,7 @@ def regression(row):
             require(prev.sha256(data).hexdigest()==digest,'Wrong command receipt')
             return data
         cmd=prev.c.loads(get('.json',s['receiptSha256']))
+        host_evidence(dict(hostCoverage=cmd.get('hostCoverage'),notRun=row['notRun']))
         require(cmd['name']==name and cmd['passed'] is True and cmd['noSkips'] is True and
                 cmd['error'] is None and cmd['exitCode']==s['exit']==0 and
                 cmd['expectedCount']==s['count']==count and cmd['observedSummaries']==[str(count)] and

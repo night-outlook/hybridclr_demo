@@ -69,3 +69,13 @@ class LV08(TestCase):
             with self.assertRaises(ContractError):
                 a.regression(dict(taskId='x',failed=failed,hostCoverage='host',
                     logs=str(a.prev.COORD/'RESULTS/x.logs'),suites=[]))
+
+    def test_mac_receipt(self):
+        valid = dict(hostCoverage=a.HOST,notRun=a.NOT_RUN)
+        a.host_evidence(valid)
+        for bad in (None, 'Linux only', dict(a.HOST,system='Linux'),dict(a.HOST,machine='x86_64'),
+                    dict(a.HOST,hostFixtures=1),dict(a.HOST,checkoutImports=False)):
+            with self.assertRaises(ContractError):
+                a.host_evidence(dict(valid,hostCoverage=bad))
+        with self.assertRaises(ContractError):
+            a.host_evidence(dict(valid,notRun=['Mac regression']))
