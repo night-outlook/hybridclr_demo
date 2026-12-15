@@ -52,10 +52,10 @@ class Successor(TestCase):
 
     def test_preflight(self):
         row = s.reconcile(sample(),PRIOR,())
-        valid = s.preflight('release','workspace',{},row,deepcopy(row))
+        valid = s.preflight('release','workspace',{},row,deepcopy(row),{'task':'a'})
         def check(doc):
             data = json.dumps(doc).encode()
-            s.predecessor(data,sha256(data).hexdigest(),'release','workspace',{})
+            s.predecessor(data,sha256(data).hexdigest(),'release','workspace',{}, {'task':'a'})
         check(valid)
         for key, value in [('phase','generate'),('kind','R03FreshOnGenerationV1'),('projection',{}),
                            ('workspaceSha256','other'),('phaseCompleted',1),('binding',s.old.fixed_release())]:
@@ -69,7 +69,7 @@ class Successor(TestCase):
                 with self.subTest(name=name,key=key), self.assertRaises(ValueError):
                     check(bad)
         with self.assertRaises(ValueError):
-            s.predecessor(b'{}','0'*64,'release','workspace',{})
+            s.predecessor(b'{}','0'*64,'release','workspace',{}, {'task':'a'})
 
     def test_file_identity(self):
         item = self.pool/'receipt'
@@ -137,3 +137,90 @@ class Successor(TestCase):
             marker['materialFindings']=['open']
             with self.assertRaises(ValueError):
                 s.release(head)
+
+    def test_execution_lease(self):
+        import os
+        from types import SimpleNamespace
+        from contextlib import ExitStack
+        coord = self.pool.parent/self.pool.name/'coord'
+        owner = coord/'LOCKS/workspace/owner.json'
+        app = coord/'WORKSPACE.json'
+        active = coord/'STATE.json'
+        task, other = ('10000000-0000-0000-0000-00000000000'+n for n in '12')
+        def put(path,value):
+            path.parent.mkdir(parents=True,exist_ok=True)
+            path.write_text(json.dumps(value))
+        def claim(key,nonce):
+            info = dict(role='LOCAL_VALIDATION',sessionIdentifier='session',taskId=key)
+            put(owner,dict(info,nonce=nonce))
+            put(coord/'LOCKS'/key/'status.json',dict(info,status='RUNNING'))
+            put(coord/'QUEUE'/(key+'.json'),{'taskId':key,'from':'PRIMARY_IMPLEMENTATION',
+                'to':'LOCAL_VALIDATION','lv07ReleaseSha256':'release'})
+            put(active,dict(activeTasks=dict(LOCAL_VALIDATION=key)))
+        put(app,{})
+        args = SimpleNamespace(phase='preflight',task=task,workspace=app,demo='head',preflight_sha256=None)
+        ext = coord/'external'
+        def init(ctx,head,key):
+            ctx.task,ctx.device,ctx.release_sha=key,self.device,'release'
+            ctx.ids,ctx.prior={},PRIOR
+            ctx.lease=s.current_lease(key,self.device,'release')
+        drift = False
+        def measure(ctx,present):
+            ctx.check_lease()
+            if drift:
+                put(active,dict(activeTasks=dict(LOCAL_VALIDATION=other)))
+            ctx.check_lease()
+            return s.reconcile(sample(**{n:M for n in present}),PRIOR,present)
+        def trial(workspace,root,role,*,focused,modifier,fresh_on):
+            fresh_on.admit(root)
+            root.mkdir()
+            fresh_on.staged(root)
+            for _ in range(4):
+                fresh_on.checkpoint(root)
+        with ExitStack() as stack:
+            def mock(obj,key,value):
+                return stack.enter_context(patch.object(obj,key,value))
+            stack.enter_context(patch.dict(os.environ,CODEX_THREAD_ID='session'))
+            for obj in (s,s.space,s.generation.release_trial):
+                mock(obj,'POOL',self.pool)
+            mock(s,'COORD',coord)
+            mock(s,'EXT',ext)
+            mock(s.Context,'__init__',init)
+            mock(s.Context,'sample',measure)
+            mock(s,'release',lambda head:'release')
+            mock(s.generation,'workspace',lambda args,root:{})
+            mock(s.generation,'inspect',lambda *a:{})
+            calls=stack.enter_context(patch.object(s.generation.release_trial,'trial',side_effect=trial))
+            def prepare():
+                args.phase,args.task,args.preflight_sha256='preflight',task,None
+                data=json.dumps(s.execute(args)).encode()
+                ext.mkdir(exist_ok=True)
+                (ext/'preflight.json').write_bytes(data)
+                args.phase,args.preflight_sha256='generate',sha256(data).hexdigest()
+            claim(task,'a'*32)
+            prepare()
+            claim(other,'b'*32)
+            args.task=other
+            with self.assertRaises(ValueError):
+                s.execute(args)
+            args.task=task
+            claim(task,'c'*32)
+            with self.assertRaises(ValueError):
+                s.execute(args)
+            prepare()
+            owner.rename(coord/'old-owner')
+            owner.write_bytes((coord/'old-owner').read_bytes())
+            with self.assertRaises(ValueError):
+                s.execute(args)
+            prepare()
+            drift=True
+            with self.assertRaises(ValueError):
+                s.execute(args)
+            calls.assert_not_called()
+            drift=False
+            claim(task,'d'*32)
+            prepare()
+            result=s.execute(args)
+            self.assertEqual(result['lease']['taskId'],task)
+            self.assertEqual(len(result['storage']['samples']),7)
+            calls.assert_called_once()

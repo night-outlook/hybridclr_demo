@@ -157,19 +157,41 @@ def projection(row):
     return dict(plan,scope=SCOPE,externalReserve=c.M)
 
 
-def preflight(release_sha, workspace_sha, repos, before, after):
+def preflight(release_sha, workspace_sha, repos, before, after, lease):
     projection(after)
-    return dict(kind='LV07R03PreflightV1', phase='preflight', phaseCompleted=True,
+    return dict(kind='LV07R03PreflightV1',lease=lease, phase='preflight', phaseCompleted=True,
                 binding=binding(), releaseSha256=release_sha, workspaceSha256=workspace_sha,
                 repositories=repos, capacityBefore=before, capacityAfter=after,
                 projection=projection(before), buildAccepted=False, runtimeAcceptance=False)
 
 
-def predecessor(data, expected, release_sha, workspace_sha, repos):
+def predecessor(data, expected, release_sha, workspace_sha, repos, lease):
     require(sha256(data).hexdigest()==expected, 'Predecessor hash mismatch')
     row = c.loads(data)
-    exact(row,preflight(release_sha,workspace_sha,repos,row['capacityBefore'],row['capacityAfter']),
+    exact(row,preflight(release_sha,workspace_sha,repos,row['capacityBefore'],row['capacityAfter'],lease),
           'Wrong LV07-R03 predecessor')
+
+
+def current_lease(task, device, release_sha):
+    require(re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}',task), 'Wrong task ID')
+    lock = COORD/'LOCKS/workspace'
+    directory = identity(lock,device,True)
+    path = lock/'owner.json'
+    meta = metadata(path.lstat())
+    raw = checked_bytes(path,device,8192,meta)
+    owner = c.loads(raw)
+    status = c.loads(checked_bytes(COORD/'LOCKS'/task/'status.json',device,8192))
+    state = c.loads(checked_bytes(COORD/'STATE.json',device,c.M))
+    queue = checked_bytes(COORD/'QUEUE'/(task+'.json'),device,c.M)
+    assignment = c.loads(queue)
+    require(re.fullmatch('[0-9a-f]{32}',owner['nonce']) and owner['taskId']==status['taskId']==assignment['taskId']==task and
+            owner['role']==status['role']==assignment['to']=='LOCAL_VALIDATION' and
+            owner['sessionIdentifier']==status['sessionIdentifier']==os.environ.get('CODEX_THREAD_ID') and
+            status['status']=='RUNNING' and state['activeTasks'].get('LOCAL_VALIDATION')==task and
+            assignment['lv07ReleaseSha256']==release_sha and assignment['from']=='PRIMARY_IMPLEMENTATION',
+            'Wrong active LV assignment')
+    return dict(taskId=task,nonce=owner['nonce'], directory=list(directory), owner=meta,
+                ownerSha256=sha256(raw).hexdigest(), assignmentSha256=sha256(queue).hexdigest())
 
 
 class Context:
@@ -178,12 +200,8 @@ class Context:
         self.release_sha = release(head)
         self.device = POOL.stat().st_dev
         self.ids = {}
-        self.owner = COORD/'LOCKS/workspace/owner.json'
-        self.lock = checked_bytes(self.owner,self.device,8192)
-        owner = c.loads(self.lock)
-        require(owner['taskId'] == task and owner['role']=='LOCAL_VALIDATION' and
-                c.loads(checked_bytes(COORD/'STATE.json',self.device,c.M))['activeTasks']['LOCAL_VALIDATION']==task,
-                'Wrong active LV owner')
+        self.task = task
+        self.lease = current_lease(task,self.device,self.release_sha)
         historical = old.pinned(DEMO,git,RETURN,old.FOLDER+'LV07-R02/RESULT.json',RESULT_SHA,head)
         final = old.pinned(DEMO,git,RETURN,old.FOLDER+'LV07-R02/sealed-final-inventory.json',FINAL_SHA,head)
         prior = c.prior_inventory(DEMO,git)
@@ -203,8 +221,11 @@ class Context:
         pair = identity(path,self.device,True)
         require(self.ids.setdefault(path,pair)==pair,'Directory replacement '+str(path))
 
+    def check_lease(self):
+        exact(current_lease(self.task,self.device,self.release_sha),self.lease,'Workspace lease changed')
+
     def check(self,present):
-        require(checked_bytes(self.owner,self.device,8192)==self.lock, 'Workspace lock changed')
+        self.check_lease()
         self.directory(POOL)
         absent(POOL/c.ROOTS['trial'])
         absent(COORD/('LV07-preflight-'+c.ROOTS['audit']))
@@ -234,6 +255,7 @@ class Context:
             self.directory(POOL/name)
         value = reconcile(space.sample('native-m',inventory=True),self.prior,present)
         self.check(present)
+        self.check_lease()
         return value
 
 
@@ -272,9 +294,9 @@ def execute(args):
         projection(before)
         unchanged()
         after = context.sample(())
-        return preflight(context.release_sha,workspace_sha,repos,before,after)
+        return preflight(context.release_sha,workspace_sha,repos,before,after,context.lease)
     data = checked_bytes(EXT/'preflight.json',context.device,c.M)
-    predecessor(data,args.preflight_sha256,context.release_sha,workspace_sha,repos)
+    predecessor(data,args.preflight_sha256,context.release_sha,workspace_sha,repos,context.lease)
     context.predecessor_sha = args.preflight_sha256
     initial = context.sample(('audit',))
     require(c.estimate(initial['freeBytes'],initial['retainedBytes'],'generation')['fits'],
@@ -284,7 +306,7 @@ def execute(args):
     inspection = generation.inspect(root,repos)
     unchanged()
     final = scope.finish(root)
-    return dict(kind='LV07R03GenerationV1',phase='generate',phaseCompleted=True,binding=binding(),
+    return dict(kind='LV07R03GenerationV1',lease=context.lease,phase='generate',phaseCompleted=True,binding=binding(),
                 previousPhaseSha256=context.predecessor_sha,releaseSha256=context.release_sha,
                 workspaceSha256=workspace_sha,repositories=repos,capacityBefore=initial,capacityAfter=final,
                 storage=scope.report(),inspection=inspection,buildAccepted=False,runtimeAcceptance=False)
