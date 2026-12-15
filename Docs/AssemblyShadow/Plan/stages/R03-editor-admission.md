@@ -61,3 +61,25 @@ PI verified the image, allocation, custody, device and stopped processes. LV 1a2
 - New allocation roster digest `91aac9dc953f9905b8eeebf402aabfe08360a436a82b8db2455dd8ae59740a08`. Preserve every old row and the new image. Earlier 86-row gates must fail. The 26 GiB ceiling has 3,801,956,352 bytes left, short by 2,640,494,592 for a 6 GiB reserve. No additional build fits the existing generation plan.
 
 A future proposal must include both UPM and project caches, builtin expansion, temporary extraction, compilation and shutdown. PI rehashed all 20 local archives totaling 706,890,200 bytes. Existing builtin copies use at least 384,819,200 bytes rounded per file. Consider initializing the private npm cache with the exact archives instead of duplicating registry trees before launch. Require independent validation of the resulting source and fallback behavior. No change to the spent task.
+
+## Dual-cache decision after settlement
+
+IR f1acfde3 reconciled the pressure stop, detached image and archived lock at record scope. IR did not inspect the protected image. Seeding alone cannot prove that the second expanded copy is absent.
+
+PI subsequently checked the retained image again under a new lock and read-only mount. The detached hash remained unchanged. Local pi-npm.json SHA-256 `2bf55aa38649c63c9112c5f86e9f8d71deb45737945b51112da015bff754392f` records all 57 files. Under upm/npm/packages.unity.com each name/version directory has package.tgz and package/package.json. Seventeen also have signature. All 20 archives match their verified SHA-256 digests. All 57 files match the corresponding local cache bytes. The presence of a signature file does not verify a publisher signature or establish a cache hit.
+
+[Offline checker](../../../../Tools/AssemblyShadow/Maintenance/resource_editor_budget.py) and [tests](../../../../Tools/AssemblyShadow/Maintenance/test_resource_editor_budget.py) pin the new allocation, detached image and npm inventory. PI passed 39 checks per mode, including the admission and budget tests. No runner uses the new estimate.
+
+| Planning item | Bytes |
+|---|---:|
+| npm with metadata, rounded per file | 707,092,480 |
+| Each expanded registry tree, rounded | 1,409,363,968 |
+| Builtin estimate | 384,819,200 |
+| Concurrent cache subtotal with two copies | 3,910,639,616 |
+| Including one extra Burst extraction | 5,093,851,136 |
+| Including all extractions instead | 5,320,003,584 |
+| Stress scenario including other allowances | 6,628,626,432 |
+
+Assume 32 MiB project, 448 MiB filesystem and container overhead, 512 MiB compilation, 128 MiB temporary data and 128 MiB shutdown for sensitivity only. This scenario exceeds 6 GiB by 186,175,488 bytes. It already exceeds the current available pool margin before any temporary extraction. The locked host sample of 80,989,323,264 bytes leaves 1,524,039,680 above 74 GiB plus 8 MiB. Repeating the previous staging size would leave just 54,976,512 bytes above that threshold.
+
+A 29 GiB planning ceiling would fit one 6.5 GiB scenario with 43,859,968 bytes of pool headroom. That requires a new owner decision and cannot authorize cumulative builds. Keep 16 GiB ordinary and 26 GiB phased planning until decided. No changed limits, image reuse or new execution. Do not assume any credit for cleanup. The next design must verify actual cache hits, preclude unverified fallback and establish the real extraction and compiler envelope before a separate reviewed release. Retain the 62-package and three-target checks.
