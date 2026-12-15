@@ -135,6 +135,36 @@ def originals():
             'archive custody')
 
 
+def active(binding,job):
+    require(not any(map(relevant,processes().values())),'competing worker')
+    session=parse(COORD/'SESSION'/(ROLE+'.json'))
+    require(digest(OWNER)==job.lock_sha256 and session['role']==ROLE and
+            session['status']=='RUNNING' and session['sessionIdentifier']==job.operator==LV and
+            session['currentTaskId']==job.task==TASK and
+            digest(COORD/'WORKSPACE.json')==job.workspace_sha256 and
+            digest(COORD/'QUEUE'/(TASK+'.json'))==binding and
+            parse(COORD/'LOCKS'/TASK/'status.json')['status']=='RUNNING' and
+            parse(COORD/'STATE.json')['activeTasks']=={ROLE:TASK} and
+            not os.path.lexists(COORD/'RESULTS'/(TASK+'.json')),'assignment withdrawn')
+
+
+class Pressure:
+    def __init__(self):
+        self.low=None
+        self.minimum=SIZE
+        self.stopped=False
+
+    def sample(self,allocated,inner):
+        require(not self.stopped,'previous pressure')
+        self.stopped=True
+        free=shutil.disk_usage(ROOT).free
+        self.low=free if self.low is None else min(self.low,free)
+        self.minimum=min(self.minimum,inner)
+        require(0<=allocated<=SIZE+8*MIB and free>=65*GIB+LOGS-allocated and
+                self.minimum>=64*MIB,'pressure')
+        self.stopped=False
+
+
 def execute(binding,job,log):
     def sample(entry,starting):
         verify_owner(job)
@@ -147,15 +177,17 @@ def execute(binding,job,log):
             and not on.devices() and not on.output_devices(),'busy')
     originals()
     sample(True,True)
+    active(binding,job)
     ROOT.mkdir(mode=0o700)
     anchor=identity(ROOT)
     hdi('create','-size','2048m','-layout','GPTSPUD','-fs','HFS+','-volname','R03Replay3767',
         '-type','SPARSE',str(IMAGE))
     bound=backing()
-    time.sleep(2)
-    low=shutil.disk_usage(ROOT).free
-    minimum=SIZE
+    guard=Pressure()
     try:
+        guard.sample(IMAGE.stat().st_blocks*512,SIZE)
+        time.sleep(2)
+        active(binding,job)
         with mount(on.IMAGE,on.OUTER,on.devices,on.SIZE) as outer:
             journal=list(map(json.loads,(on.LOG/'receipt.jsonl').read_bytes().splitlines()))
             shadow,=[r for r in journal if r['event']=='shadow']
@@ -164,24 +196,22 @@ def execute(binding,job,log):
                     mount(IMAGE,DEST,devices,SIZE) as target:
                 require(len({outer[0],origin[0],target[0],anchor[0]})==4,'volume overlap')
                 def check():
-                    nonlocal low,minimum
-                    low=min(low,shutil.disk_usage(ROOT).free)
-                    minimum=min(minimum,shutil.disk_usage(DEST).free)
+                    active(binding,job)
+                    guard.sample(IMAGE.stat().st_blocks*512,shutil.disk_usage(DEST).free)
                     require(identity(ROOT)==anchor and list(ROOT.iterdir())==[IMAGE] and
                             backing()==bound and identity(DEST)==target and identity(MOUNT)==origin
-                            and identity(on.OUTER)==outer and digest(OWNER)==job.lock_sha256 and
-                            minimum>=64*MIB and shutil.disk_usage(ROOT).free>=65*GIB+LOGS-IMAGE.stat().st_blocks*512,
+                            and identity(on.OUTER)==outer and digest(OWNER)==job.lock_sha256,
                             'pressure or drift')
                 sample(False,True)
                 check()
-                require(minimum>=1536*MIB,'launch margin')
+                require(guard.minimum>=1536*MIB,'launch margin')
                 log('mounts',outer=outer,origin=origin,target=target)
                 result=actions.run(MOUNT/'projects/resource-complete',DEST,check,log)
                 check()
                 log('linked',**result)
             require(digest(on.SHADOW)==shadow['sha256'],'shadow changed')
     finally:
-        log('terminal',hostMinimum=low,innerMinimum=minimum,devices=[len(fn()) for fn in
+        log('terminal',hostMinimum=guard.low,innerMinimum=guard.minimum,devices=[len(fn()) for fn in
             (devices,on.devices,base.devices)])
         require(not devices() and not on.devices() and not base.devices() and backing()==bound,'settlement')
         log('image',sha256=digest(IMAGE))

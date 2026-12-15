@@ -61,3 +61,33 @@ class ReplayTests(unittest.TestCase):
                 self.assertRaises(ValueError,n.capacity,s,not entry,starting)
                 s.free-=1
                 self.assertRaises(ValueError,n.capacity,s,entry,starting)
+
+    def test_observed_pressure(self):
+        limit=65*n.GIB+n.LOGS-n.MIB
+        for first,second in ((limit-1,limit),(limit,limit-1)):
+            guard=n.Pressure()
+            with patch.object(n.shutil,'disk_usage',side_effect=[SimpleNamespace(free=first),
+                                                                 SimpleNamespace(free=second)]) as usage:
+                if first==limit:
+                    guard.sample(n.MIB,n.SIZE)
+                self.assertRaisesRegex(ValueError,'pressure',guard.sample,n.MIB,n.SIZE)
+                self.assertEqual(guard.low,limit-1)
+                self.assertRaisesRegex(ValueError,'previous pressure',guard.sample,n.MIB,n.SIZE)
+                self.assertEqual(usage.call_count,1+(first==limit))
+
+    def test_revocation(self):
+        job=SimpleNamespace(lock_sha256='x',workspace_sha256='x',operator=n.LV,task=n.TASK)
+        session=dict(role=n.ROLE,status='RUNNING',sessionIdentifier=n.LV,currentTaskId=n.TASK)
+        state=dict(activeTasks={n.ROLE:n.TASK})
+        status=dict(status='RUNNING')
+        records={n.ROLE+'.json':session,'STATE.json':state,'status.json':status}
+        workers={}
+        with tempfile.TemporaryDirectory() as tmp,patch.object(n,'COORD',Path(tmp)), \
+             patch.object(n,'processes',return_value=workers),patch.object(n,'digest',return_value='x'), \
+             patch.object(n,'parse',side_effect=lambda f:records[f.name]):
+            n.active('x',job)
+            for obj,key in ((session,'status'),(session,'currentTaskId'),(status,'status'),(state,'activeTasks')):
+                with patch.dict(obj,{key:None}):
+                    self.assertRaisesRegex(ValueError,'assignment withdrawn',n.active,'x',job)
+            workers[3]=(1,2,(),'Unity')
+            self.assertRaisesRegex(ValueError,'competing worker',n.active,'x',job)

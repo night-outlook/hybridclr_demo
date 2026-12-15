@@ -104,12 +104,12 @@ def run(project,root,check,summary):
             os.fsync(out.fileno())
 
     def invoke(label,args):
-        check()
         command=['/usr/bin/sandbox-exec','-D','ROOT='+str(root),'-p',PROFILE,*args]
         dest=root/(label+'.log')
         log('intent',label=label,argv=command)
         start=time.monotonic()
         with dest.open('xb') as out:
+            check()
             proc=sp.Popen(command,env=env,cwd=project,stdin=sp.DEVNULL,stdout=out,stderr=sp.STDOUT,
                           start_new_session=True)
             try:
