@@ -275,6 +275,33 @@ def sample(state, entry, starting):
     require(authorize() == state.binding, 'release drift')
 
 
+def setup_hdi(state,*args):
+    # Serialize launch with published stops. Continue monitoring while hdiutil runs.
+    with state.gate:
+        barrier(state)
+        proc=sp.Popen(['/usr/bin/hdiutil',*args],stdin=sp.DEVNULL,stdout=sp.PIPE)
+    with proc:
+        try:
+            proc.communicate(timeout=90)
+        except BaseException:
+            proc.kill()
+            proc.communicate()
+            raise
+        require(proc.returncode==0,'disk setup failed')
+
+
+def attach_pair(state):
+    setup_hdi(state,'attach','-nobrowse','-noautoopen','-mountpoint',str(OUTER),'-plist',str(IMAGE))
+    state.outerdev=volume(OUTER,devices(),SIZE)
+    state.outer=identity(OUTER)
+    require(not os.path.lexists(SHADOW),'occupied shadow')
+    setup_hdi(state,'attach','-nobrowse','-noautoopen','-mountpoint',str(MOUNT),'-shadow',str(SHADOW),
+        '-plist',str(base.IMAGE))
+    state.device=mount_device()
+    state.volume=identity(MOUNT)
+    barrier(state)
+
+
 def execute(state):
     log = state.log
     require(not os.path.lexists(ROOT) and not os.path.lexists(MOUNT), 'occupied location')
@@ -290,20 +317,16 @@ def execute(state):
     monitor.start()
     state.monitor = monitor
     log('creation-start', free=state.low)
-    hdi('create','-size','3072m','-layout','GPTSPUD','-fs','HFS+','-volname','R03OFFb8e2',
+    setup_hdi(state,'create','-size','3072m','-layout','GPTSPUD','-fs','HFS+','-volname','R03OFFb8e2',
         '-type','SPARSE',str(IMAGE))
     state.backing=charge()
-    OUTER.mkdir(mode=0o700)
-    MOUNT.mkdir(mode=0o700)
+    with state.gate:
+        barrier(state)
+        OUTER.mkdir(mode=0o700)
+        barrier(state)
+        MOUNT.mkdir(mode=0o700)
     time.sleep(2)
-    hdi('attach','-nobrowse','-noautoopen','-mountpoint',str(OUTER),'-plist',str(IMAGE))
-    state.outerdev=volume(OUTER,devices(),SIZE)
-    state.outer=identity(OUTER)
-    require(not os.path.lexists(SHADOW),'occupied shadow')
-    hdi('attach','-nobrowse','-noautoopen','-mountpoint',str(MOUNT),'-shadow',str(SHADOW),
-        '-plist',str(base.IMAGE))
-    state.device=mount_device()
-    state.volume=identity(MOUNT)
+    attach_pair(state)
     log('mount',device=state.device,outer=state.outerdev,volume=state.volume,origin=state.origin)
     project=MOUNT/'projects/resource-complete'
     cfg=parse(MOUNT/'resource-project.json')

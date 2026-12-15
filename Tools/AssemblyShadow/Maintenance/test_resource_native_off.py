@@ -88,3 +88,22 @@ class NativeTests(unittest.TestCase):
                 r['H2Passed']=True
                 path.write_text(n.json.dumps(r))
                 self.assertRaises(ValueError,n.outputs,project,batch,None,bundles)
+
+    def test_stop_before_outer(self):
+        state=n.SimpleNamespace(gate=n.threading.RLock(),problem='withdrawn')
+        with patch.object(n.sp,'Popen') as launch:
+            self.assertRaisesRegex(ValueError,'withdrawn',n.attach_pair,state)
+            launch.assert_not_called()
+
+    def test_stop_before_shadow(self):
+        state=n.SimpleNamespace(gate=n.threading.RLock(),problem=None)
+        def publish(*args,**kw):
+            state.problem='host pressure'
+        with patch.object(n.sp,'Popen') as launch,patch.object(n,'pressure'), \
+             patch.object(n,'volume',return_value='device'),patch.object(n,'identity',return_value=(1,2)), \
+             patch.object(n,'devices',return_value=[]),patch.object(n.os.path,'lexists',return_value=False):
+            launch.return_value.returncode=0
+            launch.return_value.communicate.side_effect=publish
+            self.assertRaisesRegex(ValueError,'host pressure',n.attach_pair,state)
+            launch.assert_called_once()
+            self.assertNotIn('-shadow',launch.call_args.args[0])
