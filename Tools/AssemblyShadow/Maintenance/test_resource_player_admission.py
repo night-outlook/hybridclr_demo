@@ -92,3 +92,45 @@ class NativeTests(unittest.TestCase):
         with patch.object(n.sp,'Popen') as launch:
             self.assertRaisesRegex(ValueError,'withdrawn',n.setup_hdi,state,'attach')
             launch.assert_not_called()
+
+    def test_execution_paths(self):
+        import json
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp).resolve()
+            c=n.cases
+            metadata=Path('Contents/Resources/Data/global-metadata.dat')
+            players={}
+            for key in ('on','off'):
+                original=root/(key+'-original.app')
+                app=root/(key+'-derived.app')
+                for folder in (original,app):
+                    (folder/metadata).parent.mkdir(parents=True)
+                    (folder/metadata).write_bytes(key.encode())
+                    (folder/c.NATIVE).parent.mkdir(parents=True)
+                    (folder/c.NATIVE).write_bytes(folder.name.encode())
+                p=dict(variant='NativeOn' if key=='on' else 'NativeOff',playerOutput=str(original),
+                       nativeLibraryPath=str(original/c.NATIVE),nativeLibrarySha256=n.digest(original/c.NATIVE),
+                       nativeMetadataPath=str(original/metadata),nativeMetadataSha256=n.digest(original/metadata))
+                value=c.execution_player(dict(player=p,output=original),app,key)
+                receipt=root/(key+'.json')
+                receipt.write_text(json.dumps(value))
+                players[key]=(p,value,app,receipt)
+            manifest=dict(playerBuildReceiptPath=str(players['on'][3]),
+                          playerBuildReceiptSha256=n.digest(players['on'][3]))
+            count=0
+            for family,name,key,code in c.schedule():
+                if code:continue
+                count+=1
+                p,value,app,receipt=players[key]
+                data=app/'Contents/Resources/Data'
+                c.contract(value,app,manifest,receipt,key,data)
+                for field in ('playerOutput','nativeLibraryPath','nativeLibrarySha256','nativeMetadataPath'):
+                    self.assertRaises(ValueError,c.contract,{**value,field:p[field]},app,manifest,receipt,key,data)
+                self.assertRaises(ValueError,c.contract,value,app,manifest,receipt,key,Path(p['playerOutput'])/'Contents')
+                if key=='on':
+                    for field in manifest:
+                        self.assertRaises(ValueError,c.contract,value,app,{**manifest,field:'drift'},receipt,key,data)
+            self.assertEqual(count,22)
+            (data/'sub').mkdir()
+            (data/'sub/global-metadata.dat').write_bytes(b'other')
+            self.assertRaises(ValueError,c.contract,value,app,manifest,receipt,key,data)
