@@ -65,7 +65,11 @@ def trial(snapshot, root, role=ROLE, *, variants=False, focused=False, modifier=
         budget()
     else:
         from fresh_on_capacity import GenerationScope
-        require(type(fresh_on) is GenerationScope and role == ROLE and
+        supported = type(fresh_on) is GenerationScope
+        if not supported:
+            from lv07_successor import SuccessorScope
+            supported = type(fresh_on) is SuccessorScope
+        require(supported and role == ROLE and
                 focused is True and modifier is True and variants is False,
                 'Wrong scoped fresh ON generation')
         fresh_on.admit(root)

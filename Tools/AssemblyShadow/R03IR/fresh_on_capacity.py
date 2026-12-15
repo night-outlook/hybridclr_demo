@@ -173,11 +173,15 @@ class GenerationScope:
         self.identity = None
         self.pool_id = None
 
+    def sample(self, present):
+        if self.accounting is None:
+            return physical_sample(self.pool,self.prior,present)
+        return physical_sample(self.pool,self.prior,present,accounting=self.accounting)
+
     def measure(self, label, root, present):
         try:
             require(not self.failed and not self.done and root==self.root, 'Wrong LV07 generation scope')
-            value = (physical_sample(self.pool,self.prior,present) if self.accounting is None else
-                     physical_sample(self.pool,self.prior,present,accounting=self.accounting))
+            value = self.sample(present)
             st = self.pool.stat()
             identity = (st.st_dev,st.st_ino)
             require(self.pool_id in (None,identity), 'LV07 pool replaced')
@@ -188,7 +192,7 @@ class GenerationScope:
                 require(self.identity in (None,identity), 'LV07 trial replaced')
                 self.identity = identity
                 first = self.samples[0]['sample']
-                charged = max(value['newRootBytes'][ROOTS['trial']],
+                charged = max(value['newRootBytes'][self.root.name],
                               value['retainedBytes']-first['retainedBytes'])
                 require(charged<=PHASES['generation'][1]*M and
                         value['freeBytes']>=max(50*G,first['freeBytes']-PHASES['generation'][0]*M),

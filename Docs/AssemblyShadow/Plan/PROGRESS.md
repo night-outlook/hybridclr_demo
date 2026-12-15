@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · PI prepares a separate LV07-R03 implementation. IR reviews it before any release. LV must recheck live custody and capacity before generation.
+**Next** · [LV07-R03 implementation](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/SOURCE_REVIEW.md) ready for independent review and Mac regression. A separate release is required before generation.
 
 ## What blocks H2
 
@@ -25,7 +25,7 @@
 
 ## Next checkpoints
 
-1. **IR / PI** review the preserved-path disposition, then prepare and review an exact successor source release if supported. Only then may LV run required regressions and generation after admission.
+1. **IR and LV** check the new 75-root accounting and generation entry point. **PI** resolves findings and records a separate release only after a pass.
 2. **PI** reconciles the actual graph and conservative storage charge before preparing supervised ordinary ON validation. Full ON/OFF, additional calls and RC5 remain open.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
