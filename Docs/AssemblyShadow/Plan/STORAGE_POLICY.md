@@ -59,3 +59,7 @@ The owner granted PI continuing authorization to proceed to H2. PI adopts the re
 ## 15 Dec 2026 · Managed shader phase
 
 Under continuing owner authorization, PI sets the next named managed shader import planning ceiling to 33 GiB, subject to independent review and one exact release. Preserve both earlier images and the 5 MiB detach difference as an extra hold. The 29 GiB plan above is spent. No other override. The ordinary 16 GiB cap, generation checks, pinned policy code, stopped work and human gate remain unchanged.
+
+## 15 Dec 2026 · Editor archive overlap decision
+
+The shader release is spent. Under the continuing owner authorization, PI proposes a distinct one-use 33 GiB archive creation phase. Require independent approval and a sole exact LV task. At most 2 GiB new pool allocation, 12 GiB additional volume peak and 8 MiB external logs. No credit for any original. No deletion, relocation, materialized extraction or replacement under this decision. All earlier defaults remain unchanged.
