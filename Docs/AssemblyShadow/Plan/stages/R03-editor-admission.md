@@ -352,3 +352,26 @@ PI checked original inventory digest and 192,277,502 bytes read-only. An isolate
 IR e6238f50 withheld at 1058a1d63 despite LV 5338cd4b passing offline tests. Runtime archive membership could refer to a different read than the first ledger observation. Require the pinned whole-archive digest in the ledger before and after parsing each pinned arm64 selection, with identity checks through final rehash. Reject a changed runtime digest on the second read.
 
 The earlier inventory omitted directories. PI rechecked the source read-only. Pin all 44 entries including the root and 16 other directories with full modes and 27 regular files. Digest cb532c41c3fac9a1ef6c4e9bd073703cf8b7562934e321c7b3c0943d96550fe0. The old file-only digest also matches. Create directories explicitly and apply modes bottom up. Check empty directory addition and permission change. Eleven tests passed per mode. No claim about extended attributes. Same unissued proposal, fresh review required.
+
+### Derived ON package verified
+
+IR e5bcb53d and LV 9a8f54e4 passed at c4c65642e. LV completed 4d788423. Journal b5851ff2c8292835944e5d7ad73499520fd78825f398d3c49b5d26e51e0780a1. All four volumes detached. PI independently verified the read-only package, signature, recorded invocations and stages, 474 paths, trace and map. Local coordination maintenance/pi-signed-4d788423/check.sh 1bfff6eb6e409cfcc6a79ca19ae28635c27a7e23001f328a91f66721a9490c38, result 3cae53740effb4275358b718b31f7fc1e13dc2c7b9a32e1941b575d3ce7abc8c.
+
+The new link bound all 45 observed SDK stubs and 288 archive payloads. The map named 18 stubs and four members. Inventory differences were confined to GameAssembly on copying and native signing, then launcher and CodeResources on bundle signing. Deep strict check passed. Do not claim trust distribution, original repair, full toolchain closure or runtime results.
+
+| Item | SHA-256 |
+| --- | --- |
+| Image | cfd07305de9c4195c025d16430b8c1fa8fc7dc125ee5e07304179828008ef353 |
+| Action ledger | ba6e56a4ec4d6218947a322565f218783bf9fb1621a5fd8c48223868c434086c |
+| Map | 39f37d96035cb01f6c60dab932fa6de803b2950637b0d3b7686a23a21506b8b7 |
+| Link | 2a0b79f827be35450027e84e15b479bd206ded0ce30f6d30ec0b184198f36263 |
+| Derived package | 0b56222e037b04658e21e1070372a0ebfe9181b41279390d1dcaed472a685768 |
+| Signed GameAssembly | 71c6339ed96b11bf76d9128c076c4df42bc0d3096d339efd2a4387e887c7eea2 |
+| Launcher | 98ce1411c9bef1bba463a4c117e06c810d6ef1af49276fd1149471b7b1720417 |
+| UnityPlayer | 417339d1c2d2b7bff00e30ac0f7cf0f25ed8918e1511c2340ca756090bb92c5f |
+
+### Native OFF generation proposal
+
+The [OFF driver](../../../../Tools/AssemblyShadow/Maintenance/resource_native_off.py) proposes b8e2b8e6-ee84-430f-baef-e639b1bdd1bb. Preserve all ON inputs and verify the new signed image before and after. PlayerOff has no ON manifest dependency. Use the same a8e47d42 original, exact 535d3229b205 source lineage, seven bundles and a fresh isolated shadow. Keep Bee and Builds together. No Baselines volume for this phase. Retain the new phase and Player digests, native identity, bundle join and app and Bee inventories. Generation only. OFF provenance, signing, shared fixture integration and runtime need subsequent verification. No Player launch.
+
+PI measured 99 rows 34,002,006,016 plus eleven holds for 34,114,080,768. Free 73,724,178,432. Ordinary plan blocked. Proposed one-use 36 GiB scope with 3,072 MiB sparse outer, 3,200 MiB maximum additional pool allocation and 37,469,523,968 maximum total charge. Keep 15 GiB host peak, 8 MiB journal, 66/65 GiB plus journal entry and launch, subtract observed backing during execution. Require 2 GiB initially free on both mounted volumes, 64 MiB stops. PI passed four OFF tests per mode. Require separate review and tests before release. Preserve all prior stops and retain any failure without retry.
