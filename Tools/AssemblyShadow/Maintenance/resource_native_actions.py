@@ -131,19 +131,36 @@ LAUNCHER='Contents/MacOS/AssemblyShadowBaseline'
 SEAL='Contents/_CodeSignature/CodeResources'
 
 
+def bind_members(ledger,selection):
+    for lib,pin in ((ARCHIVE,ARCHIVE_HASH),(RUNTIME,RUNTIME_HASH)):
+        require(ledger.bind(lib,True)==pin,'archive identity')
+    archives=members(ARCHIVE,ARCHIVE_HASH,selection)
+    archives.update(members(RUNTIME,RUNTIME_HASH,selection))
+    for lib,pin in ((ARCHIVE,ARCHIVE_HASH),(RUNTIME,RUNTIME_HASH)):
+        require(ledger.bind(lib,True)==pin,'changed archive')
+    require(len(archives)==len(selection)==288 and set(archives)==set(selection),'member census')
+    return archives
+
+
 def inventory(app):
     require(app.resolve(strict=True)==app and app.is_dir(),'application path')
-    files={}
+    files={'.':[0,'directory',app.stat().st_mode]}
     for p in app.rglob('*'):
         require(not p.is_symlink() and (p.is_dir() or (p.is_file() and p.stat().st_nlink==1)),
                 'invalid application entry')
-        if p.is_file():
+        if p.is_dir():
+            files[str(p.relative_to(app))]=[0,'directory',p.stat().st_mode]
+        else:
             files[str(p.relative_to(app))]=[p.stat().st_size,digest(p),p.stat().st_mode]
     return files
 
 
 def tree(files):
-    return hashlib.sha256(json.dumps(sorted([k,*v[:2]] for k,v in files.items())).encode()).hexdigest()
+    return hashlib.sha256(json.dumps(files,sort_keys=True).encode()).hexdigest()
+
+
+def original_tree(files):
+    return hashlib.sha256(json.dumps(sorted([k,*v[:2]] for k,v in files.items() if v[1]!='directory')).encode()).hexdigest()
 
 
 def compare(before,after,allowed):
@@ -156,18 +173,23 @@ def package(project,root,binary,invoke,log,check):
     original=project/'Builds/AssemblyShadow/M07/M07-Baseline-R03Completion-535d3229b205.app'
     dest=root/original.name
     before=inventory(original)
-    require(len(before)==27 and tree(before)==SOURCE_TREE,'source application')
+    require(sum(v[1]!='directory' for v in before.values())==27 and original_tree(before)==SOURCE_TREE and
+            tree(before)=='cb532c41c3fac9a1ef6c4e9bd073703cf8b7562934e321c7b3c0943d96550fe0','source application')
     log('source',files=before,sha256=tree(before))
     check()
-    dest.mkdir()
-    for key in sorted(before):
+    for key in sorted(before,key=lambda k:(len(Path(k).parts),k)):
         out=dest/key
-        out.parent.mkdir(parents=True,exist_ok=True)
+        if before[key][1]=='directory':
+            out.mkdir(mode=0o700)
+            continue
         src=binary if key==NATIVE else original/key
         with src.open('rb') as stream,out.open('xb') as copy:
             shutil.copyfileobj(stream,copy,1024*1024)
             os.fchmod(copy.fileno(),before[key][2]&0o777)
         check()
+    for key in sorted(before,key=lambda k:len(Path(k).parts),reverse=True):
+        if before[key][1]=='directory':
+            (dest/key).chmod(before[key][2]&0o7777)
     copied=inventory(dest)
     compare(before,copied,{NATIVE})
     require(copied[NATIVE][1]==digest(binary),'replacement binding')
@@ -279,9 +301,7 @@ def run(project,root,check,summary,prior):
     require(digest(prior_trace)=='e3b5951d993ae03048d15f08839f6986ff0ba1023a3686d75953a42954da81ac','trace pin')
     all_stubs,all_members=trace(prior_trace,products)
     require(set(stubs)<=set(all_stubs) and set(selected)<=set(all_members),'trace coverage')
-    archives=members(ARCHIVE,ARCHIVE_HASH,all_members)
-    archives.update(members(RUNTIME,RUNTIME_HASH,all_members))
-    require(len(archives)==len(all_members)==288 and set(archives)==set(all_members),'member census')
+    archives=bind_members(ledger,all_members)
     log('linkInputs',memberHashes=archives,runtimeArchive=ledger.bind(RUNTIME),objects={x:ledger.bind(outputs[x],True) for x in objects},
         stubs={x:ledger.bind(x) for x in all_stubs},members=selected,probeMap=digest(probe_map),
         archive=ledger.bind(ARCHIVE,True),linker=ledger.bind(LD,True))

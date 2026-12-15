@@ -122,3 +122,22 @@ class ReplayTests(unittest.TestCase):
             rows[-1]=rows[-2]
             path.write_text('\n'.join(rows))
             self.assertRaises(ValueError,a.trace,path,objects)
+
+    def test_directory(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d).resolve()
+            before=a.inventory(root)
+            empty=root/'empty'
+            empty.mkdir()
+            empty.chmod(0o755)
+            after=a.inventory(root)
+            self.assertEqual(a.original_tree(before),a.original_tree(after))
+            self.assertNotEqual(a.tree(before),a.tree(after))
+            self.assertRaises(ValueError,a.compare,before,after,set())
+            empty.chmod(0o700)
+            self.assertRaises(ValueError,a.compare,after,a.inventory(root),set())
+
+    def test_runtime_swap(self):
+        with patch.object(a,'members',return_value={}),patch.object(a.Inputs,'bind',
+                side_effect=[a.ARCHIVE_HASH,a.RUNTIME_HASH,a.ARCHIVE_HASH,'changed']):
+            self.assertRaisesRegex(ValueError,'changed archive',a.bind_members,a.Inputs(None,None),[])
