@@ -110,3 +110,25 @@ class ResourceCapacityTests(unittest.TestCase):
         check, current = self.through(6)
         check.abort()
         self.assertRaises(ValueError, check.finish, current)
+
+    def test_nonzero_log_headroom_and_second_command(self):
+        for missing in (0, 1):
+            check = self.trace()
+            check.begin('provision', self.entry, replace(self.bounds, logs=12))
+            current = self.sample(logs=12)
+            check.observe(current, settled=True)
+            boundary = replace(current, free=74*GIB + LOGS - 12 - missing)
+            if missing:
+                self.assertRaises(ValueError, check.begin, 'provision', boundary, self.bounds)
+                self.assertTrue(check.closed)
+            else:
+                check.begin('provision', boundary, self.bounds)
+                check.observe(boundary, settled=True)
+                check.begin('install', boundary, self.bounds)
+
+    def test_log_overrun_alone(self):
+        check = self.trace()
+        check.begin('provision', self.entry, replace(self.bounds, logs=12))
+        self.assertRaisesRegex(ValueError, 'command overrun', check.observe,
+                               self.sample(logs=13), settled=True)
+        self.assertTrue(check.closed)
