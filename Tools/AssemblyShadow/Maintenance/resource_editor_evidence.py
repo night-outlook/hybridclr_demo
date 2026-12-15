@@ -126,6 +126,17 @@ def bound(project, path, roots):
     return target
 
 
+ILPP_PIN = 'ebf0ba581b27f10211b394ae7d297833d609029cf883f819b40161c185fca2a3'
+
+
+def payload(data,writer,rel,raw):
+    require(writer['ActionType']=='WriteFile' and writer['Outputs']==[rel]
+            and writer['Annotation']=='WriteText '+rel, 'response producer')
+    start,size = writer['PayloadOffset'],writer['PayloadLength']
+    require(type(start) is int and type(size) is int and start>=0 and size>=0
+            and start+size<=len(data) and raw==data[start:start+size], 'response payload mismatch')
+
+
 def verify_project(project):
     bee = project/'Library/Bee'
     packages = resolution(project)
@@ -137,7 +148,13 @@ def verify_project(project):
     require(first['msg'] == 'init', 'missing initialization')
     graph = project/(first['dagFile']+'.json')
     require(graph.resolve() == graph and graph.parent == bee, 'unexpected graph')
-    nodes = json.loads(graph.read_bytes())['Nodes']
+    dag = json.loads(graph.read_bytes())
+    nodes = dag['Nodes']
+    store = bound(project,dag['PayloadsFile'],[bee])
+    require(store == graph.with_suffix('.payloads'), 'payload path')
+    data = store.read_bytes()
+    ilpp = {}
+    tools = CSC.parent.parent/'Tools/ilpp'
     require(not any(e['msg']=='noderesult' and e['exitcode'] for e in events), 'failed action')
     result = {}
     for name, source in SCRIPTS.items():
@@ -156,7 +173,10 @@ def verify_project(project):
                     and args[2:5] == ['p',obj,str(Path(final).parent)]
                     and Path(final) == Path(obj).parent/'post-processed'/Path(obj).name, 'postprocess')
             for f in post['Inputs']:
-                bound(project,f,roots)
+                if Path(f).is_relative_to(tools):
+                    ilpp[f] = digest(bound(project,f,[tools/'Unity.ILPP.Trigger', tools/'Unity.ILPP.Runner']))
+                else:
+                    bound(project,f,roots)
             compiler, startc, endc = verify_events(events,nodes,obj)
             require(endc < began and compiler in post['ToBuildDependencies'], 'postprocess order')
             began = startc
@@ -171,6 +191,7 @@ def verify_project(project):
             path = bound(project,rel,[bee])
             writer, _, finish = verify_events(events,nodes,rel)
             require(finish < began and writer in node['ToBuildDependencies'], 'response order')
+            payload(data,nodes[writer],rel,path.read_bytes())
             texts.append(path.read_text())
         paths = response(project,obj,*texts)
         require(sorted(node['Inputs']) == sorted(paths+[rsp[0]]), 'compiler input disagreement')
@@ -182,4 +203,6 @@ def verify_project(project):
                 digest(bound(project,dest,[project/'Library/ScriptAssemblies'])), 'assembly copy mismatch')
         result[name] = dict(sha256=digest(project/dest), responses={f:digest(project/f) for f in rsp},
                             compile=compiler, copy=copy, producer=producer, object=digest(project/obj))
-    return dict(assemblies=result, graph=digest(graph), events=digest(event_path), packages=packages)
+    require(hashlib.sha256(json.dumps(ilpp,sort_keys=True).encode()).hexdigest()==ILPP_PIN,
+            'ILPP tool roster drift')
+    return dict(assemblies=result, ilpp=ILPP_PIN, payloads=digest(store), graph=digest(graph), events=digest(event_path), packages=packages)

@@ -55,3 +55,7 @@ Old A–R archive parts, selected Player bundles and generated backup directorie
 ## 15 Dec 2026 · R03 phased planning revision
 
 The owner granted PI continuing authorization to proceed to H2. PI adopts the requested 29 GiB phased planning ceiling for R03. This supersedes the 26 GiB planning ceiling for new reviewed plans only. Keep the ordinary 16 GiB limit, pinned historical policies, live volume checks, custody and separate one-use releases. No blanket execution or retirement. The first candidate is the [private npm import](stages/R03-editor-admission.md#private-npm-import). LV13 remains paused. Human approval of H2 stays with the owner.
+
+## 15 Dec 2026 · Managed shader phase
+
+Under continuing owner authorization, PI sets the next named managed shader import planning ceiling to 33 GiB, subject to independent review and one exact release. Preserve both earlier images and the 5 MiB detach difference as an extra hold. The 29 GiB plan above is spent. No other override. The ordinary 16 GiB cap, generation checks, pinned policy code, stopped work and human gate remain unchanged.

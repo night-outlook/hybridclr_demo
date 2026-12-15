@@ -21,18 +21,21 @@ from resource_editor_evidence import inputs, sources, verify_project
 
 BUILTIN_PIN = 'c51c6343dc2c2a9fc345f7db26a3ad804451704e21ac875772dcf0ec993fe533'
 
-RAW = 24056250368
-ROSTER = '91aac9dc953f9905b8eeebf402aabfe08360a436a82b8db2455dd8ae59740a08'
+RAW = 28337606656
+ROSTER = '72ad8fa8c6a8028845b1a056e64ce2b9fd02e8d1900a3fb8ef4f230194d8cf22'
 OLD_SHA = 'ce1d07e00fa738fd2fc2d2b99adc85619c1a718a34812ecc4928c22490818c20'
-PIN = '2bf55aa38649c63c9112c5f86e9f8d71deb45737945b51112da015bff754392f'
+PIN = '6075c2352c8ce3fc09702c1f912384c8bf566e53af805062c97db36daee28d75'
 SHARED = Path('/Users/ah/Library/Unity/cache/npm')
 LIMIT = 6656*MIB
-TASK = '92f7bea4-b7d9-42c2-aa0a-9dbfd0494bf1'
+DETACH_HOLD = 5*MIB
+TASK = 'ba299fda-0adf-4c8c-bad0-a5596ebebc66'
+SECOND_SHA = 'c755117362921064e8cbb1ccd05fabb94b74080b28cf575acf836d42372f8a27'
+SECOND = '92f7bea4-b7d9-42c2-aa0a-9dbfd0494bf1'
 PREVIOUS = '65d0ded1-853d-487f-ad47-78788fa6f81f'
 LV = '01a2697b-06b0-7371-a8fa-e770a89210bb'
 PI = '01a2789b-53e9-7ad1-ae67-637cdba2cfff'
 ROOT = VARIANT_POOL/TASK
-MOUNT = Path('/private/tmp/pi92f7bea4b7')
+MOUNT = Path('/private/tmp/piba299fda0a')
 IMAGE = ROOT/'editor.sparseimage'
 LOG = COORD/'maintenance'/('editor-'+TASK)
 LOCK = COORD/'LOCKS/workspace'
@@ -42,9 +45,13 @@ UNITY = Path(BEE).parent/'MacOS/Unity'
 SIZE = 6528*MIB
 ROLE = 'LOCAL_VALIDATION'
 PROFILE = '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))(allow network-outbound (remote ip "localhost:*"))(deny file-read* (subpath "/Users/ah/Library/Unity/cache") (subpath "/Users/ah/Library/Caches/Unity/upm") (subpath "/Users/ah/GitHub/hybridclr"))(deny file-write*)(allow file-write* (subpath (param "ROOT")))(allow file-write-data (literal "/dev/null"))(allow file-write-create file-write-unlink (literal (param "UPM")) (regex #"^/private/tmp/ilpp[.]sock-'+'[0-9a-f]'*32+'$"))'
-BOOT = """import os,sys
+BOOT = """import os,sys,glob
 s='/private/tmp/Unity-Upm-'+str(os.getpid())+'.sock'
 if os.path.lexists(s):raise FileExistsError(s)
+prefix='/private/tmp/Unity-ShaderCompilerIPC-'+str(os.getpid())+'-'
+if glob.glob(prefix+'*'):raise FileExistsError(prefix)
+i=sys.argv.index('-p')+1
+sys.argv[i]+='(allow file-write-create file-write-unlink (regex #"^'+prefix+'[0-9]+[.](lock|sock)$"))'
 os.execv(sys.argv[1],[sys.argv[1],'-D','UPM='+s,*sys.argv[2:]])
 """
 
@@ -57,18 +64,18 @@ def capacity(s, entry, starting=True):
     prior = s.rows.copy()
     require((TASK not in prior) == entry, 'root presence')
     used = prior.pop(TASK, 0)
-    require(len(prior) == 87 and sum(prior.values()) == RAW and
+    require(len(prior) == 88 and sum(prior.values()) == RAW and
             sha(json.dumps(prior, sort_keys=True, separators=(',', ':')).encode()) == ROSTER,
             'protected allocation drift')
     require(s.whole == RAW+used and 0 <= used <= (GIB if starting else LIMIT) and s.logs <= LOGS, 'allocation drift')
-    charged = RAW+sum(HOLDS)
-    require(charged+LIMIT <= 29*GIB and
-            charged+used+(6 if entry else 4 if starting else 0)*GIB <= 29*GIB,
+    charged = RAW+sum(HOLDS)+DETACH_HOLD
+    require(charged+LIMIT <= 33*GIB and
+            charged+used+(6 if entry else 4 if starting else 0)*GIB <= 33*GIB,
             'reserve')
-    floor = (75 if entry else 74)*GIB+LOGS if starting else 74*GIB+LOGS-used
+    floor = (73 if entry else 72)*GIB+LOGS if starting else 72*GIB+LOGS-used
     require(s.free >= floor, 'free space')
     return dict(used=used, free=s.free, charged=charged+used, reserved=charged+LIMIT, logs=s.logs,
-                ordinary=plan(s.free, 24*GIB, RAW, LIMIT)[1])
+                ordinary=plan(s.free, 22*GIB, RAW, LIMIT)[1])
 
 
 def authorize():
@@ -84,8 +91,8 @@ def authorize():
     require(workspace['repositories']['hybridclr_demo']['path'] == str(DEMO)
             and workspace['repositories']['hybridclr_unity']['path'] == str(PACKAGE)
             and DEMO == VARIANT_POOL.parent/'assembly_shadow_h1r/hybridclr_demo', 'workspace')
-    require(q['editorRelease'] == dict(task=TASK, operator=LV, capGiB=29, imageMiB=6528,
-            peakMiB=24576, growthMiB=6656, logsMiB=8, scope='offline-npm-import',
+    require(q['editorRelease'] == dict(task=TASK, operator=LV, capGiB=33, imageMiB=6528,
+            peakMiB=22528, growthMiB=6656, logsMiB=8, scope='managed-shader-import',
             source=workspace['repositories']['hybridclr_demo']['sha'], runner=digest(Path(__file__))),
             'release mismatch')
     review = COORD/'RESULTS'/(q['reviewId']+'.json')
@@ -164,11 +171,11 @@ def stage(project,state):
 
 
 def npm_manifest(proof):
-    raw = read(COORD/'maintenance'/('editor-'+PREVIOUS)/'pi-npm.json')
+    raw = read(COORD/'maintenance'/('editor-'+SECOND)/'pi-extra.json')
     require(sha(raw)==PIN,'npm receipt')
     data = json.loads(raw)
-    rows = data['files']
-    require(len(rows)==57 and data['image']==OLD_SHA and data['unchanged'] is True,
+    rows = data['npm']
+    require(len(rows)==60 and data['image']==SECOND_SHA and data['unchanged'] is True,
             'unverified npm inventory')
     for name,spec in proof['packages'].items():
         key = f"packages.unity.com/{name}/{spec['version']}/package.tgz"
@@ -192,7 +199,7 @@ def npm_check(folder,rows):
 
 def live_floor(allocated):
     require(0 <= allocated <= SIZE+8*MIB, 'unbounded backing')
-    return 74*GIB+LOGS-allocated
+    return 72*GIB+LOGS-allocated
 
 
 def hdi(*args):
@@ -263,6 +270,11 @@ def quiet(state, log):
             require(os.getpgid(p.pid) == p.pid, 'lost group')
             os.killpg(p.pid,signal.SIGKILL)
             p.wait(timeout=10)
+    log('leader-exit',status=p.returncode)
+    for _ in range(45):
+        if not any(Path(row[-1]).name=='UnityAutoQuitter' for row in processes().values()):
+            break
+        time.sleep(1)
     settle_handles(log)
     for _ in range(32):
         if not census(state):
@@ -274,6 +286,8 @@ def quiet(state, log):
         raise ValueError('writer remains, PI reconciliation required')
     require(not os.path.lexists('/private/tmp/Unity-Upm-'+str(p.pid)+'.sock')
             and set(Path('/private/tmp').glob('ilpp.sock-*')) == state.sockets, 'IPC drift')
+    require(not list(Path('/private/tmp').glob(f'Unity-ShaderCompilerIPC-{p.pid}-*')),
+            'shader IPC remains')
     log('quiet', leader=p.pid, status=p.returncode, seen=state.seen)
     state.child = None
 
@@ -324,7 +338,7 @@ def spawn(state,cmd,project,env,out):
         require(mount_device()==state.device, 'mount drift')
         require(shutil.disk_usage(MOUNT).free >= 5260*MIB and
                 IMAGE.lstat().st_blocks*512 <= GIB and
-                shutil.disk_usage(ROOT).free >= 74*GIB+LOGS, 'launch budget')
+                shutil.disk_usage(ROOT).free >= 72*GIB+LOGS, 'launch budget')
         barrier(state)
         state.child = sp.Popen(cmd, cwd=project, env=env, stdin=sp.DEVNULL, stdout=out,
                                stderr=sp.STDOUT,start_new_session=True)
@@ -411,6 +425,9 @@ def execute(state):
     old = VARIANT_POOL/PREVIOUS/'editor.sparseimage'
     require(old.resolve(strict=True)==old and old.stat().st_nlink==1 and digest(old)==OLD_SHA,
             'previous image drift')
+    second = VARIANT_POOL/SECOND/'editor.sparseimage'
+    require(second.resolve(strict=True)==second and second.stat().st_nlink==1 and
+            digest(second)==SECOND_SHA,'second image drift')
     sample(state,True,True)
     ROOT.mkdir(mode=0o700)
     state.root = identity(ROOT)
@@ -419,7 +436,7 @@ def execute(state):
     monitor.start()
     state.monitor = monitor
     log('creation-start', free=state.low)
-    hdi('create','-size','6528m','-layout','GPTSPUD','-fs','HFS+','-volname','R03Editor92f7',
+    hdi('create','-size','6528m','-layout','GPTSPUD','-fs','HFS+','-volname','R03Editorba29',
         '-type','SPARSE',str(IMAGE))
     state.backing = charge()
     MOUNT.mkdir(mode=0o700)
@@ -537,7 +554,7 @@ def main():
         try:
             stream.write(b' '* (2*MIB))
             stream.seek(0)
-            log('spent',task=TASK,assignment=binding,executionScope='offline-npm-import')
+            log('spent',task=TASK,assignment=binding,executionScope='managed-shader-import')
             LOCK.mkdir()
             owner = dict(role=ROLE, sessionIdentifier=LV, task=TASK, pid=os.getpid(), time=time.time())
             with OWNER.open('x') as f:

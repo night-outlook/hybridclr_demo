@@ -13,9 +13,9 @@ from resource_registry import contents
 
 class AdmissionTests(unittest.TestCase):
     def setUp(self):
-        self.rows = {str(i):1 for i in range(87)}
-        self.rows['0'] += RAW-87
-        self.entry = Snapshot('b'*64, 1, self.rows, RAW, 75*GIB+LOGS, 0)
+        self.rows = {str(i):1 for i in range(88)}
+        self.rows['0'] += RAW-88
+        self.entry = Snapshot('b'*64, 1, self.rows, RAW, 73*GIB+LOGS, 0)
         p = patch.object(a, 'ROSTER', a.sha(a.json.dumps(self.rows, sort_keys=True, separators=(',', ':')).encode()))
         p.start()
         self.addCleanup(p.stop)
@@ -31,7 +31,7 @@ class AdmissionTests(unittest.TestCase):
 
     def test_limits(self):
         self.assertFalse(a.capacity(self.entry, True)['ordinary'])
-        self.assertEqual(a.capacity(self.sample(GIB), False)['charged'], 25189072896)
+        self.assertEqual(a.capacity(self.sample(GIB), False)['charged'], 29475672064)
         self.assertRaises(ValueError, a.capacity, self.sample(GIB+1), False)
         self.assertRaises(ValueError, a.capacity, replace(self.entry, free=self.entry.free-1), True)
         self.assertRaises(ValueError, a.capacity, replace(self.entry, logs=LOGS+1), True)
@@ -59,7 +59,7 @@ class AdmissionTests(unittest.TestCase):
         self.assertRaises(ValueError, a.capacity, self.sample(GIB+1), False, True)
         self.assertEqual(a.capacity(self.sample(a.LIMIT),False,False)['used'],a.LIMIT)
         self.assertRaises(ValueError,a.capacity,self.sample(a.LIMIT+1),False,False)
-        self.assertRaises(ValueError,a.capacity,replace(self.sample(1),free=74*GIB+LOGS-2),False,False)
+        self.assertRaises(ValueError,a.capacity,replace(self.sample(1),free=72*GIB+LOGS-2),False,False)
 
     def test_failed_final_measurement_preserves_first_failure(self):
         from unittest.mock import Mock
@@ -142,7 +142,7 @@ class AdmissionTests(unittest.TestCase):
             state.problem = None
             space.return_value.free = 5260*a.MIB-1
             self.assertRaisesRegex(ValueError,'launch budget',start)
-            space.return_value.free = 74*GIB+LOGS
+            space.return_value.free = 72*GIB+LOGS
             sample.side_effect = ValueError('staged budget')
             self.assertRaisesRegex(ValueError,'staged budget',start)
             create.assert_not_called()
@@ -152,11 +152,11 @@ class AdmissionTests(unittest.TestCase):
             self.assertEqual(state.pid,create.return_value.pid)
 
     def test_outstanding_is_never_refilled(self):
-        self.assertEqual(a.live_floor(0),74*GIB+LOGS)
-        self.assertEqual(a.live_floor(a.SIZE),74*GIB+LOGS-a.SIZE)
+        self.assertEqual(a.live_floor(0),72*GIB+LOGS)
+        self.assertEqual(a.live_floor(a.SIZE),72*GIB+LOGS-a.SIZE)
         for n in (-1,a.SIZE+8*a.MIB+1):
             self.assertRaises(ValueError,a.live_floor,n)
-        self.assertEqual(a.capacity(self.entry,True)['reserved'],29*GIB-43859968)
+        self.assertEqual(a.capacity(self.entry,True)['reserved'],33*GIB-52228096)
 
     def test_private_cache_census(self):
         import tempfile
@@ -174,3 +174,12 @@ class AdmissionTests(unittest.TestCase):
             self.assertRaises(KeyError,a.npm_check,base,rows)
             (base/'old').unlink()
             self.assertNotEqual(a.npm_check(base,rows),original)
+
+    def test_response_payload(self):
+        import resource_editor_evidence as e
+        node = dict(ActionType='WriteFile',Outputs=['a.rsp'],Annotation='WriteText a.rsp',
+                    PayloadOffset=1,PayloadLength=2)
+        e.payload(b'XYZ',node,'a.rsp',b'YZ')
+        for bad in (dict(PayloadOffset=-1),dict(PayloadLength=3),dict(ActionType='Run')):
+            self.assertRaises(ValueError,e.payload,b'XYZ',dict(node,**bad),'a.rsp',b'YZ')
+        self.assertRaises(ValueError,e.payload,b'XYZ',node,'a.rsp',b'YX')
