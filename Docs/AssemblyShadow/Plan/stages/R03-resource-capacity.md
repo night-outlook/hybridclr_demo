@@ -182,3 +182,32 @@ IR `26ddee9b` passed the narrow source review. LV `14a79d22` and PI each passed 
 PI ran [the pinned graph audit](../../../../Tools/AssemblyShadow/Maintenance/resource_off_graph.py) in both Python modes. The graph at the archived ON path was absent. The matched OFF graph contained 1,051 nodes. Every one of the 427 declared compiler actions had a matching output argument. None supplied the checked dependency-file options. The C and C++ precompiled headers accounted for 67 and 221 declared uses. All 425 object paths matched the link argument multiset, input list membership and direct build edges. The zero-based link node 631 feeds dylib signing at 633, then package copy at 638, then bundle signing at 1049. Each edge exists both in the declared build dependencies and the input paths. These declarations cannot establish which commands actually ran or what they read.
 
 The next live proposal must capture both PCH producers and consumers, header content at action time, tool identities, the link inputs including baselib, intermediate signed and copied bytes, final bundle and running process. Preserve ON independently before OFF. Keep the clean source and bounded writer requirements, ordinary cap, four holds, paused work and separate release. Neither High finding closes here.
+
+## Unity Bee actions and write limits
+
+**15 December 2026.** These experiments use Unity 2022.3.62f2 on macOS arm64. They do not use the main project, a Player, the paused work or protected evidence. The [Bee probe](../../../../Tools/AssemblyShadow/Maintenance/resource_bee_probe.py) creates two independent graphs with three actions each. The PCH digest must match the object compiler input. The object digest must match the linker input. The linker requests ad hoc signing and codesign verifies the resulting test dylib. This fixture does not load the library.
+
+PI corrected the first experimental link after it failed without libSystem and had a mismatched deployment target. The successful command uses libSystem.tbd and macOS 13 for both steps. A test expecting different graph hashes also failed. The graph is the same because each variant supplies its mode through separate action specifications. Compare the combined identity covering inputs, specifications and tool file pins. Preserve both records independently of reused names.
+
+IR `a000958d` and LV `ab8e7dc0` reviewed the first implementation at `91398ea25`. At `f1dd1c353` the recorder hashes declared headers at both PCH and object boundaries, the action spec, recorder, Python and invoked tool before and after each action. PI and LV `08e96945` passed 33 tests in both modes without skips. Use `python3 -B -m unittest test_resource_bee_probe test_resource_action_probe test_resource_writer_probe test_resource_ledger test_resource_capacity test_space_policy` in Maintenance and repeat with `-O`. These are file observations around actions. They do not identify every loaded binary, helper, library or delegated writer.
+
+### Limits observed
+
+1. At `91398ea25`, a 256 KiB per-file limit stopped the Clang frontend. A temporary PCH file was exactly 262,144 bytes. Bee returned 3. No object or link action ran. Diagnostic preprocessing also failed. The external record survived.
+2. In an owner-approved 384 MiB sparse bundle with 1 MiB bands, both fixture variants completed. The six compiler and linker processes exited zero. Each variant reported 925,696 bytes across its directory entries. The host backing went from 14,688,256 bytes to 15,663,104 and 16,621,568. Both joins held in each variant. Output hashes remained unchanged after the independent Editor attempt.
+3. With 524,288 bytes free inside the volume after temporary padding, Clang reported no space left on device for the PCH. Bee returned 3 and only the PCH action ran. Its failure receipt and event log were readable. No object or linked output was produced. The backing reached 402,407,424 bytes across 384 bands. Removing the test padding increased inner free space to 391,245,824 bytes without reducing host allocation. Do not credit inner cleanup against the pool.
+4. The isolated Editor project used no package dependencies. PID 95730 returned 1 without the expected marker after about 2.54 seconds. No time or space stop was recorded. Unity reported the project or disk read-only. The system recorded denied writes to the volume's TemporaryItems area outside the allowed project directory, the preferences lock, host metrics database and other paths. Neither the exact cause nor compilation stage was proved. The Editor and Bee process-name sample was empty afterward. The image was detached and deleted after externalizing diagnostics. The harness completion flag verifies preserved Bee outputs and cleanup only.
+
+IR `a3474ee6` reconciled the six action receipts and constrained failure at record scope. The host free samples were 83,779,084,288 bytes before the image and 83,778,076,672 after. A locked check then matched 86 protected rows, 21,307,920,384 allocated bytes and 83,778,236,416 free. Peak host allocation was not continuously measured. The ordinary limit and four holds remain unchanged.
+
+### Local evidence index
+
+Retain the following records under coordination maintenance for review. The two scripts and result directories together used 60 KiB. Do not replay the mounted experiment without new authority.
+
+| File | SHA-256 |
+|---|---|
+| bee-limit-FED40B68-AE80-4414-9AD1-248B982F72CD.py | b6a21b21c8df38cac9e09ef4d753ad55895ce233b1833b3a10f7c85ba4aa049d |
+| bee-limit-81fba63f-a29c-479d-9206-9ffe9daec3e7/result.json | c3f338b89213eff485a51764eb6c6f4d78701ce8a25615a36e9656d153739c93 |
+| bee-volume-266FCB48-5425-4452-952C-2088F3F93A5D.py | ae4276756440e8160e863a41b42738bdc3a2bf4279ea000b70e016899757e8cf |
+| bee-volume-58316b07-44e9-4720-aaaf-2daac4ad4be8/record.jsonl | b0b3b58dfe123eec780030655309fc05fd0d6b2c008de1dbed8fbba0e85c7c7f |
+| bee-volume-58316b07-44e9-4720-aaaf-2daac4ad4be8/denials.log | 0e139edc54fda2433fb24b51102ba4eab758e93ffd4c02a75ed434d7a882f6cb |
