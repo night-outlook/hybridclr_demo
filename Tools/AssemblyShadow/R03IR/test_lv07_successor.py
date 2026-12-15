@@ -150,8 +150,11 @@ class Successor(TestCase):
         def put(path,value):
             path.parent.mkdir(parents=True,exist_ok=True)
             path.write_text(json.dumps(value))
-        def claim(key,nonce):
-            info = dict(role='LOCAL_VALIDATION',sessionIdentifier='session',taskId=key)
+        session = '20000000-0000-0000-0000-000000000001'
+        registration = coord/'SESSION/LOCAL_VALIDATION.json'
+        put(registration,dict(role='LOCAL_VALIDATION',sessionIdentifier=session))
+        def claim(key,nonce,identifier=session):
+            info = dict(role='LOCAL_VALIDATION',sessionIdentifier=identifier,taskId=key)
             put(owner,dict(info,nonce=nonce))
             put(coord/'LOCKS'/key/'status.json',dict(info,status='RUNNING'))
             put(coord/'QUEUE'/(key+'.json'),{'taskId':key,'from':'PRIMARY_IMPLEMENTATION',
@@ -180,7 +183,7 @@ class Successor(TestCase):
         with ExitStack() as stack:
             def mock(obj,key,value):
                 return stack.enter_context(patch.object(obj,key,value))
-            stack.enter_context(patch.dict(os.environ,CODEX_THREAD_ID='session'))
+            stack.enter_context(patch.dict(os.environ,CODEX_THREAD_ID=session))
             for obj in (s,s.space,s.generation.release_trial):
                 mock(obj,'POOL',self.pool)
             mock(s,'COORD',coord)
@@ -197,8 +200,21 @@ class Successor(TestCase):
                 ext.mkdir(exist_ok=True)
                 (ext/'preflight.json').write_bytes(data)
                 args.phase,args.preflight_sha256='generate',sha256(data).hexdigest()
+            for bad in (None,'','  ','invalid','00000000-0000-0000-0000-000000000000',other):
+                with self.subTest(identifier=bad), patch.dict(os.environ):
+                    if bad is None:
+                        os.environ.pop('CODEX_THREAD_ID',None)
+                    else:
+                        os.environ['CODEX_THREAD_ID']=bad
+                    claim(task,'a'*32,bad)
+                    with self.assertRaises(ValueError):
+                        prepare()
             claim(task,'a'*32)
             prepare()
+            put(registration,dict(role='LOCAL_VALIDATION',sessionIdentifier=other))
+            with self.assertRaises(ValueError):
+                s.execute(args)
+            put(registration,dict(role='LOCAL_VALIDATION',sessionIdentifier=session))
             claim(other,'b'*32)
             args.task=other
             with self.assertRaises(ValueError):

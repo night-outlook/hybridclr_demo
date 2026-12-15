@@ -184,9 +184,15 @@ def current_lease(task, device, release_sha):
     state = c.loads(checked_bytes(COORD/'STATE.json',device,c.M))
     queue = checked_bytes(COORD/'QUEUE'/(task+'.json'),device,c.M)
     assignment = c.loads(queue)
+    registered = c.loads(checked_bytes(COORD/'SESSION/LOCAL_VALIDATION.json',device,8192))
+    session = os.environ.get('CODEX_THREAD_ID')
+    require(isinstance(session,str) and re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}',session)
+            and session != '00000000-0000-0000-0000-000000000000'
+            and registered['role']=='LOCAL_VALIDATION' and registered['sessionIdentifier']==session,
+            'Missing or unregistered LV session')
     require(re.fullmatch('[0-9a-f]{32}',owner['nonce']) and owner['taskId']==status['taskId']==assignment['taskId']==task and
             owner['role']==status['role']==assignment['to']=='LOCAL_VALIDATION' and
-            owner['sessionIdentifier']==status['sessionIdentifier']==os.environ.get('CODEX_THREAD_ID') and
+            owner['sessionIdentifier']==status['sessionIdentifier']==session and
             status['status']=='RUNNING' and state['activeTasks'].get('LOCAL_VALIDATION')==task and
             assignment['lv07ReleaseSha256']==release_sha and assignment['from']=='PRIMARY_IMPLEMENTATION',
             'Wrong active LV assignment')
