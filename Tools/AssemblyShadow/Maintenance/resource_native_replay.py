@@ -1,4 +1,4 @@
-"""Single bounded Clang replay. The two source images are mounted read-only."""
+"""Single bounded Clang replay. The three source images are mounted read-only."""
 from contextlib import contextmanager
 import json
 import os
@@ -15,15 +15,15 @@ from resource_native_on import (base, MOUNT, LV, PI, ROLE, LOCK, OWNER, UNITY, C
     RECEIPT, GIB, LOGS, MIB, require, measure, plan, git, DEMO, PACKAGE, inputs, BUILTIN_PIN,
     verify_owner, digest, read, parse, identity, sha, PINS, hdi, migration, relevant, processes)
 
-TASK = '37675366-e2b9-4b83-a7ed-84cbeaf64fda'
+TASK = '86b47ee8-b69e-4eb9-938a-ec68911d9749'
 ROOT = VARIANT_POOL/TASK
 LOG = COORD/'maintenance'/('native-'+TASK)
-DEST = Path('/private/tmp/pi37675366e2')
+DEST = Path('/private/tmp/pi86b47ee8b6')
 IMAGE = ROOT/'actions.sparseimage'
-SIZE = 2048*MIB
-LIMIT = 2176*MIB
-RAW = 32760479744
-ROSTER = '51d5cbbaf88a87831c9132870bba9ab7cf16a813f8923d9cd1aebd0e47386a78'
+SIZE = 768*MIB
+LIMIT = 896*MIB
+RAW = 33374949376
+ROSTER = '0101d4f5acb11c5021c28a33eb12776aabd685b7e7f41d92717ca7d7c96dfdc6'
 OUTER_HASH = 'b8eaf53c0bc08d6ce2ea7bb45b52e35f766d9c28237538d1c5caf2cc39e0dd91'
 ON_LOG = 'd7e57fbf5300d0ee20d57781629e460fe76eebb3f16566e746892dbf39a9385e'
 
@@ -32,13 +32,13 @@ def capacity(s, entry, starting=True):
     prior = s.rows.copy()
     require((TASK not in prior) == entry, 'root presence')
     used = prior.pop(TASK, 0)
-    require(len(prior) == 96 and sum(prior.values()) == RAW and
+    require(len(prior) == 97 and sum(prior.values()) == RAW and
             sha(json.dumps(prior, sort_keys=True, separators=(',', ':')).encode()) == ROSTER,
             'protected allocation drift')
     require(s.whole == RAW+used and 0 <= used <= LIMIT and s.logs <= LOGS, 'allocation drift')
     charged = RAW+cold.HELD
     require(charged+LIMIT <= 33*GIB and
-            charged+used+(2 if starting else 0)*GIB <= 33*GIB,
+            charged+used+(1 if starting else 0)*GIB <= 33*GIB,
             'reserve')
     floor = (66 if entry else 65)*GIB+LOGS if starting else 65*GIB+LOGS-used
     require(s.free >= floor, 'free space')
@@ -59,8 +59,8 @@ def authorize():
     require(workspace['repositories']['hybridclr_demo']['path'] == str(DEMO)
             and workspace['repositories']['hybridclr_unity']['path'] == str(PACKAGE)
             and DEMO == VARIANT_POOL.parent/'assembly_shadow_h1r/hybridclr_demo', 'workspace')
-    require(q['nativeRelease'] == dict(task=TASK, operator=LV, capGiB=33, imageMiB=2048,
-            peakMiB=15360, growthMiB=2176, logsMiB=8, scope='witnessed-native-link-only',
+    require(q['nativeRelease'] == dict(task=TASK, operator=LV, capGiB=33, imageMiB=768,
+            peakMiB=15360, growthMiB=896, logsMiB=8, scope='measured-link-only',
             source=workspace['repositories']['hybridclr_demo']['sha'], runner=digest(Path(__file__))),
             'release mismatch')
     review = COORD/'RESULTS'/(q['reviewId']+'.json')
@@ -87,6 +87,15 @@ def authorize():
             require('R03IR' not in f.parts and read(f)==git(DEMO,'show','HEAD:'+str(f.relative_to(DEMO))),
                     'import drift')
     return sha(read(COORD/'QUEUE'/(TASK+'.json')))
+
+
+PRIOR = '37675366-e2b9-4b83-a7ed-84cbeaf64fda'
+OLD = VARIANT_POOL/PRIOR/'actions.sparseimage'
+PREV = Path('/private/tmp/pi37675366e2')
+
+
+def old_devices():
+    return [d for d in base.plistlib.loads(hdi('info','-plist'))['images'] if d.get('image-path')==str(OLD)]
 
 
 def devices():
@@ -124,6 +133,10 @@ def mount(image,path,records,size,shadow=None):
 
 
 def originals():
+    require(OLD.resolve(strict=True)==OLD and OLD.stat().st_nlink==1 and not old_devices() and
+            digest(OLD)=='2cbcd92388c531bdc9f44956220cc925a3b6e9700494d68127f0a4d8a04a0a9b' and
+            digest(COORD/'maintenance'/('native-'+PRIOR)/'receipt.jsonl')==
+            'a884c3c328961d64635e7f6437e51c0fa6ebcb563a4a418a75f57e14ef2b544a','compiler evidence')
     on.base_identity()
     on.history()
     require(on.IMAGE.resolve(strict=True)==on.IMAGE and on.IMAGE.stat().st_nlink==1 and
@@ -169,7 +182,7 @@ def execute(binding,job,log):
     def sample(entry,starting):
         verify_owner(job)
         require(authorize()==binding,'release drift')
-        s=measure(VARIANT_POOL,binding,LOG,replay=True)
+        s=measure(VARIANT_POOL,binding,LOG,link=True)
         log('inventory',**vars(s))
         log('capacity',**capacity(s,entry,starting))
     sample(True,True)
@@ -180,7 +193,7 @@ def execute(binding,job,log):
     active(binding,job)
     ROOT.mkdir(mode=0o700)
     anchor=identity(ROOT)
-    hdi('create','-size','2048m','-layout','GPTSPUD','-fs','HFS+','-volname','R03Replay3767',
+    hdi('create','-size','768m','-layout','GPTSPUD','-fs','HFS+','-volname','R03Link86b4',
         '-type','SPARSE',str(IMAGE))
     bound=backing()
     guard=Pressure()
@@ -193,27 +206,28 @@ def execute(binding,job,log):
             shadow,=[r for r in journal if r['event']=='shadow']
             require(digest(on.SHADOW)==shadow['sha256'],'shadow drift')
             with mount(base.IMAGE,MOUNT,base.devices,base.SIZE,on.SHADOW) as origin, \
+                    mount(OLD,PREV,old_devices,2048*MIB) as previous, \
                     mount(IMAGE,DEST,devices,SIZE) as target:
-                require(len({outer[0],origin[0],target[0],anchor[0]})==4,'volume overlap')
+                require(len({outer[0],origin[0],target[0],anchor[0],previous[0]})==5,'volume overlap')
                 def check():
                     active(binding,job)
                     guard.sample(IMAGE.stat().st_blocks*512,shutil.disk_usage(DEST).free)
                     require(identity(ROOT)==anchor and list(ROOT.iterdir())==[IMAGE] and
-                            backing()==bound and identity(DEST)==target and identity(MOUNT)==origin
+                            backing()==bound and identity(DEST)==target and identity(MOUNT)==origin and identity(PREV)==previous
                             and identity(on.OUTER)==outer and digest(OWNER)==job.lock_sha256,
                             'pressure or drift')
                 sample(False,True)
                 check()
-                require(guard.minimum>=1536*MIB,'launch margin')
-                log('mounts',outer=outer,origin=origin,target=target)
-                result=actions.run(MOUNT/'projects/resource-complete',DEST,check,log)
+                require(guard.minimum>=512*MIB,'launch margin')
+                log('mounts',outer=outer,origin=origin,target=target,previous=previous)
+                result=actions.run(MOUNT/'projects/resource-complete',DEST,check,log,PREV)
                 check()
                 log('linked',**result)
             require(digest(on.SHADOW)==shadow['sha256'],'shadow changed')
     finally:
         log('terminal',hostMinimum=guard.low,innerMinimum=guard.minimum,devices=[len(fn()) for fn in
-            (devices,on.devices,base.devices)])
-        require(not devices() and not on.devices() and not base.devices() and backing()==bound,'settlement')
+            (devices,on.devices,base.devices,old_devices)])
+        require(not devices() and not on.devices() and not base.devices() and not old_devices() and backing()==bound,'settlement')
         log('image',sha256=digest(IMAGE))
         originals()
         sample(False,False)
@@ -235,7 +249,7 @@ def main():
         try:
             stream.write(b' '* (2*MIB))
             stream.seek(0)
-            log('spent',task=TASK,assignment=binding,executionScope='witnessed-native-link-only')
+            log('spent',task=TASK,assignment=binding,executionScope='measured-link-only')
             LOCK.mkdir()
             owner = dict(role=ROLE, sessionIdentifier=LV, task=TASK, pid=os.getpid(), time=time.time())
             with OWNER.open('x') as f:

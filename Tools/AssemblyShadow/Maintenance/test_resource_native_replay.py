@@ -41,14 +41,18 @@ class ReplayTests(unittest.TestCase):
             f=Path(d)/'link.map'
             text=('# Object files:\n[ 0] linker synthesized\n[ 1] item.o\n[ 2] '+
                   str(a.ARCHIVE)+'(lib.o)\n[ 3] /sdk/libSystem.tbd\n# Sections:\n')
-            f.write_text(text)
+            f.write_bytes(text.encode()+b'\xff\x80')
             self.assertEqual(a.link_inputs(f,['item.o'])[1],['/sdk/libSystem.tbd'])
             self.assertRaises(ValueError,a.link_inputs,f,['other.o'])
+            f.write_bytes(text.replace('baselib.a','libclang_rt.osx.a').encode())
+            self.assertRaises(ValueError,a.link_inputs,f,['item.o'])
+            f.write_bytes(text.replace('item.o',chr(128)).encode('latin1'))
+            self.assertRaises(UnicodeDecodeError,a.link_inputs,f,['item.o'])
             f.write_text(text.replace('baselib.a','another.a'))
             self.assertRaises(ValueError,a.link_inputs,f,['item.o'])
 
     def test_budget(self):
-        rows={str(i):i for i in range(96)}
+        rows={str(i):i for i in range(97)}
         raw=sum(rows.values())
         pin=n.sha(n.json.dumps(rows,sort_keys=True,separators=(',',':')).encode())
         self.assertLessEqual(n.RAW+n.cold.HELD+n.LIMIT,33*n.GIB)

@@ -73,12 +73,50 @@ class Inputs:
         return self.records[str(path)][1]
 
 
+RUNTIME=Path('/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.osx.a')
+RUNTIME_HASH='041502ce699c8eddffb92c7313701371f80a2b3a9eefc921ac58232d4390fc84'
+
+
+def members(path,expected,selection):
+    import struct
+    body=path.read_bytes()
+    require(hashlib.sha256(body).hexdigest()==expected,'archive hash')
+    magic,count=struct.unpack_from('>II',body)
+    require(magic==0xcafebabe and 1<=count<=8,'fat format')
+    arches=[struct.unpack_from('>IIIII',body,8+20*i) for i in range(count)]
+    (_,_,start,size,_),=[a for a in arches if a[:2]==(0x100000c,0)]
+    data=body[start:start+size]
+    require(len(data)==size and data.startswith(b'!<arch>\n'),'archive format')
+    pos=8
+    result={}
+    while pos<size:
+        head=data[pos:pos+60]
+        require(len(head)==60 and head[-2:]==b'`\n','entry header')
+        length=int(head[48:58])
+        payload=data[pos+60:pos+60+length]
+        require(len(payload)==length and length>0,'entry size')
+        name=head[:16].strip()
+        if name.startswith(b'#1/'):
+            n=int(name[3:])
+            require(0<n<length,'entry name')
+            name=payload[:n].rstrip(b'\0')
+            payload=payload[n:]
+        label=str(path)+'('+name.decode('ascii')+')'
+        if label in selection:
+            require(label not in result and payload[:8]==b'\xcf\xfa\xed\xfe\x0c\x00\x00\x01','member')
+            result[label]=[len(payload),hashlib.sha256(payload).hexdigest()]
+        pos+=60+length+(length%2)
+    require(pos==size and result,'no selected members')
+    return result
+
+
 def link_inputs(path,products):
-    text=path.read_text()
-    require(text.count('# Object files:\n')==1 and text.count('# Sections:')==1,'map format')
-    rows=text.split('# Object files:\n')[1].split('# Sections:')[0].splitlines()
+    raw=path.read_bytes()
+    header,separator,_=raw.partition(b'\n# Sections:\n')
+    require(separator and header.count(b'# Object files:\n')==1,'map format')
+    rows=header.split(b'# Object files:\n')[1].decode('utf-8').splitlines()
     names=[x.split('] ',1)[1] for x in rows]
-    members=[x for x in names if x.startswith(str(ARCHIVE)+'(') and x.endswith(')')]
+    members=[x for x in names if x.startswith((str(ARCHIVE)+'(',str(RUNTIME)+'(')) and x.endswith(')')]
     objects=[x for x in names if x.endswith('.o')]
     stubs=[x for x in names if x.endswith('.tbd')]
     require(members and stubs and names[0]=='linker synthesized' and
@@ -87,9 +125,9 @@ def link_inputs(path,products):
     return members,stubs
 
 
-def run(project,root,check,summary):
+def run(project,root,check,summary,prior):
     actions,proof=graph(project)
-    ledger=Inputs(project,root)
+    ledger=Inputs(project,prior)
     require(ledger.bind(ARCHIVE)==ARCHIVE_HASH,'baselib')
     for tool in (CXX,LD):
         ledger.bind(tool)
@@ -130,46 +168,23 @@ def run(project,root,check,summary):
         check()
 
     log('start',graph=DAG,proof=proof,environment=env,project=str(project),tools=ledger.records)
+    source=prior/'actions.jsonl'
+    require(digest(source)=='b163bc21a3d84577fa296cd322d80a683c8164f510e0712428f27dd38e58d2ab',
+            'compile ledger')
+    records=list(map(json.loads,source.read_bytes().splitlines()))
+    products=[v for v in records if v['event']=='product']
+    require(len(products)==427 and {x['index'] for x in products}==set(actions)-{631},'compiler coverage')
     outputs={}
-    order=sorted((i for i in actions if i!=631),key=lambda i:('-include-pch' in actions[i],
-                 not actions[i][actions[i].index('-o')+1].endswith('.pch'),i))
-    for seq,i in enumerate(order):
-        args=actions[i].copy()
-        index=args.index('-o')+1
-        original=args[index]
-        output=root/(str(i)+Path(original).suffix)
-        pch=[]
-        if '-include-pch' in args:
-            slot=args.index('-include-pch')+1
-            prefix=outputs[args[slot]]
-            args[slot]=str(prefix)
-            pch=[str(prefix)]
-        require(not output.exists() and original not in outputs,'output collision')
-        label=str(i)
-        # The first pass uses the same frontend and dependency options as the witnessed pass.
-        # Its scratch output is never consumed.
-        probe=root/('scan'+output.suffix)
-        scan=root/(label+'.scan.d')
-        deps=root/(label+'.d')
-        require(not os.path.lexists(probe),'probe occupied')
-        args[index]=str(probe)
-        invoke(label+'.scan',args+['-MD','-MF',str(scan),'-MT','unit'])
-        names=dependencies(scan)
-        require(probe.is_file() and probe.resolve()==probe and probe.stat().st_nlink==1,'scan output')
-        probe.unlink()
-        inputs=sorted(set(names+pch+[CXX]))
-        before={k:ledger.bind(k) for k in inputs}
-        log('inputs',index=i,inputs=before,scan=digest(scan),original=original)
-        args[index]=str(output)
-        invoke(label,args+['-MD','-MF',str(deps),'-MT','unit'])
-        require(names==dependencies(deps) and all(ledger.bind(k)==v for k,v in before.items()),
-                'dependency discrepancy '+label)
-        require(output.resolve(strict=True)==output and output.stat().st_nlink==1,'product')
-        outputs[original]=output
-        log('product',index=i,dependencyFile=digest(deps),path=str(output),sha256=ledger.bind(output),
-            retainedSha256=digest(project/original))
-        if (seq+1)%25==0:
-            summary('progress',actions=seq+1)
+    for record in products:
+        args=actions[record['index']]
+        original=args[args.index('-o')+1]
+        path=prior/(str(record['index'])+Path(original).suffix)
+        require(record['path']==str(path) and path.resolve(strict=True)==path and
+                digest(path)==record['sha256'] and digest(project/original)==record['retainedSha256'],
+                'object binding')
+        outputs[original]=path
+    log('compileInputs',ledger=digest(source),products=products)
+    check()
     args=actions[631].copy()
     objects=[x for x in args if x.endswith('.o')]
     require(Counter(objects)==Counter(k for k in outputs if k.endswith('.o')) and len(objects)==425,
@@ -177,23 +192,29 @@ def run(project,root,check,summary):
     args=[str(outputs[x]) if x in outputs else x for x in args]
     binary=root/'GameAssembly.dylib'
     mapfile=root/'link.map'
+    install_name=args[args.index('-o')+1]
+    require(install_name=='Library/Bee/artifacts/MacStandalonePlayerBuildProgram/kh3cm/GameAssembly.dylib',
+            'install name')
     args[args.index('-o')+1]=str(binary)
-    probe=args.copy()
-    probe[probe.index('-o')+1]=str(root/'scan.dylib')
-    probe_map=root/'scan.map'
-    invoke('link.scan',probe+['-Wl,-map,'+str(probe_map),'-Wl,-t'])
+    args+=['-install_name',install_name]
+    probe_map=prior/'scan.map'
+    require(digest(probe_map)=='4b1f78bd398c0d06ff7a32c0e630af206f69ecdedfb9bf0f44ea89f40de75383',
+            'probe binding')
     products=[str(outputs[x]) for x in objects]
     selected,stubs=link_inputs(probe_map,products)
     args+=['-Wl,-map,'+str(mapfile),'-Wl,-t']
-    log('linkInputs',objects={x:ledger.bind(outputs[x],True) for x in objects},
+    archives=members(ARCHIVE,ARCHIVE_HASH,selected)
+    archives.update(members(RUNTIME,RUNTIME_HASH,selected))
+    require(len(archives)==len(selected)==4 and set(archives)==set(selected),'member census')
+    log('linkInputs',memberHashes=archives,runtimeArchive=ledger.bind(RUNTIME),objects={x:ledger.bind(outputs[x],True) for x in objects},
         stubs={x:ledger.bind(x) for x in stubs},members=selected,probeMap=digest(probe_map),
         archive=ledger.bind(ARCHIVE,True),linker=ledger.bind(LD,True))
     invoke('link',args)
-    members,linked=link_inputs(mapfile,products)
-    require(members==selected and linked==stubs,'link selection changed')
+    measured,linked=link_inputs(mapfile,products)
+    require(measured==selected and linked==stubs,'link selection changed')
     for name in list(ledger.records):
         ledger.bind(name,True)
-    log('linked',binary=digest(binary),map=digest(mapfile),archiveMembers=members,
+    log('linked',binary=digest(binary),map=digest(mapfile),archiveMembers=measured,
         files=ledger.records,acceptance=False)
-    return dict(actions=len(outputs),binary=digest(binary),map=digest(mapfile),members=len(members),
+    return dict(actions=len(outputs),binary=digest(binary),map=digest(mapfile),members=len(measured),
                 inputs=len(ledger.records),ledger=digest(events),runtimeAcceptance=False)
