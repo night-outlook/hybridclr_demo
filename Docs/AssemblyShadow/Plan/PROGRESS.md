@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[License recovered](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/SOURCE_REVIEW.md)** · Unity 2022.3.62f2 passed an isolated batch startup. PI checked the 77-root baseline. The previous releases are spent. Fresh ON generation awaits review.
+**[LV07 ON generation passed](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV08.md)** · License restored. IR reconciled the build and settlement. Preserve 79 roots. The ordinary 16 GiB pool cap is exceeded. LV08 requires separate review and release.
 
 **14 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · Review a fresh ON generation against the 77-root inventory. This build supplies current native inputs for the later supervised build and Player checks.
+**Next** · LV08 will recompile using the observed Bee inputs and verify the link and signed package before any Player work.
 
 ## What blocks H2
 

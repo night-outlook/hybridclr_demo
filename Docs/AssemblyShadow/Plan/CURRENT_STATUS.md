@@ -1,6 +1,6 @@
 # M07R / R03 · Local development resumed · 2026-12-14
 
-**[License recovered](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/SOURCE_REVIEW.md)** · Unity 2022.3.62f2 passed an isolated batch startup. PI checked the 77-root baseline. The previous releases are spent. Fresh ON generation awaits review.
+**[LV07 ON generation passed](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV08.md)** · License restored. IR reconciled the build and settlement. Preserve 79 roots. The ordinary 16 GiB pool cap is exceeded. LV08 requires separate review and release.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 

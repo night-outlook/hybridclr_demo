@@ -112,7 +112,7 @@ class Binding:
         return build.fingerprint(self.report())
 
 
-def compiler_inputs(generation, role):
+def compiler_inputs(generation, role, *, installed=False):
     """Determine original dependencies and tools before any supervised command runs."""
     project = generation.project
     paths = set()
@@ -143,8 +143,11 @@ def compiler_inputs(generation, role):
             probe = file(project/NATIVE_RELATIVE/'vm'/methods.SOURCE)
             require(probe in deps and project/args[-1] in deps and sha(probe) == build.TAIL_INPUTS[role][1],
                     'Wrong M probe at node 279')
-            methods.instrument(probe.read_text())
-            methods.header(project)
+            recipe = methods
+            if installed:
+                import generic_methods as recipe
+            recipe.instrument(probe.read_text())
+            recipe.header(project)
     require(link and (role == OFF or planned.get(279) == 'compile'), 'Missing link or M probe')
     snapshot = build.snapshot(paths)
     require(all(generation.deps.get(p) == dict(resolved=row['resolved'], sha256=row['sha256'])

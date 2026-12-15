@@ -272,6 +272,9 @@ class Context:
         self.ids = {}
         self.task = task
         self.lease = current_lease(task,self.device,self.release_sha)
+        self.load_protected(head)
+
+    def load_protected(self,head):
         historical = old.pinned(DEMO,git,RETURN,old.FOLDER+'LV07-R02/RESULT.json',RESULT_SHA,head)
         final = old.pinned(DEMO,git,RETURN,old.FOLDER+'LV07-R02/sealed-final-inventory.json',FINAL_SHA,head)
         prior = c.prior_inventory(DEMO,git)

@@ -248,7 +248,9 @@ def compile_plan(root, role, generation, index, sources):
     # Only the sealed output records survive for retired derived objects.
     exact(build.snapshot(sources), sources, 'Compiler input identity has changed')
     if binding is not None:
-        if variants:
+        if getattr(binding, 'installed', False):
+            from lv08 import verify_supervised
+        elif variants:
             from variant_native import verify_supervised
         elif getattr(binding, 'generic', False):
             from generic_sources import verify_supervised

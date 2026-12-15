@@ -108,7 +108,13 @@ def trace_files(lines):
     return libraries, objects, members
 
 
-def native(root, project, nodes, role, actions, *, rebuild=None):
+def native(root, project, nodes, role, actions, *, rebuild=None, installed=None):
+    if installed is not None:
+        from lv08 import Installed
+        require(type(installed) is Installed and rebuild is None and role=='candidate-methods',
+                'Wrong installed profile')
+        progress = installed.check_progress
+    guarded = installed is not None or rebuild is not None
     source_project = project
     if rebuild is not None:
         import modifier_native
@@ -146,7 +152,7 @@ def native(root, project, nodes, role, actions, *, rebuild=None):
                     from retained_handles import derive
                 elif role == 'candidate-methods':
                     from method_contracts import recipe
-                    derive = recipe(rebuild).derive
+                    derive = recipe(installed if installed is not None else rebuild).derive
                 elif role == 'candidate-dispatch':
                     from dispatch_matrix import derive
                 else:
@@ -198,9 +204,9 @@ def native(root, project, nodes, role, actions, *, rebuild=None):
     for step in ('pch', 'compile'):
         with ThreadPoolExecutor(max_workers=4) as workers:
             ids = [i for i in plan if plan[i][0] == step]
-            batch = 16 if rebuild is not None else max(1, len(ids))
+            batch = 16 if guarded else max(1, len(ids))
             for start in range(0, len(ids), batch):
-                if rebuild is not None:
+                if guarded:
                     progress(root, 256)
                 for i, source, action in workers.map(compile_one, ids[start:start+batch]):
                     _, _, rel, paths = plan[i]
@@ -208,7 +214,7 @@ def native(root, project, nodes, role, actions, *, rebuild=None):
                     artifacts[str(rel)] = action['outputs'][str(root/rel)]
                     if step == 'pch':
                         prefixes[str(rel)] = (source, paths | {sdk/'SDKSettings.json'})
-    if rebuild is not None:
+    if guarded:
         progress(root, 256)
     objects = {k for k in artifacts if k.endswith('.o')}
     require(len(artifacts) == len(plan)-1 and objects and
@@ -480,6 +486,9 @@ def build(root, trial, digest, role, *, binding=None):
             'Unpinned generation')
     if binding is not None:
         binding.require_trial(trial, digest, role)
+        if getattr(binding, 'installed', False):
+            import lv08
+            lv08.admit_build(binding,root)
     report = read(trial/'trial.json')
     generation_role = {'candidate-variants': 'candidate-release', 'candidate-tailrelease': 'candidate-release',
                        'candidate-dispatch': 'candidate-release', 'candidate-methods': 'candidate-release',
@@ -539,9 +548,11 @@ def build(root, trial, digest, role, *, binding=None):
     rebuild = binding if getattr(binding, 'candidate', None) is not None else None
     native_role = role if rebuild is not None or role in DERIVED_NODES else generation_role
     link = native(root, project, graph['Nodes'], native_role, actions,
-                  rebuild=rebuild)
+                  rebuild=rebuild, installed=binding if getattr(binding, "installed", False) else None)
     if rebuild is not None:
         rebuild.check_progress(root, 192)
+    if getattr(binding, 'installed', False):
+        binding.check_progress(root, 192)
     bundle, modes = package(root, project, old, graph, link, actions)
     require(snapshot(inputs) == inputs and recheck(trial) == baseline, 'Generation drift')
     counts = {k: baseline['counts'][k] for k in ('pch', 'compile', 'link')}

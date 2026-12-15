@@ -1,0 +1,226 @@
+"""LV08. Replay the specific installed ON generation without the old native overlay."""
+from copy import deepcopy
+from dataclasses import dataclass, asdict
+from pathlib import Path
+import json
+import sys
+
+import generic_methods
+import generic_sources
+import lv07_successor as prev
+import modifier_binding as mb
+import modifier_validation as validation
+import supervised_build as build
+from build_capture import file, read, sha, require
+from retained_handles import exact
+
+ROLE = mb.methods.ROLE
+TRIAL = prev.POOL/'fd999a6d-8dda-495f-91c2-5db853bff807'
+CONTROL = prev.POOL/'4fa05742-7680-4e6d-b979-c398864ee283'
+DEMO = '7d0286c089694df53eced9f284922055b46d5dcb'
+PINS = dict(prev.c.PINS,hybridclr_demo=DEMO)
+DIGEST = '3cce8641a775b52fe4296f332c2d39c95c636305390032dbe5f4c603674db839'
+LOGS = prev.COORD/'RESULTS/4f56193d-4b4b-41f8-804f-f8b5466b4c40.logs'
+GEN = '4503f993a9a20effcf1cf27feb6b65d2f2896138996989b0eed0ba569af5e7f9'
+RAW = '09967a25268d08c216f3d2b4cc95e45dcfe61419bb252bb09f38a0879153b87b'
+PREFLIGHT = '570ffe04a08609d2fb8c6b90afa5beea5b432d6e00ed9d6ce1805e26aff861cc'
+RELEASE = '8d3bfac7fe27cd7eb152f7a1d0ab015ac11c82c0aea3cc09cb853e78ed69de0b'
+
+
+def pinned(name,digest):
+    data=prev.checked_bytes(LOGS/name,prev.POOL.stat().st_dev,prev.c.M)
+    require(prev.sha256(data).hexdigest()==digest,'Changed LV07 receipt')
+    return prev.c.loads(data)
+
+
+def consumers(coverage):
+    require(coverage['probeActions']==[279] and coverage['derivedProbe'] is False and
+            coverage['probeSha256']==build.TAIL_INPUTS[ROLE][1], 'Wrong fresh probe')
+    mapping=deepcopy(coverage['sourceActions'])
+    row=mapping[generic_sources.LOGICAL]
+    require(row['compile']==[276] and not row['pch'], 'Unexpected original header consumers')
+    row['compile'].append(279)
+    generic_sources._coverage(mapping)
+    return mapping
+
+
+@dataclass(frozen=True)
+class Installed(mb.Binding):
+    generic = True
+    installed = True
+    instrumented: str
+
+    def check_progress(self,root,reserve):
+        require(root==CONTROL and _guard is not None,'LV08 scope missing')
+        _guard.measure(True,reserve)
+
+    def report(self):
+        return dict(kind='LV08InstalledMethodsV1',binding=asdict(self),generationSha256=GEN,
+                    libraryList=build.TRACE_SHA,buildAccepted=False,runtimeAcceptance=False)
+
+    def require_trial(self,trial,digest,role):
+        require(trial==TRIAL and str(trial)==self.trial and digest==self.digest==DIGEST and
+                role==self.role==ROLE and self.repositories==PINS,'Unbound LV08 trial')
+
+
+def load():
+    expected=pinned('generate.stdout',GEN)['inspection']
+    actual=prev.generation.inspect(TRIAL,PINS)
+    exact(actual,expected,'Installed generation drift')
+    gen,graph,payload,_=mb.src.read_generation(TRIAL,DIGEST,ROLE,PINS)
+    shared,libraries=mb.compiler_inputs(gen,ROLE,installed=True)
+    probe=file(TRIAL/'focused.cpp')
+    instrumented=mb.methods.sha_bytes(generic_methods.instrument(probe.read_text()).encode())
+    gen.binding=Installed(ROLE,str(TRIAL),DIGEST,PINS,sha(file(TRIAL/'prepared.json')),sha(probe),
+                          sha(graph),payload,gen.journal,build.fingerprint(gen.inputs),shared,libraries,
+                          consumers(actual['sourceCoverage']),instrumented)
+    gen.binding.require_trial(TRIAL,DIGEST,ROLE)
+    return gen
+
+
+def verify_supervised(project,root,mapping):
+    require(project==TRIAL/'projects/candidate-release' and root==CONTROL,'Foreign installed stage')
+    expected=consumers(pinned('generate.stdout',GEN)['inspection']['sourceCoverage'])
+    exact(mapping,expected,'Wrong installed consumers')
+    generic_sources.verify_consumers(project,root,mapping,generic_sources.FILES)
+
+
+def inventory():
+    paths=[]
+    device=prev.POOL.stat().st_dev
+    total=0
+    for folder in (TRIAL,prev.POOL/prev.ROOTS['audit'],prev.EXT):
+        prev.identity(folder,device,True)
+        for path in [folder,*sorted(folder.rglob('*'))]:
+            require(len(paths)<17000,'Inventory bound exceeded')
+            meta=prev.metadata(path.lstat())
+            if prev.stat.S_ISDIR(meta['mode']):
+                prev.identity(path,device,True)
+                value=sorted(p.name for p in path.iterdir())
+            else:
+                total+=meta['size']
+                require(total<=2*prev.c.G,'Inventory exceeds 2 GiB')
+                value=prev.sha256(prev.checked_bytes(path,device,256*prev.c.M,meta)).hexdigest()
+            paths.append((str(path),meta,value))
+    return len(paths),total,build.fingerprint(paths)
+
+G,M=prev.c.G,prev.c.M
+BASE=18794692608
+INVENTORY=(16686,1763956446,'e61dc5f7b7530b559cc2866f02a85a87cd5c59332bae107d6e0e0c4111fd9675')
+BINDING='f59b6ecb4303c721110798ee063278ba813ac89721efbddf867b41122b1e75f7'
+MARK=prev.FOLDER+'LV08_RELEASE.json'
+SCOPE='LV08-installed-methods-build'
+
+
+def budget(sample,prior,present,reserve=0):
+    rows=sample['rootAllocatedBytes']
+    added=rows[CONTROL.name] if present else 0
+    require(len(prior)==79 and CONTROL.name not in prior and type(added) is int and
+            0<=added<=G and type(reserve) is int and 0<=reserve<=1024,'Wrong LV08 growth')
+    exact(rows,{**prior,**({CONTROL.name:added} if present else {})},'LV08 roster drift')
+    measured,free=sample['retainedBytes'],sample['freeBytes']
+    require(type(measured) is int and measured==BASE+added and type(free) is int and
+            free>=(50*G if present else 74*G+8*M) and added+reserve*M<=G and
+            sample['capBytes']==16*G and sample['cleanupCreditBytes']==0 and
+            measured+prev.old.CHARGE+reserve*M<=20*G,'LV08 capacity refused')
+    return dict(measured=measured,charged=measured+prev.old.CHARGE,free=free,growth=added,reserveMiB=reserve)
+
+
+def release_spec(source,ir,lv):
+    return dict(scope=SCOPE,source=source,review=ir,regression=lv,generation=GEN,raw=RAW,
+                inventory=INVENTORY,binding=BINDING,trial=str(TRIAL),control=str(CONTROL),
+                cap=20*G,growth=G,peak=6*G,player=False)
+
+
+def authorize(task,head):
+    def git(*args):
+        return prev.git(prev.DEMO,*args).decode().strip()
+    source=git('rev-parse','HEAD^')
+    require(git('rev-parse','HEAD')==head and git('show','-s','--format=%P',head)==source
+            and git('diff','--name-only','--no-renames',source,head)==MARK,'Wrong LV08 release')
+    git('merge-base','--is-ancestor',DEMO,source)
+    raw=prev.git(prev.DEMO,'cat-file','blob',head+':'+MARK)
+    marker=prev.c.loads(raw)
+    exact(marker,release_spec(source,marker['review'],marker['regression']),'Wrong LV08 release fields')
+    for key,role in [('review','INDEPENDENT_REVIEW'),('regression','LOCAL_VALIDATION')]:
+        digest=marker[key]
+        require(prev.re.fullmatch('[a-f0-9-]{36}',digest['id']),'Wrong receipt name')
+        data=prev.checked_bytes(prev.COORD/'RESULTS'/(digest['id']+'.json'),prev.POOL.stat().st_dev,M)
+        row=prev.c.loads(data)
+        require(prev.sha256(data).hexdigest()==digest['sha256'] and row['role']==role and
+                row['taskId']==digest['id'] and row['status']=='COMPLETED' and
+                row['actualSHA']==dict(PINS,hybridclr_demo=source),'Wrong review or regression')
+        if key=='review':
+            require(row['verdict']=='PassLV08SourceOnly' and row['materialFindings']==[],'Unresolved review')
+    queue=read(prev.COORD/'QUEUE'/(task+'.json'))
+    require(queue['lv08ReleaseSha256']==prev.sha256(raw).hexdigest() and
+            queue['workspace']==read(prev.COORD/'WORKSPACE.json'),'Wrong task release')
+    for name,repo in queue['workspace']['repositories'].items():
+        path=Path(repo['path'])
+        require(not prev.git(path,'status','--porcelain') and
+                prev.git(path,'rev-parse','HEAD').decode().strip()==repo['sha']==
+                dict(PINS,hybridclr_demo=head)[name],'Workspace drift')
+    require(set(queue['workspace']['repositories'])==set(PINS),'Incomplete runner quartet')
+
+
+class Guard(prev.Context):
+    def __init__(self,task,head):
+        self.task,self.head,self.release_sha=task,head,RELEASE
+        self.device=prev.POOL.stat().st_dev
+        self.lease=prev.current_lease(task,self.device,RELEASE)
+        authorize(task,head)
+        self.ids={}
+        self.load_protected(head)
+        self.predecessor_sha=PREFLIGHT
+        self.rows=pinned('settlement-raw.stdout',RAW)['rootAllocatedBytes']
+        self.samples=[]
+
+    def measure(self,present,reserve=0,full=False):
+        self.check_lease()
+        if present:
+            self.directory(CONTROL)
+        else:
+            prev.absent(CONTROL)
+        if full:
+            authorize(self.task,self.head)
+            self.check(('audit','trial'))
+            require(inventory()==INVENTORY,'LV07 inventory drift')
+            live=prev.old.custody.audit(prev.old.custody.ROOT,*self.reports,counts=prev.old.COUNTS)
+            exact(live,self.expected,'Control custody changed')
+            for name in self.rows:
+                self.directory(prev.POOL/name)
+        raw=prev.space.sample('native-m',inventory=True)
+        self.samples.append(budget(raw,self.rows,present,reserve))
+        if full:
+            self.check(('audit','trial'))
+        self.check_lease()
+
+
+def admit_build(binding,root):
+    require(type(binding) is Installed and binding.fingerprint()==BINDING and root==CONTROL and
+            _guard is not None,'Unreleased installed build')
+    _guard.measure(False,1024,True)
+
+
+def main():
+    global _guard
+    require(sys.platform=='darwin' and len(sys.argv)==3,'Expected task and runner head')
+    _guard=Guard(*sys.argv[1:])
+    try:
+        _guard.measure(False,1024,True)
+        generation=load()
+        require(generation.binding.fingerprint()==BINDING,'Changed binding')
+        build.build(CONTROL,TRIAL,DIGEST,ROLE,binding=generation.binding)
+        _guard.measure(True,0,True)
+        audit=validation.audit(CONTROL,sha(file(CONTROL/'supervised.json')),generation)
+        require(load().binding.fingerprint()==BINDING,'Generation changed')
+    finally:
+        try:
+            _guard.measure(prev.os.path.lexists(CONTROL),0,True)
+        finally:
+            print(json.dumps(dict(samples=_guard.samples,lease=_guard.lease)),file=sys.stderr)
+            _guard=None
+    print(json.dumps(audit,sort_keys=True))
+
+
+_guard=None
