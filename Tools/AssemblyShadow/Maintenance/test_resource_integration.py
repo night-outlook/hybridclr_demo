@@ -10,11 +10,11 @@ from resource_capacity import Snapshot
 
 class NativeTests(unittest.TestCase):
     def test_budget(self):
-        rows={str(i):i for i in range(102)}
+        rows={str(i):i for i in range(103)}
         raw=sum(rows.values())
         pin=n.sha(n.json.dumps(rows,sort_keys=True,separators=(',',':')).encode())
         with patch.object(n,'RAW',raw),patch.object(n,'ROSTER',pin):
-            for entry,starting,floor in [(True,True,64),(False,True,63),(False,False,63)]:
+            for entry,starting,floor in [(True,True,60),(False,True,59),(False,False,59)]:
                 size=0 if entry else n.MIB
                 s=Snapshot('0'*64,1,rows if entry else {**rows,n.TASK:size},raw+size,
                            floor*n.GIB+n.LOGS-(0 if starting else size),n.LOGS)
@@ -25,7 +25,7 @@ class NativeTests(unittest.TestCase):
                 self.assertRaises(ValueError,n.capacity,s,not entry,starting)
 
     def test_limits(self):
-        self.assertEqual(n.live_floor(n.SIZE+8*n.MIB),63*n.GIB-n.SIZE)
+        self.assertEqual(n.live_floor(n.SIZE+8*n.MIB),59*n.GIB-n.SIZE)
         self.assertRaises(ValueError,n.live_floor,n.SIZE+8*n.MIB+1)
         self.assertLessEqual(n.RAW+n.signed.cold.HELD+n.LIMIT,38*n.GIB)
 
@@ -110,3 +110,15 @@ class NativeTests(unittest.TestCase):
                 n.match_players(on,before)
                 (app/'extra').write_bytes(b'')
                 self.assertRaises(ValueError,n.match_players,on,before)
+
+    def test_pair_read_only(self):
+        seen=[]
+        def remember(state,image,path,records,size,shadow=None,readonly=False):
+            seen.append((image,readonly))
+        with patch.object(n,'attach',side_effect=remember),patch.object(n,'digest',return_value='drift'):
+            self.assertRaisesRegex(ValueError,'frozen inputs',n.attach_pair,None)
+        self.assertEqual(seen,[(n.IMAGE,False),(n.PRIOR_IMAGE,True)])
+
+    def test_exact_launch_floor(self):
+        self.assertEqual(n.live_floor(0),59*n.GIB+n.LOGS)
+        self.assertGreater(n.live_floor(n.SIZE+8*n.MIB),50*n.GIB)

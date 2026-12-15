@@ -22,16 +22,19 @@ from resource_fixture_admission import (
     verify_owner, digest, read, parse, identity, sha, PINS, hdi, fixture, migration,
     relevant, processes, census, quiet, settle_handles, npm_manifest, npm_check, seed_delta)
 
-TASK = 'aa64399c-3d8e-420d-86bd-f3fdc87f111e'
+TASK = '0eb6c65b-d996-444c-acbf-412c5712e97c'
 ROOT = VARIANT_POOL/TASK
 LOG = COORD/'maintenance'/('native-'+TASK)
-OUTER = Path('/private/tmp/piaa64399c3d')
+PRIOR_OUTER = Path('/private/tmp/piaa64399c3d')
+PRIOR_IMAGE = VARIANT_POOL/'aa64399c-3d8e-420d-86bd-f3fdc87f111e'/'overlay.sparseimage'
+PRIOR_LOG = COORD/'maintenance/native-aa64399c-3d8e-420d-86bd-f3fdc87f111e'/'receipt.jsonl'
+OUTER = Path('/private/tmp/pi0eb6c65bd9')
 IMAGE = ROOT/'overlay.sparseimage'
 SHADOW = OUTER/'generation.shadow'
-SIZE = 2560*MIB
-LIMIT = 2688*MIB
-RAW = 37693009920
-ROSTER = 'f76a367b825581a3c80edd55827b26ed9a6e092569dd4a4b3f9a005c0c6209a9'
+SIZE = 1280*MIB
+LIMIT = 1408*MIB
+RAW = 38825480192
+ROSTER = 'a6428b57b9dacdedecf12f6058732e87df6693c87f5abafc7585ab0f229a6d23'
 SOURCE = '535d3229b2057bbd91119d2e57fab8a0587e54ac'
 ORIGINAL = '86dc0da0c9f4765c8cd7e7261625dc223be70274587dc4c9d395d21a9de7b64e'
 JOURNAL = '37efafea0b967e630fabbbec1ed6cba85926f4e6b4b18e546c52a010d4c0e8e0'
@@ -41,7 +44,7 @@ def capacity(s, entry, starting=True):
     prior = s.rows.copy()
     require((TASK not in prior) == entry, 'root presence')
     used = prior.pop(TASK, 0)
-    require(len(prior) == 102 and sum(prior.values()) == RAW and
+    require(len(prior) == 103 and sum(prior.values()) == RAW and
             sha(json.dumps(prior, sort_keys=True, separators=(',', ':')).encode()) == ROSTER,
             'protected allocation drift')
     require(s.whole == RAW+used and 0 <= used <= LIMIT and s.logs <= LOGS, 'allocation drift')
@@ -49,10 +52,10 @@ def capacity(s, entry, starting=True):
     require(charged+LIMIT <= 38*GIB and
             charged+used+(256 if starting else 0)*MIB <= 38*GIB,
             'reserve')
-    floor = (64 if entry else 63)*GIB+LOGS if starting else 63*GIB+LOGS-used
+    floor = (60 if entry else 59)*GIB+LOGS if starting else 59*GIB+LOGS-used
     require(s.free >= floor, 'free space')
     return dict(used=used, free=s.free, charged=charged+used, reserved=charged+LIMIT, logs=s.logs,
-                ordinary=plan(s.free, 13*GIB, RAW, LIMIT)[1])
+                ordinary=plan(s.free, 9*GIB, RAW, LIMIT)[1])
 
 
 def authorize():
@@ -68,8 +71,8 @@ def authorize():
     require(workspace['repositories']['hybridclr_demo']['path'] == str(DEMO)
             and workspace['repositories']['hybridclr_unity']['path'] == str(PACKAGE)
             and DEMO == VARIANT_POOL.parent/'assembly_shadow_h1r/hybridclr_demo', 'workspace')
-    require(q['nativeRelease'] == dict(task=TASK, operator=LV, capGiB=38, imageMiB=2560,
-            peakMiB=13312, growthMiB=2688, logsMiB=8, scope='production-integration-only',
+    require(q['nativeRelease'] == dict(task=TASK, operator=LV, capGiB=38, imageMiB=1280,
+            peakMiB=9216, growthMiB=1408, logsMiB=8, scope='paired-readonly-integration',
             source=workspace['repositories']['hybridclr_demo']['sha'], runner=digest(Path(__file__))),
             'release mismatch')
     review = COORD/'RESULTS'/(q['reviewId']+'.json')
@@ -103,6 +106,11 @@ MANIFEST=stage.MANIFEST
 
 
 def originals():
+    require(not prior_devices() and PRIOR_IMAGE.resolve(strict=True)==PRIOR_IMAGE and
+            PRIOR_IMAGE.stat().st_nlink==1 and
+            digest(PRIOR_IMAGE)=='5b2c23a4c55a1d5baf669b0e49d1637bf9ff47bdb407140ec7fc942336131ed2' and
+            digest(PRIOR_LOG)=='aa3bd04e45049a3a3f0e08a2da7eefaa349daf112a18d44b7196910035a71471',
+            'paired input custody')
     stage.originals()
     require(not stage.devices() and not stage.run_devices() and not off.devices()
             and stage.IMAGE.resolve(strict=True)==stage.IMAGE and stage.IMAGE.stat().st_nlink==1 and
@@ -257,6 +265,8 @@ def transaction(state,project,batch,events):
     with guarded_write(state,inventory.open,'x') as stream:
         json.dump(before,stream,sort_keys=True)
     inventory_pin=digest(inventory)
+    require(inventory_pin=='f646208c1b2de7c0b54a664123c524b523d198923e0a37cc33af07a9021be949' and
+            pin=='ab363c46dada5d29cc743ac65fee993aca8dff9d51282a9e414964cf84e2acee','prior pairing')
     state.log('graph',inputs=len(before),pin=inventory_pin,
               codec=digest(OUTER/'native-codec-source-verification.json'))
     match_players(on_path,packages)
@@ -266,7 +276,7 @@ def transaction(state,project,batch,events):
     require(digest(settings)==original and graph_snapshot(check)==before and digest(inventory)==inventory_pin,'integration input drift')
     verify()
     match_players(on_path,packages)
-    require(digest(pin_file)==pin and signed.actions.inventory(OUTER/'snapshot')==
+    require(digest(pin_file)==pin and signed.actions.inventory(PRIOR_OUTER/'snapshot')==
             packages[str(OFF_SNAPSHOT)],'inventory changed')
     state.log('verified',phase='integration',receipt=result['sha256'],policy=result['policyDomains'],
               patches=result['patches'],returnRoots=result['returnToBaselineRoots'])
@@ -274,7 +284,7 @@ def transaction(state,project,batch,events):
 
 def live_floor(allocated):
     require(0 <= allocated <= SIZE+8*MIB, 'unbounded backing')
-    return 63*GIB+LOGS-allocated
+    return 59*GIB+LOGS-allocated
 
 
 def devices():
@@ -347,7 +357,7 @@ def spawn(state,cmd,project,env,out):
         require(min(shutil.disk_usage(p).free for p in (OUTER,stage.OUTER,on.OUTER,ARTIFACTS))>=state.reserve and
                 min(shutil.disk_usage(p).free for p in (MOUNT,RUN,BUILDS))>=128*MIB and
                 IMAGE.lstat().st_blocks*512 <= LIMIT-state.reserve and
-                shutil.disk_usage(ROOT).free >= 63*GIB+LOGS, 'launch budget')
+                shutil.disk_usage(ROOT).free >= 59*GIB+LOGS, 'launch budget')
         barrier(state)
         require(not any(map(relevant,processes().values())),'new worker')
         verify_owner(state.job)
@@ -390,7 +400,7 @@ def launch(project, state, log, batch, phase):
 
 
 def sample(state, entry, starting):
-    s = measure(VARIANT_POOL,state.binding,LOG,integration=True)
+    s = measure(VARIANT_POOL,state.binding,LOG,paired=True)
     state.log('inventory', entry=entry, starting=starting, **vars(s))
     require(s.device == state.anchor[0], 'device changed')
     state.log('capacity',**capacity(s,entry,starting))
@@ -448,13 +458,17 @@ BUILDS=PROJECT/'Builds'
 ARTIFACTS=RUN.parent/'R03CompletionArtifacts'
 OFF_SNAPSHOT=RUN.parent/'M07PlayerInputs-4369d49eb2724d528273464666b4ade6'
 OFF_APP=BUILDS/'AssemblyShadow/M07/M07-Baseline-R03Completion-535d3229b205-NativeOff.app'
-BUILD_IMAGE=OUTER/'builds.sparseimage'
+BUILD_IMAGE=PRIOR_OUTER/'builds.sparseimage'
 REPORT_IMAGE=OUTER/'reports.sparseimage'
-STACK=[OUTER,stage.OUTER,on.OUTER,MOUNT,on.BASELINES,RUN,BUILDS,ARTIFACTS]
+STACK=[OUTER,PRIOR_OUTER,stage.OUTER,on.OUTER,MOUNT,on.BASELINES,RUN,BUILDS,ARTIFACTS]
 
 
 def records_for(image):
     return [d for d in base.plistlib.loads(hdi('info','-plist'))['images'] if d.get('image-path')==str(image)]
+
+
+def prior_devices():
+    return records_for(PRIOR_IMAGE)
 
 
 def builds():
@@ -500,27 +514,12 @@ def release_top(state):
     hdi('detach',layer.dev)
     require(not layer.records() and not layer.path.is_mount(),'layer detach')
     state.log('unmount',path=str(layer.path),device=layer.dev)
-    if layer.path in (MOUNT,off.OUTER,on.OUTER,stage.OUTER,OUTER):
+    if layer.path in (MOUNT,PRIOR_OUTER,on.OUTER,stage.OUTER,OUTER):
         layer.path.rmdir()
-    files={BUILDS:BUILD_IMAGE,ARTIFACTS:REPORT_IMAGE,stage.OUTER:SHADOW}
+    files={ARTIFACTS:REPORT_IMAGE,stage.OUTER:SHADOW}
     if layer.path in files:
         file=files[layer.path]
         state.log('nested',name=file.name,length=file.stat().st_size,sha256=digest(file))
-
-
-def prepare_off(state):
-    attach(state,off.IMAGE,off.OUTER,off.devices,off.SIZE,readonly=True)
-    require(digest(off.SHADOW)=='5266e380a6f3e93174d9d792a508cdd25068c07994ece927df7e0de3fd610642','OFF shadow')
-    attach(state,base.IMAGE,MOUNT,base.devices,base.SIZE,off.SHADOW,readonly=True)
-    require(digest(OFF_SNAPSHOT/'m07-player-build.json')==
-            '814cfea9bf3954bd72e366a7ab232e2de538d49ec813c86cc99a55a4f981815f','OFF source')
-    copy_exact(state,OFF_SNAPSHOT,OUTER/'snapshot')
-    require(copy_exact(state,OFF_APP,OUTER/'off-app')==
-            '5b4139bdb129e9c9e65a2d820cdb849fea6cc378151fb7edce339c0dce716db2','OFF inventory')
-    release_top(state)
-    release_top(state)
-    require(digest(base.IMAGE)==ORIGINAL and digest(off.IMAGE)==derived.OUTER_HASH,'OFF drift')
-    guarded_write(state,MOUNT.mkdir,0o700)
 
 
 def relocate(state,path,target,image,size,records):
@@ -541,7 +540,10 @@ def relocate(state,path,target,image,size,records):
 
 def attach_pair(state):
     attach(state,IMAGE,OUTER,devices,SIZE)
-    prepare_off(state)
+    attach(state,PRIOR_IMAGE,PRIOR_OUTER,prior_devices,2560*MIB,readonly=True)
+    require(digest(BUILD_IMAGE)=='64b5edc21827936dab1a14690c380bb34f18e3558921307ec8a59db49c54e342' and
+            signed.actions.tree(signed.actions.inventory(PRIOR_OUTER/'snapshot'))==
+            'a612d92ae47a8846be53d7154605e38a70523051a51e49a28934cce31ec2962c','frozen inputs')
     require(not os.path.lexists(SHADOW),'occupied shadow')
     attach(state,stage.IMAGE,stage.OUTER,stage.devices,stage.SIZE,SHADOW)
     require(digest(stage.SHADOW)=='c923ab98bbc50ef1a897de360b36cc3e0853eda6df16fddcb4a9fcf1d427f9a7' and
@@ -551,10 +553,13 @@ def attach_pair(state):
     attach(state,on.OUTPUT,on.BASELINES,on.output_devices,on.OUTPUT_SIZE,readonly=True)
     attach(state,stage.OUTPUT,RUN,stage.run_devices,stage.RUN_SIZE,readonly=True)
     require(shutil.disk_usage(MOUNT).free>=192*MIB,'project pressure')
-    relocate(state,BUILDS,MOUNT/'saved-builds',BUILD_IMAGE,1024*MIB,builds)
+    guarded_write(state,BUILDS.rename,MOUNT/'saved-builds')
+    guarded_write(state,BUILDS.mkdir,0o700)
+    attach(state,BUILD_IMAGE,BUILDS,builds,1024*MIB,readonly=True)
     relocate(state,ARTIFACTS,MOUNT/'saved-reports',REPORT_IMAGE,640*MIB,reports)
-    copy_exact(state,OUTER/'snapshot',OFF_SNAPSHOT)
-    copy_exact(state,OUTER/'off-app',OFF_APP)
+    copy_exact(state,PRIOR_OUTER/'snapshot',OFF_SNAPSHOT)
+    require(signed.actions.tree(signed.actions.inventory(OFF_APP))==
+            '5b4139bdb129e9c9e65a2d820cdb849fea6cc378151fb7edce339c0dce716db2','OFF inventory')
     require(signed.actions.tree(signed.actions.inventory(BUILDS/'AssemblyShadow/M07/M07-Baseline-R03Completion-535d3229b205.app'))
             =='cb532c41c3fac9a1ef6c4e9bd073703cf8b7562934e321c7b3c0943d96550fe0','ON inventory')
 
@@ -562,7 +567,7 @@ def attach_pair(state):
 def execute(state):
     log = state.log
     require(not os.path.lexists(ROOT) and not os.path.lexists(MOUNT), 'occupied location')
-    require(all(not os.path.lexists(p) for p in (off.OUTER,stage.OUTER,on.OUTER,OUTER)) and not base.devices() and not devices(),'occupied overlay')
+    require(all(not os.path.lexists(p) for p in (PRIOR_OUTER,stage.OUTER,on.OUTER,OUTER)) and not base.devices() and not devices(),'occupied overlay')
     originals()
     state.origin=base_identity()
     events=history()
@@ -574,14 +579,14 @@ def execute(state):
     monitor.start()
     state.monitor = monitor
     log('creation-start', free=state.low)
-    setup_hdi(state,'create','-size','2560m','-layout','GPTSPUD','-fs','HFS+','-volname','R03IAa643',
+    setup_hdi(state,'create','-size','1280m','-layout','GPTSPUD','-fs','HFS+','-volname','R03I0eb6',
         '-type','SPARSE',str(IMAGE))
     state.backing=charge()
     with state.gate:
         barrier(state)
         OUTER.mkdir(mode=0o700)
         barrier(state)
-        off.OUTER.mkdir(mode=0o700)
+        PRIOR_OUTER.mkdir(mode=0o700)
         barrier(state)
         stage.OUTER.mkdir(mode=0o700)
         barrier(state)
@@ -606,7 +611,7 @@ def detach(state):
     while state.layers:
         release_top(state)
     require(not any(f() for f in (devices,on.devices,base.devices,on.output_devices,stage.devices,
-                                  stage.run_devices,off.devices,builds,reports)),'unresolved mounts')
+                                  stage.run_devices,prior_devices,builds,reports)),'unresolved mounts')
     require(base_identity()==state.origin and digest(base.IMAGE)==ORIGINAL,'base changed')
     originals()
     state.log('detached',original=ORIGINAL)
@@ -677,7 +682,7 @@ def main():
         try:
             stream.write(b' '* (2*MIB))
             stream.seek(0)
-            log('spent',task=TASK,assignment=binding,executionScope='production-integration-only')
+            log('spent',task=TASK,assignment=binding,executionScope='paired-readonly-integration')
             LOCK.mkdir()
             owner = dict(role=ROLE, sessionIdentifier=LV, task=TASK, pid=os.getpid(), time=time.time())
             with OWNER.open('x') as f:
