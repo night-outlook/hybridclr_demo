@@ -285,7 +285,7 @@ def transaction(state,project,batch,events):
 def live_floor(allocated,initial=None):
     require(0 <= allocated <= SIZE+8*MIB, 'unbounded backing')
     if initial is None:
-        return 59*GIB+LOGS-allocated
+        return 59*GIB+LOGS
     require(initial>=60*GIB+LOGS,'missing admission')
     # Once the sole Editor is running, the observed host decline includes
     # transient VM use. Keep the entire unspent image, journal and 2 GiB
@@ -317,7 +317,7 @@ def pressure(state):
             and parse(COORD/'STATE.json')['activeTasks']=={ROLE:TASK},'withdrawn')
     free = shutil.disk_usage(ROOT).free
     state.low = min(state.low,free)
-    # Subtract only blocks already occupied by the one verified backing.
+    # Only an admitted Editor lifetime may use the peak allowance.
     allocated = 0
     if state.backing:
         require(charge()==state.backing,'backing changed')
@@ -373,6 +373,7 @@ def spawn(state,cmd,project,env,out):
         require(not any(map(relevant,processes().values())),'new worker')
         verify_owner(state.job)
         barrier(state)
+        require(not state.launched,'spent Editor')
         state.child = sp.Popen(cmd, cwd=project, env=env, stdin=sp.DEVNULL, stdout=out,
                                stderr=sp.STDOUT,start_new_session=True)
         state.launched=True

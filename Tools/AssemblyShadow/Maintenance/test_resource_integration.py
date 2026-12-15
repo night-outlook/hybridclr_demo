@@ -25,7 +25,7 @@ class NativeTests(unittest.TestCase):
                 self.assertRaises(ValueError,n.capacity,s,not entry,starting)
 
     def test_limits(self):
-        self.assertEqual(n.live_floor(n.SIZE+8*n.MIB),59*n.GIB-n.SIZE)
+        self.assertEqual(n.live_floor(n.SIZE+8*n.MIB),59*n.GIB+n.LOGS)
         self.assertRaises(ValueError,n.live_floor,n.SIZE+8*n.MIB+1)
         self.assertLessEqual(n.RAW+n.signed.cold.HELD+n.LIMIT,38*n.GIB)
 
@@ -133,3 +133,23 @@ class NativeTests(unittest.TestCase):
         self.assertRaises(ValueError,n.live_floor,0,initial-1)
         self.assertRaises(ValueError,n.live_floor,n.SIZE+8*n.MIB+1,initial)
         self.assertRaises(ValueError,n.live_floor,-1,initial)
+
+    def test_final_barrier_decline(self):
+        floor=59*n.GIB+n.LOGS
+        used=111153152
+        state=n.SimpleNamespace(gate=n.threading.RLock(),problem=None,job=None,layers=[],reserve=256*n.MIB,
+                                launched=False,initial=60*n.GIB+n.LOGS)
+        samples=iter([floor,floor,floor-64*n.MIB])
+        def pressure(s):
+            free=next(samples)
+            n.require(free>=n.live_floor(used,s.initial if s.launched else None),'host pressure')
+        with patch.object(n,'STACK',[]),patch.object(n,'processes',return_value={}), \
+             patch.object(n,'pressure',side_effect=pressure),patch.object(n,'sample'), \
+             patch.object(n,'verify_owner'),patch.object(n.shutil,'disk_usage',return_value=n.SimpleNamespace(free=floor)), \
+             patch.object(n,'IMAGE') as image,patch.object(n.sp,'Popen') as launch:
+            image.lstat.return_value.st_blocks=used//512
+            self.assertRaisesRegex(ValueError,'host pressure',n.spawn,state,[],None,{},None)
+            launch.assert_not_called()
+            self.assertFalse(state.launched)
+            self.assertEqual(n.live_floor(used),floor)
+            self.assertLess(n.live_floor(used,state.initial),floor-64*n.MIB)
