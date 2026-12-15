@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · [IR reconciled the 59 launches and checked graph evidence](stages/R03-reuse.md). PI separated 72 execution observations from performance data. Current resource builds still need compiler-to-process evidence. LV13 remains paused with the previous workspace lock preserved.
+**Next** · [IR reconciled the 59 launches and checked graph evidence](stages/R03-reuse.md). IR closed the documentation gap for 72 untimed observations. Current execution evidence is still required. Current resource builds still need compiler-to-process evidence. LV13 remains paused with the previous workspace lock preserved.
 
 ## What blocks H2
 
