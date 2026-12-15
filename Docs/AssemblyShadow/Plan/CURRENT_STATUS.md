@@ -1,6 +1,6 @@
 # M07R / R03 · RC5 evidence review · 2026-12-15
 
-**[Native ON built and replayed](stages/R03-editor-admission.md#native-on-generation-verified)** · Strict signing failed on ScriptingAssemblies.json. Keep the original. Action-time provenance, OFF and runtime verification remain open.
+**[Native ON built and checked read-only](stages/R03-editor-admission.md#native-on-generation-verified)** · Strict signature verification failed on ScriptingAssemblies.json. Keep the original. Action-time provenance, OFF and runtime verification remain open.
 
 **[LV12R · IR reconciled three OFF observations](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV12R_RESULT.md)** · The baseline and two ordinary metadata loads completed. LV12 remains a separate failed attempt. Keep all 95 roots and eight holds. Ordinary large writes remain blocked.
 
