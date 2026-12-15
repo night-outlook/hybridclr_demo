@@ -34,3 +34,22 @@ class LV09(TestCase):
             a.begin(a.RUNS[a.player.LOADS],a.player.LOADS,a.player.cases(a.player.LOADS))
         with self.assertRaises(ContractError):
             a.before_launch(None,None,None,None,None)
+
+    def test_extra_entry(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from unittest.mock import patch
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp).resolve()
+            (root/'unexpected-case').mkdir()
+            with patch.dict(a.RUNS,{a.player.LOADS:root}), patch.object(a.prev,'POOL',root):
+                with self.assertRaises(ContractError):
+                    a.roster(a.player.LOADS)
+
+    def test_precreation(self):
+        from unittest.mock import Mock,patch
+        g=Mock(allowed=a.player.GENERIC,present=[])
+        g.measure.side_effect=ContractError('No reserve')
+        with patch.object(a,'_guard',g),self.assertRaises(ContractError):
+            a.begin(a.RUNS[a.player.GENERIC],a.player.GENERIC,a.player.cases(a.player.GENERIC))
+        g.measure.assert_called_once_with(full=True,upcoming=True)

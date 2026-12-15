@@ -2,7 +2,6 @@
 import argparse
 from collections import Counter
 import json
-from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -194,13 +193,13 @@ def recheck(root):
             counts['dependencyFiles'] += int('depSha256' in fields)
         elif event == 'beeDependencies':
             counts['dependencyPaths'] = len(fields['files'])
-    with TemporaryDirectory() as tmp:
-        start = snapshots['beeBefore']
-        view = SimpleNamespace(project=project, build=build, native=native, config=config,
-                               generated_files=snapshots['generated']['files'], directory=Path(tmp).resolve(),
-                               record=record, action_inputs={}, old_deps=set(start['existingDependencies']),
-                               bee_before=start['files'])
-        bee_events.collect(view, receipt)
+    start = snapshots['beeBefore']
+    view = SimpleNamespace(project=project, build=build, native=native, config=config,
+                           generated_files=snapshots['generated']['files'], directory=root/'capture',
+                           replay=True, complete=result['collector']=='CapturedForAnalysis',
+                           record=record, action_inputs={}, old_deps=set(start['existingDependencies']),
+                           bee_before=start['files'])
+    bee_events.collect(view, receipt)
     return dict(kind='R03PostBuildReanalysis', trialSha256=sha(trial_path), journalTail=previous,
                 originalCollector=result['collector'], counts=dict(counts), repositories=prepared['repositories'],
                 nativeFiles=binding['verifiedNativeFiles'], appFiles=app_count,

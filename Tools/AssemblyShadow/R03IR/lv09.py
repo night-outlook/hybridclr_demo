@@ -19,8 +19,8 @@ MARK=prev.FOLDER+'LV09_RELEASE.json'
 RUNS={player.GENERIC:prev.POOL/'b68eca3a-c8ed-447f-9d65-1c43dea93c69',
       player.LOADS:prev.POOL/'d1dad943-fbcf-4be2-a6fa-0f96348f6da2'}
 SUITES=dict(native.SUITES,
-            normal=(581,'c3672c4cefc18db87522752f7209dd9b847d6cf3977e1c3ef59da3ef3fea0673'),
-            optimized=(581,'601617a1dc867f2f0c3f25e314836b9ef091699b9a3d8d89ccd5f521f9e1a18d'))
+            normal=(583,'c3672c4cefc18db87522752f7209dd9b847d6cf3977e1c3ef59da3ef3fea0673'),
+            optimized=(583,'601617a1dc867f2f0c3f25e314836b9ef091699b9a3d8d89ccd5f521f9e1a18d'))
 
 
 def release_spec(source,ir,lv):
@@ -85,7 +85,7 @@ class Guard(prev.Context):
         self.seals={}
         self.queue=[]
 
-    def measure(self,active=None,full=False):
+    def measure(self,active=None,full=False,upcoming=False):
         self.check_lease()
         for folder in (self.logs,self.temp,native.MAIN,native.CONTROL):
             self.directory(folder)
@@ -113,7 +113,7 @@ class Guard(prev.Context):
         logs=prev.space.allocated(self.logs)
         free=row['free']
         start=self.samples[0]['free'] if self.samples else free
-        reserve=16*M if active else 0
+        reserve=512*M if upcoming else (16*M if active else 0)
         require(logs<=8*M and start>=74*G+8*M and free>=50*G+reserve and
                 start-free+reserve<=2*G+logs,'LV09 volume budget')
         self.samples.append(dict(row,logs=logs))
@@ -150,7 +150,7 @@ def begin(root,role,rows):
     require(_guard is not None and _guard.allowed==role and role not in _guard.present and
             root==RUNS[role] and rows==player.cases(role) and len(rows)==(40 if role==player.GENERIC else 2),
             'Unreleased matrix')
-    _guard.measure(full=True)
+    _guard.measure(full=True,upcoming=True)
     _guard.allowed=None
     _guard.queue=player.cases(role)
 
@@ -159,7 +159,7 @@ def created(root,role):
     _guard.present.append(role)
     _guard.directory(root)
     (root/'user').mkdir(mode=0o700)
-    _guard.measure(role)
+    _guard.measure(role,upcoming=True)
 
 
 def staged(root,role):
@@ -191,6 +191,7 @@ def completed(root,role,result):
 
 
 def reconcile(role,generation,digest):
+    roster(role)
     result=validation.reconcile(RUNS[role],digest,native.CONTROL,PACKAGE,generation,role)
     require(result['result']=='Reconciled','Matrix not reconciled')
     return result['profile']['observations']
@@ -213,6 +214,7 @@ def main():
                     'Incomplete or rejected matrix')
             digest=sha(file(root/'matrix.json'))
             guard.measure(full=True)
+            roster(role)
             guard.closed[role]=(digest,guard.samples[-1]['added'][root.name])
             guard.seals[role]=snapshot(root,512*M)
             reports[role]=reconcile(role,generation,digest)
@@ -250,3 +252,20 @@ def snapshot(folder,limit):
             value=prev.sha256(prev.checked_bytes(path,device,256*M,meta)).hexdigest()
         entries.append((str(path),meta,value))
     return build.fingerprint(entries)
+
+
+def roster(role):
+    import modifier_ordinary
+    root=RUNS[role]
+    labels={r['id'] for r in player.cases(role)}
+    def names(path):
+        prev.identity(path,prev.POOL.stat().st_dev,True)
+        return set(os.listdir(path))
+    require(names(root)==labels|{'user','fixtures','matrix.json'} and
+            names(root/'fixtures')==names(root/'user')==labels,'Unexpected run roster')
+    stage=native.generic_methods.target if role==player.GENERIC else modifier_ordinary.target
+    for label in labels:
+        environment(root/label)
+        dll=Path(stage(root/'fixtures',label)['path'])
+        require(dll.parent==root/'fixtures'/label and names(dll.parent)=={dll.name},
+                'Unexpected fixture files')

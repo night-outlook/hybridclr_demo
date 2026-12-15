@@ -106,6 +106,11 @@ def dependencies(data, project, output, source, *, prefix=None):
 def retain(capture, data):
     key = digest(data)
     dest = capture.directory / key
+    if getattr(capture,'replay',False):
+        # Incomplete historical generations may have no retained copy.
+        if capture.complete or dest.exists():
+            require(sha(canonical_path(dest,directory=False))==key,'Changed retained Bee material')
+        return key
     if not dest.exists():
         with dest.open('xb') as stream:
             stream.write(data)
