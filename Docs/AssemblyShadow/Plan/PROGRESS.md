@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[LV12 stopped during O01](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV12R.md)** · The OFF build passed. No Player credit. Preserve 85 roots and all four allocation holds. Ordinary large writes remain blocked.
+**[LV12R · PI verified three OFF observations](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV12R_RESULT.md)** · The baseline and two ordinary metadata loads completed. LV12 remains a separate failed attempt. Keep 86 roots and four holds. Ordinary large writes remain blocked.
 
 **14 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · Review the capacity monitor and process settlement fix before running the OFF baseline and two ordinary loads. Then test managed calls after generic and initializer failures. Independent stage review remains open.
+**Next** · IR assessment of the retained LV12R observations is pending. LV13 work on managed calls after generic and initializer failures remains paused. Preserve the previous workspace lock and local changes.
 
 ## What blocks H2
 
@@ -25,8 +25,8 @@
 
 ## Next checkpoints
 
-1. **IR and LV** check the new 75-root accounting and generation entry point. **PI** resolves findings and records a separate release only after a pass.
-2. **PI** reconciles the actual graph and conservative storage charge before preparing supervised ordinary ON validation. Full ON/OFF, additional calls and RC5 remain open.
+1. **IR** assesses the OFF observations and their limits against the LV11 package when assigned. No repeat run is scheduled.
+2. **PI** records the remaining build provenance and runtime coverage gaps for RC6. Independent review preparation covered evidence through LV11.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
 ## Evidence so far

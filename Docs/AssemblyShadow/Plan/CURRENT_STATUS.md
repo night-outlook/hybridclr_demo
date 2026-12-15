@@ -1,6 +1,8 @@
-# M07R / R03 · Local development resumed · 2026-12-14
+# M07R / R03 · LV12R reviewed by PI · 2026-12-14
 
-**[LV12 stopped during O01](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV12R.md)** · The OFF build passed. No Player credit. Preserve 85 roots and all four allocation holds. Ordinary large writes remain blocked.
+**[LV12R · PI verified three OFF observations](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV12R_RESULT.md)** · The baseline and two ordinary metadata loads completed. LV12 remains a separate failed attempt. Keep 86 roots and four holds. Ordinary large writes remain blocked.
+
+IR coverage ends at LV11. LV12R independent assessment is pending. LV13 is paused with the previous workspace lock preserved. Both High findings remain open and H2 is pending.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 
