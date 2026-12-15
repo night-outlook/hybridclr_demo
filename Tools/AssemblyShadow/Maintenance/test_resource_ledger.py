@@ -104,3 +104,24 @@ class LedgerTests(TestCase):
                     with self.assertRaisesRegex(ValueError, 'failed writer drift'):
                         ledger.evaluate(self.root, self.entry, prefix,
                                         failed_return=replace(final, image_identity=(1, 100)))
+
+    def test_failed_off_keeps_on_capture(self):
+        on = self.row(7, 3900*MIB, 196*MIB)
+        off = self.row(8, ledger.BACKING, ledger.CAPTURE)
+        off = replace(off, sample=replace(off.sample, logs=rc.LOGS-ledger.LOG_TAIL))
+        rows = self.rows[:7]+(on, off)
+
+        def settle(extra_bytes=0, extra_logs=0, drift=0):
+            total = off.backing + off.capture + ledger.SETTLEMENT + extra_bytes
+            sample = replace(off.sample, whole=rc.RAW+total, logs=rc.LOGS+extra_logs,
+                             rows={**off.sample.rows, self.root.name: total})
+            final = replace(off, sample=sample, temporary=0, capture=off.capture+drift)
+            return ledger.evaluate(self.root, self.entry, rows, failed_return=final)
+
+        result = settle()
+        self.assertEqual(result['failedAt'], 'player-off')
+        self.assertEqual(result['chargedBytes'], rc.RAW+sum(rc.HOLDS)+rc.GROWTH)
+        self.assertEqual(result['logs'], rc.LOGS)
+        self.assertRaisesRegex(ValueError, 'cumulative pool limit', settle, extra_bytes=1)
+        self.assertRaisesRegex(ValueError, 'log limit', settle, extra_logs=1)
+        self.assertRaisesRegex(ValueError, 'failed writer drift', settle, drift=-1)

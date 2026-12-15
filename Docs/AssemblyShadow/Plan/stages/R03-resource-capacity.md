@@ -117,3 +117,50 @@ The final free-space delta was 3,785,658,368 bytes. Retained generation allocati
 | Finalize or fail | Only the final admitted command can cross 4 GiB. Keep settlement and partial outputs within 6 GiB and external diagnostics within 8 MiB. No further writer can start above 4 GiB. Stop on unknown demand. |
 
 **Decision.** No executable layout under the existing evidence. A revised proposal needs measured per-command pool allocations, a complete writer roster, independent bounds and separate review. Do not count sampled volume deltas as available pool credit or rerun the old generation to fill this gap.
+
+## Demand allocation and capture limits
+
+**Decision on 15 December.** Keep a fixed logical capacity with on-demand 1 MiB bands as a candidate. Reject resizing between actions and charging only the logical length. The host owns the backing directory and capture records. The proposed inner volume is separate from the canonical pool path. No replacement mount at a pinned path. The live runner, canonical volume rules and writer coverage have not been qualified for this design.
+
+The [offline ledger](../../../../Tools/AssemblyShadow/Maintenance/resource_ledger.py) checks nine command starts. PI matched the nine historical command start times to the nine before events after admission to within one millisecond. All nine receipts report exit zero and no remaining process group. The generation digest chain binds the five phase verification records and their final outer receipts (3, 6, 7, 8 and 9). The other four time matches are observational. No command supplied a matching quiet pool allocation.
+
+| Proposed account | Hard limit required before activation |
+|---|---:|
+| All backing blocks, band overhead, metadata and host allocation margin | 5,632 MiB |
+| Cumulative capture including ON records, digests and overhead | 448 MiB |
+| Separate failure settlement in the pool | 64 MiB |
+| Total new pool allocation | 6,144 MiB |
+| External logs including 1 MiB failure tail | 8 MiB |
+
+At each start the model reserves all unused backing and capture capacity plus settlement, even if the planned payload is small. It independently checks the phase reserve, log reserve, temporary peak and free-space barrier. Only charged blocks already present count toward the next start. The synthetic ON endpoint of 3,900 MiB allows 196 MiB of cumulative capture before OFF. One more byte blocks OFF. At failure, keep that capture and all partials unchanged, verify the protected roster and charge both tails. The calculator consumes hypothetical quiet boundaries. It cannot establish real identity, writer isolation, transient maxima or fresh admission.
+
+IR `f79fb47a` and LV `e3190113` reviewed and tested the initial model. IR `faf431e8` passed the expanded offline checks and reviewed both image records. LV `f88af38c` passed 19 tests per mode on `a0caac315`. PI added a combined failed OFF return at full capture and both exact tails, one-byte overruns and capture drift. PI passed 20 tests per mode with `python3 -B -m unittest test_resource_ledger test_resource_capacity test_space_policy` and the same command with `-O` in Maintenance.
+
+### Host observations
+
+The owner approved two small isolated images. PI tested them sequentially with 96 MiB nominal capacity, HFS+, a host Clang fixture, nine synthetic payloads of 1, 18, 1, 1, 1, 1, 2, 24 and 18 MiB and a final fill until ENOSPC. Both denied the attempted external write, preserved the sentinel and external record, detached and were removed. No further image operation is authorized by that approval.
+
+| Sample in bytes | Single sparse image | Bundle with 1 MiB bands |
+|---|---:|---:|
+| Initial | 10,489,856 | 8,118,272 |
+| After step 8 | 68,161,536 | 56,918,016 |
+| After step 9 | 79,695,872 | 75,792,384 |
+| Full | 102,764,544 | 100,671,488 |
+| Detached | 100,667,392 | 100,671,488 |
+
+The bundle reached 96 bands and exceeded nominal size by 8,192 bytes. The single image decreased by 2 MiB on detach. Do not credit the decrease. Samples do not bound transients or larger filesystems. The host free samples before and after each run were 81,302,024,192 to 82,611,343,360 and 82,609,213,440 to 82,609,340,416 bytes. Total peak was not measured. Retain the 36 KiB of local scripts, records and sentinels for review under coordination maintenance.
+
+| Local file | SHA-256 |
+|---|---|
+| demand-93FAC556-1E08-48ED-870E-6362EEDD7DA4.py | 9002c76672f8bedb81c5bda60edd69d7d27fd51f850b59bd712b03c48473a1d3 |
+| demand-b258bcc5-e114-4b86-a395-36f57c7ecd8e/record.jsonl | 5ed485268e4c03a08367b993308febf89f36f3ef3439e286734f537272a6328e |
+| bands-9456C357-EC33-49B2-BE90-258BE726ACEB.py | 514900ee4e62b3e94306f29aa22285f5f160b3651dcc8346e8c19ae1460f68a3 |
+| bands-d5f877c1-62ad-460c-8ea1-24994d991666/record.jsonl | e624eee5a4aee89e75212134cdb2021ef3987fe7e6ebe81d76c380b37675ee14 |
+
+### Capture sizing and remaining admission
+
+PI read the archived post-build object map pinned above. OFF had 412 unique SHA-256 values for 427 paths. All 412 were available and verified. Independent in-memory zlib 1.2.12 level 1 streams reduced 324,052,868 bytes to 104,599,104 bytes. Every decompressed digest matched. Rounding each stream up to 4 KiB gives 105,443,328 bytes before indices and other overhead. Only the 224 shared digests were available for ON at those paths. Its 188 unique digests were unavailable there. Record package, action and path separately even for duplicate bytes. Capture ON before OFF, enforce limits on actual compressed blocks and reject missing inputs. The OFF result cannot size ON or establish action-time provenance.
+
+After both tests the locked 86-row inventory and whole pool matched 21,307,920,384 bytes. Free space of 82,629,730,304 bytes was 1,130,520,576 short of the 78 GiB plus 8 MiB scenario. The 74 GiB barrier with full outstanding log reserve would allow at most 3,164,446,720 bytes of prior growth at that starting free space, assuming no other change. Remeasure at each command. The remaining Homebrew downloads (224,708 KiB) and empty public NuGet cache cannot close the gap. No further cleanup or credit.
+
+Before live use, establish a clean source path independent of paused edits, prove all direct and delegated writers are constrained, bound host metadata and transient allocation, verify band identities and action capture, and obtain separate review and a named release. Keep the ordinary cap, protected evidence, both High findings and H2 unchanged.
