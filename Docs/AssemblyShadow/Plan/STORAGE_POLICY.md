@@ -51,3 +51,7 @@ The [committed return](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R02/RES
 The local demo worktree pre-commit check rejects staged Player bundles, split evidence parts, individual blobs above 5 MiB and distinct changed blobs above 20 MiB per commit. Keep compact results and a reproducible evidence index in Git. Review exceptional legitimate assets explicitly. The check is local, not a central quota. It does not rewrite history or change remote settings.
 
 Old A–R archive parts, selected Player bundles and generated backup directories are sparse in this worktree only. S, scripts, logs and receipts remain available. For an individual file use `git show <commit>:<path>`. Before a historical tool needs full physical inputs, check the specific paths, budget for restoration, then materialize only the required trees. Reapply the saved sparse patterns after the read under the workspace lock. Check the working tree first and never force removal. Other checkouts are unchanged.
+
+## 15 Dec 2026 · R03 phased planning revision
+
+The owner granted PI continuing authorization to proceed to H2. PI adopts the requested 29 GiB phased planning ceiling for R03. This supersedes the 26 GiB planning ceiling for new reviewed plans only. Keep the ordinary 16 GiB limit, pinned historical policies, live volume checks, custody and separate one-use releases. No blanket execution or retirement. The first candidate is the [private npm import](stages/R03-editor-admission.md#private-npm-import). LV13 remains paused. Human approval of H2 stays with the owner.

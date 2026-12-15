@@ -4,11 +4,13 @@ import json
 import tarfile
 
 from resource_capacity import GIB, MIB, RAW, HOLDS, LOGS, ROSTER, require
-from resource_editor_admission import TASK, IMAGE, LOG, RECEIPT, sha, digest
+from resource_editor_admission import PREVIOUS as TASK, RECEIPT, sha, digest, COORD
 from resource_registry import CACHE
 from resource_supervisor import measure, read
 from space_policy import VARIANT_POOL
 
+IMAGE = VARIANT_POOL/TASK/'editor.sparseimage'
+LOG = COORD/'maintenance'/('editor-'+TASK)
 RETAINED = 2748329984
 IMAGE_SHA = 'ce1d07e00fa738fd2fc2d2b99adc85619c1a718a34812ecc4928c22490818c20'
 BUILTIN = 384819200

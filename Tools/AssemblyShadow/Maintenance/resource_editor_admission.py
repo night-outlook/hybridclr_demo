@@ -12,7 +12,7 @@ import time
 import threading
 from types import SimpleNamespace
 
-from resource_capacity import GIB, MIB, RAW, HOLDS, LOGS, ROSTER, VARIANT_POOL, require
+from resource_capacity import GIB, MIB, HOLDS, LOGS, VARIANT_POOL, require
 from resource_supervisor import COORD, read, parse, identity, measure, verify_owner
 from resource_editor_inventory import DEMO, PACKAGE, TREES, PACKAGE_TREE, git, registry
 from resource_bee_probe import digest, BEE, PINS
@@ -21,20 +21,27 @@ from resource_editor_evidence import inputs, sources, verify_project
 
 BUILTIN_PIN = 'c51c6343dc2c2a9fc345f7db26a3ad804451704e21ac875772dcf0ec993fe533'
 
-TASK = '65d0ded1-853d-487f-ad47-78788fa6f81f'
+RAW = 24056250368
+ROSTER = '91aac9dc953f9905b8eeebf402aabfe08360a436a82b8db2455dd8ae59740a08'
+OLD_SHA = 'ce1d07e00fa738fd2fc2d2b99adc85619c1a718a34812ecc4928c22490818c20'
+PIN = '2bf55aa38649c63c9112c5f86e9f8d71deb45737945b51112da015bff754392f'
+SHARED = Path('/Users/ah/Library/Unity/cache/npm')
+LIMIT = 6656*MIB
+TASK = '92f7bea4-b7d9-42c2-aa0a-9dbfd0494bf1'
+PREVIOUS = '65d0ded1-853d-487f-ad47-78788fa6f81f'
 LV = '01a2697b-06b0-7371-a8fa-e770a89210bb'
 PI = '01a2789b-53e9-7ad1-ae67-637cdba2cfff'
 ROOT = VARIANT_POOL/TASK
-MOUNT = Path('/private/tmp/pi65d0ded185')
+MOUNT = Path('/private/tmp/pi92f7bea4b7')
 IMAGE = ROOT/'editor.sparseimage'
 LOG = COORD/'maintenance'/('editor-'+TASK)
 LOCK = COORD/'LOCKS/workspace'
 OWNER = LOCK/'owner.json'
 RECEIPT = Path(__file__).with_name('editor_registry_receipt.json')
 UNITY = Path(BEE).parent/'MacOS/Unity'
-SIZE = 2944*MIB
+SIZE = 6528*MIB
 ROLE = 'LOCAL_VALIDATION'
-PROFILE = '(version 1)(allow default)(deny file-write*)(allow file-write* (subpath (param "ROOT")))(allow file-write-data (literal "/dev/null"))(allow file-write-create file-write-unlink (literal (param "UPM")) (regex #"^/private/tmp/ilpp[.]sock-'+'[0-9a-f]'*32+'$"))'
+PROFILE = '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))(allow network-outbound (remote ip "localhost:*"))(deny file-read* (subpath "/Users/ah/Library/Unity/cache") (subpath "/Users/ah/Library/Caches/Unity/upm") (subpath "/Users/ah/GitHub/hybridclr"))(deny file-write*)(allow file-write* (subpath (param "ROOT")))(allow file-write-data (literal "/dev/null"))(allow file-write-create file-write-unlink (literal (param "UPM")) (regex #"^/private/tmp/ilpp[.]sock-'+'[0-9a-f]'*32+'$"))'
 BOOT = """import os,sys
 s='/private/tmp/Unity-Upm-'+str(os.getpid())+'.sock'
 if os.path.lexists(s):raise FileExistsError(s)
@@ -50,18 +57,18 @@ def capacity(s, entry, starting=True):
     prior = s.rows.copy()
     require((TASK not in prior) == entry, 'root presence')
     used = prior.pop(TASK, 0)
-    require(len(prior) == 86 and sum(prior.values()) == RAW and
+    require(len(prior) == 87 and sum(prior.values()) == RAW and
             sha(json.dumps(prior, sort_keys=True, separators=(',', ':')).encode()) == ROSTER,
             'protected allocation drift')
-    require(s.whole == RAW+used and 0 <= used <= (2 if starting else 3)*GIB and s.logs <= LOGS, 'allocation drift')
+    require(s.whole == RAW+used and 0 <= used <= (GIB if starting else LIMIT) and s.logs <= LOGS, 'allocation drift')
     charged = RAW+sum(HOLDS)
-    require(charged+3*GIB <= 23*GIB and
-            charged+used+(6 if entry else 4 if starting else 0)*GIB <= 26*GIB,
+    require(charged+LIMIT <= 29*GIB and
+            charged+used+(6 if entry else 4 if starting else 0)*GIB <= 29*GIB,
             'reserve')
-    floor = (77 if entry and starting else 74)*GIB+LOGS
+    floor = (75 if entry else 74)*GIB+LOGS if starting else 74*GIB+LOGS-used
     require(s.free >= floor, 'free space')
-    return dict(used=used, free=s.free, charged=charged+used, reserved=charged+3*GIB, logs=s.logs,
-                ordinary=plan(s.free, 24*GIB, RAW, 6*GIB)[1])
+    return dict(used=used, free=s.free, charged=charged+used, reserved=charged+LIMIT, logs=s.logs,
+                ordinary=plan(s.free, 24*GIB, RAW, LIMIT)[1])
 
 
 def authorize():
@@ -77,13 +84,14 @@ def authorize():
     require(workspace['repositories']['hybridclr_demo']['path'] == str(DEMO)
             and workspace['repositories']['hybridclr_unity']['path'] == str(PACKAGE)
             and DEMO == VARIANT_POOL.parent/'assembly_shadow_h1r/hybridclr_demo', 'workspace')
-    require(q['editorRelease'] == dict(task=TASK, operator=LV, capGiB=23, imageMiB=2944,
-            peakMiB=24576, growthMiB=3072, logsMiB=8, scope='managed-import-only',
+    require(q['editorRelease'] == dict(task=TASK, operator=LV, capGiB=29, imageMiB=6528,
+            peakMiB=24576, growthMiB=6656, logsMiB=8, scope='offline-npm-import',
             source=workspace['repositories']['hybridclr_demo']['sha'], runner=digest(Path(__file__))),
             'release mismatch')
     review = COORD/'RESULTS'/(q['reviewId']+'.json')
     r = parse(review)
     require(sha(read(review)) == q['reviewDigest'] and r['role'] == 'INDEPENDENT_REVIEW'
+            and r['proposedTask']==TASK and r['operator']==LV and r['runnerSha256']==digest(Path(__file__))
             and r['status'] == 'COMPLETED' and r['actualSHA'] ==
             {k:v['sha'] for k,v in workspace['repositories'].items()} and r['editorReleaseReady'] is True,
             'review')
@@ -138,18 +146,53 @@ def stage(project,state):
         checkout(DEMO, tree, project/name,state)
     require(git(PACKAGE,'rev-parse','HEAD^{tree}').decode().strip() == PACKAGE_TREE, 'package tree')
     checkout(PACKAGE, PACKAGE_TREE, project.parent/'hybridclr_unity',state)
-    cache = project/'Library/PackageCache'
-    cache.mkdir(parents=True)
     proof = parse(RECEIPT)
     require(digest(project/'Packages/packages-lock.json') == proof['lockSha256'], 'lock drift')
-    for name, spec in proof['packages'].items():
+    rows = npm_manifest(proof)
+    npm = MOUNT/'upm/npm'
+    for rel,(length,expected) in rows.items():
         barrier(state)
-        folder = name+'@'+spec['version']
-        src = DEMO/'Library/PackageCache'/folder
-        require(src.resolve() == src, 'redirected cache')
-        shutil.copytree(src, cache/folder, symlinks=True, copy_function=shutil.copyfile)
-        require(registry(cache/folder, name, spec['version']) ==
-                {k:spec[k] for k in ('files','size','digest')}, 'registry mismatch')
+        src = SHARED/rel
+        require(src.resolve(strict=True)==src and src.is_file() and
+                src.stat().st_size==length and digest(src)==expected, 'shared npm drift')
+        dest = npm/rel
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        with src.open('rb') as raw, dest.open('xb') as out:
+            shutil.copyfileobj(raw,out,1024*1024)
+    state.npm = npm_check(npm,rows)
+    state.log('seed',files=len(rows),digest=PIN,bytes=sum(n for n,h in rows.values()))
+
+
+def npm_manifest(proof):
+    raw = read(COORD/'maintenance'/('editor-'+PREVIOUS)/'pi-npm.json')
+    require(sha(raw)==PIN,'npm receipt')
+    data = json.loads(raw)
+    rows = data['files']
+    require(len(rows)==57 and data['image']==OLD_SHA and data['unchanged'] is True,
+            'unverified npm inventory')
+    for name,spec in proof['packages'].items():
+        key = f"packages.unity.com/{name}/{spec['version']}/package.tgz"
+        require(rows[key][1]==spec['archiveSha256'],'unverified npm archive')
+    return rows
+
+
+def npm_check(folder,rows):
+    current = {}
+    for path in folder.rglob('*'):
+        require(path.resolve(strict=True)==path,'npm redirect')
+        if path.is_dir():
+            continue
+        rel = str(path.relative_to(folder))
+        require(path.is_file() and [path.stat().st_size,digest(path)]==rows[rel], 'npm mismatch')
+        st = path.stat()
+        current[rel] = (st.st_dev,st.st_ino,st.st_mtime_ns,st.st_ctime_ns)
+    require(current.keys()==rows.keys(),'npm files')
+    return current
+
+
+def live_floor(allocated):
+    require(0 <= allocated <= SIZE+8*MIB, 'unbounded backing')
+    return 74*GIB+LOGS-allocated
 
 
 def hdi(*args):
@@ -240,8 +283,12 @@ def pressure(state):
             and ROOT.stat().st_dev == state.anchor[0], 'host identity')
     free = shutil.disk_usage(ROOT).free
     state.low = min(state.low,free)
-    # Reserve all 24 GiB again on every observation, even after growth.
-    require(free >= 74*GIB+LOGS, 'host pressure')
+    # Subtract only blocks already occupied by the one verified backing.
+    allocated = 0
+    if state.backing:
+        require(charge()==state.backing,'backing changed')
+        allocated = IMAGE.lstat().st_blocks*512
+    require(free >= live_floor(allocated), 'host pressure')
     if state.backing:
         require(charge() == state.backing and list(ROOT.iterdir()) == [IMAGE], 'backing drift')
     if state.volume:
@@ -275,8 +322,9 @@ def spawn(state,cmd,project,env,out):
     with state.gate:
         verify_owner(state.job)
         require(mount_device()==state.device, 'mount drift')
-        require(shutil.disk_usage(MOUNT).free >= 960*MIB and
-                IMAGE.lstat().st_blocks*512 <= 2*GIB, 'launch budget')
+        require(shutil.disk_usage(MOUNT).free >= 5260*MIB and
+                IMAGE.lstat().st_blocks*512 <= GIB and
+                shutil.disk_usage(ROOT).free >= 74*GIB+LOGS, 'launch budget')
         barrier(state)
         state.child = sp.Popen(cmd, cwd=project, env=env, stdin=sp.DEVNULL, stdout=out,
                                stderr=sp.STDOUT,start_new_session=True)
@@ -349,7 +397,7 @@ def settle_handles(log):
 
 
 def sample(state, entry, starting):
-    s = measure(VARIANT_POOL,state.binding,LOG)
+    s = measure(VARIANT_POOL,state.binding,LOG,editor_import=True)
     state.log('inventory', entry=entry, starting=starting, **vars(s))
     require(s.device == state.anchor[0], 'device changed')
     state.log('capacity',**capacity(s,entry,starting))
@@ -360,6 +408,9 @@ def sample(state, entry, starting):
 def execute(state):
     log = state.log
     require(not os.path.lexists(ROOT) and not os.path.lexists(MOUNT), 'occupied location')
+    old = VARIANT_POOL/PREVIOUS/'editor.sparseimage'
+    require(old.resolve(strict=True)==old and old.stat().st_nlink==1 and digest(old)==OLD_SHA,
+            'previous image drift')
     sample(state,True,True)
     ROOT.mkdir(mode=0o700)
     state.root = identity(ROOT)
@@ -368,7 +419,7 @@ def execute(state):
     monitor.start()
     state.monitor = monitor
     log('creation-start', free=state.low)
-    hdi('create','-size','2944m','-layout','GPTSPUD','-fs','HFS+','-volname','R03Editor65d0',
+    hdi('create','-size','6528m','-layout','GPTSPUD','-fs','HFS+','-volname','R03Editor92f7',
         '-type','SPARSE',str(IMAGE))
     state.backing = charge()
     MOUNT.mkdir(mode=0o700)
@@ -383,7 +434,7 @@ def execute(state):
     stage(project,state)
     before = sources(MOUNT)
     log('staged', source=sha(json.dumps(before, sort_keys=True).encode()), files=len(before))
-    require(mount_device() == state.device and shutil.disk_usage(MOUNT).free >= 960*MIB,
+    require(mount_device() == state.device and shutil.disk_usage(MOUNT).free >= 5260*MIB,
             'staging pressure or drift')
     sample(state,False,True)
     barrier(state)
@@ -393,8 +444,10 @@ def execute(state):
     changes = sorted(k for k in set(before)|set(after) if before.get(k) != after.get(k))
     log('source-check', changed=len(changes), sample=changes[:32],
         source=sha(json.dumps(after, sort_keys=True).encode()))
-    require(not changes, 'source tree changed')
     package_check(project)
+    require(npm_check(MOUNT/'upm/npm',npm_manifest(parse(RECEIPT)))==state.npm, 'npm drift')
+    log('package-integrity',registry=20,seed=PIN)
+    require(not changes, 'source tree changed')
     log('managed', **verify_project(project))
     dlls = sorted((project/'Library/ScriptAssemblies').glob('*.dll'))
     require(dlls and (project/'Library/Bee/tundra.log.json').is_file(), 'missing compilation')
@@ -484,7 +537,7 @@ def main():
         try:
             stream.write(b' '* (2*MIB))
             stream.seek(0)
-            log('spent',task=TASK,assignment=binding,executionScope='managed-import-only')
+            log('spent',task=TASK,assignment=binding,executionScope='offline-npm-import')
             LOCK.mkdir()
             owner = dict(role=ROLE, sessionIdentifier=LV, task=TASK, pid=os.getpid(), time=time.time())
             with OWNER.open('x') as f:
