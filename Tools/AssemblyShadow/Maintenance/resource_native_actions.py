@@ -1,4 +1,4 @@
-"""Replay a pinned native graph from read-only inputs. No signing or application launch."""
+"""Replay a pinned native graph from read-only inputs. Sign only a derived copy. No application launch."""
 from collections import Counter
 import hashlib
 import json
@@ -20,10 +20,13 @@ PROFILE = ('(version 1)(allow default)(deny network*)(deny file-write*)'
            '(allow file-write* (subpath (param "ROOT")))(allow file-write-data (literal "/dev/null"))')
 
 
-def graph(project):
-    path = project/'Library/Bee/Playeraa14284c.dag.json'
+OFF_DAG='ce5209893f2a4bd6f7e05d98237a6e4f028f7bba558c5f41363c30beb64dfd23'
+
+
+def graph(project,off=False):
+    path = project/'Library/Bee'/('Player673a83c5.dag.json' if off else 'Playeraa14284c.dag.json')
     raw = path.read_bytes()
-    require(path.resolve(strict=True)==path and hashlib.sha256(raw).hexdigest()==DAG,'graph pin')
+    require(path.resolve(strict=True)==path and hashlib.sha256(raw).hexdigest()==(OFF_DAG if off else DAG),'graph pin')
     nodes = json.loads(raw)['Nodes']
     proof = declarations(nodes)
     actions = {}
@@ -31,7 +34,7 @@ def graph(project):
         if node['Annotation'].split()[0] in ('C_Mac_arm64','C_Mac_arm64Pch','Link_Mac_arm64'):
             args = shlex.split(node['Action'])
             require(args[0]==CXX and [a for a in args if 'HYBRIDCLR_ENABLE_ASSEMBLY_SHADOW' in a]
-                    ==['-DHYBRIDCLR_ENABLE_ASSEMBLY_SHADOW=1'] and args.count('-o')==1 and
+                    ==['-DHYBRIDCLR_ENABLE_ASSEMBLY_SHADOW='+('0' if off else '1')] and args.count('-o')==1 and
                     args[args.index('-o')+1]==node['Outputs'][0], 'action mismatch')
             actions[i] = args
     require(len(actions)==428 and actions[631].count(str(ARCHIVE))==1,'action count')
@@ -168,13 +171,17 @@ def compare(before,after,allowed):
             (k in allowed or before[k]==after[k]) for k in before),'unexpected package delta')
 
 
-def package(project,root,binary,invoke,log,check):
+def package(project,root,binary,invoke,log,check,off=False):
     import shutil
-    original=project/'Builds/AssemblyShadow/M07/M07-Baseline-R03Completion-535d3229b205.app'
+    name='M07-Baseline-R03Completion-535d3229b205'+('-NativeOff' if off else '')+'.app'
+    original=project/'Builds/AssemblyShadow/M07'/name
+    original_digest='1416b97da90913a698657b8baa9b14acfc1eb34df87a15b2944d77a5e73e1a13' if off else SOURCE_TREE
+    full_digest=('5b4139bdb129e9c9e65a2d820cdb849fea6cc378151fb7edce339c0dce716db2' if off else
+                 'cb532c41c3fac9a1ef6c4e9bd073703cf8b7562934e321c7b3c0943d96550fe0')
     dest=root/original.name
     before=inventory(original)
-    require(sum(v[1]!='directory' for v in before.values())==27 and original_tree(before)==SOURCE_TREE and
-            tree(before)=='cb532c41c3fac9a1ef6c4e9bd073703cf8b7562934e321c7b3c0943d96550fe0','source application')
+    require(sum(v[1]!='directory' for v in before.values())==27 and original_tree(before)==original_digest and
+            tree(before)==full_digest,'source application')
     log('source',files=before,sha256=tree(before))
     check()
     for key in sorted(before,key=lambda k:(len(Path(k).parts),k)):
@@ -219,9 +226,75 @@ def trace(path,products):
     return sorted(stubs),sorted(selected)
 
 
+def compile_off(actions,root,check,summary,project,ledger,log,invoke):
+    outputs={}
+    order=sorted((i for i in actions if i!=631),key=lambda i:('-include-pch' in actions[i],
+                 not actions[i][actions[i].index('-o')+1].endswith('.pch'),i))
+    for seq,i in enumerate(order):
+        args=actions[i].copy()
+        index=args.index('-o')+1
+        original=args[index]
+        output=root/(str(i)+Path(original).suffix)
+        pch=[]
+        if '-include-pch' in args:
+            slot=args.index('-include-pch')+1
+            prefix=outputs[args[slot]]
+            args[slot]=str(prefix)
+            pch=[str(prefix)]
+        require(not output.exists() and original not in outputs,'output collision')
+        label=str(i)
+        # The first pass uses the same frontend and dependency options as the witnessed pass.
+        # Its scratch output is never consumed.
+        probe=root/('scan'+output.suffix)
+        scan=root/(label+'.scan.d')
+        deps=root/(label+'.d')
+        require(not os.path.lexists(probe),'probe occupied')
+        args[index]=str(probe)
+        invoke(label+'.scan',args+['-MD','-MF',str(scan),'-MT','unit'])
+        names=dependencies(scan)
+        require(probe.is_file() and probe.resolve()==probe and probe.stat().st_nlink==1,'scan output')
+        probe.unlink()
+        inputs=sorted(set(names+pch+[CXX]))
+        before={k:ledger.bind(k) for k in inputs}
+        log('inputs',index=i,inputs=before,scan=digest(scan),original=original)
+        args[index]=str(output)
+        invoke(label,args+['-MD','-MF',str(deps),'-MT','unit'])
+        require(names==dependencies(deps) and all(ledger.bind(k)==v for k,v in before.items()),
+                'dependency discrepancy '+label)
+        require(output.resolve(strict=True)==output and output.stat().st_nlink==1,'product')
+        outputs[original]=output
+        log('product',index=i,dependencyFile=digest(deps),path=str(output),sha256=ledger.bind(output),
+            retainedSha256=digest(project/original))
+        if (seq+1)%25==0:
+            summary('progress',actions=seq+1)
+    return outputs
+
+
+def retained_on(actions,prior,project,log,check):
+    source=prior/'actions.jsonl'
+    require(digest(source)=='b163bc21a3d84577fa296cd322d80a683c8164f510e0712428f27dd38e58d2ab',
+            'compile ledger')
+    records=list(map(json.loads,source.read_bytes().splitlines()))
+    products=[v for v in records if v['event']=='product']
+    require(len(products)==427 and {x['index'] for x in products}==set(actions)-{631},'compiler coverage')
+    outputs={}
+    for record in products:
+        args=actions[record['index']]
+        original=args[args.index('-o')+1]
+        path=prior/(str(record['index'])+Path(original).suffix)
+        require(record['path']==str(path) and path.resolve(strict=True)==path and
+                digest(path)==record['sha256'] and digest(project/original)==record['retainedSha256'],
+                'object binding')
+        outputs[original]=path
+    log('compileInputs',ledger=digest(source),products=products)
+    check()
+    return outputs
+
+
 def run(project,root,check,summary,prior):
-    actions,proof=graph(project)
-    ledger=Inputs(project,prior)
+    off=prior is None
+    actions,proof=graph(project,off)
+    ledger=Inputs(project,root if off else prior)
     require(ledger.bind(ARCHIVE)==ARCHIVE_HASH,'baselib')
     for tool in (CXX,LD):
         ledger.bind(tool)
@@ -261,24 +334,9 @@ def run(project,root,check,summary,prior):
         require(proc.returncode==0,'failed '+label+' '+dest.read_bytes()[:280].decode(errors='replace'))
         check()
 
-    log('start',graph=DAG,proof=proof,environment=env,project=str(project),tools=ledger.records)
-    source=prior/'actions.jsonl'
-    require(digest(source)=='b163bc21a3d84577fa296cd322d80a683c8164f510e0712428f27dd38e58d2ab',
-            'compile ledger')
-    records=list(map(json.loads,source.read_bytes().splitlines()))
-    products=[v for v in records if v['event']=='product']
-    require(len(products)==427 and {x['index'] for x in products}==set(actions)-{631},'compiler coverage')
-    outputs={}
-    for record in products:
-        args=actions[record['index']]
-        original=args[args.index('-o')+1]
-        path=prior/(str(record['index'])+Path(original).suffix)
-        require(record['path']==str(path) and path.resolve(strict=True)==path and
-                digest(path)==record['sha256'] and digest(project/original)==record['retainedSha256'],
-                'object binding')
-        outputs[original]=path
-    log('compileInputs',ledger=digest(source),products=products)
-    check()
+    log('start',graph=OFF_DAG if off else DAG,proof=proof,environment=env,project=str(project),tools=ledger.records)
+    outputs=(compile_off(actions,root,check,summary,project,ledger,log,invoke) if off else
+             retained_on(actions,prior,project,log,check))
     args=actions[631].copy()
     objects=[x for x in args if x.endswith('.o')]
     require(Counter(objects)==Counter(k for k in outputs if k.endswith('.o')) and len(objects)==425,
@@ -291,14 +349,21 @@ def run(project,root,check,summary,prior):
             'install name')
     args[args.index('-o')+1]=str(binary)
     args+=['-install_name',install_name]
-    probe_map=prior/'scan.map'
-    require(digest(probe_map)=='4b1f78bd398c0d06ff7a32c0e630af206f69ecdedfb9bf0f44ea89f40de75383',
-            'probe binding')
+    if off:
+        probe=args.copy()
+        probe[probe.index('-o')+1]=str(root/'scan.dylib')
+        probe_map=root/'scan.map'
+        prior_trace=root/'link.scan.log'
+        invoke('link.scan',probe+['-Wl,-map,'+str(probe_map),'-Wl,-t'])
+    else:
+        probe_map=prior/'scan.map'
+        prior_trace=prior/'link.scan.log'
+        require(digest(probe_map)=='4b1f78bd398c0d06ff7a32c0e630af206f69ecdedfb9bf0f44ea89f40de75383',
+                'probe binding')
+        require(digest(prior_trace)=='e3b5951d993ae03048d15f08839f6986ff0ba1023a3686d75953a42954da81ac','trace pin')
     products=[str(outputs[x]) for x in objects]
     selected,stubs=link_inputs(probe_map,products)
     args+=['-Wl,-map,'+str(mapfile),'-Wl,-t']
-    prior_trace=prior/'link.scan.log'
-    require(digest(prior_trace)=='e3b5951d993ae03048d15f08839f6986ff0ba1023a3686d75953a42954da81ac','trace pin')
     all_stubs,all_members=trace(prior_trace,products)
     require(set(stubs)<=set(all_stubs) and set(selected)<=set(all_members),'trace coverage')
     archives=bind_members(ledger,all_members)
@@ -314,7 +379,7 @@ def run(project,root,check,summary,prior):
     log('linked',binary=digest(binary),map=digest(mapfile),archiveMembers=measured,
         files=ledger.records,acceptance=False)
     linked_hash=digest(binary)
-    derived=package(project,root,binary,invoke,log,check)
+    derived=package(project,root,binary,invoke,log,check,off)
     require(digest(binary)==linked_hash,'linked product changed')
     return dict(**derived,tracedStubs=len(all_stubs),tracedMembers=len(archives),actions=len(outputs),binary=digest(binary),map=digest(mapfile),members=len(measured),
                 inputs=len(ledger.records),ledger=digest(events),runtimeAcceptance=False)
