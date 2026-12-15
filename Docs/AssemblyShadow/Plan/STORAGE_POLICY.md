@@ -63,3 +63,7 @@ Under continuing owner authorization, PI sets the next named managed shader impo
 ## 15 Dec 2026 · Editor archive overlap decision
 
 The shader release is spent. Under the continuing owner authorization, PI proposes a distinct one-use 33 GiB archive creation phase. Require independent approval and a sole exact LV task. At most 2 GiB new pool allocation, 12 GiB additional volume peak and 8 MiB external logs. No credit for any original. No deletion, relocation, materialized extraction or replacement under this decision. All earlier defaults remain unchanged.
+
+## 15 Dec 2026 · Lossless representation change
+
+PI proposes a separate storage decision under owner authority, subject to code review, LV tests and a new queue. Only the three named Editor images listed in the [custody decision](stages/R03-editor-admission.md#custody-decision) may change representation. Prior instructions to keep their uncompressed copies through reconciliation have been satisfied. Keep all their logical bytes, roots, logs, hashes, mappings, failure reproducers and all five holds. No permission for earlier roots or other files. No execution on this document alone. Keep the 33 GiB overlap ceiling during this phase, 12 GiB additional volume peak and 8 MiB external logs. Ordinary policy unchanged.
