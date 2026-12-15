@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 import shlex
+import re
 
 from resource_capacity import require
 from resource_bee_probe import BEE, digest
@@ -48,8 +49,88 @@ def verify_events(events, nodes, target):
     return idx, steps[0][0], steps[1][0]
 
 
+
+def resolution(project):
+    lock = json.loads((project/'Packages/packages-lock.json').read_bytes())['dependencies']
+    cache = project/'Library/PackageCache'
+    expected = {}
+    for name, info in lock.items():
+        kind, version = info['source'], info['version']
+        source = {'registry':1, 'builtin':2, 'embedded':3, 'local':4}[kind]
+        if source <= 2:
+            path = cache/(name+'@'+version)
+            if source == 2:
+                require(registry(path,name,version) == registry(BUILTINS/name,name,version),
+                        'builtin content drift')
+        else:
+            path = project/'Packages'/name if source == 3 else project.parent/'hybridclr_unity'
+            version = 'file:'+str(path)
+        require(path.resolve(strict=True) == path, 'redirected package')
+        expected[name] = (name+'@'+version, str(source), str(path), 'Packages/'+name)
+    require(len(expected) == 62 and set(cache.iterdir()) ==
+            {Path(v[2]) for v in expected.values() if v[1] in ('1','2')}, 'cache roster')
+    record = project/'Library/PackageManager/ProjectCache'
+    require(record.resolve(strict=True) == record, 'cache redirect')
+    check_records(record.read_text(), expected)
+    return expected
+
+
+def check_records(text, expected):
+    blocks = text.split('\n- packageId: ')
+    require(len(blocks) == len(expected)+1, 'package count')
+    actual = {}
+    for block in blocks[1:]:
+        def one(key):
+            value, = re.findall('^  '+key+': (.*)$',block,re.M)
+            return value
+        name = one('name')
+        require(name not in actual, 'duplicate package')
+        actual[name] = (block.splitlines()[0],one('source'),one('resolvedPath'),one('assetPath'))
+    require(actual == expected, 'unapproved resolution')
+
+
+def command(node, obj):
+    rsp = [obj[:-4]+ext for ext in ('.rsp','.rsp2')]
+    require(node['Action'] == f'"{DOTNET}" exec "{CSC}" /nostdlib /noconfig /shared '
+            f'"@{rsp[0]}" "@{rsp[1]}"' and node['Outputs'] ==
+            [obj,obj[:-4]+'.pdb',obj[:-4]+'.ref.dll'], 'compiler or output drift')
+    return rsp
+
+
+def response(project, obj, contents, extra):
+    require(extra.strip() in ('', f'/pathmap:"{project}"=.'), 'unexpected second response')
+    options = {'-out':obj, '-refout':obj[:-4]+'.ref.dll',
+               '/additionalfile':obj[:-4]+'.UnityAdditionalFile.txt'}
+    paths = []
+    for line in contents.splitlines():
+        if line.startswith('"') and line.endswith('.cs"') and line.count('"') == 2:
+            paths.append(line[1:-1])
+            continue
+        key, _, val = line.partition(':')
+        if key in options:
+            require(val == '"'+options.pop(key)+'"', 'output mismatch')
+        elif key in ('-r','-analyzer'):
+            require(re.fullmatch(r'"[^"]+\.dll"',val), 'invalid reference')
+            paths.append(val[1:-1])
+        else:
+            require(re.fullmatch(r'(-(?:define|langversion|target)|/(?:debug|nowarn|RuntimeMetadataVersion|preferreduilang)):[\w.+-]+|/(?:deterministic|unsafe[-+]|optimize[-+]|nologo|utf8output)',line),
+                    'unexpected option '+line[:80])
+    require(not options, 'missing output')
+    return paths
+
+
+def bound(project, path, roots):
+    target = project/path
+    require(target.resolve(strict=True) == target and target.is_file() and
+            any(target.is_relative_to(r) for r in roots), 'foreign input '+path[:160])
+    return target
+
+
 def verify_project(project):
     bee = project/'Library/Bee'
+    packages = resolution(project)
+    roots = [CSC.parents[3]/'PlaybackEngines'] + [Path(v[2]) for v in packages.values()] + [project/'Assets', bee/'artifacts'] + [
+        CSC.parent.parent/d for d in ('NetStandard','Tools/Unity.SourceGenerators','Managed','MonoBleedingEdge','PlaybackEngines','UnityReferenceAssemblies')]
     event_path = bee/'tundra.log.json'
     events = [json.loads(line) for line in event_path.read_bytes().splitlines()]
     first = events[0]
@@ -63,27 +144,42 @@ def verify_project(project):
         dest = 'Library/ScriptAssemblies/'+name+'.dll'
         copy, start, _ = verify_events(events,nodes,dest)
         obj, = nodes[copy]['Inputs']
-        compiler, began, end = verify_events(events,nodes,obj)
-        require(end < start and compiler in nodes[copy]['ToBuildDependencies']
-                and nodes[compiler]['Annotation'].startswith('Csc '), 'missing compilation edge')
-        args = shlex.split(nodes[compiler]['Action'])
-        require(str(DOTNET) in args and str(CSC) in args, 'wrong compiler')
-        rsp = [x[1:] for x in args if x.startswith('@')]
-        require(rsp and any(x.endswith('.rsp') for x in rsp), 'missing response')
-        paths = []
+        require(nodes[copy]['Annotation'] == 'CopyFiles '+dest, 'wrong copy')
+        final = obj
+        producer, began, end = verify_events(events,nodes,obj)
+        require(end < start and producer in nodes[copy]['ToBuildDependencies'], 'copy order')
+        if nodes[producer]['Annotation'].startswith('ILPostProcess '):
+            post = nodes[producer]
+            obj = post['Inputs'][0]
+            args = shlex.split(post['Action'])
+            require(args[0] == str(CSC.parent.parent/'Tools/ilpp/Unity.ILPP.Trigger/Unity.ILPP.Trigger')
+                    and args[2:5] == ['p',obj,str(Path(final).parent)]
+                    and Path(final) == Path(obj).parent/'post-processed'/Path(obj).name, 'postprocess')
+            for f in post['Inputs']:
+                bound(project,f,roots)
+            compiler, startc, endc = verify_events(events,nodes,obj)
+            require(endc < began and compiler in post['ToBuildDependencies'], 'postprocess order')
+            began = startc
+        else:
+            compiler = producer
+        node = nodes[compiler]
+        require(node['Annotation'].startswith('Csc ') and Path(obj).name == name+'.dll'
+                and bound(project,obj,[bee]), 'wrong compiler output')
+        rsp = command(node,obj)
+        texts = []
         for rel in rsp:
-            path = project/rel
-            require(path.resolve() == path and path.is_relative_to(bee), 'response outside Bee')
-            producer, _, finish = verify_events(events,nodes,rel)
-            require(finish < began and producer in nodes[compiler]['ToBuildDependencies'],
-                    'response order')
-            paths.extend(line.strip('"') for line in path.read_text().splitlines())
+            path = bound(project,rel,[bee])
+            writer, _, finish = verify_events(events,nodes,rel)
+            require(finish < began and writer in node['ToBuildDependencies'], 'response order')
+            texts.append(path.read_text())
+        paths = response(project,obj,*texts)
+        require(sorted(node['Inputs']) == sorted(paths+[rsp[0]]), 'compiler input disagreement')
         expected = (project.parent/'hybridclr_unity' if name == 'HybridCLR.Runtime' else project)/source
-        require(any(x.endswith(source) and (project/x).resolve() == expected
-                    and x in nodes[compiler]['Inputs'] for x in paths), 'missing expected script')
-        require((project/obj).resolve().is_relative_to(bee) and
-                (project/dest).resolve() == project/dest and digest(project/obj) == digest(project/dest),
-                'assembly copy mismatch')
+        require(expected in [bound(project,p,roots) for p in paths], 'wrong source')
+        require(bound(project,obj[:-4]+'.UnityAdditionalFile.txt',[bee]).read_text().strip()
+                == str(project), 'additional file')
+        require(digest(bound(project,final,[bee])) ==
+                digest(bound(project,dest,[project/'Library/ScriptAssemblies'])), 'assembly copy mismatch')
         result[name] = dict(sha256=digest(project/dest), responses={f:digest(project/f) for f in rsp},
-                            compile=compiler, copy=copy)
-    return dict(assemblies=result, graph=digest(graph), events=digest(event_path))
+                            compile=compiler, copy=copy, producer=producer, object=digest(project/obj))
+    return dict(assemblies=result, graph=digest(graph), events=digest(event_path), packages=packages)

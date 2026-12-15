@@ -14,7 +14,7 @@ class AdmissionTests(unittest.TestCase):
     def setUp(self):
         self.rows = {str(i):1 for i in range(86)}
         self.rows['0'] += RAW-86
-        self.entry = Snapshot('b'*64, 1, self.rows, RAW, 74*GIB+LOGS, 0)
+        self.entry = Snapshot('b'*64, 1, self.rows, RAW, 77*GIB+LOGS, 0)
         p = patch.object(a, 'ROSTER', a.sha(a.json.dumps(self.rows, sort_keys=True, separators=(',', ':')).encode()))
         p.start()
         self.addCleanup(p.stop)
@@ -53,3 +53,62 @@ class AdmissionTests(unittest.TestCase):
             raw.seek(0)
             with tarfile.open(fileobj=raw) as tar:
                 self.assertRaises(ValueError, contents, tar)
+
+    def test_outstanding(self):
+        self.assertRaises(ValueError, a.capacity, self.sample(2*GIB+1), False, True)
+        self.assertEqual(a.capacity(self.sample(3*GIB),False,False)['used'],3*GIB)
+        self.assertRaises(ValueError,a.capacity,self.sample(3*GIB+1),False,False)
+        self.assertRaises(ValueError,a.capacity,replace(self.sample(1),free=74*GIB+LOGS-1),False,False)
+
+    def test_failed_final_measurement_preserves_first_failure(self):
+        from unittest.mock import Mock
+        state = a.SimpleNamespace(log=Mock(),root=True,stop=Mock(),monitor=None,
+                                  problem=None,low=1,inner=1)
+        with patch.object(a,'execute',side_effect=ValueError('original')), \
+                patch.object(a,'detach',side_effect=RuntimeError('busy')), \
+                patch.object(a,'final_image') as image, \
+                patch.object(a,'sample',side_effect=ValueError('accounting')):
+            self.assertRaisesRegex(ValueError,'original',a.run,state)
+            image.assert_called_once()
+            events = [call.args[0] for call in state.log.call_args_list]
+            self.assertEqual(events,['failure','unknown','unknown','terminal'])
+
+    def test_raw_before_limits(self):
+        from unittest.mock import Mock
+        state = a.SimpleNamespace(log=Mock(),binding='x',anchor=(1,2))
+        with patch.object(a,'measure',return_value=self.sample(4*GIB)),patch.object(a,'authorize') as auth:
+            self.assertRaises(ValueError,a.sample,state,False,False)
+            self.assertEqual(state.log.call_args.args[0],'inventory')
+            auth.assert_not_called()
+
+    def test_helper_outlives_leader(self):
+        state = a.SimpleNamespace(pid=101,seen={})
+        with patch.object(a,'processes',return_value={102:(1,101,('a',),'helper'),103:(102,103,('b',),'child')}):
+            self.assertEqual(a.census(state),{102,103})
+        with patch.object(a,'processes',return_value={103:(1,103,('b',),'child')}):
+            self.assertEqual(a.census(state),{103})
+        with patch.object(a,'processes',side_effect=OSError):
+            self.assertRaises(OSError,a.census,state)
+
+    def test_spent(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder, patch.object(a,'LOG',a.Path(folder)), \
+                patch.object(a,'authorize',return_value='assigned'),patch.object(a,'execute') as run:
+            self.assertRaises(FileExistsError,a.main)
+            run.assert_not_called()
+
+    def test_package_records(self):
+        import resource_editor_evidence as e
+        expected = {'p':('p@1','1','/known','Packages/p')}
+        row = '\n- packageId: p@1\n  source: 1\n  resolvedPath: /known\n  name: p\n  assetPath: Packages/p'
+        e.check_records(row,expected)
+        for bad in (row+row,row.replace('/known','/other'),row.replace('source: 1','source: 2')):
+            self.assertRaises(ValueError,e.check_records,bad,expected)
+
+    def test_output_conflicts(self):
+        import resource_editor_evidence as e
+        contents = '-out:"foo.dll"\n-refout:"foo.ref.dll"\n/additionalfile:"foo.UnityAdditionalFile.txt"'
+        self.assertEqual(e.response('/project','foo.dll',contents,''),[])
+        for item in ('-out:"else.dll"', '/out:other.dll', '@else.rsp'):
+            self.assertRaises(ValueError,e.response,'/project','foo.dll',contents+'\n'+item,'')
+        self.assertRaises(ValueError,e.command,{'Action':f'tool {e.DOTNET} exec {e.CSC}'},'foo.dll')

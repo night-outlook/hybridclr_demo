@@ -9,6 +9,7 @@ import signal
 import subprocess as sp
 import sys
 import time
+import threading
 from types import SimpleNamespace
 
 from resource_capacity import GIB, MIB, RAW, HOLDS, LOGS, ROSTER, VARIANT_POOL, require
@@ -25,13 +26,13 @@ LV = '01a2697b-06b0-7371-a8fa-e770a89210bb'
 PI = '01a2789b-53e9-7ad1-ae67-637cdba2cfff'
 ROOT = VARIANT_POOL/TASK
 MOUNT = Path('/private/tmp/pi65d0ded185')
-IMAGE = ROOT/'editor.dmg'
+IMAGE = ROOT/'editor.sparseimage'
 LOG = COORD/'maintenance'/('editor-'+TASK)
 LOCK = COORD/'LOCKS/workspace'
 OWNER = LOCK/'owner.json'
 RECEIPT = Path(__file__).with_name('editor_registry_receipt.json')
 UNITY = Path(BEE).parent/'MacOS/Unity'
-SIZE = 1920*MIB
+SIZE = 2944*MIB
 ROLE = 'LOCAL_VALIDATION'
 PROFILE = '(version 1)(allow default)(deny file-write*)(allow file-write* (subpath (param "ROOT")))(allow file-write-data (literal "/dev/null"))(allow file-write-create file-write-unlink (literal (param "UPM")) (regex #"^/private/tmp/ilpp[.]sock-'+'[0-9a-f]'*32+'$"))'
 BOOT = """import os,sys
@@ -52,11 +53,12 @@ def capacity(s, entry, starting=True):
     require(len(prior) == 86 and sum(prior.values()) == RAW and
             sha(json.dumps(prior, sort_keys=True, separators=(',', ':')).encode()) == ROSTER,
             'protected allocation drift')
-    require(s.whole == RAW+used and 0 <= used <= 2*GIB and s.logs <= LOGS, 'allocation drift')
+    require(s.whole == RAW+used and 0 <= used <= (2 if starting else 3)*GIB and s.logs <= LOGS, 'allocation drift')
     charged = RAW+sum(HOLDS)
-    require(charged+2*GIB <= 22*GIB and charged+used+(6 if entry else 4)*GIB <= 26*GIB,
+    require(charged+3*GIB <= 23*GIB and
+            charged+used+(6 if entry else 4 if starting else 0)*GIB <= 26*GIB,
             'reserve')
-    floor = 74*GIB+LOGS if starting else 50*GIB
+    floor = (77 if entry and starting else 74)*GIB+LOGS
     require(s.free >= floor, 'free space')
     return dict(used=used, free=s.free, charged=charged+used, logs=s.logs,
                 ordinary=plan(s.free, 24*GIB, RAW, 6*GIB)[1])
@@ -75,8 +77,8 @@ def authorize():
     require(workspace['repositories']['hybridclr_demo']['path'] == str(DEMO)
             and workspace['repositories']['hybridclr_unity']['path'] == str(PACKAGE)
             and DEMO == VARIANT_POOL.parent/'assembly_shadow_h1r/hybridclr_demo', 'workspace')
-    require(q['editorRelease'] == dict(task=TASK, operator=LV, capGiB=22, imageMiB=1920,
-            peakMiB=24576, growthMiB=2048, logsMiB=8, scope='managed-import-only',
+    require(q['editorRelease'] == dict(task=TASK, operator=LV, capGiB=23, imageMiB=2944,
+            peakMiB=24576, growthMiB=3072, logsMiB=8, scope='managed-import-only',
             source=workspace['repositories']['hybridclr_demo']['sha'], runner=digest(Path(__file__))),
             'release mismatch')
     review = COORD/'RESULTS'/(q['reviewId']+'.json')
@@ -165,10 +167,100 @@ def charge():
     st = IMAGE.lstat()
     require(IMAGE.is_file() and not IMAGE.is_symlink() and st.st_nlink == 1
             and st.st_size <= SIZE+8*MIB and st.st_blocks*512 <= SIZE+8*MIB, 'image limit')
-    return st.st_dev, st.st_ino, st.st_size
+    return st.st_dev, st.st_ino
 
 
-def launch(project, backing, log):
+
+def processes():
+    data = sp.check_output(['/bin/ps','-axo','pid=,ppid=,pgid=,lstart=,comm='],
+                           timeout=8,text=True)
+    rows = {}
+    for line in data.splitlines():
+        pid,parent,group,*rest = line.split(None,8)
+        require(len(rest)==6, 'incomplete process census')
+        rows[int(pid)] = (int(parent),int(group),tuple(rest[:5]),rest[5])
+    require(os.getpid() in rows and 1 in rows, 'process census unavailable')
+    return rows
+
+
+def relevant(row):
+    path = row[-1]
+    return (path.startswith(str(UNITY.parents[3])+'/') or Path(path).name in
+            ('Unity','adb','dotnet','bee_backend','UnityPackageManager','UnityShaderCompiler',
+             'Unity.ILPP.Runner','VBCSCompiler','Unity.ILPP.Trigger'))
+
+
+def census(state):
+    rows = processes()
+    known = {pid for pid,(_,_,stamp,_) in rows.items() if state.seen.get(pid)==stamp}
+    while True:
+        found = {pid for pid,(parent,group,stamp,name) in rows.items()
+                 if parent in known or group == state.pid}
+        if found <= known:
+            break
+        known.update(found)
+    for pid in known:
+        state.seen[pid] = rows[pid][2]
+    return known | {pid for pid,row in rows.items() if relevant(row)}
+
+
+def quiet(state, log):
+    p = state.child
+    if p.poll() is None:
+        # Only the still-unreaped direct child can establish group ownership.
+        require(os.getpgid(p.pid) == p.pid, 'lost group')
+        os.killpg(p.pid,signal.SIGTERM)
+        try:
+            p.wait(timeout=10)
+        except sp.TimeoutExpired:
+            require(os.getpgid(p.pid) == p.pid, 'lost group')
+            os.killpg(p.pid,signal.SIGKILL)
+            p.wait(timeout=10)
+    settle_handles(log)
+    for _ in range(32):
+        if not census(state):
+            time.sleep(1)
+            if not census(state):
+                break
+        time.sleep(.5)
+    else:
+        raise ValueError('writer remains, PI reconciliation required')
+    require(not os.path.lexists('/private/tmp/Unity-Upm-'+str(p.pid)+'.sock')
+            and set(Path('/private/tmp').glob('ilpp.sock-*')) == state.sockets, 'IPC drift')
+    log('quiet', leader=p.pid, status=p.returncode, seen=state.seen)
+    state.child = None
+
+
+def pressure(state):
+    require(identity(VARIANT_POOL) == state.anchor and identity(ROOT) == state.root
+            and ROOT.stat().st_dev == state.anchor[0], 'host identity')
+    free = shutil.disk_usage(ROOT).free
+    state.low = min(state.low,free)
+    # Reserve all 24 GiB again on every observation, even after growth.
+    require(free >= 74*GIB+LOGS, 'host pressure')
+    if state.backing:
+        require(charge() == state.backing and list(ROOT.iterdir()) == [IMAGE], 'backing drift')
+    if state.volume:
+        require(identity(MOUNT) == state.volume and MOUNT.is_mount(), 'mount identity')
+        state.inner = min(state.inner,shutil.disk_usage(MOUNT).free)
+        require(state.inner >= 64*MIB, 'inner pressure')
+
+
+def watch(state):
+    while not state.stop.wait(.4):
+        try:
+            pressure(state)
+        except BaseException as exc:
+            state.problem = str(exc)[:512] or type(exc).__name__
+            return
+
+
+def barrier(state):
+    require(not state.problem, state.problem)
+    pressure(state)
+
+
+def launch(project, state, log):
     tmp = MOUNT/'tmp'
     tmp.mkdir()
     home = MOUNT/'home'
@@ -182,30 +274,21 @@ def launch(project, backing, log):
     log('command', argv=cmd, env=env)
     start = time.monotonic()
     with (MOUNT/'console.log').open('xb') as out:
-        p = sp.Popen(cmd, cwd=project, env=env, stdin=sp.DEVNULL, stdout=out,
-                     stderr=sp.STDOUT, start_new_session=True)
-        try:
-            log('launched', pid=p.pid)
-            low = SIZE
-            while p.poll() is None:
-                low = min(low, shutil.disk_usage(MOUNT).free)
-                require(time.monotonic()-start < 600 and low >= 64*MIB and
-                        shutil.disk_usage(ROOT).free >= 50*GIB+LOGS
-                        and charge() == backing and list(ROOT.iterdir()) == [IMAGE],
-                        'timeout, pressure or backing drift')
-                time.sleep(.5)
-        finally:
-            if p.poll() is None:
-                os.killpg(p.pid, signal.SIGTERM)
-                try:
-                    p.wait(timeout=10)
-                except sp.TimeoutExpired:
-                    os.killpg(p.pid, signal.SIGKILL)
-                    p.wait(timeout=10)
-    log('returned', status=p.returncode, minimumSample=low, elapsed=time.monotonic()-start)
+        require(not any(map(relevant, processes().values())), 'conflicting writer')
+        state.sockets = set(Path('/private/tmp').glob('ilpp.sock-*'))
+        state.seen = {}
+        p = state.child = sp.Popen(cmd, cwd=project, env=env, stdin=sp.DEVNULL, stdout=out,
+                                  stderr=sp.STDOUT,start_new_session=True)
+        state.pid = p.pid
+        log('launched',pid=p.pid)
+        while p.poll() is None:
+            census(state)
+            barrier(state)
+            require(time.monotonic()-start < 600, 'Editor timeout')
+            time.sleep(.5)
+    quiet(state,log)
+    log('returned',status=p.returncode,elapsed=time.monotonic()-start)
     require(p.returncode == 0, 'Editor failed')
-    require(not os.path.lexists('/private/tmp/Unity-Upm-'+str(p.pid)+'.sock'), 'UPM socket remains')
-    require(not sp.run(['pgrep','-x','Unity|bee_backend'],capture_output=True).stdout, 'writer remains')
 
 
 def package_check(project):
@@ -232,6 +315,7 @@ def settle_handles(log):
     require(len(pids) == 1 and 'cadb' in lines and 'n'+str(path) in lines, 'volume busy')
     pid = pids[0]
     require(read(path).startswith(('--- adb starting (pid '+str(pid)+')').encode())
+            and str(UNITY.parents[3]/'PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb').encode() in read(path)
             and b'fork-server server' in sp.check_output(['ps','-p',str(pid),'-o','command='])
             and b'ESTABLISHED' not in sp.check_output(['/usr/sbin/lsof','-nP','-a','-p',str(pid),'-i']),
             'unconfirmed adb ownership')
@@ -241,63 +325,124 @@ def settle_handles(log):
     log('settled-adb', pid=pid)
 
 
-def execute(job, binding, log):
-    def sample(entry, starting):
-        verify_owner(job)
-        require(authorize() == binding, 'release drift')
-        s = measure(VARIANT_POOL, binding, LOG)
-        log('capacity', entry=entry, starting=starting, **capacity(s, entry, starting))
+
+def sample(state, entry, starting):
+    s = measure(VARIANT_POOL,state.binding,LOG)
+    state.log('inventory', entry=entry, starting=starting, **vars(s))
+    require(s.device == state.anchor[0], 'device changed')
+    state.log('capacity',**capacity(s,entry,starting))
+    verify_owner(state.job)
+    require(authorize() == state.binding, 'release drift')
+
+
+def execute(state):
+    log = state.log
     require(not os.path.lexists(ROOT) and not os.path.lexists(MOUNT), 'occupied location')
-    sample(True, True)
-    require(shutil.disk_usage(VARIANT_POOL).free >= 74*GIB+2*GIB+LOGS, 'insufficient entry margin')
+    sample(state,True,True)
     ROOT.mkdir(mode=0o700)
-    root_id = identity(ROOT)
-    try:
-        log('creation-start', free=shutil.disk_usage(ROOT).free)
-        hdi('create','-size','1920m','-layout','GPTSPUD','-fs','HFS+','-volname','R03Editor65d0',
-            '-type','UDIF',str(IMAGE))
-        backing = charge()
-        MOUNT.mkdir(mode=0o700)
-        time.sleep(2)
+    state.root = identity(ROOT)
+    barrier(state)
+    monitor = threading.Thread(target=watch,args=(state,),daemon=True)
+    monitor.start()
+    state.monitor = monitor
+    log('creation-start', free=state.low)
+    hdi('create','-size','2944m','-layout','GPTSPUD','-fs','HFS+','-volname','R03Editor65d0',
+        '-type','SPARSE',str(IMAGE))
+    state.backing = charge()
+    MOUNT.mkdir(mode=0o700)
+    time.sleep(2)
+    barrier(state)
+    hdi('attach','-nobrowse','-noautoopen','-mountpoint',str(MOUNT),'-plist',str(IMAGE))
+    state.device = mount_device()
+    state.volume = identity(MOUNT)
+    log('mount', device=state.device, backing=state.backing, volume=state.volume)
+    project = MOUNT/'demo'
+    barrier(state)
+    stage(project)
+    before = sources(MOUNT)
+    log('staged', source=sha(json.dumps(before, sort_keys=True).encode()), files=len(before))
+    require(mount_device() == state.device and shutil.disk_usage(MOUNT).free >= 960*MIB,
+            'staging pressure or drift')
+    sample(state,False,True)
+    barrier(state)
+    launch(project,state,log)
+    barrier(state)
+    after = sources(MOUNT)
+    changes = sorted(k for k in set(before)|set(after) if before.get(k) != after.get(k))
+    log('source-check', changed=len(changes), sample=changes[:32],
+        source=sha(json.dumps(after, sort_keys=True).encode()))
+    require(not changes, 'source tree changed')
+    package_check(project)
+    log('managed', **verify_project(project))
+    dlls = sorted((project/'Library/ScriptAssemblies').glob('*.dll'))
+    require(dlls and (project/'Library/Bee/tundra.log.json').is_file(), 'missing compilation')
+    log('compiled', dlls={f.name:digest(f) for f in dlls},
+        events=digest(project/'Library/Bee/tundra.log.json'))
+    barrier(state)
+
+
+def detach(state):
+    if state.child is not None:
+        quiet(state,state.log)
+    if devices():
+        require(state.device and mount_device() == state.device and
+                identity(MOUNT) == state.volume, 'unconfirmed mount')
+        settle_handles(state.log)
+        state.volume = None
+        hdi('detach',state.device)
+    require(not devices() and not MOUNT.is_mount(), 'detach failed')
+    if state.device and MOUNT.exists():
+        MOUNT.rmdir()
+    state.log('detached')
+
+
+def final_image(state):
+    st = IMAGE.lstat()
+    state.log('image-stat', dev=st.st_dev, inode=st.st_ino, length=st.st_size,
+              allocation=st.st_blocks*512, devices=devices())
+    require(not devices() and not MOUNT.is_mount() and state.child is None
+            and identity(ROOT) == state.root and charge() == state.backing
+            and list(ROOT.iterdir()) == [IMAGE], 'final image unresolved')
+    state.log('image', sha256=digest(IMAGE))
+
+
+def settle(state):
+    issues = []
+    def check(name,fn):
         try:
-            hdi('attach','-nobrowse','-noautoopen','-mountpoint',str(MOUNT),'-plist',str(IMAGE))
-            device = mount_device()
-            log('mount', device=device, backing=backing)
-            project = MOUNT/'demo'
-            stage(project)
-            before = sources(MOUNT)
-            log('staged', source=sha(json.dumps(before, sort_keys=True).encode()), files=len(before))
-            require(mount_device() == device and charge() == backing and identity(ROOT) == root_id
-                    and list(ROOT.iterdir()) == [IMAGE] and shutil.disk_usage(MOUNT).free >= 384*MIB,
-                    'staging pressure or drift')
-            sample(False, True)
-            require(sp.run(['pgrep','-x','Unity|bee_backend|adb'],capture_output=True).returncode == 1,
-                    'conflicting process')
-            launch(project, backing, log)
-            after = sources(MOUNT)
-            changes = sorted(k for k in set(before)|set(after) if before.get(k) != after.get(k))
-            log('source-check', changed=len(changes), sample=changes[:32],
-                source=sha(json.dumps(after, sort_keys=True).encode()))
-            require(not changes, 'source tree changed')
-            package_check(project)
-            log('managed', **verify_project(project))
-            dlls = sorted((project/'Library/ScriptAssemblies').glob('*.dll'))
-            require(dlls and (project/'Library/Bee/tundra.log.json').is_file(), 'missing compilation')
-            log('compiled', dlls={f.name:digest(f) for f in dlls},
-                events=digest(project/'Library/Bee/tundra.log.json'))
+            fn()
+        except BaseException as exc:
+            issues.append((name,type(exc).__name__,str(exc)[:512]))
+            try:
+                state.log('unknown', issue=issues[-1])
+            except BaseException:
+                pass
+    if state.root:
+        check('detach',lambda:detach(state))
+    state.stop.set()
+    if state.monitor:
+        state.monitor.join()
+    if state.root:
+        check('image',lambda:final_image(state))
+    check('accounting',lambda:sample(state,not state.root,False))
+    check('monitor',lambda:require(not state.problem,state.problem))
+    state.log('terminal', issues=issues, freeMinimum=state.low, innerMinimum=state.inner)
+    require(not issues, 'hold workspace for reconciliation '+str(issues)[:1000])
+
+
+def run(state):
+    try:
+        execute(state)
+    except BaseException as exc:
+        try:
+            state.log('failure', kind=type(exc).__name__, message=str(exc)[:2048])
         finally:
-            if devices():
-                dev = mount_device()
-                settle_handles(log)
-                hdi('detach',dev)
-            require(not devices() and not MOUNT.is_mount(), 'detach failed')
-            if MOUNT.exists():
-                MOUNT.rmdir()
-            log('detached')
-        require(charge() == backing and identity(ROOT) == root_id, 'final image drift')
-        log('image', sha256=digest(IMAGE))
-    finally:
-        sample(False, False)
+            try:
+                settle(state)
+            except BaseException as secondary:
+                print('Unresolved settlement',repr(secondary),file=sys.stderr)
+        raise
+    settle(state)
 
 
 def main():
@@ -305,38 +450,42 @@ def main():
     LOG.mkdir(mode=0o700)
     path = LOG/'receipt.jsonl'
     with path.open('xb') as stream:
-        stream.write(b' '* (2*MIB))
-        stream.flush()
-        os.fsync(stream.fileno())
-        stream.seek(0)
         def log(event, **values):
             row = json.dumps(dict(event=event, timestamp=time.time(), **values)).encode()+b'\n'
-            require(stream.tell()+len(row) <= (MIB if event not in ('failure','closed') else 2*MIB),
+            require(stream.tell()+len(row) <= (2*MIB if event in
+                    ('failure','unknown','image-stat','image','inventory','terminal','closed') else MIB),
                     'log limit')
             stream.write(row)
             stream.flush()
             os.fsync(stream.fileno())
-        log('spent', task=TASK, assignment=binding, executionScope='managed-import-only')
-        LOCK.mkdir()
-        owner = dict(role=ROLE, sessionIdentifier=LV, task=TASK, pid=os.getpid(), time=time.time())
-        with OWNER.open('x') as f:
-            json.dump(owner,f)
-        job = SimpleNamespace(task=TASK, operator=LV, lock_sha256=sha(read(OWNER)),
-                              workspace_sha256=sha(read(COORD/'WORKSPACE.json')))
         try:
-            execute(job, binding, log)
-            log('complete', runtimeAcceptance=False, H2Passed=False)
+            stream.write(b' '* (2*MIB))
+            stream.seek(0)
+            log('spent',task=TASK,assignment=binding,executionScope='managed-import-only')
+            LOCK.mkdir()
+            owner = dict(role=ROLE, sessionIdentifier=LV, task=TASK, pid=os.getpid(), time=time.time())
+            with OWNER.open('x') as f:
+                json.dump(owner,f)
+            job = SimpleNamespace(task=TASK, operator=LV, lock_sha256=sha(read(OWNER)),
+                                  workspace_sha256=sha(read(COORD/'WORKSPACE.json')))
+            state = SimpleNamespace(binding=binding, job=job, log=log, root=None, backing=None,
+                volume=None, device=None, child=None, monitor=None, stop=threading.Event(),
+                anchor=identity(VARIANT_POOL), low=shutil.disk_usage(VARIANT_POOL).free,
+                inner=SIZE, problem=None)
+            run(state)
+            verify_owner(job)
+            log('closed',runtimeAcceptance=False,H2Passed=False)
+            stream.truncate()
+            os.fsync(stream.fileno())
         except BaseException as exc:
-            log('failure', kind=type(exc).__name__, message=str(exc)[:2048])
+            try:
+                log('failure',kind=type(exc).__name__,message=str(exc)[:2048],
+                    disposition='no retry, retain any owned lock for PI reconciliation')
+            except BaseException:
+                pass
             raise
-        finally:
-            require(parse(OWNER) == owner, 'owner drift')
-            if not MOUNT.is_mount() and not devices():
-                LOCK.rename(LOG/'owner')
-                log('closed')
-                stream.truncate()
-            else:
-                log('failure', message='workspace held for PI reconciliation')
+    verify_owner(job)
+    LOCK.rename(LOG/'owner')
 
 
 if __name__ == '__main__':

@@ -26,7 +26,7 @@
 ## Next checkpoints
 
 1. **PI** retains M06 statics, delegates and exceptions as separate correctness requirements across all four R00 profiles.
-2. **PI and LV** need traceable resource builds and remaining runtime checks. The 16 GiB cap blocks ordinary builds. [Isolated Unity Editor compilation and invocation passed](stages/R03-resource-capacity.md#isolated-editor-compilation-and-invocation). The last volume sample had only 7,958,528 spare bytes. Main-project package identity, full writer limits and an independent release remain open.
+2. **PI and LV** need traceable resource builds and remaining runtime checks. The 16 GiB cap blocks ordinary builds. [Isolated Unity Editor compilation and invocation passed](stages/R03-resource-capacity.md#isolated-editor-compilation-and-invocation). [PI verified 20 registry archives and 40 installed builtin copies](stages/R03-editor-admission.md). IR withheld admission. The revised storage and managed compilation checks await review.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
 ## Evidence so far
