@@ -1,6 +1,6 @@
 # M07R / R03 · Local development resumed · 2026-12-14
 
-**[LV11 supervised OFF build passed](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV12.md)** · 289 actions and 22 signed files verified. Preserve 84 roots and all four allocation holds. Ordinary large writes remain blocked.
+**[LV12 stopped during O01](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV12R.md)** · The OFF build passed. No Player credit. Preserve 85 roots and all four allocation holds. Ordinary large writes remain blocked.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 

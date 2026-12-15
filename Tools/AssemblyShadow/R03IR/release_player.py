@@ -121,7 +121,29 @@ def check_exit(code, expired, remaining, observed):
     require(code == 0 and not expired and not remaining and observed, 'Exit or live observation failed')
 
 
-def launch(root, argv, images, *, environment=None, monitor=None):
+def settle_player(proc,result):
+    # A long monitor callback can outlive the child. Poll and reap first.
+    if proc.poll() is None:
+        try:
+            os.killpg(proc.pid,signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        except PermissionError as error:
+            result['groupSignalError']=str(error)
+            if proc.poll() is None:
+                try:
+                    proc.kill()
+                except OSError as fallback:
+                    result['childSignalError']=str(fallback)
+        try:
+            proc.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            result['cleanupTimedOut']=True
+    result.update(exitCode=proc.returncode,waitedNs=time.monotonic_ns(),
+                  expired=time.monotonic()>=result['deadlineNs']/1e9,remainingGroup=group_exists(proc.pid))
+
+
+def launch(root, argv, images, *, environment=None, monitor=None, started=None):
     env = {k: os.environ[k] for k in ('HOME', 'USER', 'LOGNAME', 'TMPDIR', 'LANG') if k in os.environ}
     env['PATH'] = '/usr/bin:/bin:/usr/sbin:/sbin'
     if environment is not None:
@@ -137,6 +159,8 @@ def launch(root, argv, images, *, environment=None, monitor=None):
                                 stdout=stdout, stderr=stderr, close_fds=True)
         result['pid'] = proc.pid
         try:
+            if started is not None:
+                started(root,proc.pid,start)
             try:
                 result['observation'] = witness(proc, images, min(deadline, time.monotonic()+10))
             except Exception as exc:
@@ -152,14 +176,7 @@ def launch(root, argv, images, *, environment=None, monitor=None):
                         pass
             proc.wait(timeout=max(0, deadline-time.monotonic()))
         finally:
-            if proc.returncode is None:
-                try:
-                    os.killpg(proc.pid, signal.SIGKILL)
-                except ProcessLookupError:
-                    pass
-                proc.wait(timeout=10)
-            result.update(exitCode=proc.returncode, waitedNs=time.monotonic_ns(),
-                          expired=time.monotonic() >= deadline, remainingGroup=group_exists(proc.pid))
+            settle_player(proc,result)
             save(root / 'exit.json', result)
     check_exit(result['exitCode'], result['expired'], result['remainingGroup'], result.get('observation'))
     return result

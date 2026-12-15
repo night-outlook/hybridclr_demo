@@ -207,6 +207,7 @@ def observe(root, case, control, digest, *, binding=None):
             if getattr(binding,'current_off',False):
                 options['environment']=lv12.before_launch(root,case,control,digest,binding)
                 options['monitor']=lv12.monitor
+                options['started']=lv12.started
             elif getattr(binding,'installed',False):
                 import lv09
                 options['environment']=lv09.before_launch(root,case,control,digest,binding)

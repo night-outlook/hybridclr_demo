@@ -6,7 +6,7 @@ from batch_contract import ContractError
 
 class LV12(TestCase):
     def setUp(self):
-        self.rows={str(i):i for i in range(84)}
+        self.rows={str(i):i for i in range(85)}
         self.raw=dict(rootAllocatedBytes=self.rows,retainedBytes=a.BASE,freeBytes=74*a.G+8*a.M,
                       capBytes=16*a.G,cleanupCreditBytes=0)
         self.cases=a.player.cases(a.ROLE)
@@ -29,7 +29,7 @@ class LV12(TestCase):
                  retainedBytes=21320343552)
         actual=a.protected(raw,prior)
         self.assertEqual(actual[a.CONTROL.name],343322624)
-        self.assertEqual(a.BASE+a.CHARGE,21366804480)
+        self.assertEqual(a.BASE+a.CHARGE,21366849536)
         for bad in (dict(raw,rootAllocatedBytes=actual),dict(raw,retainedBytes=a.BASE)):
             with self.assertRaises(ContractError):
                 a.protected(bad,prior)
@@ -82,3 +82,35 @@ class LV12(TestCase):
         for field in rows[0]:
             with self.assertRaises(ContractError):
                 a.distinct([*rows[:2],dict(rows[2],**{field:0})],3)
+
+    def test_live_skew(self):
+        a.live_budget(8192,a.BASE+12288,16384,74*a.G,74*a.G,0)
+        for first,whole,last in [(497*a.M,a.BASE,0),(1,a.BASE+497*a.M,1),(1,a.BASE,497*a.M),
+                                 (1,a.BASE-1,1)]:
+            with self.assertRaises(ContractError):
+                a.live_budget(first,whole,last,74*a.G,74*a.G,0)
+        for sample in (dict(self.raw,retainedBytes=a.BASE+1),dict(self.raw,retainedBytes=a.BASE-1)):
+            with self.assertRaises(ContractError):
+                a.account(sample,self.rows,False,0)
+
+    def test_no_signal_after_exit(self):
+        import release_player as rp
+        proc=Mock(returncode=0)
+        proc.poll.return_value=0
+        result=dict(deadlineNs=10**20)
+        with patch.object(rp.os,'killpg') as signal,patch.object(rp,'group_exists',return_value=False):
+            rp.settle_player(proc,result)
+            signal.assert_not_called()
+        self.assertEqual(result['exitCode'],0)
+
+    def test_signal_denied(self):
+        import release_player as rp
+        proc=Mock(returncode=0)
+        proc.poll.side_effect=[None,0]
+        result=dict(deadlineNs=10**20)
+        with patch.object(rp.os,'killpg',side_effect=PermissionError('denied')),patch.object(
+                rp,'group_exists',return_value=True):
+            rp.settle_player(proc,result)
+            proc.kill.assert_not_called()
+        self.assertTrue(result['remainingGroup'])
+        self.assertEqual(result['groupSignalError'],'denied')

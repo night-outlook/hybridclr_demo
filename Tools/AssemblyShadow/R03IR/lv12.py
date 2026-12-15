@@ -6,28 +6,34 @@ from lv11 import native,prev,on,build,sha,file,read,require,exact,CONTROL,G,M
 from lv09 import player,validation,environment,snapshot,distinct
 from pathlib import Path
 ROLE=player.DISABLED
-ROOT=prev.POOL/'4fb70e6a-7243-4d5c-b4e6-6da07d3b7744'
-MARK=prev.FOLDER+'LV12_RELEASE.json'
+ROOT=prev.POOL/'f59b89db-2b1a-4a6f-821b-744d4a322b52'
+PARTIAL=prev.POOL/'4fb70e6a-7243-4d5c-b4e6-6da07d3b7744'
+MARK=prev.FOLDER+'LV12R_RELEASE.json'
 DEMO='30b5a0c8795cbe1940e37f306eb11b4074e38ad2'
 LOGS=prev.COORD/'RESULTS/f2e987ad-c1d8-455a-9d8b-6da6c1f3b286.logs'
 AUDIT='b20de51336910fe605e5659d708c5e8086dcdabbe89c2012d4257ab4f7afbb25'
 RAW='6029a880929cdf0551678af27aec4f50aa042652047a037cd46cf641d6ace8af'
 PACKAGE='6bbf181339d50e253d7acfe46a7552513bc6bbc69e6c19df3f9a98652f657fcd'
 HOLD=12619776
-BASE=21307723776
+PREVIOUS=21307723776
+SPENT=45056
+BASE=PREVIOUS+SPENT
+PARTIAL_SHA='f2a86ab43eb20cbc1905987c27054431b7d548b229f4c25b509f762300891ce4'
+RETURN_SHA='ea0f9384f92a27256f57ba2b7e7cde2ff71a3cf64c61384bfa99f5e9dda5c87a'
+SETTLED='40fb138d174f8bd29e2addf9b38837252d0cd8a164b6974fc25586f6093ee706'
 CHARGE=off.CHARGE+HOLD
 INVENTORY='7f14c16600a1d907b07953e1384037ed88c20b40b03f325cd662871058a680c7'
 ORIGINAL='972c87d1eed8d3f1336dd616b63ff3e398208155a90d861a24b9ac5fadaaf96d'
 CUSTODY='1bb708751063b8b8c0093e6693bcc50e24d4e55a18f763cdc6a3772b40cf19eb'
 SUITES=dict(native.SUITES,
-    normal=(601,'8ac3c7e7be26de14421df14dcbab6dcd6ab71432f86d82eacfe1759b44832301'),
-    optimized=(601,'e6d4b1e9aa66e7c181f8d15da96d68f7fe9b1311e440b93ad090aaef8ca822db'))
+    normal=(604,'8ac3c7e7be26de14421df14dcbab6dcd6ab71432f86d82eacfe1759b44832301'),
+    optimized=(604,'e6d4b1e9aa66e7c181f8d15da96d68f7fe9b1311e440b93ad090aaef8ca822db'))
 _guard=None
 
 
 def release_spec(source,ir,lv):
-    return dict(scope='LV12-current-off-player',source=source,review=ir,regression=lv,
-                root=str(ROOT),raw=RAW,audit=AUDIT,package=PACKAGE,charge=CHARGE,custody=CUSTODY,inventory=INVENTORY,
+    return dict(scope='LV12R-current-off-player',source=source,review=ir,regression=lv,
+                partial=PARTIAL_SHA,settlement=SETTLED,previousReturn=RETURN_SHA,root=str(ROOT),raw=RAW,audit=AUDIT,package=PACKAGE,charge=CHARGE,custody=CUSTODY,inventory=INVENTORY,
                 cap=21*G,growth=512*M,peak=2*G,logs=8*M,cases=3,editor=False,build=False)
 
 
@@ -53,7 +59,7 @@ def audit():
 def account(raw,prior,present,reserve):
     rows=raw['rootAllocatedBytes']
     added=rows[ROOT.name] if present else 0
-    require(len(prior)==84 and ROOT.name not in prior and type(added) is int and
+    require(len(prior)==85 and ROOT.name not in prior and type(added) is int and
             type(reserve) is int and 0<=reserve<=512 and 0<=added<=512*M-reserve*M,'LV12 growth')
     exact(rows,{**prior,**({ROOT.name:added} if present else {})},'LV12 roster drift')
     measured,free=raw['retainedBytes'],raw['freeBytes']
@@ -65,9 +71,35 @@ def account(raw,prior,present,reserve):
 
 def protected(raw,prior):
     off.budget(raw,prior,True,0)
-    require(raw['retainedBytes']==BASE+HOLD and raw['rootAllocatedBytes'][CONTROL.name]==355942400,
+    require(raw['retainedBytes']==PREVIOUS+HOLD and raw['rootAllocatedBytes'][CONTROL.name]==355942400,
             'Unexpected LV11 size')
     return {**prior,CONTROL.name:343322624}
+
+
+def successor(rows):
+    folder=prev.COORD/'RESULTS'
+    task='2ad0ecc4-a26b-4e61-ba8f-1cd884c9e2cf'
+    def pinned_return(path,digest):
+        data=prev.checked_bytes(path,prev.POOL.stat().st_dev,2*M)
+        require(prev.sha256(data).hexdigest()==digest,'Wrong prior return')
+        return prev.c.loads(data)
+    receipt=pinned_return(folder/(task+'.json'),RETURN_SHA)
+    require(receipt['taskId']==task and receipt['status']=='RETURN_REQUIRED','Wrong partial')
+    raw=pinned_return(folder/(task+'.logs')/'settlement-raw.stdout',SETTLED)
+    expected={**rows,PARTIAL.name:SPENT}
+    exact(raw['rootAllocatedBytes'],expected,'Wrong partial roster')
+    require(len(expected)==85 and raw['retainedBytes']==BASE and raw['cleanupCreditBytes']==0,
+            'Wrong partial allocation')
+    return expected
+
+
+def live_budget(first,whole,last,free,start,logs):
+    # The child can write between independent du traversals. Every observation
+    # must fit its own limit. Stable boundaries still require exact equality.
+    require(all(type(n) is int for n in (first,whole,last,free,start,logs)) and
+            0<=logs<=8*M and 0<=first<=496*M and 0<=last<=496*M and
+            BASE<=whole<=BASE+496*M and max(whole,BASE+max(first,last))+CHARGE+16*M<=21*G and
+            free>=50*G+16*M and start-free+16*M<=2*G+logs,'Live OFF capacity refused')
 
 
 class Guard(off.Guard):
@@ -81,7 +113,7 @@ class Guard(off.Guard):
     def __init__(self,task,head):
         super().__init__(task,head)
         raw=pinned('settlement-raw.stdout',RAW)
-        self.rows=protected(raw,self.rows)
+        self.rows=successor(protected(raw,self.rows))
         self.allowed=False
         self.queue=[]
         self.running=None
@@ -93,13 +125,19 @@ class Guard(off.Guard):
     def measure(self,present,reserve=0,full=False):
         self.history(ROOT,present,full)
         if full:
+            require(snapshot(PARTIAL,512*M)==PARTIAL_SHA,'Spent OFF evidence changed')
             require(native.inventory_of((off.TRIAL,))==off.INVENTORY,'LV10 inventory drift')
             require(snapshot(CONTROL,2*G)==INVENTORY,'LV11 control drift')
             if self.seal:
                 require(snapshot(ROOT,512*M)==self.seal,'LV12 evidence drift')
         for folder,digest in self.closed.items():
             require(snapshot(folder,512*M)==digest,'Closed OFF case changed')
-        row=account(prev.space.sample('native-m',inventory=True),self.rows,present,reserve)
+        raw=prev.space.sample('native-m',inventory=True)
+        try:
+            row=account(raw,self.rows,present,reserve)
+        except Exception:
+            self.samples.append(dict(rejected=raw,present=present,reserve=reserve))
+            raise
         free=row['free']
         if self.start is None:
             self.start=free
@@ -164,9 +202,29 @@ def completed(root,role,result):
     _guard.measure(True,16)
 
 
+def started(root,pid,start):
+    require(_guard is not None and _guard.running and root==ROOT/_guard.running,'Unbound spawn')
+    player.save(ROOT/'user'/root.name/'spawn.json',
+                dict(pid=pid,expectedGroup=pid,startNs=start,case=root.name))
+
+
 def monitor():
     require(_guard is not None and _guard.running is not None,'No live OFF case')
-    _guard.measure(True,16)
+    guard=_guard
+    guard.check_lease()
+    guard.directory(ROOT)
+    first=prev.space.allocated(ROOT)
+    raw=prev.space.sample('native-m',inventory=True)
+    last=prev.space.allocated(ROOT)
+    logs=prev.space.allocated(guard.logs)
+    rows=raw['rootAllocatedBytes']
+    guard.samples.append(dict(active=guard.running,first=first,whole=raw['retainedBytes'],
+                              during=rows.get(ROOT.name),last=last,free=raw['freeBytes'],logs=logs))
+    exact(rows,{**guard.rows,ROOT.name:rows[ROOT.name]},'Active roster drift')
+    require(raw['capBytes']==16*G and raw['cleanupCreditBytes']==0,'Active policy drift')
+    for size in (first,rows[ROOT.name]):
+        live_budget(size,raw['retainedBytes'],last,raw['freeBytes'],guard.start,logs)
+    guard.check_lease()
 
 
 def disabled(raw):
@@ -200,6 +258,10 @@ def roster():
             names(ROOT/'fixtures')==ordinary and names(ROOT/'user')==labels,'Unexpected OFF roster')
     for label in labels:
         environment(ROOT/label)
+        end=read(ROOT/label/'exit.json')
+        exact(read(ROOT/'user'/label/'spawn.json'),
+              dict(pid=end['pid'],expectedGroup=end['observation']['before']['group'],
+                   startNs=end['startNs'],case=label),'Wrong spawn receipt')
     for label in ordinary:
         dll=Path(modifier_ordinary.target(ROOT/'fixtures',label)['path'])
         require(dll.parent==ROOT/'fixtures'/label and names(dll.parent)=={dll.name},'Unexpected fixture')

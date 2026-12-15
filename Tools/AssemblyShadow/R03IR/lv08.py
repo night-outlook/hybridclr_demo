@@ -143,8 +143,8 @@ def authorize(task,head,*,player=False,off=False,off_build=False,off_player=Fals
     require(sum((off,player,off_build,off_player))<=1,'Conflicting releases')
     if off_player:
         import lv12
-        mark,spec,suites,stage=lv12.MARK,lv12.release_spec,lv12.SUITES,'LV12'
-        prev.git(prev.DEMO,'merge-base','--is-ancestor',lv12.DEMO,head)
+        mark,spec,suites,stage=lv12.MARK,lv12.release_spec,lv12.SUITES,'LV12R'
+        prev.git(prev.DEMO,'merge-base','--is-ancestor','70a56c24a79963b4b21def0fddc3cc0b38eea04c',head)
     if off_build:
         import lv11
         mark,spec,suites,stage=lv11.MARK,lv11.release_spec,lv11.SUITES,'LV11'
