@@ -24,16 +24,16 @@ from resource_fixture_admission import (
     verify_owner, digest, read, parse, identity, sha, PINS, hdi, fixture, migration,
     relevant, processes, census, quiet, settle_handles, npm_manifest, npm_check, seed_delta)
 
-TASK = 'b9afc72a-6cfd-49fd-bd63-4b0dcbda28e2'
+TASK = '1b84f560-0c94-4e3c-b072-cae52bf90241'
 ROOT = VARIANT_POOL/TASK
 LOG = COORD/'maintenance'/('native-'+TASK)
-OUTER = Path('/private/tmp/pib9afc72a6c')
+OUTER = Path('/private/tmp/pi1b84f5600c')
 IMAGE = ROOT/'overlay.sparseimage'
 
-SIZE = 640*MIB
-LIMIT = 768*MIB
-RAW = 39801716736
-ROSTER = '819295937046c326d67d0375c47b6c682759e8df138ab89a9e5b78e622f408f8'
+SIZE = 512*MIB
+LIMIT = 576*MIB
+RAW = 40025067520
+ROSTER = '0ecfb6e10fcd7b7d8ef70cf09a94a3ce6819e5ac54ed92f34f95d87bebdc6241'
 SOURCE = '535d3229b2057bbd91119d2e57fab8a0587e54ac'
 ORIGINAL = '86dc0da0c9f4765c8cd7e7261625dc223be70274587dc4c9d395d21a9de7b64e'
 JOURNAL = '37efafea0b967e630fabbbec1ed6cba85926f4e6b4b18e546c52a010d4c0e8e0'
@@ -43,7 +43,7 @@ def capacity(s, entry, starting=True):
     prior = s.rows.copy()
     require((TASK not in prior) == entry, 'root presence')
     used = prior.pop(TASK, 0)
-    require(len(prior) == 106 and sum(prior.values()) == RAW and
+    require(len(prior) == 107 and sum(prior.values()) == RAW and
             sha(json.dumps(prior, sort_keys=True, separators=(',', ':')).encode()) == ROSTER,
             'protected allocation drift')
     require(s.whole == RAW+used and 0 <= used <= LIMIT and s.logs <= LOGS, 'allocation drift')
@@ -70,8 +70,8 @@ def authorize():
     require(workspace['repositories']['hybridclr_demo']['path'] == str(DEMO)
             and workspace['repositories']['hybridclr_unity']['path'] == str(PACKAGE)
             and DEMO == VARIANT_POOL.parent/'assembly_shadow_h1r/hybridclr_demo', 'workspace')
-    require(q['nativeRelease'] == dict(task=TASK, operator=LV, capGiB=38, imageMiB=640,
-            peakMiB=8192, growthMiB=768, logsMiB=8, scope='signed-resource-cases',
+    require(q['nativeRelease'] == dict(task=TASK, operator=LV, capGiB=38, imageMiB=512,
+            peakMiB=8192, growthMiB=576, logsMiB=8, scope='signed-resource-tail',
             source=workspace['repositories']['hybridclr_demo']['sha'], runner=digest(Path(__file__))),
             'release mismatch')
     review = COORD/'RESULTS'/(q['reviewId']+'.json')
@@ -168,7 +168,7 @@ def transaction(state):
     cases.campaign(state,check,guard,lambda:barrier(state),operator)
     verify()
     verify_stack(state)
-    state.log('suite',pin=digest(OUTER/'campaign.json'),cases=28)
+    state.log('suite',pin=digest(OUTER/'campaign.json'),cases=11)
 
 
 def live_floor(allocated):
@@ -314,7 +314,7 @@ def execute(state):
     monitor.start()
     state.monitor=monitor
     log('creation-start',free=state.low)
-    setup_hdi(state,'create','-size','640m','-layout','GPTSPUD','-fs','HFS+','-volname','R03Rb9af',
+    setup_hdi(state,'create','-size','512m','-layout','GPTSPUD','-fs','HFS+','-volname','R03R1b84',
               '-type','SPARSE',str(IMAGE))
     state.backing=charge()
     for path in HOST_DIRS:
@@ -411,7 +411,7 @@ def main():
         try:
             stream.write(b' '* (2*MIB))
             stream.seek(0)
-            log('spent',task=TASK,assignment=binding,executionScope='signed-resource-cases')
+            log('spent',task=TASK,assignment=binding,executionScope='signed-resource-tail')
             LOCK.mkdir()
             owner = dict(role=ROLE, sessionIdentifier=LV, task=TASK, pid=os.getpid(), time=time.time())
             with OWNER.open('x') as f:

@@ -108,6 +108,14 @@ def schedule():
         yield ('supplement',mode,'off' if mode==legacy.r00.OFF_MODE else 'on',0)
 
 
+def remaining():
+    rows=list(schedule())[17:]
+    require([r[1] for r in rows]==['OrdinaryAfterReserve','Oversize','Mismatch','Type','Object',
+            'Cctor','NativeScript','R00-ON-NoPatch','R00-ON-P01','R00-ON-P03','R00-OFF-NoPatch'],
+            'tail selection')
+    return rows
+
+
 def campaign(state,batch,guard,check,operator):
     graph=batch
     batch,verified,descriptors=bind(graph)
@@ -127,7 +135,7 @@ def campaign(state,batch,guard,check,operator):
     batch.command_count=0
     pids=set()
     summaries=[]
-    for family,name,key,status in schedule():
+    for family,name,key,status in remaining():
         check()
         serial=len(summaries)+1
         app=Path(verified[key]['derived'])
@@ -142,10 +150,7 @@ def campaign(state,batch,guard,check,operator):
             observer.run(state,batch,args,timeout,guard,check,operator,app,PINS[key],status)
         batch.command=command
         state.log('case',serial=serial,family=family,name=name,key=key,expected=status)
-        if family=='m07':
-            row=legacy._m07_case(batch,name,inputs)
-            if serial==14:verify_suite(batch)
-        elif family=='early':
+        if family=='early':
             spec,=[item for item in legacy.EARLY_CASES if item[0]==name]
             row=legacy._early_case(batch,*spec,inputs)
         else:
@@ -168,6 +173,6 @@ def campaign(state,batch,guard,check,operator):
                      command=row['commandSha256'],package=PINS[key])
         state.log('verified',**summary)
         summaries.append(summary)
-    require(len(pids)==28 and sum(v['exit'] for v in summaries)==6,'campaign census')
+    require(len(pids)==11 and sum(v['exit'] for v in summaries)==6,'campaign census')
     write(batch.root/'campaign.json',dict(cases=summaries,performanceAcceptance=False,
                                          R03Accepted=False,H2Passed=False))

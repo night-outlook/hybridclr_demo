@@ -10,7 +10,7 @@ from resource_capacity import Snapshot
 
 class NativeTests(unittest.TestCase):
     def test_budget(self):
-        rows={str(i):i for i in range(106)}
+        rows={str(i):i for i in range(107)}
         raw=sum(rows.values())
         pin=n.sha(n.json.dumps(rows,sort_keys=True,separators=(',',':')).encode())
         with patch.object(n,'RAW',raw),patch.object(n,'ROSTER',pin):
@@ -37,6 +37,8 @@ class NativeTests(unittest.TestCase):
     def test_schedule(self):
         rows=list(n.cases.schedule())
         self.assertEqual(len(rows),28)
+        self.assertEqual(n.cases.remaining(),rows[17:])
+        self.assertEqual(sum(v[3] for v in n.cases.remaining()),6)
         self.assertEqual(len({row[1] for row in rows}),28)
         self.assertEqual([v[1] for v in rows if v[2]=='off'],['T07-14-FeatureOff','R00-OFF-NoPatch'])
         self.assertEqual([v[1] for v in rows if v[3]],['Oversize','Mismatch','Type','Object','Cctor','NativeScript'])
