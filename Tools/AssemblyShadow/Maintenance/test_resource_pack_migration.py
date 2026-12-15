@@ -20,7 +20,7 @@ class MigrationTests(unittest.TestCase):
     def test_stage(self):
         rows=self.rows.copy()
         for i in range(4):
-            s=Snapshot('0'*64,1,rows,sum(rows.values()),64*m.GIB+m.LOGS,0)
+            s=Snapshot('0'*64,1,rows,sum(rows.values()),m.recovery_floor(i),0)
             m.roster(s,i)
             self.assertRaises(ValueError,m.roster,replace(s,free=s.free-1),i)
             self.assertRaises(ValueError,m.roster,replace(s,whole=s.whole+1),i)
@@ -46,6 +46,22 @@ class MigrationTests(unittest.TestCase):
             self.assertRaises(ValueError,m.one,'test',4096,before)
 
     def test_synthetic_transition(self):
+        self.transition(False)
+
+    def test_interrupted_transition(self):
+        self.transition(True)
+
+    def test_delayed_reclamation(self):
+        free=72819941376
+        m.restore_guard(free,1)
+        for count in (2,3):
+            self.assertRaises(ValueError,m.restore_guard,free,count)
+        for count in range(4):
+            limit=max(64*m.GIB,62*m.GIB+sum(n+32*m.MIB for _,n,_ in m.IMAGES[:count]))+m.LOGS
+            m.restore_guard(limit,count)
+            self.assertRaises(ValueError,m.restore_guard,limit-1,count)
+
+    def transition(self,interrupt):
         from contextlib import ExitStack
         from types import SimpleNamespace
         import resource_editor_pack as codec
@@ -101,6 +117,25 @@ class MigrationTests(unittest.TestCase):
             override(m,'sp',SimpleNamespace(check_output=lambda *a,**k:m.phase.plistlib.dumps({'images':[]}),
                 run=lambda *a,**k:SimpleNamespace(returncode=1,stdout=b'',stderr=b'')))
             override(m,'shutil',SimpleNamespace(disk_usage=lambda path:SimpleNamespace(free=100*m.GIB)))
+            if interrupt:
+                class Interrupt:
+                    def __getattr__(self,name):
+                        return getattr(real,name)
+                    def unlink(self,*args,**kw):
+                        real.unlink(*args,**kw)
+                        raise InterruptedError('simulated')
+                real=m.os
+                override(m,'os',Interrupt())
+                self.assertRaises(InterruptedError,m.main)
+                self.assertTrue(m.OWNER.is_file())
+                self.assertFalse((pool/'a/editor.sparseimage').exists())
+                for key in ['b','c']:
+                    self.assertEqual((pool/key/'editor.sparseimage').read_bytes(),data[key])
+                self.assertEqual(m.digest(archive),meta['sha256'])
+                events=[m.json.loads(l)['event'] for l in (m.LOG/'events.jsonl').read_text().splitlines()]
+                self.assertIn('intent',events)
+                self.assertNotIn('migrated',events)
+                return
             m.main()
             for key,length,pin in images:
                 f=pool/key/'editor.sparseimage'

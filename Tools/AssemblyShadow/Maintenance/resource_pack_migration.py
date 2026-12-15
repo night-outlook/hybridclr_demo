@@ -69,8 +69,19 @@ def assigned():
     return digest(qpath)
 
 
+def recovery_floor(count):
+    require(type(count) is int and 0 <= count <= len(IMAGES), 'recovery stage')
+    restore = sum(length+32*MIB for _,length,_ in IMAGES[:count])
+    return max(64*GIB,62*GIB+restore)+LOGS
+
+
+def restore_guard(free,count):
+    require(free >= recovery_floor(count),'insufficient restoration reserve')
+
+
 def roster(sample,done):
     require(0<=done<=len(IMAGES),'stage')
+    restore_guard(sample.free,done)
     rows=sample.rows.copy()
     for i,(key,length,_) in enumerate(IMAGES):
         require(rows[key]==(0 if i<done else length),'unexpected retained allocation')
@@ -112,7 +123,9 @@ def main():
             json.dump(dict(role=ROLE,task=TASK,sessionIdentifier=LV,pid=os.getpid(),time=time.time()),f)
         job=SimpleNamespace(task=TASK,operator=LV,lock_sha256=digest(OWNER),
                             workspace_sha256=digest(COORD/'WORKSPACE.json'))
+        removed=0
         def check():
+            restore_guard(shutil.disk_usage(POOL).free,removed)
             require(shutil.disk_usage(POOL).free>=64*GIB+LOGS and digest(OWNER)==job.lock_sha256,
                     'pressure or lock drift')
         def sample(n):
@@ -135,6 +148,7 @@ def main():
                 sample(i)
                 path=one(key,length,old[key])
                 require(digest(path)==pin and seal()==initial,'digest drift')
+                restore_guard(shutil.disk_usage(POOL).free,i+1)
                 log('intent',key=key,length=length,pin=pin)
                 verify_owner(job)
                 require(assigned()==binding and not any(map(relevant,processes().values())), 'worker drift')
@@ -151,10 +165,13 @@ def main():
                     require(os.path.samestat(os.fstat(fd),path.parent.stat()) and
                             os.stat(path.name,dir_fd=fd,follow_symlinks=False).st_ino==old[key][1],
                             'last path')
+                    restore_guard(shutil.disk_usage(POOL).free,i+1)
                     os.unlink('editor.sparseimage',dir_fd=fd)
+                    removed=i+1
                     os.fsync(fd)
                 finally:
                     os.close(fd)
+                check()
                 log('migrated',key=key)
                 sample(i+1)
             require(seal()==initial,'postflight pack')
