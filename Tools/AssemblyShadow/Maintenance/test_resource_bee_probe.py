@@ -14,6 +14,11 @@ class BeeTests(unittest.TestCase):
             self.assertFalse(r['runtimeAcceptance'] or r['executionAuthorized'])
             for left, right, path in [('PCH', 'Object', 'prefix.pch'), ('Object', 'Link', 'fixture.o')]:
                 self.assertEqual(nodes[left]['outputs'][path], nodes[right]['before'][path])
+            for header in ('prefix.h', 'value.h'):
+                self.assertEqual(nodes['PCH']['before'][header], nodes['Object']['before'][header])
+            for node in nodes.values():
+                self.assertEqual(node['before'][node['argv'][0]], bee.PINS[node['argv'][0]])
+                self.assertEqual(node['before'], node['after'])
             self.assertEqual(nodes['Link']['before'][bee.SYSTEM], bee.PINS[bee.SYSTEM])
             self.assertGreater(r['allocated'], 0)
         self.assertEqual(on['dag'], off['dag'])

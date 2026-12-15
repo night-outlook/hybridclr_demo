@@ -16,7 +16,10 @@ TOOLS = '/Library/Developer/CommandLineTools/usr/bin/'
 CXX = TOOLS + 'clang++'
 LD = TOOLS + 'ld'
 SYSTEM = '/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/libSystem.tbd'
-PINS = {SYSTEM: '20cfce043f11a083e2eb6111efe3579919a8082fa4cc912a7bd839af2010ec57',
+PINS = {sys.executable: '07919b0fbf82742c24420d7dcadbd459f61bc1feb638eca02b81dccab2daf4d5',
+        '/usr/bin/codesign': '214d455584d19abc0d74d02b9cbc7d3da6bdcb0596c235e6156dd9ed2f4e1ba7',
+        '/usr/bin/sandbox-exec': '8290e4be7387a0df83cd1559e86afd880464f269450573d012795761fe298f16',
+        SYSTEM: '20cfce043f11a083e2eb6111efe3579919a8082fa4cc912a7bd839af2010ec57',
         BEE: '9d5a7f461c9b92595b8cdaa99e87a693c537e70249ac0c4168b3f47982acad2e',
         CXX: 'f30550eab15fdf5ab8c0dc54c52679711241e5d4b636b027e18c09fef531775d',
         LD: '28d85b9af18c923db12e0b4ce70b80ee217f2b7cade0e872baa9e8ddc396c08d'}
@@ -39,8 +42,12 @@ from pathlib import Path
 label=sys.argv[1]
 spec=json.loads(Path(label+'.json').read_bytes())
 def hashes(files):
-    return {name:hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in files}
-inputs=spec['inputs']
+    result={}
+    for name in files:
+        with open(name,'rb') as f:
+            result[name]=hashlib.file_digest(f,'sha256').hexdigest()
+    return result
+inputs=spec['inputs']+['record.py',label+'.json',spec['argv'][0],sys.executable]
 before=hashes(inputs)
 proc=subprocess.Popen(spec['argv'])
 code=proc.wait()
@@ -71,7 +78,7 @@ def graph(mode):
     args = [CXX, '-nostdinc', '-mmacosx-version-min=13.0', '-DMODE='+str(int(mode == 'on'))]
     action('PCH', ['prefix.h', 'value.h'], ['prefix.pch', 'prefix.d'], [],
            args+['-x', 'c++-header', 'prefix.h', '-MD', '-MF', 'prefix.d', '-o', 'prefix.pch'])
-    action('Object', ['fixture.cpp', 'prefix.pch'], ['fixture.o', 'fixture.d'], [0],
+    action('Object', ['fixture.cpp', 'prefix.pch', 'prefix.h', 'value.h'], ['fixture.o', 'fixture.d'], [0],
            args+['-include-pch', 'prefix.pch', '-MD', '-MF', 'fixture.d', '-c', 'fixture.cpp',
                  '-o', 'fixture.o'])
     action('Link', ['fixture.o', SYSTEM], ['fixture.dylib'], [1],
@@ -138,9 +145,12 @@ def build(parent, mode):
     records = {}
     for name, spec in specs.items():
         rec = json.loads((root/(name+'.receipt')).read_bytes())
+        observed = spec['inputs']+['record.py', name+'.json', spec['argv'][0], sys.executable]
         require(rec['action'] == name and rec['argv'] == spec['argv'] and rec['exit'] == 0
-                and rec['before'] == rec['after'] == {s: digest(root/s) for s in spec['inputs']}
+                and rec['before'] == rec['after'] == {s: digest(root/s) for s in observed}
                 and rec['outputs'] == {s: digest(root/s) for s in spec['outputs']}, 'receipt drift')
+        require(all(rec['before'][path] == PINS[path] for path in observed if path in PINS),
+                'action tool drift')
         records[name] = rec
     for dep, expected in [('prefix.d', ['prefix.pch:', 'prefix.h', 'value.h']),
                           ('fixture.d', ['fixture.o:', str(root/'prefix.h'), str(root/'value.h'),
