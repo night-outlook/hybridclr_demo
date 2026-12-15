@@ -1,6 +1,6 @@
 # M07R / R03 · Local development resumed · 2026-12-14
 
-**[LV08 supervised build passed](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV09.md)** · IR reconciled the installed build. Preserve 80 roots. Ordinary large writes remain blocked. LV09 awaits review.
+**[LV09 ON diagnostics passed](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV10.md)** · 40 method and two ordinary metadata cases reconciled. Keep 82 roots. Ordinary large writes remain blocked. Separate OFF generation under review.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 

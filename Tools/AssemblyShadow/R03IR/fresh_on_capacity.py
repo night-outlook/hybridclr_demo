@@ -178,6 +178,9 @@ class GenerationScope:
             return physical_sample(self.pool,self.prior,present)
         return physical_sample(self.pool,self.prior,present,accounting=self.accounting)
 
+    def fits(self,value):
+        return estimate(value['freeBytes'],value['retainedBytes'],'generation')['fits']
+
     def measure(self, label, root, present):
         try:
             require(not self.failed and not self.done and root==self.root, 'Wrong LV07 generation scope')
@@ -198,7 +201,7 @@ class GenerationScope:
                         value['freeBytes']>=max(50*G,first['freeBytes']-PHASES['generation'][0]*M),
                         'LV07 generation storage pressure')
             if label in ('admission','staged'):
-                require(estimate(value['freeBytes'],value['retainedBytes'],'generation')['fits'],
+                require(self.fits(value),
                         'LV07 generation capacity blocked')
             self.samples.append(dict(event=label,sample=value))
         except BaseException:

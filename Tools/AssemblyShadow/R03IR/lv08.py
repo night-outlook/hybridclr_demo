@@ -134,8 +134,13 @@ def release_spec(source,ir,lv):
                 cap=20*G,growth=G,peak=6*G,player=False)
 
 
-def authorize(task,head,*,player=False):
+def authorize(task,head,*,player=False,off=False):
     mark,spec,suites,stage=MARK,release_spec,SUITES,'LV08'
+    require(not (off and player),'Conflicting releases')
+    if off:
+        import lv10
+        mark,spec,suites,stage=lv10.MARK,lv10.release_spec,lv10.SUITES,'LV10'
+        prev.git(prev.DEMO,'merge-base','--is-ancestor','090b8edc4fa4f73140e0886253d4ed8a341d867e',head)
     if player:
         import lv09
         mark,spec,suites,stage=lv09.MARK,lv09.release_spec,lv09.SUITES,'LV09'

@@ -33,8 +33,9 @@ def workspace(args, root):
     return expected
 
 
-def mapping(generation, journal, repositories):
+def mapping(generation, journal, repositories, *, enabled=True):
     """Check installed current bytes and actual consumers, not old graph node IDs."""
+    require(type(enabled) is bool,"Wrong feature flag")
     events = ('beforeInstall','installed','generated','beeDependencies')
     rows = [r for r in journal if r['event'] in (*events,'beeAction')]
     actions = generation.actions
@@ -51,21 +52,27 @@ def mapping(generation, journal, repositories):
         path = file(project/NATIVE_RELATIVE/name)
         require(before['sourceFiles'].get(name)==native._entry(name,digest) and
                 installed['files'].get(name)==generated['files'].get(name)==sha(path)==digest and
-                generation.deps.get(str(path))==dict(resolved=str(path),sha256=digest),
+                ((not enabled and name==native.LOGICAL and str(path) not in generation.deps) or
+                 generation.deps.get(str(path))==dict(resolved=str(path),sha256=digest)),
                 'Fresh N3/V3 source differs: '+name)
         paths[path]=name
     result = {name:dict(sha256=digest,compile=[],pch=[]) for name,digest in native.FILES.items()}
     probe = file(project/NATIVE_RELATIVE/OVERLAY)
     probe_nodes = []
-    for index,kind,inputs in compiler._dependencies(project,actions,True):
+    for index,kind,inputs in compiler._dependencies(project,actions,enabled):
         for path in paths.keys() & inputs:
             result[paths[path]][kind].append(index)
         if probe in inputs:
             require(kind=='compile','Variant probe in unexpected prefix')
             probe_nodes.append(index)
     require(len(probe_nodes)==1,'Expected one current focused probe consumer')
+    if not enabled:
+        header=result.pop(native.LOGICAL)
+        require(not header['compile'] and not header['pch'] and
+                str(project/NATIVE_RELATIVE/native.LOGICAL) not in generation.deps,
+                'OFF consumed ON logical header')
     require(all(r['compile'] or (name.endswith('.h') and r['pch']) for name,r in result.items()) and
-            set(result[native.RESOLVER]['compile'])<=set(result[native.LOGICAL]['compile']),
+            (not enabled or set(result[native.RESOLVER]['compile'])<=set(result[native.LOGICAL]['compile'])),
             'Missing current native consumer')
     return dict(sourceActions=result,probeActions=probe_nodes,probeSha256=sha(probe),
                 derivedProbe=False)

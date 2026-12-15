@@ -68,9 +68,16 @@ def trial(snapshot, root, role=ROLE, *, variants=False, focused=False, modifier=
         if not supported:
             from lv07_successor import SuccessorScope
             supported = type(fresh_on) is SuccessorScope
-        require(supported and role == ROLE and
-                focused is True and modifier is True and variants is False,
-                'Wrong scoped fresh ON generation')
+        if role=='candidate-off':
+            import lv10
+            require(type(fresh_on) is lv10.OffScope and root==lv10.ROOT and
+                    lv10._guard is not None and fresh_on.guard is lv10._guard and
+                    snapshot==lv10.prev.COORD/'WORKSPACE.json' and focused is False and
+                    modifier is True and variants is False,'Wrong LV10 OFF scope')
+        else:
+            require(supported and role == ROLE and
+                    focused is True and modifier is True and variants is False,
+                    'Wrong scoped fresh ON generation')
         fresh_on.admit(root)
     prepared = stage(snapshot, root, role, variants=variants, focused=focused, modifier=modifier)
     c = Capture(root, role, sha(prepared))
