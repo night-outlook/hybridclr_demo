@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[LV07-R02 return reconciled](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/R03_PATH_RECONCILIATION/RECONCILIATION.json) · [preserved-path design review](../Handoff/WEB_TO_LOCAL.md)** · Normal Mac suite 558 tests, one exception assertion error; production rejection correct. PI corrected test and successor fixture. The 75 pool roots and occupied external record are protected. No fresh generation or Local assignment. Ordinary 16 GiB; zero credit.
+**[Local PI, LV and IR resumed](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LOCAL_RESUMPTION/README.md)** · All 147 required command files matched. Seven auxiliary archive files remain outside the original command seals. The corrected Mac suite passed 558 tests in each mode, plus four policy and fourteen observer tests. Preserve all 75 roots. Ordinary cap 16 GiB, zero cleanup credit. No successor release.
 
 **14 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · Independent review the exact preserved-path disposition; resolve retained evidence identity before preparing a distinct successor source release. No current Local assignment.
+**Next** · PI prepares a separate LV07-R03 implementation. IR reviews it before any release. LV must recheck live custody and capacity before generation.
 
 ## What blocks H2
 

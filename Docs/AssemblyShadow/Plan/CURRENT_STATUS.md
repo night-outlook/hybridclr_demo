@@ -1,6 +1,6 @@
-# M07R / R03 · LV07-R02 returned; preserved-path design review · 2026-12-14
+# M07R / R03 · Local development resumed · 2026-12-14
 
-**[LV07-R02 return reconciled](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/R03_PATH_RECONCILIATION/RECONCILIATION.json) · [design review](../Handoff/WEB_TO_LOCAL.md)** · One Mac regression error in 558 tests: expected ValueError, real ContractError. PI corrected the test and successor fixture. The original 74 roots, new R02 audit and separately allocated external record remain protected; no new generation, release or Local assignment. Critical review pending.
+**[Local PI, LV and IR resumed](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LOCAL_RESUMPTION/README.md)** · All 147 required command files matched. Seven auxiliary archive files remain outside the original command seals. The corrected Mac suite passed 558 tests in each mode, plus four policy and fourteen observer tests. Preserve all 75 roots. Ordinary cap 16 GiB, zero cleanup credit. No successor release.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 

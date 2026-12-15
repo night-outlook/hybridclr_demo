@@ -1,6 +1,6 @@
 > **[Progress dashboard](Plan/PROGRESS.md)** · [Detailed status](Plan/CURRENT_STATUS.md). Earlier Web handoffs below are historical.
 
-**Current R03 assignment:** [LV07-R02 return reconciliation and preserved-path design](Handoff/WEB_TO_LOCAL.md). The normal Mac regression returned one exception-type mismatch; PI corrected the test and prepared a critical design review. No Local assignment or execution release. Earlier LV07 and D5B requests below are historical; D5B execution stays closed.
+**[Local PI, LV and IR resumed](History/M07R/R03/fresh-on-lv07/ACCOUNTING/LOCAL_RESUMPTION/README.md)** · All 147 required command files matched. Seven auxiliary archive files remain outside the original command seals. The corrected Mac suite passed 558 tests in each mode, plus four policy and fourteen observer tests. Preserve all 75 roots. Ordinary cap 16 GiB, zero cleanup credit. No successor release.
 
 # G2 preparation · Critical decision on the supervisor’s parent
 
