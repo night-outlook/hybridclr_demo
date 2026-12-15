@@ -52,7 +52,7 @@ class ReplayTests(unittest.TestCase):
             self.assertRaises(ValueError,a.link_inputs,f,['item.o'])
 
     def test_budget(self):
-        rows={str(i):i for i in range(97)}
+        rows={str(i):i for i in range(98)}
         raw=sum(rows.values())
         pin=n.sha(n.json.dumps(rows,sort_keys=True,separators=(',',':')).encode())
         self.assertLessEqual(n.RAW+n.cold.HELD+n.LIMIT,33*n.GIB)
@@ -95,3 +95,30 @@ class ReplayTests(unittest.TestCase):
                     self.assertRaisesRegex(ValueError,'assignment withdrawn',n.active,'x',job)
             workers[3]=(1,2,(),'Unity')
             self.assertRaisesRegex(ValueError,'competing worker',n.active,'x',job)
+
+    def test_application(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d).resolve()
+            src=root/'base'
+            src.mkdir()
+            (src/'item').write_text('one')
+            before=a.inventory(src)
+            (src/'item').write_text('two')
+            after=a.inventory(src)
+            self.assertNotEqual(a.tree(before),a.tree(after))
+            self.assertRaises(ValueError,a.compare,before,after,{a.NATIVE})
+            a.compare(before,after,{'item'})
+            (src/'extra').symlink_to('item')
+            self.assertRaises(ValueError,a.inventory,src)
+
+    def test_trace(self):
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'trace'
+            objects=[str(i)+'.o' for i in range(425)]
+            rows=objects+[str(i)+'.tbd' for i in range(45)]+[
+                str(a.RUNTIME)+'('+str(i)+'.o)' for i in range(288)]
+            path.write_text('\n'.join(rows))
+            self.assertEqual(len(a.trace(path,objects)[1]),288)
+            rows[-1]=rows[-2]
+            path.write_text('\n'.join(rows))
+            self.assertRaises(ValueError,a.trace,path,objects)

@@ -1,4 +1,4 @@
-"""Single bounded Clang replay. The three source images are mounted read-only."""
+"""Bounded native link and signed copy. The three source images are mounted read-only."""
 from contextlib import contextmanager
 import json
 import os
@@ -15,15 +15,15 @@ from resource_native_on import (base, MOUNT, LV, PI, ROLE, LOCK, OWNER, UNITY, C
     RECEIPT, GIB, LOGS, MIB, require, measure, plan, git, DEMO, PACKAGE, inputs, BUILTIN_PIN,
     verify_owner, digest, read, parse, identity, sha, PINS, hdi, migration, relevant, processes)
 
-TASK = '86b47ee8-b69e-4eb9-938a-ec68911d9749'
+TASK = '4d788423-8634-4d6d-95b4-7966455317dd'
 ROOT = VARIANT_POOL/TASK
 LOG = COORD/'maintenance'/('native-'+TASK)
-DEST = Path('/private/tmp/pi86b47ee8b6')
+DEST = Path('/private/tmp/pi4d78842386')
 IMAGE = ROOT/'actions.sparseimage'
 SIZE = 768*MIB
 LIMIT = 896*MIB
-RAW = 33374949376
-ROSTER = '0101d4f5acb11c5021c28a33eb12776aabd685b7e7f41d92717ca7d7c96dfdc6'
+RAW = 33543774208
+ROSTER = '5d3dc608cceda036d66906fa6bf8bcd1e1c38ea09f3d74e201f84cc00c9bf529'
 OUTER_HASH = 'b8eaf53c0bc08d6ce2ea7bb45b52e35f766d9c28237538d1c5caf2cc39e0dd91'
 ON_LOG = 'd7e57fbf5300d0ee20d57781629e460fe76eebb3f16566e746892dbf39a9385e'
 
@@ -32,7 +32,7 @@ def capacity(s, entry, starting=True):
     prior = s.rows.copy()
     require((TASK not in prior) == entry, 'root presence')
     used = prior.pop(TASK, 0)
-    require(len(prior) == 97 and sum(prior.values()) == RAW and
+    require(len(prior) == 98 and sum(prior.values()) == RAW and
             sha(json.dumps(prior, sort_keys=True, separators=(',', ':')).encode()) == ROSTER,
             'protected allocation drift')
     require(s.whole == RAW+used and 0 <= used <= LIMIT and s.logs <= LOGS, 'allocation drift')
@@ -60,7 +60,7 @@ def authorize():
             and workspace['repositories']['hybridclr_unity']['path'] == str(PACKAGE)
             and DEMO == VARIANT_POOL.parent/'assembly_shadow_h1r/hybridclr_demo', 'workspace')
     require(q['nativeRelease'] == dict(task=TASK, operator=LV, capGiB=33, imageMiB=768,
-            peakMiB=15360, growthMiB=896, logsMiB=8, scope='measured-link-only',
+            peakMiB=15360, growthMiB=896, logsMiB=8, scope='trace-and-sign-on-copy',
             source=workspace['repositories']['hybridclr_demo']['sha'], runner=digest(Path(__file__))),
             'release mismatch')
     review = COORD/'RESULTS'/(q['reviewId']+'.json')
@@ -137,6 +137,9 @@ def originals():
             digest(OLD)=='2cbcd92388c531bdc9f44956220cc925a3b6e9700494d68127f0a4d8a04a0a9b' and
             digest(COORD/'maintenance'/('native-'+PRIOR)/'receipt.jsonl')==
             'a884c3c328961d64635e7f6437e51c0fa6ebcb563a4a418a75f57e14ef2b544a','compiler evidence')
+    measured=VARIANT_POOL/'86b47ee8-b69e-4eb9-938a-ec68911d9749'/'actions.sparseimage'
+    require(measured.resolve(strict=True)==measured and measured.stat().st_nlink==1 and
+            digest(measured)=='1b4f6bfe5ddca46c5b5d960a02c33ea3860fa13882e038a19b7e942ade4393ad','previous link')
     on.base_identity()
     on.history()
     require(on.IMAGE.resolve(strict=True)==on.IMAGE and on.IMAGE.stat().st_nlink==1 and
@@ -182,7 +185,7 @@ def execute(binding,job,log):
     def sample(entry,starting):
         verify_owner(job)
         require(authorize()==binding,'release drift')
-        s=measure(VARIANT_POOL,binding,LOG,link=True)
+        s=measure(VARIANT_POOL,binding,LOG,package=True)
         log('inventory',**vars(s))
         log('capacity',**capacity(s,entry,starting))
     sample(True,True)
@@ -193,7 +196,7 @@ def execute(binding,job,log):
     active(binding,job)
     ROOT.mkdir(mode=0o700)
     anchor=identity(ROOT)
-    hdi('create','-size','768m','-layout','GPTSPUD','-fs','HFS+','-volname','R03Link86b4',
+    hdi('create','-size','768m','-layout','GPTSPUD','-fs','HFS+','-volname','R03App4d78',
         '-type','SPARSE',str(IMAGE))
     bound=backing()
     guard=Pressure()
@@ -218,7 +221,7 @@ def execute(binding,job,log):
                             'pressure or drift')
                 sample(False,True)
                 check()
-                require(guard.minimum>=512*MIB,'launch margin')
+                require(guard.minimum>=640*MIB,'launch margin')
                 log('mounts',outer=outer,origin=origin,target=target,previous=previous)
                 result=actions.run(MOUNT/'projects/resource-complete',DEST,check,log,PREV)
                 check()
@@ -249,7 +252,7 @@ def main():
         try:
             stream.write(b' '* (2*MIB))
             stream.seek(0)
-            log('spent',task=TASK,assignment=binding,executionScope='measured-link-only')
+            log('spent',task=TASK,assignment=binding,executionScope='trace-and-sign-on-copy')
             LOCK.mkdir()
             owner = dict(role=ROLE, sessionIdentifier=LV, task=TASK, pid=os.getpid(), time=time.time())
             with OWNER.open('x') as f:

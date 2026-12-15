@@ -125,6 +125,78 @@ def link_inputs(path,products):
     return members,stubs
 
 
+SOURCE_TREE='c98d5bd1e670077de6bfbe10024c21a4ffd1d86eccb0b8da4067e4e918fcbc0a'
+NATIVE='Contents/Frameworks/GameAssembly.dylib'
+LAUNCHER='Contents/MacOS/AssemblyShadowBaseline'
+SEAL='Contents/_CodeSignature/CodeResources'
+
+
+def inventory(app):
+    require(app.resolve(strict=True)==app and app.is_dir(),'application path')
+    files={}
+    for p in app.rglob('*'):
+        require(not p.is_symlink() and (p.is_dir() or (p.is_file() and p.stat().st_nlink==1)),
+                'invalid application entry')
+        if p.is_file():
+            files[str(p.relative_to(app))]=[p.stat().st_size,digest(p),p.stat().st_mode]
+    return files
+
+
+def tree(files):
+    return hashlib.sha256(json.dumps(sorted([k,*v[:2]] for k,v in files.items())).encode()).hexdigest()
+
+
+def compare(before,after,allowed):
+    require(before.keys()==after.keys() and all(before[k][2]==after[k][2] and
+            (k in allowed or before[k]==after[k]) for k in before),'unexpected package delta')
+
+
+def package(project,root,binary,invoke,log,check):
+    import shutil
+    original=project/'Builds/AssemblyShadow/M07/M07-Baseline-R03Completion-535d3229b205.app'
+    dest=root/original.name
+    before=inventory(original)
+    require(len(before)==27 and tree(before)==SOURCE_TREE,'source application')
+    log('source',files=before,sha256=tree(before))
+    check()
+    dest.mkdir()
+    for key in sorted(before):
+        out=dest/key
+        out.parent.mkdir(parents=True,exist_ok=True)
+        src=binary if key==NATIVE else original/key
+        with src.open('rb') as stream,out.open('xb') as copy:
+            shutil.copyfileobj(stream,copy,1024*1024)
+            os.fchmod(copy.fileno(),before[key][2]&0o777)
+        check()
+    copied=inventory(dest)
+    compare(before,copied,{NATIVE})
+    require(copied[NATIVE][1]==digest(binary),'replacement binding')
+    log('copied',files=copied,sha256=tree(copied))
+    sign=['/usr/bin/codesign','--force','--sign','-','--timestamp=none']
+    invoke('native.sign',sign+[str(dest/NATIVE)])
+    signed=inventory(dest)
+    compare(copied,signed,{NATIVE})
+    log('nativeSigned',files=signed,sha256=tree(signed))
+    invoke('bundle.sign',sign+[str(dest)])
+    final=inventory(dest)
+    compare(signed,final,{LAUNCHER,SEAL})
+    invoke('strict',['/usr/bin/codesign','--verify','--deep','--strict','--verbose=2',str(dest)])
+    require(inventory(dest)==final and inventory(original)==before,'post-signing drift')
+    log('derived',files=final,sha256=tree(final))
+    return dict(application=tree(final),native=final[NATIVE][1],launcher=final[LAUNCHER][1],
+                unityPlayer=final['Contents/Frameworks/UnityPlayer.dylib'][1])
+
+
+def trace(path,products):
+    names=path.read_text().splitlines()
+    objects={k for k in names if k.endswith('.o')}
+    stubs={k for k in names if k.endswith('.tbd')}
+    selected={k for k in names if k.startswith((str(ARCHIVE)+'(',str(RUNTIME)+'(')) and k.endswith(')')}
+    require(len(names)==len(set(names))==758 and len(stubs)==45 and len(selected)==288 and
+            objects==set(products) and len(objects)==425,'link trace')
+    return sorted(stubs),sorted(selected)
+
+
 def run(project,root,check,summary,prior):
     actions,proof=graph(project)
     ledger=Inputs(project,prior)
@@ -203,18 +275,26 @@ def run(project,root,check,summary,prior):
     products=[str(outputs[x]) for x in objects]
     selected,stubs=link_inputs(probe_map,products)
     args+=['-Wl,-map,'+str(mapfile),'-Wl,-t']
-    archives=members(ARCHIVE,ARCHIVE_HASH,selected)
-    archives.update(members(RUNTIME,RUNTIME_HASH,selected))
-    require(len(archives)==len(selected)==4 and set(archives)==set(selected),'member census')
+    prior_trace=prior/'link.scan.log'
+    require(digest(prior_trace)=='e3b5951d993ae03048d15f08839f6986ff0ba1023a3686d75953a42954da81ac','trace pin')
+    all_stubs,all_members=trace(prior_trace,products)
+    require(set(stubs)<=set(all_stubs) and set(selected)<=set(all_members),'trace coverage')
+    archives=members(ARCHIVE,ARCHIVE_HASH,all_members)
+    archives.update(members(RUNTIME,RUNTIME_HASH,all_members))
+    require(len(archives)==len(all_members)==288 and set(archives)==set(all_members),'member census')
     log('linkInputs',memberHashes=archives,runtimeArchive=ledger.bind(RUNTIME),objects={x:ledger.bind(outputs[x],True) for x in objects},
-        stubs={x:ledger.bind(x) for x in stubs},members=selected,probeMap=digest(probe_map),
+        stubs={x:ledger.bind(x) for x in all_stubs},members=selected,probeMap=digest(probe_map),
         archive=ledger.bind(ARCHIVE,True),linker=ledger.bind(LD,True))
     invoke('link',args)
+    require(trace(root/'link.log',products)==(all_stubs,all_members),'trace mismatch')
     measured,linked=link_inputs(mapfile,products)
     require(measured==selected and linked==stubs,'link selection changed')
     for name in list(ledger.records):
         ledger.bind(name,True)
     log('linked',binary=digest(binary),map=digest(mapfile),archiveMembers=measured,
         files=ledger.records,acceptance=False)
-    return dict(actions=len(outputs),binary=digest(binary),map=digest(mapfile),members=len(measured),
+    linked_hash=digest(binary)
+    derived=package(project,root,binary,invoke,log,check)
+    require(digest(binary)==linked_hash,'linked product changed')
+    return dict(**derived,tracedStubs=len(all_stubs),tracedMembers=len(archives),actions=len(outputs),binary=digest(binary),map=digest(mapfile),members=len(measured),
                 inputs=len(ledger.records),ledger=digest(events),runtimeAcceptance=False)
