@@ -16,16 +16,19 @@ from resource_fixture_admission import (
     verify_owner, digest, read, parse, identity, sha, PINS, hdi, fixture, migration,
     relevant, processes, census, quiet, settle_handles, npm_manifest, npm_check, seed_delta)
 
-TASK = '42170f04-fded-4ad2-b407-b460f96e48e6'
+TASK = '29a8ec2c-65c6-423a-8709-319bb77aa060'
 ROOT = VARIANT_POOL/TASK
 LOG = COORD/'maintenance'/('native-'+TASK)
-OUTER = Path('/private/tmp/pi42170f04fd')
+OUTER = Path('/private/tmp/pi29a8ec2c65')
 IMAGE = ROOT/'overlay.sparseimage'
 SHADOW = OUTER/'on.shadow'
-SIZE = 2432*MIB
-LIMIT = 2560*MIB
-RAW = 32412258304
-ROSTER = '3a81a21c71c9320453f9d560cbef2cd37954d0d2a9948aab237cbffaed245569'
+BUILDS = MOUNT/'projects/resource-complete/Builds'
+OUTPUT = OUTER/'player.sparseimage'
+OUTPUT_SIZE = 1280*MIB
+SIZE = 4096*MIB
+LIMIT = 4224*MIB
+RAW = 34569191424
+ROSTER = '3abd71a0f7393e7ac14df25c4386770ff5aea709101a519b10d9f6b33290944b'
 SOURCE = '535d3229b2057bbd91119d2e57fab8a0587e54ac'
 ORIGINAL = '86dc0da0c9f4765c8cd7e7261625dc223be70274587dc4c9d395d21a9de7b64e'
 JOURNAL = '37efafea0b967e630fabbbec1ed6cba85926f4e6b4b18e546c52a010d4c0e8e0'
@@ -35,15 +38,15 @@ def capacity(s, entry, starting=True):
     prior = s.rows.copy()
     require((TASK not in prior) == entry, 'root presence')
     used = prior.pop(TASK, 0)
-    require(len(prior) == 92 and sum(prior.values()) == RAW and
+    require(len(prior) == 93 and sum(prior.values()) == RAW and
             sha(json.dumps(prior, sort_keys=True, separators=(',', ':')).encode()) == ROSTER,
             'protected allocation drift')
     require(s.whole == RAW+used and 0 <= used <= LIMIT and s.logs <= LOGS, 'allocation drift')
     charged = RAW+79347712
-    require(charged+LIMIT <= 33*GIB and
-            charged+used+(2 if starting else 0)*GIB <= 33*GIB,
+    require(charged+LIMIT <= 37*GIB and
+            charged+used+(2 if starting else 0)*GIB <= 37*GIB,
             'reserve')
-    floor = (69 if entry else 66)*GIB+LOGS if starting else 66*GIB+LOGS-used
+    floor = (67 if entry else 66)*GIB+LOGS if starting else 66*GIB+LOGS-used
     require(s.free >= floor, 'free space')
     return dict(used=used, free=s.free, charged=charged+used, reserved=charged+LIMIT, logs=s.logs,
                 ordinary=plan(s.free, 16*GIB, RAW, LIMIT)[1])
@@ -62,8 +65,8 @@ def authorize():
     require(workspace['repositories']['hybridclr_demo']['path'] == str(DEMO)
             and workspace['repositories']['hybridclr_unity']['path'] == str(PACKAGE)
             and DEMO == VARIANT_POOL.parent/'assembly_shadow_h1r/hybridclr_demo', 'workspace')
-    require(q['nativeRelease'] == dict(task=TASK, operator=LV, capGiB=33, imageMiB=2432,
-            peakMiB=16384, growthMiB=2560, logsMiB=8, scope='native-on-build-only',
+    require(q['nativeRelease'] == dict(task=TASK, operator=LV, capGiB=37, imageMiB=4096,
+            peakMiB=16384, growthMiB=4224, logsMiB=8, scope='split-on-build-only',
             source=workspace['repositories']['hybridclr_demo']['sha'], runner=digest(Path(__file__))),
             'release mismatch')
     review = COORD/'RESULTS'/(q['reviewId']+'.json')
@@ -224,6 +227,30 @@ def volume(path,records,size):
     return dev
 
 
+def output_devices():
+    info=base.plistlib.loads(hdi('info','-plist'))
+    return [d for d in info['images'] if d.get('image-path')==str(OUTPUT)]
+
+
+def output_identity():
+    st=OUTPUT.lstat()
+    require(OUTPUT.resolve(strict=True)==OUTPUT and OUTPUT.is_file() and st.st_nlink==1
+            and st.st_dev==OUTER.stat().st_dev and st.st_size<=OUTPUT_SIZE+8*MIB
+            and st.st_blocks*512<=OUTPUT_SIZE+8*MIB,'player backing')
+    return st.st_dev,st.st_ino
+
+
+def check_space(outer,inner,builds,starting):
+    minimum=(3*GIB,2*GIB,768*MIB) if starting else (64*MIB,)*3
+    require(all(x>=y for x,y in zip((outer,inner,builds),minimum,strict=True)),'split pressure')
+
+
+def output_check(state):
+    require(volume(BUILDS,output_devices(),OUTPUT_SIZE)==state.outputdev and
+            identity(BUILDS)==state.output and output_identity()==state.outputfile and
+            state.output[0] not in (state.volume[0],state.outer[0]),'player mount')
+
+
 def mount_device():
     devices_in=base.devices()
     require(len(devices_in)==1 and devices_in[0].get('shadow-path')==str(SHADOW)
@@ -257,6 +284,12 @@ def pressure(state):
         require(identity(OUTER)==state.outer and OUTER.is_mount() and base_identity()==state.origin,
                 'outer identity')
         require(shutil.disk_usage(OUTER).free>=64*MIB,'overlay pressure')
+    if state.output:
+        require(BUILDS.is_mount() and identity(BUILDS)==state.output and
+                output_identity()==state.outputfile,'player volume drift')
+        state.outputlow=min(state.outputlow,shutil.disk_usage(BUILDS).free)
+        state.outerlow=min(state.outerlow,shutil.disk_usage(OUTER).free)
+        check_space(state.outerlow,shutil.disk_usage(MOUNT).free,state.outputlow,False)
     if state.volume:
         require(identity(MOUNT) == state.volume and MOUNT.is_mount(), 'mount identity')
         state.inner = min(state.inner,shutil.disk_usage(MOUNT).free)
@@ -288,6 +321,9 @@ def spawn(state,cmd,project,env,out):
     with state.gate:
         verify_owner(state.job)
         require(mount_device()==state.device, 'mount drift')
+        output_check(state)
+        check_space(shutil.disk_usage(OUTER).free,shutil.disk_usage(MOUNT).free,
+                    shutil.disk_usage(BUILDS).free,True)
         require(volume(OUTER,devices(),SIZE)==state.outerdev and shutil.disk_usage(OUTER).free>=state.reserve and
                 shutil.disk_usage(MOUNT).free >= state.reserve and
                 IMAGE.lstat().st_blocks*512 <= LIMIT-state.reserve and
@@ -330,7 +366,7 @@ def launch(project, state, log, batch, phase):
 
 
 def sample(state, entry, starting):
-    s = measure(VARIANT_POOL,state.binding,LOG,native=True)
+    s = measure(VARIANT_POOL,state.binding,LOG,split=True)
     state.log('inventory', entry=entry, starting=starting, **vars(s))
     require(s.device == state.anchor[0], 'device changed')
     state.log('capacity',**capacity(s,entry,starting))
@@ -342,6 +378,11 @@ def execute(state):
     log = state.log
     require(not os.path.lexists(ROOT) and not os.path.lexists(MOUNT), 'occupied location')
     require(not os.path.lexists(OUTER) and not base.devices() and not devices(),'occupied overlay')
+    require(not output_devices(),'occupied player device')
+    partial=VARIANT_POOL/'42170f04-fded-4ad2-b407-b460f96e48e6'/'overlay.sparseimage'
+    require(partial.resolve(strict=True)==partial and partial.stat().st_nlink==1 and
+            digest(partial)=='cf775c51f4991b02c82995c703779c81806a9dacfd79cfbdc085801e3e856527',
+            'prior partial changed')
     state.origin=base_identity()
     events=history()
     migration.seal()
@@ -359,7 +400,7 @@ def execute(state):
     monitor.start()
     state.monitor = monitor
     log('creation-start', free=state.low)
-    hdi('create','-size','2432m','-layout','GPTSPUD','-fs','HFS+','-volname','R03ON4217',
+    hdi('create','-size','4096m','-layout','GPTSPUD','-fs','HFS+','-volname','R03ON29a8',
         '-type','SPARSE',str(IMAGE))
     state.backing=charge()
     OUTER.mkdir(mode=0o700)
@@ -380,6 +421,17 @@ def execute(state):
                           resource_config=cfg)
     rows,before=validate(batch,project,events)
     barrier(state)
+    require(not os.path.lexists(OUTPUT) and not os.path.lexists(BUILDS),'occupied build volume')
+    BUILDS.mkdir(mode=0o700)
+    hdi('create','-size','1280m','-layout','GPTSPUD','-fs','HFS+','-volname','R03App29a8',
+        '-type','SPARSE',str(OUTPUT))
+    state.outputfile=output_identity()
+    time.sleep(2)
+    hdi('attach','-nobrowse','-noautoopen','-mountpoint',str(BUILDS),'-plist',str(OUTPUT))
+    state.outputdev=volume(BUILDS,output_devices(),OUTPUT_SIZE)
+    state.output=identity(BUILDS)
+    output_check(state)
+    log('build-volume',device=state.outputdev,identity=state.output,backing=state.outputfile)
     state.reserve=2*GIB
     require(shutil.disk_usage(OUTER).free>=state.reserve,'outer reserve')
     log('verified-inputs',source=SOURCE,baseDigest=ORIGINAL)
@@ -392,6 +444,7 @@ def execute(state):
     current=fixture.verify_bundles(batch,project)
     frozen,=[r for r in events if r['event']=='bundles']
     require(current=={k:v for k,v in frozen.items() if k not in ('event','timestamp')},'bundle drift')
+    output_check(state)
     outputs(project,batch,log,current)
     barrier(state)
 
@@ -399,6 +452,15 @@ def execute(state):
 def detach(state):
     if state.child is not None:
         quiet(state,state.log)
+    if output_devices():
+        output_check(state)
+        with state.gate:
+            state.output=None
+        hdi('detach',state.outputdev)
+    require(not output_devices() and not BUILDS.is_mount(),'player volume detach')
+    if state.outputdev:
+        require(output_identity()==state.outputfile,'player backing drift')
+        state.log('player-image',length=OUTPUT.stat().st_size,sha256=digest(OUTPUT))
     if base.devices():
         require(state.device and mount_device()==state.device and identity(MOUNT)==state.volume,
                 'unconfirmed overlay')
@@ -453,7 +515,7 @@ def settle(state):
         check('image',lambda:final_image(state))
     check('accounting',lambda:sample(state,not state.root,False))
     check('monitor',lambda:require(not state.problem,state.problem))
-    state.log('terminal', issues=issues, freeMinimum=state.low, innerMinimum=state.inner)
+    state.log('terminal', issues=issues, freeMinimum=state.low, innerMinimum=state.inner,outerMinimum=state.outerlow,outputMinimum=state.outputlow)
     require(not issues, 'hold workspace for reconciliation '+str(issues)[:1000])
 
 
@@ -488,7 +550,7 @@ def main():
         try:
             stream.write(b' '* (2*MIB))
             stream.seek(0)
-            log('spent',task=TASK,assignment=binding,executionScope='native-on-build-only')
+            log('spent',task=TASK,assignment=binding,executionScope='split-on-build-only')
             LOCK.mkdir()
             owner = dict(role=ROLE, sessionIdentifier=LV, task=TASK, pid=os.getpid(), time=time.time())
             with OWNER.open('x') as f:
@@ -496,6 +558,7 @@ def main():
             job = SimpleNamespace(task=TASK, operator=LV, lock_sha256=sha(read(OWNER)),
                                   workspace_sha256=sha(read(COORD/'WORKSPACE.json')))
             state = SimpleNamespace(binding=binding, job=job, log=log, root=None, backing=None,
+                output=None, outputdev=None, outputlow=OUTPUT_SIZE, outerlow=SIZE,
                 outer=None, outerdev=None, volume=None, device=None, child=None, monitor=None, stop=threading.Event(),
                 anchor=identity(VARIANT_POOL), low=shutil.disk_usage(VARIANT_POOL).free,
                 inner=SIZE, problem=None, gate=threading.RLock())

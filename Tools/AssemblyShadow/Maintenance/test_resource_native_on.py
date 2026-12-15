@@ -10,11 +10,11 @@ from resource_capacity import Snapshot
 
 class NativeTests(unittest.TestCase):
     def test_budget(self):
-        rows={str(i):i for i in range(92)}
+        rows={str(i):i for i in range(93)}
         raw=sum(rows.values())
         pin=n.sha(n.json.dumps(rows,sort_keys=True,separators=(',',':')).encode())
         with patch.object(n,'RAW',raw),patch.object(n,'ROSTER',pin):
-            for entry,starting,floor in [(True,True,69),(False,True,66),(False,False,66)]:
+            for entry,starting,floor in [(True,True,67),(False,True,66),(False,False,66)]:
                 size=0 if entry else n.MIB
                 s=Snapshot('0'*64,1,rows if entry else {**rows,n.TASK:size},raw+size,
                            floor*n.GIB+n.LOGS-(0 if starting else size),n.LOGS)
@@ -27,7 +27,7 @@ class NativeTests(unittest.TestCase):
     def test_limits(self):
         self.assertEqual(n.live_floor(n.SIZE+8*n.MIB),66*n.GIB-n.SIZE)
         self.assertRaises(ValueError,n.live_floor,n.SIZE+8*n.MIB+1)
-        self.assertLessEqual(n.RAW+79347712+n.LIMIT,33*n.GIB)
+        self.assertLessEqual(n.RAW+79347712+n.LIMIT,37*n.GIB)
 
     def test_redirect(self):
         with patch.object(n.base,'devices',return_value=[{'shadow-path':'/wrong'}]):
@@ -106,3 +106,11 @@ class NativeTests(unittest.TestCase):
                 r['H2Passed']=True
                 path.write_text(n.json.dumps(r))
                 self.assertRaisesRegex(ValueError,'phase receipt',n.outputs,project,batch,None,bundles)
+
+    def test_split(self):
+        for starting,limits in [(True,[3*n.GIB,2*n.GIB,768*n.MIB]),(False,[64*n.MIB]*3)]:
+            n.check_space(*limits,starting)
+            for i in range(3):
+                bad=limits.copy()
+                bad[i]-=1
+                self.assertRaises(ValueError,n.check_space,*bad,starting)

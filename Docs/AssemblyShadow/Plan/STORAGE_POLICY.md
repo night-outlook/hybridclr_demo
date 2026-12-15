@@ -81,3 +81,7 @@ The prior resource release stopped and is spent. Under continuing owner authoriz
 The isolated GI resource scope is spent. PI proposes a separate 33 GiB ceiling solely for 9f0bd450-0d01-4108-a39e-c4faba71a29f after independent review and explicit PI release. Preserve all 92 roots and seven holds. Apply the [bounded ON proposal](stages/R03-editor-admission.md#native-on-build-proposal) with 2,560 MiB maximum new retained allocation, 16 GiB host peak and 8 MiB additional journal. Never mount the retained fixture directly writable. No OFF, launch, deletion or change to ordinary policy.
 
 The 9f0bd450 release stopped before creating a root. PI proposes 42170f04-fded-4ad2-b407-b460f96e48e6 under the identical limits above with fresh independent review and separate release. Preserve all 92 roots and [eight holds](stages/R03-editor-admission.md#native-on-custody-adjustment). No allocation credit.
+
+## Split ON output scope
+
+After the overlay pressure stop, PI adopts 37 GiB solely for the [split ON proposal](stages/R03-editor-admission.md#overlay-pressure-and-split-output) 29a8ec2c-65c6-423a-8709-319bb77aa060, conditional on fresh IR review and exact release. Protect all 93 roots and eight holds. Charge the new 4,096 MiB volume with 128 MiB margin, including both nested outputs. Require 16 GiB peak and 8 MiB separate journal. Ordinary 16 GiB cap unchanged. No OFF, app execution, reuse of partials, cleanup or promotion.
