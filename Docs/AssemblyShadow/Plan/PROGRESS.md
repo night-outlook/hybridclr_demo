@@ -2,7 +2,7 @@
 
 **[Native ON built and checked read-only](stages/R03-editor-admission.md#native-on-generation-verified)** · Strict signature verification failed on ScriptingAssemblies.json. Keep the original. Action-time provenance, OFF and runtime verification remain open.
 
-**[LV12R · IR reconciled three OFF observations](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV12R_RESULT.md)** · The baseline and two ordinary metadata loads completed. LV12 remains a separate failed attempt. Keep all 96 roots and eleven holds. Ordinary large writes remain blocked.
+**[LV12R · IR reconciled three OFF observations](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV12R_RESULT.md)** · The baseline and two ordinary metadata loads completed. LV12 remains a separate failed attempt. Keep all 96 roots and eleven holds. [Archive reconstruction verified](stages/R03-editor-admission.md#three-archived-streams-verified). Ordinary large writes remain blocked.
 
 **15 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 

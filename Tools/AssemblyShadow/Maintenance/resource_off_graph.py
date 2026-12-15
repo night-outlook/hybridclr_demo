@@ -1,4 +1,4 @@
-"""Read only the two pinned historical resource records. No runtime credit."""
+"""Read pinned historical records or validate native declarations. No runtime credit."""
 from collections import Counter
 import hashlib
 import json
@@ -22,6 +22,10 @@ def audit():
     sample = pinned(ROOT/'post-build-samples.json', SAMPLES)['player-off']
     require(sample['sha'] == GRAPH and not sample['deps'], 'wrong graph or dependencies')
     nodes = pinned(ROOT/'projects/resource-complete'/sample['dag'], GRAPH)['Nodes']
+    return declarations(nodes,sample['objects'])
+
+
+def declarations(nodes,expected=None):
     require(len(nodes) == 1051, 'unexpected node count')
     outputs = {}
     actions = {}
@@ -38,7 +42,7 @@ def audit():
                 'recheck dependency flags')
         outputs[path] = index
         actions[index] = args
-    require(set(outputs) == set(sample['objects']) and len(outputs) == 427, 'output mismatch')
+    require((expected is None or set(outputs) == set(expected)) and len(outputs) == 427, 'output mismatch')
 
     def edge(src, dst):
         path, = nodes[src]['Outputs']
