@@ -20,7 +20,7 @@ From the resource campaign, six hybridclr files changed after `c3c232023` in met
 | LV12R | Use the [new OFF record](../../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV12R_RESULT.md) only for the measured baseline and two metadata lookups on the LV11 profile. Resource OFF, modifier counts and behavior without probes remain separate. |
 | Resource | Keep asset and Editor facts with their input bindings. Current native behavior requires a verified resource package for each feature state, including script identity, callbacks, bundle closure, P04 value 704, P05 value 705 and OFF behavior. |
 | Startup | Keep four positive controls and six expected failures. Require actual phase and error evidence for oversize 23, mismatch 24 and four validation failures 15, along with the positive controls on the same supported profile. |
-| Timing | Retain the twelve observations under D2. No timing qualification or production performance claim. |
+| Timing and M06 | D2 keeps performance observational. Separately require the [execution checks](#execution-supplements-outside-timing) for each affected profile. |
 
 For new resource evidence, preserve ON inputs before OFF generation. Bind each profile to installed sources, compiler and SDK, effective flags, pre-action inputs, generated tables, PCH and object dependencies, link map, archive members, signing steps and final inventory. Require the launcher, UnityPlayer and GameAssembly mappings, request, PID, birth, raw output and settlement for each case. Keep the failed original signatures distinct from the later signed copies. Preserve previous results when an input is missing. No storage exception is active.
 
@@ -48,6 +48,39 @@ PI ran the read-only `reconcile_graph.run` at the evaluated commit against the [
 Nine pair controls and five resource patches reconciled. P03 requests five roots. Only AssemblyA.Contracts, AssemblyA.Implementation.Internal and AssemblyShadowDemo.ExtensibilityConsumer differ semantically. The checks compare PE references with manifests, include historical edges in reverse safety closure and use target providers for order.
 
 Four in-memory changes from IR `647bf6f6` were rejected individually. Reversing all three P03 orders and member order violated provider ordering. An extra P01 semantic change outside closure failed the baseline comparison. Resetting removed.after to install broke the removed-edge control. Empty cycle.before failed the input check. This is a verifier result. Production consumer behavior, class census completeness and stage review remain separate.
+
+## RC5 impact and historical limits
+
+PI checked all 1,749 unique paths, modes and Git blob IDs in the [historical catalog](../../Evidence/evidence-catalog.json) against tree entries at `7cb710fa38464b1977a69619fea2b5fc93f79966`. A size query triggered lazy fetching and was stopped. With fetching disabled, 569 entries had local sizes, all matching. The other 1,180 entries lacked local blobs at that check. This validates catalog references only. No historical stage is promoted.
+
+The comparison to S is narrower than a full H1 and R02 review. Against S candidate hybridclr `4b2774b06` and il2cpp_plus `1cf87f820`, 10 files under hybridclr and 74 under libil2cpp differ. The demo PlayerProject differs in 27 files. Reuse of any additional H1 or R02 result requires a separate comparison with its own source tuple.
+
+| Earlier evidence | Impact on current claims |
+|---|---|
+| M00 baseline and M01 feasibility | Preserve repository and identity controls. Recheck image mapping, startup and active type identity against the intended installation. |
+| M02 manifests | Keep asset and graph facts only at verified inputs. Changed readers require provider order, closure and ordinary consumer checks through production entry. |
+| M03–M05 native and managed integration | StagedAssembly, metadata indexing, publication visibility and MetadataCache changed. Require private staging and publication checks, capacity and rejection observations, physical identity, method remapping, allocation and cache behavior. Keep probe-off checks separate from diagnostics and finalizer adapters. |
+| M06 execution | Recheck static state, delegate targets, exception identity and usage guards for affected profiles. Preserve the separate supplements below. |
+| M07 resource APIs | Keep the patch-specific limits above. Pending cases include aliasing, callbacks and actual refusal phases. |
+
+### Execution supplements outside timing
+
+Each of the twelve R00 launches also recorded a separate M06 supplement outside measurement. PI matched the command-selected request and output, their digests, the R00 result digest, PID, run ID, build GUID, mode, feature state and transaction status across the relevant records. Each contained two observations per phase for statics, delegates and exceptions, 72 observations total. The archived verifier recorded a pass for each supplement. This check did not repeat the full business and exception oracles.
+
+Three OFF no-patch cases reported FeatureDisabled. Three ON no-patch cases reported Success without commit. Six ON P01 and P03 cases reported Success with commit. Require the corresponding execution checks on the affected signed resource profiles, with the selected physical DLL and applicable symbols. Keep them outside the timing interval. D2 applies only to performance. The supplements do not cover the full M06 matrix. Four failed warm certificates and the R02 CPU and H1 RSS risks remain open.
+
+### PI disposition of IR-R03-REUSE-01 · 15 Dec 2026
+
+IR receipt `d2604066-0ba9-42a1-84f5-cbb6788e3250` supports the roster and the four graph corrections. Its Medium finding concerns coverage of the execution supplements. For RC3 and RC5, retain each archived observation as historical only and require focused replacement of each profile on a traceable package. The shared metadata and resolver changes prevent a current-source inference. Repeating the timing campaign is unnecessary.
+
+| Profile | Untimed correctness requirement |
+|---|---|
+| OFF-NoPatch | Verify the linked AOT baseline, feature disabled and no commit. |
+| ON-NoPatch | Verify the linked AOT baseline remains active with the feature enabled and no commit. |
+| ON-P01 | Bind the selected P01 DLL and symbols to the active interpreter after commit. |
+| ON-P03 | Bind the selected P03 DLL and symbols after the full closure commit. |
+
+For each profile check two repetitions per phase against the business and exception rules, including the physical target. Bind the observations to the actual signed package and process. A failure, missing phase or mismatched input leaves the profile open.
 
 ## Original S launch index
 
@@ -84,18 +117,18 @@ Batch tree `e3d8a304ed3eaee788bbe294651d54baa77e4af7` contains 90 passed cells. 
 | early-OrdinaryFirst | resource-player-on | 75088 | 0155 | 0 | control | Startup |
 | early-Oversize | resource-player-on | 75297 | 0157 | 1 | expected rejection | Startup |
 | early-Type | resource-player-on | 75437 | 0159 | 1 | expected rejection | Startup |
-| measure-R00-OFF-NoPatch-0 | resource-player-off | 74663 | 0150 | 0 | observation | Timing |
-| measure-R00-OFF-NoPatch-1 | resource-player-off | 74736 | 0151 | 0 | observation | Timing |
-| measure-R00-OFF-NoPatch-2 | resource-player-off | 74807 | 0152 | 0 | observation | Timing |
-| measure-R00-ON-NoPatch-0 | resource-player-on | 74007 | 0141 | 0 | observation | Timing |
-| measure-R00-ON-NoPatch-1 | resource-player-on | 74078 | 0142 | 0 | observation | Timing |
-| measure-R00-ON-NoPatch-2 | resource-player-on | 74153 | 0143 | 0 | observation | Timing |
-| measure-R00-ON-P01-0 | resource-player-on | 74227 | 0144 | 0 | observation | Timing |
-| measure-R00-ON-P01-1 | resource-player-on | 74300 | 0145 | 0 | observation | Timing |
-| measure-R00-ON-P01-2 | resource-player-on | 74372 | 0146 | 0 | observation | Timing |
-| measure-R00-ON-P03-0 | resource-player-on | 74445 | 0147 | 0 | observation | Timing |
-| measure-R00-ON-P03-1 | resource-player-on | 74520 | 0148 | 0 | observation | Timing |
-| measure-R00-ON-P03-2 | resource-player-on | 74591 | 0149 | 0 | observation | Timing |
+| measure-R00-OFF-NoPatch-0 | resource-player-off | 74663 | 0150 | 0 | timing and six execution observations | Timing and M06 |
+| measure-R00-OFF-NoPatch-1 | resource-player-off | 74736 | 0151 | 0 | timing and six execution observations | Timing and M06 |
+| measure-R00-OFF-NoPatch-2 | resource-player-off | 74807 | 0152 | 0 | timing and six execution observations | Timing and M06 |
+| measure-R00-ON-NoPatch-0 | resource-player-on | 74007 | 0141 | 0 | timing and six execution observations | Timing and M06 |
+| measure-R00-ON-NoPatch-1 | resource-player-on | 74078 | 0142 | 0 | timing and six execution observations | Timing and M06 |
+| measure-R00-ON-NoPatch-2 | resource-player-on | 74153 | 0143 | 0 | timing and six execution observations | Timing and M06 |
+| measure-R00-ON-P01-0 | resource-player-on | 74227 | 0144 | 0 | timing and six execution observations | Timing and M06 |
+| measure-R00-ON-P01-1 | resource-player-on | 74300 | 0145 | 0 | timing and six execution observations | Timing and M06 |
+| measure-R00-ON-P01-2 | resource-player-on | 74372 | 0146 | 0 | timing and six execution observations | Timing and M06 |
+| measure-R00-ON-P03-0 | resource-player-on | 74445 | 0147 | 0 | timing and six execution observations | Timing and M06 |
+| measure-R00-ON-P03-1 | resource-player-on | 74520 | 0148 | 0 | timing and six execution observations | Timing and M06 |
+| measure-R00-ON-P03-2 | resource-player-on | 74591 | 0149 | 0 | timing and six execution observations | Timing and M06 |
 | PC-C03-moved-slot | candidate-release | 64325 | 0108 | 0 | success | Release |
 | PC-C04-old-AOT-guard | candidate-release | 64327 | 0109 | 0 | success | Release |
 | PC-C05-direction-reversal | candidate-release | 64329 | 0110 | 0 | success | Release |

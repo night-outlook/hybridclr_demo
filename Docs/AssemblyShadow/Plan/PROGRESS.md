@@ -2,7 +2,7 @@
 
 **[LV12R · IR reconciled three OFF observations](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV12R_RESULT.md)** · The baseline and two ordinary metadata loads completed. LV12 remains a separate failed attempt. Keep 86 roots and four holds. Ordinary large writes remain blocked.
 
-**14 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
+**15 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
 **[Resource campaign](stages/R03-H2-evidence.md#production-resource-generation-and-replay)** · 755 Editor tests passed. LV completed integration and 36 Player runs, including six expected negative exits. R00 timing is observational. IR reconciled the derived packages, settings restoration, integration and all 36 Player receipts. IR replayed both P4/P5 packages. The second confirmed unchanged recovery across each canary call. Graph and class inventory checks have documented limits.
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · [PI mapped 59 launches and verified 14 graph cases](stages/R03-reuse.md). Current resource builds still need compiler-to-process evidence. LV13 remains paused with the previous workspace lock preserved.
+**Next** · [IR reconciled the 59 launches and checked graph evidence](stages/R03-reuse.md). PI separated 72 execution observations from performance data. Current resource builds still need compiler-to-process evidence. LV13 remains paused with the previous workspace lock preserved.
 
 ## What blocks H2
 
@@ -25,7 +25,7 @@
 
 ## Next checkpoints
 
-1. **IR** reviews the reuse decisions, graph checks and gaps against the original stage requirements.
+1. **PI** retains M06 statics, delegates and exceptions as separate correctness requirements across all four R00 profiles.
 2. **PI and LV** need traceable resource builds and remaining runtime checks. No execution is scheduled while the prior lock and storage limits remain.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
