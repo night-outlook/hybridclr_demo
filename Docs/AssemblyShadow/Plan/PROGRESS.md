@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[Local PI, LV and IR resumed](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LOCAL_RESUMPTION/README.md)** · All 147 required command files matched. Seven auxiliary archive files remain outside the original command seals. The corrected Mac suite passed 558 tests in each mode, plus four policy and fourteen observer tests. Preserve all 75 roots. Ordinary cap 16 GiB, zero cleanup credit. No successor release.
+**[Local PI, LV and IR resumed](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LOCAL_RESUMPTION/README.md)** · All 147 required command files matched. Seven auxiliary archive files remain outside the original command seals. The corrected Mac suite passed 558 tests in each mode, plus four policy and fourteen observer tests. Preserve all 75 roots. Ordinary cap 16 GiB, zero cleanup credit. The first LV07-R03 release passed admission but stopped on an LV receipt comparison before copies. IR reconciled the stop. The new [receipt check](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/SOURCE_REVIEW.md) requires a separate release.
 
 **14 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · [LV07-R03 implementation](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/SOURCE_REVIEW.md) ready for independent review and Mac regression. A separate release is required before generation.
+**Next** · [LV07-R03 implementation](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/SOURCE_REVIEW.md) requires review of the corrected receipt comparison and Mac regression. A separate release is required before generation.
 
 ## What blocks H2
 

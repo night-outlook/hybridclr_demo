@@ -24,7 +24,7 @@ INVENTORY = COORD/'RESULTS/f56cdeb8-7961-4dea-bdd4-fc86ed57c35a.inventory.json'
 ROOTS = dict(audit='27171b7e-8ca9-5946-809b-fa957eeab763', trial='a87a6d55-c70f-50ee-a133-e9e149e4c043')
 EXT = COORD/('LV07-R03-preflight-' + ROOTS['audit'])
 SCOPE = 'R03-M07-FRESH-ON-LV07-R03'
-FOLDER = old.FOLDER+'LV07-R03/'
+FOLDER = old.FOLDER+'LV07-R03/COPY_CHECK/'
 SOURCES = {'Tools/AssemblyShadow/R03IR/'+name+'.py' for name in
            ('fresh_on_capacity','release_trial','lv07_successor','run_lv07_successor','test_lv07_successor')}
 PASS = 'PassLV07SuccessorSourceOnly'
@@ -170,6 +170,28 @@ def predecessor(data, expected, release_sha, workspace_sha, repos, lease):
     row = c.loads(data)
     exact(row,preflight(release_sha,workspace_sha,repos,row['capacityBefore'],row['capacityAfter'],lease),
           'Wrong LV07-R03 predecessor')
+
+
+def verify_receipt(data, expected, workspace, release_sha, lease):
+    """Compare the compact generation pins with the checkout records before copying."""
+    records = c.loads(workspace)['repositories']
+    repos = {name:record['sha'] for name,record in records.items()}
+    exact(repos,dict(c.PINS,hybridclr_demo=repos['hybridclr_demo']), 'Wrong workspace quartet')
+    require(re.fullmatch('[0-9a-f]{40}',repos['hybridclr_demo']), 'Wrong workspace demo')
+    predecessor(data,expected,release_sha,sha256(workspace).hexdigest(),repos,lease)
+
+
+def verify_for_copy(task, demo, expected):
+    device = POOL.stat().st_dev
+    release_sha = release(demo)
+    lease = current_lease(task,device,release_sha)
+    folder = COORD/'RESULTS'/(task+'.logs')
+    data = checked_bytes(folder/'preflight.stdout',device,c.M)
+    workspace = checked_bytes(COORD/'WORKSPACE.json',device,c.M)
+    require(c.loads(workspace)['repositories']['hybridclr_demo']['sha']==demo,'Demo differs')
+    verify_receipt(data,expected,workspace,release_sha,lease)
+    exact(current_lease(task,device,release_sha),lease,'Changed LV assignment')
+    return data
 
 
 def current_lease(task, device, release_sha):

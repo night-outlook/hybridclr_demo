@@ -240,3 +240,32 @@ class Successor(TestCase):
             self.assertEqual(result['lease']['taskId'],task)
             self.assertEqual(len(result['storage']['samples']),7)
             calls.assert_called_once()
+
+    def test_receipt_copy(self):
+        coord = self.pool/'coord'
+        demo = 'a'*40
+        task = 'task'
+        logs = coord/'RESULTS'/(task+'.logs')
+        logs.mkdir(parents=True)
+        workspace = coord/'WORKSPACE.json'
+        pins = dict(s.c.PINS,hybridclr_demo=demo)
+        records = {name:dict(sha=digest,path='/checkout/'+name) for name,digest in pins.items()}
+        workspace.write_text(json.dumps(dict(repositories=records)))
+        receipt = logs/'preflight.stdout'
+        row = s.reconcile(sample(),PRIOR,())
+        lease = dict(taskId=task)
+        def verify(repositories):
+            data = json.dumps(s.preflight('release',sha256(workspace.read_bytes()).hexdigest(),
+                                         repositories,row,row,lease)).encode()
+            receipt.write_bytes(data)
+            return s.verify_for_copy(task,demo,sha256(data).hexdigest())
+        with patch.object(s,'COORD',coord), patch.object(s,'POOL',self.pool), \
+             patch.object(s,'release',return_value='release'), patch.object(s,'current_lease',return_value=lease):
+            self.assertEqual(verify(pins),receipt.read_bytes())
+            for wrong in (records,dict(pins,hybridclr_demo='b'*40),{},dict(pins,extra=demo)):
+                with self.assertRaises(ValueError):
+                    verify(wrong)
+            records['hybridclr']['sha']='f'*40
+            workspace.write_text(json.dumps(dict(repositories=records)))
+            with self.assertRaises(ValueError):
+                verify(dict(pins,hybridclr='f'*40))
