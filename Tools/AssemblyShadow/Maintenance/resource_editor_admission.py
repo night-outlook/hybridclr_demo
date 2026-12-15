@@ -60,7 +60,7 @@ def capacity(s, entry, starting=True):
             'reserve')
     floor = (77 if entry and starting else 74)*GIB+LOGS
     require(s.free >= floor, 'free space')
-    return dict(used=used, free=s.free, charged=charged+used, logs=s.logs,
+    return dict(used=used, free=s.free, charged=charged+used, reserved=charged+3*GIB, logs=s.logs,
                 ordinary=plan(s.free, 24*GIB, RAW, 6*GIB)[1])
 
 
@@ -100,7 +100,8 @@ def authorize():
     return sha(read(COORD/'QUEUE'/(TASK+'.json')))
 
 
-def checkout(repo, tree, target):
+def checkout(repo, tree, target, state):
+    barrier(state)
     target.mkdir()
     listing = git(repo, 'ls-tree', '-rz', tree)
     entries = []
@@ -115,7 +116,9 @@ def checkout(repo, tree, target):
                    input=b''.join(oid+b'\n' for _,oid in entries),capture_output=True,check=True,timeout=60)
     import io
     stream = io.BytesIO(batch.stdout)
-    for path, oid in entries:
+    for index,(path,oid) in enumerate(entries):
+        if not index % 64:
+            barrier(state)
         rev, kind, n = stream.readline().split()
         data = stream.read(int(n))
         require(rev == oid and kind == b'blob' and stream.read(1) == b'\n' and
@@ -128,18 +131,19 @@ def checkout(repo, tree, target):
     return len(entries)
 
 
-def stage(project):
+def stage(project,state):
     project.mkdir()
     for name, tree in TREES.items():
         require(git(DEMO,'rev-parse','HEAD:'+name).decode().strip() == tree, 'demo tree drift')
-        checkout(DEMO, tree, project/name)
+        checkout(DEMO, tree, project/name,state)
     require(git(PACKAGE,'rev-parse','HEAD^{tree}').decode().strip() == PACKAGE_TREE, 'package tree')
-    checkout(PACKAGE, PACKAGE_TREE, project.parent/'hybridclr_unity')
+    checkout(PACKAGE, PACKAGE_TREE, project.parent/'hybridclr_unity',state)
     cache = project/'Library/PackageCache'
     cache.mkdir(parents=True)
     proof = parse(RECEIPT)
     require(digest(project/'Packages/packages-lock.json') == proof['lockSha256'], 'lock drift')
     for name, spec in proof['packages'].items():
+        barrier(state)
         folder = name+'@'+spec['version']
         src = DEMO/'Library/PackageCache'/folder
         require(src.resolve() == src, 'redirected cache')
@@ -248,16 +252,36 @@ def pressure(state):
 
 def watch(state):
     while not state.stop.wait(.4):
-        try:
-            pressure(state)
-        except BaseException as exc:
-            state.problem = str(exc)[:512] or type(exc).__name__
-            return
+        with state.gate:
+            try:
+                pressure(state)
+            except BaseException as exc:
+                state.problem = str(exc)[:512] or type(exc).__name__
+                return
 
 
 def barrier(state):
-    require(not state.problem, state.problem)
-    pressure(state)
+    with state.gate:
+        require(not state.problem, state.problem)
+        pressure(state)
+
+
+def spawn(state,cmd,project,env,out):
+    require(not any(map(relevant,processes().values())), 'conflicting writer')
+    barrier(state)
+    state.sockets = set(Path('/private/tmp').glob('ilpp.sock-*'))
+    state.seen = {}
+    sample(state,False,True)
+    with state.gate:
+        verify_owner(state.job)
+        require(mount_device()==state.device, 'mount drift')
+        require(shutil.disk_usage(MOUNT).free >= 960*MIB and
+                IMAGE.lstat().st_blocks*512 <= 2*GIB, 'launch budget')
+        barrier(state)
+        state.child = sp.Popen(cmd, cwd=project, env=env, stdin=sp.DEVNULL, stdout=out,
+                               stderr=sp.STDOUT,start_new_session=True)
+        state.pid = state.child.pid
+        return state.child
 
 
 def launch(project, state, log):
@@ -274,14 +298,10 @@ def launch(project, state, log):
     log('command', argv=cmd, env=env)
     start = time.monotonic()
     with (MOUNT/'console.log').open('xb') as out:
-        require(not any(map(relevant, processes().values())), 'conflicting writer')
-        state.sockets = set(Path('/private/tmp').glob('ilpp.sock-*'))
-        state.seen = {}
-        p = state.child = sp.Popen(cmd, cwd=project, env=env, stdin=sp.DEVNULL, stdout=out,
-                                  stderr=sp.STDOUT,start_new_session=True)
-        state.pid = p.pid
+        p = spawn(state,cmd,project,env,out)
         log('launched',pid=p.pid)
         while p.poll() is None:
+            barrier(state)
             census(state)
             barrier(state)
             require(time.monotonic()-start < 600, 'Editor timeout')
@@ -314,11 +334,13 @@ def settle_handles(log):
     path = MOUNT/'tmp'/('adb.'+str(os.getuid())+'.log')
     require(len(pids) == 1 and 'cadb' in lines and 'n'+str(path) in lines, 'volume busy')
     pid = pids[0]
+    adb = processes()[pid]
     require(read(path).startswith(('--- adb starting (pid '+str(pid)+')').encode())
             and str(UNITY.parents[3]/'PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb').encode() in read(path)
             and b'fork-server server' in sp.check_output(['ps','-p',str(pid),'-o','command='])
             and b'ESTABLISHED' not in sp.check_output(['/usr/sbin/lsof','-nP','-a','-p',str(pid),'-i']),
             'unconfirmed adb ownership')
+    require(processes()[pid] == adb and Path(adb[-1]).name == 'adb', 'adb changed')
     os.kill(pid, signal.SIGTERM)
     time.sleep(2)
     require(not handles(), 'volume still busy')
@@ -358,7 +380,7 @@ def execute(state):
     log('mount', device=state.device, backing=state.backing, volume=state.volume)
     project = MOUNT/'demo'
     barrier(state)
-    stage(project)
+    stage(project,state)
     before = sources(MOUNT)
     log('staged', source=sha(json.dumps(before, sort_keys=True).encode()), files=len(before))
     require(mount_device() == state.device and shutil.disk_usage(MOUNT).free >= 960*MIB,
@@ -388,7 +410,8 @@ def detach(state):
         require(state.device and mount_device() == state.device and
                 identity(MOUNT) == state.volume, 'unconfirmed mount')
         settle_handles(state.log)
-        state.volume = None
+        with state.gate:
+            state.volume = None
         hdi('detach',state.device)
     require(not devices() and not MOUNT.is_mount(), 'detach failed')
     if state.device and MOUNT.exists():
@@ -471,7 +494,7 @@ def main():
             state = SimpleNamespace(binding=binding, job=job, log=log, root=None, backing=None,
                 volume=None, device=None, child=None, monitor=None, stop=threading.Event(),
                 anchor=identity(VARIANT_POOL), low=shutil.disk_usage(VARIANT_POOL).free,
-                inner=SIZE, problem=None)
+                inner=SIZE, problem=None, gate=threading.RLock())
             run(state)
             verify_owner(job)
             log('closed',runtimeAcceptance=False,H2Passed=False)

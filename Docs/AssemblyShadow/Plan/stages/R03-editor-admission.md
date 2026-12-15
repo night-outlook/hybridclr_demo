@@ -35,3 +35,7 @@ Charge the full 3 GiB even for an empty backing, including 8 MiB for image metad
 Track the new process group, descendants and installed helpers. Require quiet process, socket and handle checks before examining outputs. Never signal an unidentified survivor. On uncertainty retain the lock and stop. Record final image facts and pool observations independently of admission. Only a clean return can archive the lock. No automatic retry or timeout reclamation.
 
 Require the actual 62 package records including resolved paths and source kinds. Reject unexplained cache entries. Check exact Csc command, primary and secondary response files, compiler input list, reference roots, output names, optional IL postprocessing and final copy. Limit any positive conclusion to those three managed targets.
+
+## Launch decision
+
+IR 7e1cc3fd accepted the revised arithmetic and identified a race during launch preparation. LV ef12af03 passed 36 tests per mode after PI clarified the mocked offline entrypoint in a fresh assignment. The corrected supervisor checks for stops between staging batches and before each census. Recheck the staged budget after census. Serialize monitor stop publication with the synchronous final admission and process creation. A stop remains latched even if pressure recovers. Record reserved charge alongside actual charge and confirm adb identity again before signaling. No approval or live execution follows from the offline correction.

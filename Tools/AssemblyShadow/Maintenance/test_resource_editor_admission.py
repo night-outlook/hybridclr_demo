@@ -112,3 +112,40 @@ class AdmissionTests(unittest.TestCase):
         for item in ('-out:"else.dll"', '/out:other.dll', '@else.rsp'):
             self.assertRaises(ValueError,e.response,'/project','foo.dll',contents+'\n'+item,'')
         self.assertRaises(ValueError,e.command,{'Action':f'tool {e.DOTNET} exec {e.CSC}'},'foo.dll')
+
+    def test_serialized_launch(self):
+        from contextlib import ExitStack
+        state = a.SimpleNamespace(problem=None,gate=a.threading.RLock(),device='dev',job=None)
+        def latch():
+            with state.gate:
+                state.problem = 'identity stop'
+            return {}
+        def start():
+            return a.spawn(state,[],None,{},None)
+        with ExitStack() as stack:
+            def mock(obj,key):
+                return stack.enter_context(patch.object(obj,key))
+            census = mock(a,'processes')
+            create = mock(a.sp,'Popen')
+            mock(a,'pressure')
+            sample = mock(a,'sample')
+            mock(a,'verify_owner')
+            mock(a,'mount_device').return_value = 'dev'
+            space = mock(a.shutil,'disk_usage')
+            mock(a,'IMAGE').lstat.return_value.st_blocks = 2*GIB//512
+            census.side_effect = latch
+            self.assertRaisesRegex(ValueError,'identity stop',start)
+            census.side_effect = None
+            census.return_value = {}
+            self.assertRaisesRegex(ValueError,'identity stop',start)
+            state.problem = None
+            space.return_value.free = 960*a.MIB-1
+            self.assertRaisesRegex(ValueError,'launch budget',start)
+            space.return_value.free += 1
+            sample.side_effect = ValueError('staged budget')
+            self.assertRaisesRegex(ValueError,'staged budget',start)
+            create.assert_not_called()
+            sample.side_effect = None
+            self.assertEqual(start(),create.return_value)
+            create.assert_called_once()
+            self.assertEqual(state.pid,create.return_value.pid)
