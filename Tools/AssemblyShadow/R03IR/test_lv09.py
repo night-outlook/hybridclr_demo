@@ -53,3 +53,17 @@ class LV09(TestCase):
         with patch.object(a,'_guard',g),self.assertRaises(ContractError):
             a.begin(a.RUNS[a.player.GENERIC],a.player.GENERIC,a.player.cases(a.player.GENERIC))
         g.measure.assert_called_once_with(full=True,upcoming=True)
+
+    def test_no_allocation_credit(self):
+        control=a.native.CONTROL.name
+        old={str(i):i for i in range(79)}
+        old[control]=374304768
+        previous=dict(retainedBytes=a.ORIGINAL,rootAllocatedBytes=old)
+        raw=dict(retainedBytes=a.BASE,rootAllocatedBytes={**old,control:359636992},
+                 capBytes=16*a.G,freeBytes=75*a.G,cleanupCreditBytes=0)
+        rows=a.retained_rows(previous,raw)
+        self.assertEqual(a.account(raw,rows,[])['charged'],19169894400)
+        for name in ('1',control):
+            changed={**rows,name:rows[name]-1}
+            with self.assertRaises(ContractError):
+                a.retained_rows(previous,dict(raw,rootAllocatedBytes=changed))

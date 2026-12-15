@@ -14,17 +14,22 @@ AUDIT='bda8a98c5274db61d878fd3b101c8cde82743dcd4e7e3b9c85c1521a5c132303'
 RAW='0fc7ce22c02daa5d704f7aa59c58eef96f11ea4a724bafd7b456562435f6e510'
 LOGS=prev.COORD/'RESULTS/e30d6c2b-b07e-4d0a-a9b1-27e5c1bd1331.logs'
 CONTROL_SHA='f2f63e0bb01701bf8ad4fb7924e2f96e9470352713dcca81e50951c1bfabb8a5'
-BASE=19168997376
-MARK=prev.FOLDER+'LV09_RELEASE.json'
+ORIGINAL=19168997376
+HOLD=14667776
+BASE=ORIGINAL-HOLD
+CUSTODY=prev.COORD/'RESULTS/cb5832c4-568c-4447-ae62-d2619382741b.logs'
+NEW_RAW='fbe282092828aaa044791916611641d3657a6048cd39c856439af6f9d0df8f58'
+CENSUS='2617fa056b8aebee8f4f1e93d1f692b46f99a1592e8277fc20355e581b57d509'
+MARK=prev.FOLDER+'LV09_CUSTODY_RELEASE.json'
 RUNS={player.GENERIC:prev.POOL/'b68eca3a-c8ed-447f-9d65-1c43dea93c69',
       player.LOADS:prev.POOL/'d1dad943-fbcf-4be2-a6fa-0f96348f6da2'}
 SUITES=dict(native.SUITES,
-            normal=(583,'c3672c4cefc18db87522752f7209dd9b847d6cf3977e1c3ef59da3ef3fea0673'),
-            optimized=(583,'601617a1dc867f2f0c3f25e314836b9ef091699b9a3d8d89ccd5f521f9e1a18d'))
+            normal=(584,'c3672c4cefc18db87522752f7209dd9b847d6cf3977e1c3ef59da3ef3fea0673'),
+            optimized=(584,'601617a1dc867f2f0c3f25e314836b9ef091699b9a3d8d89ccd5f521f9e1a18d'))
 
 
 def release_spec(source,ir,lv):
-    return dict(scope='LV09-controlled-methods-loads',source=source,review=ir,regression=lv,
+    return dict(scope='LV09-custody-controlled-methods-loads',hold=HOLD,census=CENSUS,currentRaw=NEW_RAW,source=source,review=ir,regression=lv,
                 control=str(native.CONTROL),package=PACKAGE,inventory=CONTROL_SHA,audit=AUDIT,raw=RAW,binding=native.BINDING,
                 runs=[[k,str(v)] for k,v in RUNS.items()],counts=[40,2],
                 cap=20*G,growthPerRun=512*M,peak=2*G,build=False)
@@ -45,6 +50,25 @@ def audit():
     return generation
 
 
+def retained_rows(previous,current):
+    require(previous['retainedBytes']==ORIGINAL and current['retainedBytes']==BASE,'Changed pool total')
+    before=previous['rootAllocatedBytes']
+    require(len(before)==80 and before[native.CONTROL.name]==374304768,'Wrong LV08 baseline')
+    expected={**before,native.CONTROL.name:374304768-HOLD}
+    exact(current['rootAllocatedBytes'],expected,'Unexpected custody allocation change')
+    return expected
+
+
+def protected():
+    def data(name,digest):
+        raw=prev.checked_bytes(CUSTODY/name,prev.POOL.stat().st_dev,8*M)
+        require(prev.sha256(raw).hexdigest()==digest,'LV09 custody receipt drift')
+        return prev.c.loads(raw)
+    census=data('census.json',CENSUS)
+    require(len(census['entries'])==1787 and census['directoryCount']==21,'Wrong custody census')
+    return retained_rows(pinned('settlement-raw.stdout',RAW),data('raw.json',NEW_RAW))
+
+
 def account(raw,prior,present,active=None):
     require(len(prior)==80 and list(RUNS)[:len(present)]==list(present)
             and not set(prior)&{p.name for p in RUNS.values()},'Wrong LV09 phase')
@@ -56,9 +80,9 @@ def account(raw,prior,present,active=None):
         require(type(n) is int and 0<=n<=(512-(16 if key==active else 0))*M,'LV09 growth')
     measured=raw['retainedBytes']
     require(type(measured) is int and measured==BASE+sum(added.values()) and
-            measured+prev.old.CHARGE<=20*G and raw['capBytes']==16*G and raw['cleanupCreditBytes']==0,
+            measured+HOLD+prev.old.CHARGE<=20*G and raw['capBytes']==16*G and raw['cleanupCreditBytes']==0,
             'LV09 pool drift')
-    return dict(measured=measured,charged=measured+prev.old.CHARGE,added=added,free=raw['freeBytes'])
+    return dict(measured=measured,charged=measured+HOLD+prev.old.CHARGE,added=added,free=raw['freeBytes'])
 
 
 def distinct(rows,count):
@@ -76,7 +100,7 @@ class Guard(prev.Context):
         self.ids={}
         self.load_protected(head)
         self.predecessor_sha=native.PREFLIGHT
-        self.rows=pinned('settlement-raw.stdout',RAW)['rootAllocatedBytes']
+        self.rows=protected()
         self.logs=prev.COORD/'RESULTS'/(task+'.logs')
         self.temp=Path(tempfile.gettempdir()).resolve()
         self.samples=[]
@@ -97,6 +121,7 @@ class Guard(prev.Context):
         if full:
             native.authorize(self.task,self.head,player=True)
             self.check(('audit','trial'))
+            exact(protected(),self.rows,'Custody record changed')
             require(snapshot(native.CONTROL,G)==CONTROL_SHA,'LV08 control changed')
             for role,digest in self.seals.items():
                 require(snapshot(RUNS[role],512*M)==digest,'Closed evidence changed')
