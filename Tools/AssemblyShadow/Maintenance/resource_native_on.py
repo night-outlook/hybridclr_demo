@@ -16,19 +16,19 @@ from resource_fixture_admission import (
     verify_owner, digest, read, parse, identity, sha, PINS, hdi, fixture, migration,
     relevant, processes, census, quiet, settle_handles, npm_manifest, npm_check, seed_delta)
 
-TASK = '29a8ec2c-65c6-423a-8709-319bb77aa060'
+TASK = 'e1a959d0-7b78-41af-8b29-7bd7211b25c5'
 ROOT = VARIANT_POOL/TASK
 LOG = COORD/'maintenance'/('native-'+TASK)
-OUTER = Path('/private/tmp/pi29a8ec2c65')
+OUTER = Path('/private/tmp/pie1a959d07b')
 IMAGE = ROOT/'overlay.sparseimage'
 SHADOW = OUTER/'on.shadow'
-BUILDS = MOUNT/'projects/resource-complete/Builds'
-OUTPUT = OUTER/'player.sparseimage'
+BASELINES = MOUNT/'projects/resource-complete/HybridCLRData/AssemblyShadow/Baselines'
+OUTPUT = OUTER/'baselines.sparseimage'
 OUTPUT_SIZE = 1280*MIB
 SIZE = 4096*MIB
 LIMIT = 4224*MIB
-RAW = 34569191424
-ROSTER = '3abd71a0f7393e7ac14df25c4386770ff5aea709101a519b10d9f6b33290944b'
+RAW = 35805470720
+ROSTER = '23967c3ef74f881a23aa4738c69c7de61c5dbc1dd33d0b723a74d5c0578b542a'
 SOURCE = '535d3229b2057bbd91119d2e57fab8a0587e54ac'
 ORIGINAL = '86dc0da0c9f4765c8cd7e7261625dc223be70274587dc4c9d395d21a9de7b64e'
 JOURNAL = '37efafea0b967e630fabbbec1ed6cba85926f4e6b4b18e546c52a010d4c0e8e0'
@@ -38,18 +38,18 @@ def capacity(s, entry, starting=True):
     prior = s.rows.copy()
     require((TASK not in prior) == entry, 'root presence')
     used = prior.pop(TASK, 0)
-    require(len(prior) == 93 and sum(prior.values()) == RAW and
+    require(len(prior) == 94 and sum(prior.values()) == RAW and
             sha(json.dumps(prior, sort_keys=True, separators=(',', ':')).encode()) == ROSTER,
             'protected allocation drift')
     require(s.whole == RAW+used and 0 <= used <= LIMIT and s.logs <= LOGS, 'allocation drift')
     charged = RAW+79347712
-    require(charged+LIMIT <= 37*GIB and
-            charged+used+(2 if starting else 0)*GIB <= 37*GIB,
+    require(charged+LIMIT <= 38*GIB and
+            charged+used+(2 if starting else 0)*GIB <= 38*GIB,
             'reserve')
-    floor = (67 if entry else 66)*GIB+LOGS if starting else 66*GIB+LOGS-used
+    floor = (66 if entry else 65)*GIB+LOGS if starting else 65*GIB+LOGS-used
     require(s.free >= floor, 'free space')
     return dict(used=used, free=s.free, charged=charged+used, reserved=charged+LIMIT, logs=s.logs,
-                ordinary=plan(s.free, 16*GIB, RAW, LIMIT)[1])
+                ordinary=plan(s.free, 15*GIB, RAW, LIMIT)[1])
 
 
 def authorize():
@@ -65,8 +65,8 @@ def authorize():
     require(workspace['repositories']['hybridclr_demo']['path'] == str(DEMO)
             and workspace['repositories']['hybridclr_unity']['path'] == str(PACKAGE)
             and DEMO == VARIANT_POOL.parent/'assembly_shadow_h1r/hybridclr_demo', 'workspace')
-    require(q['nativeRelease'] == dict(task=TASK, operator=LV, capGiB=37, imageMiB=4096,
-            peakMiB=16384, growthMiB=4224, logsMiB=8, scope='split-on-build-only',
+    require(q['nativeRelease'] == dict(task=TASK, operator=LV, capGiB=38, imageMiB=4096,
+            peakMiB=15360, growthMiB=4224, logsMiB=8, scope='baseline-volume-on-only',
             source=workspace['repositories']['hybridclr_demo']['sha'], runner=digest(Path(__file__))),
             'release mismatch')
     review = COORD/'RESULTS'/(q['reviewId']+'.json')
@@ -212,7 +212,7 @@ def outputs(project,batch,log,bundles):
 
 def live_floor(allocated):
     require(0 <= allocated <= SIZE+8*MIB, 'unbounded backing')
-    return 66*GIB+LOGS-allocated
+    return 65*GIB+LOGS-allocated
 
 
 def devices():
@@ -236,7 +236,7 @@ def output_identity():
     st=OUTPUT.lstat()
     require(OUTPUT.resolve(strict=True)==OUTPUT and OUTPUT.is_file() and st.st_nlink==1
             and st.st_dev==OUTER.stat().st_dev and st.st_size<=OUTPUT_SIZE+8*MIB
-            and st.st_blocks*512<=OUTPUT_SIZE+8*MIB,'player backing')
+            and st.st_blocks*512<=OUTPUT_SIZE+8*MIB,'baseline backing')
     return st.st_dev,st.st_ino
 
 
@@ -246,9 +246,9 @@ def check_space(outer,inner,builds,starting):
 
 
 def output_check(state):
-    require(volume(BUILDS,output_devices(),OUTPUT_SIZE)==state.outputdev and
-            identity(BUILDS)==state.output and output_identity()==state.outputfile and
-            state.output[0] not in (state.volume[0],state.outer[0]),'player mount')
+    require(volume(BASELINES,output_devices(),OUTPUT_SIZE)==state.outputdev and
+            identity(BASELINES)==state.output and output_identity()==state.outputfile and
+            state.output[0] not in (state.volume[0],state.outer[0]),'baseline mount')
 
 
 def mount_device():
@@ -283,13 +283,15 @@ def pressure(state):
     if state.outer:
         require(identity(OUTER)==state.outer and OUTER.is_mount() and base_identity()==state.origin,
                 'outer identity')
-        require(shutil.disk_usage(OUTER).free>=64*MIB,'overlay pressure')
-    if state.output:
-        require(BUILDS.is_mount() and identity(BUILDS)==state.output and
-                output_identity()==state.outputfile,'player volume drift')
-        state.outputlow=min(state.outputlow,shutil.disk_usage(BUILDS).free)
         state.outerlow=min(state.outerlow,shutil.disk_usage(OUTER).free)
-        check_space(state.outerlow,shutil.disk_usage(MOUNT).free,state.outputlow,False)
+        require(state.outerlow>=64*MIB,'overlay pressure')
+    if state.output:
+        require(BASELINES.is_mount() and identity(BASELINES)==state.output and
+                output_identity()==state.outputfile,'baseline volume drift')
+        state.outputlow=min(state.outputlow,shutil.disk_usage(BASELINES).free)
+        state.outerlow=min(state.outerlow,shutil.disk_usage(OUTER).free)
+        state.inner=min(state.inner,shutil.disk_usage(MOUNT).free)
+        check_space(state.outerlow,state.inner,state.outputlow,False)
     if state.volume:
         require(identity(MOUNT) == state.volume and MOUNT.is_mount(), 'mount identity')
         state.inner = min(state.inner,shutil.disk_usage(MOUNT).free)
@@ -323,11 +325,11 @@ def spawn(state,cmd,project,env,out):
         require(mount_device()==state.device, 'mount drift')
         output_check(state)
         check_space(shutil.disk_usage(OUTER).free,shutil.disk_usage(MOUNT).free,
-                    shutil.disk_usage(BUILDS).free,True)
+                    shutil.disk_usage(BASELINES).free,True)
         require(volume(OUTER,devices(),SIZE)==state.outerdev and shutil.disk_usage(OUTER).free>=state.reserve and
                 shutil.disk_usage(MOUNT).free >= state.reserve and
                 IMAGE.lstat().st_blocks*512 <= LIMIT-state.reserve and
-                shutil.disk_usage(ROOT).free >= 66*GIB+LOGS, 'launch budget')
+                shutil.disk_usage(ROOT).free >= 65*GIB+LOGS, 'launch budget')
         barrier(state)
         state.child = sp.Popen(cmd, cwd=project, env=env, stdin=sp.DEVNULL, stdout=out,
                                stderr=sp.STDOUT,start_new_session=True)
@@ -366,7 +368,7 @@ def launch(project, state, log, batch, phase):
 
 
 def sample(state, entry, starting):
-    s = measure(VARIANT_POOL,state.binding,LOG,split=True)
+    s = measure(VARIANT_POOL,state.binding,LOG,baseline=True)
     state.log('inventory', entry=entry, starting=starting, **vars(s))
     require(s.device == state.anchor[0], 'device changed')
     state.log('capacity',**capacity(s,entry,starting))
@@ -383,6 +385,10 @@ def execute(state):
     require(partial.resolve(strict=True)==partial and partial.stat().st_nlink==1 and
             digest(partial)=='cf775c51f4991b02c82995c703779c81806a9dacfd79cfbdc085801e3e856527',
             'prior partial changed')
+    split=VARIANT_POOL/'29a8ec2c-65c6-423a-8709-319bb77aa060'/'overlay.sparseimage'
+    require(split.resolve(strict=True)==split and split.stat().st_nlink==1 and
+            digest(split)=='41bff84e090d5f7cfbd5176a060064e89d355ed8bab9776a905ec2f49bfe50ad',
+            'split partial changed')
     state.origin=base_identity()
     events=history()
     migration.seal()
@@ -400,7 +406,7 @@ def execute(state):
     monitor.start()
     state.monitor = monitor
     log('creation-start', free=state.low)
-    hdi('create','-size','4096m','-layout','GPTSPUD','-fs','HFS+','-volname','R03ON29a8',
+    hdi('create','-size','4096m','-layout','GPTSPUD','-fs','HFS+','-volname','R03ONe1a9',
         '-type','SPARSE',str(IMAGE))
     state.backing=charge()
     OUTER.mkdir(mode=0o700)
@@ -421,17 +427,17 @@ def execute(state):
                           resource_config=cfg)
     rows,before=validate(batch,project,events)
     barrier(state)
-    require(not os.path.lexists(OUTPUT) and not os.path.lexists(BUILDS),'occupied build volume')
-    BUILDS.mkdir(mode=0o700)
-    hdi('create','-size','1280m','-layout','GPTSPUD','-fs','HFS+','-volname','R03App29a8',
+    require(not os.path.lexists(OUTPUT) and not os.path.lexists(BASELINES),'occupied baseline volume')
+    BASELINES.mkdir(mode=0o700,parents=True)
+    hdi('create','-size','1280m','-layout','GPTSPUD','-fs','HFS+','-volname','R03Basee1a9',
         '-type','SPARSE',str(OUTPUT))
     state.outputfile=output_identity()
     time.sleep(2)
-    hdi('attach','-nobrowse','-noautoopen','-mountpoint',str(BUILDS),'-plist',str(OUTPUT))
-    state.outputdev=volume(BUILDS,output_devices(),OUTPUT_SIZE)
-    state.output=identity(BUILDS)
+    hdi('attach','-nobrowse','-noautoopen','-mountpoint',str(BASELINES),'-plist',str(OUTPUT))
+    state.outputdev=volume(BASELINES,output_devices(),OUTPUT_SIZE)
+    state.output=identity(BASELINES)
     output_check(state)
-    log('build-volume',device=state.outputdev,identity=state.output,backing=state.outputfile)
+    log('baseline-volume',device=state.outputdev,identity=state.output,backing=state.outputfile)
     state.reserve=2*GIB
     require(shutil.disk_usage(OUTER).free>=state.reserve,'outer reserve')
     log('verified-inputs',source=SOURCE,baseDigest=ORIGINAL)
@@ -457,10 +463,10 @@ def detach(state):
         with state.gate:
             state.output=None
         hdi('detach',state.outputdev)
-    require(not output_devices() and not BUILDS.is_mount(),'player volume detach')
+    require(not output_devices() and not BASELINES.is_mount(),'baseline volume detach')
     if state.outputdev:
-        require(output_identity()==state.outputfile,'player backing drift')
-        state.log('player-image',length=OUTPUT.stat().st_size,sha256=digest(OUTPUT))
+        require(output_identity()==state.outputfile,'baseline backing drift')
+        state.log('baselines-image',length=OUTPUT.stat().st_size,sha256=digest(OUTPUT))
     if base.devices():
         require(state.device and mount_device()==state.device and identity(MOUNT)==state.volume,
                 'unconfirmed overlay')
@@ -550,7 +556,7 @@ def main():
         try:
             stream.write(b' '* (2*MIB))
             stream.seek(0)
-            log('spent',task=TASK,assignment=binding,executionScope='split-on-build-only')
+            log('spent',task=TASK,assignment=binding,executionScope='baseline-volume-on-only')
             LOCK.mkdir()
             owner = dict(role=ROLE, sessionIdentifier=LV, task=TASK, pid=os.getpid(), time=time.time())
             with OWNER.open('x') as f:

@@ -52,13 +52,13 @@ def allocation(path):
                                        timeout=60).split()[0]) * 1024
 
 
-def measure(pool, binding, logs=None, *, editor_import=False, archive=False, fixture=False, native=False, split=False):
+def measure(pool, binding, logs=None, *, editor_import=False, archive=False, fixture=False, native=False, split=False, baseline=False):
     """Read a quiet pool while the sole writer is stopped at a barrier."""
     require(pool == rc.VARIANT_POOL, 'noncanonical pool')
     anchor = identity(pool)
     children = {p: identity(p) for p in pool.iterdir()}
     require(all(v[0] == anchor[0] for v in children.values()), 'foreign mount')
-    require(len(children) in ((93, 94) if split else (92, 93) if native else (91, 92) if fixture else (89, 90) if archive else (88, 89) if editor_import else (86, 87)) and all(str(UUID(p.name)) == p.name for p in children),
+    require(len(children) in ((94, 95) if baseline else (93, 94) if split else (92, 93) if native else (91, 92) if fixture else (89, 90) if archive else (88, 89) if editor_import else (86, 87)) and all(str(UUID(p.name)) == p.name for p in children),
             'unexpected pool roster')
     lines = subprocess.check_output(['/usr/bin/du', '-skP', *children],
                                     timeout=60).splitlines()

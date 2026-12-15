@@ -85,3 +85,7 @@ The 9f0bd450 release stopped before creating a root. PI proposes 42170f04-fded-4
 ## Split ON output scope
 
 After the overlay pressure stop, PI adopts 37 GiB solely for the [split ON proposal](stages/R03-editor-admission.md#overlay-pressure-and-split-output) 29a8ec2c-65c6-423a-8709-319bb77aa060, conditional on fresh IR review and exact release. Protect all 93 roots and eight holds. Charge the new 4,096 MiB volume with 128 MiB margin, including both nested outputs. Require 16 GiB peak and 8 MiB separate journal. Ordinary 16 GiB cap unchanged. No OFF, app execution, reuse of partials, cleanup or promotion.
+
+## ON baseline-only volume
+
+The Builds-volume attempt stopped on a Burst cross-device move. PI sets a new 38 GiB ceiling only for [e1a959d0-7b78-41af-8b29-7bd7211b25c5](stages/R03-editor-admission.md#burst-move-boundary-and-baseline-volume) subject to independent review and explicit release. Preserve 94 existing roots and eight holds. Same 4,224 MiB growth, 15 GiB host peak, 8 MiB external journal. Only the baseline copy occupies the nested volume. No OFF, Player execution, or general cap change.

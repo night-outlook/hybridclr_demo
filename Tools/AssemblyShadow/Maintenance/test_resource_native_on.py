@@ -10,11 +10,11 @@ from resource_capacity import Snapshot
 
 class NativeTests(unittest.TestCase):
     def test_budget(self):
-        rows={str(i):i for i in range(93)}
+        rows={str(i):i for i in range(94)}
         raw=sum(rows.values())
         pin=n.sha(n.json.dumps(rows,sort_keys=True,separators=(',',':')).encode())
         with patch.object(n,'RAW',raw),patch.object(n,'ROSTER',pin):
-            for entry,starting,floor in [(True,True,67),(False,True,66),(False,False,66)]:
+            for entry,starting,floor in [(True,True,66),(False,True,65),(False,False,65)]:
                 size=0 if entry else n.MIB
                 s=Snapshot('0'*64,1,rows if entry else {**rows,n.TASK:size},raw+size,
                            floor*n.GIB+n.LOGS-(0 if starting else size),n.LOGS)
@@ -25,9 +25,9 @@ class NativeTests(unittest.TestCase):
                 self.assertRaises(ValueError,n.capacity,s,not entry,starting)
 
     def test_limits(self):
-        self.assertEqual(n.live_floor(n.SIZE+8*n.MIB),66*n.GIB-n.SIZE)
+        self.assertEqual(n.live_floor(n.SIZE+8*n.MIB),65*n.GIB-n.SIZE)
         self.assertRaises(ValueError,n.live_floor,n.SIZE+8*n.MIB+1)
-        self.assertLessEqual(n.RAW+79347712+n.LIMIT,37*n.GIB)
+        self.assertLessEqual(n.RAW+79347712+n.LIMIT,38*n.GIB)
 
     def test_redirect(self):
         with patch.object(n.base,'devices',return_value=[{'shadow-path':'/wrong'}]):
@@ -114,3 +114,9 @@ class NativeTests(unittest.TestCase):
                 bad=limits.copy()
                 bad[i]-=1
                 self.assertRaises(ValueError,n.check_space,*bad,starting)
+
+    def test_only_baselines_mounted(self):
+        project=n.MOUNT/'projects/resource-complete'
+        self.assertEqual(n.BASELINES,project/'HybridCLRData/AssemblyShadow/Baselines')
+        self.assertFalse((project/'Builds').is_relative_to(n.BASELINES))
+        self.assertFalse((project/'Library/Bee').is_relative_to(n.BASELINES))
