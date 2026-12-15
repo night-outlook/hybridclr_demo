@@ -22,19 +22,19 @@ from resource_fixture_admission import (
     verify_owner, digest, read, parse, identity, sha, PINS, hdi, fixture, migration,
     relevant, processes, census, quiet, settle_handles, npm_manifest, npm_check, seed_delta)
 
-TASK = '0eb6c65b-d996-444c-acbf-412c5712e97c'
+TASK = 'fdeb3902-50fd-4693-92b6-0096a6fd2581'
 ROOT = VARIANT_POOL/TASK
 LOG = COORD/'maintenance'/('native-'+TASK)
 PRIOR_OUTER = Path('/private/tmp/piaa64399c3d')
 PRIOR_IMAGE = VARIANT_POOL/'aa64399c-3d8e-420d-86bd-f3fdc87f111e'/'overlay.sparseimage'
 PRIOR_LOG = COORD/'maintenance/native-aa64399c-3d8e-420d-86bd-f3fdc87f111e'/'receipt.jsonl'
-OUTER = Path('/private/tmp/pi0eb6c65bd9')
+OUTER = Path('/private/tmp/pifdeb390250')
 IMAGE = ROOT/'overlay.sparseimage'
 SHADOW = OUTER/'generation.shadow'
 SIZE = 1280*MIB
 LIMIT = 1408*MIB
-RAW = 38825480192
-ROSTER = 'a6428b57b9dacdedecf12f6058732e87df6693c87f5abafc7585ab0f229a6d23'
+RAW = 39041490944
+ROSTER = '3bb64b91d540d3f3332e567927492ddd945e5fd8fe2f73205e85bd7d3a72e098'
 SOURCE = '535d3229b2057bbd91119d2e57fab8a0587e54ac'
 ORIGINAL = '86dc0da0c9f4765c8cd7e7261625dc223be70274587dc4c9d395d21a9de7b64e'
 JOURNAL = '37efafea0b967e630fabbbec1ed6cba85926f4e6b4b18e546c52a010d4c0e8e0'
@@ -44,7 +44,7 @@ def capacity(s, entry, starting=True):
     prior = s.rows.copy()
     require((TASK not in prior) == entry, 'root presence')
     used = prior.pop(TASK, 0)
-    require(len(prior) == 103 and sum(prior.values()) == RAW and
+    require(len(prior) == 104 and sum(prior.values()) == RAW and
             sha(json.dumps(prior, sort_keys=True, separators=(',', ':')).encode()) == ROSTER,
             'protected allocation drift')
     require(s.whole == RAW+used and 0 <= used <= LIMIT and s.logs <= LOGS, 'allocation drift')
@@ -52,7 +52,7 @@ def capacity(s, entry, starting=True):
     require(charged+LIMIT <= 38*GIB and
             charged+used+(256 if starting else 0)*MIB <= 38*GIB,
             'reserve')
-    floor = (60 if entry else 59)*GIB+LOGS if starting else 59*GIB+LOGS-used
+    floor = (60 if entry else 59)*GIB+LOGS if starting else 52*GIB+LOGS+LIMIT-used
     require(s.free >= floor, 'free space')
     return dict(used=used, free=s.free, charged=charged+used, reserved=charged+LIMIT, logs=s.logs,
                 ordinary=plan(s.free, 9*GIB, RAW, LIMIT)[1])
@@ -72,7 +72,7 @@ def authorize():
             and workspace['repositories']['hybridclr_unity']['path'] == str(PACKAGE)
             and DEMO == VARIANT_POOL.parent/'assembly_shadow_h1r/hybridclr_demo', 'workspace')
     require(q['nativeRelease'] == dict(task=TASK, operator=LV, capGiB=38, imageMiB=1280,
-            peakMiB=9216, growthMiB=1408, logsMiB=8, scope='paired-readonly-integration',
+            peakMiB=9216, growthMiB=1408, logsMiB=8, scope='bounded-production-integration',
             source=workspace['repositories']['hybridclr_demo']['sha'], runner=digest(Path(__file__))),
             'release mismatch')
     review = COORD/'RESULTS'/(q['reviewId']+'.json')
@@ -282,9 +282,15 @@ def transaction(state,project,batch,events):
               patches=result['patches'],returnRoots=result['returnToBaselineRoots'])
 
 
-def live_floor(allocated):
+def live_floor(allocated,initial=None):
     require(0 <= allocated <= SIZE+8*MIB, 'unbounded backing')
-    return 59*GIB+LOGS-allocated
+    if initial is None:
+        return 59*GIB+LOGS-allocated
+    require(initial>=60*GIB+LOGS,'missing admission')
+    # Once the sole Editor is running, the observed host decline includes
+    # transient VM use. Keep the entire unspent image, journal and 2 GiB
+    # for settlement above the 50 GiB floor, and limit all decline to 9 GiB.
+    return max(initial-9*GIB,52*GIB+LOGS+LIMIT-allocated)
 
 
 def devices():
@@ -316,7 +322,11 @@ def pressure(state):
     if state.backing:
         require(charge()==state.backing,'backing changed')
         allocated = IMAGE.lstat().st_blocks*512
-    require(free >= live_floor(allocated), 'host pressure')
+    floor=live_floor(allocated,state.initial if state.launched else None)
+    require(free>=floor,'host pressure')
+    if state.launched and len(state.pressure_samples)<128 and (
+            not state.pressure_samples or abs(free-state.pressure_samples[-1][1])>=256*MIB):
+        state.pressure_samples.append([time.time(),free,allocated,floor])
     if state.backing:
         require(charge() == state.backing and list(ROOT.iterdir()) == [IMAGE], 'backing drift')
     require(base_identity()==state.origin,'origin')
@@ -348,6 +358,7 @@ def spawn(state,cmd,project,env,out):
     barrier(state)
     state.sockets = set(Path('/private/tmp').glob('ilpp.sock-*'))
     state.seen = {}
+    require(not state.launched,'spent Editor')
     sample(state,False,True)
     with state.gate:
         verify_owner(state.job)
@@ -364,6 +375,7 @@ def spawn(state,cmd,project,env,out):
         barrier(state)
         state.child = sp.Popen(cmd, cwd=project, env=env, stdin=sp.DEVNULL, stdout=out,
                                stderr=sp.STDOUT,start_new_session=True)
+        state.launched=True
         state.pid = state.child.pid
         return state.child
 
@@ -400,10 +412,14 @@ def launch(project, state, log, batch, phase):
 
 
 def sample(state, entry, starting):
-    s = measure(VARIANT_POOL,state.binding,LOG,paired=True)
+    s = measure(VARIANT_POOL,state.binding,LOG,bounded=True)
     state.log('inventory', entry=entry, starting=starting, **vars(s))
     require(s.device == state.anchor[0], 'device changed')
     state.log('capacity',**capacity(s,entry,starting))
+    if entry and starting:
+        state.initial=s.free
+    elif state.launched:
+        require(s.free>=state.initial-9*GIB,'peak exceeded')
     verify_owner(state.job)
     require(authorize() == state.binding, 'release drift')
 
@@ -579,7 +595,7 @@ def execute(state):
     monitor.start()
     state.monitor = monitor
     log('creation-start', free=state.low)
-    setup_hdi(state,'create','-size','1280m','-layout','GPTSPUD','-fs','HFS+','-volname','R03I0eb6',
+    setup_hdi(state,'create','-size','1280m','-layout','GPTSPUD','-fs','HFS+','-volname','R03Ifdeb',
         '-type','SPARSE',str(IMAGE))
     state.backing=charge()
     with state.gate:
@@ -647,7 +663,7 @@ def settle(state):
         check('image',lambda:final_image(state))
     check('accounting',lambda:sample(state,not state.root,False))
     check('monitor',lambda:require(not state.problem,state.problem))
-    state.log('terminal', issues=issues, freeMinimum=state.low, layerMinima=state.minima)
+    state.log('terminal', issues=issues, freeMinimum=state.low, layerMinima=state.minima,hostSamples=state.pressure_samples)
     require(not issues, 'hold workspace for reconciliation '+str(issues)[:1000])
 
 
@@ -682,7 +698,7 @@ def main():
         try:
             stream.write(b' '* (2*MIB))
             stream.seek(0)
-            log('spent',task=TASK,assignment=binding,executionScope='paired-readonly-integration')
+            log('spent',task=TASK,assignment=binding,executionScope='bounded-production-integration')
             LOCK.mkdir()
             owner = dict(role=ROLE, sessionIdentifier=LV, task=TASK, pid=os.getpid(), time=time.time())
             with OWNER.open('x') as f:
@@ -690,7 +706,7 @@ def main():
             job = SimpleNamespace(task=TASK, operator=LV, lock_sha256=sha(read(OWNER)),
                                   workspace_sha256=sha(read(COORD/'WORKSPACE.json')))
             state = SimpleNamespace(binding=binding, job=job, log=log, root=None, backing=None,
-                layers=[], minima={},
+                layers=[], minima={}, launched=False, initial=None, pressure_samples=[],
                 child=None, monitor=None, stop=threading.Event(),
                 anchor=identity(VARIANT_POOL), low=shutil.disk_usage(VARIANT_POOL).free,
                 problem=None, gate=threading.RLock())

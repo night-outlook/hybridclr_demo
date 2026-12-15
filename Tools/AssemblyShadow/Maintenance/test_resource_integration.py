@@ -10,14 +10,14 @@ from resource_capacity import Snapshot
 
 class NativeTests(unittest.TestCase):
     def test_budget(self):
-        rows={str(i):i for i in range(103)}
+        rows={str(i):i for i in range(104)}
         raw=sum(rows.values())
         pin=n.sha(n.json.dumps(rows,sort_keys=True,separators=(',',':')).encode())
         with patch.object(n,'RAW',raw),patch.object(n,'ROSTER',pin):
-            for entry,starting,floor in [(True,True,60),(False,True,59),(False,False,59)]:
+            for entry,starting,floor in [(True,True,60),(False,True,59),(False,False,52)]:
                 size=0 if entry else n.MIB
                 s=Snapshot('0'*64,1,rows if entry else {**rows,n.TASK:size},raw+size,
-                           floor*n.GIB+n.LOGS-(0 if starting else size),n.LOGS)
+                           floor*n.GIB+n.LOGS-(0 if starting else size-n.LIMIT),n.LOGS)
                 self.assertEqual(n.capacity(s,entry,starting)['charged'],raw+size+n.signed.cold.HELD)
                 for bad in (replace(s,free=s.free-1),replace(s,whole=s.whole-1),
                             replace(s,logs=n.LOGS+1),replace(s,rows={**s.rows,'1':0,'0':1})):
@@ -122,3 +122,14 @@ class NativeTests(unittest.TestCase):
     def test_exact_launch_floor(self):
         self.assertEqual(n.live_floor(0),59*n.GIB+n.LOGS)
         self.assertGreater(n.live_floor(n.SIZE+8*n.MIB),50*n.GIB)
+
+    def test_inflight(self):
+        initial=60*n.GIB+n.LOGS
+        for used in (0,256*n.MIB,n.SIZE+8*n.MIB):
+            floor=n.live_floor(used,initial)
+            self.assertEqual(floor,52*n.GIB+n.LOGS+n.LIMIT-used)
+            self.assertGreaterEqual(floor-(n.LIMIT-used)-n.LOGS,52*n.GIB)
+            self.assertEqual(n.live_floor(used,65*n.GIB),56*n.GIB)
+        self.assertRaises(ValueError,n.live_floor,0,initial-1)
+        self.assertRaises(ValueError,n.live_floor,n.SIZE+8*n.MIB+1,initial)
+        self.assertRaises(ValueError,n.live_floor,-1,initial)
