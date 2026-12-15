@@ -51,25 +51,56 @@ class NativeTests(unittest.TestCase):
             logs=project/'resource-logs'
             logs.mkdir()
             (logs/'player-on.log').write_text('log')
-            bundles=dict(receipt='hash',abi='abi',bundles={'a.bundle':'a'})
             resource=project/'_temp/AssemblyShadow/R03Resources'
+            r['resourceRoot']=str(resource)
+            (resource/'Bundles').mkdir(parents=True)
+            names=[str(i)+'.bundle' for i in range(7)]
+            rows=[]
+            for name in names:
+                item=resource/'Bundles'/name
+                item.write_text(name)
+                rows.append(dict(name=name,sha256=n.digest(item),assets=[name]))
+            receipt=resource/'resource-build-receipt.json'
+            receipt.write_text(n.json.dumps(dict(bundles=rows,resourceIndexHash='index')))
+            bundles=dict(receipt=n.digest(receipt),abi='abi',bundles={x['name']:x['sha256'] for x in rows})
             for k,v in [('playerReceipt',dict(variant='NativeOn',playerOutput=str(app),
                         nativeLibraryPath=str(native),nativeLibrarySha256=n.digest(native),baselineBuildId='a',
-                        resourceBaselinePath=str(resource),resourceAbiHash='abi',bundleNames=['a.bundle'],
+                        resourceBaselinePath=str(resource),resourceAbiHash='abi',bundleNames=names,
                         resourceBuildReceiptPath=str(resource/'resource-build-receipt.json'),
-                        resourceBuildReceiptSha256='hash')),
-                        ('baselineManifest',dict(sourcePins={},resourceBuildReceiptHash='hash',resourceAbiHash='abi'))]:
-                f=project/k
+                        resourceBuildReceiptSha256=n.digest(receipt))),
+                        ('baselineManifest',dict(sourcePins={},resourceBuildReceiptHash=n.digest(receipt),
+                        bundles=rows,resourceBaselinePath='ResourceInputs',resourceIndexHash='index',resourceAbiHash='abi'))]:
+                f=project/('_temp/AssemblyShadow/M07PlayerInputs-01/m07-player-build.json'
+                           if k=='playerReceipt' else 'HybridCLRData/AssemblyShadow/Baselines/StandaloneOSX/a/baseline-manifest.json')
+                f.parent.mkdir(parents=True)
                 f.write_text(n.json.dumps(v))
-                r[k]=str(f)
+                r[k]=str(f if k=='playerReceipt' else f.relative_to(project))
                 r[k+'Sha256']=n.digest(f)
+            copy=f.parent/'ResourceInputs'
+            n.shutil.copytree(resource,copy)
             path.write_text(n.json.dumps(r))
             with patch.object(n,'MOUNT',project),patch.object(n.fixture.fixture,'source_pins',return_value={}):
-                rows=[]
-                n.outputs(project,batch,lambda event,**kw:rows.append(event),bundles)
-                self.assertEqual(rows,['retained','retained','on'])
+                events=[]
+                n.outputs(project,batch,lambda event,**kw:events.append(event),bundles)
+                self.assertEqual(events,['retained','retained','on'])
                 self.assertRaisesRegex(ValueError,'resource join',n.outputs,project,batch,None,
                                        {**bundles,'receipt':'tamper'})
+                for bad in ({'bundles':rows[:-1]}, {'bundles':rows[::-1]}, {'resourceBaselinePath':'../ResourceInputs'},
+                            {'bundles':[{**rows[0],'sha256':'bad'},*rows[1:]]}):
+                    f.write_text(n.json.dumps({**v,**bad}))
+                    path.write_text(n.json.dumps({**r,'baselineManifestSha256':n.digest(f)}))
+                    self.assertRaises(ValueError,n.outputs,project,batch,None,bundles)
+                f.write_text(n.json.dumps(v))
+                path.write_text(n.json.dumps(r))
+                item=copy/'Bundles'/names[0]
+                item.write_text('tamper')
+                self.assertRaisesRegex(ValueError,'copied bundle',n.outputs,project,batch,None,bundles)
+                item.write_text(names[0])
+                for bad in ('../baseline-manifest.json',str(project/r['baselineManifest']),
+                            r['baselineManifest'].replace('/a/','/b/')):
+                    path.write_text(n.json.dumps({**r,'baselineManifest':bad}))
+                    self.assertRaisesRegex(ValueError,'baseline manifest path',n.outputs,project,batch,None,bundles)
+                path.write_text(n.json.dumps(r))
                 native.write_bytes(b'tamper')
                 self.assertRaisesRegex(ValueError,'ON identity',n.outputs,project,batch,None,bundles)
                 r['H2Passed']=True

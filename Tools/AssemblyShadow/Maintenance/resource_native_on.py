@@ -139,13 +139,30 @@ def validate(batch,project,events):
     return rows,npm_check(MOUNT/'upm/npm',rows)
 
 
-def resource_join(project,player,manifest,bundles):
+def resource_join(project,player,manifest,bundles,phase):
     root=project/'_temp/AssemblyShadow/R03Resources'
+    require(phase['resourceRoot']==str(root) and manifest['resourceBaselinePath']=='ResourceInputs',
+            'resource locations')
     require(player['resourceBaselinePath']==str(root) and
             player['resourceBuildReceiptPath']==str(root/'resource-build-receipt.json') and
             player['resourceBuildReceiptSha256']==manifest['resourceBuildReceiptHash']==bundles['receipt']
             and player['resourceAbiHash']==manifest['resourceAbiHash']==bundles['abi'] and
             player['bundleNames']==sorted(bundles['bundles']),'resource join')
+
+
+    copy=(project/phase['baselineManifest']).parent/'ResourceInputs'
+    require(copy.resolve(strict=True)==copy,'redirected baseline')
+    receipt=fixture.fixture.regular(copy/'resource-build-receipt.json')
+    require(digest(receipt)==bundles['receipt'],'copied receipt')
+    declared=fixture.fixture.loads(receipt.read_text())
+    expected=[dict(name=k,sha256=bundles['bundles'][k],assets=row['assets'])
+              for k,row in zip(sorted(bundles['bundles']),declared['bundles'],strict=True)]
+    require(len(expected)==7 and manifest['bundles']==expected and
+            manifest['resourceIndexHash']==declared['resourceIndexHash'],'baseline bundles')
+    for row in expected:
+        require(digest(fixture.fixture.regular(copy/'Bundles'/row['name']))==row['sha256'],'copied bundle')
+    require(fixture.authority.m07.artifact_tree(root)==fixture.authority.m07.artifact_tree(copy),
+            'resource copy differs')
 
 
 def outputs(project,batch,log,bundles):
@@ -156,7 +173,15 @@ def outputs(project,batch,log,bundles):
             r['sourcePinsSha256']==cfg['sourcePinsSha256'] and r['baselineId']==cfg['baselineId']
             and all(r[k] is False for k in ('H2Passed','R03Accepted','expansionAuthorized')),'phase receipt')
     def bound(key):
-        f=fixture.fixture.regular(Path(r[key]))
+        if key=='baselineManifest':
+            relative=Path('HybridCLRData/AssemblyShadow/Baselines/StandaloneOSX')/cfg['baselineId']/'baseline-manifest.json'
+            require(r[key]==str(relative),'baseline manifest path')
+            f=fixture.fixture.regular(project/relative)
+        else:
+            f=fixture.fixture.regular(Path(r[key]))
+            require(f.is_absolute() and f.resolve(strict=True)==f and f.name=='m07-player-build.json'
+                    and f.parent.parent==project/'_temp/AssemblyShadow' and
+                    f.parent.name.startswith('M07PlayerInputs-'),'player receipt path')
         require(f.is_relative_to(project) and digest(f)==r[key+'Sha256'],'artifact drift')
         return fixture.fixture.loads(f.read_text())
     player=bound('playerReceipt')
@@ -167,7 +192,7 @@ def outputs(project,batch,log,bundles):
             player['nativeLibraryPath']==str(native) and player['nativeLibrarySha256']==digest(native)
             and player['baselineBuildId']==cfg['baselineId'] and
             manifest['sourcePins']==fixture.fixture.source_pins(batch,project),'ON identity')
-    resource_join(project,player,manifest,bundles)
+    resource_join(project,player,manifest,bundles,r)
     for root in (app,project/'Library/Bee'):
         rows=[]
         for f in root.rglob('*'):
