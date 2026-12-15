@@ -59,6 +59,22 @@ def module_id(dll):
     return str(UUID(bytes_le=dll[start:start+16]))
 
 
+def check_order(log, nodes):
+    order = {}
+    for i, event in enumerate(log):
+        if event['msg'] not in ('runNodeAction', 'noderesult'):
+            continue
+        key = (event['msg'], event['index'])
+        require(key not in order, 'duplicate event')
+        order[key] = i
+        if event['msg'] == 'noderesult':
+            require(('runNodeAction', event['index']) in order, 'result before start')
+            if event['index'] in (2, 3, 4, 102):
+                require(event['outputfile'] == nodes[event['index']]['Outputs'][0], 'event output')
+    for producer, consumer in ((2, 4), (3, 4), (4, 102)):
+        require(order['noderesult', producer] < order['runNodeAction', consumer], 'producer order')
+
+
 def audit():
     raw = read(ROOT/'record.jsonl')
     require(sha(raw) == PIN, 'record mismatch')
@@ -95,6 +111,7 @@ def audit():
             len(results) == len({e['index'] for e in results}) == 102, 'event count')
     require(all(e['annotation'] == nodes[e['index']]['Annotation'] for e in runs+results)
             and all(e['exitcode'] == 0 for e in results), 'event mismatch')
+    check_order(log, nodes)
     done = {e['index']: e for e in results}
     require(set(done) | {6} == {e['index'] for e in runs} and
             nodes[6]['Annotation'] == 'ScriptAssemblies' and not nodes[6].get('Action')

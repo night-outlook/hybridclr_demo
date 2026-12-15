@@ -211,3 +211,36 @@ Retain the following records under coordination maintenance for review. The two 
 | bee-volume-266FCB48-5425-4452-952C-2088F3F93A5D.py | ae4276756440e8160e863a41b42738bdc3a2bf4279ea000b70e016899757e8cf |
 | bee-volume-58316b07-44e9-4720-aaaf-2daac4ad4be8/record.jsonl | b0b3b58dfe123eec780030655309fc05fd0d6b2c008de1dbed8fbba0e85c7c7f |
 | bee-volume-58316b07-44e9-4720-aaaf-2daac4ad4be8/denials.log | 0e139edc54fda2433fb24b51102ba4eab758e93ffd4c02a75ed434d7a882f6cb |
+
+## Isolated Editor compilation and invocation
+
+**15 December 2026.** The owner authorized subsequent image operations without repeated confirmation. This does not change storage limits, the LV13 pause, project execution releases or human decisions. PI used fresh 504 MiB HFS+ images with 1 MiB bands and a new empty project with an Editor script. No main project or Player ran.
+
+| Attempt under coordination maintenance | Observation |
+|---|---|
+| editor-scope-f7c96d70 | Allowing the test volume, including its temporary directory, and the null device got past the earlier read-only dialog. Unity returned 1. UPM could not create its PID-specific local socket. |
+| editor-ipc-286b8de4 | The UPM socket worked. The IL postprocessor socket was denied and Bee reported an IPC path longer than the platform limit of 104 characters. Exit 1. The initial detach was busy. PI verified that the fixture started adb PID 96733, held only the test log for its output and had no established connection. After stopping that process the normal detach succeeded. See the separate cleanup record. |
+| editor-short-079a76bb | Short mount path and temporary IPC names for UPM and IL processing. Exit 0 and confirmation marker. The generated and copied 4,608-byte DLLs matched. |
+| editor-bind-48406e46 | Exit 0. The managed method reported PID 96981, nonce, module ID and location digest. The first capture omitted the second response file. |
+| editor-proof-6aa5eaf0 | Attachment reported no mountable filesystem. No Editor ran. The empty image was verified detached and removed. Cause undetermined. |
+| editor-final-376125c1 | A fresh image with explicit GPT layout and a short mount path completed with exit 0. Both response files, compiler tool file digests, the graph, events, generated DLL, copy and managed observation are retained. |
+
+All six images were removed. The corrected fixture allowed creation and removal of the PID-specific UPM socket and IL postprocessor socket names with a 32-hex suffix. It did not grant general host temporary-file writes. The IL name pattern is broader than a single action identity. Host metrics and preferences writes remained restricted. The diagnostic environment is not a supported isolation guarantee for all Editor services.
+
+### Evidence replay
+
+At demo `29dda19c8`, Editor PID 97170 ran Fixture.Confirm on Unity 2022.3.62f2. Compiler responses came from nodes 2 and 3, including the zero-byte second file. Node 4 compiled the 6,144-byte assembly and node 102 copied it. Of 103 run events, 102 had successful results. The unmatched node 6 is the ScriptAssemblies aggregate with no action or output. The graph has 105 nodes and the other two did not run. No claim of 103 successful commands follows.
+
+The file SHA-256 was `488ec52b7874933b8f9efc2f2c3436329c27ad1084dbf91f73c408e6475e8163`. The module ID read from CLR metadata was `8e10229b-0810-47a4-969f-4dbfff9f3778`. Both DLL copies matched. The method reported the same module ID, the expected PID, nonce, path and hash of the file at Assembly.Location. This corroborates execution without independently measuring process memory. Unity added its revision to ProjectVersion.txt. The script and package manifest stayed unchanged.
+
+Run [the read-only replay](../../../../Tools/AssemblyShadow/Maintenance/resource_editor_replay.py) from Maintenance with `python3 -B resource_editor_replay.py` and repeat with `-O`. IR `226c73e6` independently checked ordering and evidence. LV `f68a07f4` matched the result in both modes at verifier `b53abee5a`. PI rejected seven altered inputs in memory, then added response output and ordering checks and five tests in both modes. The verifier reads the pinned local receipt and does not run the DLL.
+
+- Local evidence directory `maintenance/editor-final-376125c1-9075-43d3-a114-fc8390e2344b`. The record.jsonl SHA-256 is `2e732964126cd5688c71db7d45a57bf3044ba1038033be936b0fd3880a638918`.
+- Local harness `maintenance/editor7-12BC0AF8-01AE-4586-9918-6D7553A25F94.py` SHA-256 `f81f1193ad39dc85b727e5b97396fd2c514e99387d4062675dd25ef984b9db20`. Retain prior attempts and logs in coordination for comparison. The six scripts and their records used about 1.14 MiB.
+- The final Editor-loop maximum sample was 18,935,808 host bytes. Allocation grew to 19,460,096 at return and 19,525,632 on detach. Keep the larger observation. The true peak and delegated writes remain unproved. After cleanup the locked 86-row pool matched 21,307,920,384 bytes. Free space of 83,768,209,408 bytes exceeded the 78 GiB plus 8 MiB scenario by only 7,958,528 bytes. No reservation or pool credit.
+
+### Main project admission remains separate
+
+[The read-only source inventory](../../../../Tools/AssemblyShadow/Maintenance/resource_editor_inventory.py) restricts demo Git input to Assets, Packages and ProjectSettings at their unchanged trees. It counted 1,324 regular blobs totaling 10,564,195 bytes plus 570 regular blobs totaling 6,176,408 bytes in the sibling package tree. The lock lists 40 built-ins, 20 registry packages, one embedded package and one local package. The 20 local registry directories matched names and versions, with 12,539 files totaling 1,371,326,027 logical bytes. Two sorted JSON inventory digests matched `62ae149aa54eb1f9edd4fd43bc045451ea379cf378f2ae183b49f3db513a04a0` before the trailing newline. This inventory neither authenticates package origin nor stages a build.
+
+Before any main-project run, independently bind installed package and tool bytes, prove the full writer and settlement budget, keep paused imports excluded and review a named one-use release. Preserve ON before OFF and join native compile, link, signing and Player evidence separately. Neither High finding, R03 nor H2 is closed by these isolated runs.
