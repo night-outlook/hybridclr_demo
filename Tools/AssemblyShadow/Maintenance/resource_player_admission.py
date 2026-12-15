@@ -24,16 +24,16 @@ from resource_fixture_admission import (
     verify_owner, digest, read, parse, identity, sha, PINS, hdi, fixture, migration,
     relevant, processes, census, quiet, settle_handles, npm_manifest, npm_check, seed_delta)
 
-TASK = '1b84f560-0c94-4e3c-b072-cae52bf90241'
+TASK = 'bf4de3ca-ea42-40f1-8f9c-bebff7ac503e'
 ROOT = VARIANT_POOL/TASK
 LOG = COORD/'maintenance'/('native-'+TASK)
-OUTER = Path('/private/tmp/pi1b84f5600c')
+OUTER = Path('/private/tmp/pibf4de3caea')
 IMAGE = ROOT/'overlay.sparseimage'
 
 SIZE = 512*MIB
 LIMIT = 576*MIB
-RAW = 40025067520
-ROSTER = '0ecfb6e10fcd7b7d8ef70cf09a94a3ce6819e5ac54ed92f34f95d87bebdc6241'
+RAW = 40046043136
+ROSTER = '3967d9064e44c8324bc9765e47cfa0c58ccacc252b5e861ed9ca0658b343f57b'
 SOURCE = '535d3229b2057bbd91119d2e57fab8a0587e54ac'
 ORIGINAL = '86dc0da0c9f4765c8cd7e7261625dc223be70274587dc4c9d395d21a9de7b64e'
 JOURNAL = '37efafea0b967e630fabbbec1ed6cba85926f4e6b4b18e546c52a010d4c0e8e0'
@@ -43,7 +43,7 @@ def capacity(s, entry, starting=True):
     prior = s.rows.copy()
     require((TASK not in prior) == entry, 'root presence')
     used = prior.pop(TASK, 0)
-    require(len(prior) == 107 and sum(prior.values()) == RAW and
+    require(len(prior) == 108 and sum(prior.values()) == RAW and
             sha(json.dumps(prior, sort_keys=True, separators=(',', ':')).encode()) == ROSTER,
             'protected allocation drift')
     require(s.whole == RAW+used and 0 <= used <= LIMIT and s.logs <= LOGS, 'allocation drift')
@@ -233,7 +233,7 @@ def barrier(state):
 
 
 def sample(state, entry, starting):
-    s = measure(VARIANT_POOL,state.binding,LOG,players=True)
+    s = measure(VARIANT_POOL,state.binding,LOG,player_tail=True)
     state.log('inventory', entry=entry, starting=starting, **vars(s))
     require(s.device == state.anchor[0], 'device changed')
     state.log('capacity',**capacity(s,entry,starting))
@@ -320,7 +320,7 @@ def execute(state):
     monitor.start()
     state.monitor=monitor
     log('creation-start',free=state.low)
-    setup_hdi(state,'create','-size','512m','-layout','GPTSPUD','-fs','HFS+','-volname','R03R1b84',
+    setup_hdi(state,'create','-size','512m','-layout','GPTSPUD','-fs','HFS+','-volname','R03Rbf4d',
               '-type','SPARSE',str(IMAGE))
     state.backing=charge()
     for path in HOST_DIRS:

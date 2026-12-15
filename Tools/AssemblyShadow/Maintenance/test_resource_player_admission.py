@@ -10,7 +10,7 @@ from resource_capacity import Snapshot
 
 class NativeTests(unittest.TestCase):
     def test_budget(self):
-        rows={str(i):i for i in range(107)}
+        rows={str(i):i for i in range(108)}
         raw=sum(rows.values())
         pin=n.sha(n.json.dumps(rows,sort_keys=True,separators=(',',':')).encode())
         with patch.object(n,'RAW',raw),patch.object(n,'ROSTER',pin):
@@ -23,6 +23,31 @@ class NativeTests(unittest.TestCase):
                             replace(s,logs=n.LOGS+1),replace(s,rows={**s.rows,'1':0,'0':1})):
                     self.assertRaises(ValueError,n.capacity,bad,entry,starting)
                 self.assertRaises(ValueError,n.capacity,s,not entry,starting)
+
+    def test_pool_lifecycle(self):
+        import resource_capacity as rc
+        from uuid import UUID
+        with tempfile.TemporaryDirectory() as temp:
+            pool=Path(temp).resolve()
+            for i in range(108):
+                (pool/str(UUID(int=i))).mkdir()
+            state=n.SimpleNamespace(binding='0'*64,anchor=n.identity(pool),job=None,log=lambda *a,**kw:None)
+            with patch.object(rc,'VARIANT_POOL',pool),patch.object(n,'VARIANT_POOL',pool), \
+                 patch.object(n,'LOG',None),patch.object(n,'verify_owner'), \
+                 patch.object(n,'authorize',return_value=state.binding):
+                before=n.measure(pool,state.binding,player_tail=True)
+                pin=n.sha(n.json.dumps(before.rows,sort_keys=True,separators=(',',':')).encode())
+                wrapped=n.measure
+                def live(*args,**kwargs):
+                    return replace(wrapped(*args,**kwargs),free=60*n.GIB)
+                with patch.object(n,'RAW',before.whole),patch.object(n,'ROSTER',pin),patch.object(n,'measure',live):
+                    n.sample(state,True,True)
+                    (pool/n.TASK).mkdir()
+                    (pool/n.TASK/'image').write_bytes(b'one')
+                    n.sample(state,False,True)
+                    n.sample(state,False,False)
+                    (pool/str(UUID(int=109))).mkdir()
+                    self.assertRaisesRegex(ValueError,'unexpected pool roster',n.sample,state,False,False)
 
     def test_limits(self):
         self.assertEqual(n.live_floor(n.SIZE+8*n.MIB),58*n.GIB+n.LOGS)
