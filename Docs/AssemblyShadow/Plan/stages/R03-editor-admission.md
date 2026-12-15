@@ -1,6 +1,6 @@
 # R03 main project Editor admission
 
-Proposal for independent review only. No release by this document.
+Closed attempt on 15 Dec 2026. The named release was consumed and returned on inner pressure. No retry or current authorization. The details below describe the historical release.
 
 One new task `65d0ded1-853d-487f-ad47-78788fa6f81f` for registered LV session `01a2697b-06b0-7371-a8fa-e770a89210bb`. Scope is one batchmode script compilation of the main project's tracked Editor inputs in a fresh bounded image. No native generation, IL2CPP, Player, installation, runtime claim, retry, cleanup credit, LV13 or human gate. Preserve all old evidence. Keep the new image detached after success or failure for reconciliation. Do not spend its unused allocation elsewhere. An additional build needs another plan with the actual retained inventory.
 
@@ -39,3 +39,25 @@ Require the actual 62 package records including resolved paths and source kinds.
 ## Launch decision
 
 IR 7e1cc3fd accepted the revised arithmetic and identified a race during launch preparation. LV ef12af03 passed 36 tests per mode after PI clarified the mocked offline entrypoint in a fresh assignment. The corrected supervisor checks for stops between staging batches and before each census. Recheck the staged budget after census. Serialize monitor stop publication with the synchronous final admission and process creation. A stop remains latched even if pressure recovers. Record reserved charge alongside actual charge and confirm adb identity again before signaling. No approval or live execution follows from the offline correction.
+
+## Managed import return on 15 Dec 2026
+
+IR 7cf80115 cleared the launch race on `37790bfa0440f5da2fff2f525a585a78e840de59`. LV c002dc5f passed 37 host tests per mode. The one-use queue and journal bind the quartet, runner, LV operator and review. Assignment SHA-256 was `bfe784bb34739266a7f352e28677a85adfa584a584e0ecec6d4e6ce2dd73e5f9`. The sole managed release ended with RETURN_REQUIRED. The task is spent.
+
+| Recorded boundary | Observation |
+|---|---|
+| Creation | 83,748,233,216 bytes free |
+| Staging | 1,894 tracked files and 20 registry trees, 1,469,063,168 pool bytes added |
+| Last launch check | 82,277,076,992 bytes free, same pool charge |
+| Editor | PID 1723, inner floor 64 MiB, minimum sample 26,226,688 bytes. Supervisor stopped the process after about 40 seconds, status -15 |
+| Settlement | Quiet and detached. Image occupies 2,748,329,984 bytes. Host free 80,995,397,632 bytes at final inventory |
+| Retained | 87 rows, 24,056,250,368 raw + 59,080,704 holds = 24,115,331,072 charged bytes. Reserve was 24,588,226,560 bytes. No reclaim |
+
+PI verified the image, allocation, custody, device and stopped processes. LV 1a292151 independently checked settlement and archived its lock. PI mounted the image read-only under a new lock and confirmed the same SHA-256 after detach. The initial directory census encountered a protected .TemporaryItems directory. The second census excluded it. The reported directory sizes below are partial and the full backing remains charged.
+
+- Library/PackageCache occupied 1,564,204 KiB. The separate UPM cache already used 1,054,580 KiB, including npm at 690,520 KiB and packages at 364,060 KiB. The two caches must be budgeted simultaneously.
+- The staged source digest matched after shutdown. The lock and all 20 registry trees matched. No complete ProjectCache, usable Bee compilation record or script DLLs were established. Neither actual 62-package resolution nor managed compilation passed. No native generation, Player or acceptance.
+- Local evidence in maintenance/editor-65d0ded1-853d-487f-ad47-78788fa6f81f includes receipt.jsonl SHA-256 `73fbfb986de54f011505b51e6ce0d59a3b5f3f5c60e1d08d8c3d4cd8e4db0f6d` and pi-inspection-2.json SHA-256 `8d29a1abfb9a7d2253db6ff4bbc0fd59f0b4e28d6854f93fa2ebac8255831f23`. The retained editor.sparseimage SHA-256 is `ce1d07e00fa738fd2fc2d2b99adc85619c1a718a34812ecc4928c22490818c20`.
+- New allocation roster digest `91aac9dc953f9905b8eeebf402aabfe08360a436a82b8db2455dd8ae59740a08`. Preserve every old row and the new image. Earlier 86-row gates must fail. The 26 GiB ceiling has 3,801,956,352 bytes left, short by 2,640,494,592 for a 6 GiB reserve. No additional build fits the existing generation plan.
+
+A future proposal must include both UPM and project caches, builtin expansion, temporary extraction, compilation and shutdown. PI rehashed all 20 local archives totaling 706,890,200 bytes. Existing builtin copies use at least 384,819,200 bytes rounded per file. Consider initializing the private npm cache with the exact archives instead of duplicating registry trees before launch. Require independent validation of the resulting source and fallback behavior. No change to the spent task.

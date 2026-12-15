@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[LV12R · IR reconciled three OFF observations](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV12R_RESULT.md)** · The baseline and two ordinary metadata loads completed. LV12 remains a separate failed attempt. Keep 86 roots and four holds. Ordinary large writes remain blocked.
+**[LV12R · IR reconciled three OFF observations](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV12R_RESULT.md)** · The baseline and two ordinary metadata loads completed. LV12 remains a separate failed attempt. Keep all 87 roots and four holds. Ordinary large writes remain blocked.
 
 **15 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -26,7 +26,7 @@
 ## Next checkpoints
 
 1. **PI** retains M06 statics, delegates and exceptions as separate correctness requirements across all four R00 profiles.
-2. **PI and LV** need traceable resource builds and remaining runtime checks. The 16 GiB cap blocks ordinary builds. [Isolated Unity Editor compilation and invocation passed](stages/R03-resource-capacity.md#isolated-editor-compilation-and-invocation). [PI verified 20 registry archives and 40 installed builtin copies](stages/R03-editor-admission.md). IR withheld admission. The revised storage and managed compilation checks await review.
+2. **PI and LV** need traceable resource builds and remaining runtime checks. The 16 GiB cap blocks ordinary builds. [Isolated Unity Editor compilation and invocation passed](stages/R03-resource-capacity.md#isolated-editor-compilation-and-invocation). [PI verified 20 registry archives and 40 installed builtin copies](stages/R03-editor-admission.md). IR cleared one managed import. It stopped during package resolution on inner pressure. The release is spent. PI must budget both caches and close the 2.46 GiB generation shortfall.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
 ## Evidence so far
