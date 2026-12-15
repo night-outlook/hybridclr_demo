@@ -16,16 +16,16 @@ from resource_fixture_admission import (
     verify_owner, digest, read, parse, identity, sha, PINS, hdi, fixture, migration,
     relevant, processes, census, quiet, settle_handles, npm_manifest, npm_check, seed_delta)
 
-TASK = '9f0bd450-0d01-4108-a39e-c4faba71a29f'
+TASK = '42170f04-fded-4ad2-b407-b460f96e48e6'
 ROOT = VARIANT_POOL/TASK
 LOG = COORD/'maintenance'/('native-'+TASK)
-OUTER = Path('/private/tmp/pi9f0bd4500d')
+OUTER = Path('/private/tmp/pi42170f04fd')
 IMAGE = ROOT/'overlay.sparseimage'
 SHADOW = OUTER/'on.shadow'
 SIZE = 2432*MIB
 LIMIT = 2560*MIB
-RAW = 32413081600
-ROSTER = '4cd4ac2db2679361c7cbe95d92b4bbcf74933022e4aadef7348617200725aaa4'
+RAW = 32412258304
+ROSTER = '3a81a21c71c9320453f9d560cbef2cd37954d0d2a9948aab237cbffaed245569'
 SOURCE = '535d3229b2057bbd91119d2e57fab8a0587e54ac'
 ORIGINAL = '86dc0da0c9f4765c8cd7e7261625dc223be70274587dc4c9d395d21a9de7b64e'
 JOURNAL = '37efafea0b967e630fabbbec1ed6cba85926f4e6b4b18e546c52a010d4c0e8e0'
@@ -39,7 +39,7 @@ def capacity(s, entry, starting=True):
             sha(json.dumps(prior, sort_keys=True, separators=(',', ':')).encode()) == ROSTER,
             'protected allocation drift')
     require(s.whole == RAW+used and 0 <= used <= LIMIT and s.logs <= LOGS, 'allocation drift')
-    charged = RAW+78524416
+    charged = RAW+79347712
     require(charged+LIMIT <= 33*GIB and
             charged+used+(2 if starting else 0)*GIB <= 33*GIB,
             'reserve')
@@ -96,7 +96,8 @@ def base_identity():
     st=base.IMAGE.lstat()
     require(base.IMAGE.resolve(strict=True)==base.IMAGE and base.IMAGE.is_file() and
             st.st_nlink==1 and st.st_ino==49477501 and st.st_dev==16777231 and
-            st.st_blocks*512==st.st_size==4689252352,'base image identity')
+            st.st_blocks*512==4688429056 and st.st_size==4689252352 and
+            st.st_mtime_ns==st.st_ctime_ns==1797345082940581463,'base image identity')
     return st.st_mtime_ns,st.st_ctime_ns
 
 
@@ -138,7 +139,16 @@ def validate(batch,project,events):
     return rows,npm_check(MOUNT/'upm/npm',rows)
 
 
-def outputs(project,batch,log):
+def resource_join(project,player,manifest,bundles):
+    root=project/'_temp/AssemblyShadow/R03Resources'
+    require(player['resourceBaselinePath']==str(root) and
+            player['resourceBuildReceiptPath']==str(root/'resource-build-receipt.json') and
+            player['resourceBuildReceiptSha256']==manifest['resourceBuildReceiptHash']==bundles['receipt']
+            and player['resourceAbiHash']==manifest['resourceAbiHash']==bundles['abi'] and
+            player['bundleNames']==sorted(bundles['bundles']),'resource join')
+
+
+def outputs(project,batch,log,bundles):
     cfg=batch.resource_config
     header=fixture.fixture.regular(Path(cfg['receiptRoot'])/'player-on.json')
     r=parse(header)
@@ -157,6 +167,7 @@ def outputs(project,batch,log):
             player['nativeLibraryPath']==str(native) and player['nativeLibrarySha256']==digest(native)
             and player['baselineBuildId']==cfg['baselineId'] and
             manifest['sourcePins']==fixture.fixture.source_pins(batch,project),'ON identity')
+    resource_join(project,player,manifest,bundles)
     for root in (app,project/'Library/Bee'):
         rows=[]
         for f in root.rglob('*'):
@@ -323,7 +334,7 @@ def execute(state):
     monitor.start()
     state.monitor = monitor
     log('creation-start', free=state.low)
-    hdi('create','-size','2432m','-layout','GPTSPUD','-fs','HFS+','-volname','R03ON9f0b',
+    hdi('create','-size','2432m','-layout','GPTSPUD','-fs','HFS+','-volname','R03ON4217',
         '-type','SPARSE',str(IMAGE))
     state.backing=charge()
     OUTER.mkdir(mode=0o700)
@@ -353,8 +364,10 @@ def execute(state):
     fixture.verify_resolution(project,parse(RECEIPT))
     fixture.local_inputs(batch,project,True,origin=SOURCE)
     fixture.authority._verify_installation(batch,cfg,project,fixture.fixture.source_pins(batch,project))
-    fixture.verify_bundles(batch,project)
-    outputs(project,batch,log)
+    current=fixture.verify_bundles(batch,project)
+    frozen,=[r for r in events if r['event']=='bundles']
+    require(current=={k:v for k,v in frozen.items() if k not in ('event','timestamp')},'bundle drift')
+    outputs(project,batch,log,current)
     barrier(state)
 
 
