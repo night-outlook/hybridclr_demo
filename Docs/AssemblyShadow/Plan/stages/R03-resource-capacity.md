@@ -31,7 +31,7 @@ Before any separate release, bind a clean, independent source set and the actual
 
 ## Proposed single-use generation limits
 
-This is a design for review only. It does not activate a phase. Independent assessment of the earlier arithmetic is in IR receipt `f55cd248-6f6c-4315-87dd-82c5e6deb832`.
+IR receipt `70e3f629-1017-42a6-93df-1083b675aa7c` passed the design at `d85295ffd` for planning only. Implementation must bound outstanding writes together with failure and settlement data between samples. It does not activate a phase. Independent assessment of the earlier arithmetic is in IR receipt `f55cd248-6f6c-4315-87dd-82c5e6deb832`.
 
 1. Bind one new task UUID and absent output root to a future reviewed source quartet, immutable release digest and named operator. Require the canonical pool on the measured volume, an exclusive workspace lock, exact previous inventory, unchanged holds and a separate external log directory. Reject stale or reused assignments. No global cap switch.
 2. Charge all prior allocations and holds with zero retirement credit. Restrict generation to 6 GiB cumulative growth, including capture and retained failure data. The 107,835,392 spare bytes under the planning ceiling cannot be spent. Limit coordination logs to 8 MiB separately. Recheck both per-root and whole-pool growth, roster, free space, volume identity and logs before and after each command and while it runs. Require exact agreement at quiet boundaries. Any excess or unknown growth stops admission.

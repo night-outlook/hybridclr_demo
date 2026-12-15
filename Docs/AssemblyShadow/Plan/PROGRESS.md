@@ -26,7 +26,7 @@
 ## Next checkpoints
 
 1. **PI** retains M06 statics, delegates and exceptions as separate correctness requirements across all four R00 profiles.
-2. **PI and LV** need traceable resource builds and remaining runtime checks. The 16 GiB cap blocks ordinary builds. A resource-only allowance requires a reviewed implementation, free space and a separate release.
+2. **PI and LV** need traceable resource builds and remaining runtime checks. The 16 GiB cap blocks ordinary builds. IR passed the resource capacity design for planning only. Bounded writes, disk headroom, source review and a separate release remain necessary.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
 ## Evidence so far
