@@ -89,3 +89,31 @@ Reject a fully allocated 6 GiB backing file at entry. It leaves no reserve for i
 Any alternative needs an independently reviewed accounting method for host allocation, volume metadata, scratch, retained outputs and failure data at every phase. A sparse file's apparent capacity alone does not prove its physical bound. Identify all writer processes and writable paths, check how to preserve logs when writes fail, and verify process settlement. The small experiment exercised neither Unity nor Bee, delegated services, signing, recovery from a crash nor the project runner.
 
 PI checked the archived campaign digest against receipt `06b6f5b1`, then verified post-build sample SHA-256 `86bb8eb395900d2f981fd55d2714e4ee67be6097fa3d9504e1fd38776d113ebb`. Of 427 entries per package, 425 paths overlap. Comparing the hashes at these paths gives 239 equal and 186 different. Both dependency maps are empty. Key future captures by package, action and path, preserve each digest before the other package runs, and capture resolved inputs at execution. Neither historical path equality nor the host probes close either High finding.
+
+### Command boundaries and rejection of staged preallocation
+
+IR receipt `7154bbb1` verified the host experiment records and rejected separate 2, 4 and 6 GiB preallocation steps. PI traced receipt `06b6f5b1` through campaign-v2, generation and storage telemetry. The SHA-256 of `storage/capacity.jsonl` was `63c61750a636903332d92de77d8c916e8e3f8cee3933d21c719e429c6c5c235a`. All 98 sequence numbers were contiguous on one device. Each window starts with a before event and ends immediately before the next one or at finish. The byte columns subtract the minimum available bytes across paths at each sample from the initial 92,555,882,496 bytes. They describe the entire host volume. They cannot establish project allocation or true peak usage.
+
+| Historical window | Samples | Start delta, bytes | Largest observed delta, bytes | Proposed maximum prior pool growth |
+|---|---:|---:|---:|---:|
+| Admission | 0 | 0 | 0 | 0 |
+| Provision | 1–4 | 4,096 | 5,517,312 | 0 |
+| Install 1 | 5–10 | 5,853,184 | 1,741,938,688 | 2 GiB |
+| Install 2 | 11–15 | 1,743,728,640 | 1,746,513,920 | 2 GiB |
+| Compiler 1 | 16–18 | 1,747,009,536 | 1,747,009,536 | 4 GiB |
+| Compiler 2 | 19–21 | 1,749,639,168 | 1,749,757,952 | 4 GiB |
+| Compiler 3 | 22–32 | 1,750,126,592 | 1,797,087,232 | 4 GiB |
+| Resources | 33–39 | 1,796,726,784 | 1,891,471,360 | 4 GiB |
+| Player ON build | 40–75 | 1,888,731,136 | 3,270,627,328 | 4 GiB |
+| Player OFF build | 76–97 | 3,270,934,528 | 3,814,686,720 | 4 GiB |
+
+The final free-space delta was 3,785,658,368 bytes. Retained generation allocation was 5,285,519,360 bytes, a difference of 1,499,860,992 bytes. The historical run lacks the per-command allocation samples needed to place its 990,552,064 bytes over 4 GiB entirely within the last action.
+
+| Additional operation | Decision under the proposed limits |
+|---|---|
+| Create storage | No allocation before provision. A separate creation that leaves bytes before another provision command fails. |
+| Grow or reattach | Require all writers settled, flush, verified detach, bounded host growth including transient copies and metadata, and identity and content verification on reattach. No measured bound is available. Apply the next command limit even on repeated phases. |
+| Preserve ON and start OFF | Charge the preserved ON records before OFF. A separate resize past 4 GiB leaves no admissible OFF start. |
+| Finalize or fail | Only the final admitted command can cross 4 GiB. Keep settlement and partial outputs within 6 GiB and external diagnostics within 8 MiB. No further writer can start above 4 GiB. Stop on unknown demand. |
+
+**Decision.** No executable layout under the existing evidence. A revised proposal needs measured per-command pool allocations, a complete writer roster, independent bounds and separate review. Do not count sampled volume deltas as available pool credit or rerun the old generation to fill this gap.
