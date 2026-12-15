@@ -113,7 +113,17 @@ class MigrationTests(unittest.TestCase):
             log=root/'record'
             log.mkdir()
             events=log/'events.jsonl'
-            events.write_text(m.json.dumps(dict(event='sources',metadata=list(before.values()))))
+            override(m,'HELD',79347712)
+            records=[dict(event='sources',metadata=list(before.values()))]
+            records.extend(dict(event='compared',key=k,archive=list(st)) for k,st in zip(data,stamps))
+            records.append(dict(event='closed',retirement=False))
+            records[1]['archive'][3]+=1
+            self.assertRaisesRegex(ValueError,'historical identity',m.validate_history,records)
+            records[1]['archive'][3]-=1
+            records[1]['archive'][2]+=4096
+            self.assertRaisesRegex(ValueError,'allocation hold',m.validate_history,records)
+            records[1]['archive'][2]-=4096
+            events.write_text('\n'.join(map(m.json.dumps,records)))
             override(m.phase,'LOG',log)
             override(m,'PRIOR',m.digest(events))
             override(m,'assigned',lambda:'test')

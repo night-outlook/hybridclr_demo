@@ -20,10 +20,10 @@ LOG = COORD/'maintenance'/('migrate-'+TASK)
 PRIOR = 'c11c05abe6be5bce7378d1ce7abedfeb219d1f72b9243a301e4f530cf420549f'
 READER = 'db5e8cc7-b5f5-4323-bdeb-cbc32baae6c2'
 READER_HASH = 'bb5352e27e556ae36664a87c2e0055b7d0bffee6c5f64e09eb06479324eee4b4'
-ROSTER = '2759549d276e8c1fdec4c1918c4987d03e37c6f4e38917695466c7205b4f2ef6'
-HELD = 79347712
+ROSTER = 'b47d3f250cb7074b3d6dca2644406b97fb2d7141ec04e52cd848901784d6eb51'
+HELD = 112074752
 PACK = phase.ROOT
-STAMPS = [[49619009,2324622573,2338607104,1797348695702045000,1797348695702068200],[49619038,389649473,404533248,1797348727735638800,1797348727735664400],[49619046,197721669,201584640,1797348743288074000,1797348743288095200]]
+STAMPS = [[49619009, 2324622573, 2324623360, 1797348695702044816, 1797348695702068108], [49619038, 389649473, 389652480, 1797348727735638875, 1797348727735664458], [49619046, 197721669, 197722112, 1797348743288073871, 1797348743288095329]]
 IMAGES = [(row[0],row[3],row[4]) for row in reversed(phase.FILES)]
 NAMES = {row[0]:row[1] for row in phase.FILES}
 PINS = [
@@ -92,6 +92,17 @@ def roster(sample,done):
             sample.free>=60*GIB+LOGS and sample.whole+HELD<=39*GIB,'custody')
 
 
+def validate_history(records):
+    require(records[-1]['event']=='closed' and records[-1]['retirement'] is False,'producer incomplete')
+    compared = [r for r in records if r['event']=='compared']
+    for entry,row,now in zip(compared,phase.FILES,STAMPS,strict=True):
+        prior = entry['archive']
+        require(entry['key']==row[0] and prior[:2]==now[:2] and prior[3:]==now[3:]
+                and prior[2]>=now[2]>=row[5], 'historical identity')
+    require(HELD==79347712+sum(r['archive'][2]-now[2] for r,now in zip(compared,STAMPS,strict=True)),
+            'allocation hold')
+
+
 def seal():
     require({p.name for p in PACK.iterdir()}=={r[0]+'.zst' for r in phase.FILES},'archive census')
     for row,expected in zip(phase.FILES,STAMPS,strict=True):
@@ -149,7 +160,9 @@ def main():
             sample(0)
             journal=read(phase.LOG/'events.jsonl')
             require(sha(journal)==PRIOR,'producer record')
-            rows,=[r['metadata'] for r in map(json.loads,journal.splitlines()) if r['event']=='sources']
+            records=list(map(json.loads,journal.splitlines()))
+            validate_history(records)
+            rows,=[r['metadata'] for r in records if r['event']=='sources']
             old={row[0]:entry for row,entry in zip(phase.FILES,rows,strict=True)}
             require(custody()==old,'initial custody')
             initial=seal()
