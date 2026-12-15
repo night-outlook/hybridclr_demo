@@ -267,3 +267,39 @@ class SupervisorTests(unittest.TestCase):
         self.assertEqual(self.receipt()['status'], 'failed')
         self.assertEqual(self.receipt()['failure'], 'KeyboardInterrupt')
         self.assertRaises(ValueError, self.run_capture)
+
+    def test_close_error_does_not_mask_limit(self):
+        original = os.close
+        def close(fd):
+            path = self.root/'provision'
+            payload = path.exists() and os.path.samestat(os.fstat(fd), path.stat())
+            original(fd)
+            if payload:
+                raise OSError(5, 'close error')
+
+        self.streams['provision'] = [b'first', b'x'*8199]
+        with patch.object(os, 'close', close):
+            self.assertRaisesRegex(ValueError, 'capture limit', self.run_capture)
+        receipt = self.receipt()
+        self.assertEqual(receipt['reason'], 'capture limit')
+        self.assertEqual(receipt['partial']['closeError'], 5)
+        self.assertTrue(receipt['partial']['syncUnverified'])
+
+    def test_torn_terminal_record_is_spent(self):
+        slot = sup.slot
+        def torn(fd, number, value):
+            if value.get('status') in ('failed', 'captured'):
+                os.lseek(fd, sup.SLOT, os.SEEK_SET)
+                os.write(fd, b'{"status":')
+                os.fsync(fd)
+                raise OSError(5, 'torn slot')
+            slot(fd, number, value)
+
+        with patch.object(sup, 'slot', torn):
+            self.assertRaisesRegex(OSError, 'torn slot', self.run_capture)
+        self.assertEqual(self.receipt(0)['status'], 'incomplete')
+        self.assertRaises(json.JSONDecodeError, self.receipt)
+        for name in rc.PHASES:
+            (self.root/name).unlink()
+        self.root.rmdir()
+        self.assertRaises(FileExistsError, self.run_capture)

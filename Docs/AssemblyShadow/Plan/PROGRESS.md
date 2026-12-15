@@ -26,7 +26,7 @@
 ## Next checkpoints
 
 1. **PI** retains M06 statics, delegates and exceptions as separate correctness requirements across all four R00 profiles.
-2. **PI and LV** need traceable resource builds and remaining runtime checks. The 16 GiB cap blocks ordinary builds. The [3.01 GiB cleanup and reviewed offline checks](stages/R03-resource-capacity.md) cover planning. A live supervisor must enforce write limits and preserve failure data before a separate release.
+2. **PI and LV** need traceable resource builds and remaining runtime checks. The 16 GiB cap blocks ordinary builds. The [3.01 GiB cleanup and reviewed offline checks](stages/R03-resource-capacity.md) cover planning. The [capture supervisor](stages/R03-resource-capacity.md) bounds known streams. Direct Unity and Bee writes still need independent limits and a separate release.
 3. **PI + IR** resolve failures and recheck both findings and the remaining R03 coverage. The owner conducts [H2 human review](HUMAN_REVIEW_GATES.md) before M08A.
 
 ## Evidence so far

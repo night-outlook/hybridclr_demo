@@ -241,7 +241,13 @@ def capture(fd, phase, source, expected, barrier, partial):
             partial['identityUnverified'] = True
         raise
     finally:
-        os.close(output)
+        try:
+            os.close(output)
+        except OSError as error:
+            if not partial:
+                raise
+            partial['closeError'] = error.errno
+            partial['syncUnverified'] = True
     return saved
 
 
