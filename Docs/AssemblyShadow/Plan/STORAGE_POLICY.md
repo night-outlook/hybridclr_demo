@@ -75,3 +75,7 @@ After the [verified migration](stages/R03-editor-admission.md#completed-represen
 ## Isolated GI resource generation
 
 The prior resource release stopped and is spent. Under continuing owner authorization, PI sets a distinct 33 GiB ceiling for a8e47d42-c55a-43de-a3a5-97540efe4292 only after new independent review and exact release. Preserve 91 previous roots and seven holds. Apply the [measured revised plan](stages/R03-editor-admission.md#isolated-gi-cache-proposal) with 7,168 MiB growth, 18 GiB additional host peak and 8 MiB external journal. No change in ordinary policy, preservation or gate status.
+
+## ON generation overlay
+
+The isolated GI resource scope is spent. PI proposes a separate 33 GiB ceiling solely for 9f0bd450-0d01-4108-a39e-c4faba71a29f after independent review and explicit PI release. Preserve all 92 roots and seven holds. Apply the [bounded ON proposal](stages/R03-editor-admission.md#native-on-build-proposal) with 2,560 MiB maximum new retained allocation, 16 GiB host peak and 8 MiB additional journal. Never mount the retained fixture directly writable. No OFF, launch, deletion or change to ordinary policy.

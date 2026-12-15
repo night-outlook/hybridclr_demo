@@ -87,7 +87,7 @@ def prepare(root, workspace, unity, proof):
     return project,batch
 
 
-def local_inputs(batch, project, configured):
+def local_inputs(batch, project, configured, *, origin=None):
     cfg=batch.resource_config
     require(json.loads((project/'.r03-completion-project').read_bytes())==cfg and
             project==batch.root/'projects/resource-complete' and
@@ -95,6 +95,9 @@ def local_inputs(batch, project, configured):
             fixture.source_pins(batch,project),'fixture authority')
     for name,rev in batch.pins.items():
         repo=batch.workspace/name
+        if origin is not None and repo==DEMO:
+            require(rev==origin and git(repo,'merge-base','--is-ancestor',origin,'HEAD')==b'','origin')
+            continue
         require(git(repo,'rev-parse','HEAD').decode().strip()==rev,'revision')
         if repo==DEMO:
             continue
