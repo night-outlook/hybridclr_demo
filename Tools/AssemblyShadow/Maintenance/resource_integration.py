@@ -173,6 +173,31 @@ def guarded_write(state,action,*args):
         return action(*args)
 
 
+def players(on_path):
+    require(on_path.parent.parent==RUN.parent and on_path.parent.name.startswith('M07PlayerInputs-')
+            and on_path.name=='m07-player-build.json','ON capture path')
+    return {str(root):signed.actions.inventory(root) for root in
+            (on_path.parent,OFF_SNAPSHOT,OFF_APP,OFF_APP.with_name(OFF_APP.name.replace('-NativeOff.app','.app')))}
+
+
+def match_players(on_path,before):
+    require(players(on_path)==before,'staged Player input changed')
+
+
+def graph_snapshot(check):
+    ctx=check.resource_context
+    inputs=ctx['runner'].collect_inputs(check.resource_manifest,RUN/'m07-editor-replay.json',
+                                        (check.resource_on,check.resource_off))
+    inputs.update({PROJECT/'.r03-completion-project',PROJECT/fixture.authority.original.PINS})
+    require(inputs==ctx['inventory'],'graph path drift')
+    for mode,path in (('on',check.resource_on),('off',check.resource_off)):
+        build=ctx['context'][mode]
+        require(build['path']==path and build['root']==path.parent and
+                build['player']['inputSnapshot']==str(path.parent),'snapshot root drift')
+        ctx['runner'].collect_tree(inputs,path.parent)
+    return {str(f):digest(fixture.fixture.regular(f)) for f in sorted(inputs)}
+
+
 def transaction(state,project,batch,events):
     cfg=batch.resource_config
     receipts=Path(cfg['receiptRoot'])
@@ -217,21 +242,32 @@ def transaction(state,project,batch,events):
     barrier(state)
     verify_owner(state.job)
     barrier(state)
+    on_path=Path(header['playerReceipt'])
+    packages=players(on_path)
+    pin_file=OUTER/'staged-inputs.json'
+    with guarded_write(state,pin_file.open,'x') as stream:
+        json.dump(packages,stream,sort_keys=True)
+    pin=digest(pin_file)
+    state.log('staged-inputs',sha256=pin,counts=[len(tree) for tree in packages.values()])
+    barrier(state)
     check=graph(batch,project,OUTER)
     barrier(state)
-    def snapshot():
-        return {str(f):digest(f) for f in sorted(check.resource_context['inventory'])}
-    before=snapshot()
+    before=graph_snapshot(check)
     inventory=OUTER/'graph-files.json'
     with guarded_write(state,inventory.open,'x') as stream:
         json.dump(before,stream,sort_keys=True)
-    state.log('graph',inputs=len(before),pin=digest(inventory),
+    inventory_pin=digest(inventory)
+    state.log('graph',inputs=len(before),pin=inventory_pin,
               codec=digest(OUTER/'native-codec-source-verification.json'))
+    match_players(on_path,packages)
     launch(project,state,state.log,batch,'integration')
     barrier(state)
     result=check_integration(check,project)
-    require(digest(settings)==original and snapshot()==before,'integration input drift')
+    require(digest(settings)==original and graph_snapshot(check)==before and digest(inventory)==inventory_pin,'integration input drift')
     verify()
+    match_players(on_path,packages)
+    require(digest(pin_file)==pin and signed.actions.inventory(OUTER/'snapshot')==
+            packages[str(OFF_SNAPSHOT)],'inventory changed')
     state.log('verified',phase='integration',receipt=result['sha256'],policy=result['policyDomains'],
               patches=result['patches'],returnRoots=result['returnToBaselineRoots'])
 

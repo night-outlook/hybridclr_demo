@@ -77,3 +77,36 @@ class NativeTests(unittest.TestCase):
             command=setup.call_args.args
             self.assertIn('-readonly',command)
             self.assertEqual(command[command.index('-shadow')+1],str(n.off.SHADOW))
+
+    def test_staged_binding(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base=Path(tmp).resolve()
+            on=base/'M07PlayerInputs-on'/'m07-player-build.json'
+            off=base/'M07PlayerInputs-off'
+            app=base/'sample-NativeOff.app'
+            for folder in (on.parent,off,app,base/'sample.app'):
+                folder.mkdir()
+                (folder/'m07-player-build.json').write_bytes(b'fixed')
+            dll=off/'LinkedPlayer'/'a.dll'
+            dll.parent.mkdir()
+            dll.write_bytes(b'one')
+            receipts=[off/'assembly-snapshot.json',dll.parent/'linked-player-receipt.json']
+            for f in receipts:f.write_bytes(b'proof')
+            with patch.object(n,'OFF_SNAPSHOT',off),patch.object(n,'OFF_APP',app),patch.object(n,'RUN',base/'run'):
+                before=n.players(on)
+                n.match_players(on,before)
+                for f in receipts:
+                    f.write_bytes(b'drift')
+                    self.assertRaises(ValueError,n.match_players,on,before)
+                    f.write_bytes(b'proof')
+                dll.write_bytes(b'two')
+                self.assertRaises(ValueError,n.match_players,on,before)
+                dll.write_bytes(b'one')
+                dll.chmod(0o755)
+                self.assertRaises(ValueError,n.match_players,on,before)
+                dll.unlink()
+                self.assertRaises(ValueError,n.match_players,on,before)
+                dll.write_bytes(b'one')
+                n.match_players(on,before)
+                (app/'extra').write_bytes(b'')
+                self.assertRaises(ValueError,n.match_players,on,before)
