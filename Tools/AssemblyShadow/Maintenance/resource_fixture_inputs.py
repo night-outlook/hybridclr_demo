@@ -140,3 +140,18 @@ def after(batch,project,phase):
     if phase!='source-pin-preflight':
         authority._verify_installation(batch,cfg,project,fixture.source_pins(batch,project))
     return digest(path)
+
+
+def verify_bundles(batch,project):
+    cfg=batch.resource_config
+    root=project/'_temp/AssemblyShadow/R03Resources'
+    phase=fixture.loads(fixture.regular(Path(cfg['receiptRoot'])/'resources.json').read_text())
+    require(phase['resourceRoot']==str(root) and root.resolve(strict=True)==root,'resource root')
+    receipt=fixture.loads(fixture.regular(root/'resource-build-receipt.json').read_text())
+    pins=fixture.source_pins(batch,project)
+    manifest={k:pins[k] for k in ('unityVersion','target','architecture')}
+    manifest['sourcePins']=pins
+    result=authority.m07.verify_resource_baseline(root,receipt['resourceAbiHash'],manifest,[])
+    require(len(result['bundles'])==7,'seven bundles')
+    return dict(receipt=digest(result['path']),bundles={x['name']:x['sha256'] for x in result['bundles']},
+                snapshot=result['compiler']['snapshotHash'],abi=receipt['resourceAbiHash'])

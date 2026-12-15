@@ -24,26 +24,26 @@ BUILTIN_PIN = 'c51c6343dc2c2a9fc345f7db26a3ad804451704e21ac875772dcf0ec993fe533'
 import resource_fixture_inputs as fixture
 import resource_pack_migration as migration
 
-RAW = 22975856640
-ROSTER = '8f340d2855466504751a00afbfbf3cda19f6eca1c43ccdd616be75ff54981df7'
+RAW = 27723829248
+ROSTER = 'efd0e628df4908cea2f43f4b9ac76fe046efc18e2c0aeab98807dc24bc66b08b'
 PIN = '6075c2352c8ce3fc09702c1f912384c8bf566e53af805062c97db36daee28d75'
 SHARED = Path('/Users/ah/Library/Unity/cache/npm')
-LIMIT = 10368*MIB
-TASK = 'bee922f2-5e57-40b1-a70a-1a8e9ec98dfe'
+LIMIT = 7168*MIB
+TASK = 'a8e47d42-c55a-43de-a3a5-97540efe4292'
 SECOND_SHA = 'c755117362921064e8cbb1ccd05fabb94b74080b28cf575acf836d42372f8a27'
 SECOND = '92f7bea4-b7d9-42c2-aa0a-9dbfd0494bf1'
 PREVIOUS = '65d0ded1-853d-487f-ad47-78788fa6f81f'
 LV = '01a2697b-06b0-7371-a8fa-e770a89210bb'
 PI = '01a2789b-53e9-7ad1-ae67-637cdba2cfff'
 ROOT = VARIANT_POOL/TASK
-MOUNT = Path('/private/tmp/pibee922f25e')
+MOUNT = Path('/private/tmp/pia8e47d42c5')
 IMAGE = ROOT/'editor.sparseimage'
 LOG = COORD/'maintenance'/('editor-'+TASK)
 LOCK = COORD/'LOCKS/workspace'
 OWNER = LOCK/'owner.json'
 RECEIPT = Path(__file__).with_name('editor_registry_receipt.json')
 UNITY = Path(BEE).parent/'MacOS/Unity'
-SIZE = 10240*MIB
+SIZE = 7040*MIB
 ROLE = 'LOCAL_VALIDATION'
 PROFILE = '(version 1)(allow default)(deny network-outbound (remote ip "*:*"))(allow network-outbound (remote ip "localhost:*"))(deny file-read* (subpath "/Users/ah/Library/Unity/cache") (subpath "/Users/ah/Library/Caches/Unity/upm") (subpath "/Users/ah/GitHub/hybridclr"))(deny file-write*)(allow file-write* (subpath (param "ROOT")))(allow file-write-data (literal "/dev/null"))(allow file-write-create file-write-unlink (literal (param "UPM")) (regex #"^/private/tmp/ilpp[.]sock-'+'[0-9a-f]'*32+'$"))'
 # Read-only production pin consumers need the three sibling roots and Git metadata.
@@ -73,18 +73,18 @@ def capacity(s, entry, starting=True):
     prior = s.rows.copy()
     require((TASK not in prior) == entry, 'root presence')
     used = prior.pop(TASK, 0)
-    require(len(prior) == 90 and sum(prior.values()) == RAW and
+    require(len(prior) == 91 and sum(prior.values()) == RAW and
             sha(json.dumps(prior, sort_keys=True, separators=(',', ':')).encode()) == ROSTER,
             'protected allocation drift')
     require(s.whole == RAW+used and 0 <= used <= LIMIT and s.logs <= LOGS, 'allocation drift')
-    charged = RAW+76427264
+    charged = RAW+78524416
     require(charged+LIMIT <= 33*GIB and
-            charged+used+(6 if entry else 4 if starting else 0)*GIB <= 33*GIB,
+            charged+used+(6 if entry else 2 if starting else 0)*GIB <= 33*GIB,
             'reserve')
-    floor = (78 if entry else 72)*GIB+LOGS if starting else 72*GIB+LOGS-used
+    floor = (73 if entry else 68)*GIB+LOGS if starting else 68*GIB+LOGS-used
     require(s.free >= floor, 'free space')
     return dict(used=used, free=s.free, charged=charged+used, reserved=charged+LIMIT, logs=s.logs,
-                ordinary=plan(s.free, 22*GIB, RAW, LIMIT)[1])
+                ordinary=plan(s.free, 18*GIB, RAW, LIMIT)[1])
 
 
 def authorize():
@@ -100,8 +100,8 @@ def authorize():
     require(workspace['repositories']['hybridclr_demo']['path'] == str(DEMO)
             and workspace['repositories']['hybridclr_unity']['path'] == str(PACKAGE)
             and DEMO == VARIANT_POOL.parent/'assembly_shadow_h1r/hybridclr_demo', 'workspace')
-    require(q['fixtureRelease'] == dict(task=TASK, operator=LV, capGiB=33, imageMiB=10240,
-            peakMiB=22528, growthMiB=10368, logsMiB=8, scope='resource-through-bundles',
+    require(q['fixtureRelease'] == dict(task=TASK, operator=LV, capGiB=33, imageMiB=7040,
+            peakMiB=18432, growthMiB=7168, logsMiB=8, scope='isolated-gi-bundles',
             source=workspace['repositories']['hybridclr_demo']['sha'], runner=digest(Path(__file__))),
             'release mismatch')
     review = COORD/'RESULTS'/(q['reviewId']+'.json')
@@ -188,7 +188,7 @@ def seed_delta(before,after):
 
 def live_floor(allocated):
     require(0 <= allocated <= SIZE+8*MIB, 'unbounded backing')
-    return 72*GIB+LOGS-allocated
+    return 68*GIB+LOGS-allocated
 
 
 def hdi(*args):
@@ -264,7 +264,7 @@ def quiet(state, log):
         if not any(Path(row[-1]).name=='UnityAutoQuitter' for row in processes().values()):
             break
         time.sleep(1)
-    settle_handles(log)
+    settle_handles(log,state.tmp)
     for _ in range(32):
         if not census(state):
             time.sleep(1)
@@ -327,7 +327,7 @@ def spawn(state,cmd,project,env,out):
         require(mount_device()==state.device, 'mount drift')
         require(shutil.disk_usage(MOUNT).free >= state.reserve and
                 IMAGE.lstat().st_blocks*512 <= LIMIT-state.reserve and
-                shutil.disk_usage(ROOT).free >= 72*GIB+LOGS, 'launch budget')
+                shutil.disk_usage(ROOT).free >= 68*GIB+LOGS, 'launch budget')
         barrier(state)
         state.child = sp.Popen(cmd, cwd=project, env=env, stdin=sp.DEVNULL, stdout=out,
                                stderr=sp.STDOUT,start_new_session=True)
@@ -336,8 +336,9 @@ def spawn(state,cmd,project,env,out):
 
 
 def launch(project, state, log, batch, phase):
-    tmp = MOUNT/'tmp'
-    tmp.mkdir(exist_ok=True)
+    tmp = MOUNT/('tmp-'+phase)
+    state.tmp=tmp
+    tmp.mkdir()
     home = MOUNT/'home'
     home.mkdir(exist_ok=True)
     cmd = [sys.executable,'-I','-B','-S','-c',BOOT,'/usr/bin/sandbox-exec','-D','ROOT='+str(MOUNT),
@@ -346,6 +347,8 @@ def launch(project, state, log, batch, phase):
                GIT_CONFIG_GLOBAL='/dev/null', PATH='/usr/bin:/bin:/usr/sbin:/sbin', HOME=str(home), TMPDIR=str(tmp),
                UPM_CACHE_ROOT=str(MOUNT/'upm'), UPM_NPM_CACHE_PATH=str(MOUNT/'upm/npm'),
                UPM_CACHE_PATH=str(MOUNT/'upm/packages'), LC_ALL='C', USER=os.environ['USER'])
+    if phase=='resources':
+        env['CFFIXED_USER_HOME']=str(home)
     log('command', argv=cmd, env=env)
     start = time.monotonic()
     with (MOUNT/(phase+'.console.log')).open('xb') as out:
@@ -362,7 +365,7 @@ def launch(project, state, log, batch, phase):
     require(p.returncode == 0, 'Editor failed')
 
 
-def settle_handles(log):
+def settle_handles(log,tmp):
     time.sleep(2)
     def handles():
         r = sp.run(['/usr/sbin/lsof','-nP','-Fpcn','+f','--',str(MOUNT)],
@@ -373,7 +376,7 @@ def settle_handles(log):
     if not lines:
         return
     pids = [int(s[1:]) for s in lines if s.startswith('p')]
-    path = MOUNT/'tmp'/('adb.'+str(os.getuid())+'.log')
+    path = tmp/('adb.'+str(os.getuid())+'.log')
     require(len(pids) == 1 and 'cadb' in lines and 'n'+str(path) in lines, 'volume busy')
     pid = pids[0]
     adb = processes()[pid]
@@ -382,6 +385,11 @@ def settle_handles(log):
             and b'fork-server server' in sp.check_output(['ps','-p',str(pid),'-o','command='])
             and b'ESTABLISHED' not in sp.check_output(['/usr/sbin/lsof','-nP','-a','-p',str(pid),'-i']),
             'unconfirmed adb ownership')
+    executable=UNITY.parents[3]/'PlaybackEngines/AndroidPlayer/SDK/platform-tools/adb'
+    require(('n'+str(executable)) in sp.check_output(['/usr/sbin/lsof','-nP','-a','-p',str(pid),
+            '-d','txt','-Fn'],text=True,timeout=10).splitlines() and handles()==lines and
+            b'ESTABLISHED' not in sp.check_output(['/usr/sbin/lsof','-nP','-a','-p',str(pid),'-i']),
+            'adb executable or handles')
     require(processes()[pid] == adb and Path(adb[-1]).name == 'adb', 'adb changed')
     os.kill(pid, signal.SIGTERM)
     time.sleep(2)
@@ -403,6 +411,9 @@ def execute(state):
     log = state.log
     require(not os.path.lexists(ROOT) and not os.path.lexists(MOUNT), 'occupied location')
     migration.seal()
+    prior=VARIANT_POOL/'bee922f2-5e57-40b1-a70a-1a8e9ec98dfe'/'editor.sparseimage'
+    require(prior.resolve(strict=True)==prior and prior.stat().st_nlink==1 and
+            digest(prior)=='17dc0c2046647d5839f3b2c941a96c1a0b347d18e206f2f914c677ff74a6ea0a','generation evidence drift')
     require(digest(migration.LOG/'events.jsonl')=='d0e30b80b134ea75168e4403eda4e4acc5e313f444a5d371f67e5f08cb65f3dd',
             'migration journal drift')
     require(all(not list((VARIANT_POOL/key).iterdir()) for key,_,_ in migration.IMAGES),'old image root')
@@ -414,7 +425,7 @@ def execute(state):
     monitor.start()
     state.monitor = monitor
     log('creation-start', free=state.low)
-    hdi('create','-size','10240m','-layout','GPTSPUD','-fs','HFS+','-volname','R03Fixturebee9',
+    hdi('create','-size','7040m','-layout','GPTSPUD','-fs','HFS+','-volname','R03Fixturea8e4',
         '-type','SPARSE',str(IMAGE))
     state.backing = charge()
     MOUNT.mkdir(mode=0o700)
@@ -426,7 +437,7 @@ def execute(state):
     log('mount', device=state.device, backing=state.backing, volume=state.volume)
     project,batch = stage(state)
     for i,phase in enumerate(fixture.PHASES):
-        state.reserve=(5 if not i else 4 if i==1 else 2)*GIB
+        state.reserve=(5 if not i else 3 if i==1 else 2)*GIB
         barrier(state)
         fixture.local_inputs(batch,project,i>1)
         require(mount_device()==state.device,'volume')
@@ -444,6 +455,11 @@ def execute(state):
         state.npm=current
         fixture.local_inputs(batch,project,i>0)
         report=fixture.after(batch,project,phase)
+        gen=project/'Assets/HybridCLRGenerate/AOTGenericReferences.cs'
+        if gen.is_file():
+            log('generated',phase=phase,sha256=digest(fixture.fixture.regular(gen)))
+        if phase=='resources':
+            log('bundles',**fixture.verify_bundles(batch,project))
         log('verified',phase=phase,report=report,editorLog=digest(batch.root/'resource-logs'/(phase+'.log')))
         barrier(state)
     migration.seal()
@@ -455,7 +471,7 @@ def detach(state):
     if devices():
         require(state.device and mount_device() == state.device and
                 identity(MOUNT) == state.volume, 'unconfirmed mount')
-        settle_handles(state.log)
+        settle_handles(state.log,getattr(state,"tmp",MOUNT/"unused"))
         with state.gate:
             state.volume = None
         hdi('detach',state.device)
@@ -530,7 +546,7 @@ def main():
         try:
             stream.write(b' '* (2*MIB))
             stream.seek(0)
-            log('spent',task=TASK,assignment=binding,executionScope='resource-through-bundles')
+            log('spent',task=TASK,assignment=binding,executionScope='isolated-gi-bundles')
             LOCK.mkdir()
             owner = dict(role=ROLE, sessionIdentifier=LV, task=TASK, pid=os.getpid(), time=time.time())
             with OWNER.open('x') as f:

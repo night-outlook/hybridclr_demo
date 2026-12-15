@@ -71,3 +71,7 @@ PI proposes a separate storage decision under owner authority, subject to code r
 ## Scoped R03 fixture generation
 
 After the [verified migration](stages/R03-editor-admission.md#completed-representation-change), PI assigns a separate 33 GiB ceiling only to bee922f2-5e57-40b1-a70a-1a8e9ec98dfe after independent review and sole LV release. Preserve six holds and all 90 existing roots. Maximum 10,368 MiB growth, 22 GiB additional host peak, 8 MiB external journal, 78 GiB plus journal at entry and 72 GiB plus journal at each launch. Generation ends with Resources. No Player or cleanup. Preserve even partial output until independent reconciliation and separate custody decision. All earlier releases remain spent. Ordinary limit unchanged.
+
+## Isolated GI resource generation
+
+The prior resource release stopped and is spent. Under continuing owner authorization, PI sets a distinct 33 GiB ceiling for a8e47d42-c55a-43de-a3a5-97540efe4292 only after new independent review and exact release. Preserve 91 previous roots and seven holds. Apply the [measured revised plan](stages/R03-editor-admission.md#isolated-gi-cache-proposal) with 7,168 MiB growth, 18 GiB additional host peak and 8 MiB external journal. No change in ordinary policy, preservation or gate status.

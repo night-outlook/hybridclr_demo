@@ -58,7 +58,7 @@ def measure(pool, binding, logs=None, *, editor_import=False, archive=False, fix
     anchor = identity(pool)
     children = {p: identity(p) for p in pool.iterdir()}
     require(all(v[0] == anchor[0] for v in children.values()), 'foreign mount')
-    require(len(children) in ((90, 91) if fixture else (89, 90) if archive else (88, 89) if editor_import else (86, 87)) and all(str(UUID(p.name)) == p.name for p in children),
+    require(len(children) in ((91, 92) if fixture else (89, 90) if archive else (88, 89) if editor_import else (86, 87)) and all(str(UUID(p.name)) == p.name for p in children),
             'unexpected pool roster')
     lines = subprocess.check_output(['/usr/bin/du', '-skP', *children],
                                     timeout=60).splitlines()
