@@ -28,6 +28,7 @@ ROLES = {'candidate-release': 10, 'candidate-debug': 3, 'candidate-off': 1}
 
 
 def check_matrix(role, binding, control=None, digest=None, root=None):
+    require(not getattr(binding,'current_off',False),'LV11 has no Player authorization')
     if getattr(binding,'installed',False):
         import lv09
         lv09.check(role,binding,control,digest,root)
@@ -156,6 +157,7 @@ def tail_mode(case):
 
 
 def observe(root, case, control, digest, *, binding=None):
+    require(not getattr(binding,'current_off',False),'LV11 has no Player authorization')
     root.mkdir(mode=0o700)
     verdict = dict(result='Incomplete', case=case['id'], role=case['role'], runtimeAcceptance=False)
     try:

@@ -112,7 +112,7 @@ def verify_supervised(project, root, mapping):
     return verify_consumers(project, root, mapping, FILES)
 
 
-def verify_consumers(project, root, mapping, digests):
+def verify_consumers(project, root, mapping, digests, *, enabled=True):
     """Join staged bytes to the compiler roster selected by the generation-specific verifier."""
     require(mapping.keys() == digests.keys(), 'Different source and digest rosters')
     sources = read(root/'native-inputs.json')
@@ -143,6 +143,6 @@ def verify_consumers(project, root, mapping, digests):
             kind, _ = expected.pop(i)
             argv = read(root/f'{i}.command.json')['argv']
             parsed = bee.pch.parse_action(argv, project, kind == 'pch')
-            modifier._controls(parsed['flags'], True)
+            modifier._controls(parsed['flags'], enabled)
     require(not expected, 'Missing N3/V3 compiler manifests')
     return mapping

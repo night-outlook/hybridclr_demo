@@ -217,7 +217,10 @@ def compile_plan(root, role, generation, index, sources):
         outputs = actions[key]['outputs']
         require(str(rel) not in artifacts and set(outputs) == {str(out), str(out.with_suffix('.d'))},
                 'Wrong supervised output path')
-        if getattr(binding, 'generic', False):
+        if getattr(binding,'current_off',False):
+            from lv11 import check_inputs
+            check_inputs(project,parsed,deps)
+        if getattr(binding, 'generic', False) or getattr(binding,'current_off',False):
             # Retire only objects, PCHs and the unsigned image. Re-read every
             # retained dependency file, including the exact PCH producer.
             dep = out.with_suffix('.d')
@@ -250,6 +253,8 @@ def compile_plan(root, role, generation, index, sources):
     if binding is not None:
         if getattr(binding, 'installed', False):
             from lv08 import verify_supervised
+        elif getattr(binding,'current_off',False):
+            from lv11 import verify_supervised
         elif variants:
             from variant_native import verify_supervised
         elif getattr(binding, 'generic', False):

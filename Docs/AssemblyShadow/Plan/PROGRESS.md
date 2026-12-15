@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[LV09 ON diagnostics passed](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV10.md)** · 40 method and two ordinary metadata cases reconciled. Keep 82 roots. Ordinary large writes remain blocked. Separate OFF generation under review.
+**[LV10 OFF generation passed](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV11.md)** · 286 native actions and signed app verified. Keep 83 roots and all allocation holds. Ordinary large writes remain blocked.
 
 **14 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · Generate the current OFF control, reassess storage and then bind the OFF build and runtime checks. Managed variant calls and independent stage review remain open.
+**Next** · Review LV11 and reproduce the OFF package from the installed generation. Reassess storage before the three OFF Player cases. Managed variant calls and independent stage review remain open.
 
 ## What blocks H2
 

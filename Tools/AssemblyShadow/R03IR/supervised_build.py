@@ -111,7 +111,9 @@ def trace_files(lines):
 def native(root, project, nodes, role, actions, *, rebuild=None, installed=None):
     if installed is not None:
         from lv08 import Installed
-        require(type(installed) is Installed and rebuild is None and role=='candidate-methods',
+        from lv11 import Off
+        require(rebuild is None and ((type(installed) is Installed and role=='candidate-methods')
+                or (type(installed) is Off and role=='candidate-off')),
                 'Wrong installed profile')
         progress = installed.check_progress
     guarded = installed is not None or rebuild is not None
@@ -489,6 +491,9 @@ def build(root, trial, digest, role, *, binding=None):
         if getattr(binding, 'installed', False):
             import lv08
             lv08.admit_build(binding,root)
+        elif getattr(binding,'current_off',False):
+            import lv11
+            lv11.admit_build(binding,root)
     report = read(trial/'trial.json')
     generation_role = {'candidate-variants': 'candidate-release', 'candidate-tailrelease': 'candidate-release',
                        'candidate-dispatch': 'candidate-release', 'candidate-methods': 'candidate-release',
@@ -548,10 +553,11 @@ def build(root, trial, digest, role, *, binding=None):
     rebuild = binding if getattr(binding, 'candidate', None) is not None else None
     native_role = role if rebuild is not None or role in DERIVED_NODES else generation_role
     link = native(root, project, graph['Nodes'], native_role, actions,
-                  rebuild=rebuild, installed=binding if getattr(binding, "installed", False) else None)
+                  rebuild=rebuild, installed=binding if (getattr(binding, "installed", False)
+                  or getattr(binding, "current_off", False)) else None)
     if rebuild is not None:
         rebuild.check_progress(root, 192)
-    if getattr(binding, 'installed', False):
+    if getattr(binding, 'installed', False) or getattr(binding,'current_off',False):
         binding.check_progress(root, 192)
     bundle, modes = package(root, project, old, graph, link, actions)
     require(snapshot(inputs) == inputs and recheck(trial) == baseline, 'Generation drift')

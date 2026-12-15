@@ -88,10 +88,14 @@ def verify_supervised(project,root,mapping):
 
 
 def inventory():
+    return inventory_of((TRIAL,prev.POOL/prev.ROOTS["audit"],prev.EXT))
+
+
+def inventory_of(folders):
     paths=[]
     device=prev.POOL.stat().st_dev
     total=0
-    for folder in (TRIAL,prev.POOL/prev.ROOTS['audit'],prev.EXT):
+    for folder in folders:
         prev.identity(folder,device,True)
         for path in [folder,*sorted(folder.rglob('*'))]:
             require(len(paths)<17000,'Inventory bound exceeded')
@@ -134,9 +138,13 @@ def release_spec(source,ir,lv):
                 cap=20*G,growth=G,peak=6*G,player=False)
 
 
-def authorize(task,head,*,player=False,off=False):
+def authorize(task,head,*,player=False,off=False,off_build=False):
     mark,spec,suites,stage=MARK,release_spec,SUITES,'LV08'
-    require(not (off and player),'Conflicting releases')
+    require(sum((off,player,off_build))<=1,'Conflicting releases')
+    if off_build:
+        import lv11
+        mark,spec,suites,stage=lv11.MARK,lv11.release_spec,lv11.SUITES,'LV11'
+        prev.git(prev.DEMO,'merge-base','--is-ancestor',lv11.DEMO,head)
     if off:
         import lv10
         mark,spec,suites,stage=lv10.MARK,lv10.release_spec,lv10.SUITES,'LV10'

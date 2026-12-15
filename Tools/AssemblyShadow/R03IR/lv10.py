@@ -53,7 +53,7 @@ class Guard(prev.Context):
         self.task,self.head,self.release_sha=task,head,native.RELEASE
         self.device=prev.POOL.stat().st_dev
         self.lease=prev.current_lease(task,self.device,self.release_sha)
-        native.authorize(task,head,off=True)
+        self.authorize()
         self.ids={}
         self.load_protected(head)
         self.predecessor_sha=native.PREFLIGHT
@@ -67,27 +67,11 @@ class Guard(prev.Context):
         self.seen=False
         self.samples=[]
 
+    def authorize(self):
+        native.authorize(self.task,self.head,off=True)
+
     def measure(self,present,full=False):
-        self.check_lease()
-        self.seen=native.latch(self.seen,present)
-        if present:
-            self.directory(ROOT)
-        else:
-            prev.absent(ROOT)
-        for folder in (self.logs,self.temp,native.MAIN,Path('/private/tmp')):
-            self.directory(folder)
-        self.check(('audit','trial'))
-        for name in self.rows:
-            self.directory(prev.POOL/name)
-        if full:
-            native.authorize(self.task,self.head,off=True)
-            require(on.snapshot(native.CONTROL,G)==on.CONTROL_SHA and native.inventory()==native.INVENTORY,
-                    'Generation or control changed')
-            for role,path in on.RUNS.items():
-                require(sha(file(path/'matrix.json'))==self.campaign['matrices'][role][0] and
-                        on.snapshot(path,512*M)==SEALS[role],'LV09 evidence changed')
-            live=prev.old.custody.audit(prev.old.custody.ROOT,*self.reports,counts=prev.old.COUNTS)
-            exact(live,self.expected,'Control changed')
+        self.history(ROOT,present,full)
         row=account(prev.space.sample('native-m',inventory=True),self.rows,present)
         free=row['freeBytes']
         if self.start is None:
@@ -97,6 +81,28 @@ class Guard(prev.Context):
         self.check_lease()
         self.samples.append(row)
         return row
+
+    def history(self,target,present,full):
+        self.check_lease()
+        self.seen=native.latch(self.seen,present)
+        if present:
+            self.directory(target)
+        else:
+            prev.absent(target)
+        for folder in (self.logs,self.temp,native.MAIN,Path('/private/tmp')):
+            self.directory(folder)
+        self.check(('audit','trial'))
+        for name in self.rows:
+            self.directory(prev.POOL/name)
+        if full:
+            self.authorize()
+            require(on.snapshot(native.CONTROL,G)==on.CONTROL_SHA and native.inventory()==native.INVENTORY,
+                    'Generation or control changed')
+            for role,path in on.RUNS.items():
+                require(sha(file(path/'matrix.json'))==self.campaign['matrices'][role][0] and
+                        on.snapshot(path,512*M)==SEALS[role],'LV09 evidence changed')
+            live=prev.old.custody.audit(prev.old.custody.ROOT,*self.reports,counts=prev.old.COUNTS)
+            exact(live,self.expected,'Control changed')
 
 
 class OffScope(prev.c.GenerationScope):
