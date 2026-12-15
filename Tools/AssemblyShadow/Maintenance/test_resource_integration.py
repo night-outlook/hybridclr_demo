@@ -10,11 +10,11 @@ from resource_capacity import Snapshot
 
 class NativeTests(unittest.TestCase):
     def test_budget(self):
-        rows={str(i):i for i in range(104)}
+        rows={str(i):i for i in range(105)}
         raw=sum(rows.values())
         pin=n.sha(n.json.dumps(rows,sort_keys=True,separators=(',',':')).encode())
         with patch.object(n,'RAW',raw),patch.object(n,'ROSTER',pin):
-            for entry,starting,floor in [(True,True,60),(False,True,59),(False,False,52)]:
+            for entry,starting,floor in [(True,True,61),(False,True,60),(False,False,51)]:
                 size=0 if entry else n.MIB
                 s=Snapshot('0'*64,1,rows if entry else {**rows,n.TASK:size},raw+size,
                            floor*n.GIB+n.LOGS-(0 if starting else size-n.LIMIT),n.LOGS)
@@ -25,7 +25,7 @@ class NativeTests(unittest.TestCase):
                 self.assertRaises(ValueError,n.capacity,s,not entry,starting)
 
     def test_limits(self):
-        self.assertEqual(n.live_floor(n.SIZE+8*n.MIB),59*n.GIB+n.LOGS)
+        self.assertEqual(n.live_floor(n.SIZE+8*n.MIB),60*n.GIB+n.LOGS)
         self.assertRaises(ValueError,n.live_floor,n.SIZE+8*n.MIB+1)
         self.assertLessEqual(n.RAW+n.signed.cold.HELD+n.LIMIT,38*n.GIB)
 
@@ -120,25 +120,25 @@ class NativeTests(unittest.TestCase):
         self.assertEqual(seen,[(n.IMAGE,False),(n.PRIOR_IMAGE,True)])
 
     def test_exact_launch_floor(self):
-        self.assertEqual(n.live_floor(0),59*n.GIB+n.LOGS)
+        self.assertEqual(n.live_floor(0),60*n.GIB+n.LOGS)
         self.assertGreater(n.live_floor(n.SIZE+8*n.MIB),50*n.GIB)
 
     def test_inflight(self):
-        initial=60*n.GIB+n.LOGS
+        initial=61*n.GIB+n.LOGS
         for used in (0,256*n.MIB,n.SIZE+8*n.MIB):
             floor=n.live_floor(used,initial)
-            self.assertEqual(floor,52*n.GIB+n.LOGS+n.LIMIT-used)
-            self.assertGreaterEqual(floor-(n.LIMIT-used)-n.LOGS,52*n.GIB)
-            self.assertEqual(n.live_floor(used,65*n.GIB),56*n.GIB)
+            self.assertEqual(floor,51*n.GIB+n.LOGS+n.LIMIT-used)
+            self.assertGreaterEqual(floor-(n.LIMIT-used)-n.LOGS,51*n.GIB)
+            self.assertEqual(n.live_floor(used,65*n.GIB),55*n.GIB)
         self.assertRaises(ValueError,n.live_floor,0,initial-1)
         self.assertRaises(ValueError,n.live_floor,n.SIZE+8*n.MIB+1,initial)
         self.assertRaises(ValueError,n.live_floor,-1,initial)
 
     def test_final_barrier_decline(self):
-        floor=59*n.GIB+n.LOGS
+        floor=60*n.GIB+n.LOGS
         used=111153152
         state=n.SimpleNamespace(gate=n.threading.RLock(),problem=None,job=None,layers=[],reserve=256*n.MIB,
-                                launched=False,initial=60*n.GIB+n.LOGS)
+                                launched=False,initial=61*n.GIB+n.LOGS)
         samples=iter([floor,floor,floor-64*n.MIB])
         def pressure(s):
             free=next(samples)
@@ -153,3 +153,14 @@ class NativeTests(unittest.TestCase):
             self.assertFalse(state.launched)
             self.assertEqual(n.live_floor(used),floor)
             self.assertLess(n.live_floor(used,state.initial),floor-64*n.MIB)
+
+    def test_collector_binding(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lib=Path(tmp).resolve()/'runtime'
+            lib.write_bytes(b'library')
+            with patch.object(n,'GC_LIB',lib),patch.object(n,'GC_PIN',n.digest(lib)):
+                options=n.collection_options()
+                self.assertEqual(options,dict(GC_FREE_SPACE_DIVISOR='12',GC_FORCE_UNMAP_ON_GCOLLECT='1',
+                                              GC_PRINT_STATS='1'))
+                lib.write_bytes(b'other')
+                self.assertRaises(ValueError,n.collection_options)

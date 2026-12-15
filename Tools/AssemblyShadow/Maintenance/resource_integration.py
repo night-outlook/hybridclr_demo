@@ -22,19 +22,19 @@ from resource_fixture_admission import (
     verify_owner, digest, read, parse, identity, sha, PINS, hdi, fixture, migration,
     relevant, processes, census, quiet, settle_handles, npm_manifest, npm_check, seed_delta)
 
-TASK = 'fdeb3902-50fd-4693-92b6-0096a6fd2581'
+TASK = '42f4014e-5495-4c7a-8eb4-41c6c5967a06'
 ROOT = VARIANT_POOL/TASK
 LOG = COORD/'maintenance'/('native-'+TASK)
 PRIOR_OUTER = Path('/private/tmp/piaa64399c3d')
 PRIOR_IMAGE = VARIANT_POOL/'aa64399c-3d8e-420d-86bd-f3fdc87f111e'/'overlay.sparseimage'
 PRIOR_LOG = COORD/'maintenance/native-aa64399c-3d8e-420d-86bd-f3fdc87f111e'/'receipt.jsonl'
-OUTER = Path('/private/tmp/pifdeb390250')
+OUTER = Path('/private/tmp/pi42f4014e54')
 IMAGE = ROOT/'overlay.sparseimage'
 SHADOW = OUTER/'generation.shadow'
-SIZE = 1280*MIB
-LIMIT = 1408*MIB
-RAW = 39041490944
-ROSTER = '3bb64b91d540d3f3332e567927492ddd945e5fd8fe2f73205e85bd7d3a72e098'
+SIZE = 1024*MIB
+LIMIT = 1152*MIB
+RAW = 39404302336
+ROSTER = '098c6f8cb84a2858b2d6de829b5cd1e0c6a5432dde84aa95bd0999bb47c42558'
 SOURCE = '535d3229b2057bbd91119d2e57fab8a0587e54ac'
 ORIGINAL = '86dc0da0c9f4765c8cd7e7261625dc223be70274587dc4c9d395d21a9de7b64e'
 JOURNAL = '37efafea0b967e630fabbbec1ed6cba85926f4e6b4b18e546c52a010d4c0e8e0'
@@ -44,7 +44,7 @@ def capacity(s, entry, starting=True):
     prior = s.rows.copy()
     require((TASK not in prior) == entry, 'root presence')
     used = prior.pop(TASK, 0)
-    require(len(prior) == 104 and sum(prior.values()) == RAW and
+    require(len(prior) == 105 and sum(prior.values()) == RAW and
             sha(json.dumps(prior, sort_keys=True, separators=(',', ':')).encode()) == ROSTER,
             'protected allocation drift')
     require(s.whole == RAW+used and 0 <= used <= LIMIT and s.logs <= LOGS, 'allocation drift')
@@ -52,10 +52,19 @@ def capacity(s, entry, starting=True):
     require(charged+LIMIT <= 38*GIB and
             charged+used+(256 if starting else 0)*MIB <= 38*GIB,
             'reserve')
-    floor = (60 if entry else 59)*GIB+LOGS if starting else 52*GIB+LOGS+LIMIT-used
+    floor = (61 if entry else 60)*GIB+LOGS if starting else 51*GIB+LOGS+LIMIT-used
     require(s.free >= floor, 'free space')
     return dict(used=used, free=s.free, charged=charged+used, reserved=charged+LIMIT, logs=s.logs,
-                ordinary=plan(s.free, 9*GIB, RAW, LIMIT)[1])
+                ordinary=plan(s.free, 10*GIB, RAW, LIMIT)[1])
+
+
+GC_LIB=UNITY.parents[1]/'Frameworks/MonoBleedingEdge/MonoEmbedRuntime/osx/libmonobdwgc-2.0.dylib'
+GC_PIN='bd3a8dc74603ed392056d6ca79a0c6699d38573580712f20bd1764cba5511038'
+
+
+def collection_options():
+    require(GC_LIB.resolve(strict=True)==GC_LIB and digest(GC_LIB)==GC_PIN,'collector drift')
+    return dict(GC_FREE_SPACE_DIVISOR='12',GC_FORCE_UNMAP_ON_GCOLLECT='1',GC_PRINT_STATS='1')
 
 
 def authorize():
@@ -63,6 +72,7 @@ def authorize():
             and os.environ.get('CODEX_THREAD_ID') == LV, 'wrong operator or Python mode')
     q = parse(COORD/'QUEUE'/(TASK+'.json'))
     workspace = parse(COORD/'WORKSPACE.json')
+    collection_options()
     require(inputs() == BUILTIN_PIN, 'built-in or compiler drift')
     require(q['taskId'] == TASK and q['recipientSession'] == LV and q['senderSession'] == PI
             and q['to'] == ROLE and q['workspace'] == workspace
@@ -71,8 +81,8 @@ def authorize():
     require(workspace['repositories']['hybridclr_demo']['path'] == str(DEMO)
             and workspace['repositories']['hybridclr_unity']['path'] == str(PACKAGE)
             and DEMO == VARIANT_POOL.parent/'assembly_shadow_h1r/hybridclr_demo', 'workspace')
-    require(q['nativeRelease'] == dict(task=TASK, operator=LV, capGiB=38, imageMiB=1280,
-            peakMiB=9216, growthMiB=1408, logsMiB=8, scope='bounded-production-integration',
+    require(q['nativeRelease'] == dict(task=TASK, operator=LV, capGiB=38, imageMiB=1024,
+            peakMiB=10240, growthMiB=1152, logsMiB=8, scope='gc-production-integration',
             source=workspace['repositories']['hybridclr_demo']['sha'], runner=digest(Path(__file__))),
             'release mismatch')
     review = COORD/'RESULTS'/(q['reviewId']+'.json')
@@ -285,12 +295,12 @@ def transaction(state,project,batch,events):
 def live_floor(allocated,initial=None):
     require(0 <= allocated <= SIZE+8*MIB, 'unbounded backing')
     if initial is None:
-        return 59*GIB+LOGS
-    require(initial>=60*GIB+LOGS,'missing admission')
+        return 60*GIB+LOGS
+    require(initial>=61*GIB+LOGS,'missing admission')
     # Once the sole Editor is running, the observed host decline includes
-    # transient VM use. Keep the entire unspent image, journal and 2 GiB
-    # for settlement above the 50 GiB floor, and limit all decline to 9 GiB.
-    return max(initial-9*GIB,52*GIB+LOGS+LIMIT-allocated)
+    # transient VM use. Keep the entire unspent image, journal and 1 GiB
+    # for settlement above the 50 GiB floor, and limit all decline to 10 GiB.
+    return max(initial-10*GIB,51*GIB+LOGS+LIMIT-allocated)
 
 
 def devices():
@@ -323,7 +333,9 @@ def pressure(state):
         require(charge()==state.backing,'backing changed')
         allocated = IMAGE.lstat().st_blocks*512
     floor=live_floor(allocated,state.initial if state.launched else None)
-    require(free>=floor,'host pressure')
+    if free<floor:
+        state.pressure_samples.append([time.time(),free,allocated,floor])
+        raise ValueError('host pressure')
     if state.launched and len(state.pressure_samples)<128 and (
             not state.pressure_samples or abs(free-state.pressure_samples[-1][1])>=256*MIB):
         state.pressure_samples.append([time.time(),free,allocated,floor])
@@ -368,7 +380,7 @@ def spawn(state,cmd,project,env,out):
         require(min(shutil.disk_usage(p).free for p in (OUTER,stage.OUTER,on.OUTER,ARTIFACTS))>=state.reserve and
                 min(shutil.disk_usage(p).free for p in (MOUNT,RUN,BUILDS))>=128*MIB and
                 IMAGE.lstat().st_blocks*512 <= LIMIT-state.reserve and
-                shutil.disk_usage(ROOT).free >= 59*GIB+LOGS, 'launch budget')
+                shutil.disk_usage(ROOT).free >= 60*GIB+LOGS, 'launch budget')
         barrier(state)
         require(not any(map(relevant,processes().values())),'new worker')
         verify_owner(state.job)
@@ -396,7 +408,8 @@ def launch(project, state, log, batch, phase):
                UPM_CACHE_ROOT=str(MOUNT/'upm'), UPM_NPM_CACHE_PATH=str(MOUNT/'upm/npm'),
                UPM_CACHE_PATH=str(MOUNT/'upm/packages'), LC_ALL='C', USER=os.environ['USER'])
     env['CFFIXED_USER_HOME']=str(home)
-    log('command', argv=cmd, env=env)
+    env.update(collection_options())
+    log('command', argv=cmd, env=env,collector=GC_PIN)
     start = time.monotonic()
     with guarded_write(state,(MOUNT/(phase+'.console.log')).open,'xb') as out:
         p = spawn(state,cmd,project,env,out)
@@ -405,7 +418,7 @@ def launch(project, state, log, batch, phase):
             barrier(state)
             census(state)
             barrier(state)
-            require(time.monotonic()-start < 3600, 'Editor timeout')
+            require(time.monotonic()-start < 5400, 'Editor timeout')
             time.sleep(.5)
     quiet(state,log)
     log('returned',status=p.returncode,elapsed=time.monotonic()-start)
@@ -413,14 +426,14 @@ def launch(project, state, log, batch, phase):
 
 
 def sample(state, entry, starting):
-    s = measure(VARIANT_POOL,state.binding,LOG,bounded=True)
+    s = measure(VARIANT_POOL,state.binding,LOG,gc_integration=True)
     state.log('inventory', entry=entry, starting=starting, **vars(s))
     require(s.device == state.anchor[0], 'device changed')
     state.log('capacity',**capacity(s,entry,starting))
     if entry and starting:
         state.initial=s.free
     elif state.launched:
-        require(s.free>=state.initial-9*GIB,'peak exceeded')
+        require(s.free>=state.initial-10*GIB,'peak exceeded')
     verify_owner(state.job)
     require(authorize() == state.binding, 'release drift')
 
@@ -596,7 +609,7 @@ def execute(state):
     monitor.start()
     state.monitor = monitor
     log('creation-start', free=state.low)
-    setup_hdi(state,'create','-size','1280m','-layout','GPTSPUD','-fs','HFS+','-volname','R03Ifdeb',
+    setup_hdi(state,'create','-size','1024m','-layout','GPTSPUD','-fs','HFS+','-volname','R03I42f4',
         '-type','SPARSE',str(IMAGE))
     state.backing=charge()
     with state.gate:
@@ -699,7 +712,7 @@ def main():
         try:
             stream.write(b' '* (2*MIB))
             stream.seek(0)
-            log('spent',task=TASK,assignment=binding,executionScope='bounded-production-integration')
+            log('spent',task=TASK,assignment=binding,executionScope='gc-production-integration')
             LOCK.mkdir()
             owner = dict(role=ROLE, sessionIdentifier=LV, task=TASK, pid=os.getpid(), time=time.time())
             with OWNER.open('x') as f:
