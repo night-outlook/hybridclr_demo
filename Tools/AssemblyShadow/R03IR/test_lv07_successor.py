@@ -71,6 +71,21 @@ class Successor(TestCase):
         with self.assertRaises(ValueError):
             s.predecessor(b'{}','0'*64,'release','workspace',{}, {'task':'a'})
 
+    def test_redigested_totals(self):
+        row = s.reconcile(sample(),PRIOR,())
+        valid = s.preflight('release','workspace',{},row,deepcopy(row),{'task':'a'})
+        for names in [('capacityBefore',),('capacityAfter',),('capacityBefore','capacityAfter')]:
+            bad = deepcopy(valid)
+            for name in names:
+                for field in ('measuredRetainedBytes','retainedBytes'):
+                    bad[name][field] += 4096
+            if 'capacityBefore' in names:
+                plan = s.c.project(dict(bad['capacityBefore'],freeBytes=FREE-9*M))
+                bad['projection'] = dict(plan,scope=s.SCOPE,externalReserve=M,supervisorReserve=8*M)
+            data = json.dumps(bad).encode()
+            with self.subTest(names=names), self.assertRaisesRegex(ValueError,'Wrong preflight sample'):
+                s.predecessor(data,sha256(data).hexdigest(),'release','workspace',{}, {'task':'a'})
+
     def test_file_identity(self):
         item = self.pool/'receipt'
         item.write_bytes(b'abc')

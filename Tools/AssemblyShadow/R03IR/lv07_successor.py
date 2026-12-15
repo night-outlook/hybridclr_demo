@@ -192,7 +192,7 @@ def reconcile(sample, prior, present):
 
 
 def projection(row):
-    exact(row,summary(row['measuredRetainedBytes'],row['freeBytes'],{}),'Wrong preflight sample')
+    exact(row,summary(BASELINE,row['freeBytes'],{}),'Wrong preflight sample')
     # Reserve the external allowance separately, even before it exists.
     plan = c.project(dict(row,freeBytes=row['freeBytes']-9*c.M))
     require(plan['fits'] and row['retainedBytes'] <= 16*c.G, 'Sequential admission failed')
