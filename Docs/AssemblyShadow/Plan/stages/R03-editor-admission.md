@@ -253,3 +253,20 @@ PI tested read-only shadow replay on disposable images (overlay-dfcbd52a-c6d4-43
 New e1a959d0-7b78-41af-8b29-7bd7211b25c5 puts only HybridCLRData/AssemblyShadow/Baselines on the nested volume. PI checked this path and parent are absent in the original. ShadowArtifactWriter creates a staging sibling of its destination, copies evidence, and moves the sibling on that same filesystem. Keep the original untouched. The near-limit project free space is a remaining risk. The three launch reserves, image sizes, sampled stops, preservation and generation-only restrictions remain. Report separate sampled minima. Tests passed 41 per mode.
 
 Locked free 71,326,916,608. Raw 35,805,470,720 plus eight holds equals 35,884,818,432. Maximum charge 40,314,003,456. Ordinary admission rejected. The fresh 15 GiB host peak includes 4,224 MiB pool growth and over 10 GiB allowance beyond the bounded outputs. The previous two observed backing allocations were under 2.1 GiB each. No assertion of true transient peak. Entry requires 66 GiB plus 8 MiB journal, launch 65 GiB plus journal. Count only actual backing during execution. Require separate IR and LV checks and sole PI release.
+
+### Native ON generation verified
+
+IR 2fa3df5e and LV b3c9049d cleared the generation-only driver at b01fd435e. LV e1a959d0-7b78-41af-8b29-7bd7211b25c5 completed the single Editor build in about 162 s. Journal d7e57fbf5300d0ee20d57781629e460fe76eebb3f16566e746892dbf39a9385e. Detached outer b8eaf53c0bc08d6ce2ea7bb45b52e35f766d9c28237538d1c5caf2cc39e0dd91. PI mounted all three volumes read-only and checked both nested backing files, original digest before and after, bundle journal, baseline and M07 Player verification. Build GUID 098efbf6a1aa4a13bda697fb7f981762. All detached again.
+
+| Set | SHA-256 |
+| --- | --- |
+| Application (27 entries) | c98d5bd1e670077de6bfbe10024c21a4ffd1d86eccb0b8da4067e4e918fcbc0a |
+| Bee (1,578 entries) | 8f520a2c5d1892f347a68bbd0cfeb4a39b526888bd08cede0468872730d5a92f |
+| GameAssembly | 8a5859e19f461ccdd41231c3d134f904daf29c15f9e9b4449b8d9180c62d904c |
+| Playeraa14284c.dag.json | 8b094574d69de6c9df8f1a6edfcc2864990db27dcf9e0c97620427eb597c73b3 |
+
+Strict deep codesign verification exited 1. GameAssembly, UnityPlayer and Burst validated. Comparing the files2 hash2 entries in CodeResources against Contents identified Resources/Data/ScriptingAssemblies.json as the sole mismatch. This is consistent with HybridCLR PatchScriptingAssemblyList postprocessing. Preserve the original and verify any separately authorized derived package independently. No Player launch.
+
+The graph declares 1,051 nodes, 425 object actions, two PCH actions and one link with baselib and no -map. The 2,818-line tundra log ends at signing node 1049. These records do not establish pre-action header identity, selected archive members or signing intermediates. Neither High finding closes. Preserve the ON inputs before OFF. Pinned PlayerOff uses the frozen resource baseline and has no dependency on the ON output in run_completion.py.
+
+PI measured 95 roots at 37,989,666,816 plus eight holds for 38,069,014,528 charged. Host free 69,145,075,712. The 38 GiB generation release is spent. Ordinary admission remains blocked.
