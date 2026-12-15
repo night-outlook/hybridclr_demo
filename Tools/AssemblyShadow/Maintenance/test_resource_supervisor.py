@@ -175,3 +175,95 @@ class SupervisorTests(unittest.TestCase):
             self.assertRaisesRegex(ValueError, 'phase budget', sup.supervise, job, self.streams)
         self.assertFalse(self.logs.exists())
         self.assertFalse(self.root.exists())
+
+    def test_failure_records_device_and_full_charge(self):
+        from dataclasses import replace
+        measure = sup.measure
+
+        def drift(pool, binding, logs=None):
+            observed = measure(pool, binding, logs)
+            if logs is None:
+                return observed
+            return replace(observed, device=observed.device+1)
+
+        with patch.object(sup, 'measure', drift):
+            self.assertRaisesRegex(ValueError, 'volume drift', self.run_capture)
+        settlement = self.receipt()['settlement']
+        self.assertFalse(settlement['verified'])
+        self.assertEqual(settlement['device'], self.job.device+1)
+        self.assertEqual(settlement['heldBytes'], 59080704)
+        self.assertEqual(settlement['chargedBytes'], settlement['whole']+59080704)
+
+    def test_failure_records_changed_roster(self):
+        def drift():
+            (self.pool/str(UUID(int=1))/'extra').write_bytes(b'x'*8192)
+            yield b'first'
+
+        self.streams['provision'] = drift()
+        self.assertRaisesRegex(ValueError, 'protected allocation changed', self.run_capture)
+        settlement = self.receipt()['settlement']
+        self.assertFalse(settlement['verified'])
+        self.assertFalse(settlement['priorUnchanged'])
+        self.assertNotEqual(settlement['roster'], rc.ROSTER)
+
+    def test_survey_failure_preserves_error(self):
+        measure = sup.measure
+
+        def interrupted():
+            yield b'first'
+            raise KeyboardInterrupt
+
+        def survey(*args):
+            if (self.root/'provision').exists() and (self.root/'provision').stat().st_size:
+                raise OSError('unavailable')
+            return measure(*args)
+
+        self.streams['provision'] = interrupted()
+        with patch.object(sup, 'measure', survey):
+            self.assertRaises(KeyboardInterrupt, self.run_capture)
+        receipt = self.receipt()
+        self.assertEqual(receipt['failure'], 'KeyboardInterrupt')
+        self.assertFalse(receipt['settlement']['verified'])
+
+    def test_failed_sync_order_and_original_error(self):
+        events = []
+        sync, slot = os.fsync, sup.slot
+
+        def failing_sync(fd):
+            path = self.root/'provision'
+            if path.exists() and os.path.samestat(os.fstat(fd), path.stat()):
+                events.append('partial')
+                raise OSError(5, 'partial sync error')
+            if self.root.exists() and os.path.samestat(os.fstat(fd), self.root.stat()):
+                events.append('directory')
+                raise OSError(5, 'directory sync error')
+            sync(fd)
+
+        def logged(fd, number, value):
+            if value.get('status') == 'failed':
+                events.append('journal')
+            slot(fd, number, value)
+
+        self.streams['provision'] = [b'first', b'x'*8199]
+        with patch.object(os, 'fsync', failing_sync), patch.object(sup, 'slot', logged):
+            self.assertRaisesRegex(ValueError, 'capture limit', self.run_capture)
+        self.assertEqual(events, ['partial', 'directory', 'journal'])
+        partial = self.receipt()['partial']
+        self.assertTrue(partial['syncUnverified'])
+        self.assertEqual(partial['actualBytes'], 5)
+        self.assertEqual(partial['fileSync']['errno'], 5)
+        self.assertEqual(partial['directorySync']['errno'], 5)
+
+    def test_terminal_interruption_leaves_spent_marker(self):
+        slot = sup.slot
+
+        def interrupt(fd, number, value):
+            if value.get('status') == 'captured':
+                raise KeyboardInterrupt
+            slot(fd, number, value)
+
+        with patch.object(sup, 'slot', interrupt):
+            self.assertRaises(KeyboardInterrupt, self.run_capture)
+        self.assertEqual(self.receipt()['status'], 'failed')
+        self.assertEqual(self.receipt()['failure'], 'KeyboardInterrupt')
+        self.assertRaises(ValueError, self.run_capture)

@@ -192,7 +192,19 @@ def verify_files(fd, job, saved):
                     file_identity(f.fileno(), fd, phase) == saved[phase], 'changed capture')
 
 
-def capture(fd, phase, source, expected, barrier):
+def account(snapshot, job, prior):
+    current = snapshot.rows.copy()
+    retained = current.pop(job.task, None)
+    roster = hashlib.sha256(json.dumps(current, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    verified = (snapshot.device == job.device and current == prior.rows and
+                roster == rc.ROSTER and snapshot.whole == sum(snapshot.rows.values()))
+    return dict(verified=verified, roster=roster, device=snapshot.device, whole=snapshot.whole, free=snapshot.free,
+                logs=snapshot.logs, retained=retained, heldBytes=sum(rc.HOLDS),
+                chargedBytes=snapshot.whole + sum(rc.HOLDS),
+                priorUnchanged=current == prior.rows, sameDevice=snapshot.device == job.device)
+
+
+def capture(fd, phase, source, expected, barrier, partial):
     length, expected_hash = expected
     checksum = hashlib.sha256()
     written = 0
@@ -212,9 +224,24 @@ def capture(fd, phase, source, expected, barrier):
                 and checksum.hexdigest() == expected_hash,
                 'incomplete or changed capture')
         saved = file_identity(output, fd, phase)
+        os.fsync(fd)
+    except BaseException:
+        # Keep the triggering error even if synchronizing the partial also fails.
+        partial.update(phase=phase, confirmedBytes=written, prefixSha256=checksum.hexdigest())
+        for key, descriptor in [('fileSync', output), ('directorySync', fd)]:
+            try:
+                os.fsync(descriptor)
+                partial[key] = 'synced'
+            except OSError as error:
+                partial[key] = dict(errno=error.errno)
+                partial['syncUnverified'] = True
+        try:
+            partial['actualBytes'] = file_identity(output, fd, phase)[2]
+        except (OSError, ValueError):
+            partial['identityUnverified'] = True
+        raise
     finally:
         os.close(output)
-    os.fsync(fd)
     return saved
 
 
@@ -249,8 +276,10 @@ def supervise(job, streams):
         phase = 'claim'
         completed = []
         saved = {}
+        partial = {}
         try:
-            base = dict(task=job.task, binding=binding, executionAuthorized=False,
+            base = dict(task=job.task, binding=binding, device=job.device, freeBefore=first.free,
+                        executionAuthorized=False,
                         cleanupCreditBytes=0)
             slot(journal, 0, dict(base, status='incomplete'))
             slot(journal, 1, {})
@@ -269,24 +298,32 @@ def supervise(job, streams):
                         begin(index, sample())
                     check.observe(sample())
                     saved[phase] = capture(out_fd, phase, streams[phase], job.streams[index],
-                                           lambda: check.observe(sample()))
+                                           lambda: check.observe(sample()), partial)
                     check.observe(sample(), settled=True)
                     completed.append(phase)
                 verify_files(out_fd, job, saved)
-                result = check.finish(sample())
-                receipt = dict(base, **result, status='captured', completed=completed)
+                final = sample()
+                result = check.finish(final)
+                receipt = dict(base, **result, status='captured', completed=completed,
+                               settlement=account(final, job, first))
                 slot(journal, 1, receipt)
                 return receipt
         except BaseException as error:
             check.abort()
             try:
                 measured = measure(pool, binding, logs)
-                settlement = dict(whole=measured.whole, free=measured.free, logs=measured.logs,
-                                  retained=measured.rows.get(job.task))
+                settlement = account(measured, job, first)
             except Exception as survey_error:
-                settlement = dict(unverified=type(survey_error).__name__[:128])
-            slot(journal, 1, dict(base, status='failed', phase=phase, settlement=settlement,
-                                  completed=completed, failure=type(error).__name__[:128]))
+                settlement = dict(verified=False, unverified=type(survey_error).__name__[:128])
+            failure = dict(base, status='failed', phase=phase, settlement=settlement,
+                           completed=completed, failure=type(error).__name__[:128],
+                           errno=getattr(error, 'errno', None), partial=partial)
+            if type(error) is ValueError:
+                failure['reason'] = str(error)[:256]
+            try:
+                slot(journal, 1, failure)
+            except OSError as journal_error:
+                raise error from journal_error
             raise
         finally:
             os.close(journal)
