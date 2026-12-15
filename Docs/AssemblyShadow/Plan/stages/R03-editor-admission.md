@@ -505,3 +505,17 @@ IR ce82140f matched the seventeen observations at record scope and blocked the u
 IR 591ad5ab and LV 1c9e06ad cleared the formatted-space revision at 26b35fcc4. Task 1b84f560 measured 524,238,848 free bytes and stopped before any launch. The shared collector accepted 106 or 107 directories and rejected the 108th after creation, also during settlement. Keep the failure, journal afee5d1c883a3257f81499a809da705027771e7664144129c146b5661380bcaa and detached image b7c1eae0ef9c32744c93001e6291b729bb900c3af7f657c64d19bf935e410b64. PI independently matched all previous rows, whole-pool allocation, task-only 20,975,616 bytes, device identities, source custody, absent driver and mounts. LV 6c1ad40d archived only the verified owner.
 
 Fresh bf4de3ca proposal keeps all eleven cases, requires 108 protected roots and one additional owned root during execution. PI tested the shared collector through sample with real temporary directories for entry, launch and settlement and rejected an extra root in both Python modes. Prior raw 40,046,043,136 bytes, charged 40,158,117,888 and reserved 40,762,097,664. No change to the 38 GiB scope or launch floors. Independent review and separate release required.
+
+## Signed runtime observations verified
+
+IR 5b5301f4 cleared the corrected collector and LV 9673cdb8 passed 100 tests per mode at 0ef1c2b98. LV bf4de3ca closed all eleven remaining observations, with no settlement issues. The journal digest is c4f481611fc7dd72ed42c9d0c193ccbd38ce6a538d5d29e3b73bb4cdda5dc242. The image digest is 07a160d9493c761a88987a5a6991b468e70b48a52021a4ee1062df542b1a3247. The eleven-case summary digest is 9732e739a1e88002e45512017aebd0b965f6445cd2317600b7a0353d59695e39. Host minimum 66,416,050,176 bytes. Retain 109 roots at 40,123,641,856 raw bytes and eleven holds at 112,074,752 bytes. The scoped release is spent.
+
+PI replayed the signed descriptors and integration against all 10,023 retained paths, checked both strict signatures and every complete tail command, process birth, positive executable mappings for all three images, command streams and output hashes. The first 17 verified rows from b9afc72a plus these eleven exactly match the ordered 28-row schedule with distinct PIDs. No credit to the incomplete command or the prelaunch stop. PI result 12a88aa912ceac078385d4a0f968bdfc1e3b3cd50ac21ddb2ee62dec4001861a. The signed copies bind the derived native outputs. Historical originals remain separate.
+
+| Evidence | Result |
+|---|---|
+| M07 | Fourteen original contracts, including P04, P05 and OFF. |
+| Early startup | Control P03, Control P01, OrdinaryFirst and OrdinaryAfterReserve succeeded. Oversize returned 23 at reserve and Mismatch returned 24 at stage of AssemblyA.Contracts. Type, Object, Cctor and NativeScript returned 15 at validate. All six exited 1 without business handoff. |
+| R00 and M06 | ON baseline, ON P01, ON P03 and OFF baseline passed repetition zero. Two observations each of statics, delegates and exceptions per mode, 24 in total. Only P01 and P03 committed. No timing conclusion. |
+
+Independent record reconciliation pending. IR 60dc3bc1 identified ten Release cases, four separate producer controls, three Debug and five frozen reference cases. LV12R covers only the LV11 OFF profile. Require ordinary OFF and terminal canary separately. Review eight terminal rows including managed calls after failure 15 and a safe matched initializer 0/19 design. Historical compiler inputs, diagnostic scope, full RC1–6 review and both High findings remain open. H2 has not started.
