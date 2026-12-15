@@ -10,13 +10,13 @@ from unittest.mock import patch
 import lv07_successor as s
 
 M, G = s.c.M, s.c.G
-MEASURED = 16993492992
-FREE = 74*G+17*M
-PRIOR = {str(n):n*M for n in range(75)}
+MEASURED = 16993841152
+FREE = 74*G+25*M
+PRIOR = {str(n):n*M for n in range(77)}
 
 
 def sample(**added):
-    return dict(retainedBytes=MEASURED,freeBytes=FREE,cleanupCreditBytes=0,capBytes=16*G,
+    return dict(retainedBytes=MEASURED+sum(added.values()),freeBytes=FREE,cleanupCreditBytes=0,capBytes=16*G,
                 rootAllocatedBytes={**PRIOR, **{s.ROOTS[k]:v for k,v in added.items()}})
 
 
@@ -29,9 +29,9 @@ class Successor(TestCase):
 
     def test_fixed_baseline(self):
         row = s.reconcile(sample(),PRIOR,())
-        self.assertEqual(row['retainedBytes'],16994390016)
-        self.assertEqual(row['protectedRoots'],75)
-        self.assertEqual(s.projection(row)['generationPlans'][-1]['retainedAfterBytes'],23453618176)
+        self.assertEqual(row['retainedBytes'],16994738176)
+        self.assertEqual(row['protectedRoots'],77)
+        self.assertEqual(s.projection(row)['generationPlans'][-1]['retainedAfterBytes'],23453966336)
         self.assertTrue(set(s.ROOTS.values()).isdisjoint(s.c.ROOTS.values()))
         with self.assertRaises(ValueError):
             s.projection(dict(row,freeBytes=FREE-1))
@@ -285,3 +285,42 @@ class Successor(TestCase):
             workspace.write_text(json.dumps(dict(repositories=records)))
             with self.assertRaises(ValueError):
                 verify(dict(pins,hybridclr='f'*40))
+
+    def test_partial_inventory(self):
+        roots = {name:self.pool/key for name,key in s.SPENT.items()}
+        roots['external']=self.pool/('LV07-R03-preflight-'+s.SPENT['audit'])
+        for path in roots.values():
+            path.mkdir()
+            (path/'preflight.json').write_bytes(b'abc')
+        for i in range(26):
+            (roots['trial']/str(i)).mkdir()
+        for i in range(44):
+            (roots['trial']/('file'+str(i))).write_bytes(b'test')
+        entries=[]
+        for key,root in roots.items():
+            for path in (root,*root.iterdir()):
+                names=dict(dev='device',ino='inode',ctime_ns='ctimeNs',mtime_ns='mtimeNs')
+                meta={names.get(k,k):v for k,v in s.metadata(path.lstat()).items()}
+                row=dict(path=str(path),before=meta,after=meta,root=key)
+                if path.is_dir():
+                    row.update(type='directory',children=sorted(p.name for p in path.iterdir()))
+                else:
+                    row.update(type='regular',sha256=sha256(path.read_bytes()).hexdigest())
+                entries.append(row)
+        data=json.dumps(dict(entries=entries,rawSample=sample())).encode()
+        manifest=self.pool/'snapshot'
+        manifest.write_bytes(data)
+        receipt=self.pool/'receipt'
+        receipt.write_bytes(b'receipt')
+        with patch.object(s,'RETURN_RECEIPT',receipt), patch.object(s,'RECEIPT_SHA',sha256(b'receipt').hexdigest()), \
+             patch.object(s,'PARTIAL',manifest), patch.object(s,'PARTIAL_SHA',sha256(data).hexdigest()), \
+             patch.object(s,'COORD',self.pool), patch.object(s,'POOL',self.pool):
+            s.partial_inventory(self.device,PRIOR)
+            with self.assertRaises(ValueError):
+                s.partial_inventory(self.device,dict(PRIOR,extra=1))
+            (roots['trial']/'file0').write_bytes(b'oops')
+            with self.assertRaises(ValueError):
+                s.partial_inventory(self.device,PRIOR)
+            manifest.write_bytes(data+b' ')
+            with self.assertRaises(ValueError):
+                s.partial_inventory(self.device,PRIOR)

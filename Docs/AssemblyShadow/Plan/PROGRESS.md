@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[LV07-R03 stopped before installation](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/COPY_CHECK/RETURN.md)** · Unity reported no valid Editor license. Preflight and copy verification passed. The later locked inventory confirmed both copies and all 77 pool roots. Preserve the partial trial. Both releases are spent.
+**[License recovered](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/SOURCE_REVIEW.md)** · Unity 2022.3.62f2 passed an isolated batch startup. PI checked the 77-root baseline. The previous releases are spent. Fresh ON generation awaits review.
 
 **14 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · Confirm Editor licensing, then review a fresh ON generation against the 77-root inventory. This build supplies current native inputs for the later supervised build and Player checks.
+**Next** · Review a fresh ON generation against the 77-root inventory. This build supplies current native inputs for the later supervised build and Player checks.
 
 ## What blocks H2
 

@@ -21,10 +21,17 @@ INVENTORY_SHA = 'dc0f9214d9b2ca077bae3be989baa5be3d160e7c0744525ca7f67316120f94b
 POOL = old.custody.ROOT.parent
 COORD = POOL.parent/'.assembly-shadow-coordination'
 INVENTORY = COORD/'RESULTS/f56cdeb8-7961-4dea-bdd4-fc86ed57c35a.inventory.json'
-ROOTS = dict(audit='27171b7e-8ca9-5946-809b-fa957eeab763', trial='a87a6d55-c70f-50ee-a133-e9e149e4c043')
+SPENT = dict(audit='27171b7e-8ca9-5946-809b-fa957eeab763', trial='a87a6d55-c70f-50ee-a133-e9e149e4c043')
+PARTIAL = COORD/'RESULTS/c5305285-cfab-4271-845f-0fb8ca09ee40.logs/inventory.json'
+RETURN_RECEIPT = PARTIAL.parent.with_suffix('.json')
+RECEIPT_SHA = '4e6a7e6ad054ee099808f7c10e04b5e8e7d5bb405007cf74a750d698a91e2cfb'
+PARTIAL_SHA = '2fb33368085cea91ae4ac7b8d0a7a21680b9d064262b20521ba8ed6ab8e836bf'
+SPENT_SIZES = {SPENT['audit']:8192, SPENT['trial']:339968}
+BASELINE = old.MEASURED_TOTAL + 196608 + sum(SPENT_SIZES.values())
+ROOTS = dict(audit='faa90efe-780d-432f-a8e0-be77c4193bf4',trial='fd999a6d-8dda-495f-91c2-5db853bff807')
 EXT = COORD/('LV07-R03-preflight-' + ROOTS['audit'])
-SCOPE = 'R03-M07-FRESH-ON-LV07-R03'
-FOLDER = old.FOLDER+'LV07-R03/COPY_CHECK/'
+SCOPE = 'R03-M07-FRESH-ON-LV07-R03-RECOVERY'
+FOLDER = old.FOLDER+'LV07-R03/RECOVERY/'
 SOURCES = {'Tools/AssemblyShadow/R03IR/'+name+'.py' for name in
            ('fresh_on_capacity','release_trial','lv07_successor','run_lv07_successor','test_lv07_successor')}
 PASS = 'PassLV07SuccessorSourceOnly'
@@ -37,8 +44,9 @@ def exact(actual, expected, label):
 def binding():
     return dict(scope=SCOPE, base=BASE, spentReturn=RETURN, resultSha256=RESULT_SHA,
                 finalInventorySha256=FINAL_SHA, custodySha256=INVENTORY_SHA,
+                partialInventorySha256=PARTIAL_SHA, receiptSha256=RECEIPT_SHA, spentSizes=SPENT_SIZES,
                 reconciliation=old.disposition(), roots=ROOTS, external=str(EXT),
-                protectedRoots=75, siblings=c.PINS, role=c.ROLE, capBytes=23*c.G,
+                protectedRoots=77, siblings=c.PINS, role=c.ROLE, capBytes=23*c.G,
                 externalLimit=c.M, cleanupCreditBytes=0)
 
 
@@ -113,6 +121,10 @@ def occupied(inv, device):
         if row['root'] in inv['roots']:
             (dirs if row['type']=='directory' else files).append(row)
     require(len(dirs) == 3 and len(files) == 154, 'Incomplete protected inventory')
+    check_entries(dirs,files,device)
+
+
+def check_entries(dirs,files,device):
     def roster():
         for row in dirs:
             path = Path(row['path'])
@@ -126,10 +138,38 @@ def occupied(inv, device):
     roster()
 
 
+def partial_inventory(device,prior):
+    receipt = checked_bytes(RETURN_RECEIPT,device,c.M)
+    require(sha256(receipt).hexdigest()==RECEIPT_SHA,'Changed inventory receipt')
+    data = checked_bytes(PARTIAL,device,c.M)
+    require(sha256(data).hexdigest()==PARTIAL_SHA,'Changed license-stop inventory')
+    inv = c.loads(data)
+    exact(inv['rawSample']['rootAllocatedBytes'],prior,'Wrong license-stop root roster')
+    require(inv['rawSample']['retainedBytes']==BASELINE,'Wrong license-stop allocation')
+    roots = {name:POOL/uid for name,uid in SPENT.items()}
+    roots['external'] = COORD/('LV07-R03-preflight-'+SPENT['audit'])
+    names = dict(device='dev',inode='ino',ctimeNs='ctime_ns',mtimeNs='mtime_ns')
+    dirs,files = [],[]
+    paths = set()
+    for row in inv['entries']:
+        path = Path(row['path'])
+        require(path.is_relative_to(roots[row['root']]) and path not in paths and
+                row['before']==row['after'],'Wrong retained entry')
+        paths.add(path)
+        meta = {names.get(k,k):v for k,v in row['after'].items()}
+        require(row['type'] in ('directory','regular'),'Unexpected retained type')
+        (dirs if row['type']=='directory' else files).append(dict(row,after=meta))
+    expected = set(roots.values()) | {Path(r['path'])/name for r in dirs for name in r['children']}
+    require(paths==expected and len(dirs)==29 and len(files)==47,'Incomplete license-stop inventory')
+    require(len({(r['after']['dev'],r['after']['ino']) for r in dirs+files})==76,
+            'Duplicate license-stop identity')
+    check_entries(dirs,files,device)
+
+
 def summary(measured, free, sizes):
-    require(type(measured) is int and old.MEASURED_TOTAL+196608 <= measured <= c.CAP-old.CHARGE
+    require(type(measured) is int and BASELINE <= measured <= c.CAP-old.CHARGE
             and type(free) is int and free >= 0, 'Wrong whole-pool accounting')
-    return dict(scope=SCOPE, protectedRoots=75, capBytes=c.CAP, newRootBytes=sizes,
+    return dict(scope=SCOPE, protectedRoots=77, capBytes=c.CAP, newRootBytes=sizes,
                 measuredRetainedBytes=measured, retainedBytes=measured+old.CHARGE, freeBytes=free,
                 custodySha256=INVENTORY_SHA, controlSha256=old.PINS['custody.json'],
                 chargeAdjustmentBytes=old.CHARGE, cleanupCreditBytes=0, executionAuthorized=False)
@@ -139,22 +179,24 @@ def reconcile(sample, prior, present):
     require(present in ((), ('audit',), ('audit','trial')), 'Invalid phase')
     rows = sample['rootAllocatedBytes']
     added = {ROOTS[k]:rows[ROOTS[k]] for k in present}
-    require(len(prior)==75 and not prior.keys() & set(ROOTS.values()) and
+    require(len(prior)==77 and not prior.keys() & set(ROOTS.values()) and
             sample['capBytes']==16*c.G and type(sample['cleanupCreditBytes']) is int and
             sample['cleanupCreditBytes']==0, 'Wrong ordinary scope')
     exact(rows, dict(prior,**added), 'Protected allocation or roster changed')
     for key in present:
         size = added[ROOTS[key]]
         require(type(size) is int and 0 <= size <= (16 if key=='audit' else 6144)*c.M, 'New root budget')
+    if 'trial' not in present:
+        require(sample['retainedBytes']==BASELINE+sum(added.values()),'Changed pre-build total')
     return summary(sample['retainedBytes'], sample['freeBytes'], added)
 
 
 def projection(row):
     exact(row,summary(row['measuredRetainedBytes'],row['freeBytes'],{}),'Wrong preflight sample')
     # Reserve the external allowance separately, even before it exists.
-    plan = c.project(dict(row,freeBytes=row['freeBytes']-c.M))
+    plan = c.project(dict(row,freeBytes=row['freeBytes']-9*c.M))
     require(plan['fits'] and row['retainedBytes'] <= 16*c.G, 'Sequential admission failed')
-    return dict(plan,scope=SCOPE,externalReserve=c.M)
+    return dict(plan,scope=SCOPE,externalReserve=c.M,supervisorReserve=8*c.M)
 
 
 def preflight(release_sha, workspace_sha, repos, before, after, lease):
@@ -243,6 +285,8 @@ class Context:
               'Wrong R02 inventory')
         require(historical['trialCreated'] is False and historical['status']=='ReturnRequired' and
                 final['retainedBytes']==old.MEASURED_TOTAL+196608, 'Wrong spent return')
+        require(not self.prior.keys() & SPENT_SIZES.keys(),'Duplicate protected roots')
+        self.prior.update(SPENT_SIZES)
         self.predecessor_sha = None
 
     def directory(self, path):
@@ -275,6 +319,7 @@ class Context:
         raw = checked_bytes(INVENTORY,self.device,c.M)
         require(sha256(raw).hexdigest()==INVENTORY_SHA,'Local inventory changed')
         occupied(c.loads(raw),self.device)
+        partial_inventory(self.device,self.prior)
 
     def sample(self,present):
         self.check(present)
