@@ -1,0 +1,36 @@
+from unittest import TestCase
+import lv09 as a
+from batch_contract import ContractError
+
+
+class LV09(TestCase):
+    def test_cases(self):
+        self.assertEqual([len(a.player.cases(r)) for r in a.RUNS],[40,2])
+        for role in a.RUNS:
+            with self.assertRaises(ContractError):
+                a.check(role,object(),a.native.CONTROL,a.PACKAGE,a.RUNS[role])
+
+    def test_growth(self):
+        prior={str(i):i for i in range(80)}
+        def check(added,role):
+            rows={**prior,a.RUNS[role].name:added}
+            sample=dict(rootAllocatedBytes=rows,retainedBytes=a.BASE+added,freeBytes=74*a.G,
+                        capBytes=16*a.G,cleanupCreditBytes=0)
+            a.account(sample,prior,[role],role)
+        check(496*a.M,a.player.GENERIC)
+        for size,role in [(496*a.M+1,a.player.GENERIC),(1,a.player.LOADS)]:
+            with self.assertRaises(ContractError):
+                check(size,role)
+
+    def test_cross_role_duplicates(self):
+        rows=[dict(pid=i,runId=str(i),birth=[i,0],rawSha256=str(i),exitSha256=str(i)) for i in range(1,43)]
+        a.distinct(rows,42)
+        for key,value in rows[0].items():
+            with self.assertRaises(ContractError):
+                a.distinct(rows[:-1]+[dict(rows[-1],**{key:value})],42)
+
+    def test_lease_required(self):
+        with self.assertRaises(ContractError):
+            a.begin(a.RUNS[a.player.LOADS],a.player.LOADS,a.player.cases(a.player.LOADS))
+        with self.assertRaises(ContractError):
+            a.before_launch(None,None,None,None,None)

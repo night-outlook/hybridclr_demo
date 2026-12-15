@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[LV07 ON generation passed](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV08.md)** · License restored. IR reconciled the build and settlement. Preserve 79 roots. The ordinary 16 GiB pool cap is exceeded. LV08 requires separate review and release.
+**[LV08 supervised build passed](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV09.md)** · IR reconciled the installed build. Preserve 80 roots. Ordinary large writes remain blocked. LV09 awaits review.
 
 **14 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · LV08 will recompile using the observed Bee inputs and verify the link and signed package before any Player work.
+**Next** · LV09 will check the signed Player in 40 method cases and two ordinary metadata loads, replaying each process and its live image records.
 
 ## What blocks H2
 

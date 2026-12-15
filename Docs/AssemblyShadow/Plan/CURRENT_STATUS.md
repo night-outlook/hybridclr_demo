@@ -1,6 +1,6 @@
 # M07R / R03 · Local development resumed · 2026-12-14
 
-**[LV07 ON generation passed](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV08.md)** · License restored. IR reconciled the build and settlement. Preserve 79 roots. The ordinary 16 GiB pool cap is exceeded. LV08 requires separate review and release.
+**[LV08 supervised build passed](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV09.md)** · IR reconciled the installed build. Preserve 80 roots. Ordinary large writes remain blocked. LV09 awaits review.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 

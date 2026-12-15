@@ -61,7 +61,7 @@ def replay(root, matrix_sha, control, package_sha, role, producer=False, *, capt
     require(root.parent == POOL and sha(index) == matrix_sha, 'Wrong matrix')
     matrix = read(index)
     fields(matrix, 'cases role runtimeAcceptance', 'Focused matrix')
-    check_matrix(role, binding)
+    check_matrix(role, binding, control, package_sha, root)
     if binding is not None:
         require(CORRECTED.get(role) == binding.role and not producer, 'Wrong modifier matrix')
     profile = binding.role if binding is not None else {'candidate-release':'candidate-tailrelease', 'candidate-debug':'candidate-taildebug',
@@ -100,6 +100,9 @@ def replay(root, matrix_sha, control, package_sha, role, producer=False, *, capt
         require(req['runId'] not in seen, 'Repeated run')
         seen.add(req['runId'])
         end = process(path, control/'R03Isolated.app', req, tail_mode(case), read(path/'inputs.json'))
+        if getattr(binding,'installed',False):
+            import lv09
+            handles.exact(end['env'],lv09.environment(path),'Wrong LV09 Player environment')
         require(last < end['startNs'] and end['pid'] == verdict['pid'] and end['pid'] not in pids,
                 'Overlap or PID mismatch')
         pids.add(end['pid'])

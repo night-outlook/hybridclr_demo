@@ -134,16 +134,21 @@ def release_spec(source,ir,lv):
                 cap=20*G,growth=G,peak=6*G,player=False)
 
 
-def authorize(task,head):
+def authorize(task,head,*,player=False):
+    mark,spec,suites,stage=MARK,release_spec,SUITES,'LV08'
+    if player:
+        import lv09
+        mark,spec,suites,stage=lv09.MARK,lv09.release_spec,lv09.SUITES,'LV09'
+        prev.git(prev.DEMO,'merge-base','--is-ancestor','7877e16485508daa3bc7dcc38fdc222435bd0352',head)
     def git(*args):
         return prev.git(prev.DEMO,*args).decode().strip()
     source=git('rev-parse','HEAD^')
     require(git('rev-parse','HEAD')==head and git('show','-s','--format=%P',head)==source
-            and git('diff','--name-only','--no-renames',source,head)==MARK,'Wrong LV08 release')
+            and git('diff','--name-only','--no-renames',source,head)==mark,'Wrong LV08 release')
     git('merge-base','--is-ancestor',DEMO,source)
-    raw=prev.git(prev.DEMO,'cat-file','blob',head+':'+MARK)
+    raw=prev.git(prev.DEMO,'cat-file','blob',head+':'+mark)
     marker=prev.c.loads(raw)
-    exact(marker,release_spec(source,marker['review'],marker['regression']),'Wrong LV08 release fields')
+    exact(marker,spec(source,marker['review'],marker['regression']),'Wrong LV08 release fields')
     for key,role in [('review','INDEPENDENT_REVIEW'),('regression','LOCAL_VALIDATION')]:
         digest=marker[key]
         require(prev.re.fullmatch('[a-f0-9-]{36}',digest['id']),'Wrong receipt name')
@@ -154,11 +159,11 @@ def authorize(task,head):
                 row['actualSHA']==dict(PINS,hybridclr_demo=source),'Wrong review or regression')
         if key=='review':
             require(row['source']==source and row['tree']==git('rev-parse',source+'^{tree}'),'Wrong review target')
-            require(row['verdict']=='PassLV08SourceOnly' and row['materialFindings']==[],'Unresolved review')
+            require(row['verdict']=='Pass'+stage+'SourceOnly' and row['materialFindings']==[],'Unresolved review')
         else:
-            regression(row)
+            regression(row,suites)
     queue=read(prev.COORD/'QUEUE'/(task+'.json'))
-    require(queue['lv08ReleaseSha256']==prev.sha256(raw).hexdigest() and
+    require(queue[stage.lower()+'ReleaseSha256']==prev.sha256(raw).hexdigest() and
             queue['workspace']==read(prev.COORD/'WORKSPACE.json'),'Wrong task release')
     workspace(queue['workspace'],head)
 
@@ -263,14 +268,14 @@ def host_evidence(row):
     exact(row.get('notRun'),NOT_RUN,'Contradictory regression scope')
 
 
-def regression(row):
+def regression(row,suites=SUITES):
     host_evidence(row)
     folder=prev.COORD/'RESULTS'/(row['taskId']+'.logs')
     require(row['failed']==[] and row['logs']==str(folder) and
-            [s['name'] for s in row['suites']]==list(SUITES),'Incomplete regression')
+            [s['name'] for s in row['suites']]==list(suites),'Incomplete regression')
     for s in row['suites']:
         name=s['name']
-        count,expected=SUITES[name]
+        count,expected=suites[name]
         def get(suffix,digest):
             data=prev.checked_bytes(folder/(name+suffix),prev.POOL.stat().st_dev,2*M)
             require(prev.sha256(data).hexdigest()==digest,'Wrong command receipt')

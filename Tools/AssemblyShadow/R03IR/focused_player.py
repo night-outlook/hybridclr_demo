@@ -27,7 +27,11 @@ CORRECTED = {METHODS: METHODS, GENERIC: METHODS, CALLER: METHODS, LOADS: METHODS
 ROLES = {'candidate-release': 10, 'candidate-debug': 3, 'candidate-off': 1}
 
 
-def check_matrix(role, binding):
+def check_matrix(role, binding, control=None, digest=None, root=None):
+    if getattr(binding,'installed',False):
+        import lv09
+        lv09.check(role,binding,control,digest,root)
+        return
     caller = getattr(binding, 'caller', False) is True
     require((role == CALLER) == caller and
             (role in (GENERIC, CALLER)) == (getattr(binding, 'generic', False) is True),
@@ -192,7 +196,11 @@ def observe(root, case, control, digest, *, binding=None):
                     'Unbound launch input')
             save(root/'inputs.json', held)
             require({p.name for p in root.iterdir()} == {'inputs.json','request.json'}, 'Stale case')
-            exit_record = launch(root, argv, {str(p): held[str(p)] for p in images})
+            options={}
+            if getattr(binding,'installed',False):
+                import lv09
+                options['environment']=lv09.before_launch(root,case,control,digest,binding)
+            exit_record = launch(root, argv, {str(p): held[str(p)] for p in images}, **options)
             require(held == {p: stream_binding(f) for p, f in streams.items()}, 'Changed launch input')
         hashes = closed_outputs(root)
         require(hashes[req.name] == pins[str(req)] and file(log).stat().st_size, 'Request or log mismatch')
@@ -241,7 +249,7 @@ def run(root, control, digest, role, controls=False, *, binding=None, graph=None
     require(root.parent == POOL and root.resolve() == root and not root.exists() and
             sys.platform == 'darwin', 'New Darwin task required')
     rows = cases(role, controls)
-    check_matrix(role, binding)
+    check_matrix(role, binding, control, digest, root)
     require((role == CALLER) == (graph is not None), 'Caller matrix requires the verified graph')
     if binding is not None or role in (LOADS, DISABLED):
         require(binding is not None and CORRECTED.get(role) == binding.role, 'Wrong modifier matrix')
@@ -279,7 +287,13 @@ def run(root, control, digest, role, controls=False, *, binding=None, graph=None
                 stage = layout.target
         if binding is None:
             role_sources.generation()
+    installed=getattr(binding,'installed',False)
+    if installed:
+        import lv09
+        lv09.begin(root,role,rows)
     root.mkdir(mode=0o700)
+    if installed:
+        lv09.created(root,role)
     sync(root.parent)
     if role in (LAYOUT, CUMULATIVE, METHODS, GENERIC, CALLER, LOADS, DISABLED):
         for case in rows:
@@ -287,7 +301,9 @@ def run(root, control, digest, role, controls=False, *, binding=None, graph=None
                 stage(root/'fixtures', case['id'], create=True)
     outcomes = []
     for case in rows:
-        if role in (GENERIC, CALLER):
+        if installed:
+            lv09.staged(root,role)
+        elif role in (GENERIC, CALLER):
             import generic_space
             generic_space.before_case(root)
         else:
@@ -296,6 +312,8 @@ def run(root, control, digest, role, controls=False, *, binding=None, graph=None
         result = observe(root/case['id'], case, control, digest, binding=binding)
         require(all(result['pid'] != row['pid'] and result['runId'] != row['runId'] for row in outcomes),
                 'Non-distinct process or run')
+        if installed:
+            lv09.completed(root,role,result)
         outcomes.append(result)
         sync(root)
     if controls:

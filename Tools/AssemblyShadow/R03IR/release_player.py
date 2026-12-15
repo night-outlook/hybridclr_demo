@@ -121,9 +121,11 @@ def check_exit(code, expired, remaining, observed):
     require(code == 0 and not expired and not remaining and observed, 'Exit or live observation failed')
 
 
-def launch(root, argv, images):
+def launch(root, argv, images, *, environment=None):
     env = {k: os.environ[k] for k in ('HOME', 'USER', 'LOGNAME', 'TMPDIR', 'LANG') if k in os.environ}
     env['PATH'] = '/usr/bin:/bin:/usr/sbin:/sbin'
+    if environment is not None:
+        env = environment
     start = time.monotonic_ns()
     deadline = start / 1e9 + 180
     result = dict(command=argv, env=env, cwd=str(root), parent=os.getpid(), startNs=start,
