@@ -28,7 +28,10 @@ ROLES = {'candidate-release': 10, 'candidate-debug': 3, 'candidate-off': 1}
 
 
 def check_matrix(role, binding, control=None, digest=None, root=None):
-    require(not getattr(binding,'current_off',False),'LV11 has no Player authorization')
+    if getattr(binding,'current_off',False):
+        import lv12
+        lv12.check(role,binding,control,digest,root)
+        return
     if getattr(binding,'installed',False):
         import lv09
         lv09.check(role,binding,control,digest,root)
@@ -157,7 +160,9 @@ def tail_mode(case):
 
 
 def observe(root, case, control, digest, *, binding=None):
-    require(not getattr(binding,'current_off',False),'LV11 has no Player authorization')
+    if getattr(binding,'current_off',False):
+        import lv12
+        lv12.before_case(root,case,control,digest,binding)
     root.mkdir(mode=0o700)
     verdict = dict(result='Incomplete', case=case['id'], role=case['role'], runtimeAcceptance=False)
     try:
@@ -199,7 +204,10 @@ def observe(root, case, control, digest, *, binding=None):
             save(root/'inputs.json', held)
             require({p.name for p in root.iterdir()} == {'inputs.json','request.json'}, 'Stale case')
             options={}
-            if getattr(binding,'installed',False):
+            if getattr(binding,'current_off',False):
+                options['environment']=lv12.before_launch(root,case,control,digest,binding)
+                options['monitor']=lv12.monitor
+            elif getattr(binding,'installed',False):
                 import lv09
                 options['environment']=lv09.before_launch(root,case,control,digest,binding)
             exit_record = launch(root, argv, {str(p): held[str(p)] for p in images}, **options)
@@ -234,6 +242,11 @@ def observe(root, case, control, digest, *, binding=None):
             if mode:
                 data = project_tail(data, case, exit_record['pid'])
             result = verify_raw(request, data, case, hashes[req.name], exit_record['pid'])
+            if getattr(binding,'current_off',False):
+                import lv12
+                lv12.baseline(data,case)
+        if getattr(binding,'current_off',False):
+            lv12.disabled(data)
         require(supervised(control, digest, role, binding=binding) == before and closed_outputs(root) == hashes,
                 'Changed package or output')
         verdict.update(result='Observed', pid=exit_record['pid'], hashes=hashes, semantic=result,
@@ -289,13 +302,16 @@ def run(root, control, digest, role, controls=False, *, binding=None, graph=None
                 stage = layout.target
         if binding is None:
             role_sources.generation()
-    installed=getattr(binding,'installed',False)
-    if installed:
-        import lv09
-        lv09.begin(root,role,rows)
+    campaign=None
+    if getattr(binding,'current_off',False):
+        import lv12 as campaign
+    elif getattr(binding,'installed',False):
+        import lv09 as campaign
+    if campaign:
+        campaign.begin(root,role,rows)
     root.mkdir(mode=0o700)
-    if installed:
-        lv09.created(root,role)
+    if campaign:
+        campaign.created(root,role)
     sync(root.parent)
     if role in (LAYOUT, CUMULATIVE, METHODS, GENERIC, CALLER, LOADS, DISABLED):
         for case in rows:
@@ -303,8 +319,8 @@ def run(root, control, digest, role, controls=False, *, binding=None, graph=None
                 stage(root/'fixtures', case['id'], create=True)
     outcomes = []
     for case in rows:
-        if installed:
-            lv09.staged(root,role)
+        if campaign:
+            campaign.staged(root,role)
         elif role in (GENERIC, CALLER):
             import generic_space
             generic_space.before_case(root)
@@ -314,8 +330,8 @@ def run(root, control, digest, role, controls=False, *, binding=None, graph=None
         result = observe(root/case['id'], case, control, digest, binding=binding)
         require(all(result['pid'] != row['pid'] and result['runId'] != row['runId'] for row in outcomes),
                 'Non-distinct process or run')
-        if installed:
-            lv09.completed(root,role,result)
+        if campaign:
+            campaign.completed(root,role,result)
         outcomes.append(result)
         sync(root)
     if controls:

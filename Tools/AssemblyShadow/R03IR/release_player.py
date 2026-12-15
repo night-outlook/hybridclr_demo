@@ -121,7 +121,7 @@ def check_exit(code, expired, remaining, observed):
     require(code == 0 and not expired and not remaining and observed, 'Exit or live observation failed')
 
 
-def launch(root, argv, images, *, environment=None):
+def launch(root, argv, images, *, environment=None, monitor=None):
     env = {k: os.environ[k] for k in ('HOME', 'USER', 'LOGNAME', 'TMPDIR', 'LANG') if k in os.environ}
     env['PATH'] = '/usr/bin:/bin:/usr/sbin:/sbin'
     if environment is not None:
@@ -141,6 +141,15 @@ def launch(root, argv, images, *, environment=None):
                 result['observation'] = witness(proc, images, min(deadline, time.monotonic()+10))
             except Exception as exc:
                 result['observationError'] = str(exc)
+            if monitor is not None:
+                while proc.poll() is None:
+                    monitor()
+                    remaining = deadline-time.monotonic()
+                    require(remaining > 0, 'Player monitor expired')
+                    try:
+                        proc.wait(timeout=min(1,remaining))
+                    except subprocess.TimeoutExpired:
+                        pass
             proc.wait(timeout=max(0, deadline-time.monotonic()))
         finally:
             if proc.returncode is None:

@@ -100,7 +100,7 @@ def replay(root, matrix_sha, control, package_sha, role, producer=False, *, capt
         require(req['runId'] not in seen, 'Repeated run')
         seen.add(req['runId'])
         end = process(path, control/'R03Isolated.app', req, tail_mode(case), read(path/'inputs.json'))
-        if getattr(binding,'installed',False):
+        if getattr(binding,'installed',False) or getattr(binding,'current_off',False):
             import lv09
             handles.exact(end['env'],lv09.environment(path),'Wrong LV09 Player environment')
         require(last < end['startNs'] and end['pid'] == verdict['pid'] and end['pid'] not in pids,
@@ -133,6 +133,12 @@ def replay(root, matrix_sha, control, package_sha, role, producer=False, *, capt
             if tail_mode(case):
                 raw = project_tail(raw, case, end['pid'])
             result = verify_raw(req, raw, case, hashes['request.json'], end['pid'])
+            if getattr(binding,'current_off',False):
+                import lv12
+                lv12.baseline(raw,case)
+        if getattr(binding,'current_off',False):
+            import lv12
+            lv12.disabled(raw)
         handles.exact(result, verdict['semantic'], 'Changed semantic result')
     if role == CALLER:
         caller_player.compare(matrix['cases'])

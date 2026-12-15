@@ -74,6 +74,15 @@ def check_inputs(project,parsed,deps):
     require(project/sources.NATIVE_RELATIVE/sources.LOGICAL not in deps,'Unexpected ON input')
 
 
+def compiler_manifests(root,entries):
+    compilers={key+'.inputs.json' for key,row in entries.items() if row['kind'] in ('compile','pch')}
+    signs={key+'.inputs.json' for key,row in entries.items() if row['kind']=='sign'}
+    require(len(compilers)==285 and len(signs)==3 and
+            compilers|signs=={p.name for p in root.glob('*.inputs.json')},
+            'Unexpected OFF manifests')
+    return compilers
+
+
 def verify_supervised(project,root,mapping):
     require(project==TRIAL/'projects'/ROLE and root==CONTROL,'Foreign OFF stage')
     receipt=pinned('generation.stdout',GEN)['inspection']
@@ -84,11 +93,7 @@ def verify_supervised(project,root,mapping):
             'Wrong OFF probe or resolver')
     probe=project/sources.NATIVE_RELATIVE/sources.OVERLAY
     require(sha(file(probe))==receipt['overlay'],'Changed OFF probe')
-    entries=read(root/'action-index.json')['actions']
-    manifests={key+'.inputs.json' for key,row in entries.items() if row['kind'] in ('compile','pch')}
-    signs={key+'.inputs.json' for key,row in entries.items() if row['kind']=='sign'}
-    require(len(manifests)==285 and len(signs)==3 and manifests|signs=={p.name for p in root.glob('[0-9]*.inputs.json')},
-            'Unexpected OFF manifests')
+    manifests=compiler_manifests(root,read(root/'action-index.json')['actions'])
     users=[]
     for name in sorted(manifests):
         paths=read(root/name)['paths']

@@ -59,3 +59,20 @@ class LV11(TestCase):
             guard.task,guard.head='task','head'
             guard.authorize()
             auth.assert_called_once_with('task','head',off_build=True)
+
+    def test_exact_manifests(self):
+        from pathlib import Path
+        from unittest.mock import Mock
+        entries={str(i):dict(kind=('pch' if i<2 else 'compile' if i<285 else 'sign')) for i in range(288)}
+        root=Mock()
+        names=[Path(k+'.inputs.json') for k in entries]
+        root.glob.side_effect=lambda pattern:[p for p in names if p.match(pattern)]
+        self.assertEqual(len(a.compiler_manifests(root,entries)),285)
+        for name in ('ghost','010','-1','nested.alias',''):
+            names.append(Path(name+'.inputs.json'))
+            with self.assertRaises(ContractError):
+                a.compiler_manifests(root,entries)
+            names.pop()
+        names.pop(1)
+        with self.assertRaises(ContractError):
+            a.compiler_manifests(root,entries)

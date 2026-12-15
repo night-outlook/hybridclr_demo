@@ -1,6 +1,6 @@
 # M07R / R03 · Local development resumed · 2026-12-14
 
-**[LV10 OFF generation passed](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV11.md)** · 286 native actions and signed app verified. Keep 83 roots and all allocation holds. Ordinary large writes remain blocked.
+**[LV11 supervised OFF build passed](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV12.md)** · 289 actions and 22 signed files verified. Preserve 84 roots and all four allocation holds. Ordinary large writes remain blocked.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 
