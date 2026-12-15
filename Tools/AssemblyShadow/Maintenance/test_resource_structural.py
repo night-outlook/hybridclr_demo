@@ -69,3 +69,22 @@ class NativeTests(unittest.TestCase):
             launch.return_value.returncode=0
             self.assertRaisesRegex(ValueError,'host pressure',n.attach_pair,state)
             launch.assert_called_once()
+
+    def test_withdrawn_during_receipt(self):
+        state=n.SimpleNamespace(gate=n.threading.RLock(),problem=None,job=None)
+        def withdraw(*args):
+            state.problem='withdrawn'
+            return {}
+        with tempfile.TemporaryDirectory() as tmp,patch.object(n.fixture,'after'), \
+             patch.object(n,'verify_receipt',side_effect=withdraw),patch.object(n,'restore_bytes') as restore, \
+             patch.object(n,'pressure'),patch.object(n,'verify_owner'):
+            project=Path(tmp).resolve()
+            backup=project/'backup'
+            settings=project/'settings'
+            backup.write_bytes(b'original')
+            settings.write_bytes(b'reserialized')
+            self.assertRaisesRegex(ValueError,'withdrawn',n.finish_phase,state,None,project,{},'restore',
+                                   backup,n.digest(backup),settings)
+            restore.assert_not_called()
+            self.assertEqual(settings.read_bytes(),b'reserialized')
+            self.assertEqual(set(project.iterdir()),{backup,settings})

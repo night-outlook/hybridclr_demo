@@ -126,6 +126,32 @@ def verify_receipt(cfg,phase):
     return report
 
 
+def guarded_write(state,action,*args):
+    with state.gate:
+        barrier(state)
+        verify_owner(state.job)
+        barrier(state)
+        return action(*args)
+
+
+def save_settings(settings,backup,original):
+    data=settings.read_bytes()
+    require(sha(data)==original,'settings drift')
+    with backup.open('xb') as stream:
+        stream.write(data)
+
+
+def finish_phase(state,batch,project,cfg,phase,backup,original,settings):
+    pin=fixture.after(batch,project,phase)
+    report=verify_receipt(cfg,phase)
+    require(digest(backup)==original,'backup changed')
+    if phase=='restore':
+        restored=guarded_write(state,restore_bytes,project,RUN)
+        require(digest(settings)==original,'restore mismatch')
+        state.log('restored',**restored)
+    return pin,report
+
+
 def transaction(state,project,batch,events):
     cfg=batch.resource_config
     receipts=Path(cfg['receiptRoot'])
@@ -163,8 +189,7 @@ def transaction(state,project,batch,events):
     settings=fixture.fixture.regular(project/'ProjectSettings/ProjectSettings.asset')
     original=digest(settings)
     backup=RUN/'p05-project-settings.original'
-    with backup.open('xb') as stream:
-        stream.write(settings.read_bytes())
+    guarded_write(state,save_settings,settings,backup,original)
     require(digest(backup)==original,'backup')
     state.log('backup',sha256=original)
     for phase in PHASES:
@@ -173,13 +198,7 @@ def transaction(state,project,batch,events):
             require(digest(settings)==original,'settings changed')
         launch(project,state,state.log,batch,phase)
         barrier(state)
-        pin=fixture.after(batch,project,phase)
-        report=verify_receipt(cfg,phase)
-        require(digest(backup)==original,'backup changed')
-        if phase=='restore':
-            restored=restore_bytes(project,RUN)
-            require(digest(settings)==original,'restore mismatch')
-            state.log('restored',**restored)
+        pin,report=finish_phase(state,batch,project,cfg,phase,backup,original,settings)
         verify()
         state.log('verified',phase=phase,receipt=pin,settings=digest(settings),
                   fixture=report.get('fixtureManifestSha256'),replay=report.get('replayReceiptSha256'))
@@ -275,11 +294,13 @@ def spawn(state,cmd,project,env,out):
 def launch(project, state, log, batch, phase):
     tmp = MOUNT/('tmp-'+phase)
     state.tmp=tmp
-    tmp.mkdir()
-    home = MOUNT/'home'
-    home.mkdir(exist_ok=True)
+    with state.gate:
+        barrier(state)
+        tmp.mkdir()
+        home = MOUNT/'home'
+        home.mkdir(exist_ok=True)
     cmd = [sys.executable,'-I','-B','-S','-c',BOOT,'/usr/bin/sandbox-exec','-D','ROOT='+str(MOUNT),
-           '-p',PROFILE,*map(str,fixture.command(batch,phase))]
+           '-p',PROFILE,*map(str,guarded_write(state,fixture.command,batch,phase))]
     env = dict(GIT_OPTIONAL_LOCKS='0', GIT_NO_LAZY_FETCH='1', GIT_CONFIG_NOSYSTEM='1',
                GIT_CONFIG_GLOBAL='/dev/null', PATH='/usr/bin:/bin:/usr/sbin:/sbin', HOME=str(home), TMPDIR=str(tmp),
                UPM_CACHE_ROOT=str(MOUNT/'upm'), UPM_NPM_CACHE_PATH=str(MOUNT/'upm/npm'),
@@ -287,7 +308,7 @@ def launch(project, state, log, batch, phase):
     env['CFFIXED_USER_HOME']=str(home)
     log('command', argv=cmd, env=env)
     start = time.monotonic()
-    with (MOUNT/(phase+'.console.log')).open('xb') as out:
+    with guarded_write(state,(MOUNT/(phase+'.console.log')).open,'xb') as out:
         p = spawn(state,cmd,project,env,out)
         log('launched',pid=p.pid)
         while p.poll() is None:
