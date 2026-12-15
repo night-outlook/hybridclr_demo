@@ -67,3 +67,7 @@ The shader release is spent. Under the continuing owner authorization, PI propos
 ## 15 Dec 2026 · Lossless representation change
 
 PI proposes a separate storage decision under owner authority, subject to code review, LV tests and a new queue. Only the three named Editor images listed in the [custody decision](stages/R03-editor-admission.md#custody-decision) may change representation. Prior instructions to keep their uncompressed copies through reconciliation have been satisfied. Keep all their logical bytes, roots, logs, hashes, mappings, failure reproducers and all five holds. No permission for earlier roots or other files. No execution on this document alone. Keep the 33 GiB overlap ceiling during this phase, 12 GiB additional volume peak and 8 MiB external logs. Ordinary policy unchanged.
+
+## Scoped R03 fixture generation
+
+After the [verified migration](stages/R03-editor-admission.md#completed-representation-change), PI assigns a separate 33 GiB ceiling only to bee922f2-5e57-40b1-a70a-1a8e9ec98dfe after independent review and sole LV release. Preserve six holds and all 90 existing roots. Maximum 10,368 MiB growth, 22 GiB additional host peak, 8 MiB external journal, 78 GiB plus journal at entry and 72 GiB plus journal at each launch. Generation ends with Resources. No Player or cleanup. Preserve even partial output until independent reconciliation and separate custody decision. All earlier releases remain spent. Ordinary limit unchanged.
