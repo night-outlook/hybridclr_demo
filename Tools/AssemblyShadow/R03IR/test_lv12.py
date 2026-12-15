@@ -114,3 +114,50 @@ class LV12(TestCase):
             proc.kill.assert_not_called()
         self.assertTrue(result['remainingGroup'])
         self.assertEqual(result['groupSignalError'],'denied')
+
+    def test_exit_during_signal(self):
+        import release_player as rp
+        proc=Mock(returncode=0)
+        proc.poll.side_effect=[None,0]
+        result=dict(deadlineNs=10**20)
+        with patch.object(rp.os,'killpg',side_effect=ProcessLookupError(3,'exited')),patch.object(
+                rp.os,'kill') as child,patch.object(rp,'group_exists',return_value=False):
+            rp.settle_player(proc,result)
+            child.assert_not_called()
+        self.assertEqual(result['groupSignalErrno'],3)
+        self.assertEqual(result['groupSignalAttempt'],9)
+        self.assertEqual(result['exitCode'],0)
+
+    def test_child_signal_failure(self):
+        import release_player as rp
+        proc=Mock(returncode=None)
+        proc.poll.return_value=None
+        proc.wait.side_effect=rp.subprocess.TimeoutExpired('Player',10)
+        result=dict(deadlineNs=10**20)
+        with patch.object(rp.os,'killpg',side_effect=OSError(5,'unknown')),patch.object(
+                rp.os,'kill',side_effect=PermissionError(1,'refused')),patch.object(
+                rp,'group_exists',return_value=True):
+            rp.settle_player(proc,result)
+        self.assertEqual((result['groupSignalErrno'],result['childSignalErrno']),(5,1))
+        self.assertTrue(result['cleanupTimedOut'] and result['remainingGroup'])
+
+    def test_launch_keeps_original_failure_and_exit(self):
+        import release_player as rp
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        for error in (ProcessLookupError(3,'gone'),PermissionError(1,'denied'),OSError(5,'unknown')):
+            proc=Mock(pid=123,returncode=0)
+            proc.poll.side_effect=[None,None,0]
+            with TemporaryDirectory() as temp,patch.object(rp.subprocess,'Popen',return_value=proc),patch.object(
+                    rp,'witness',return_value={}),patch.object(rp.os,'killpg',side_effect=error),patch.object(
+                    rp.os,'kill') as child,patch.object(rp,'group_exists',return_value=False):
+                root=Path(temp).resolve()
+                with self.assertRaisesRegex(ContractError,'live failure'):
+                    rp.launch(root,['Player'],{},monitor=Mock(side_effect=ContractError('live failure')))
+                end=a.read(root/'exit.json')
+                self.assertEqual((end['groupSignalTarget'],end['groupSignalAttempt'],
+                                  end['groupSignalErrno']),(123,9,error.errno))
+                self.assertEqual(end['exitCode'],0)
+                self.assertFalse(end['remainingGroup'])
+                proc.wait.assert_called_once_with(timeout=10)
+                child.assert_not_called()

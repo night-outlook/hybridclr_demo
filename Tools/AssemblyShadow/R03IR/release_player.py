@@ -124,23 +124,30 @@ def check_exit(code, expired, remaining, observed):
 def settle_player(proc,result):
     # A long monitor callback can outlive the child. Poll and reap first.
     if proc.poll() is None:
+        result.update(groupSignalAttempt=int(signal.SIGKILL),groupSignalTarget=proc.pid)
         try:
             os.killpg(proc.pid,signal.SIGKILL)
-        except ProcessLookupError:
-            pass
-        except PermissionError as error:
-            result['groupSignalError']=str(error)
+        except OSError as error:
+            result.update(groupSignalError=str(error),groupSignalErrno=error.errno)
             if proc.poll() is None:
+                result.update(childSignalAttempt=int(signal.SIGKILL),childSignalTarget=proc.pid)
                 try:
-                    proc.kill()
+                    os.kill(proc.pid,signal.SIGKILL)
                 except OSError as fallback:
-                    result['childSignalError']=str(fallback)
+                    result.update(childSignalError=str(fallback),childSignalErrno=fallback.errno)
         try:
             proc.wait(timeout=10)
         except subprocess.TimeoutExpired:
             result['cleanupTimedOut']=True
+        except OSError as error:
+            result['cleanupWaitError']=str(error)
+    try:
+        remaining=group_exists(proc.pid)
+    except OSError as error:
+        result['groupCheckError']=str(error)
+        remaining=True
     result.update(exitCode=proc.returncode,waitedNs=time.monotonic_ns(),
-                  expired=time.monotonic()>=result['deadlineNs']/1e9,remainingGroup=group_exists(proc.pid))
+                  expired=time.monotonic()>=result['deadlineNs']/1e9,remainingGroup=remaining)
 
 
 def launch(root, argv, images, *, environment=None, monitor=None, started=None):
@@ -178,6 +185,7 @@ def launch(root, argv, images, *, environment=None, monitor=None, started=None):
         finally:
             settle_player(proc,result)
             save(root / 'exit.json', result)
+    require('groupSignalAttempt' not in result,'Player required cleanup')
     check_exit(result['exitCode'], result['expired'], result['remainingGroup'], result.get('observation'))
     return result
 
