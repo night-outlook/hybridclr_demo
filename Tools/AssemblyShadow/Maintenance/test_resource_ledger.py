@@ -72,3 +72,35 @@ class LedgerTests(TestCase):
     def test_low_space_before_off(self):
         r = self.rows[7]
         self.reject(7, replace(r, sample=replace(r.sample, free=74*GIB)))
+
+    def test_split_capture(self):
+        for extra in (0, 1):
+            on = self.row(7, 3900*MIB, 196*MIB+extra)
+            off = self.row(8, ledger.BACKING, ledger.CAPTURE)
+            rows = self.rows[:7]+(on, off)
+            if extra:
+                with self.assertRaisesRegex(ValueError, 'phase or outstanding'):
+                    self.check(rows)
+            else:
+                self.assertEqual(self.check(rows)['starts'][-1][1], 4*GIB)
+
+    def test_failed_return(self):
+        for index in range(9):
+            row = self.rows[index]
+            prefix = self.rows[:index+1]
+            for delta, logs in ((0, 0), (1, 0), (0, 1)):
+                addition = ledger.SETTLEMENT + delta
+                sample = replace(row.sample, whole=row.sample.whole+addition,
+                                 rows={**row.sample.rows, self.root.name: row.backing+addition},
+                                 logs=row.sample.logs+ledger.LOG_TAIL+logs)
+                final = replace(row, sample=sample, temporary=0)
+                if delta or logs:
+                    with self.assertRaisesRegex(ValueError, 'settlement overrun'):
+                        ledger.evaluate(self.root, self.entry, prefix, failed_return=final)
+                else:
+                    r = ledger.evaluate(self.root, self.entry, prefix, failed_return=final)
+                    self.assertEqual(r['failedAt'], row.action)
+                    self.assertFalse(r['executionAuthorized'])
+                    with self.assertRaisesRegex(ValueError, 'failed writer drift'):
+                        ledger.evaluate(self.root, self.entry, prefix,
+                                        failed_return=replace(final, image_identity=(1, 100)))
