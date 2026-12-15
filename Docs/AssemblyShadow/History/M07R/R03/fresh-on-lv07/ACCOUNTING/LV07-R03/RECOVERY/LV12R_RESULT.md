@@ -18,7 +18,7 @@ PI matched the assignment and release digest, the source review and regression r
 
 The preflight and settlement inventories agree on all 85 prior allocations. The only addition was `f59b89db-2b1a-4a6f-821b-744d4a322b52` at 151,552 bytes. The 86 roots retained 21,307,920,384 bytes. Four holds add 59,080,704 bytes for a charge of 21,367,001,088 bytes with zero cleanup credit. The temporary 21 GiB ceiling expired. The ordinary 16 GiB cap blocks large writes. Preserve all roots and holds. Earlier allocation changes remain unexplained.
 
-Free bytes went from 81,429,737,472 to 81,477,914,624. The 17 guard samples and 23 external samples recorded minima of 81,477,939,200 and 81,429,753,856 bytes respectively. Exact peak usage is unknown. LV reported 169,781 log bytes. PI recomputed both the 53-entry result seal and the earlier 20-entry partial seal. Both match. No retirement or new run occurred.
+Supervisor start and settlement free bytes were 81,429,737,472 to 81,477,914,624. The 17 guard samples and 23 external samples recorded minima of 81,477,939,200 and 81,429,753,856 bytes respectively. Exact peak usage is unknown. The separate preflight free sample was 81,429,606,400 bytes, still above admission. LV reported 169,781 logical log bytes. PI recomputed both the 53-entry result seal and the earlier 20-entry partial seal. Both match. No retirement or new run occurred.
 
 ## Local evidence references
 
@@ -28,4 +28,4 @@ Resolve the task UUID under the coordination directory in QUEUE, RESULTS and RES
 - Matrix `de46fe8c58f95a38259ce3feed924878abf9eb4086347cfad6502e6d9e5c50ac`
 - Result seal `b1c61cd6213192b312d3c533c93a53b1eacac4def2498999b4382f9c0e200aa6`
 
-IR preparation receipt `4198fee5-abc3-460b-8a95-7192bbd9b91f` stops at LV11. Independent assessment of LV12R remains pending. No runtime acceptance, R03 approval or H2 decision follows. LV13 remains paused with the prior workspace lock preserved.
+IR preparation receipt `4198fee5-abc3-460b-8a95-7192bbd9b91f` stops at LV11. IR receipt `4378ebab-067d-4fce-a1a2-2bbade335d6c` independently reconciled all three observations with no material discrepancy. The two values of 41 came from Layout calls. The LV11 OFF profile retained preferences and used probe define one. The earlier partial raw record self-reports PID 22307. Its incomplete diagnostic and missing independent spawn, group and exit records cannot establish settlement. No runtime acceptance, R03 approval or H2 decision follows. LV13 remains paused with the prior workspace lock preserved.
