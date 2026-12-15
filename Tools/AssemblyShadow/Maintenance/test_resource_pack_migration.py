@@ -100,8 +100,13 @@ class MigrationTests(unittest.TestCase):
             with archive.open('xb') as out:
                 meta=codec.pack(pool,out,lambda:None)
             archive.chmod(0o400)
+            st=archive.stat()
+            meta_pin=(st.st_dev,st.st_ino,st.st_blocks*512,st.st_mtime_ns,st.st_ctime_ns)
+            override(m,'PACK_STAT',meta_pin)
             override(m.phase,'COUNT',meta)
             override(m,'PIN',meta['sha256'])
+            with patch.object(m,'PACK_STAT',(*meta_pin[:-1],0)):
+                self.assertRaisesRegex(ValueError,'archive metadata drift',m.seal)
             log=root/'record'
             log.mkdir()
             events=log/'events.jsonl'

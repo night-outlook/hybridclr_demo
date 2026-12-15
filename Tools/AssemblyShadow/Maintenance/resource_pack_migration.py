@@ -16,13 +16,15 @@ from resource_editor_admission import (COORD, VARIANT_POOL as POOL, PI, LV, ROLE
 from resource_supervisor import read, parse, measure, identity, verify_owner
 from resource_capacity import GIB, LOGS, MIB, require
 
-TASK = '88001007-210b-4747-be79-839b9f86f544'
+TASK = '756fa977-1abd-4ac1-bd28-6ffa360fdf3a'
 LOG = COORD/'maintenance'/('migrate-'+TASK)
 PRIOR = '563e7e341c6eba70af7ab9975e9578e2da75a4caea02fb8c868ce9de356223f3'
 READER = '1bc3d3c5-9cca-4490-be35-f21eb42c1139'
 READER_HASH = 'dcf243c86d4484ac50ac37657599d3d331fff019a687fdc1c29b43d45ef0a911'
-ROSTER = 'e6d088341d652386e454222fea11d94e6ed73c41da6c2cf5cd46dc6eb78fbb03'
+ROSTER = 'a84ab8578777ce2442cac3fc58485d6c4e1420847cfe74ba8eb7f6c805536d52'
 PACK = phase.OUT
+PACK_HOLD = 1680039936 - 1667936256
+PACK_STAT = (16777231,49420568,1667936256,1797341693734910599,1797341693747606496)
 PIN = phase.COUNT['sha256']
 PINS = [
     '51f862d453df98c6b0467a529fbf830fabab9fc92fd0dc93787b4fcc7a127b6a',
@@ -88,7 +90,7 @@ def roster(sample,done):
         rows[key]=length
     require(sha(json.dumps(rows,sort_keys=True,separators=(',',':')).encode())==ROSTER and
             sample.whole==sum(sample.rows.values()) and sample.logs<=LOGS and
-            sample.free>=64*GIB+LOGS and sample.whole+64323584<=33*GIB,'custody')
+            sample.free>=64*GIB+LOGS and sample.whole+64323584+PACK_HOLD<=33*GIB,'custody')
 
 
 def seal():
@@ -96,6 +98,8 @@ def seal():
             and list(PACK.parent.iterdir())==[PACK] and PACK.stat().st_size==phase.COUNT['size']
             and not (PACK.stat().st_mode & 0o222) and digest(PACK)==PIN,'pack integrity')
     st=PACK.stat()
+    require((st.st_dev,st.st_ino,st.st_blocks*512,st.st_mtime_ns,st.st_ctime_ns)==PACK_STAT,
+            "archive metadata drift")
     return st.st_dev,st.st_ino,st.st_ctime_ns
 
 
