@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[Local PI, LV and IR resumed](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LOCAL_RESUMPTION/README.md)** · All 147 required command files matched. Seven auxiliary archive files remain outside the original command seals. The corrected Mac suite passed 558 tests in each mode, plus four policy and fourteen observer tests. Preserve all 75 roots. Ordinary cap 16 GiB, zero cleanup credit. The first LV07-R03 release passed admission but stopped on an LV receipt comparison before copies. IR reconciled the stop. The new [receipt check](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/SOURCE_REVIEW.md) requires a separate release.
+**[LV07-R03 stopped before installation](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/COPY_CHECK/RETURN.md)** · Unity reported no valid Editor license. Preflight and copy verification passed. The later locked inventory confirmed both copies and all 77 pool roots. Preserve the partial trial. Both releases are spent.
 
 **14 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
@@ -12,7 +12,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · [LV07-R03 implementation](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/SOURCE_REVIEW.md) requires review of the corrected receipt comparison and Mac regression. A separate release is required before generation.
+**Next** · Confirm Editor licensing, then review a fresh ON generation against the 77-root inventory. This build supplies current native inputs for the later supervised build and Player checks.
 
 ## What blocks H2
 

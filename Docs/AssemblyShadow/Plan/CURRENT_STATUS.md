@@ -1,6 +1,6 @@
 # M07R / R03 · Local development resumed · 2026-12-14
 
-**[Local PI, LV and IR resumed](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LOCAL_RESUMPTION/README.md)** · All 147 required command files matched. Seven auxiliary archive files remain outside the original command seals. The corrected Mac suite passed 558 tests in each mode, plus four policy and fourteen observer tests. Preserve all 75 roots. Ordinary cap 16 GiB, zero cleanup credit. The first LV07-R03 release passed admission but stopped on an LV receipt comparison before copies. IR reconciled the stop. The new [receipt check](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/SOURCE_REVIEW.md) requires a separate release.
+**[LV07-R03 stopped before installation](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/COPY_CHECK/RETURN.md)** · Unity reported no valid Editor license. Preflight and copy verification passed. The later locked inventory confirmed both copies and all 77 pool roots. Preserve the partial trial. Both releases are spent.
 
 [Progress dashboard](PROGRESS.md) · Current blockers, owners and next steps.
 

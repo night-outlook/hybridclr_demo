@@ -265,6 +265,7 @@ class Context:
         if not present:
             absent(EXT)
         else:
+            require(self.predecessor_sha is not None,'Missing preflight digest for custody check')
             self.directory(EXT)
             require(space.allocated(EXT)<=c.M, 'External allocation')
             for folder in (EXT,POOL/ROOTS['audit']):
@@ -304,7 +305,7 @@ class SuccessorScope(c.GenerationScope):
 
 
 def execute(args):
-    require(args.phase in ('preflight','generate') and args.workspace==COORD/'WORKSPACE.json'
+    require(args.phase in ('preflight','generate','settle') and args.workspace==COORD/'WORKSPACE.json'
             and generation.release_trial.POOL==POOL==space.POOL, 'Wrong successor invocation')
     context = Context(args.demo,args.task)
     root = POOL/ROOTS['trial']
@@ -326,6 +327,21 @@ def execute(args):
     data = checked_bytes(EXT/'preflight.json',context.device,c.M)
     predecessor(data,args.preflight_sha256,context.release_sha,workspace_sha,repos,context.lease)
     context.predecessor_sha = args.preflight_sha256
+    if args.phase=='settle':
+        # Same task only. Preserve all partials and never enter the build path.
+        try:
+            root.lstat()
+        except FileNotFoundError:
+            present = ('audit',)
+        else:
+            present = ('audit','trial')
+        measurement = context.sample(present)
+        unchanged()
+        context.check_lease()
+        return dict(kind='LV07R03SettlementV1',phase='settle',lease=context.lease,
+                    previousPhaseSha256=context.predecessor_sha,releaseSha256=context.release_sha,
+                    workspaceSha256=workspace_sha,repositories=repos,capacity=measurement,
+                    buildAccepted=False,runtimeAcceptance=False)
     initial = context.sample(('audit',))
     require(c.estimate(initial['freeBytes'],initial['retainedBytes'],'generation')['fits'],
             'Generation admission refused')

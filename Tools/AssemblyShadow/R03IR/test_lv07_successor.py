@@ -236,7 +236,23 @@ class Successor(TestCase):
             drift=False
             claim(task,'d'*32)
             prepare()
+            args.phase='settle'
+            digest=args.preflight_sha256
+            for bad_digest in (None,'0'*64):
+                args.preflight_sha256=bad_digest
+                with self.assertRaises(ValueError):
+                    s.execute(args)
+            args.preflight_sha256=digest
+            settled=s.execute(args)
+            self.assertEqual(settled['previousPhaseSha256'],digest)
+            self.assertEqual(set(settled['capacity']['newRootBytes']),{s.ROOTS['audit']})
+            calls.assert_not_called()
+            args.phase='generate'
             result=s.execute(args)
+            args.phase='settle'
+            settled=s.execute(args)
+            self.assertEqual(set(settled['capacity']['newRootBytes']),set(s.ROOTS.values()))
+            self.assertFalse(settled['buildAccepted'])
             self.assertEqual(result['lease']['taskId'],task)
             self.assertEqual(len(result['storage']['samples']),7)
             calls.assert_called_once()

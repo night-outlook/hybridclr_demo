@@ -9,7 +9,7 @@ import lv07_successor
 
 if __name__=='__main__':
     parser = argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
-    parser.add_argument('phase', choices=('preflight','verify-copy','generate'))
+    parser.add_argument('phase', choices=('preflight','verify-copy','generate','settle'))
     parser.add_argument('--demo',required=True)
     parser.add_argument('--workspace',type=Path,required=True)
     parser.add_argument('--task',required=True)
