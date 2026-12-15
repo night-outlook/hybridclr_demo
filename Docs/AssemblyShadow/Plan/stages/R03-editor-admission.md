@@ -1,0 +1,17 @@
+# R03 main project Editor admission
+
+Proposal for independent review only. No release by this document.
+
+One new task `65d0ded1-853d-487f-ad47-78788fa6f81f` for registered LV session `01a2697b-06b0-7371-a8fa-e770a89210bb`. Scope is one batchmode script compilation of the main project's tracked Editor inputs in a fresh bounded image. No native generation, IL2CPP, Player, installation, runtime claim, retry, cleanup credit, LV13 or human gate. Preserve all old evidence. Keep the new image detached after success or failure for reconciliation. Do not spend its unused allocation elsewhere. An additional build needs another plan with the actual retained inventory.
+
+## Input proof
+
+The December 15 PI [registry check](../../../../Tools/AssemblyShadow/Maintenance/resource_registry.py) retrieved the 20 exact versions over HTTPS from packages.unity.com. Each archive SHA-1 matched the advertised shasum. A second digest pins each archive with SHA-256. Ordered member paths, lengths and content SHA-256 matched the local package trees (12,539 files, 1,371,326,027 bytes). The [receipt](../../../../Tools/AssemblyShadow/Maintenance/editor_registry_receipt.json) has SHA-256 `2b3518ba3b8e8e72b00c129536cb74a8adb6d35840a132f26bac19e1a98dd25d`. No publisher signature claim. Recheck staged bytes. Record any post-import changes before making a claim.
+
+Only tracked Assets, Packages and ProjectSettings trees and the sibling hybridclr_unity tree at the inventory pins. Keep the relative package layout. No existing Library, user settings or Tools copied. Seed only the verified registry files in the new Library/PackageCache. No hooks from paused source. Stop on package mismatch. Preserve manifest, lock, source and output identities, generated Bee events, all diagnostics and the image. Record changes Unity itself makes separately. Do not treat managed assembly output as native provenance.
+
+## Storage and activation
+
+Use a separate one-time limit of 22 GiB under the existing phased ceiling. The ordinary 16 GiB policy remains in force elsewhere. Under the exclusive lock require 86 prior rows, exact roster and raw 21,307,920,384 bytes plus 59,080,704 held. Additional pool allowance 2 GiB. Projected charge 23,514,484,736 bytes, leaving 107,835,392 under 22 GiB. Also check the 6 GiB reserve against 26 GiB at entry and 4 GiB against 26 GiB before Editor launch. Keep 24 GiB peak planning allowance, 74 GiB plus 8 MiB free at both starts and 50 GiB minimum during operation. The 78 GiB scenario for later actions is not used as a substitute for fresh measurements.
+
+One fixed 1,920 MiB read/write HFS+ image in the new canonical pool root. No resizing, shadows, alternate pools or duplicated project. Short private mount outside the pool. The remaining 128 MiB covers host overhead and settlement. Store application output, temporary files, child logs and package cache inside the fixed image. Limit separate coordination evidence to 8 MiB including failure settlement. Restrict the child to image writes, the null device and narrowly scoped communication endpoints. Exclude preference and database writes on the host. Monitor backing allocation, inner free and volume pressure, stop on drift, timeout or exhaustion. Verify process settlement before detach. Preserve failures and occupied roots. No forced unmount. A new release must bind the exact reviewed code, quartet, operator and task, with irreversible single-use admission. Do not reuse earlier LV releases.
