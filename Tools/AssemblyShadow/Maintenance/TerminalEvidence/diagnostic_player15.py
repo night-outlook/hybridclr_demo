@@ -99,6 +99,12 @@ def observe(job, app, mode):
                 sealed_hashes={k:digest(v) for k,v in streams.items()})
         reason = rec['reason']
         state = rec['stateCode']
+    elif json.loads(read(app.parent/'build.json')).get('role') == 'paired':
+        from .paired15 import verify_pair
+        verify_pair(folder,request,proc.pid,check)
+        rec = recovery.inspect(folder/'raw.json.vm-recovery.json', request, proc.pid, check)
+        reason = rec['vmReason']
+        state = rec['stateCode']
     else:
         init.verify(init.strict_load(read(output)), request, dict(pid=proc.pid), check)
         trace.inspect(folder/'raw.json.native-trace.jsonl', request, proc.pid, check, require_complete=True)
@@ -125,7 +131,10 @@ def run(task):
     print(run_root, flush=True)
     publish(run_root/'app.json',encode(inventory))
     publish(run_root/'build.json',encode(dict(task=task, logStream='Player.log', app=str(app))))
-    for mode in ('initializer-control','initializer-failure','captured-generic'):
+    modes = ['initializer-control','initializer-failure']
+    if json.loads(read(job/'build.json')).get('role') != 'paired':
+        modes.append('captured-generic')
+    for mode in modes:
         observe(run_root,app,mode)
         require(members(app) == inventory,'application drift')
 
