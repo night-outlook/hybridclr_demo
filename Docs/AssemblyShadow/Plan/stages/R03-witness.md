@@ -174,3 +174,25 @@ The ordinary cap and free-space failures stand. LV credited zero recovery.
 The copy scenario excludes even the marker, receipt, probe and temporary
 rename. There is no approved peak or retained-failure bound. Keep all
 109 roots and eleven holds. Do not dispatch an Editor or Player.
+
+### Independent install disposition
+
+IR 07e03c50 and LV 91ccaa51 reconciled 15499685c offline. IR-384-01
+and 02 are resolved at model and record scope. LV independently matched
+the historical replay and focused ledger. The three host suites passed
+43, 56 and 115 tests in each of normal and optimized Python. The last
+suite covers layout, publication, graph and terminal contracts. It loaded
+the committed release_trial and prepare_build_only modules in memory,
+preserving paused work. Logs are in coordination maintenance under
+pi-59-2e4b19ee-39c4-4b8e-b49f-a873e21424f2,
+pi-59-d57e2b1d-9447-4b99-b8b6-704b9bc635a1 and
+pi-59-7804b214-07de-4921-b324-e54eff87529a respectively.
+
+Final locked decision in maintenance/pi-59-6e051f2f-87ad-47ab-8f6f-5f14c7e34e8d/decision.json.
+All 109 allocation rows match. Free 62,741 MiB. Ordinary
+entry and retained capacity both failed at zero growth. No retirement
+credit. IR-59-03 still requires enforceable writer limits and an
+independently admitted controller through quiescence. No fresh install,
+Captured 15, initializer control 0 or failure 19 has run. Verify control
+before failure. Keep ordinary OFF, the 22 focused rows, RC1–6, both
+R03 High findings and H2 open.
