@@ -6,7 +6,9 @@ import importlib.util
 import json
 import os
 from pathlib import Path
-import plistlib
+import resource
+import threading
+import stat
 import shutil
 import subprocess as sp
 import sys
@@ -21,8 +23,6 @@ COORD = WORK.parent/'.assembly-shadow-coordination'
 PI = '01a27ca1-c076-7701-8f18-1b1f64c324f1'
 TASK = 'c92877ab-d402-4c2a-8ccb-d73b5c265f04'
 RUN = POOL/TASK
-MOUNT = Path('/private/tmp/ash-'+TASK)
-IMAGE = RUN/'cases.sparseimage'
 CONTROL = POOL/'43f26493-75a3-4c2e-9133-e3ef83fde527'
 APP = CONTROL/'R03Isolated.app'
 PIN = '18a19322328aa279530061f39dd4434b22b8c4e06a20471feeeb54e120ab1c34'
@@ -31,10 +31,23 @@ ROSTER = '18d8e0ff5b27ad080141ea9117af1f44467d659b645647bf34ef6d04b9741b72'
 OLD, CURRENT = 16777231, 16777235
 RAW, HOLDS = 40123641856, 112074752
 MIB = 1024**2
-LIMIT = 320*MIB
-PROFILE = ('(version 1)(allow default)(deny network-outbound (remote ip "*:*"))'
-           '(deny file-write*)(allow file-write-data (literal "/dev/null"))'
-           '(allow file-write* (subpath (param "SCRATCH"))')
+LIMIT = 128*MIB
+PROFILE = ('(version 1)(allow default)(deny process-fork)(deny network*)'
+           '(deny file-read* (subpath (param "WORK")))(allow file-read* (subpath (param "APP"))'
+           '(subpath (param "CASE")))(deny file-write*)'
+           '(allow file-write-data (literal "/dev/null"))(allow file-write-create file-write-data')
+SCOPE = 'LV06B-fixed-output-v2'
+BUDGET = [38912, 8192, 128, 2]
+HELPERS = 'dd0202b901ed6501d752848131e8fdd930064dc9'
+TOOLS = {
+    '/Library/Frameworks/Python.framework/Versions/3.14/bin/python3': '07919b0fbf82742c24420d7dcadbd459f61bc1feb638eca02b81dccab2daf4d5',
+    '/usr/bin/sandbox-exec': '8290e4be7387a0df83cd1559e86afd880464f269450573d012795761fe298f16',
+    '/usr/sbin/lsof': '28c36d6b6dfcce1f544717b0d1961aa03441ee0a736fee3e1eaeb215c0fbff4c',
+    '/usr/bin/git': '179301dcb41ea78accc3fa0048a7e6f6710d891945a751a34addd622020c1818',
+    '/usr/bin/codesign': '214d455584d19abc0d74d02b9cbc7d3da6bdcb0596c235e6156dd9ed2f4e1ba7',
+    '/bin/ps': '472992c470606d28f577590decfecd7f4a20f832fd92c671bebc6d44790b5d02',
+    '/usr/bin/du': '95c489cf0c0e84cf235ab073500576efc6b681c7d8dcd0936cee4ebaefc15553',
+}
 MODES = ('initializer-control', 'initializer-failure', 'captured-generic')
 IR = HERE.parents[1]/'R03IR'
 sys.path[:0] = [str(IR), str(HERE.parent)]
@@ -49,26 +62,48 @@ def git(*args, cwd=DEMO):
     return sp.check_output(['/usr/bin/git', '--no-replace-objects', *args], cwd=cwd, timeout=30)
 
 
+def filehash(path):
+    with open(path, 'rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def bootstrap():
+    need(sys.flags.isolated and sys.flags.no_site and not sys.flags.optimize and sys.dont_write_bytecode,
+         'use -I -S -B')
+    need(sys.executable == next(iter(TOOLS)), 'unexpected interpreter')
+    for path, expected in TOOLS.items():
+        need(filehash(path) == expected, 'tool drift '+path)
+    need(git('show', 'HEAD:'+str(Path(__file__).resolve().relative_to(DEMO))) ==
+         Path(__file__).read_bytes(), 'runner drift')
+
+
 class Committed(importlib.abc.MetaPathFinder, importlib.abc.Loader):
-    """Do not import paused checkout edits."""
+    """Resolve project modules only from the frozen Git commit, including late imports."""
     def find_spec(self, fullname, path, target=None):
-        if fullname in ('lv08', 'prepare_build_only', 'release_trial'):
-            return importlib.util.spec_from_loader(fullname, self)
-        need(fullname not in ('lv13', 'managed_attempts', 'managed_replay'), 'paused input')
+        spec = importlib.machinery.PathFinder.find_spec(fullname, path)
+        if not spec or not spec.origin:
+            return None
+        location = Path(spec.origin)
+        if not location.is_relative_to(DEMO):
+            return None
+        need(location.suffix == '.py' and location.is_relative_to(DEMO/'Tools')
+             and location.resolve(strict=True) == location, 'unexpected project module')
+        return importlib.util.spec_from_file_location(fullname, location, loader=self)
 
     def exec_module(self, module):
-        path = IR/(module.__name__ + '.py')
-        data = git('show', 'dd0202b901ed6501d752848131e8fdd930064dc9:' + str(path.relative_to(DEMO)))
-        module.__file__ = str(path)
+        path = Path(module.__file__)
+        data = git('show', HELPERS+':'+str(path.relative_to(DEMO)))
         exec(compile(data, str(path), 'exec'), module.__dict__)
 
 
-sys.meta_path.insert(0, Committed())
-import release_player as player
-import variant_replay as replay
-from build_capture import read, sha, inventory
-from reproduce_release import identity
-from supervised_build import verify
+def load():
+    global player, replay, read, sha, inventory, identity, verify
+    sys.meta_path.insert(0, Committed())
+    import release_player as player
+    import variant_replay as replay
+    from build_capture import read, sha, inventory
+    from reproduce_release import identity
+    from supervised_build import verify
 
 
 def package():
@@ -132,28 +167,31 @@ def journal(event, **detail):
         os.fsync(f.fileno())
 
 
-def launch(folder, command, images):
-    scratch = MOUNT/('scratch-'+folder.name)
-    scratch.mkdir(mode=0o700)
-    env = dict(PATH='/usr/bin:/bin:/usr/sbin:/sbin', HOME=str(scratch), TMPDIR=str(scratch),
-               USER=os.environ['USER'], LOGNAME=os.environ['USER'], LANG='C')
-    allowed = ['Player.log', 'raw.json', replay.B1]
-    if folder.name != player.GENERIC:
+def wrapper(folder, mode, app=APP):
+    allowed = ['Player.log', 'raw.json', replay.B1, 'stdout.log', 'stderr.log']
+    if mode != player.GENERIC:
         allowed += [replay.TRACE, replay.RECOVERY]
-    prefix = ['/usr/bin/sandbox-exec', '-D', 'SCRATCH='+str(scratch)]
+    prefix = ['/usr/bin/sandbox-exec', '-D', 'WORK='+str(WORK.parent),
+              '-D', 'APP='+str(app), '-D', 'CASE='+str(folder)]
     rule = PROFILE
     for i, name in enumerate(allowed):
-        dest = folder/name
-        need(not os.path.lexists(dest), 'output exists')
-        prefix += ['-D', f'OUT{i}={dest}']
+        prefix += ['-D', f'OUT{i}={folder/name}']
         rule += f'(literal (param "OUT{i}"))'
-    prefix += ['-p', rule+')']
+    return prefix + ['-p', rule+')']
+
+
+def launch(folder, command, images):
+    env = dict(PATH='/usr/bin:/bin:/usr/sbin:/sbin', HOME=str(folder), TMPDIR=str(folder),
+               USER=os.environ['USER'], LOGNAME=os.environ['USER'], LANG='C')
+    prefix = wrapper(folder, folder.name)
     journal('wrapper', mode=folder.name, prefix=prefix, command=command)
+    barrier()
     start = time.monotonic_ns()
     result = dict(command=command, env=env, cwd=str(folder), parent=os.getpid(),
                   startNs=start, deadlineNs=start+180_000_000_000, runtimeAcceptance=False)
     player.save(folder/'launch.json', result)
     with (folder/'stdout.log').open('xb') as out, (folder/'stderr.log').open('xb') as err:
+        live_check()
         proc = sp.Popen(prefix+command, cwd=folder, env=env, start_new_session=True,
                         stdin=sp.DEVNULL, stdout=out, stderr=err, close_fds=True)
         result['pid'] = proc.pid
@@ -161,9 +199,8 @@ def launch(folder, command, images):
             journal('started', pid=proc.pid, mode=folder.name)
             result['observation'] = player.witness(proc, images, time.monotonic()+10)
             while proc.poll() is None:
-                need(time.monotonic_ns() < result['deadlineNs'] and
-                     shutil.disk_usage(MOUNT).free >= 32*MIB and
-                     shutil.disk_usage(POOL).free >= 63*1024*MIB, 'live floor or timeout')
+                live_check()
+                need(time.monotonic_ns() < result['deadlineNs'], 'timeout')
                 try:
                     proc.wait(timeout=.25)
                 except sp.TimeoutExpired:
@@ -173,6 +210,7 @@ def launch(folder, command, images):
             player.save(folder/'exit.json', result)
     need('groupSignalAttempt' not in result, 'forced shutdown')
     player.check_exit(result['exitCode'], result['expired'], result['remainingGroup'], result.get('observation'))
+    live_check()
     return result
 
 
@@ -236,105 +274,245 @@ def compare(folder, mode, baseline, signed):
     return row, end
 
 
-def authorize():
-    need(sys.flags.isolated and sys.flags.no_site and not sys.flags.optimize and sys.dont_write_bytecode,
-         'use -I -S -B')
-    owner = read(COORD/'LOCKS/workspace/owner.json')
-    need(os.environ.get('CODEX_THREAD_ID') == PI == owner['sessionIdentifier'] and
-         owner['pid'] == os.getppid() and owner['role'] == 'PRIMARY_IMPLEMENTATION', 'locked PI')
-    state = read(COORD/'STATE.json')
+OWNER = COORD/'LOCKS/workspace/owner.json'
+APPROVAL = COORD/'maintenance'/(TASK+'.json')
+ERRORS = []
+STOP = threading.Event()
+ROOTS = {}
+SLOT = 128*1024
+
+
+def record(path):
+    need(path.resolve(strict=True) == path and path.stat().st_nlink == 1, 'redirected authority')
+    return json.loads(path.read_bytes())
+
+
+def authority():
+    owner = record(OWNER)
+    reg = record(COORD/'SESSION/PRIMARY_IMPLEMENTATION.json')
+    need(owner['pid'] == os.getppid() and owner['role'] == reg['role'] == 'PRIMARY_IMPLEMENTATION'
+         and owner['sessionIdentifier'] == reg['sessionIdentifier'] == PI == os.environ.get('CODEX_THREAD_ID')
+         and reg['status'] == 'READY', 'locked PI')
+    state = record(COORD/'STATE.json')
     need(not state['activeTasks'] and state['developmentEnabled'] and not state['H2Passed']
          and not state['R03Accepted'] and not state['ReadyForHumanReviewGate'], 'state')
-    release = read(COORD/'maintenance'/(TASK+'.json'))
-    workspace = read(COORD/'WORKSPACE.json')
-    need(release['scope'] == 'retained-LV06B-three-process-only' and release['task'] == TASK
-         and release['workspace'] == workspace and release['operator'] == PI and
-         release['runner'] == sha(Path(__file__)) and release['budgetMiB'] == [38912,8192,320,256]
-         and release['approved'] is True, 'one-use approval')
-    for repo, spec in workspace['repositories'].items():
-        need(WORK/repo == Path(spec['path']) and
-             git('rev-parse','HEAD',cwd=WORK/repo).decode().strip() == spec['sha'], 'source pin')
-    need(git('show','HEAD:'+str(Path(__file__).resolve().relative_to(DEMO))) ==
-         Path(__file__).read_bytes(), 'runner drift')
-    for name, module in tuple(sys.modules.items()):
-        path = getattr(module, '__file__', None)
-        if path and Path(path).is_relative_to(DEMO/'Tools') and name not in (
-                'lv08', 'prepare_build_only', 'release_trial'):
-            need(Path(path).read_bytes() == git('show', 'HEAD:'+str(Path(path).relative_to(DEMO))),
-                 'module drift '+name)
+    release = record(APPROVAL)
+    workspace = record(COORD/'WORKSPACE.json')
+    need(release['scope'] == SCOPE and release['task'] == TASK and release['workspace'] == workspace
+         and release['operator'] == PI and release['runner'] == filehash(Path(__file__))
+         and release['budgetMiB'] == BUDGET and release['approved'] is True and
+         release['owner'] == owner and reg == release['registration'], 'one-use approval')
     for role in ('INDEPENDENT_REVIEW','LOCAL_VALIDATION'):
         ref = release['reviews'][role]
         item = COORD/'RESULTS'/(ref['id']+'.json')
-        result = read(item)
+        result = record(item)
         need(result['taskId'] == ref['id'] and ref['id'] in state['processedTasks'] and
-             result['role'] == role and sha(item) == ref['sha'] and result['status'] == 'COMPLETED'
+             result['role'] == role and filehash(item) == ref['sha'] and result['status'] == 'COMPLETED'
              and result['actualSHA'] == {k:v['sha'] for k,v in workspace['repositories'].items()}
+             and result['reviewedProposalTaskId'] == TASK and result['reviewedScope'] == SCOPE
+             and result['reviewedBudgetMiB'] == BUDGET and result['reviewedRunnerSHA256'] == release['runner']
              and result['readyForScopedPlayer'] is True, 'independent release review')
     return release
 
 
-def hdi(*args):
-    return sp.check_output(['/usr/bin/hdiutil', *args], timeout=90, stdin=sp.DEVNULL)
+def initial():
+    global RELEASE
+    RELEASE = authority()
+    birthday = sp.check_output(['/bin/ps','-p',str(os.getppid()),'-o','lstart='], timeout=5).decode().strip()
+    need(birthday and birthday == RELEASE['parentBirth'], 'PI parent changed')
+    for repo, spec in RELEASE['workspace']['repositories'].items():
+        need(WORK/repo == Path(spec['path']) and
+             git('rev-parse','HEAD',cwd=WORK/repo).decode().strip() == spec['sha'], 'source pin')
 
 
-def device():
-    image, = [x for x in plistlib.loads(hdi('info','-plist'))['images'] if x.get('image-path') == str(IMAGE)]
-    dev, = [v['dev-entry'] for v in image['system-entities'] if v.get('mount-point') == str(MOUNT)]
-    need(MOUNT.is_mount() and MOUNT.resolve(strict=True) == MOUNT and
-         MOUNT.stat().st_dev != CURRENT and shutil.disk_usage(MOUNT).total <= 256*MIB, 'private image')
-    return dev
+def directory(path):
+    info = path.lstat()
+    need(stat.S_ISDIR(info.st_mode) and info.st_dev == CURRENT and path.resolve() == path, 'root drift')
+    return info.st_ino
+
+
+def live_check():
+    need(not ERRORS, str(ERRORS))
+    need(authority() == RELEASE, 'authority withdrawn')
+    need(shutil.disk_usage(POOL).free >= 63*1024*MIB, 'host pressure')
+    need({p:directory(p) for p in POOL.iterdir()} == ROOTS, 'pool identities changed')
+    allocated = 0
+    for item in RUN.iterdir():
+        if item.name in MODES:
+            directory(item)
+            allowed = replay.OUTPUTS | {'diagnostic.json', replay.TRACE, replay.RECOVERY}
+            paths = list(item.iterdir())
+            need(all(p.name in allowed for p in paths), 'unlisted case file')
+        else:
+            need(item.name in ('events.jsonl', 'terminal.json'), 'unlisted output')
+            paths = [item]
+        for p in paths:
+            t = p.lstat()
+            need(stat.S_ISREG(t.st_mode) and t.st_nlink == 1 and t.st_dev == CURRENT and
+                 t.st_size <= 2*MIB, 'output identity or size')
+            allocated += t.st_blocks*512
+    need(allocated <= 112*MIB, 'growth limit')
+
+
+def monitor():
+    while not STOP.wait(.2):
+        try:
+            live_check()
+        except BaseException as exc:
+            ERRORS.append(repr(exc))
+            return
+
+
+def quiet():
+    check = sp.run(['/usr/sbin/lsof','-nP','+D',str(RUN)], capture_output=True, timeout=10)
+    need(check.returncode == 1 and not check.stdout and not check.stderr, 'output handles remain')
+    processes = sp.check_output(['/bin/ps','-axo','comm='],timeout=5).decode().splitlines()
+    need(not any(Path(line.strip()).name in ('R03Isolated','Unity','bee_backend','il2cpp')
+                 for line in processes), 'active competing process')
+
+
+def barrier():
+    quiet()
+    journal('barrier', capacity=space(False))
+    live_check()
+
+
+def joined(folder, mode, end):
+    events = [json.loads(l) for l in (RUN/'events.jsonl').read_bytes().splitlines()]
+    wrappers = [e for e in events if e['event']=='wrapper' and e['mode']==mode]
+    starts = [e for e in events if e['event']=='started' and e['mode']==mode]
+    need(len(wrappers)==len(starts)==1 and wrappers[0]['prefix']==wrapper(folder, mode)
+         and wrappers[0]['command']==end['command'] and starts[0]['pid']==end['pid']
+         and wrappers[0]['ns'] < end['startNs'] < starts[0]['ns'] < end['waitedNs'],
+         'wrapper or PID join')
+
+
+def reserve():
+    with (RUN/'terminal.json').open('xb') as stream:
+        stream.write(b'{"status":"UNRESOLVED"}'.ljust(SLOT))
+        stream.flush()
+        os.fsync(stream.fileno())
+    player.sync(RUN)
+    player.sync(POOL)
+
+
+def terminal(result):
+    data = json.dumps(result, sort_keys=True).encode()
+    need(len(data) <= SLOT, 'terminal reserve')
+    with (RUN/'terminal.json').open('r+b') as stream:
+        need(stream.write(data.ljust(SLOT)) == SLOT, 'terminal short write')
+        stream.flush()
+        os.fsync(stream.fileno())
+    need(record(RUN/'terminal.json') == result, 'settlement readback')
 
 
 def execute():
-    release = authorize()
-    need(not os.path.lexists(RUN) and not os.path.lexists(MOUNT), 'spent or occupied')
+    global ROOTS
+    need(not os.path.lexists(RUN), 'spent')
+    resource.setrlimit(resource.RLIMIT_FSIZE, (2*MIB, 2*MIB))
     baseline, signed = package()
     for mode in MODES:
         player.target(mode)
-    initial = space(True)
+    first = space(True)
     RUN.mkdir(mode=0o700)
-    journal('spent', release=release, capacity=initial, signed=signed, previousDevice=OLD,
-            priorIndexIdentityMatched=False, buildAccepted=False, runtimeAcceptance=False)
-    player.sync(RUN)
-    player.sync(POOL)
-    attached = False
+    reserve()
+    disposition = dict(task=TASK, status='HELD', runtimeAcceptance=False, buildAccepted=False,
+                       currentSourceAcceptance=False, errors=[], observations=[])
+    worker = threading.Thread(target=monitor, daemon=True)
     try:
-        hdi('create','-size','256m','-layout','GPTSPUD','-fs','HFS+','-volname','R03ControlC928',
-            '-type','SPARSE',str(IMAGE))
-        MOUNT.mkdir(mode=0o700)
-        hdi('attach','-nobrowse','-noautoopen','-mountpoint',str(MOUNT),'-plist',str(IMAGE))
-        attached = True
-        disk = device()
-        results = []
+        ROOTS = {p:directory(p) for p in POOL.iterdir()}
+        journal('spent', release=RELEASE, capacity=first, signed=signed, previousDevice=OLD,
+                priorIndexIdentityMatched=False, buildAccepted=False, runtimeAcceptance=False)
+        worker.start()
         previous = 0
+        results = disposition['observations']
         for mode in MODES:
-            need(device() == disk and shutil.disk_usage(MOUNT).free >= 96*MIB and
-                 authorize() == release, 'launch barrier')
-            journal('ready', mode=mode, capacity=space(False))
-            row, end = observe(MOUNT/mode, mode, baseline, signed)
+            barrier()
+            row, end = observe(RUN/mode, mode, baseline, signed)
+            joined(RUN/mode, mode, end)
             need(end['startNs'] > previous and all(row['pid'] != r['pid'] and row['runId'] != r['runId']
                  and row['birth'] != r['birth'] for r in results), 'process chain')
             previous = end['waitedNs']
             results.append(row)
             journal('case', observation=row)
-        need([compare(MOUNT/m, m, baseline, signed)[0] for m in MODES] == results and
-             package() == (baseline, signed), 'final readback')
-        journal('readback', codes=[x['firstFailure'] for x in results], currentSourceAcceptance=False)
+            barrier()
+        for mode, expected in zip(MODES, results, strict=True):
+            row, end = compare(RUN/mode, mode, baseline, signed)
+            joined(RUN/mode, mode, end)
+            need(row == expected, 'final readback')
+        need(package() == (baseline, signed), 'final app drift')
+        journal('readback', codes=[x['firstFailure'] for x in results])
+        events = [json.loads(l) for l in (RUN/'events.jsonl').read_bytes().splitlines()]
+        need([e['observation'] for e in events if e['event']=='case'] == results, 'journal mismatch')
+        barrier()
     except BaseException as exc:
-        journal('failed', reason=repr(exc)[:2048])
-        raise
+        disposition['firstFailure'] = repr(exc)[:2048]
     finally:
-        if attached:
-            hdi('detach', device())
-        journal('settlement', capacity=space(False), image=sha(IMAGE) if IMAGE.is_file() else None)
-    journal('complete', runtimeAcceptance=False, buildAccepted=False)
+        STOP.set()
+        if worker.ident is not None:
+            worker.join(10)
+        for label, action in [('quiet',quiet), ('space',lambda:space(False)), ('authority',live_check),
+                              ('journal',lambda:filehash(RUN/'events.jsonl'))]:
+            try:
+                disposition[label] = action()
+            except BaseException as exc:
+                disposition['errors'].append([label, repr(exc)[:1024]])
+        if not worker.is_alive() and not disposition['errors'] and not ERRORS:
+            disposition['status'] = 'FAILED_SETTLED' if 'firstFailure' in disposition else 'COMPLETE'
+        disposition['latched'] = ERRORS
+        terminal(disposition)
+    need(disposition['status']=='COMPLETE', 'stopped, inspect terminal record')
+
+
+def fixture():
+    """Exercise the wrapper with an inert file writer, no Player, Editor or mount."""
+    import tempfile
+    code = """import os, resource, signal, sys
+signal.signal(signal.SIGXFSZ, signal.SIG_IGN)
+assert resource.getrlimit(resource.RLIMIT_FSIZE) == (2097152, 2097152)
+for name in sys.argv[1:]:
+ with open(name,'xb') as out:out.write(b'data')
+try:
+ open('other','xb')
+except PermissionError:pass
+else:raise RuntimeError('extra output')
+try:
+ with open('raw.json','ab',buffering=0) as f:
+  f.write(b'x'*2097152)
+  f.write(b'x')
+except OSError as err:assert err.errno==27
+else:raise RuntimeError('file cap')
+try:
+ os.fork()
+except PermissionError:pass
+else:os._exit(3)
+print('ok')
+"""
+    resource.setrlimit(resource.RLIMIT_FSIZE, (2*MIB, 2*MIB))
+    for mode in MODES:
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp).resolve()
+            args = wrapper(folder, mode)
+            names = [Path(s.split('=', 1)[1]).name for s in args if s.startswith('OUT')]
+            result = sp.run([*args, sys.executable, '-I','-S','-B','-c',code,*names],
+                            cwd=folder, timeout=20, stdout=sp.PIPE, check=True)
+            need(result.stdout == b'ok\n' and {p.name for p in folder.iterdir()} == set(names)
+                 and (folder/'raw.json').stat().st_size == 2*MIB, 'sandbox constraints')
+            print(mode, names, 'bounded')
 
 
 if __name__ == '__main__':
-    if sys.argv[1:] == ['inspect']:
+    bootstrap()
+    if sys.argv[1:] == ['execute']:
+        initial()
+        load()
+        execute()
+    elif sys.argv[1:] == ['inspect']:
+        load()
         print(space(True), package()[1])
         print([str(player.target(mode)) for mode in MODES])
-    elif sys.argv[1:] == ['execute']:
-        execute()
+    elif sys.argv[1:] == ['fixture']:
+        load()
+        fixture()
     else:
-        raise ValueError('inspect or execute')
+        raise ValueError('inspect, fixture or execute')

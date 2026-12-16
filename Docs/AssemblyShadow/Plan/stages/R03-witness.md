@@ -232,3 +232,35 @@ and full-application verification. Repeat the interpretation before detach.
 No approval for any new Editor or current-source execution follows. In
 particular this cannot establish the new managed calls after terminal 15,
 the new initializer callback, either R03 High, R03 acceptance or H2.
+
+### Fixed output revision
+
+The sparse image proposal was rejected by IR a0110b4d and LV 8d2f778e.
+It was never released. This revision supersedes the storage, wrapper and
+settlement design for the same unused task. Scope LV06B-fixed-output-v2.
+No disk image, mount, attach, child helpers or writable scratch subtree.
+Only three new case directories are allowed. The hard inherited file-size
+limit is 2 MiB, including console streams. The sandbox permits only
+specified destinations and /dev/null, refuses fork and network access
+and denies reads of other project data. The selected app and case are
+readable. The case directory serves as HOME and TMPDIR. The fixture
+exercises the actual profile using a file writer, without any Unity run.
+
+PI proposes [38912, 8192, 128, 2] MiB for pool ceiling, host peak
+allowance, retained growth and individual file limit. At most 14 files
+per case plus two root files gives 88 MiB of regular file payload.
+Allocation is sampled at 112 MiB with a 128 MiB total cap. A 128 KiB
+terminal record is reserved before launch. The 8 GiB host allowance
+includes OS headroom, not a claim to constrain unrelated system services.
+Keep the 64/63 GiB host floors and 50 GiB projected minimum. Poll free
+space, ownership, root identities, case files and authority through
+observation. Reconcile the complete pool at barriers. Check for open
+handles and competing processes. Never retry. A HELD or missing final
+record preserves ownership for PI investigation. No prior failed check
+is retroactively cleared. No general change to the ordinary storage cap.
+
+All project imports come from fixed Git blobs at dd0202b90. The runner
+and tools, operator registration and parent start, workspace, exact
+reviews and approval must match. A separate locked PI release is required.
+Reviewers evaluate the new bounded observation only. No install or build
+authority, no continuity claim and no current-source credit.
