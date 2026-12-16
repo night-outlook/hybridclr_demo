@@ -90,7 +90,7 @@ def verify_proof(project, packages, raw, proof, nonce, pid):
     require(type(pid) is int and pid > 0 and re.fullmatch('[0-9a-f]{32}', nonce)
             and int(nonce, 16) > 0, 'launch identity')
     expected = dict(phase='import-only', nonce=nonce, project=str(project),
-                    editor=str(UNITY/'MacOS/Unity'), version='2022.3.62f2',
+                    editor=str(UNITY.parent), version='2022.3.62f2',
                     **{key: digest(value) for key, value in raw.items()},
                     pid=pid, packages=package_rows(project, packages))
     require(encode(json.loads(proof.decode('utf-8'), object_pairs_hook=unique)) == encode(expected),

@@ -35,6 +35,23 @@ def grant(job, proc, owner, proof, anchor, deadline):
     publish(job/'continue', proof)
 
 
+def stop_compiler(proc, job):
+    """Only the dedicated Roslyn server left in this Editor group after exit."""
+    if proc.poll() is None:
+        return
+    rows = sp.check_output(['ps','-Ao','pid=,pgid=,command='], text=True).splitlines()
+    for line in rows:
+        fields = line.split(None, 2)
+        if len(fields) != 3 or fields[1] != str(proc.pid):
+            continue
+        expected = 'dotnet exec '+str(UNITY/'DotNetSdkRoslyn/VBCSCompiler.dll')+' -pipename:'
+        if fields[2].startswith(expected):
+            pid = int(fields[0])
+            handles = sp.run(['lsof','-nP','-p',str(pid)], capture_output=True)
+            if bytes(job) + b'/' in handles.stdout and os.getpgid(pid) == proc.pid:
+                os.kill(pid, signal.SIGTERM)
+
+
 def settled(job, proc):
     if proc.poll() is None:
         return False
@@ -121,6 +138,7 @@ def run():
             raise
         finally:
             out.close()
+            stop_compiler(proc, job)
             for _ in range(60):
                 if settled(job, proc):
                     break

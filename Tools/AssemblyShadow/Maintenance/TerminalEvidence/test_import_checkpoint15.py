@@ -62,7 +62,7 @@ class ImportCheckpoint(unittest.TestCase):
             nonce = 'ab'*16
             raw_records_initial = raw_records(project)
             obj = dict(phase='import-only', nonce=nonce, project=str(project),
-                       editor=str(UNITY/'MacOS/Unity'), version='2022.3.62f2',
+                       editor=str(UNITY.parent), version='2022.3.62f2',
                        **{k:digest(v) for k,v in raw_records_initial.items()},
                        pid=1234, packages=package_rows(project, packages))
             with self.assertRaisesRegex(ValueError, 'noncanonical'):
