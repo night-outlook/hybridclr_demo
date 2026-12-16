@@ -26,3 +26,44 @@ IR f79caa96 cleared 4C offline only. From the demo root use `Tools.AssemblyShado
 4. Hold package and inputs; join request, nonce, role, PID, birth, group and sampled loaded images to the sealed run, both streams and external exit. Require independent record comparison, B1, per-attempt diagnostics and unchanged recovery. Reject ambiguity, interruption, missing producers or contradictory evidence. IR independently checks the sealed chain before any credit.
 
 This is not a driver, space exception or release. No ordinary generation is admitted. The source capsule and in-memory transform do not prove a successful install, generation, link, signature, launch or runtime behavior.
+
+## Captured 15 offline admission review
+
+16 December 2026. IR-59-01 and IR-59-02 now have a host experiment.
+The independent manifest comes from the fixed 19c4157fe tree with a
+separate SHA-256 pin. Preflight reconstructs every input from that tree,
+the capsule and the specified local environment. Only five baseline
+assemblies enter Assets. Three stimuli remain external. Editor templates
+are inert text outside Assets. The final snapshot readback precedes an
+exclusive snapshot-complete.json write. No Editor process, installation,
+generation or build is part of that entry. The marker alone proves none
+of those facts for any external process.
+
+The test opt-in R03_HOST_OBJECTS=1 compiles an original, a derived and a
+probe object under Apple Clang. The initial observation fixed the three
+host header rosters by path and digest. The derived unit adds six SDK
+headers. The repeat measured 1035, 1041 and 981 dependencies respectively.
+See coordination maintenance/pi-59-9bbb7301-3b5c-4472-97a8-7df72d3cd9f8/evidence.json
+(SHA-256 9e8e0c35fa59ff7a10dc4a1a81e584cc802fd8b1e2371122e02cbd131285c890).
+Each syntax scan and object compile has a separate depfile and include
+trace digest. Only unconditional literal includes are supported. Checks
+cover a proposed two-object roster. There was no link. Temporary host
+objects were discarded after readback. Locked private scratch, read-only
+compiler inputs and repeated hashes cannot exclude transient changes by
+the owner. No live Bee action or immutable production read is claimed.
+
+IR-59-03 stays open. A future separate install phase must authenticate the
+resolved package tree, SDK, actual Editor and approved phase before use,
+verify the original installed inventory, add only the pinned probe,
+repeat VerifyCore and seal both inventories before GenerateAll. Require
+external process and write evidence through child exit and quiescence.
+Reject any later phase or incomplete coverage. GenerateAll can build
+scripts and export. The unchanged full Build method is unsuitable.
+
+The 109 retained roots occupy 40,123,641,856 bytes. A zero-growth
+space_policy plan at 62,843 MiB free failed both ordinary limits.
+Preserve all holds. No bounded live phase is established until the phase
+budget covers the private volume, host logs, external IPC, Unity helpers,
+services and caches, delayed writes, failure retention and readback.
+A measured estimate or a previous scoped release cannot replace those
+bounds. No Unity, Player, R03 acceptance or H2 credit follows.

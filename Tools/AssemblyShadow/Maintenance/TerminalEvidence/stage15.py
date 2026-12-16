@@ -2,6 +2,7 @@
 import json
 import os
 import stat
+import subprocess
 from hashlib import sha256
 from pathlib import Path
 
@@ -15,21 +16,31 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
+REVISION = '19c4157fe3291697f2cce35829f525ad8a59c29c'
+MANIFEST = '75162ec5036e6d1483e776cdf201fd7bbd2857cae7455a1552e2f075da1bcfc6'
+
+
+def fixed_blob(relative):
+    return subprocess.check_output(['git', '--no-replace-objects', 'cat-file', 'blob',
+                                    REVISION + ':' + relative], cwd=HERE.parents[3], timeout=30)
+
+
 def payload():
     units = composite()
     files = {('Assets/' if k.endswith('.cs') else 'diagnostic/vm/') + k: v
              for k, v in units.items()}
     files.update({'Assets/Editor/'+p.name: read(p) for p in EDITOR})
     files['reference/vm/AssemblyShadow.cpp'] = read(VM)
-    pins = read(HERE/'stage15-pins.json')
+    path = HERE/'stage15-pins.json'
+    pins = fixed_blob(str(path.relative_to(HERE.parents[3])))
+    require(digest(pins) == MANIFEST and read(path) == pins, 'unapproved source manifest')
     require({k: digest(v) for k, v in files.items()} == json.loads(pins), 'capsule source drift')
     files['sources.json'] = pins
     return files
 
 
-def verify(root):
+def check_tree(root, files):
     require(root.resolve(strict=True) == root and root.is_dir(), 'capsule root')
-    files = payload()
     expected = {Path(k) for k in files}
     expected.update(parent for k in files for parent in Path(k).parents if parent != Path('.'))
     seen = set()
@@ -48,6 +59,11 @@ def verify(root):
                 visit(path)
     visit(root)
     require(seen == expected, 'missing capsule entry')
+
+
+def verify(root):
+    files = payload()
+    check_tree(root, files)
     return digest(files['sources.json'])
 
 
@@ -58,11 +74,15 @@ def stage(parent):
             'private scratch required')
     files = payload()
     root = parent/'captured15.sources'
+    write_tree(root, files)
+    verify(root)
+    return root
+
+
+def write_tree(root, files):
     root.mkdir(mode=0o700)
     for name, data in files.items():
         path = root/name
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open('xb') as stream:
             stream.write(data)
-    verify(root)
-    return root

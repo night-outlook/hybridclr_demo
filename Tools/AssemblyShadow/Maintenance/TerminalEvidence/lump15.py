@@ -1,4 +1,4 @@
-"""Derive one diagnostic Bee input in memory; never change the installation."""
+"""Syntax-only transformation. Active includes require independent compiler evidence."""
 from .captured import read, require
 from .stage15 import digest, verify
 

@@ -1,10 +1,12 @@
 # Assembly Shadow progress
 
+[Captured 15 offline admission review](stages/R03-witness.md#captured-15-offline-admission-review) · Three host objects checked. Live phase isolation, storage and independent review remain open.
+
 **[Native ON built and checked read-only](stages/R03-editor-admission.md#native-on-generation-verified)** · Strict signature verification failed on ScriptingAssemblies.json. Keep the original. [427 compiler products checked](stages/R03-editor-admission.md#compiler-evidence-and-link-map-boundary). [Measured link verified](stages/R03-editor-admission.md#measured-on-link-verified). [Derived ON copy passed strict verification](stages/R03-editor-admission.md#derived-on-package-verified). [OFF generation verified](stages/R03-editor-admission.md#off-generation-and-independent-readback). [Derived OFF copy and managed pair verified](stages/R03-editor-admission.md#derived-off-package-verified). [Structural fixtures and replay verified](stages/R03-editor-admission.md#structural-fixtures-and-replay-verified). [Production integration verified](stages/R03-editor-admission.md#production-integration-verified). Three earlier pressure stops remain failed. [17 signed cases checked before interruption](stages/R03-editor-admission.md#signed-campaign-interrupted-after-17-verified-cases). [All 28 observations checked across two runs](stages/R03-editor-admission.md#signed-runtime-observations-verified). [IR reconciled the records and PI verified both raw ledgers](stages/R03-editor-admission.md#independent-record-reconciliation-and-supplemental-readback). [Terminal variant plan](stages/R03-editor-admission.md#terminal-variant-evidence-plan).
 
 **[LV12R · IR reconciled three OFF observations](../History/M07R/R03/fresh-on-lv07/ACCOUNTING/LV07-R03/RECOVERY/LV12R_RESULT.md)** · The baseline and two ordinary metadata loads completed. LV12 remains a separate failed attempt. Keep all 109 roots and eleven holds. [Archive reconstruction verified](stages/R03-editor-admission.md#three-archived-streams-verified). Ordinary large writes remain blocked.
 
-**15 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
+**16 Dec 2026 · M07R / R03 · Two High findings open · H2 pending**
 
 **[Resource campaign](stages/R03-H2-evidence.md#production-resource-generation-and-replay)** · 755 Editor tests passed. LV completed integration and 36 Player runs, including six expected negative exits. R00 timing is observational. IR reconciled the derived packages, settings restoration, integration and all 36 Player receipts. IR replayed both P4/P5 packages. The second confirmed unchanged recovery across each canary call. Graph and class inventory checks have documented limits.
 
