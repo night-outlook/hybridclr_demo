@@ -48,3 +48,14 @@ def candidate(capsule, snapshot):
     files['Assets/Editor/InstallOnly15.cs'] = code.encode()
     completed(capsule, snapshot)
     return files
+
+
+def review_inputs(capsule, snapshot):
+    """Bind the candidate to a measured package reference without opening Unity."""
+    from .install_packages15 import preflight
+
+    files = candidate(capsule, snapshot)
+    reference = preflight(files['Packages/manifest.json'], HERE.parents[3]/'Library/PackageCache')
+    completed(capsule, snapshot)
+    return dict(files={k: digest(v) for k, v in files.items()}, reference=reference,
+                project=str(snapshot.parent/'install15.project'), admitted=False)
