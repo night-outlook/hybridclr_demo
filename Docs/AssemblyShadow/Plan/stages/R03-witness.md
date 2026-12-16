@@ -85,9 +85,8 @@ The offline install model mirrors PinnedSourceInstaller.BuildSourceHashes.
 It matched 1,028 paths against pinned Git blobs including the generated
 stubs. The canonical path, source, size and SHA-256 roster hashes to
 698979d348f1e67c840de851ac9a7f53caba61c2bf551b7f8ca9be44cec7ef99.
-Synthetic before/after inventories allow exactly the receipt plus those
-files before overlay and one additional probe afterward. Reconcile checks
-the source list and selected receipt fields only. A future phase must
+The original synthetic inventories omitted an installer-written marker.
+See the version correction below for the revised inventory and checks. A future phase must
 authenticate the entire actual receipt, original installation and captured
 inventories separately. No installer ran.
 
@@ -139,3 +138,39 @@ No previous ceiling is active. No protected root is eligible for removal here.
 
 All four rows remain unbounded for this new role. Require a fresh admission
 decision after these are resolved. The host check supplies no Player credit.
+
+### Installer version correction and historical cross-check
+
+IR 384bf443 and LV 6bd64df4 independently found that the synthetic
+positive case omitted the installer-written version marker. The earlier
+1,029/1,030 counts are invalid. The pinned source receipt has 1,028 rows.
+InstallerController.WriteLocalVersion writes a separate nine-byte file
+at hybridclr/generated/libil2cpp-version.txt. Unity's bundled Mono ran
+the exact WriteAllText statement in isolation with the pinned 8.14.1
+version. The bytes were efbbbf382e31342e31 including the UTF-8 preamble.
+See maintenance/pi-59-96b2188e-065e-497e-b1dd-6455de5671ca/version.json.
+The installation receipt takes the initial count to 1,030, and the
+probe takes it to 1,031. Both inventories reject missing, changed,
+BOM-free or unexplained additional generated files.
+
+The postcommit b70c9abfc compile is recorded separately at
+maintenance/pi-59-45ba0f6f-d8a4-45d4-b8c8-d9107f6e76a1/compile.json
+(07149bd13d4056271c1445bb28c728853265bc406fbffd4e8262bd8605a2bbf3).
+The corrected version check compiled at
+maintenance/pi-59-813bf14c-7b7b-4ad6-829c-027e3c5cd959/compile.json
+(a8c3d130edaca86b608ce416f83de8a23456c956d402f4558949b3753d54c1b0).
+Each used 94 references including the checkout Library HybridCLR DLLs.
+
+PI rechecked 19 LV06-B reports against the fixed return and current Git,
+both replay records and the play receipt. The three distinct historical
+processes reported control 0 in state 6, failure 19 in state 9 and
+captured 15 in state 9. The prepared and final initializer fields stayed
+at 3. Recorded captured invocation threw. All 15 fixture hashes and eight
+assignment, result and journal joins matched. The 22 focused rows remain
+outstanding. See maintenance/pi-59-d57e2b1d-9447-4b99-b8b6-704b9bc635a1
+for the comparison and 56 host checks per mode. No current-process credit.
+
+The ordinary cap and free-space failures stand. LV credited zero recovery.
+The copy scenario excludes even the marker, receipt, probe and temporary
+rename. There is no approved peak or retained-failure bound. Keep all
+109 roots and eleven holds. Do not dispatch an Editor or Player.

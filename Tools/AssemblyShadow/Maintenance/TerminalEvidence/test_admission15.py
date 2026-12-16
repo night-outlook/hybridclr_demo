@@ -81,11 +81,25 @@ class Admission(unittest.TestCase):
         before = [dict(path=r['path'], sha256=r['sha256'], size=r['size']) for r in rows]
         before.append(dict(path='assembly-shadow-install.json', sha256=stage15.digest(raw),
                            size=len(raw)))
+        marker = dict(path='hybridclr/generated/libil2cpp-version.txt', size=9,
+                      sha256='21ff4a6aabf9e962c439c0508dd64f3a6c1a42337c79e872eb02f46b6f89160a')
+        self.assertEqual(install.installed_version(), marker)
+        self.assertNotIn(marker['path'], [row['path'] for row in receipt['sourceFileHashes']])
+        before.append(marker)
         before.sort(key=lambda r: r['path'])
         probe = (self.capsule/'diagnostic/vm/AssemblyShadowR03Probe.cpp').read_bytes()
         extra = dict(path='vm/AssemblyShadowR03Probe.cpp', sha256=stage15.digest(probe), size=len(probe))
         after = sorted(before + [extra], key=lambda r: r['path'])
         install.reconcile(self.capsule, before, after, raw)
+        self.assertEqual((len(before), len(after)), (1030, 1031))
+        for inventory in (before, after):
+            for replacement in ([], [dict(marker, size=6, sha256=stage15.digest(b'8.14.1'))],
+                                [dict(marker, sha256='0'*64)], [marker, dict(marker, path='hybridclr/generated/extra')]):
+                changed = sorted([r for r in inventory if r != marker] + replacement,
+                                 key=lambda r: r['path'])
+                with self.assertRaisesRegex(ValueError, 'unexpected install inventory'):
+                    install.reconcile(self.capsule, changed if inventory is before else before,
+                                      changed if inventory is after else after, raw)
         for changed in (dict(receipt, schemaVersion=True), dict(receipt, defaultShadowMacro=1),
                         dict(receipt, repositories={}), dict(receipt, unexpected=1)):
             with self.assertRaisesRegex(ValueError, 'install receipt inputs'):

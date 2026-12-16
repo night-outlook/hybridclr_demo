@@ -81,6 +81,27 @@ def core():
     return [files[key] for key in sorted(files)]
 
 
+VERSION_PATH = 'hybridclr/generated/libil2cpp-version.txt'
+
+
+def installed_version():
+    """Unity 2022 Mono WriteLocalVersion uses Encoding.UTF8 with its preamble."""
+    package = WORK/'hybridclr_unity'
+
+    def pinned(name):
+        return subprocess.check_output(['git', '--no-replace-objects', 'cat-file', 'blob',
+                                        REPOS['hybridclr_unity'] + ':' + name],
+                                       cwd=package, timeout=30)
+
+    version = json.loads(pinned('package.json'))['version']
+    writer = pinned('Editor/Installer/InstallerController.cs')
+    require(version == '8.14.1' and
+            writer.count(b'File.WriteAllText(LocalVersionFile, PackageVersion, Encoding.UTF8);') == 1
+            and VERSION_PATH.encode() in writer, 'version writer')
+    data = version.encode('utf-8-sig')
+    return dict(path=VERSION_PATH, size=len(data), sha256=digest(data))
+
+
 def receipt_model(capsule, rows):
     pins = json.loads(project_pins(capsule.parent/'install15.project'))
     repos = {k: pins[k] for k in ('hybridclr', 'hybridclrUnity', 'il2cppPlus', 'demo')}
@@ -108,6 +129,7 @@ def reconcile(capsule, before, after, receipt_bytes):
     receipt = json.loads(receipt_bytes.decode('utf-8'), object_pairs_hook=unique)
     require(encode(receipt) == encode(receipt_model(capsule, rows)), 'install receipt inputs')
     first = [{k: v for k, v in row.items() if k != 'source'} for row in rows]
+    first.append(installed_version())
     first.append(dict(path='assembly-shadow-install.json', sha256=digest(receipt_bytes),
                       size=len(receipt_bytes)))
     probe = read(capsule/'diagnostic/vm/AssemblyShadowR03Probe.cpp')

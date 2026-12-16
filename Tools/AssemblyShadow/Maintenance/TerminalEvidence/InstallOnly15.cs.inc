@@ -39,7 +39,11 @@
             string receipt = Path.Combine(native, "assembly-shadow-install.json");
             string installed = ShadowHash.File(receipt);
             CheckFile(native, "vm/AssemblyShadow.cpp", "@VM@");
+            CheckFile(native, "hybridclr/generated/libil2cpp-version.txt",
+                "21ff4a6aabf9e962c439c0508dd64f3a6c1a42337c79e872eb02f46b6f89160a");
             var before = Inventory(native);
+            if (before.Length != 1030)
+                throw new BuildFailedException("Unexpected installed file count.");
             const string probe = "vm/AssemblyShadowR03Probe.cpp";
             CheckInputs(project);
             File.Copy(Path.Combine(project, "diagnostic", probe), Path.Combine(native, probe), false);
