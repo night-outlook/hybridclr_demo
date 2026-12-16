@@ -137,8 +137,14 @@ def run(task):
     require(str(UUID(task)) == task and json.loads(read(LOCK))['pid'] == os.getppid(), 'owner')
     job = POOL/task
     app = job/'Diagnostic.app'
-    require(read(job/'result.txt').startswith(b'Succeeded 0 ') and
-            json.loads(read(job/'exit.json'))['code']==0,'build')
+    if (job/'measured.json').is_file():
+        seal=json.loads(read(job/'measured.json'))
+        from .native_replay15 import inventory as app_inventory
+        require(seal['application']==app_inventory(app) and seal['binary']==digest(read(job/'GameAssembly.dylib'))
+                and json.loads(read(job/'strict.result'))['code']==0,'measured app')
+    else:
+        require(read(job/'result.txt').startswith(b'Succeeded 0 ') and
+                json.loads(read(job/'exit.json'))['code']==0,'build')
     sp.run(['/usr/bin/codesign','--verify','--deep','--strict',app],check=True)
     inventory = members(app)
     run_root = POOL/str(uuid4())

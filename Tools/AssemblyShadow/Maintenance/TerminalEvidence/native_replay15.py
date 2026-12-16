@@ -1,0 +1,206 @@
+"""Measure fresh arm64 compilation from a pinned Unity Bee graph, preserving the original app."""
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+import json
+import os
+from pathlib import Path
+import shlex
+import shutil
+import subprocess as sp
+import sys
+import threading
+import time
+from uuid import UUID, uuid4
+from ..storage_guard import POOL, LOCK, GIB, prepare
+from .captured import HERE, require, read
+from .import_checkpoint15 import NATIVE as NATIVE_TREE
+from .install_live15 import publish
+from .preflight15 import encode
+from .lump15 import derive
+sys.path.insert(0,str(HERE.parent))
+from resource_bee_probe import CXX, LD, PINS, digest
+from resource_native_actions import (ARCHIVE, ARCHIVE_HASH, RUNTIME, RUNTIME_HASH,
+        PROFILE, Inputs, members, dependencies, link_inputs, inventory, compare, NATIVE, SEAL)
+
+
+def trace(path, products):
+    lines = path.read_text().splitlines()
+    stubs = {k for k in lines if k.endswith('.tbd')}
+    selected = {k for k in lines if k.startswith((str(ARCHIVE)+'(',str(RUNTIME)+'(')) and k.endswith(')')}
+    require(stubs and selected and len(lines)==len(set(lines)) and
+            set(lines)==stubs|selected|set(products),'incomplete link trace')
+    return sorted(stubs),sorted(selected)
+
+
+def actions(graph, expected):
+    raw = read(graph)
+    require(digest(graph)==expected,'graph pin')
+    nodes = json.loads(raw)['Nodes']
+    cmds = {}
+    for i,n in enumerate(nodes):
+        name = n['Annotation'].partition(' ')[0]
+        if name not in ('C_Mac_arm64','C_Mac_arm64Pch','Link_Mac_arm64'):
+            continue
+        argv = shlex.split(n['Action'])
+        require(argv[0]==CXX and argv.count('-o')==1 and argv[argv.index('-o')+1]==n['Outputs'][0]
+                and n['Outputs'][0].startswith('Library/Bee/artifacts/') and
+                not any(k.startswith(('@','-MF','-MD','-MMD','-fplugin','-Xclang','-B')) for k in argv),'command')
+        cmds[i]=(argv,n['Outputs'][0],name)
+    link,=[i for i,(_,_,name) in cmds.items() if name=='Link_Mac_arm64']
+    args,output,_=cmds.pop(link)
+    objects = [k for k in args if k.endswith('.o')]
+    require(len(objects) in (283,425) and len(cmds)==len(objects)+2 and args.count(str(ARCHIVE))==1
+            and len(set(objects))==len(objects) and
+            Counter(objects)==Counter(k for _,k,_ in cmds.values() if k.endswith('.o')),'object census')
+    return cmds, args, output, objects
+
+
+def run(task, graph_name, expected, flavor):
+    require(str(UUID(task))==task and json.loads(read(LOCK))['pid']==os.getppid(),'ownership')
+    prepare(10)
+    src=POOL/task
+    project=src/'diagnostic.project'
+    require(read(src/'result.txt').startswith(b'Succeeded 0 ') and
+            graph_name==Path(graph_name).name and flavor in ('ordinary','captured'),'source')
+    graph=project/'Library/Bee'/graph_name
+    cmds,link,install,objects=actions(graph,expected)
+    app=src/'Diagnostic.app'
+    root=POOL/str(uuid4())
+    root.mkdir(mode=0o700)
+    print(root,flush=True)
+    (root/'tmp').mkdir()
+    ledger=Inputs(project,root)
+    capsule=src/'captured15.sources'
+    ledger.roots+= (capsule,)
+    env=dict(PATH='/usr/bin:/bin:/usr/sbin:/sbin',HOME=str(root),TMPDIR=str(root/'tmp'),LC_ALL='C')
+    ledger_lock=threading.Lock()
+    tools={name:ledger.bind(name) for name in [CXX,LD]}
+    require(all(tools[k]==PINS[k] for k in tools),'toolchain')
+    def invoke(label,args):
+        command=['/usr/bin/sandbox-exec','-D','ROOT='+str(root),'-p',PROFILE,*args]
+        publish(root/(label+'.intent'),encode(dict(command=command,ns=time.time_ns())))
+        require(shutil.disk_usage(root).free>=20*GIB,'disk floor')
+        dest=root/(label+'.log')
+        with dest.open('xb') as out:
+            proc=sp.Popen(command,env=env,cwd=project,stdin=sp.DEVNULL,stdout=out,stderr=sp.STDOUT,
+                          start_new_session=True)
+            try:
+                deadline=time.monotonic()+360
+                while proc.poll() is None:
+                    require(time.monotonic()<deadline and shutil.disk_usage(root).free>=20*GIB,'limit')
+                    try: proc.wait(timeout=5)
+                    except sp.TimeoutExpired: pass
+            finally:
+                if proc.poll() is None:
+                    import signal
+                    os.killpg(proc.pid,signal.SIGKILL)
+                    proc.wait()
+        publish(root/(label+'.exit'),encode(dict(pid=proc.pid,code=proc.returncode,log=digest(dest),ns=time.time_ns())))
+        require(proc.returncode==0,'failed '+label+' '+read(dest)[:210].decode(errors='replace'))
+    publish(root/'job.json',encode(dict(source=task,graph=graph_name,graphHash=expected,
+            project=str(project),environment=env,tools=tools,flavor=flavor,acceptance=False)))
+    vm=project/NATIVE_TREE/'vm/AssemblyShadow.cpp'
+    targets=[i for i,(a,_,_) in cmds.items() if a[-1].endswith('.lump.cpp') and
+             b'/vm/AssemblyShadow.cpp"' in read(project/a[-1])]
+    require(len(targets)==1,'VM lump')
+    outputs={}
+    def compile_one(i):
+        argv,out,_=cmds[i]
+        args=argv.copy()
+        label=str(i)
+        path=root/(label+Path(out).suffix)
+        args[args.index('-o')+1]=str(path)
+        pch=[]
+        if '-include-pch' in args:
+            at=args.index('-include-pch')+1
+            pch=[str(outputs[args[at]])]
+            args[at]=pch[0]
+        def scan(name):
+            listing=root/(name+'.d')
+            invoke(name,args+['-M','-MF',str(listing),'-MT','unit'])
+            return dependencies(listing)
+        if flavor=='captured' and i in targets:
+            original=scan(label+'.original')
+            lump=project/args[-1]
+            data,info=derive(capsule,project,lump,{project/k for k in original})
+            derived=root/'derived.lump.cpp'
+            publish(derived,data)
+            publish(root/'derivation.json',encode(info))
+            args[-1:]=['-iquote',str(vm.parent),str(derived)]
+        names=scan(label+'.scan')
+        if flavor=='captured' and i in targets:
+            old={project/k for k in original}
+            new={project/k for k in names}
+            require(old-new=={vm,lump} and new-old=={derived,capsule/'diagnostic/vm/AssemblyShadow.cpp'},'delta')
+        with ledger_lock:
+            before={k:ledger.bind(k) for k in sorted(set(names+pch+[CXX]))}
+        publish(root/(label+'.inputs'),encode(before))
+        deps=root/(label+'.d')
+        invoke(label,args+['-MD','-MF',str(deps),'-MT','unit'])
+        with ledger_lock:
+            require(set(dependencies(deps))==set(names) and all(ledger.bind(k)==v for k,v in before.items()),
+                    'dependency shift '+label)
+            result=ledger.bind(path)
+            outputs[out]=path
+        publish(root/(label+'.product'),encode(dict(output=out,path=str(path),sha256=result)))
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        for pch in (True,False):
+            order=[i for i,(_,out,_) in cmds.items() if out.endswith('.pch')==pch]
+            if not pch:
+                order.sort(key=lambda i:i not in targets)
+            for offset in range(0,len(order),10):
+                list(pool.map(compile_one,order[offset:offset+10]))
+    print('compiled',len(outputs),flush=True)
+    products=[str(outputs[o]) for o in objects]
+    args=[str(outputs[v]) if v in outputs else v for v in link]+['-install_name',install]
+    def relink(label):
+        path=root/('GameAssembly.dylib' if label=='link' else 'scan.dylib')
+        args[args.index('-o')+1]=str(path)
+        table=root/(label+'.map')
+        invoke(label,args+['-Wl,-map,'+str(table),'-Wl,-t'])
+        selected,stubs=link_inputs(table,products)
+        libraries,entries=trace(root/(label+'.log'),products)
+        require(set(selected)<=set(entries) and set(stubs)<=set(libraries),'link map coverage')
+        return selected,stubs,libraries,entries
+    preview=relink('link.scan')
+    archives={}
+    for archive,pin in ((ARCHIVE,ARCHIVE_HASH),(RUNTIME,RUNTIME_HASH)):
+        require(ledger.bind(archive,True)==pin,'archive')
+        archives.update(members(archive,pin,preview[3]))
+    require(set(archives)==set(preview[3]),'archive selection')
+    bound={k:ledger.bind(k,True) for k in products+preview[2]+[CXX,LD]}
+    publish(root/'link.inputs',encode(dict(archive=archives,files=bound,selection=preview)))
+    require(relink('link')==preview,'relink mismatch')
+    for k in list(ledger.records):
+        ledger.bind(k,True)
+    require(digest(graph)==expected,'graph drift')
+    binary=root/'GameAssembly.dylib'
+    publish(root/'linked.json',encode(dict(files=ledger.records,binary=digest(binary),map=digest(root/'link.map'))))
+    before=inventory(app)
+    dest=root/app.name
+    sp.run(['/bin/cp','-cR',app,dest],check=True)
+    require(inventory(dest)==before,'app copy')
+    shutil.copyfile(binary,dest/NATIVE)
+    require(digest(dest/NATIVE)==digest(binary),'link transfer')
+    main,=(dest/'Contents/MacOS').iterdir()
+    sign=['/usr/bin/codesign','--force','--sign','-','--timestamp=none']
+    for label,command in [('native',sign+[str(dest/NATIVE)]),('bundle',sign+[str(dest)]),
+                          ('strict',['/usr/bin/codesign','--verify','--deep','--strict',str(dest)])]:
+        publish(root/(label+'.sign'),encode(dict(argv=command,before=inventory(dest))))
+        result=sp.run(command,stdout=sp.PIPE,stderr=sp.STDOUT,timeout=60)
+        publish(root/(label+'.result'),encode(dict(code=result.returncode,after=inventory(dest),
+                                                    stream=result.stdout.decode())))
+        result.check_returncode()
+    compare(before,inventory(dest),{NATIVE,SEAL,str(main.relative_to(dest))})
+    require(inventory(app)==before,'original drift')
+    publish(root/'build.json',read(src/'build.json'))
+    if flavor=='captured':
+        (root/'diagnostic.project').mkdir()
+        shutil.copytree(project/'stimuli',root/'diagnostic.project/stimuli')
+    publish(root/'measured.json',encode(dict(source=task,application=inventory(dest),
+                                          binary=digest(binary),acceptance=False)))
+    print('strict signature verified',flush=True)
+
+
+if __name__=='__main__':
+    run(*sys.argv[1:])
