@@ -21,15 +21,15 @@ WORK = DEMO.parent
 POOL = WORK.parent/'.assembly-shadow-outputs'
 COORD = WORK.parent/'.assembly-shadow-coordination'
 PI = '01a27ca1-c076-7701-8f18-1b1f64c324f1'
-TASK = 'c92877ab-d402-4c2a-8ccb-d73b5c265f04'
+TASK = '934b52cb-a10c-44e7-bbed-65d6ef38e074'
 RUN = POOL/TASK
 CONTROL = POOL/'43f26493-75a3-4c2e-9133-e3ef83fde527'
 APP = CONTROL/'R03Isolated.app'
 PIN = '18a19322328aa279530061f39dd4434b22b8c4e06a20471feeeb54e120ab1c34'
 INDEX = '633ed358c60ce6d07ab7985494f9fbe5f71606ecb34005f9b9dd8daafa8ea921'
-ROSTER = '18d8e0ff5b27ad080141ea9117af1f44467d659b645647bf34ef6d04b9741b72'
+ROSTER = '0fc987246f6ec5587d4a09c8a41ec8a28709c9e5aa558939a3a7bd0fb2d7e668'
 OLD, CURRENT = 16777231, 16777235
-RAW, HOLDS = 40123641856, 112074752
+RAW, HOLDS = 40123809792, 112074752
 MIB = 1024**2
 LIMIT = 128*MIB
 PROFILE = ('(version 1)(allow default)(deny process-fork)(deny network*)'
@@ -135,7 +135,7 @@ def package():
 def space(entry):
     paths = sorted(POOL.iterdir())
     need(POOL.resolve(strict=True) == POOL and POOL.stat().st_dev == CURRENT and
-         len(paths) == (109 if entry else 110) and all(p.resolve(strict=True) == p and
+         len(paths) == (110 if entry else 111) and all(p.resolve(strict=True) == p and
          p.stat().st_dev == CURRENT and p.is_dir() for p in paths), 'pool layout')
     def usage(*names):
         lines = sp.check_output(['/usr/bin/du', '-skP', *names], timeout=75).splitlines()
@@ -236,12 +236,12 @@ def close_process(proc, item, result, folder):
         item['cleanupErrors'].append(['exit record', repr(exc)[:512]])
 
 
-def launch(folder, command, images):
+def launch(folder, command, images, streams):
     env = dict(PATH='/usr/bin:/bin:/usr/sbin:/sbin', HOME=str(folder), TMPDIR=str(folder),
                USER=os.environ['USER'], LOGNAME=os.environ['USER'], LANG='C')
     prefix = wrapper(folder, folder.name)
     journal('wrapper', mode=folder.name, prefix=prefix, command=command)
-    barrier()
+    barrier(streams)
     start = time.monotonic_ns()
     result = dict(command=command, env=env, cwd=str(folder), parent=os.getpid(),
                   startNs=start, deadlineNs=start+180_000_000_000, runtimeAcceptance=False)
@@ -312,7 +312,7 @@ def observe(folder, mode, baseline, signed):
         need(held[str(receipt)]['sha256'] == PIN and held[str(dll)]['sha256'] == digest
              and read(path) == req and package() == (baseline, signed), 'prelaunch binding')
         player.save(folder/'inputs.json', dict(pinned=held, build=baseline))
-        observed = launch(folder, command, {str(p):held[str(p)] for p in images})
+        observed = launch(folder, command, {str(p):held[str(p)] for p in images}, streams)
         need(held == pins(), 'held input drift')
     hashes = player.closed_outputs(folder)
     semantic = player.verify_variant(folder, req, observed)
@@ -443,16 +443,30 @@ def monitor():
             return
 
 
-def quiet():
-    check = sp.run(['/usr/sbin/lsof','-nP','+D',str(RUN)], capture_output=True, timeout=10)
-    need(check.returncode == 1 and not check.stdout and not check.stderr, 'output handles remain')
+def quiet(held=None):
+    check = sp.run(['/usr/sbin/lsof','-nP','-Fpfan','+D',str(RUN)], capture_output=True, timeout=10)
+    need(not check.stderr and check.returncode in (0, 1), 'handle census failed')
+    if held is None:
+        need(not check.stdout and check.returncode == 1, 'output handles remain')
+    else:
+        expected = {stream.fileno(): name for name, stream in held.items()
+                    if Path(name).is_relative_to(RUN)}
+        need(len(expected) == 3 and {Path(n).name for n in expected.values()} ==
+             {'Methods.dll','ir-target.json','request.json'}, 'held input roster')
+        lines = check.stdout.decode().splitlines()
+        need(len(lines) == 10 and lines[0] == 'p'+str(os.getpid()), 'foreign or absent handles')
+        for i in range(1,10,3):
+            fd, access, path = lines[i:i+3]
+            need(fd.startswith('f') and fd[1:].isdigit() and access == 'ar'
+                 and path == 'n'+expected.pop(int(fd[1:])), 'unexpected descriptor')
+        need(not expected, 'missing read handle')
     processes = sp.check_output(['/bin/ps','-axo','comm='],timeout=5).decode().splitlines()
     need(not any(Path(line.strip()).name in ('R03Isolated','Unity','bee_backend','il2cpp')
                  for line in processes), 'active competing process')
 
 
-def barrier():
-    quiet()
+def barrier(held=None):
+    quiet(held)
     journal('barrier', capacity=space(False))
     live_check()
 

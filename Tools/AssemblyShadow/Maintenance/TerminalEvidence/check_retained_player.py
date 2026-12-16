@@ -122,6 +122,21 @@ def checks():
             r.joined(folder, folder.name, end)
             deny(lambda:r.joined(folder, folder.name, dict(end,pid=102)))
             deny(lambda:r.joined(folder, folder.name, dict(end,command=['other'])))
+            with r.ExitStack() as stack:
+                held = {}
+                for name in ('Methods.dll','ir-target.json','request.json'):
+                    path = folder/name
+                    path.touch()
+                    held[str(path)] = stack.enter_context(path.open('rb'))
+                deny(r.quiet)
+                r.quiet(held)
+                with path.open('rb'):
+                    deny(lambda:r.quiet(held))
+                with path.open('ab'):
+                    deny(lambda:r.quiet(held))
+                r.quiet(held)
+            r.quiet()
+            print('Three exact supervisor reads accepted, extra read and write rejected')
             (folder/'extra').touch()
             deny(r.live_check)
             put('RESULTS/LOCAL_VALIDATION.json',dict(result,reviewedScope='wrong'))

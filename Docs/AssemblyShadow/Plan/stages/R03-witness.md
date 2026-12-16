@@ -293,3 +293,25 @@ unexpected or HELD disposition after task creation. Only release the lock
 after checking the task, complete terminal evidence, matching process count,
 zero cleanup errors, and the expected status and exit. Any discrepancy
 requires PI investigation. This scope excludes editor installation.
+
+### Prelaunch stop and separate corrected observation
+
+Both reviewers accepted c5e42da0c for a one-use diagnostic. Task c92877ab
+was spent and stopped before Popen with no Player PID. The handle census
+correctly saw open files but could not distinguish the supervisor's own
+three required read descriptors. PI independently reproduced them, verified
+the owner had exited, empty final census and zero launch records, then
+archived the held lock. Preserve the failed task. Its terminal record adds
+4 KiB after the 160 KiB pre-terminal sample. See coordination
+maintenance/pi-59-589d0093-0061-42ac-b7e5-42b9733a4363/PI-resolution.json.
+
+Fresh proposal 934b52cb-a10c-44e7-bbed-65d6ef38e074 only. Same fixed
+LV06B-fixed-output-v3 role, operator, exact old control, no build or
+current-source credit. The prior task is never resumed. Protect 110 roots
+totaling 40,123,809,792 bytes and eleven holds. Budget [38912,8192,128,2]
+MiB. Require independent exact review and new release. Only inside the
+prelaunch held-input context accept exactly three read-only descriptors
+of this supervisor with matching FD, PID and full input paths. Refuse
+all extra descriptors, ambiguous results and writers. At other barriers
+require an empty handle census. Every failure remains HELD pending PI
+investigation. Charge actual allocation including terminal after exit.

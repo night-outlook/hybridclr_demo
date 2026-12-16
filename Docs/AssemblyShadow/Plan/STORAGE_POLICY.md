@@ -93,3 +93,5 @@ The Builds-volume attempt stopped on a Burst cross-device move. PI sets a new 38
 ## Isolated LV06-B retained control observation
 
 [One-use proposal](stages/R03-witness.md#retained-lv06-b-player-diagnostic-proposal) for c92877ab only. Image design refused. [Fixed output revision](stages/R03-witness.md#fixed-output-revision) pending both reviews and exact PI release. All ordinary and Editor limits remain unchanged.
+
+c92877ab was spent before launch. [Separate fixed-file proposal](stages/R03-witness.md#prelaunch-stop-and-separate-corrected-observation) 934b52cb retains 110 previous roots, requires both new reviews and a separate release. No ordinary cap change.
