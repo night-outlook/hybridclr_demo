@@ -1,5 +1,9 @@
 # Assembly Shadow progress
 
+**[Current R03 disposition](stages/R03-exit-matrix.md)** · IR 69752443 and LV 656e9cc9 reconciled 36 resource processes, 12 additional controls and 755 selected Editor passes. IR-R03-01 and IR-R03-02 remain open. H2 pending.
+
+## Prior checkpoints
+
 **[2026-12-16 live results](stages/R03-witness.md#live-installation-and-player-observations)** · V2 active. IR-59-03 satisfied for the observed diagnostic installation. Fresh Captured 15, matched initializer 0/19 and 32 control processes observed. R03 open. H2 pending.
 
 ### Prior checkpoints (historical storage and admission limits superseded within the reviewed scope)

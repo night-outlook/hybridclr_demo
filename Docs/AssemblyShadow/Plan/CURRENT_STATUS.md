@@ -1,4 +1,8 @@
-# M07R / R03 · RC5 evidence review · 2026-12-15
+# M07R / R03 · RC5 evidence review · 2026-12-16
+
+**[Current R03 disposition](stages/R03-exit-matrix.md)** · IR 69752443 and LV 656e9cc9 reconciled 36 resource processes, 12 additional controls and 755 selected Editor passes. IR-R03-01 and IR-R03-02 remain open. H2 pending.
+
+## Prior checkpoints
 
 **[Native ON built and checked read-only](stages/R03-editor-admission.md#native-on-generation-verified)** · Strict signature verification failed on ScriptingAssemblies.json. Keep the original. [427 compiler products checked](stages/R03-editor-admission.md#compiler-evidence-and-link-map-boundary). [Measured link verified](stages/R03-editor-admission.md#measured-on-link-verified). [Derived ON copy passed strict verification](stages/R03-editor-admission.md#derived-on-package-verified). [OFF generation verified](stages/R03-editor-admission.md#off-generation-and-independent-readback). [Derived OFF copy and managed pair verified](stages/R03-editor-admission.md#derived-off-package-verified). [Structural fixtures and replay verified](stages/R03-editor-admission.md#structural-fixtures-and-replay-verified). [Production integration verified](stages/R03-editor-admission.md#production-integration-verified). Three earlier pressure stops remain failed. [17 signed cases checked before interruption](stages/R03-editor-admission.md#signed-campaign-interrupted-after-17-verified-cases). [All 28 observations checked across two runs](stages/R03-editor-admission.md#signed-runtime-observations-verified). [IR reconciled the records and PI verified both raw ledgers](stages/R03-editor-admission.md#independent-record-reconciliation-and-supplemental-readback). [Terminal variant plan](stages/R03-editor-admission.md#terminal-variant-evidence-plan).
 
