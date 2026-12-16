@@ -7,6 +7,21 @@ static char request[65] = {};
 static std::string recovery;
 }
 
+
+extern "C" IL2CPP_EXPORT int32_t R03_CapturedBoundary(int32_t step, int32_t end)
+{
+    using namespace r03_call_samples;
+    static int32_t sequence = 0;
+    if (r03_calls::current() != r03_calls::thread || !r03_calls::thread ||
+        step < 1 || step > 4 || end < 0 || end > 1 ||
+        step != next || sequence != (step-1)*2+end) return 0;
+    if (std::fprintf(stderr, "[R03Attempt] pid=%d tid=%llu step=%d end=%d request=%s\n",
+        static_cast<int>(::getpid()), static_cast<unsigned long long>(r03_calls::thread),
+        step, end, request) < 0 || std::fflush(stderr)) return 0;
+    ++sequence;
+    return 1;
+}
+
 extern "C" IL2CPP_EXPORT int32_t R03_SampleOpen(const char* path, const char* digest)
 {
     namespace sample = r03_call_samples;
@@ -24,8 +39,9 @@ extern "C" IL2CPP_EXPORT int32_t R03_Sample(int32_t step, int32_t caught, int32_
     namespace sample = r03_call_samples;
     const int fd = sample::fd;
     if (fd < 0 || step != sample::next || step < 0 || step > 4 ||
-        caught != (step == 0 ? 0 : 1) || canary != 1) return 0;
+        caught != (step > 0 && step < 4 ? 1 : 0) || canary != 1) return 0;
     sample::next = -1;
+    if (R03_CapturedCheckpoint(3 + step) != 1) return 0;
     try
     {
         int32_t field = -1;

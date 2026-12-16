@@ -1,3 +1,4 @@
+                Need(R03_CapturedCheckpoint(0) == 1, "Clean generation after Commit");
                 // Resolve only after the active world was published.
                 var type = Type.GetType("R03.Node, Methods", true);
                 var receiver = Activator.CreateInstance(type);
@@ -20,22 +21,36 @@
                 var handle = GCHandle.Alloc(receiver, GCHandleType.Normal);
                 try { Need(R03_IR_BindActiveField(GCHandle.ToIntPtr(handle)) == 1, "Pin field"); }
                 finally { handle.Free(); }
+                var first = GCHandle.Alloc(method);
+                try
+                {
+                    var second = GCHandle.Alloc(canary);
+                    try { Need(R03_CapturedBind(GCHandle.ToIntPtr(first), GCHandle.ToIntPtr(second)) == 1,
+                               "Bind reflection methods"); }
+                    finally { second.Free(); }
+                }
+                finally { first.Free(); }
                 Need(R03_SampleOpen(output + ".calls.jsonl", Hash(requestBytes)) == 1, "Open call trace");
                 if (R03_IRG_Probe() != 1 || R03_Sample(0, 0, counter) != 1)
                 { R03_IR_Exit(2); return; }
                 // Inline sites avoid introducing a fourth managed entry after failure.
                 int caught = 0;
+                if (R03_CapturedBoundary(1, 0) != 1) { R03_IR_Exit(2); return; }
                 try { method.Invoke(receiver, null); }
                 catch (Exception) { caught = 1; }
-                if (R03_Sample(1, caught, counter) != 1) { R03_IR_Exit(2); return; }
+                if (R03_CapturedBoundary(1, 1) != 1 || R03_Sample(1, caught, counter) != 1) { R03_IR_Exit(2); return; }
                 caught = 0;
+                if (R03_CapturedBoundary(2, 0) != 1) { R03_IR_Exit(2); return; }
                 try { call(); }
                 catch (Exception) { caught = 1; }
-                if (R03_Sample(2, caught, counter) != 1) { R03_IR_Exit(2); return; }
+                if (R03_CapturedBoundary(2, 1) != 1 || R03_Sample(2, caught, counter) != 1) { R03_IR_Exit(2); return; }
                 caught = 0;
+                if (R03_CapturedBoundary(3, 0) != 1) { R03_IR_Exit(2); return; }
                 try { canary.Invoke(null, null); }
                 catch (Exception) { caught = 1; }
-                if (R03_Sample(3, caught, counter) != 1 || R03_IRG_AttemptRuntimeInvoke() != 1 ||
-                    R03_Sample(4, 1, counter) != 1 || R03_IRG_Seal() != 1 || R03_IRB1_Seal(15, 1) != 1)
+                if (R03_CapturedBoundary(3, 1) != 1 || R03_Sample(3, caught, counter) != 1 ||
+                    R03_CapturedBoundary(4, 0) != 1 || R03_IRG_AttemptRuntimeInvoke() != 1 ||
+                    R03_CapturedBoundary(4, 1) != 1 ||
+                    R03_Sample(4, 0, counter) != 1 || R03_IRG_Seal() != 1 || R03_IRB1_Seal(15, 1) != 1)
                 { R03_IR_Exit(2); return; }
                 R03_IR_Exit(0);

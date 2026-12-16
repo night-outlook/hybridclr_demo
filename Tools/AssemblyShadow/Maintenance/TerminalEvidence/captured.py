@@ -42,5 +42,37 @@ def render():
     require(text.count('File.ReadAllBytes(path)') == 1 and text.count('Hash(requestBytes)') == 1,
             'request binding')
     parts[PLAYER] = text.encode()
-    parts[PROBE] += b'\n' + read(HERE / 'CapturedSamples.cpp.inc')
+    probe = parts[PROBE]
+    def insert(anchor, fragment):
+        nonlocal probe
+        require(probe.count(anchor) == 1, 'physical template anchor')
+        probe = probe.replace(anchor, fragment + b'\n' + anchor)
+    anchor = b'} // namespace r03_irg_captured'
+    require(probe.count(anchor) == 1, 'checkpoint anchor')
+    probe = probe.replace(anchor, anchor + b'\n' + read(HERE / 'CapturedCheckpoint.cpp.inc'))
+    insert(b'    witness.guardAllowed = AssemblyShadow::AssertMethodIsActive(',
+           b'    if (R03_CapturedCheckpoint(1) != 1) return Fault(-31);')
+    insert(b'    if (!State(9, witness.afterState) || witness.guardAllowed)',
+           b'    if (R03_CapturedCheckpoint(2) != 1) return Fault(-32);')
+    parts[PROBE] = probe + b'\n' + read(HERE / 'CapturedSamples.cpp.inc')
     return parts
+
+
+def render_vm():
+    """Only annotate the existing diagnostic line in an isolated macOS copy."""
+    source = read(HERE.parents[4] / 'il2cpp_plus/libil2cpp/vm/AssemblyShadow.cpp')
+    require(sha256(source).hexdigest() ==
+            '597f2ecb1d0a564a6d513f907345fc99fa5d77b675d67cafbb3f32c72f6b206a',
+            'unexpected VM source')
+    original = (b'                std::fprintf(stderr,\n'
+                b'                    "[R03TerminalDenied] ordinal=%llu site=')
+    replacement = (b'                uint64_t diagnosticTid = 0;\n'
+                   b'                if (pthread_threadid_np(nullptr, &diagnosticTid)) diagnosticTid = 0;\n'
+                   b'                std::fprintf(stderr,\n'
+                   b'                    "[R03TerminalDenied] pid=%d tid=%llu ordinal=%llu site=')
+    argument = b'                    static_cast<unsigned long long>(ordinal), site ? site : "null",'
+    require(source.count(original) == source.count(argument) == 1, 'diagnostic log anchors')
+    return (b'#include <pthread.h>\n#include <unistd.h>\n' +
+            source.replace(original, replacement).replace(argument,
+                b'                    static_cast<int>(::getpid()), static_cast<unsigned long long>(diagnosticTid),\n'
+                + argument))
