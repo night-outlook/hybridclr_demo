@@ -15,7 +15,44 @@ from .stage15 import digest, write_tree, stage
 from .preflight15 import UNITY, encode
 
 
-def build(task, seal):
+def control(project, capsule, role):
+    from .captured import BASE
+    assets = project/'Assets'
+    for p in assets.glob('*.cs'):
+        if p.name != 'R03Player.cs':
+            require(read(p)==read(capsule/'Assets'/p.name), 'unexpected source')
+            p.unlink()
+            p.with_suffix('.cs.meta').unlink()
+    probe = read(BASE/'AssemblyShadowR03Probe.cpp')
+    on = role != 'candidate-off'
+    cpp = 'Debug' if role == 'candidate-debug' else 'Release'
+    args = ARGS if on else ARGS.replace('SHADOW=1','SHADOW=0').replace('PROBE=1','PROBE=0')
+    if on:
+        sys.path.insert(0,str(BASE.parents[1]/'R03IR'))
+        from focused_tail import ARM, REJECT, GUARD
+        p = assets/'R03Player.cs'
+        cs = read(p).decode()
+        for key, insert in [('        private static bool started;', ARM),
+                            ('                if (!Call("Validate",', REJECT),
+                            ('                    byte[] buffer = new byte[16384];', GUARD)]:
+            require(cs.count(key)==1, 'tail source')
+            cs = cs.replace(key, insert+key)
+        p.write_text(cs)
+        probe += b'\n' + read(BASE.parents[1]/'R03IR/PlayerProject/R03FocusedTail.cpp')
+    native = project/NATIVE
+    (native/'vm/AssemblyShadowR03Probe.cpp').write_bytes(probe)
+    vm = read(native/'vm/AssemblyShadow.cpp')
+    driver = read(HERE/'ControlBuild.cs.inc').decode().replace('@CPP@',cpp)
+    for k,v in [('@PROJECT@',str(project)),('@VM@',digest(vm)),('@PROBE@',digest(probe)),('@ARGS@',args)]:
+        driver = driver.replace(k,json.dumps(v))
+    publish(assets/'Editor/DiagnosticBuild.cs', driver.encode())
+    publish(project.parent/'build.json',encode(dict(role=role,feature=on,cpp=cpp,flags=args,
+                                                   overlay=digest(probe),vm=digest(vm))))
+    return vm
+
+
+def build(task, seal, role='diagnostic'):
+    require(role in ('diagnostic','candidate-off','candidate-release','candidate-debug'), 'role')
     require(str(UUID(task)) == task and json.loads(read(LOCK))['pid'] == os.getppid(), 'ownership')
     src = POOL/task
     original = src/'install15.project'
@@ -43,32 +80,39 @@ def build(task, seal):
     native = project/NATIVE
     vm = native/'vm/AssemblyShadow.cpp'
     require(read(vm) == read(capsule/'reference/vm/AssemblyShadow.cpp'), 'VM origin')
-    derived = read(capsule/'diagnostic/vm/AssemblyShadow.cpp')
-    vm.write_bytes(derived)
-    require(read(original/NATIVE/'vm/AssemblyShadow.cpp') == read(capsule/'reference/vm/AssemblyShadow.cpp'),
-            'original changed')
-    source = read(capsule/'Assets/Editor/R03Build.cs').decode()
-    config_code = source[:source.index('    [Serializable] public sealed class BuildReceipt')] + '}\n'
-    publish(editor/'Config.cs', config_code.encode())
-    publish(editor/'R03InitializerBridge.cs', read(capsule/'Assets/Editor/R03InitializerBridge.cs'))
-    driver = read(HERE/'DiagnosticBuild.cs.inc').decode()
-    for k,v in [('@PROJECT@',str(project)),('@ARGS@', ARGS),('@VM@', digest(derived))]:
-        driver = driver.replace(k, json.dumps(v))
-    publish(editor/'DiagnosticBuild.cs', driver.encode())
-    config = dict(schemaVersion=1, projectPath=str(project), outputPath=str(job/'Diagnostic.app'),
-                  overlaySha256=digest(read(capsule/'diagnostic/vm/AssemblyShadowR03Probe.cpp')),
-                  featureEnabled=True, diagnosticsLevel=2, cppConfiguration='Release',
-                  initializerBridgeContract='R03IR.Managed2Native.Cdecl.Int32NoArgs.V1')
-    for kind in ('Control', 'Failure'):
-        path = project/'stimuli'/('initializer-'+kind.lower())/'Methods.dll'
-        raw = sp.check_output([UNITY/'MonoBleedingEdge/bin/monodis', '--module', path], text=True)
-        match = re.search(r'Methods[.]dll\s+1\s+[{]([0-9A-Fa-f-]{36})[}]', raw)
-        require(match is not None, 'Methods MVID')
-        for key,value in [('Path',str(path)),('Sha256',digest(read(path))),('Mvid',match[1].lower())]:
-            config['initializerBridge'+kind+key] = value
-    publish(job/'build.json', encode(config))
+    if role != 'diagnostic':
+        derived = control(project, capsule, role)
+    else:
+        derived = read(capsule/'diagnostic/vm/AssemblyShadow.cpp')
+        vm.write_bytes(derived)
+        require(read(original/NATIVE/'vm/AssemblyShadow.cpp') == read(capsule/'reference/vm/AssemblyShadow.cpp'),
+                'original changed')
+        source = read(capsule/'Assets/Editor/R03Build.cs').decode()
+        config_code = source[:source.index('    [Serializable] public sealed class BuildReceipt')] + '}\n'
+        publish(editor/'Config.cs', config_code.encode())
+        publish(editor/'R03InitializerBridge.cs', read(capsule/'Assets/Editor/R03InitializerBridge.cs'))
+        driver = read(HERE/'DiagnosticBuild.cs.inc').decode()
+        for k,v in [('@PROJECT@',str(project)),('@ARGS@', ARGS),('@VM@', digest(derived))]:
+            driver = driver.replace(k, json.dumps(v))
+        publish(editor/'DiagnosticBuild.cs', driver.encode())
+        config = dict(schemaVersion=1, projectPath=str(project), outputPath=str(job/'Diagnostic.app'),
+                      overlaySha256=digest(read(capsule/'diagnostic/vm/AssemblyShadowR03Probe.cpp')),
+                      featureEnabled=True, diagnosticsLevel=2, cppConfiguration='Release',
+                      initializerBridgeContract='R03IR.Managed2Native.Cdecl.Int32NoArgs.V1')
+        for kind in ('Control', 'Failure'):
+            path = project/'stimuli'/('initializer-'+kind.lower())/'Methods.dll'
+            raw = sp.check_output([UNITY/'MonoBleedingEdge/bin/monodis', '--module', path], text=True)
+            match = re.search(r'Methods[.]dll\s+1\s+[{]([0-9A-Fa-f-]{36})[}]', raw)
+            require(match is not None, 'Methods MVID')
+            for key,value in [('Path',str(path)),('Sha256',digest(read(path))),('Mvid',match[1].lower())]:
+                config['initializerBridge'+kind+key] = value
+        publish(job/'build.json', encode(config))
     (job/'upm').mkdir()
     write_tree(job/'upm/npm', seed())
+    metadata = 'upm/npm/packages.unity.com/com.unity.package-manager.metadata-2022.3'
+    if (src/metadata).is_dir() and not (job/metadata).exists():
+        sp.run(['/bin/cp','-cR',src/metadata,job/metadata],check=True)
+        require(members(src/metadata)==members(job/metadata),'metadata')
     env = launch['env'].copy()
     for k in ('UPM_CACHE_ROOT','UPM_NPM_CACHE_PATH','UPM_CACHE_PATH'):
         env[k] = env[k].replace(str(src), str(job))
