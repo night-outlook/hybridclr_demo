@@ -101,4 +101,6 @@ def checks():
 
 
 if __name__ == '__main__':
+    r.bootstrap()
+    r.load()
     checks()
