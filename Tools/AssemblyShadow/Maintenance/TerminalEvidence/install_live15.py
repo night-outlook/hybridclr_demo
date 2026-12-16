@@ -79,7 +79,7 @@ def run():
     for name in ('home','tmp','upm'):
         (job/name).mkdir()
     write_tree(job/'upm/npm', seed())
-    env = dict(PATH='/usr/bin:/bin:/usr/sbin:/sbin', HOME=str(job/'home'), TMPDIR=str(job/'tmp'),
+    env = dict(PATH='/usr/bin:/bin:/usr/sbin:/sbin', HOME=str(Path.home()), TMPDIR=str(job/'tmp'),
                LC_ALL='C', USER=os.environ['USER'],
                UPM_CACHE_ROOT=str(job/'upm'), UPM_NPM_CACHE_PATH=str(job/'upm/npm'),
                UPM_CACHE_PATH=str(job/'upm/packages'), GIT_OPTIONAL_LOCKS='0',
