@@ -118,7 +118,15 @@ def run(task, graph_name, expected, flavor):
             args[at]=pch[0]
         def scan(name):
             listing=root/(name+'.d')
-            invoke(name,args+['-M','-MF',str(listing),'-MT','unit'])
+            if pch:
+                # Preprocess-only mode can select a different header graph when a PCH is in use.
+                probe=root/(name+'.scratch.o')
+                preview=args.copy()
+                preview[preview.index('-o')+1]=str(probe)
+                invoke(name,preview+['-MD','-MF',str(listing),'-MT','unit'])
+                probe.unlink()
+            else:
+                invoke(name,args+['-M','-MF',str(listing),'-MT','unit'])
             return dependencies(listing)
         if flavor=='captured' and i in targets:
             original=scan(label+'.original')
