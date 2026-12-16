@@ -64,7 +64,7 @@
 
         // A future independently admitted controller must own the project and capture.
         // There is intentionally no parameterless Unity invocation entry.
-        internal static Capture InstallOnly(string admittedProject, string nonce, string reviewedJson)
+        internal static Capture InstallOnly(string admittedProject, string nonce, string reviewedJson, Action checkPermit)
         {
             string project = Path.GetFullPath(SettingsUtil.ProjectDir);
             if (project != @ROOT@ || admittedProject != project ||
@@ -96,6 +96,7 @@
                 throw new BuildFailedException("Unexpected project setting change.");
             CheckInputs(project);
             CheckImport(nonce, reviewedJson);
+            checkPermit();
             PinnedSourceInstaller.Install();
             string native = Path.GetFullPath(Path.Combine(SettingsUtil.LocalIl2CppDir, "libil2cpp"));
             if (native != Path.Combine(project, "HybridCLRData/LocalIl2CppData-OSXEditor/il2cpp/libil2cpp"))

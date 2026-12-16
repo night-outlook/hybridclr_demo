@@ -4,10 +4,10 @@
             const string nonce = "@NONCE@";
             string project = Path.GetFullPath(SettingsUtil.ProjectDir);
             string channel = Directory.GetParent(project).FullName;
+            var timer = System.Diagnostics.Stopwatch.StartNew();
             string json = JsonUtility.ToJson(InspectImport(nonce));
             Publish(channel, "proof", json);
             string permit = Path.Combine(channel, "continue");
-            var timer = System.Diagnostics.Stopwatch.StartNew();
             while (!File.Exists(permit))
             {
                 if (timer.Elapsed.TotalSeconds > 120 || File.Exists(Path.Combine(channel, "stop")))
@@ -16,7 +16,14 @@
             }
             if (File.ReadAllText(permit) != json)
                 throw new BuildFailedException("Import checkpoint changed.");
-            var receipt = InstallOnly(project, nonce, json);
+            void CheckPermit()
+            {
+                if (File.ReadAllText(permit) != json || File.Exists(Path.Combine(channel, "stop")) ||
+                    timer.Elapsed.TotalSeconds >= 120)
+                    throw new BuildFailedException("Install permit expired or revoked.");
+            }
+            CheckPermit();
+            var receipt = InstallOnly(project, nonce, json, CheckPermit);
             Publish(channel, "capture", JsonUtility.ToJson(receipt));
         }
 

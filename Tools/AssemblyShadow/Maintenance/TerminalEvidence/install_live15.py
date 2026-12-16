@@ -27,6 +27,27 @@ def publish(path, data):
     temp.unlink()
 
 
+def grant(job, proc, owner, proof, anchor, deadline):
+    capacity(5)
+    require(read(LOCK) == owner and read(job/'proof') == proof
+            and digest(read(job/'inputs.json')) == anchor and proc.poll() is None
+            and not (job/'stop').exists() and time.monotonic() < deadline, 'lost producer')
+    publish(job/'continue', proof)
+
+
+def settled(job, proc):
+    if proc.poll() is None:
+        return False
+    try:
+        os.killpg(proc.pid, 0)
+    except ProcessLookupError:
+        pass
+    else:
+        return False
+    handles = sp.run(['lsof','-nP','+D',job], capture_output=True, timeout=20)
+    return handles.returncode == 1 and not handles.stdout and not handles.stderr
+
+
 def run():
     owner = read(LOCK)
     lock = json.loads(owner)
@@ -70,6 +91,7 @@ def run():
     require(read(LOCK) == owner, 'ownership drift')
     start = time.monotonic()
     prior = None
+    deadline = None
     with (job/'console.log').open('xb') as out:
         proc = sp.Popen(args, cwd=project, env=env, stdin=sp.DEVNULL, stdout=out, stderr=sp.STDOUT,
                         start_new_session=True)
@@ -81,13 +103,11 @@ def run():
                 require(time.monotonic()-start < 480 and read(LOCK) == owner and
                         shutil.disk_usage(job).free >= 20*GIB, 'stop condition')
                 if prior is None and (job/'proof').exists():
+                    deadline = time.monotonic()+100
                     proof = read(job/'proof')
                     prior = checkpoint(capsule, snapshot, binding, anchor, proof=proof, nonce=nonce, pid=proc.pid)
                     preserve(job/'import-records', project, binding, proof, prior)
-                    require(proc.poll() is None and read(LOCK) == owner and read(job/'proof') == proof
-                            and digest(read(job/'inputs.json')) == anchor, 'lost producer')
-                    capacity(5)
-                    publish(job/'continue', proof)
+                    grant(job, proc, owner, proof, anchor, deadline)
                     print('import checkpoint passed', flush=True)
                 time.sleep(.25)
         except BaseException:
@@ -100,19 +120,19 @@ def run():
                     proc.wait(30)
             raise
         finally:
+            for _ in range(30):
+                if settled(job, proc):
+                    break
+                time.sleep(.5)
+            else:
+                publish(job/'HELD', encode(dict(pid=proc.pid, code=proc.poll())))
+                raise RuntimeError('HELD: leader, group or handles')
             publish(job/'exit.json', encode(dict(pid=proc.pid, code=proc.poll(), elapsed=time.monotonic()-start)))
     require(proc.returncode == 0 and prior is not None, 'Editor exit or missing import proof')
     require(read(LOCK) == owner, 'lost PI')
     capture = read(job/'capture')
-    for _ in range(60):
-        handles = sp.run(['lsof','-nP','+D',job], capture_output=True)
-        if handles.returncode == 1 and not handles.stdout and not handles.stderr:
-            break
-        time.sleep(.5)
-    else:
-        raise RuntimeError('open project handles')
-    settled = readback(capsule, snapshot, binding, prior, proof, capture)
-    preserve(job/'install-records', project, binding, proof, prior, capture=capture, settlement=settled)
+    result = readback(capsule, snapshot, binding, prior, proof, capture)
+    preserve(job/'install-records', project, binding, proof, prior, capture=capture, settlement=result)
     print('installation readback passed', flush=True)
 
 
