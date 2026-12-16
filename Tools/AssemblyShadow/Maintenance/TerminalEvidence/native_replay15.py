@@ -56,16 +56,57 @@ def actions(graph, expected):
     return cmds, args, output, objects
 
 
+def resource_inputs(src, project, graph, cmds, link, flavor):
+    """A new paired recipe over retained generated sources. Never infer a lost ON graph."""
+    from resource_off_graph import declarations
+    from resource_fixture_inputs import authority, fixture, local_inputs, verify_bundles
+    from types import SimpleNamespace
+    proof=declarations(json.loads(read(graph))['Nodes'])
+    cfg=json.loads(read(src/'resource-project.json'))
+    batch=SimpleNamespace(root=src, workspace=HERE.parents[4], pins=cfg['repositories'],resource_config=cfg)
+    local_inputs(batch,project,True,origin=cfg['owningDemoCommit'])
+    authority._verify_installation(batch,cfg,project,fixture.source_pins(batch,project))
+    require(verify_bundles(batch,project)==json.loads(read(src/'bundles.json')),'resource drift')
+    key=flavor.split('-')[1]
+    records={}
+    for role in ('on','off'):
+        phase=Path(cfg['receiptRoot'])/('player-'+role+'.json')
+        header=json.loads(read(phase))
+        path=Path(header['playerReceipt'])
+        require(path.is_relative_to(project) and digest(path)==header['playerReceiptSha256'],'receipt')
+        receipt=json.loads(read(path))
+        original=Path(receipt['playerOutput'])
+        flag='-DHYBRIDCLR_ENABLE_ASSEMBLY_SHADOW='+str(int(role=='on'))
+        require(receipt['variant']==('NativeOn' if role=='on' else 'NativeOff') and
+                receipt['nativeArguments']=='--compiler-flags="'+flag+'"' and original.is_relative_to(project)
+                and digest(original/NATIVE)==receipt['nativeLibrarySha256']
+                and digest(Path(receipt['nativeMetadataPath']))==receipt['nativeMetadataSha256'],'profile')
+        records[role]=receipt
+    require(records['on']['nativeMetadataSha256']==records['off']['nativeMetadataSha256'],'managed metadata pair')
+    source='-DHYBRIDCLR_ENABLE_ASSEMBLY_SHADOW=0'
+    for argv in [v[0] for v in cmds.values()]+[link]:
+        require([x for x in argv if 'HYBRIDCLR_' in x]==[source],'paired macro')
+        if key=='on':
+            argv[argv.index(source)]='-DHYBRIDCLR_ENABLE_ASSEMBLY_SHADOW=1'
+    return Path(records[key]['playerOutput']),dict(role=flavor,graphSource='resource-off',declarations=proof,
+                         nativeArguments=records[key]['nativeArguments'],metadata=records[key]['nativeMetadataSha256'],
+                         originalBuildClaim=False)
+
+
 def run(task, graph_name, expected, flavor):
     require(str(UUID(task))==task and json.loads(read(LOCK))['pid']==os.getppid(),'ownership')
     prepare(10)
     src=POOL/task
-    project=src/'diagnostic.project'
-    require(read(src/'result.txt').startswith(b'Succeeded 0 ') and
-            graph_name==Path(graph_name).name and flavor in ('ordinary','captured','boundary'),'source')
+    resource=flavor in ('resource-on','resource-off')
+    project=src/('projects/resource-complete' if resource else 'diagnostic.project')
+    require((resource or read(src/'result.txt').startswith(b'Succeeded 0 ')) and
+            graph_name==Path(graph_name).name and (resource or flavor in ('ordinary','captured','boundary')),'source')
     graph=project/'Library/Bee'/graph_name
     cmds,link,install,objects=actions(graph,expected)
-    app=src/'Diagnostic.app'
+    if resource:
+        app,config=resource_inputs(src,project,graph,cmds,link,flavor)
+    else:
+        app=src/'Diagnostic.app'
     root=POOL/str(uuid4())
     root.mkdir(mode=0o700)
     print(root,flush=True)
@@ -226,7 +267,7 @@ def run(task, graph_name, expected, flavor):
         result.check_returncode()
     compare(before,inventory(dest),{NATIVE,SEAL,str(main.relative_to(dest))})
     require(inventory(app)==before,'original drift')
-    publish(root/'build.json',read(src/'build.json'))
+    publish(root/'build.json',encode(config) if resource else read(src/'build.json'))
     if flavor=='captured':
         (root/'diagnostic.project').mkdir()
         shutil.copytree(project/'stimuli',root/'diagnostic.project/stimuli')
