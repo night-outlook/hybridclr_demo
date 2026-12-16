@@ -14,7 +14,13 @@ from resource_pipeline import restore_bytes
 
 
 
-def execute(task,stage):
+def execute(task,stage,on=None,off=None):
+    derived = {}
+    if on is not None or off is not None:
+        require(stage == 'players' and on and off and on != off, 'measured pair')
+        derived = {'on': on, 'off': off}
+        for build_id in derived.values():
+            require(str(UUID(build_id)) == build_id and (POOL/build_id).resolve() == POOL/build_id, 'build id')
     require(str(UUID(task))==task,'task id')
     job=POOL/task
     cfg=json.loads(read(job/'resource-project.json'))
@@ -25,7 +31,7 @@ def execute(task,stage):
     require(job.resolve()==job and project==job/'projects/resource-complete' and json.loads(read(LOCK))['pid']==os.getppid(),'owner')
     proof=json.loads(read(RECEIPT))
     def validate():
-        fixture.local_inputs(SimpleNamespace(**dict(vars(batch),root=job)),project,True)
+        fixture.local_inputs(SimpleNamespace(**dict(vars(batch),root=job)),project,True, **({'origin': cfg['owningDemoCommit']} if derived else {}))
         fixture.verify_resolution(project,proof)
         require(fixture.verify_bundles(batch,project)==json.loads(read(job/'bundles.json')),'bundle drift')
         return fixture.authority._verify_installation(batch,cfg,project,fixture.fixture.source_pins(batch,project))
@@ -131,23 +137,34 @@ def execute(task,stage):
             build=context[key]
             orig=build['output']
             before=inventory(orig)
-            app=output/key/orig.name
-            app.parent.mkdir()
-            sp.run(['/bin/cp','-cR',orig,app],check=True)
-            require(inventory(app)==before,'copy')
-            strict=['/usr/bin/codesign','--verify','--deep','--strict']
-            check=sp.run(strict+['--verbose=3',str(orig)],capture_output=True)
-            publish(output/(key+'.original-signature'),encode(dict(code=check.returncode,stderr=check.stderr.decode(),stdout=check.stdout.decode())))
-            if check.returncode:
-                changed=[line for line in (check.stdout+check.stderr).decode().splitlines() if line.startswith('file ')]
-                require(changed==['file modified: '+str(orig/'Contents/Resources/Data/ScriptingAssemblies.json')],'resource signature mismatch')
-                sign=['/usr/bin/codesign','--force','--sign','-','--timestamp=none']
-                sp.run(['/usr/bin/codesign','--verify','--strict',app/NATIVE],check=True)
-                sp.run(sign+[app],check=True)
-            sp.run(strict+[app],check=True)
-            apps[key]=inventory(app)
-            if check.returncode:
-                compare(before,apps[key],{LAUNCHER,SEAL})
+            if derived:
+                measured=POOL/derived[key]
+                require(json.loads(read(measured/'job.json'))['source']==job.name and
+                        json.loads(read(measured/'job.json'))['flavor']=='resource-'+key,'wrong role')
+                sealed=json.loads(read(measured/'measured.json'))
+                app=measured/orig.name
+                apps[key]=inventory(app)
+                require(sealed['application']==apps[key] and digest(read(measured/'GameAssembly.dylib'))==sealed['binary'],'seal')
+                sp.run(['/usr/bin/codesign','--verify','--strict','--deep',app],check=True)
+                compare(before,apps[key],{NATIVE,LAUNCHER,SEAL})
+            else:
+                app=output/key/orig.name
+                app.parent.mkdir()
+                sp.run(['/bin/cp','-cR',orig,app],check=True)
+                require(inventory(app)==before,'copy')
+                strict=['/usr/bin/codesign','--verify','--deep','--strict']
+                check=sp.run(strict+['--verbose=3',str(orig)],capture_output=True)
+                publish(output/(key+'.original-signature'),encode(dict(code=check.returncode,stderr=check.stderr.decode(),stdout=check.stdout.decode())))
+                if check.returncode:
+                    changed=[line for line in (check.stdout+check.stderr).decode().splitlines() if line.startswith('file ')]
+                    require(changed==['file modified: '+str(orig/'Contents/Resources/Data/ScriptingAssemblies.json')],'resource signature mismatch')
+                    sign=['/usr/bin/codesign','--force','--sign','-','--timestamp=none']
+                    sp.run(['/usr/bin/codesign','--verify','--strict',app/NATIVE],check=True)
+                    sp.run(sign+[app],check=True)
+                sp.run(strict+[app],check=True)
+                apps[key]=inventory(app)
+                if check.returncode:
+                    compare(before,apps[key],{LAUNCHER,SEAL})
             require(inventory(orig)==before,'original app')
             value=cases.execution_player(build,app,key)
             path=folder/(key+'-execution.json')
@@ -179,7 +196,7 @@ def execute(task,stage):
             prepare(2)
             main=Path(args[0])
             app=main.parents[2]
-            key=app.parent.name
+            key, = [k for k in ('on','off') if context[k]['output']==app]
             require(app==context[key]['output'] and main==app/LAUNCHER and inventory(app)==apps[key],'package')
             def owner():
                 require(json.loads(read(LOCK))['pid']==os.getppid(),'ownership')

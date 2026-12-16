@@ -1,6 +1,6 @@
 # M07R / R03 · RC5 evidence review · 2026-12-16
 
-**[Current R03 disposition](stages/R03-exit-matrix.md)** · IR 69752443 and LV 656e9cc9 reconciled 36 resource processes, 12 additional controls and 755 selected Editor passes. IR-R03-01 and IR-R03-02 remain open. H2 pending.
+**[Current R03 disposition](stages/R03-exit-matrix.md)** · PI rechecked 12 derived packages and 90 real macOS arm64 launches. Final independent disposition pending. R03 and H2 remain open.
 
 ## Prior checkpoints
 

@@ -120,7 +120,7 @@ def run(task, graph_name, expected, flavor):
     require(all(tools[k]==PINS[k] for k in tools),'toolchain')
     def invoke(label,args):
         command=['/usr/bin/sandbox-exec','-D','ROOT='+str(root),'-p',PROFILE,*args]
-        publish(root/(label+'.intent'),encode(dict(command=command,ns=time.time_ns())))
+        publish(root/(label+'.intent'),encode(dict(command=command,ns=time.time_ns(),monotonicNs=time.monotonic_ns())))
         require(shutil.disk_usage(root).free>=20*GIB,'disk floor')
         dest=root/(label+'.log')
         with dest.open('xb') as out:
@@ -137,7 +137,7 @@ def run(task, graph_name, expected, flavor):
                     import signal
                     os.killpg(proc.pid,signal.SIGKILL)
                     proc.wait()
-        publish(root/(label+'.exit'),encode(dict(pid=proc.pid,code=proc.returncode,log=digest(dest),ns=time.time_ns())))
+        publish(root/(label+'.exit'),encode(dict(pid=proc.pid,code=proc.returncode,log=digest(dest),ns=time.time_ns(),monotonicNs=time.monotonic_ns())))
         require(proc.returncode==0,'failed '+label+' '+read(dest)[:210].decode(errors='replace'))
     publish(root/'job.json',encode(dict(source=task,graph=graph_name,graphHash=expected,
             project=str(project),environment=env,tools=tools,flavor=flavor,acceptance=False)))
