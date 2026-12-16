@@ -15,7 +15,40 @@ from .stage15 import digest
 from .preflight15 import encode
 
 
-def observe(job, app, mode):
+def terminal_request(folder, mode, nonce):
+    import sys
+    from pathlib import Path
+    sys.path[:0] = [str(HERE.parents[1]/'R03'),str(HERE.parents[1]/'R03IR')]
+    from retained_handles import target
+    from release_player import CASES
+    source = target()
+    dll = folder/'Methods.dll'
+    publish(dll,read(Path(source['path'])))
+    dll.chmod(0o400)
+    require(digest(read(dll)) == source['sha256'],'side-effect fixture')
+    return dict(schemaVersion=1,runId=nonce,caseId=CASES[mode],baselineId='R03IR-Isolated-candidate-release',
+                dllPath=str(dll),dllSha256=source['sha256'],stimulus=mode)
+
+
+def check_terminal(folder,request,pid):
+    import re
+    import terminal_checks
+    path = folder/'raw.json'
+    log = read(folder/'Player.log').decode()
+    tag = r'(?m)^\[R03TerminalDenied\] pid=(\d+) tid=(\d+) '
+    identities = re.findall(tag,log)
+    require(len(identities)==log.count('[R03TerminalDenied]') and
+            all(int(p)==pid and int(t)>0 for p,t in identities) and
+            len(set(identities))<=1,'denial process or thread')
+    projected = re.sub(tag,'[R03TerminalDenied] ',log)
+    data = terminal_checks.read(path)
+    result = terminal_checks.verify(data,request,dict(pid=pid),
+                                   digest(read(folder.parent/'app.json')),path,projected)
+    result['appInventorySha256'] = result.pop('buildReceiptSha256')
+    publish(folder/'observed.json',encode(dict(pid=pid,result=result,denialIdentities=identities)))
+
+
+def observe(job, app, mode, terminal=False):
     import sys
     sys.path.insert(0,str(HERE.parent))
     from resource_player_mapping import mappings
@@ -23,15 +56,21 @@ def observe(job, app, mode):
     folder.mkdir()
     generic = mode == 'captured-generic'
     nonce = uuid4().hex
-    src = app.parent/'diagnostic.project/stimuli'/mode/'Methods.dll'
-    dll = folder/'Methods.dll'
-    shutil.copyfile(src, dll)
-    dll.chmod(0o400)
-    check = digest(read(src))
-    prefix = '-r03Ir'+('Captured' if generic else 'Initializer')
-    request = dict(schemaVersion=1, runId=nonce, caseId='IR-R03-02-'+mode,
-                   baselineId='R03'+('CapturedGeneric' if generic else 'Initializer')+'-candidate-release',
-                   dllPath=str(dll), dllSha256=check, stimulus=mode)
+    if terminal:
+        request = terminal_request(folder,mode,nonce)
+        dll = folder/'Methods.dll'
+        check = request['dllSha256']
+        prefix = '-r03Ir'
+    else:
+        src = app.parent/'diagnostic.project/stimuli'/mode/'Methods.dll'
+        dll = folder/'Methods.dll'
+        shutil.copyfile(src, dll)
+        dll.chmod(0o400)
+        check = digest(read(src))
+        prefix = '-r03Ir'+('Captured' if generic else 'Initializer')
+        request = dict(schemaVersion=1, runId=nonce, caseId='IR-R03-02-'+mode,
+                       baselineId='R03'+('CapturedGeneric' if generic else 'Initializer')+'-candidate-release',
+                       dllPath=str(dll), dllSha256=check, stimulus=mode)
     path = folder/'request.json'
     publish(path, encode(request))
     path.chmod(0o400)
@@ -71,6 +110,9 @@ def observe(job, app, mode):
     print(mode, proc.pid, proc.returncode, flush=True)
     require((folder/'images.json').is_file(), 'missing mapping sample')
     require(proc.returncode == 0 and read(path)==encode(request) and digest(read(dll))==check,'exit/inputs')
+    if terminal:
+        check_terminal(folder,request,proc.pid)
+        return
     from ...R03IR import verify_initializer_observation as init, verify_initializer_trace as trace
     from ...R03IR import verify_initializer_recovery as recovery, verify_first_error_b1 as first
     from ...R03IR import verify_captured_generic_native as captured
@@ -118,7 +160,7 @@ def observe(job, app, mode):
     print(record, flush=True)
 
 
-def run(task):
+def run(task, suite='diagnostic'):
     require(str(UUID(task)) == task and json.loads(read(LOCK))['pid'] == os.getppid(), 'owner')
     job = POOL/task
     app = job/'Diagnostic.app'
@@ -134,11 +176,14 @@ def run(task):
     modes = ['initializer-control','initializer-failure']
     if json.loads(read(job/'build.json')).get('role') != 'paired':
         modes.append('captured-generic')
+    require(suite in ('diagnostic','terminal'),'suite')
+    if suite=='terminal':
+        modes=['baseline-owner','type-resolution','engine-unhandled']
     for mode in modes:
-        observe(run_root,app,mode)
+        observe(run_root,app,mode,suite=='terminal')
         require(members(app) == inventory,'application drift')
 
 
 if __name__ == '__main__':
     import sys
-    run(sys.argv[1])
+    run(*sys.argv[1:])
