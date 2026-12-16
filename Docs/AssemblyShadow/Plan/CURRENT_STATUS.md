@@ -1,6 +1,6 @@
 # M07R / R03 · RC5 evidence review · 2026-12-16
 
-**[Current R03 disposition](stages/R03-exit-matrix.md)** · IR closed both High findings for the measured scope. LV reconciled 90 launches. Four more P05 controls passed. PI requests independent RC1–RC6 review. H2 pending.
+**[Current R03 disposition](stages/R03-exit-matrix.md)** · Ready for Human Review Gate · 2026-12-16. PI recommends bounded R03 for human H2 review. IR 2a350919 passed the integrated scope. LV 0eefe0da reconciled the additional controls. Formal acceptance and H2 remain pending. M08A and X02 stay closed.
 
 ## Prior checkpoints
 

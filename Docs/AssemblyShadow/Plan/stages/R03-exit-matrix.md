@@ -1,6 +1,27 @@
 # R03 supported claims and evidence delta · 2026-12-16
 
-IR closed both High findings for the measured scope. LV reconciled 90 launches. Four more P05 controls passed. PI requests independent RC1–RC6 review. H2 pending.
+Ready for Human Review Gate · 2026-12-16. PI recommends bounded R03 for human H2 review. IR 2a350919 passed the integrated scope. LV 0eefe0da reconciled the additional controls. Formal acceptance and H2 remain pending. M08A and X02 stay closed.
+
+
+## H2 review handoff
+
+The [human gate](../HUMAN_REVIEW_GATES.md) requires explicit initiation and a recorded decision by the owner. No H2 result, release approval or permission to begin M08A is implied. The PI readiness decision uses conservative V1 (D1=A) and observational performance (D2=A). Compared with H1, structural expansion moves to X02, logical method identity is separated from slots and tokens, and installation-relative closure is separated from target load order. No CPU or RSS risk acceptance follows.
+
+**Reviewed source snapshot** on macOS arm64, Unity 2022.3.62f2. This handoff changes documentation only.
+
+- hybridclr_demo `39b2b15259e28e51c59d9f5984d89b1659113f44`
+- hybridclr `44dac41db5a110623f9cac7754eb2d3969628023`
+- hybridclr_unity `948c0e3b4f8891481301770115e8ba4945eea6de`
+- il2cpp_plus `ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe`
+
+Controlled installation 475ea1f5-bffc-4064-9130-7ae4ea5c64b2 settlement SHA-256 `0a23eabafed57e65497233c722fb3970aba9257424e66bad616fee87ebe41072` is recorded under maintenance/pi-59-a49f6f6b-1e77-44b0-acfc-f186e9db892b. IR d311ee31 reconciled IR-59-03. Use changes.json below plus `git diff --name-status 4965624b4 39b2b1525` for the reviewed follow-up. The measured archive SHA-256 is `86afb069b1ffdda754a1112ea29adeb6c9f4365bfae2b5a88c38331ffec5cc23`. P05 controls SHA-256 is `d88aadc0b56e18ae4b2e3e115b45d9c36a70c48c9a2043d3a4a4ff45835744f4`.
+
+**Independent records** in the local coordination directory
+
+- `RESULTS/2a350919-128d-4bc1-98ce-73cb7767f0a5.json` SHA-256 `6d74a20177c7bc8e01d1e8b3ab31383ac440d5bf732ee2078eda697687ada055`
+- `RESULTS/0eefe0da-c0be-47a9-9678-e6ceedf1a125.json` SHA-256 `e6c88af7386c2c815d14ff9a14ef03ad81d1ea350f66845f152acb6fc73d56cd`
+
+LV recommended final independent review and did not grant H2 readiness. IR completed that separate review in design, plan, implementation and evidence order with PASS_BOUNDED_R03 and no in-scope blockers. PI accepts the readiness recommendation with the exclusions in this matrix. The 90 measured launches plus four additional P05 launches exclude the failed relocation. Its early startup had already succeeded before the later path lookup failed. Never deliver a relocated fixture without validating the matching capsule and path set. Same-length stale or mixed bytes remain untested live. Require an explicit human H2 pass or documented pass with explicit deferred risk before M08A.
 
 ## Frozen observations
 
@@ -19,7 +40,7 @@ Start from the [build and process table](R03-witness.md#live-installation-and-pl
 
 ## Integrated exit review
 
-Read the measured replacement section below with this table. RC1–RC5 are submitted for independent review within V1. No scope decision here approves an unproved behavior. The provenance and terminal findings are closed for the measured roles by IR 48d372bb. LV fcec4cdd reconciled all 90 launches and withheld stage readiness pending this crosswalk. Both receipts precede the four additional P05 controls.
+Read the measured replacement section below with this table. RC1–RC5 were independently reviewed within V1. No scope decision here approves an unproved behavior. The provenance and terminal findings are closed for the measured roles by IR 48d372bb. LV fcec4cdd reconciled all 90 launches and withheld stage readiness pending this crosswalk. Both receipts precede the four additional P05 controls.
 
 ### Evidence keys and change impact
 
