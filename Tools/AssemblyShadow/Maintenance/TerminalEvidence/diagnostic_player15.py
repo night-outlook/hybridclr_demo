@@ -1,5 +1,4 @@
 """Fresh arm64 diagnostic observations. No acceptance inferred from process exit."""
-from pathlib import Path
 import os
 import json
 import shutil
@@ -9,7 +8,7 @@ import subprocess as sp
 from uuid import UUID, uuid4
 
 from ..storage_guard import LOCK, POOL, GIB, prepare
-from .captured import read, require
+from .captured import HERE, read, require
 from .install_live15 import publish
 from .import_checkpoint15 import members
 from .stage15 import digest
@@ -116,8 +115,11 @@ def run(task):
     require(read(job/'result.txt').startswith(b'Succeeded 0 ') and
             json.loads(read(job/'exit.json'))['code']==0,'build')
     sp.run(['/usr/bin/codesign','--verify','--deep','--strict',app],check=True)
+    inventory = members(app)
+    publish(job/'app.json',encode(inventory))
     for mode in ('initializer-control','initializer-failure','captured-generic'):
         observe(job,app,mode)
+        require(members(app) == inventory,'application drift')
 
 
 if __name__ == '__main__':
