@@ -76,3 +76,34 @@ def render_vm():
             source.replace(original, replacement).replace(argument,
                 b'                    static_cast<int>(::getpid()), static_cast<unsigned long long>(diagnosticTid),\n'
                 + argument))
+
+
+BASE = HERE.parents[1] / 'R03/PlayerProject'
+SOURCES = {
+    BASE/'R03Player.cs': '50084f29f61cfc8a0284b4d9f9dc04c6f5063354a2389f4a0491938c09164847',
+    BASE/'AssemblyShadowR03Probe.cpp': '3c9290dcf231306a771a4b8a26f03112add1aeb7c0b44ff0e7a01330e47f4387',
+    PROJECT/'R03TerminalPlayer.cs': '948c5f6f853525daa1e45cfb3200333a1bbecb62fd5a7552b43928029d0e5600',
+    PROJECT/'R03EngineFrameDispatcher.cs': '5cb22fb7764115b8264d99026e920c6f2d79d3329846267f0112e83c1dafbc22',
+    PROJECT/'R03InitializerObservationPlayer.cs': '8a709ccca64b654d3cb3b4f3d09c0aaadf7d6023ff34554b5059a216d2590514',
+    PROJECT/'R03InitializerPreparedProbe.cpp': '6d1925c34f5fc13975d0bc011190abc1a69a54ed196a0fb85a1b3d986734705f',
+    PROJECT/'R03InitializerObservationWriter.cpp': '81c6d268fd3e6cf884abedde27566bc9528e68a585958cba531082aa28241752',
+    PROJECT/'R03FirstErrorB1Probe.cpp': 'e80e82a6e87cdeb6990d2f84c4f9210e3426ea7706e90fd331181cea0d8fa445',
+}
+
+
+def composite():
+    """Return test-only compilation units in memory. No project installation."""
+    files = render()
+    for path, digest in SOURCES.items():
+        data = read(path)
+        require(sha256(data).hexdigest() == digest and path.name not in files, path.name)
+        files[path.name] = data
+    source = files.pop('AssemblyShadowR03Probe.cpp')
+    for name in ('R03InitializerPreparedProbe.cpp', 'R03InitializerObservationWriter.cpp'):
+        source += b'\n// Source-bound separate initializer part: ' + name.encode() + b'\n' + files.pop(name)
+    source += (b'\n// Source-bound physical captured generic A2 extension '
+               b'(test-only, no original source mutation)\n' + files.pop(PROBE) +
+               b'\n// Source-bound native B1 originating-first-error witness '
+               b'(test-only, not V2 transport)\n' + files.pop('R03FirstErrorB1Probe.cpp'))
+    require(len(files) == 6 and all(k.endswith('.cs') for k in files), 'managed roster')
+    return {**files, 'AssemblyShadowR03Probe.cpp': source, 'AssemblyShadow.cpp': render_vm()}

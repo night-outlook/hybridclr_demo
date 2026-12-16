@@ -37,7 +37,7 @@ def fixed_general(run):
                 lastError=15, detail=REASON, enumerationGeneration=1, classEnumerationGeneration=1,
                 baselineBuildId=BASELINE, patchId='R03IRG-'+run, expected=1, staged=1,
                 retainedBytes=2560, closureLoadOrder=['Methods'], stableAotNames=['mscorlib'],
-                commitOrder=['Methods'], events=events, baselineUses=[],
+                commitOrder=['Methods'], events=events,
                 assemblies=[dict(name='Methods', mvid=MVID, skeletonBuilt=True,
                                  runtimeMetadataInitialized=True, published=True,
                                  moduleInitializerAttempted=True, moduleInitializerRan=True)])
@@ -54,7 +54,16 @@ def validate(general, execution, run):
     assemblies = general.get('ordinaryAssemblies')
     classes = general.get('ordinaryClasses')
     require(type(assemblies) is list and type(classes) is list, 'census')
+    uses = general.get('baselineUses')
+    require(type(uses) is list and len(uses) == 1 and type(uses[0]) is dict, 'one first use')
+    use = uses[0]
+    require(all(type(use.get(k)) is int and 0 < use[k] < 2**64 for k in ('thread','timestamp')),
+            'first-use identity')
     fixed = fixed_general(run)
+    fixed['baselineUses'] = [dict(name='Methods', type='', kind='MethodExecution',
+        detail='R03IR:PhysicalCapturedAotOwner Context=method_inst Path=/arg[0] FirstUseSequence=1',
+        thread=use['thread'], timestamp=use['timestamp'])]
+
     require(canonical(general) == canonical(dict(fixed, ordinaryAssemblies=assemblies,
                                                 ordinaryClasses=classes)), 'transaction')
     for rows, strings, flags in [(assemblies, ['name'], ['isInterpreter']),
@@ -70,9 +79,11 @@ def validate(general, execution, run):
             == [ACTIVE], 'active Node')
     r = execution.get('r02')
     numbers(r, COUNTERS, FLAGS)
+    require(r['counterThreadCapacity'] == 128 and r['counterStorageBytes'] == 41024
+            and r['observationMemoTlsBytesPerThread'] == 512, 'arm64 level 2 counter storage')
     numbers(execution, TOTALS, dict(HEADER, droppedClassObservations=0, rejectedBaselineMethods=0,
                                     classes=[CLASS], r02=r))
-    require(0 < execution['shadowMethodChecks'] <= execution['methodChecks']
+    require(0 < execution['shadowMethodChecks'] <= execution['methodChecks'] - 5
             and 0 < execution['shadowInterpreterTransformations'] <= execution['interpreterTransformations']
             and r['genericContextChecks'] > 0
             and r['admissionProofRejections'] <= r['admissionProofAttempts']
