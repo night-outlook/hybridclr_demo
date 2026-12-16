@@ -14,7 +14,7 @@
 
 **[Debug and OFF controls](stages/R03-H2-evidence.md)** · Both supervised packages passed signature checks. Debug preserved failure 21 and denied the three post-failure calls. With the feature off, ordinary AOT calls advanced the counter from one to two. Both Players exited zero.
 
-**Next** · [IR reconciled the 59 launches and checked graph evidence](stages/R03-reuse.md). IR closed the documentation gap for 72 untimed observations. Current execution evidence is still required. Current resource builds still need compiler-to-process evidence. [PI archived the stale lock and verified the ten-file backup](stages/R03-resource-capacity.md). The workspace is unlocked. LV13 remains paused.
+**Next** · [IR reconciled the 59 launches and checked graph evidence](stages/R03-reuse.md). IR closed the documentation gap for 72 untimed observations. Current execution evidence is still required. Current resource builds still need compiler-to-process evidence. [PI archived the stale lock and verified the ten-file backup](stages/R03-resource-capacity.md). The successor PI archived the second stale lock and verified all 15 local files before resuming. LV13 remains paused. For captured generic 15, local managed compilation, native syntax and 11 synthetic trace checks passed, including per-call denial matching. IR review is required before a build. Actual call intervals remain unverified.
 
 ## What blocks H2
 
