@@ -192,7 +192,7 @@ def checked_witness(proc, images, item):
         except BaseException as exc:
             outcome.append(exc)
     thread = threading.Thread(target=sample, daemon=True)
-    item['mappingFinished'] = False
+    item['mappingFinished'] = item['mappingComplete'] = False
     thread.start()
     try:
         while thread.is_alive():
@@ -201,6 +201,8 @@ def checked_witness(proc, images, item):
         live_check()
         if isinstance(outcome[0], BaseException):
             raise outcome[0]
+        need(len(images) == 3 and set(outcome[0]['mappings']) == set(images), 'mapping roster')
+        item['mappingComplete'] = True
         return outcome[0]
     finally:
         item['mappingFinished'] = not thread.is_alive()
@@ -209,7 +211,10 @@ def checked_witness(proc, images, item):
 def process_settled(item):
     result = item.get('exit', {})
     path = RUN/item['mode']/'exit.json'
-    need(item.get('mappingFinished') is True and not item.get('cleanupErrors')
+    need(item.get('mappingFinished') is True and item.get('mappingComplete') is True
+         and len(result.get('observation', {}).get('mappings', {})) == 3
+         and not item.get('cleanupErrors') and not any(key.endswith(('Error','Errno','TimedOut','SignalAttempt'))
+                                                   for key in result)
          and type(result.get('exitCode')) is int and result.get('remainingGroup') is False
          and result.get('pid') == item['pid'] and not result.get('cleanupTimedOut')
          and result.get('waitedNs', 0) > result['startNs'] and record(path) == result
@@ -221,6 +226,9 @@ def close_process(proc, item, result, folder):
         player.settle_player(proc, result)
     except BaseException as exc:
         item['cleanupErrors'].append(['settle', repr(exc)[:512]])
+    for key, value in result.items():
+        if key.endswith(('Error','Errno','TimedOut','SignalAttempt')):
+            item['cleanupErrors'].append([key, str(value)[:512]])
     item['exit'] = result
     try:
         player.save(folder/'exit.json', result)
@@ -545,8 +553,9 @@ def execute():
                 disposition[label] = action()
             except BaseException as exc:
                 disposition['errors'].append([label, repr(exc)[:1024]])
-        if not worker.is_alive() and not disposition['errors'] and not ERRORS:
-            disposition['status'] = 'FAILED_SETTLED' if 'firstFailure' in disposition else 'COMPLETE'
+        if (not worker.is_alive() and not disposition['errors'] and not ERRORS
+                and 'firstFailure' not in disposition and len(PROCESSES) == len(MODES)):
+            disposition['status'] = 'COMPLETE'
         disposition['latched'] = ERRORS
         disposition['launches'] = PROCESSES
         terminal(disposition)

@@ -129,7 +129,50 @@ def checks():
     print('Synthetic authority, monitor, reserve, journal and process checks passed')
 
 
+
+def failed_execution(mapping_error):
+    """Drive real execute/settlement with synthetic observation and no subprocess."""
+    with tempfile.TemporaryDirectory() as tmp:
+        pool = Path(tmp).resolve()
+        run = pool/'trial'
+        def synthetic(folder, mode, *unused):
+            folder.mkdir()
+            item = dict(pid=101, mode=mode, cleanupErrors=[])
+            r.PROCESSES.append(item)
+            output = dict(pid=101, startNs=1)
+            def finish(proc, result):
+                result.update(exitCode=0, remainingGroup=False, waitedNs=100)
+                if not mapping_error:
+                    result['cleanupWaitError'] = 'caught wait error'
+            def sample(*args):
+                if mapping_error:
+                    raise ValueError('mapping unavailable')
+                return dict(mappings={'a':{},'b':{},'c':{}})
+            with patch.object(r.player,'witness',side_effect=sample), patch.object(
+                    r.player,'settle_player',side_effect=finish):
+                try:
+                    output['observation'] = r.checked_witness(None,dict(a=1,b=2,c=3),item)
+                    raise ValueError('original error')
+                finally:
+                    r.close_process(None,item,output,folder)
+        with patch.multiple(r, POOL=pool, RUN=run, CURRENT=pool.stat().st_dev, PROCESSES=[],
+                            STOP=r.threading.Event(), ERRORS=[], package=lambda:({},{}),
+                            space=lambda entry:{}, quiet=lambda:None, live_check=lambda:None,
+                            observe=synthetic), patch.object(r.player,'target'), patch.object(
+                                r.player,'group_exists',return_value=False):
+            deny(r.execute)
+            report = r.record(run/'terminal.json')
+            primary = 'mapping unavailable' if mapping_error else 'original error'
+            if (report['status'] != 'HELD' or primary not in report['firstFailure'] or
+                    r.record(run/'first.json')['first'] != report['firstFailure'] or
+                    not any(e[0]=='processes' for e in report['errors']) or len(r.PROCESSES)!=1):
+                raise RuntimeError('incorrect failure disposition')
+            print('Verified durable HELD:', primary)
+
+
 if __name__ == '__main__':
     r.bootstrap()
     r.load()
     checks()
+    failed_execution(True)
+    failed_execution(False)
