@@ -315,3 +315,122 @@ of this supervisor with matching FD, PID and full input paths. Refuse
 all extra descriptors, ambiguous results and writers. At other barriers
 require an empty handle census. Every failure remains HELD pending PI
 investigation. Charge actual allocation including terminal after exit.
+
+### Host space recovery outside the evidence pool
+
+On 16 December PI consolidated identical pre-R03 generated DLL and PDB
+copies only in the main demo worktree's ignored _temp/AssemblyShadow.
+The plan is maintenance/pi-59-0afe2df6-c880-4d0b-9b7c-b4db8a963a66/dupes.json
+(248e92081506258d95a4479d363fd8f165f7edb0ee4d3b11ec952082b8cb5e41).
+No target path intersected the three H1 pilot verification rosters.
+APFS clone and atomic exchange kept separate writable paths. File numbers,
+change times and parent directory timestamps can change. No receipt or
+protected output was rewritten. The first temporary copy with an inherited
+group mismatch was rejected before exchange. Group restoration and all
+remaining checks passed. A second readback verified 8,013 targets against
+their sources and records, including hashes, extent clone identity, modes,
+owner/group, extended attributes, birth and modification times.
+See maintenance/pi-59-4f31a6b4-e81c-4e79-874c-cd7e81669d49/consolidation.json.
+Do not reapply these exchanges. The 109 pool allocations stayed unchanged.
+Sampled volume free increased from about 62,730 to 66,013 MiB. Concurrent
+host activity means this is a net observation. No pool credit is taken.
+
+### Three fresh retained Player observations
+
+PI released 934b52cb once at 6bd82d515 following IR 2c164d59 and LV
+c0c5d42d. The retained LV06-B app supplied the executable. All three
+fresh leaders returned zero and their process groups were gone. PI
+read back the closed outputs, input joins, diagnostic semantics and journal,
+then checked handles and allocation. Each process had three sampled
+image mappings. These samples do not prove continuous mapping.
+
+| Case | PID | First failure | Final state | Disposition |
+| --- | ---: | ---: | ---: | --- |
+| initializer-control | 37867 | 0 | 6 | ActiveShadow |
+| initializer-failure | 37916 | 19 | 9 | RestartRequired |
+| captured-generic | 37950 | 15 | 9 | RestartRequired |
+
+The last case recorded R03.Node with argument assembly Methods, physical
+method context, inflated method and guardAllowed zero. These are expected
+results on the retained variant. They do not supply the new callback
+witness, original build reads, current-source acceptance or H2.
+
+Evidence relative to coordination and the task root
+
+- maintenance/pi-59-069817d1-b23d-44ad-856b-65e22a1cc818/decision.json
+- maintenance/pi-59-0cd0a611-1f74-4fc2-80db-fc1f95d7ef50/readback.log
+- maintenance/pi-59-5a5d108d-c608-4e95-a846-17051d11964a/snapshot.json
+  (5baf104b7a9ce1472c4dbff349f16956d4afe020c7f08312daed7f4f29a4bdd2)
+- terminal.json 9990b336a7594ea75cbbef874e031720404cd21b74f8054531fece7a3c743f11
+- events.jsonl 5e23a5181bd7386693114f7838ae02bff1db5df8eb114a30a2b21c021b3ee886
+
+The final record added 16 KiB to the 320 KiB prepublication sample.
+Preserve 111 roots, including the 164 KiB prelaunch stop and this 336 KiB
+completion. Prior rows matched. Charge 40,124,153,856 plus 112,074,752
+in eleven holds. Both one-use releases are spent.
+
+IR fd54dc1e and LV 10621283 independently reconciled the observations
+at record scope. IR rehashed 31 copied records from the 43-file snapshot.
+The remaining twelve entries had digest correspondence only in that copy.
+The prior index identity discrepancy stays recorded. No historical gap
+was closed by these launches.
+
+### Reduced install package reference
+
+At 9f0b35796 review_inputs reproduced an offline reference from the
+candidate manifest. The dependencies are 33 builtins, test-framework
+1.1.33 and its nunit dependency 1.0.6, plus the local pinned HybridCLR
+package. Builtins matched the installed Editor, registry contents matched
+the pinned receipt and the local files matched the Git tree. See
+maintenance/pi-59-96b472ce-4feb-4097-b3f7-c5ad47d9d371/reference.json
+(c63906f88b8c6ab0600ecf60451cab44b56bab9caec688f412ec8186bb1c283c)
+and maintenance/pi-59-aafdd645-7782-413e-8de9-6c6f55fb0e06/tests{0,1}.log
+(49 tests each). The temporary candidate path is spent. A fresh controller
+must regenerate its own reference, check actual resolution before install
+and repeat the check after settlement. The isolated project has not run.
+
+### Install storage and observer decision
+
+At 78f008628 the file worksheet pins two independent reads of 8,785
+files and 709 directories across Mono, Editor il2cpp, native and runtime
+inputs. It checks relative paths, file modes, lengths and SHA-256, plus
+the six npm inputs against the previous sealed cache record. The second
+run reproduced the first budget digest. Amounts are bytes rounded per file
+to 4 KiB. Existing source files are read in place.
+
+| Concurrent file data | Bytes |
+| --- | ---: |
+| Installer including both staging and destination | 928,763,904 |
+| Two npm archives, package manifests and signatures | 1,163,264 |
+| Builtins copied into project | 9,744,384 |
+| Registry project copy, extraction cache and temporary unpack | 15,372,288 |
+| Total for listed files | 955,043,840 |
+
+See coordination maintenance/pi-59-e0cf5aa4-ec8c-424d-bbea-5ccbc5abf028/budget.json
+(a2f2238b9b5d3b87630de1f45883274d1302a03150bce6907d38c7c49b10b9ed).
+Normal and optimized runs passed 53 tests each there. Both modes also
+passed 23 separate writer and supervisor tests under
+maintenance/pi-59-0f6abeeb-a7de-4293-8482-3460634eb805. These include a
+fixed two-file compiler fixture, partial copy, pressure, lock drift and
+failure publication. The fixture does not cover Unity helpers.
+
+The locked storage and observer checks are in coordination
+maintenance/pi-59-c7a801c2-948a-4692-b9f9-3b6db05c5774. Free was
+66,025 MiB. Both ordinary plans refused pool growth. Even the spent
+38 GiB ceiling falls short by 362,803,200 bytes on installer copies
+alone. A hypothetical 7,040 MiB private volume, 128 MiB image overhead
+and 8 MiB outside journal would leave 557,572,096 bytes under 45 GiB
+including holds. At 12,296 MiB additional host use the projection is
+56,339,304,448 bytes free. This is a sensitivity check only. No such
+ceiling, image or launch is approved. Metadata, transient imports and
+shutdown costs were not measured by the file worksheet.
+
+IR-59-03 stays blocked. A PID-scoped fs_usage probe for the PI parent
+returned 1 and required root under uid 501. No escalation or system-wide
+trace was performed. File and process samples alone cannot establish
+complete writer coverage. Before import, require tested confinement of
+all writers including external IPC and service effects, independently
+bounded failure reporting and a controller tied to the exact release
+through quiescence. Before installation, authenticate actual resolved
+package bytes, tools and inputs. Preserve both original and overlaid
+inventories and stop before generation. No Editor was launched.

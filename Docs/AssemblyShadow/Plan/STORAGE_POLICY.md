@@ -95,3 +95,8 @@ The Builds-volume attempt stopped on a Burst cross-device move. PI sets a new 38
 [One-use proposal](stages/R03-witness.md#retained-lv06-b-player-diagnostic-proposal) for c92877ab only. Image design refused. [Fixed output revision](stages/R03-witness.md#fixed-output-revision) pending both reviews and exact PI release. All ordinary and Editor limits remain unchanged.
 
 c92877ab was spent before launch. [Separate fixed-file proposal](stages/R03-witness.md#prelaunch-stop-and-separate-corrected-observation) 934b52cb retains 110 previous roots, requires both new reviews and a separate release. No ordinary cap change.
+
+934b52cb completed and is spent. Both independent reviewers reconciled
+the [retained observations](stages/R03-witness.md#three-fresh-retained-player-observations).
+Keep all 111 roots and eleven holds. The [install worksheet](stages/R03-witness.md#install-storage-and-observer-decision)
+is a file accounting scenario only. No active exception for installation.
