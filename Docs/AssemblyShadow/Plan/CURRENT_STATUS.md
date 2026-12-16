@@ -1,6 +1,6 @@
 # M07R / R03 · RC5 evidence review · 2026-12-16
 
-**[Current R03 disposition](stages/R03-exit-matrix.md)** · PI rechecked 12 derived packages and 90 real macOS arm64 launches. Final independent disposition pending. R03 and H2 remain open.
+**[Current R03 disposition](stages/R03-exit-matrix.md)** · IR closed both High findings for the measured scope. LV reconciled 90 launches. Four more P05 controls passed. PI requests independent RC1–RC6 review. H2 pending.
 
 ## Prior checkpoints
 
