@@ -84,7 +84,7 @@ def observe(job, app, case, rows, ordinary):
     main, = (app/'Contents/MacOS').iterdir()
     args = [str(main),'-batchmode','-nographics','-r03Request',str(path),'-r03Output',
             str(output),'-r03RunId',nonce,'-logFile',str(folder/'Player.log')]
-    tail = 'reject' if case['outcome']=='admission-reject' else 'guard' if case.get('oldExecutionGuard') else None
+    tail = 'reject' if case.get('boundary') or case['outcome']=='admission-reject' else 'guard' if case.get('oldExecutionGuard') else None
     if tail:
         args.extend(['-r03NativeTail',tail])
     env = dict(HOME=str(folder),TMPDIR=str(folder),CFFIXED_USER_HOME=str(folder),
@@ -122,6 +122,12 @@ def observe(job, app, case, rows, ordinary):
     for item in dlls:
         require(digest(read(Path(item['path'])))==item['sha256'], 'fixture drift')
     data = loads(read(output))
+    if case.get('boundary'):
+        import publication_boundary as boundary
+        boundary.check_denial(mode,read(folder/'Player.log'))
+        result=boundary.verify(request,data,digest(read(path)),proc.pid,digest(read(app.parent/'measured.json')))
+        publish(folder/'observed.json',encode(dict(case=mode,pid=proc.pid,result=result,acceptance=False)))
+        return
     if tail:
         data = project_tail(data, case, proc.pid)
     check = ordinary_result if ordinary else verify_raw
@@ -172,6 +178,25 @@ def run(task):
         require(len(cases)==14,'producer controls')
     if off_load:
         cases += [dict(cases[0],id='M07-ordinary-'+s,ordinary=True) for s in ('baseline','target')]
+    if (job/'measured.json').exists() and json.loads(read(job/'job.json'))['flavor']=='boundary':
+        base,=[v for v in cases if v['id']=='C03-moved-slot']
+        attempts=[]
+        for seq,case_id in enumerate(('B00-positive','B04-interrupt','B00-positive','B05-interrupt','B00-positive')):
+            attempt=run_root/str(seq)
+            attempt.mkdir()
+            require(members(app)==inventory,'boundary app drift')
+            sp.run(['/usr/bin/codesign','--verify','--strict','--deep',app],check=True)
+            observe(attempt,app,dict(base,id=case_id,boundary=True),rows,False)
+            path=attempt/case_id
+            obs=json.loads(read(path/'observed.json'))
+            launch=json.loads(read(path/'launch.json'))
+            require(obs['pid']==launch['pid'] and members(app)==inventory,'boundary identity')
+            attempts.append(dict(pid=obs['pid'],nonce=launch['nonce'],case=case_id,
+                            state=obs['result']['state'],raw=digest(read(path/'raw.json'))))
+        require(len({v['pid'] for v in attempts})==len({v['nonce'] for v in attempts})==5 and
+                [v['state'] for v in attempts]==[6,8,6,9,6],'restart controls')
+        publish(run_root/'sequence.json',encode(dict(attempts=attempts,acceptance=False)))
+        return
     for case in cases:
         observe(run_root,app,case,rows,ordinary)
         require(members(app) == inventory,'application drift')

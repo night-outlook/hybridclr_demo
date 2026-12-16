@@ -62,7 +62,7 @@ def run(task, graph_name, expected, flavor):
     src=POOL/task
     project=src/'diagnostic.project'
     require(read(src/'result.txt').startswith(b'Succeeded 0 ') and
-            graph_name==Path(graph_name).name and flavor in ('ordinary','captured'),'source')
+            graph_name==Path(graph_name).name and flavor in ('ordinary','captured','boundary'),'source')
     graph=project/'Library/Bee'/graph_name
     cmds,link,install,objects=actions(graph,expected)
     app=src/'Diagnostic.app'
@@ -104,6 +104,15 @@ def run(task, graph_name, expected, flavor):
     targets=[i for i,(a,_,_) in cmds.items() if a[-1].endswith('.lump.cpp') and
              b'/vm/AssemblyShadow.cpp"' in read(project/a[-1])]
     require(len(targets)==1,'VM lump')
+    boundary_nodes={}
+    if flavor=='boundary':
+        require(json.loads(read(src/'build.json'))['role']=='candidate-release','release required')
+        sys.path[:0]=[str(HERE.parents[1]/'R03'),str(HERE.parents[1]/'R03IR')]
+        import publication_boundary as boundary
+        probe,=[i for i,(a,_,_) in cmds.items() if a[-1].endswith('.lump.cpp') and
+                b'/vm/AssemblyShadowR03Probe.cpp"' in read(project/a[-1])]
+        require(probe!=targets[0],'expected two separate units')
+        boundary_nodes={targets[0]:276,probe:279}  # transformation selectors, not Bee indices
     outputs={}
     def compile_one(i):
         argv,out,_=cmds[i]
@@ -145,7 +154,13 @@ def run(task, graph_name, expected, flavor):
             publish(derived,data)
             publish(root/'derivation.json',encode(info))
             args[-1:]=['-iquote',str(vm.parent),str(derived)]
+        if i in boundary_nodes:
+            prior={project/k for k in scan(label+'.original')}
+            args,delta,record=boundary.derive(root,project,boundary_nodes[i],args,prior)
+            publish(root/(label+'.derivation'),encode(record))
         names=scan(label+'.scan')
+        if i in boundary_nodes:
+            require(delta=={project/k for k in names},'unexpected boundary dependencies')
         if flavor=='captured' and i in targets:
             old={project/k for k in original}
             new={project/k for k in names}
@@ -165,7 +180,7 @@ def run(task, graph_name, expected, flavor):
         for pch in (True,False):
             order=[i for i,(_,out,_) in cmds.items() if out.endswith('.pch')==pch]
             if not pch:
-                order.sort(key=lambda i:i not in targets)
+                order.sort(key=lambda i:i not in targets and i not in boundary_nodes)
             for offset in range(0,len(order),10):
                 list(pool.map(compile_one,order[offset:offset+10]))
     print('compiled',len(outputs),flush=True)
