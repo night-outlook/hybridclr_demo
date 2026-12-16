@@ -72,7 +72,13 @@ def observe(job, app, mode, terminal=False):
         check = request['dllSha256']
         prefix = '-r03Ir'
     else:
-        src = app.parent/'diagnostic.project/stimuli'/mode/'Methods.dll'
+        owner=app.parent
+        if (owner/'measured.json').is_file():
+            task=json.loads(read(owner/'measured.json'))['source']
+            require(str(UUID(task))==task,'measured origin')
+            owner=POOL/task
+            require(read(owner/'build.json')==read(app.parent/'build.json'),'build origin')
+        src = owner/'diagnostic.project/stimuli'/mode/'Methods.dll'
         dll = folder/'Methods.dll'
         shutil.copyfile(src, dll)
         dll.chmod(0o400)
