@@ -27,6 +27,9 @@ def control(project, capsule, role):
     on = role != 'candidate-off'
     cpp = 'Debug' if role == 'candidate-debug' else 'Release'
     args = ARGS if on else ARGS.replace('SHADOW=1','SHADOW=0').replace('PROBE=1','PROBE=0')
+    ordinary = role == 'ordinary-release'
+    if ordinary:
+        args = args.replace('PROBE=1','PROBE=0')
     if on:
         sys.path.insert(0,str(BASE.parents[1]/'R03IR'))
         from focused_tail import ARM, REJECT, GUARD
@@ -38,7 +41,11 @@ def control(project, capsule, role):
             require(cs.count(key)==1, 'tail source')
             cs = cs.replace(key, insert+key)
         p.write_text(cs)
-        probe += b'\n' + read(BASE.parents[1]/'R03IR/PlayerProject/R03FocusedTail.cpp')
+        tail = read(BASE.parents[1]/'R03IR/PlayerProject/R03FocusedTail.cpp')
+        if ordinary:
+            tail = (b'#include <unistd.h>\n#include <fcntl.h>\n#include <cerrno>\n' +
+                    tail.replace(b'#if HYBRIDCLR_R03_RUNTIME_PROBE && ',b'#if '))
+        probe += b'\n' + tail
     native = project/NATIVE
     (native/'vm/AssemblyShadowR03Probe.cpp').write_bytes(probe)
     vm = read(native/'vm/AssemblyShadow.cpp')
@@ -52,7 +59,7 @@ def control(project, capsule, role):
 
 
 def build(task, seal, role='diagnostic'):
-    require(role in ('diagnostic','candidate-off','candidate-release','candidate-debug'), 'role')
+    require(role in ('diagnostic','candidate-off','candidate-release','candidate-debug','ordinary-release'), 'role')
     require(str(UUID(task)) == task and json.loads(read(LOCK))['pid'] == os.getppid(), 'ownership')
     src = POOL/task
     original = src/'install15.project'

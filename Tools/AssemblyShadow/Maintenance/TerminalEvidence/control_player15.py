@@ -17,7 +17,39 @@ from .preflight15 import encode
 
 from pathlib import Path
 
-def observe(job, app, case, rows):
+def ordinary_result(request,data,case,sha,pid):
+    from batch_contract import loads, verify_raw, fields, RAW_FIELDS, RECOVERY_FIELDS
+    unavailable = dict(schemaVersion=1,available=False,runtimeAcceptance=False)
+    require(loads(data['runtimeProbe']) == unavailable, 'unexpected runtime probe')
+    if case['outcome'] != 'admission-reject':
+        result = verify_raw(request,data,dict(case,warmCertificate=False),sha,pid)
+        return dict(result, probeEnabled=False, warmCertificate=False)
+    fields(data,RAW_FIELDS,'ordinary reject')
+    require(data['pid']==pid and data['caseId']==case['id'] and data['runId']==request['runId']
+            and data['requestSha256']==sha and data['acceptance'] is False and data['il2cpp'] is True
+            and data['unityVersion']=='2022.3.62f2' and data['platform']=='OSXPlayer'
+            and data['kind']=='R03PlayerObservation' and data['schemaVersion']==3, 'observation')
+    phases = ['Configure','Begin','Reserve']+['Stage:'+v['name'] for v in request['dlls']]+['Validate']
+    require([s['phase'] for s in data['steps']]==phases and
+            [s['code'] for s in data['steps']]==[0]*(len(phases)-1)+[16] and data['steps'][-1]['state']==8
+            and data['phase']=='Validate' and data['finalState']==8 and data['published'] is False and
+            not any(data[k] for k in ('exception','nativeMethod','invocationResult','delegateResult',
+                                      'warmAllocationCount','diagnosticsCode','recoveryCode')), 'reject')
+    diag,rec,probe = [loads(data[k]) for k in ('diagnostics','recovery','rejectionProbe')]
+    fields(rec,RECOVERY_FIELDS,'ordinary recovery')
+    require(diag['baselineBuildId']==request['baselineId'] and diag['patchId']=='R03-'+request['runId']
+            and diag['schemaVersion']==rec['schemaVersion']==1 and diag['stateCode']==rec['stateCode']==8
+            and diag['lastError']==16 and 'NativeLayoutAdmissionV1' in diag['detail']
+            and rec['published'] is False and rec['disposition']=='RestartRequired' and rec['abortAllowed'] is False
+            and loads(probe['repeatedProbe'])==unavailable and probe['smallReturn']==-2,'diagnostics')
+    for name in ('before','afterSmall','afterFirst','afterSecond'):
+        snap = probe[name]
+        require(snap['stateCode']==8 and all(snap[k]==data[k] for k in
+                ('diagnostics','recovery','diagnosticsCode','recoveryCode')),'reject drift')
+    return dict(outcome='admission-reject',code=16,state=8,probeEnabled=False)
+
+
+def observe(job, app, case, rows, ordinary):
     import sys
     sys.path[:0] = [str(HERE.parent),str(HERE.parents[1]/'R03'),str(HERE.parents[1]/'R03IR')]
     from resource_player_mapping import mappings
@@ -89,7 +121,8 @@ def observe(job, app, case, rows):
     data = loads(read(output))
     if tail:
         data = project_tail(data, case, proc.pid)
-    result = verify_raw(request,data,case,digest(read(path)),proc.pid)
+    check = ordinary_result if ordinary else verify_raw
+    result = check(request,data,case,digest(read(path)),proc.pid)
     publish(folder/'observed.json',encode(dict(case=mode,pid=proc.pid,result=result,acceptance=False)))
 
 
@@ -112,6 +145,9 @@ def run(task):
     require(digest(inventory_bytes)=='bcb4fba174fdcf1368a66357d1220b83e8bcc7ba0825431be704bafd4b57071b','inventory')
     rows = {e['path']:e for e in json.loads(inventory_bytes)['files']}
     role = json.loads(read(job/'build.json'))['role']
+    ordinary = role == 'ordinary-release'
+    if ordinary:
+        role = 'candidate-release'
     cases = [c for c in json.loads(read(HERE.parents[1]/'R03/player-cases.json'))['cases'] if c['role']==role]
     require(len(cases)=={'candidate-off':1,'candidate-release':10,'candidate-debug':3}[role],'count')
     if role=='candidate-release':
@@ -119,7 +155,7 @@ def run(task):
         cases += [dict(c,id='PC-'+c['id'],producerControl=True) for c in cases if c['id'] in names]
         require(len(cases)==14,'producer controls')
     for case in cases:
-        observe(run_root,app,case,rows)
+        observe(run_root,app,case,rows,ordinary)
         require(members(app) == inventory,'application drift')
 
 
