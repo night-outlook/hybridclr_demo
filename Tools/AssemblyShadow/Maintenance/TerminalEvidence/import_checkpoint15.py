@@ -171,7 +171,10 @@ def verify_transition(prior, data, project):
                     and all(new[k]['size'] > 0 for k in changed), 'asset transition')
         else:
             require(changed <= {'ProjectSettings.asset', 'EditorBuildSettings.asset',
-                                'HybridCLRSettings.asset'}, 'settings transition')
+                                'HybridCLRSettings.asset', 'SceneTemplateSettings.json'}, 'settings transition')
+            if 'SceneTemplateSettings.json' in new:
+                require(new['SceneTemplateSettings.json']['sha256'] ==
+                        '5baf593374ad67246277a435d8d0ded7167696eef6e05d2d245670e490625d8c', 'scene template settings')
     return digest(encode(after))
 
 

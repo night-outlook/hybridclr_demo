@@ -88,7 +88,8 @@
                 !initialAssets.Select(f => f.path + ":" + f.sha256).SequenceEqual(
                     configuredAssets.Where(f => !added.Contains(f.path)).Select(f => f.path + ":" + f.sha256)))
                 throw new BuildFailedException("Unexpected asset change.");
-            var allowed = new[] { "ProjectSettings.asset", "EditorBuildSettings.asset", "HybridCLRSettings.asset" };
+            var allowed = new[] { "ProjectSettings.asset", "EditorBuildSettings.asset", "HybridCLRSettings.asset", "SceneTemplateSettings.json" };
+            CheckFile(project, "ProjectSettings/SceneTemplateSettings.json", "5baf593374ad67246277a435d8d0ded7167696eef6e05d2d245670e490625d8c");
             if (!initialSettings.All(f => configuredSettings.Any(g => g.path == f.path)) ||
                 !initialSettings.Where(f => !allowed.Contains(f.path)).Select(f => f.path + ":" + f.sha256)
                     .SequenceEqual(configuredSettings.Where(f => !allowed.Contains(f.path))
