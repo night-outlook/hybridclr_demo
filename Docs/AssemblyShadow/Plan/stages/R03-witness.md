@@ -434,3 +434,94 @@ bounded failure reporting and a controller tied to the exact release
 through quiescence. Before installation, authenticate actual resolved
 package bytes, tools and inputs. Preserve both original and overlaid
 inventories and stop before generation. No Editor was launched.
+
+### Offline import and installation record checks
+
+At 6034cb660 PI addressed the record gaps raised by IR ee53bb7d and
+LV 5835bb94. The latest workspace demo at the start of this work was
+a1809ecc4. The PlayerProject, Packages manifest and lock, and project
+version files had no Git diff from 19c4157fe. The three sibling pins
+remained 44dac41db, 948c0e3b4 and ba2dd0d2e. The historical capsule
+itself retains its own revision. All ten paused files were checked.
+
+- The generated Editor candidate exposes an internal InspectImport method.
+  It reports the Editor path and version, project, nonce, PID, raw record
+  digests and the 36 registered PackageInfo entries. The install method
+  rechecks the supplied JSON before configuration, before installation
+  and after the overlay. The same caller can supply those arguments.
+  This is a consistency check only. No autonomous entry was added.
+- The Python checkpoint joins the pre-import binding to the manifest,
+  lock, ProjectCache, selected header and package fields, local package
+  and cache files, source assets, Editor proof and two host tool checks.
+  It requires a separate expected digest, nonce and PID. The caller must
+  establish process birth and ownership, phase authority, the record
+  channel and input custody independently. It does not parse all Unity
+  serialization fields or prove origin via paths or a PID alone.
+- Readback compares the installed JSON, version marker, 1,030 original
+  and 1,031 overlaid inventory rows, flags, probe, raw import records
+  and actual native file hashes. Each evidence set has a 2 MiB logical
+  payload limit including the final index. Files and directories are
+  synced and read back. This is not a physical space reservation.
+- The worksheet now derives the per-package size and digest from the
+  same file bytes for the 35 copied packages. The local package stays
+  in place. The file scenario remains 955,043,840 bytes.
+
+The host test copies the real package trees and selects the corresponding
+blocks from the main demo's ProjectCache. It rewrites paths, removes
+unrelated package data and supplies a modeled lock, proof and installation.
+It is a projection. No actual import or new native Player is claimed.
+The test rejects changed dependencies, launch fields, aliases, unexpected
+assets, an occupied target, receipt reuse and an altered installed probe.
+
+Coordination records under maintenance
+
+- pi-59-091cf496-d4b7-4564-af97-09b7a46e8c8a/managed.log for managed
+  compilation, arm64 layout and native syntax. Unity Baselib emitted
+  atomic memory ordering warnings. No native link occurred.
+- pi-59-079483a0-3652-476f-b254-6154eefcebf3/compile.json for the initial
+  checkpoint candidate compiled with Roslyn against host assemblies.
+- pi-59-efac4a2f-82c1-4e84-b886-3170f6000903/budget.json for the file
+  worksheet (ff6959c6ce6d8e826518e11d7b17c77dd3473b3876081a62ffc0207e1fe9f812).
+- pi-59-ac249a31-dd33-43a3-b2d8-27bcada22203 for the 56 normal and 56
+  optimized tests, checkpoint and locked plans. All 111 older allocations
+  matched exactly. Entry free 66,032 MiB passed. The two ordinary plans
+  failed with 45,442 and 42,490 MiB projected against 16,384 MiB.
+
+IR-59-03 remains open. There is no qualified installation host that
+accounts for the Editor's external IPC, service and delayed writes through
+quiescence in this workspace. Previous shader IPC creation denials and
+the 44-package fixture do not prove a working restricted 36-package import.
+A privileged tracer in isolation would not enforce those limits. An
+isolated builder with bounded writable storage, helper and IPC accounting
+and a separately supervised receipt channel is still needed. No storage
+exception, launch, current-source acceptance, R03 closure or H2 follows.
+
+### Review follow-up on the projected import
+
+IR 45922ce8 and LV 760f3052 reviewed 6034cb660. Both reconciled the file
+arithmetic. IR identified two Medium issues. PI changed the following at
+95a4dda3f. Independent live verification remains outstanding.
+
+1. IR-459-01. The required wire value is the untouched compact UTF-8
+   JsonUtility.ToJson output, without a BOM or newline. Keep the bytes
+   unchanged through checkpoint, preservation and the string passed into
+   InstallOnly. Python checks field order and compact encoding as well as
+   values and rejects the indented test input. The host fixture models
+   Unity field order. An Editor must confirm the actual wire bytes,
+   application path and PackageInfo entries before use. Never convert a
+   rejected proof to the predicted format.
+2. IR-459-02. Capture both Assets and ProjectSettings before and after
+   Configure. Require exactly the scene and its metadata to be added to
+   Assets. Only ProjectSettings.asset, EditorBuildSettings.asset and
+   HybridCLRSettings.asset may be added or changed in settings. No
+   deletions. Bind both sets to the pre-install checkpoint and compare
+   configured contents to post-exit disk. Tests reject unlisted source,
+   modified importer metadata and unrelated settings even when the
+   corresponding modeled capture changes with them. This checks paths
+   and bytes and does not qualify settings semantics for a live build.
+
+The final compile.json, checkpoint.log, tests0.log and tests1.log are in
+maintenance/pi-59-2ff22d5b-f8d1-4885-8bf5-5d5cfed33abf. The projected
+checkpoint and 56 tests in each Python mode passed. The Roslyn assembly
+is a temporary host compilation. No Editor, installation, generation,
+Player or gate authority is implied. No historical diagnostic was rerun.
