@@ -67,6 +67,7 @@ def build(task, seal):
         for key,value in [('Path',str(path)),('Sha256',digest(read(path))),('Mvid',match[1].lower())]:
             config['initializerBridge'+kind+key] = value
     publish(job/'build.json', encode(config))
+    (job/'upm').mkdir()
     write_tree(job/'upm/npm', seed())
     env = launch['env'].copy()
     for k in ('UPM_CACHE_ROOT','UPM_NPM_CACHE_PATH','UPM_CACHE_PATH'):
