@@ -94,7 +94,8 @@ def observe(job, app, case, rows, ordinary):
         proc = sp.Popen(args, cwd=folder, env=env, stdout=out, stderr=err, stdin=sp.DEVNULL,
                         start_new_session=True)
         try:
-            publish(folder/'launch.json',encode(dict(pid=proc.pid, argv=args, env=env, nonce=nonce)))
+            require(os.getpgid(proc.pid)==proc.pid,'new group')
+            publish(folder/'launch.json',encode(dict(pid=proc.pid, pgid=proc.pid, argv=args, env=env, nonce=nonce)))
             images = [main, app/'Contents/Frameworks/UnityPlayer.dylib',app/'Contents/Frameworks/GameAssembly.dylib']
             for _ in range(800):
                 if proc.poll() is not None:
@@ -114,7 +115,13 @@ def observe(job, app, case, rows, ordinary):
             if proc.poll() is None:
                 os.killpg(proc.pid,signal.SIGTERM)
                 proc.wait(timeout=15)
-    publish(folder/'exit.json',encode(dict(pid=proc.pid, code=proc.returncode,
+    try:
+        os.killpg(proc.pid,0)
+    except ProcessLookupError:
+        pass
+    else:
+        raise RuntimeError('surviving Player group')
+    publish(folder/'exit.json',encode(dict(pid=proc.pid, code=proc.returncode,groupEmpty=True,
             hashes={p.name:digest(read(p)) for p in folder.iterdir() if p.is_file()})))
     print(mode, proc.pid, proc.returncode, flush=True)
     require(proc.returncode==0 and (folder/'images.json').is_file(), 'exit or image sample')
