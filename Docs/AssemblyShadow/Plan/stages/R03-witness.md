@@ -196,3 +196,39 @@ independently admitted controller through quiescence. No fresh install,
 Captured 15, initializer control 0 or failure 19 has run. Verify control
 before failure. Keep ordinary OFF, the 22 focused rows, RC1–6, both
 R03 High findings and H2 open.
+
+## Retained LV06-B Player diagnostic proposal
+
+Task c92877ab-d402-4c2a-8ccb-d73b5c265f04 is a new, non-accepting
+three-process diagnostic only. No historical release is reused. No Unity
+Editor, generation, new install, new package, mutation of prior roots or
+automatic retry. Only the existing LV06-B control 43f26493 (receipt
+18a19322328aa279530061f39dd4434b22b8c4e06a20471feeeb54e120ab1c34)
+is in scope. This is distinct from the older historical package 794f1eea.
+The old verify_index failed against live device identity. Preserve that
+failure. The separate check requires the exact signed inventory and
+records, all four prior paths, inodes and hashes with the single recorded
+device transition 16777231 to 16777235, plus strict signature verification.
+There is no claim of continuous identity or known cause of the transition.
+
+PI proposes a one-use ceiling of 38 GiB including 40,123,641,856 bytes
+of prior allocations, 112,074,752 bytes in holds and 320 MiB new growth.
+Host peak allowance 8 GiB, entry 64 GiB, subsequent floor 63 GiB,
+50 GiB minimum projected. Keep fixed roster checks. A fresh 256 MiB
+HFS+ sparse image bounds outputs, HOME, TMPDIR, streams and failures.
+The sandbox allows scratch and exact case outputs only plus /dev/null.
+No separate IPC file creation grants. The parent journal is capped at
+2 MiB. The 64 MiB remainder covers journal, image overhead and margin.
+No estimate of external system service activity is asserted. Require
+independent reviews of this exact source and a fresh locked PI release.
+Preserve the image, journal and all failures. Stop at first discrepancy.
+The ordinary 16 GiB cap still applies elsewhere.
+
+Execute control 0 before failure 19 before physical captured 15. Record
+the actual sandbox wrapper separately from the underlying Player argv.
+Each case needs the requested stimuli, first-error record, recovery,
+semantic checks, birth and positive mapping samples, closed-file readback
+and full-application verification. Repeat the interpretation before detach.
+No approval for any new Editor or current-source execution follows. In
+particular this cannot establish the new managed calls after terminal 15,
+the new initializer callback, either R03 High, R03 acceptance or H2.
