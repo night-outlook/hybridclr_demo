@@ -6,6 +6,7 @@ import unittest
 from unittest.mock import patch
 
 from . import action15, preflight15, stage15
+from . import install_inventory15 as install
 
 
 class Admission(unittest.TestCase):
@@ -50,6 +51,48 @@ class Admission(unittest.TestCase):
         (folder/'.r03-isolated-project').touch()
         with self.assertRaises(ValueError):
             preflight15.validate(self.capsule, folder)
+
+    def test_install_inventory(self):
+        rows = install.core()
+        self.assertEqual(len(rows), 1028)
+        self.assertEqual(stage15.digest(preflight15.encode(rows)),
+                         '698979d348f1e67c840de851ac9a7f53caba61c2bf551b7f8ca9be44cec7ef99')
+        receipt = dict(sourceFileHashes=[dict(path=r['path'], source=r['source'], sha256=r['sha256'])
+                                         for r in rows], installMode='PinnedLocal',
+                       packageRevision=preflight15.REPOS['hybridclr_unity'],
+                       unityVersion='2022.3.62f2', target='StandaloneOSX')
+        raw = preflight15.encode(receipt)
+        before = [dict(path=r['path'], sha256=r['sha256'], size=r['size']) for r in rows]
+        before.append(dict(path='assembly-shadow-install.json', sha256=stage15.digest(raw),
+                           size=len(raw)))
+        before.sort(key=lambda r: r['path'])
+        probe = (self.capsule/'diagnostic/vm/AssemblyShadowR03Probe.cpp').read_bytes()
+        extra = dict(path='vm/AssemblyShadowR03Probe.cpp', sha256=stage15.digest(probe), size=len(probe))
+        after = sorted(before + [extra], key=lambda r: r['path'])
+        install.reconcile(self.capsule, before, after, raw)
+        for bad in (before, after + [extra], after[1:], [dict(after[0], size=0)] + after[1:]):
+            with self.assertRaises(ValueError):
+                install.reconcile(self.capsule, before, bad, raw)
+        with self.assertRaises(ValueError):
+            install.reconcile(self.capsule, before, after, raw + b' ')
+
+    def test_completion_boundary(self):
+        folder = self.capsule.parent/'captured15.inputs'
+        stage15.write_tree(folder, preflight15.inputs(self.capsule))
+        config = preflight15.validate(self.capsule, folder)
+        with self.assertRaisesRegex(ValueError, 'snapshot incomplete'):
+            preflight15.completed(self.capsule, folder)
+        marker = folder.parent/'snapshot-complete.json'
+        data = preflight15.marker(folder, config)
+        for invalid in (b'', data[:-1], data.replace(config.encode(), b'0'*64)):
+            marker.write_bytes(invalid)
+            with self.assertRaisesRegex(ValueError, 'snapshot incomplete'):
+                preflight15.completed(self.capsule, folder)
+        marker.write_bytes(data)
+        self.assertEqual(preflight15.completed(self.capsule, folder), config)
+        os.link(marker, folder.parent/'alias')
+        with self.assertRaisesRegex(ValueError, 'snapshot incomplete'):
+            preflight15.completed(self.capsule, folder)
 
     def test_inactive_transitive(self):
         source = b'#if 0\n#include "/AssemblyShadow.cpp"\n#endif\n#include "/wrapper.h"\n'

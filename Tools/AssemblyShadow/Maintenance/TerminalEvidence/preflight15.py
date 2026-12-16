@@ -1,5 +1,6 @@
 """Build an offline input snapshot only. No Editor marker, output or launcher."""
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -91,6 +92,19 @@ def validate(capsule, snapshot):
     return digest(files['offline.json'])
 
 
+def marker(snapshot, config):
+    return encode(dict(phase='snapshot-only', config=config, capsule=MANIFEST,
+                       sourceManifest=digest(read(snapshot/'source-inputs.json'))))
+
+
+def completed(capsule, snapshot):
+    config = validate(capsule, snapshot)
+    boundary = capsule.parent/'snapshot-complete.json'
+    require(boundary.is_file() and boundary.lstat().st_nlink == 1 and
+            read(boundary) == marker(snapshot, config), 'snapshot incomplete')
+    return config
+
+
 def prepare(capsule):
     environment()
     require(capsule.name == 'captured15.sources' and
@@ -98,9 +112,13 @@ def prepare(capsule):
     snapshot = capsule.parent/'captured15.inputs'
     write_tree(snapshot, inputs(capsule))
     config = validate(capsule, snapshot)
-    # End of this phase. There is deliberately no call into any Editor method.
-    boundary = capsule.parent/'snapshot-complete.json'
-    with boundary.open('xb') as stream:
-        stream.write(encode(dict(phase='snapshot-only', config=config, capsule=MANIFEST,
-                                 sourceManifest=digest(read(snapshot/'source-inputs.json')))))
+    # Publish a complete file without replacing a prior phase record.
+    pending = capsule.parent/'snapshot-pending.json'
+    with pending.open('xb') as stream:
+        stream.write(marker(snapshot, config))
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.link(pending, capsule.parent/'snapshot-complete.json')
+    pending.unlink()
+    completed(capsule, snapshot)
     return snapshot

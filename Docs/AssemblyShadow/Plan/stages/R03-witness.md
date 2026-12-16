@@ -42,15 +42,18 @@ of those facts for any external process.
 The test opt-in R03_HOST_OBJECTS=1 compiles an original, a derived and a
 probe object under Apple Clang. The initial observation fixed the three
 host header rosters by path and digest. The derived unit adds six SDK
-headers. The repeat measured 1035, 1041 and 981 dependencies respectively.
+header paths. The repeat measured 1035, 1041 and 981 depfile path entries
+respectively. Lexical normalization gives 1027, 1033 and 973 paths before
+symlink or inode reconciliation. The host quote directory was the checkout
+VM directory, distinct from the installation-shaped path in the derivation.
 See coordination maintenance/pi-59-9bbb7301-3b5c-4472-97a8-7df72d3cd9f8/evidence.json
 (SHA-256 9e8e0c35fa59ff7a10dc4a1a81e584cc802fd8b1e2371122e02cbd131285c890).
 Each syntax scan and object compile has a separate depfile and include
 trace digest. Only unconditional literal includes are supported. Checks
 cover a proposed two-object roster. There was no link. Temporary host
-objects were discarded after readback. Locked private scratch, read-only
-compiler inputs and repeated hashes cannot exclude transient changes by
-the owner. No live Bee action or immutable production read is claimed.
+objects were discarded after readback. Only synthesized scratch sources had mode
+0400. The capsule and checkout inputs were checked by hash. Repeated
+hashes cannot exclude transient changes by the owner. No live Bee action or immutable production read is claimed.
 
 IR-59-03 stays open. A future separate install phase must authenticate the
 resolved package tree, SDK, actual Editor and approved phase before use,
@@ -67,3 +70,33 @@ budget covers the private volume, host logs, external IPC, Unity helpers,
 services and caches, delayed writes, failure retention and readback.
 A measured estimate or a previous scoped release cannot replace those
 bounds. No Unity, Player, R03 acceptance or H2 credit follows.
+
+### Install inventory and remaining limits
+
+IR d044ff86 cleared the fixed host origin check and offline content
+pinning. LV 3b004754 independently matched 183 normalized repository
+headers. Both reviews cover 6c9950623. Subsequent corrections require
+atomic publication and readback of the snapshot marker at host admission
+and at each recheck. Missing, altered, truncated and aliased markers fail.
+The marker is a consistency check within private scratch, with no external
+attestation of how the tree was created.
+
+The offline install model mirrors PinnedSourceInstaller.BuildSourceHashes.
+It matched 1,028 paths against pinned Git blobs including the generated
+stubs. The canonical path, source, size and SHA-256 roster hashes to
+698979d348f1e67c840de851ac9a7f53caba61c2bf551b7f8ca9be44cec7ef99.
+Synthetic before/after inventories allow exactly the receipt plus those
+files before overlay and one additional probe afterward. Reconcile checks
+the source list and selected receipt fields only. A future phase must
+authenticate the entire actual receipt, original installation and captured
+inventories separately. No installer ran.
+
+The Unity 2022 branch of InstallerController.RunInitLocalIl2CppData copies
+MonoBleedingEdge (790,265,856 bytes) and il2cpp (114,905,088 bytes).
+Counting staging and replacement separately adds twice 11,796,480 bytes.
+The 928,763,904-byte scenario rounds each file up to 4 KiB, with no
+credit for removal or sharing. The four source trees contained no symlinks.
+See coordination maintenance/pi-59-27002798-9a76-4c32-9ef6-7c9949530fe3/copies.json.
+This is only file data. Directory metadata, temporary overlap, import,
+helpers, logs, failures and post-stop writes still lack a proven bound.
+No launch or exception is proposed on this estimate.

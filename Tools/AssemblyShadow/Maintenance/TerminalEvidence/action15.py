@@ -6,7 +6,7 @@ from pathlib import Path
 
 from .captured import read, require
 from .lump15 import derive
-from .preflight15 import CLANG, SDK, TOOLS, UNITY, WORK, encode, environment, validate
+from .preflight15 import CLANG, SDK, TOOLS, UNITY, WORK, completed, encode, environment
 from .stage15 import digest, MANIFEST
 
 HEADERS = {
@@ -100,8 +100,8 @@ def measure(folder, lump, name, check):
 
 
 def experiment(capsule, snapshot):
+    config = completed(capsule, snapshot)
     environment()
-    config = validate(capsule, snapshot)
     folder = capsule.parent/'compiler'
     folder.mkdir(mode=0o700)
     project = folder/'project'
@@ -121,7 +121,7 @@ def experiment(capsule, snapshot):
         p.chmod(0o400)
 
     def check():
-        require(validate(capsule, snapshot) == config, 'configuration drift')
+        require(completed(capsule, snapshot) == config, 'configuration drift')
         for p, data in frozen.items():
             require(p.stat().st_nlink == 1 and read(p) == data, 'changed compiler input')
 
