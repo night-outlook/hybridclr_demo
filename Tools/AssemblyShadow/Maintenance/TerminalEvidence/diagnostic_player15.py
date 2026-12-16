@@ -23,7 +23,7 @@ def observe(job, app, mode):
     folder.mkdir()
     generic = mode == 'captured-generic'
     nonce = uuid4().hex
-    src = job/'diagnostic.project/stimuli'/mode/'Methods.dll'
+    src = app.parent/'diagnostic.project/stimuli'/mode/'Methods.dll'
     dll = folder/'Methods.dll'
     shutil.copyfile(src, dll)
     dll.chmod(0o400)
@@ -80,9 +80,13 @@ def observe(job, app, mode):
         rec = captured.strict_load(read(output))['nativeRecovery']
         from .compare_records import compare
         import re
+        logs = {name: read(folder/name) for name in ('stderr.log','stdout.log','Player.log')}
+        require(logs['Player.log'].count(b'[R03Bindings]') == 1 and
+                not any(tag in logs[n] for n in ('stderr.log','stdout.log')
+                        for tag in (b'[R03', b'[AssemblyShadowFirstFailure]')), 'split diagnostic stream')
         streams = dict(request=read(path),physical=read(output),
                        b1=read(folder/'raw.json.first-error-b1.json'),
-                       calls=read(folder/'raw.json.calls.jsonl'),stderr=read(folder/'stderr.log'))
+                       calls=read(folder/'raw.json.calls.jsonl'),stderr=logs['Player.log'])
         match, = re.findall(rb'^\[R03Bindings\] pid=(\d+) tid=(\d+) wrapper=(0x\w+) keep=(0x\w+) touch=(0x\w+)$',
                             streams['stderr'], re.M)
         require(int(match[0])==proc.pid,'binding PID')
@@ -116,9 +120,13 @@ def run(task):
             json.loads(read(job/'exit.json'))['code']==0,'build')
     sp.run(['/usr/bin/codesign','--verify','--deep','--strict',app],check=True)
     inventory = members(app)
-    publish(job/'app.json',encode(inventory))
+    run_root = POOL/str(uuid4())
+    run_root.mkdir(mode=0o700)
+    print(run_root, flush=True)
+    publish(run_root/'app.json',encode(inventory))
+    publish(run_root/'build.json',encode(dict(task=task, logStream='Player.log', app=str(app))))
     for mode in ('initializer-control','initializer-failure','captured-generic'):
-        observe(job,app,mode)
+        observe(run_root,app,mode)
         require(members(app) == inventory,'application drift')
 
 
