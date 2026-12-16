@@ -100,3 +100,42 @@ See coordination maintenance/pi-59-27002798-9a76-4c32-9ef6-7c9949530fe3/copies.j
 This is only file data. Directory metadata, temporary overlap, import,
 helpers, logs, failures and post-stop writes still lack a proven bound.
 No launch or exception is proposed on this estimate.
+
+### Install-only candidate and capacity decision
+
+The review source is generated in memory by install_phase15.candidate.
+It binds the absolute fresh project path, project pins and per-file
+hashes to a completed offline snapshot. The snapshot's offline.json is
+a record of its origin only. It never authorizes the Editor. Configure,
+Inventory and VerifyCore come directly from the pinned R03Build source.
+A separate parameterized method captures both inventories around the
+probe copy and returns before any generator. It has no launch adapter.
+The verifier now compares every receipt field and rejects duplicate keys.
+An actual capture would still need an independently authenticated controller,
+resolved packages, immutable inputs, canonical roots, external write and
+process observation, durable failure evidence and post-exit reconciliation.
+
+PI compiled the generated source offline using the Editor's Roslyn compiler,
+macOS extension, Unity modules and local HybridCLR reference DLLs.
+See maintenance/pi-59-beef1e21-7309-43c6-ae7f-dbae48dd9051/compile.json
+in coordination (16d15ef0e8369111302322a70c1beba3a12dd959fb7ccc30fdf99a2bf21b4a69).
+DLL identity in this observation does not establish the installed package.
+No Editor method ran. The initial compile lacked the Mono and OSX references.
+
+Capacity decision for this snapshot is **blocked**. Under lock,
+maintenance/pi-59-314647cf-b198-424a-bde6-56fbcfaf83c2/snapshot.json
+matched every prior row. Free bytes 65,802,199,040. The ordinary zero-growth
+plan fails both entry and pool limits. Raw 40,123,641,856 plus eleven prior
+holds 112,074,752 gives 40,235,716,608. Even the spent 38 GiB ceiling would
+leave only 566,472,704 bytes against the 928,763,904 file-copy scenario.
+No previous ceiling is active. No protected root is eligible for removal here.
+
+| Writer or destination | Evidence needed before launch |
+| --- | --- |
+| Staging, install, project, Library and caches | One isolated bounded filesystem including temporary overlap, metadata and retained failures |
+| Package resolution, GI, compiler, shader and helper processes | Measured path closure and aggregate bound including work after stop |
+| IPC, services, inherited descriptors and crash reporting | Eliminate or bound external writes through quiescence |
+| Supervisor, logs, capture and readback | Separate reserved and enforced limits including failure records |
+
+All four rows remain unbounded for this new role. Require a fresh admission
+decision after these are resolved. The host check supplies no Player credit.

@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from . import action15, preflight15, stage15
+from . import action15, install_phase15, preflight15, stage15
 from . import install_inventory15 as install
 
 
@@ -52,15 +52,31 @@ class Admission(unittest.TestCase):
         with self.assertRaises(ValueError):
             preflight15.validate(self.capsule, folder)
 
+    def test_install_only_source(self):
+        with patch.object(preflight15, 'environment'):
+            snapshot = preflight15.prepare(self.capsule)
+        files = install_phase15.candidate(self.capsule, snapshot)
+        source = files['Assets/Editor/InstallOnly15.cs']
+        self.assertEqual([k for k in files if k.startswith('Assets/Editor/')], ['Assets/Editor/InstallOnly15.cs'])
+        for term in (b'GenerateAll', b'BuildPipeline', b'BuildPlayer', b'R03Build.', b'InitializeOnLoad'):
+            self.assertNotIn(term, source)
+        order = [source.index(s) for s in (b'Configure(config);', b'PinnedSourceInstaller.Install();',
+                 b'var before = Inventory(native);', b'File.Copy(', b'var after = Inventory(native);',
+                 b'VerifyCore(before, after);', b'return new Capture')]
+        self.assertEqual(order, sorted(order))
+        for path, data in files.items():
+            if path != 'Assets/Editor/InstallOnly15.cs':
+                self.assertIn(stage15.digest(data).encode(), source)
+        (snapshot.parent/'install15.project').mkdir()
+        with self.assertRaisesRegex(ValueError, 'fresh project'):
+            install_phase15.candidate(self.capsule, snapshot)
+
     def test_install_inventory(self):
         rows = install.core()
         self.assertEqual(len(rows), 1028)
         self.assertEqual(stage15.digest(preflight15.encode(rows)),
                          '698979d348f1e67c840de851ac9a7f53caba61c2bf551b7f8ca9be44cec7ef99')
-        receipt = dict(sourceFileHashes=[dict(path=r['path'], source=r['source'], sha256=r['sha256'])
-                                         for r in rows], installMode='PinnedLocal',
-                       packageRevision=preflight15.REPOS['hybridclr_unity'],
-                       unityVersion='2022.3.62f2', target='StandaloneOSX')
+        receipt = install.receipt_model(self.capsule, rows)
         raw = preflight15.encode(receipt)
         before = [dict(path=r['path'], sha256=r['sha256'], size=r['size']) for r in rows]
         before.append(dict(path='assembly-shadow-install.json', sha256=stage15.digest(raw),
@@ -70,6 +86,12 @@ class Admission(unittest.TestCase):
         extra = dict(path='vm/AssemblyShadowR03Probe.cpp', sha256=stage15.digest(probe), size=len(probe))
         after = sorted(before + [extra], key=lambda r: r['path'])
         install.reconcile(self.capsule, before, after, raw)
+        for changed in (dict(receipt, schemaVersion=True), dict(receipt, defaultShadowMacro=1),
+                        dict(receipt, repositories={}), dict(receipt, unexpected=1)):
+            with self.assertRaisesRegex(ValueError, 'install receipt inputs'):
+                install.reconcile(self.capsule, before, after, preflight15.encode(changed))
+        with self.assertRaisesRegex(ValueError, 'duplicate receipt key'):
+            install.reconcile(self.capsule, before, after, b'{"target":"x",' + raw[1:])
         for bad in (before, after + [extra], after[1:], [dict(after[0], size=0)] + after[1:]):
             with self.assertRaises(ValueError):
                 install.reconcile(self.capsule, before, bad, raw)

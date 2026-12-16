@@ -6,6 +6,7 @@ import subprocess
 from hashlib import sha1, sha256
 
 from .captured import read, require
+from .install_phase15 import project_pins
 from .stage15 import MANIFEST, digest, verify
 from .preflight15 import REPOS, UNITY, WORK, encode, environment
 
@@ -80,16 +81,32 @@ def core():
     return [files[key] for key in sorted(files)]
 
 
+def receipt_model(capsule, rows):
+    pins = json.loads(project_pins(capsule.parent/'install15.project'))
+    repos = {k: pins[k] for k in ('hybridclr', 'hybridclrUnity', 'il2cppPlus', 'demo')}
+    return dict(schemaVersion=1, installMode='PinnedLocal', unityVersion='2022.3.62f2',
+                target='StandaloneOSX', packageVersion='8.14.1', repositories=repos,
+                packageRevision=REPOS['hybridclr_unity'], defaultShadowMacro=0,
+                defaultShadowMacroSource='AssemblyShadowConfig.h',
+                generatedFileExclusions=['hybridclr/generated/' + name for name in
+                                         ('AssemblyManifest.cpp', 'MethodBridge.cpp',
+                                          'UnityVersion.h', 'libil2cpp-version.txt')],
+                receiptFile='assembly-shadow-install.json',
+                sourceFileHashes=[{k: v for k, v in row.items() if k != 'size'} for row in rows])
+
+
+def unique(pairs):
+    result = dict(pairs)
+    require(len(result) == len(pairs), 'duplicate receipt key')
+    return result
+
+
 def reconcile(capsule, before, after, receipt_bytes):
-    """Check the two FileHash[] lists only. No claim about process or receipt provenance."""
+    """Compare reported contents only. No claim about process or receipt provenance."""
     require(verify(capsule) == MANIFEST, 'capsule')
     rows = core()
-    receipt = json.loads(receipt_bytes)
-    expected = [{k: v for k, v in row.items() if k != 'size'} for row in rows]
-    require(receipt['sourceFileHashes'] == expected and receipt['installMode'] == 'PinnedLocal'
-            and receipt['packageRevision'] == REPOS['hybridclr_unity']
-            and receipt['unityVersion'] == '2022.3.62f2' and receipt['target'] == 'StandaloneOSX',
-            'install receipt inputs')
+    receipt = json.loads(receipt_bytes.decode('utf-8'), object_pairs_hook=unique)
+    require(encode(receipt) == encode(receipt_model(capsule, rows)), 'install receipt inputs')
     first = [{k: v for k, v in row.items() if k != 'source'} for row in rows]
     first.append(dict(path='assembly-shadow-install.json', sha256=digest(receipt_bytes),
                       size=len(receipt_bytes)))
