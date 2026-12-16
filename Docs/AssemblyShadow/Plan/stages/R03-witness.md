@@ -525,3 +525,20 @@ maintenance/pi-59-2ff22d5b-f8d1-4885-8bf5-5d5cfed33abf. The projected
 checkpoint and 56 tests in each Python mode passed. The Roslyn assembly
 is a temporary host compilation. No Editor, installation, generation,
 Player or gate authority is implied. No historical diagnostic was rerun.
+
+## Live installation and Player observations
+
+2026-12-16, PI. V2 cbebaeee4 acknowledged by IR 3b341370 and LV 44972277. Retired 47 verified duplicate directories in four retained projects. Logical reduction 4450 MiB, immediate host gain 1527 MiB. Keep V2 receipts with historical inventories.
+
+IR d311ee31 reconciled IR-59-03 for installation 475ea1f5 at e1e005796. The same Unity process resolved 36 packages. Its 1030-file native tree gained only the additive probe. Strict signature checks and sampled mappings accompany the following separate arm64 Development Player jobs. Each row names a build and suite prefix under the external pool.
+
+| Role | Build | Suite | Result |
+|---|---|---|---|
+| Diagnostic 791289b1d | 905a3ddf | 9e5be9bb | Initializer 0/19 and Captured 15, IR 423a7929 and LV 4ac20118 reconciled records |
+| OFF Release probe disabled | 06b2d3eb | fd774cec | O01 baseline, reflection and delegate 41 |
+| ON Release instrumented | 069052af | c9214497 | C01–10 and four PC cases checked with instrumented oracles |
+| ON Debug instrumented | 86672e33 | 90940d3e | D01–03 |
+| ON Release probe disabled | 009ba342 | 867b652b | C01–10 and four PC requests, behavior only. No warm or producer isolation credit |
+| Paired initializer b6fbf8165 | 28a7d50b | 9959b61d | Control 0/state 6 first, failure 19/state 9 second. During state 5 both calls returned 42, field 3 to 4 to 5. Control ended at 7 and AOT count 2. Failure caught three exceptions, field 5 and count 1. |
+
+The diagnostic clone used derived VM source during generation instead of a post-generation Bee substitution. The original installation remains intact. Paired cases share one signed app and separate processes. AOT here is reflection into an AOT method. Exception observations alone cannot attribute a denial to a particular native site. The samples do not prove continuous mappings or action-time compiler and link identity. Consult coordination STATE.json entries installV2, terminalV2, controlV2 and pairedV2. Preserve failed runs separately. Frozen reference, ordinary OFF loads, additional resource, engine, recovery and RC review remain separate. No gate credit.
