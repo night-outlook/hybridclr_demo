@@ -49,6 +49,26 @@ def numbers(row, names, fixed):
     require(all(type(row[k]) is int and 0 <= row[k] < 2**64 for k in names), 'counter values')
 
 
+def cache_accounting(r):
+    # arm64, C++11, level 2. See the compiler layout check. An initialized
+    # cache can remain empty. Each published certificate owns vector capacity.
+    entries = r['admissionEntries']
+    pairs = r['counterpartEntries']
+    used = int(bool(entries or r['admissionCacheHits'] or r['admissionCacheMisses']))
+    used += int(bool(pairs or r['counterpartCacheHits'] or r['counterpartCacheMisses']))
+    require(r['cacheFixedBytes'] in (0, 8192, 16384)
+            and r['cacheFixedBytes'] >= used * 8192, 'cache bucket storage')
+    require(r['counterpartRetainedBytes'] == pairs * 48, 'counterpart nodes')
+    extra = r['admissionRetainedBytes'] - entries * 80
+    require(extra >= 0 and extra % 24 == 0 and (entries or extra == 0),
+            'certificate nodes and dependency capacity')
+    require(entries + r['admissionProofRejections'] + r['admissionUnready']
+            <= r['admissionProofAttempts'] <= r['admissionCacheMisses']
+            and pairs <= r['counterpartCacheMisses']
+            and (entries or not r['admissionCacheHits'])
+            and (pairs or not r['counterpartCacheHits']), 'cache activity')
+
+
 def validate(general, execution, run):
     require(type(general) is dict and type(execution) is dict, 'diagnostic objects')
     assemblies = general.get('ordinaryAssemblies')
@@ -79,6 +99,7 @@ def validate(general, execution, run):
             == [ACTIVE], 'active Node')
     r = execution.get('r02')
     numbers(r, COUNTERS, FLAGS)
+    cache_accounting(r)
     require(r['counterThreadCapacity'] == 128 and r['counterStorageBytes'] == 41024
             and r['observationMemoTlsBytesPerThread'] == 512, 'arm64 level 2 counter storage')
     numbers(execution, TOTALS, dict(HEADER, droppedClassObservations=0, rejectedBaselineMethods=0,

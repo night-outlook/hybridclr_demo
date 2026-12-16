@@ -47,11 +47,11 @@ class CompanionTests(unittest.TestCase):
                        classEnumerationGeneration=1, ordinaryClasses=[node])
         counters = dict(schemaVersion=1, diagnosticsLevel=2, definitionSearches=5, definitionRowsScanned=18,
                         admissionCacheHits=4, admissionCacheMisses=2, admissionProofAttempts=2,
-                        admissionProofRejections=0, admissionEntries=2, admissionRetainedBytes=768,
+                        admissionProofRejections=0, admissionEntries=2, admissionRetainedBytes=208,
                         admissionUnready=0, baselineStateChecks=6, fieldWorkspaceBuilds=2,
                         interfaceWorkspaceBuilds=2, layoutCheckCalls=2, counterpartCacheHits=2,
                         counterpartCacheMisses=1, counterpartEntries=1, absentCounterpartEntries=0,
-                        cacheFixedBytes=512, counterpartRetainedBytes=64, genericContextChecks=3,
+                        cacheFixedBytes=16384, counterpartRetainedBytes=48, genericContextChecks=3,
                         observationLockContentions=0, observationMemoHits=12, counterThreadCapacity=128,
                         counterStorageBytes=41024, observationMemoTlsBytesPerThread=512,
                         droppedCounterThreads=0, counterSaturated=False, counterCoverage='BoundedComplete',
@@ -117,7 +117,10 @@ class CompanionTests(unittest.TestCase):
                               (e['r02'],'counterStorageBytes',0), (e['r02'],'observationMemoTlsBytesPerThread',1),
                               (g['assemblies'][0], 'mvid', 'wrong'), (g,'ordinaryClasses',[]),
                               (g,'patchId','wrong'), (e,'classes',[]), (e,'methodChecks',False),
-                              (e['r02'],'counterSaturated',True), (e['r02'],'genericContextChecks',0),
+                              (e['r02'],'cacheFixedBytes',8192), (e['r02'],'cacheFixedBytes',512),
+                              (e['r02'],'counterpartRetainedBytes',64), (e['r02'],'admissionRetainedBytes',159),
+                              (e['r02'],'admissionRetainedBytes',209), (e['r02'],'admissionProofAttempts',1),
+                              (e['r02'],'counterpartCacheMisses',0), (e['r02'],'counterSaturated',True), (e['r02'],'genericContextChecks',0),
                               (e['r02'],'absentCounterpartEntries',2)]:
             prev = row[key]
             row[key] = bad
@@ -129,6 +132,17 @@ class CompanionTests(unittest.TestCase):
                 compare(**self.sealed())
             row[key] = prev
             self.args['data'] = original
+
+    def test_initialized_without_insertions(self):
+        from .diagnostics import cache_accounting
+        r = self.args['execution']['r02']
+        r.update(admissionEntries=0, admissionCacheHits=0, admissionRetainedBytes=0,
+                 admissionUnready=2, counterpartEntries=0, counterpartCacheHits=0,
+                 counterpartRetainedBytes=0)
+        cache_accounting(r)
+        r['admissionRetainedBytes'] = 24
+        with self.assertRaises(ValueError):
+            cache_accounting(r)
 
     def test_method_check_lower_bound(self):
         execution = self.args['execution']
