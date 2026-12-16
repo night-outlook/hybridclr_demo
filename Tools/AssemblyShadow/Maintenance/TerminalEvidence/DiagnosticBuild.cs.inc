@@ -18,7 +18,15 @@ namespace AssemblyShadow.R03.Editor
             string root = Directory.GetParent(project).FullName;
             string native = Path.Combine(SettingsUtil.LocalIl2CppDir, "libil2cpp");
             var config = JsonUtility.FromJson<BuildConfig>(File.ReadAllText(Path.Combine(root, "build.json")));
-            if (project != config.projectPath || project != @PROJECT@ ||
+            if (project != config.projectPath || project != @PROJECT@)
+                throw new BuildFailedException("Diagnostic project mismatch");
+            Debug.Log("Before explicit profile: development=" + EditorUserBuildSettings.development +
+                " architecture=" + UnityEditor.OSXStandalone.UserBuildSettings.architecture);
+            EditorUserBuildSettings.development = true;
+            EditorUserBuildSettings.allowDebugging = false;
+            EditorUserBuildSettings.connectProfiler = false;
+            UnityEditor.OSXStandalone.UserBuildSettings.architecture = OSArchitecture.ARM64;
+            if (
                 Application.unityVersion != "2022.3.62f2" ||
                 EditorUserBuildSettings.activeBuildTarget != BuildTarget.StandaloneOSX ||
                 !EditorUserBuildSettings.development ||
