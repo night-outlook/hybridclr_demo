@@ -122,6 +122,15 @@ def run(task, graph_name, expected, flavor):
             return dependencies(listing)
         if flavor=='captured' and i in targets:
             original=scan(label+'.original')
+            # Resolve the two diagnostic system includes in the original TU independently.
+            listing=root/(label+'.headers.d')
+            invoke(label+'.headers',args+['-include','pthread.h','-include','unistd.h',
+                                          '-M','-MF',str(listing),'-MT','unit'])
+            header_delta={project/k for k in dependencies(listing)}-{project/k for k in original}
+            sdk=Path('/Library/Developer/CommandLineTools/SDKs/MacOSX26.sdk/usr/include')
+            require(header_delta=={sdk/name for name in ('sys/_types/_posix_vdisable.h',
+                    'sys/_types/_uuid_t.h','sys/select.h','sys/_select.h','gethostuuid.h','sys/unistd.h')},
+                    'unexpected diagnostic header expansion')
             lump=project/args[-1]
             data,info=derive(capsule,project,lump,{project/k for k in original})
             derived=root/'derived.lump.cpp'
@@ -132,7 +141,7 @@ def run(task, graph_name, expected, flavor):
         if flavor=='captured' and i in targets:
             old={project/k for k in original}
             new={project/k for k in names}
-            require(old-new=={vm,lump} and new-old=={derived,capsule/'diagnostic/vm/AssemblyShadow.cpp'},'delta')
+            require(old-new=={vm,lump} and new-old==header_delta|{derived,capsule/'diagnostic/vm/AssemblyShadow.cpp'},'delta')
         with ledger_lock:
             before={k:ledger.bind(k) for k in sorted(set(names+pch+[CXX]))}
         publish(root/(label+'.inputs'),encode(before))
