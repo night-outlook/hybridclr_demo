@@ -15,6 +15,33 @@ from .stage15 import digest, write_tree, stage
 from .preflight15 import UNITY, encode
 
 
+def off_load(project):
+    sys.path[:0]=[str(HERE.parents[1]/'R03'),str(HERE.parents[1]/'R03IR')]
+    import modifier_ordinary as m
+    original,_,body=m._player(False)
+    path=project/'Assets/R03Player.cs'
+    require(read(path)==original,'ordinary source')
+    cs=body.decode()
+    marker='        private static bool started;'
+    cs=cs.replace(marker,'''        private static int canaryCount;
+        [UnityEngine.Scripting.Preserve]
+        private static void OffCanary() { ++canaryCount; }
+'''+marker)
+    marker='                if (request.noPatch)'
+    require(cs.count(marker)==1,'OFF branch')
+    path.write_text(cs.replace(marker,'''                AssemblyShadowState disabled;
+                if (AssemblyShadowRuntime.GetState(out disabled) != AssemblyShadowErrorCode.FeatureDisabled ||
+                    disabled != AssemblyShadowState.Disabled || canaryCount != 0)
+                    throw new InvalidOperationException("Expected disabled state");
+                var off = typeof(R03Player).GetMethod("OffCanary", BindingFlags.NonPublic | BindingFlags.Static);
+                off.Invoke(null, null);
+                int before = canaryCount;
+                off.Invoke(null, null);
+                if (before != 1 || canaryCount != 2) throw new InvalidOperationException("OFF canary");
+                UnityEngine.Debug.Log("[OffCanary] " + request.runId + " disabled " + before + " " + canaryCount);
+'''+marker))
+
+
 def control(project, capsule, role):
     from .captured import BASE
     assets = project/'Assets'
@@ -24,7 +51,9 @@ def control(project, capsule, role):
             p.unlink()
             p.with_suffix('.cs.meta').unlink()
     probe = read(BASE/'AssemblyShadowR03Probe.cpp')
-    on = role != 'candidate-off'
+    on = role not in ('candidate-off','off-load')
+    if role=='off-load':
+        off_load(project)
     cpp = 'Debug' if role == 'candidate-debug' else 'Release'
     args = ARGS if on else ARGS.replace('SHADOW=1','SHADOW=0').replace('PROBE=1','PROBE=0')
     ordinary = role == 'ordinary-release'
@@ -62,7 +91,7 @@ def control(project, capsule, role):
 
 
 def build(task, seal, role='diagnostic'):
-    require(role in ('diagnostic','candidate-off','candidate-release','candidate-debug','ordinary-release','paired','reference-release'), 'role')
+    require(role in ('diagnostic','candidate-off','candidate-release','candidate-debug','ordinary-release','paired','reference-release','off-load'), 'role')
     require(str(UUID(task)) == task and json.loads(read(LOCK))['pid'] == os.getppid(), 'ownership')
     src = POOL/task
     original = src/'install15.project'

@@ -70,6 +70,9 @@ def observe(job, app, case, rows, ordinary):
         path.chmod(0o400)
         require(digest(read(path))==row['sha256'], 'fixture')
         dlls.append(dict(name=row['assembly'],path=str(path),sha256=row['sha256']))
+    if case.get('ordinary'):
+        import modifier_ordinary as m
+        dlls = [m.target(job/'fixtures',mode,create=True)]
     request = dict(schemaVersion=1, runId=nonce, caseId=mode, baselineId='R03-Isolated-'+case['role'],
                    candidates=['A','B','Layout','Methods','R03Contract'],stable=['mscorlib'],
                    roots=[d['name'] for d in dlls],dlls=dlls,invokeAssembly=case['invoke'],
@@ -122,6 +125,10 @@ def observe(job, app, case, rows, ordinary):
     if tail:
         data = project_tail(data, case, proc.pid)
     check = ordinary_result if ordinary else verify_raw
+    if case.get('ordinary'):
+        check = m.verify
+    if json.loads(read(app.parent/'build.json'))['role']=='off-load':
+        require(read(folder/'Player.log').count(('[OffCanary] '+nonce+' disabled 1 2').encode())==1,'OFF canary')
     result = check(request,data,case,digest(read(path)),proc.pid)
     publish(folder/'observed.json',encode(dict(case=mode,pid=proc.pid,result=result,acceptance=False)))
 
@@ -145,6 +152,9 @@ def run(task):
     require(digest(inventory_bytes)=='bcb4fba174fdcf1368a66357d1220b83e8bcc7ba0825431be704bafd4b57071b','inventory')
     rows = {e['path']:e for e in json.loads(inventory_bytes)['files']}
     role = json.loads(read(job/'build.json'))['role']
+    off_load = role=='off-load'
+    if off_load:
+        role='candidate-off'
     ordinary = role == 'ordinary-release'
     if ordinary:
         role = 'candidate-release'
@@ -154,6 +164,8 @@ def run(task):
         names = ['C03-moved-slot','C04-old-AOT-guard','C05-direction-reversal','C07-private-primitive-append']
         cases += [dict(c,id='PC-'+c['id'],producerControl=True) for c in cases if c['id'] in names]
         require(len(cases)==14,'producer controls')
+    if off_load:
+        cases += [dict(cases[0],id='M07-ordinary-'+s,ordinary=True) for s in ('baseline','target')]
     for case in cases:
         observe(run_root,app,case,rows,ordinary)
         require(members(app) == inventory,'application drift')
