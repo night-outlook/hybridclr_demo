@@ -34,7 +34,8 @@ def candidate(capsule, snapshot):
     helpers = source[source.index('        private static void Configure('):
                      source.index('        private static string Argument(')]
     fragment = read(HERE/'InstallOnly15.cs.inc').decode()
-    for key, value in {'@ROOT@': json.dumps(str(project)), '@CHECKS@': bindings,
+    for key, value in {'@ROOT@': json.dumps(str(project)),
+                       '@IMPORT_ROOT@': json.dumps(str(project)), '@CHECKS@': bindings,
                        '@PROBE@': digest(files['diagnostic/vm/AssemblyShadowR03Probe.cpp']),
                        '@VM@': digest(read(capsule/'reference/vm/AssemblyShadow.cpp'))}.items():
         require(fragment.count(key) == 1, key)

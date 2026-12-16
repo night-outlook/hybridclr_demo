@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 from .captured import HERE, read, require
-from .install_inventory15 import estimate, inventory
+from .install_inventory15 import estimate
 from .install_packages15 import REGISTRY, preflight
 from .preflight15 import WORK, UNITY, encode
 from .stage15 import digest, fixed_blob
@@ -70,10 +70,14 @@ def worksheet(manifest):
                 len(row['files']) == group['files'] and len(row['directories']) == group['directories'],
                 'copy group mismatch')
     installed = {'registry': 0, 'builtin': 0}
+    package_rows = {}
     for name, spec in reference['packages'].items():
         if spec['source'] in installed:
-            group = inventory(cache/(name+'@'+spec['version']))
-            require(not group['links'], 'cache links')
+            group = bill(cache/(name+'@'+spec['version']))
+            content = sorted((path, size, sha) for path, (size, sha, _) in group['files'].items())
+            require(digest(json.dumps(content, separators=(',', ':')).encode()) ==
+                    reference['treeDigests'][name], 'package measurement drift')
+            package_rows[name] = group
             installed[spec['source']] += group['rounded4K']
     # Count npm, extracted cache, project copy and unpack overlap concurrently.
     data = dict(npm=sum((len(v)+4095)//4096*4096 for v in members.values()),
@@ -82,7 +86,7 @@ def worksheet(manifest):
                 installer=inputs['copyScenarioBytes'])
     require(preflight(manifest, cache) == reference and seed() == members, 'input change')
     require(digest(encode(roster)) == COPY and copy_roster() == roster, 'copy drift')
-    return dict(copyRoster=roster, rosterSHA256=COPY, reference=REFERENCE, npm=sizes, fileScenario=data, total=sum(data.values()),
+    return dict(packageRoster=package_rows, copyRoster=roster, rosterSHA256=COPY, reference=REFERENCE, npm=sizes, fileScenario=data, total=sum(data.values()),
                 unbounded=['volume metadata and temporary files', 'project import and compilation',
                            'external IPC, services and delayed writes', 'supervisor and failure evidence'],
                 admitted=False)

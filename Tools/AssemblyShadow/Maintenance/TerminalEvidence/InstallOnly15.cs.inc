@@ -1,7 +1,8 @@
         [Serializable] internal sealed class Capture
         {
             public FileHash[] before, after;
-            public string receiptHash, arguments;
+            public string receiptHash, arguments, nonce;
+            public int pid;
         }
 
         private static void CheckFile(string root, string relative, string expected)
@@ -16,9 +17,54 @@
         {
 @CHECKS@        }
 
+        [Serializable] internal sealed class PackageRow
+        {
+            public string name, version, packageId, assetPath, resolvedPath;
+            public int source;
+            public bool direct;
+        }
+
+        [Serializable] internal sealed class ImportProof
+        {
+            public string phase, nonce, project, editor, version, manifest, lockHash, cache;
+            public int pid;
+            public PackageRow[] packages;
+        }
+
+        // The supervisor must validate this record independently while the same
+        // Editor waits. The nonce correlates observations and grants no authority.
+        internal static ImportProof InspectImport(string nonce)
+        {
+            string project = Path.GetFullPath(SettingsUtil.ProjectDir);
+            if (project != @IMPORT_ROOT@ || !Guid.TryParseExact(nonce, "N", out var id) ||
+                id == Guid.Empty || id.ToString("N") != nonce)
+                throw new BuildFailedException("Invalid import identity.");
+            CheckInputs(project);
+            var rows = UnityEditor.PackageManager.PackageInfo.GetAllRegisteredPackages()
+                .OrderBy(p => p.name, StringComparer.Ordinal)
+                .Select(p => new PackageRow { name = p.name, version = p.version,
+                    packageId = p.packageId, source = (int)p.source, direct = p.isDirectDependency,
+                    assetPath = p.assetPath, resolvedPath = p.resolvedPath }).ToArray();
+            if (rows.Length != 36 || rows.Select(p => p.name).Distinct().Count() != 36)
+                throw new BuildFailedException("Unexpected package roster.");
+            return new ImportProof { phase = "import-only", nonce = nonce, project = project,
+                editor = EditorApplication.applicationPath, version = Application.unityVersion,
+                pid = System.Diagnostics.Process.GetCurrentProcess().Id,
+                manifest = ShadowHash.File(Path.Combine(project, "Packages/manifest.json")),
+                lockHash = ShadowHash.File(Path.Combine(project, "Packages/packages-lock.json")),
+                cache = ShadowHash.File(Path.Combine(project, "Library/PackageManager/ProjectCache")),
+                packages = rows };
+        }
+
+        private static void CheckImport(string nonce, string reviewedJson)
+        {
+            if (JsonUtility.ToJson(InspectImport(nonce)) != reviewedJson)
+                throw new BuildFailedException("Reviewed import changed.");
+        }
+
         // A future independently admitted controller must own the project and capture.
         // There is intentionally no parameterless Unity invocation entry.
-        internal static Capture InstallOnly(string admittedProject)
+        internal static Capture InstallOnly(string admittedProject, string nonce, string reviewedJson)
         {
             string project = Path.GetFullPath(SettingsUtil.ProjectDir);
             if (project != @ROOT@ || admittedProject != project ||
@@ -28,10 +74,12 @@
                 Directory.Exists(SettingsUtil.HybridCLRDataDir))
                 throw new BuildFailedException("Require a fresh isolated install project.");
             CheckInputs(project);
+            CheckImport(nonce, reviewedJson);
             var config = new BuildConfig { schemaVersion = 1, featureEnabled = true,
                 diagnosticsLevel = 2, cppConfiguration = "Release" };
             Configure(config);
             CheckInputs(project);
+            CheckImport(nonce, reviewedJson);
             PinnedSourceInstaller.Install();
             string native = Path.GetFullPath(Path.Combine(SettingsUtil.LocalIl2CppDir, "libil2cpp"));
             if (native != Path.Combine(project, "HybridCLRData/LocalIl2CppData-OSXEditor/il2cpp/libil2cpp"))
@@ -56,6 +104,8 @@
                     after.Where(f => f.path != probe).Select(f => f.path + ":" + f.sha256)))
                 throw new BuildFailedException("Only the probe may be added.");
             CheckInputs(project);
-            return new Capture { before = before, after = after, receiptHash = installed,
+            CheckImport(nonce, reviewedJson);
+            return new Capture { nonce = nonce, pid = System.Diagnostics.Process.GetCurrentProcess().Id,
+                before = before, after = after, receiptHash = installed,
                 arguments = PlayerSettings.GetAdditionalIl2CppArgs() };
         }
