@@ -59,7 +59,7 @@ def control(project, capsule, role):
 
 
 def build(task, seal, role='diagnostic'):
-    require(role in ('diagnostic','candidate-off','candidate-release','candidate-debug','ordinary-release'), 'role')
+    require(role in ('diagnostic','candidate-off','candidate-release','candidate-debug','ordinary-release','paired'), 'role')
     require(str(UUID(task)) == task and json.loads(read(LOCK))['pid'] == os.getppid(), 'ownership')
     src = POOL/task
     original = src/'install15.project'
@@ -87,7 +87,7 @@ def build(task, seal, role='diagnostic'):
     native = project/NATIVE
     vm = native/'vm/AssemblyShadow.cpp'
     require(read(vm) == read(capsule/'reference/vm/AssemblyShadow.cpp'), 'VM origin')
-    if role != 'diagnostic':
+    if role not in ('diagnostic','paired'):
         derived = control(project, capsule, role)
     else:
         derived = read(capsule/'diagnostic/vm/AssemblyShadow.cpp')
@@ -113,6 +113,10 @@ def build(task, seal, role='diagnostic'):
             require(match is not None, 'Methods MVID')
             for key,value in [('Path',str(path)),('Sha256',digest(read(path))),('Mvid',match[1].lower())]:
                 config['initializerBridge'+kind+key] = value
+        if role == 'paired':
+            from .paired15 import paired
+            paired(project,native)
+            config.update(overlaySha256=digest(read(native/'vm/AssemblyShadowR03Probe.cpp')),role=role)
         publish(job/'build.json', encode(config))
     (job/'upm').mkdir()
     write_tree(job/'upm/npm', seed())
