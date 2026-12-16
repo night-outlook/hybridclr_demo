@@ -1,0 +1,125 @@
+"""Fresh arm64 diagnostic observations. No acceptance inferred from process exit."""
+from pathlib import Path
+import os
+import json
+import shutil
+import time
+import signal
+import subprocess as sp
+from uuid import UUID, uuid4
+
+from ..storage_guard import LOCK, POOL, GIB, prepare
+from .captured import read, require
+from .install_live15 import publish
+from .import_checkpoint15 import members
+from .stage15 import digest
+from .preflight15 import encode
+
+
+def observe(job, app, mode):
+    import sys
+    sys.path.insert(0,str(HERE.parent))
+    from resource_player_mapping import mappings
+    folder = job/mode
+    folder.mkdir()
+    generic = mode == 'captured-generic'
+    nonce = uuid4().hex
+    src = job/'diagnostic.project/stimuli'/mode/'Methods.dll'
+    dll = folder/'Methods.dll'
+    shutil.copyfile(src, dll)
+    dll.chmod(0o400)
+    check = digest(read(src))
+    prefix = '-r03Ir'+('Captured' if generic else 'Initializer')
+    request = dict(schemaVersion=1, runId=nonce, caseId='IR-R03-02-'+mode,
+                   baselineId='R03'+('CapturedGeneric' if generic else 'Initializer')+'-candidate-release',
+                   dllPath=str(dll), dllSha256=check, stimulus=mode)
+    path = folder/'request.json'
+    publish(path, encode(request))
+    path.chmod(0o400)
+    output = folder/'raw.json'
+    main, = (app/'Contents/MacOS').iterdir()
+    args = [str(main), '-batchmode','-nographics',prefix+'Request',str(path),prefix+'Output',
+            str(output), prefix+'RunId', nonce,'-logFile',str(folder/'Player.log')]
+    env = dict(HOME=str(folder),TMPDIR=str(folder),CFFIXED_USER_HOME=str(folder),
+               PATH='/usr/bin:/bin',LC_ALL='C')
+    prepare(2)
+    with (folder/'stdout.log').open('xb') as out, (folder/'stderr.log').open('xb') as err:
+        proc = sp.Popen(args, cwd=folder, env=env, stdout=out, stderr=err, stdin=sp.DEVNULL,
+                        start_new_session=True)
+        try:
+            publish(folder/'launch.json',encode(dict(pid=proc.pid, argv=args, env=env, nonce=nonce)))
+            images = [main, app/'Contents/Frameworks/UnityPlayer.dylib',app/'Contents/Frameworks/GameAssembly.dylib']
+            for _ in range(800):
+                if proc.poll() is not None:
+                    break
+                sample = mappings(proc, {p.name:p for p in images})
+                if sample:
+                    publish(folder/'images.json',encode(sample))
+                    break
+                time.sleep(.005)
+            for _ in range(120):
+                try:
+                    proc.wait(timeout=1)
+                    break
+                except sp.TimeoutExpired:
+                    require(shutil.disk_usage(job).free >= 20*GIB,'disk floor')
+        finally:
+            if proc.poll() is None:
+                os.killpg(proc.pid,signal.SIGTERM)
+                proc.wait(timeout=15)
+    publish(folder/'exit.json',encode(dict(pid=proc.pid, code=proc.returncode,
+            hashes={p.name:digest(read(p)) for p in folder.iterdir() if p.is_file()})))
+    print(mode, proc.pid, proc.returncode, flush=True)
+    require((folder/'images.json').is_file(), 'missing mapping sample')
+    require(proc.returncode == 0 and read(path)==encode(request) and digest(read(dll))==check,'exit/inputs')
+    from ...R03IR import verify_initializer_observation as init, verify_initializer_trace as trace
+    from ...R03IR import verify_initializer_recovery as recovery, verify_first_error_b1 as first
+    from ...R03IR import verify_captured_generic_native as captured
+    if generic:
+        captured.verify(read(output), request, expected_pid=proc.pid, expected_owner='Assembly-CSharp',
+                        expected_fixture_sha256=check)
+        rec = captured.strict_load(read(output))['nativeRecovery']
+        from .compare_records import compare
+        import re
+        streams = dict(request=read(path),physical=read(output),
+                       b1=read(folder/'raw.json.first-error-b1.json'),
+                       calls=read(folder/'raw.json.calls.jsonl'),stderr=read(folder/'stderr.log'))
+        match, = re.findall(rb'^\[R03Bindings\] pid=(\d+) tid=(\d+) wrapper=(0x\w+) keep=(0x\w+) touch=(0x\w+)$',
+                            streams['stderr'], re.M)
+        require(int(match[0])==proc.pid,'binding PID')
+        final = json.loads(streams['calls'].splitlines()[-1])
+        compare(request_bytes=streams['request'], held_dll_path=str(dll), nonce=nonce,
+                fixture_sha256=check,pid=proc.pid,tid=int(match[1]),exit_code=proc.returncode,
+                physical=streams['physical'],b1=streams['b1'],data=streams['calls'],stderr=streams['stderr'],
+                bindings={k:int(v,16) for k,v in zip(('wrapper','keep','touch'),match[2:])},
+                recovery=rec,general=final['general'],execution=final['execution'],
+                sealed_hashes={k:digest(v) for k,v in streams.items()})
+        reason = rec['reason']
+        state = rec['stateCode']
+    else:
+        init.verify(init.strict_load(read(output)), request, dict(pid=proc.pid), check)
+        trace.inspect(folder/'raw.json.native-trace.jsonl', request, proc.pid, check, require_complete=True)
+        rec = recovery.inspect(folder/'raw.json.vm-recovery.json', request, proc.pid, check)
+        reason = rec['vmReason']
+        state = rec['stateCode']
+    b1 = first.decode(read(folder/'raw.json.first-error-b1.json'))
+    first.verify_record(b1, request, mode, proc.pid, reason)
+    record = dict(mode=mode,pid=proc.pid,state=state,code=b1['code'],runtimeAcceptance=False)
+    publish(folder/'observed.json',encode(record))
+    print(record, flush=True)
+
+
+def run(task):
+    require(str(UUID(task)) == task and json.loads(read(LOCK))['pid'] == os.getppid(), 'owner')
+    job = POOL/task
+    app = job/'Diagnostic.app'
+    require(read(job/'result.txt').startswith(b'Succeeded 0 ') and
+            json.loads(read(job/'exit.json'))['code']==0,'build')
+    sp.run(['/usr/bin/codesign','--verify','--deep','--strict',app],check=True)
+    for mode in ('initializer-control','initializer-failure','captured-generic'):
+        observe(job,app,mode)
+
+
+if __name__ == '__main__':
+    import sys
+    run(sys.argv[1])
