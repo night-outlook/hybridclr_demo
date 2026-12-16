@@ -164,6 +164,10 @@ def run(task):
     require(digest(inventory_bytes)=='bcb4fba174fdcf1368a66357d1220b83e8bcc7ba0825431be704bafd4b57071b','inventory')
     rows = {e['path']:e for e in json.loads(inventory_bytes)['files']}
     role = json.loads(read(job/'build.json'))['role']
+    if role=='boundary-base':
+        require((job/'measured.json').is_file() and json.loads(read(job/'job.json'))['flavor']=='boundary',
+                'boundary overlay required')
+        role='candidate-release'
     off_load = role=='off-load'
     if off_load:
         role='candidate-off'

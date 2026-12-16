@@ -106,7 +106,7 @@ def run(task, graph_name, expected, flavor):
     require(len(targets)==1,'VM lump')
     boundary_nodes={}
     if flavor=='boundary':
-        require(json.loads(read(src/'build.json'))['role']=='candidate-release','release required')
+        require(json.loads(read(src/'build.json'))['role']=='boundary-base','release required')
         sys.path[:0]=[str(HERE.parents[1]/'R03'),str(HERE.parents[1]/'R03IR')]
         import publication_boundary as boundary
         probe,=[i for i,(a,_,_) in cmds.items() if a[-1].endswith('.lump.cpp') and

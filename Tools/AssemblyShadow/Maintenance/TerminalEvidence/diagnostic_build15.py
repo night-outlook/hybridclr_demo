@@ -46,7 +46,7 @@ def control(project, capsule, role):
     from .captured import BASE
     assets = project/'Assets'
     keep = {'R03Player.cs'}
-    if role=='terminal-debug':
+    if role in ('terminal-debug','boundary-base'):
         keep.update(('R03TerminalPlayer.cs','R03EngineFrameDispatcher.cs'))
     for p in assets.glob('*.cs'):
         if p.name not in keep:
@@ -94,7 +94,7 @@ def control(project, capsule, role):
 
 
 def build(task, seal, role='diagnostic'):
-    require(role in ('diagnostic','candidate-off','candidate-release','candidate-debug','ordinary-release','paired','reference-release','off-load','terminal-debug','captured-base'), 'role')
+    require(role in ('diagnostic','candidate-off','candidate-release','candidate-debug','ordinary-release','paired','reference-release','off-load','terminal-debug','captured-base','boundary-base'), 'role')
     require(str(UUID(task)) == task and json.loads(read(LOCK))['pid'] == os.getppid(), 'ownership')
     src = POOL/task
     original = src/'install15.project'
