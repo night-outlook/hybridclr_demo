@@ -15,7 +15,7 @@ from .stage15 import digest
 from .preflight15 import encode
 
 
-def terminal_request(folder, mode, nonce):
+def terminal_request(folder, mode, nonce, debug):
     import sys
     from pathlib import Path
     sys.path[:0] = [str(HERE.parents[1]/'R03'),str(HERE.parents[1]/'R03IR')]
@@ -26,7 +26,9 @@ def terminal_request(folder, mode, nonce):
     publish(dll,read(Path(source['path'])))
     dll.chmod(0o400)
     require(digest(read(dll)) == source['sha256'],'side-effect fixture')
-    return dict(schemaVersion=1,runId=nonce,caseId=CASES[mode],baselineId='R03IR-Isolated-candidate-release',
+    case = 'IR-R03-02-debug-baseline' if debug else CASES[mode]
+    role = 'candidate-debug' if debug else 'candidate-release'
+    return dict(schemaVersion=1,runId=nonce,caseId=case,baselineId='R03IR-Isolated-'+role,
                 dllPath=str(dll),dllSha256=source['sha256'],stimulus=mode)
 
 
@@ -35,6 +37,14 @@ def check_terminal(folder,request,pid):
     import terminal_checks
     path = folder/'raw.json'
     log = read(folder/'Player.log').decode()
+    if request['baselineId']=='R03IR-Isolated-candidate-debug':
+        from run_terminal_local import verify_ir
+        data = terminal_checks.read(path)
+        require(data['requestSha256']==digest(read(folder/'request.json')),'request')
+        result = verify_ir(data,request,dict(pid=pid),digest(read(folder.parent/'app.json')),raw_path=path)
+        result['appInventorySha256'] = result.pop('buildReceiptSha256')
+        publish(folder/'observed.json',encode(dict(pid=pid,result=result)))
+        return
     tag = r'(?m)^\[R03TerminalDenied\] pid=(\d+) tid=(\d+) '
     identities = re.findall(tag,log)
     require(len(identities)==log.count('[R03TerminalDenied]') and
@@ -57,7 +67,7 @@ def observe(job, app, mode, terminal=False):
     generic = mode == 'captured-generic'
     nonce = uuid4().hex
     if terminal:
-        request = terminal_request(folder,mode,nonce)
+        request = terminal_request(folder,mode,nonce,terminal=='terminal-debug')
         dll = folder/'Methods.dll'
         check = request['dllSha256']
         prefix = '-r03Ir'
@@ -176,11 +186,14 @@ def run(task, suite='diagnostic'):
     modes = ['initializer-control','initializer-failure']
     if json.loads(read(job/'build.json')).get('role') != 'paired':
         modes.append('captured-generic')
-    require(suite in ('diagnostic','terminal'),'suite')
+    debug = json.loads(read(job/'build.json')).get('role')=='terminal-debug'
+    require(suite in ('diagnostic','terminal','terminal-debug') and debug==(suite=='terminal-debug'),'suite')
+    if debug:
+        modes = ['baseline-owner']
     if suite=='terminal':
         modes=['baseline-owner','type-resolution','engine-unhandled']
     for mode in modes:
-        observe(run_root,app,mode,suite=='terminal')
+        observe(run_root,app,mode,None if suite=='diagnostic' else suite)
         require(members(app) == inventory,'application drift')
 
 

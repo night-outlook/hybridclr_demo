@@ -45,8 +45,11 @@ def off_load(project):
 def control(project, capsule, role):
     from .captured import BASE
     assets = project/'Assets'
+    keep = {'R03Player.cs'}
+    if role=='terminal-debug':
+        keep.update(('R03TerminalPlayer.cs','R03EngineFrameDispatcher.cs'))
     for p in assets.glob('*.cs'):
-        if p.name != 'R03Player.cs':
+        if p.name not in keep:
             require(read(p)==read(capsule/'Assets'/p.name), 'unexpected source')
             p.unlink()
             p.with_suffix('.cs.meta').unlink()
@@ -54,7 +57,7 @@ def control(project, capsule, role):
     on = role not in ('candidate-off','off-load')
     if role=='off-load':
         off_load(project)
-    cpp = 'Debug' if role == 'candidate-debug' else 'Release'
+    cpp = 'Debug' if role in ('candidate-debug','terminal-debug') else 'Release'
     args = ARGS if on else ARGS.replace('SHADOW=1','SHADOW=0').replace('PROBE=1','PROBE=0')
     ordinary = role == 'ordinary-release'
     if ordinary:
@@ -62,7 +65,7 @@ def control(project, capsule, role):
     if role == 'reference-release':
         from .reference15 import stage_reference
         probe = stage_reference(project,project/NATIVE)
-    elif on:
+    elif on and role!='terminal-debug':
         sys.path.insert(0,str(BASE.parents[1]/'R03IR'))
         from focused_tail import ARM, REJECT, GUARD
         p = assets/'R03Player.cs'
@@ -91,7 +94,7 @@ def control(project, capsule, role):
 
 
 def build(task, seal, role='diagnostic'):
-    require(role in ('diagnostic','candidate-off','candidate-release','candidate-debug','ordinary-release','paired','reference-release','off-load'), 'role')
+    require(role in ('diagnostic','candidate-off','candidate-release','candidate-debug','ordinary-release','paired','reference-release','off-load','terminal-debug'), 'role')
     require(str(UUID(task)) == task and json.loads(read(LOCK))['pid'] == os.getppid(), 'ownership')
     src = POOL/task
     original = src/'install15.project'
