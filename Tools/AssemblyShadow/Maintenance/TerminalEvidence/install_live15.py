@@ -80,7 +80,7 @@ def run():
         (job/name).mkdir()
     write_tree(job/'upm/npm', seed())
     env = dict(PATH='/usr/bin:/bin:/usr/sbin:/sbin', HOME=str(job/'home'), TMPDIR=str(job/'tmp'),
-               CFFIXED_USER_HOME=str(job/'home'), LC_ALL='C', USER=os.environ['USER'],
+               LC_ALL='C', USER=os.environ['USER'],
                UPM_CACHE_ROOT=str(job/'upm'), UPM_NPM_CACHE_PATH=str(job/'upm/npm'),
                UPM_CACHE_PATH=str(job/'upm/packages'), GIT_OPTIONAL_LOCKS='0',
                GIT_CONFIG_GLOBAL='/dev/null', GIT_CONFIG_NOSYSTEM='1', GIT_NO_LAZY_FETCH='1')
@@ -120,7 +120,8 @@ def run():
                     proc.wait(30)
             raise
         finally:
-            for _ in range(30):
+            out.close()
+            for _ in range(60):
                 if settled(job, proc):
                     break
                 time.sleep(.5)
