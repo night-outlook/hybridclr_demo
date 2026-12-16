@@ -34,4 +34,4 @@ IR-R03-01 needs action-time dependency, PCH, object, archive, link, final signin
 
 IR-R03-02 needs bounded general and execution diagnostic claims, first-error retention and interruption/restart eligibility. RestartRequired alone proves no successful recovery. No arbitrary native or direct AOT interception is asserted. Withhold installation on invalid inputs, preserve the last verified baseline, and require startup validation in a fresh process after terminal failure. Do not continue business work in the poisoned process.
 
-V2 retired 47 reproduced directories and 13 cache or clone directories from seven failed attempts. Immediate observed gains were 1527 and 161 MiB. The original sources, registered legacy holds, signature failures and run records remain separate from disposable caches.
+V2 retired 47 reproduced directories and 12 cache or clone directories from seven failed attempts. Immediate observed gains were 1527 and 161 MiB. The original sources, registered legacy holds, signature failures and run records remain separate from disposable caches.

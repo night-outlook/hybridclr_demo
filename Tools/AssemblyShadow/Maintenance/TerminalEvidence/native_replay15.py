@@ -44,7 +44,8 @@ def actions(graph, expected):
         argv = shlex.split(n['Action'])
         require(argv[0]==CXX and argv.count('-o')==1 and argv[argv.index('-o')+1]==n['Outputs'][0]
                 and n['Outputs'][0].startswith('Library/Bee/artifacts/') and
-                not any(k.startswith(('@','-MF','-MD','-MMD','-fplugin','-Xclang','-B')) for k in argv),'command')
+                not any(k.startswith(('@','-MF','-MD','-MMD','-fplugin','-B')) for k in argv)
+                and all(argv[j:j+2]==['-Xclang','-fno-pch-timestamp'] for j,k in enumerate(argv) if k.startswith('-Xclang')),'command')
         cmds[i]=(argv,n['Outputs'][0],name)
     link,=[i for i,(_,_,name) in cmds.items() if name=='Link_Mac_arm64']
     args,output,_=cmds.pop(link)
