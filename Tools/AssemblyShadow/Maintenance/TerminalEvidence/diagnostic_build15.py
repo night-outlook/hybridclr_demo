@@ -1,0 +1,89 @@
+"""Build diagnostic evidence from an isolated copy of a settled install."""
+import json
+from pathlib import Path
+import re
+import subprocess as sp
+import sys
+from uuid import uuid4, UUID
+import os
+from ..storage_guard import POOL, LOCK, prepare, supervise
+from .captured import read, HERE, require
+from .install_live15 import publish
+from .install_budget15 import seed
+from .import_checkpoint15 import readback, ARGS, NATIVE, members
+from .stage15 import digest, write_tree, stage
+from .preflight15 import UNITY, encode
+
+
+def build(task, seal):
+    require(str(UUID(task)) == task and json.loads(read(LOCK))['pid'] == os.getppid(), 'ownership')
+    src = POOL/task
+    original = src/'install15.project'
+    launch = json.loads(read(src/'launch.json'))
+    require(json.loads(read(src/'exit.json'))['code'] == 0, 'install exit')
+    binding = json.loads(read(src/'inputs.json'))
+    prior = json.loads(read(src/'import-records/checkpoint'))
+    settled = readback(src/'captured15.sources', src/'captured15.inputs', binding, prior,
+                       read(src/'proof'), read(src/'capture'))
+    require(digest(encode(settled)) == seal and read(src/'install-records/settlement') == encode(settled),
+            'unapproved install record')
+    prepare(20)
+    job = POOL/str(uuid4())
+    job.mkdir(mode=0o700)
+    print(job, flush=True)
+    project = job/'diagnostic.project'
+    project.mkdir()
+    capsule = stage(job)
+    for name in ('Assets','Packages','ProjectSettings','HybridCLRData','stimuli'):
+        sp.run(['/bin/cp','-cR', str(original/name), str(project/name)], check=True)
+        require(members(original/name) == members(project/name), 'clone '+name)
+    editor = project/'Assets/Editor'
+    (editor/'InstallOnly15.cs').rename(job/'install-source.cs')
+    (editor/'InstallOnly15.cs.meta').rename(job/'install-source.meta')
+    native = project/NATIVE
+    vm = native/'vm/AssemblyShadow.cpp'
+    require(read(vm) == read(capsule/'reference/vm/AssemblyShadow.cpp'), 'VM origin')
+    derived = read(capsule/'diagnostic/vm/AssemblyShadow.cpp')
+    vm.write_bytes(derived)
+    require(read(original/NATIVE/'vm/AssemblyShadow.cpp') == read(capsule/'reference/vm/AssemblyShadow.cpp'),
+            'original changed')
+    source = read(capsule/'Assets/Editor/R03Build.cs').decode()
+    config_code = source[:source.index('    [Serializable] public sealed class BuildReceipt')] + '}\n'
+    publish(editor/'Config.cs', config_code.encode())
+    publish(editor/'R03InitializerBridge.cs', read(capsule/'Assets/Editor/R03InitializerBridge.cs'))
+    driver = read(HERE/'DiagnosticBuild.cs.inc').decode()
+    for k,v in [('@PROJECT@',str(project)),('@ARGS@', ARGS),('@VM@', digest(derived))]:
+        driver = driver.replace(k, json.dumps(v))
+    publish(editor/'DiagnosticBuild.cs', driver.encode())
+    config = dict(schemaVersion=1, projectPath=str(project), outputPath=str(job/'Diagnostic.app'),
+                  overlaySha256=digest(read(capsule/'diagnostic/vm/AssemblyShadowR03Probe.cpp')),
+                  featureEnabled=True, diagnosticsLevel=2, cppConfiguration='Release',
+                  initializerBridgeContract='R03IR.Managed2Native.Cdecl.Int32NoArgs.V1')
+    for kind in ('Control', 'Failure'):
+        path = project/'stimuli'/('initializer-'+kind.lower())/'Methods.dll'
+        raw = sp.check_output([UNITY/'MonoBleedingEdge/bin/monodis', '--module', path], text=True)
+        match = re.search(r'Methods[.]dll\s+1\s+[{]([0-9A-Fa-f-]{36})[}]', raw)
+        require(match is not None, 'Methods MVID')
+        for key,value in [('Path',str(path)),('Sha256',digest(read(path))),('Mvid',match[1].lower())]:
+            config['initializerBridge'+kind+key] = value
+    publish(job/'build.json', encode(config))
+    write_tree(job/'upm/npm', seed())
+    env = launch['env'].copy()
+    for k in ('UPM_CACHE_ROOT','UPM_NPM_CACHE_PATH','UPM_CACHE_PATH'):
+        env[k] = env[k].replace(str(src), str(job))
+    args = [str(UNITY/'MacOS/Unity'), '-batchmode', '-nographics', '-quit', '-buildTarget', 'osx',
+            '-projectPath', str(project), '-executeMethod', 'AssemblyShadow.R03.Editor.DiagnosticBuild.Run',
+            '-logFile', str(job/'editor.log')]
+    publish(job/'plan.json', encode(dict(args=args,env=env,source=task,install=seal,vm=digest(derived),
+            inputs=members(project/'Assets'), revision=sp.check_output(['git','rev-parse','HEAD'],text=True).strip())))
+    with (job/'console.log').open('xb') as out:
+        code = supervise(args, 20, cwd=project, env=env, stdin=sp.DEVNULL,stdout=out,stderr=sp.STDOUT)
+    publish(job/'exit.json',encode(dict(code=code)))
+    require(code == 0 and read(job/'result.txt').startswith(b'Succeeded 0 '), 'build failure')
+    require(read(vm) == derived and read(original/NATIVE/'vm/AssemblyShadow.cpp') ==
+            read(capsule/'reference/vm/AssemblyShadow.cpp'), 'postbuild VM')
+    print(read(job/'result.txt').decode())
+
+
+if __name__ == '__main__':
+    build(*sys.argv[1:])
