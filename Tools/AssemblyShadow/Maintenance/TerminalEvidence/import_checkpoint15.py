@@ -89,12 +89,15 @@ def verify_proof(project, packages, raw, proof, nonce, pid):
     """Compare external supervisor inputs with a serialized Editor ImportProof."""
     require(type(pid) is int and pid > 0 and re.fullmatch('[0-9a-f]{32}', nonce)
             and int(nonce, 16) > 0, 'launch identity')
-    expected = dict(phase='import-only', nonce=nonce, project=str(project), pid=pid,
+    expected = dict(phase='import-only', nonce=nonce, project=str(project),
                     editor=str(UNITY/'MacOS/Unity'), version='2022.3.62f2',
-                    packages=package_rows(project, packages),
-                    **{key: digest(value) for key, value in raw.items()})
+                    **{key: digest(value) for key, value in raw.items()},
+                    pid=pid, packages=package_rows(project, packages))
     require(encode(json.loads(proof.decode('utf-8'), object_pairs_hook=unique)) == encode(expected),
             'import proof')
+    # The original compact UTF-8 bytes must round-trip to CheckImport unchanged.
+    require(proof == json.dumps(expected, separators=(',', ':'), ensure_ascii=False).encode(),
+            'noncanonical Unity proof')
     return digest(proof)
 
 
@@ -117,7 +120,8 @@ def checkpoint(capsule, snapshot, binding, expected_sha, *, proof, nonce, pid):
                 'candidate drift '+path)
     require(not os.path.lexists(project/'HybridCLRData'), 'installation already present')
     require(members(project/'Packages').keys() == {'manifest.json','packages-lock.json'}, 'Packages roster')
-    assets = members(project/'Assets')
+    state = project_state(project)
+    assets = {row['path']: row['sha256'] for row in state['Assets']}
     expected_assets = {k[7:]: v for k, v in files.items() if k.startswith('Assets/')}
     require({k:v for k,v in assets.items() if not k.endswith('.meta')} == expected_assets, 'asset roster')
     for key in assets:
@@ -129,18 +133,46 @@ def checkpoint(capsule, snapshot, binding, expected_sha, *, proof, nonce, pid):
     manifest = read(snapshot/'Packages/manifest.json')
     require(resolved(manifest, project, ref) == REFERENCE, 'resolution')
     record = identity(project, ref['packages'])
-    require(members(package_cache) == cache and members(project/'Assets') == assets, 'import changed')
+    require(members(package_cache) == cache and project_state(project) == state, 'import changed')
     completed(capsule, snapshot)
     environment()
     require(raw_records(project) == raw and record == digest(raw['cache']), 'record drift')
     return dict(proof=observed, nonce=nonce, pid=pid, raw={k: digest(v) for k, v in raw.items()},
-                binding=expected_sha, resolution=record, assets=digest(encode(assets)),
+                binding=expected_sha, resolution=record, state=state,
                 cache=digest(encode(cache)), admitted=False)
 
 
 NATIVE = 'HybridCLRData/LocalIl2CppData-OSXEditor/il2cpp/libil2cpp'
 ARGS = ('--compiler-flags="-DHYBRIDCLR_ENABLE_ASSEMBLY_SHADOW=1 '
         '-DHYBRIDCLR_ASSEMBLY_SHADOW_DIAGNOSTICS_LEVEL=2 -DHYBRIDCLR_R03_RUNTIME_PROBE=1"')
+
+
+def project_state(project):
+    result = {}
+    for folder in ('Assets', 'ProjectSettings'):
+        root = project/folder
+        result[folder] = [dict(path=k, sha256=h, size=(root/k).stat().st_size)
+                          for k, h in sorted(members(root).items())]
+    return result
+
+
+def verify_transition(prior, data, project):
+    before = prior['state']
+    after = project_state(project)
+    for name, prefix in [('Assets', 'assets'), ('ProjectSettings', 'settings')]:
+        require(encode(data[prefix+'Before']) == encode(before[name]) and
+                encode(data[prefix+'Configured']) == encode(after[name]), 'project capture')
+        old = {r['path']: r for r in before[name]}
+        new = {r['path']: r for r in after[name]}
+        require(old.keys() <= new.keys(), 'project deletion')
+        changed = {k for k in new if old.get(k) != new[k]}
+        if name == 'Assets':
+            require(changed == {'R03.unity', 'R03.unity.meta'} and not changed.intersection(old)
+                    and all(new[k]['size'] > 0 for k in changed), 'asset transition')
+        else:
+            require(changed <= {'ProjectSettings.asset', 'EditorBuildSettings.asset',
+                                'HybridCLRSettings.asset'}, 'settings transition')
+    return digest(encode(after))
 
 
 def readback(capsule, snapshot, binding, prior, proof, capture):
@@ -164,13 +196,15 @@ def readback(capsule, snapshot, binding, prior, proof, capture):
     native = project/NATIVE
     data = json.loads(capture.decode('utf-8'), object_pairs_hook=unique)
     receipt = read(native/'assembly-shadow-install.json')
-    require(set(data) == {'nonce', 'pid', 'arguments', 'receiptHash', 'before', 'after'} and
+    require(set(data) == {'nonce', 'pid', 'arguments', 'receiptHash', 'before', 'after',
+                          'assetsBefore', 'settingsBefore', 'assetsConfigured', 'settingsConfigured'} and
             type(data['pid']) is int and data['pid'] == prior['pid'] and data['nonce'] == prior['nonce']
             and data['arguments'] == ARGS and data['receiptHash'] == digest(receipt), 'capture fields')
+    transition = verify_transition(prior, data, project)
     inventories = reconcile(capsule, data['before'], data['after'], receipt)
     require(members(native) == {row['path']: row['sha256'] for row in data['after']}, 'native readback')
     require(raw_records(project) == raw, 'package record changes')
-    return dict(importDigest=digest(encode(prior)), capture=digest(capture), inventory=inventories,
+    return dict(transition=transition, importDigest=digest(encode(prior)), capture=digest(capture), inventory=inventories,
                 receipt=digest(receipt), admitted=False)
 
 

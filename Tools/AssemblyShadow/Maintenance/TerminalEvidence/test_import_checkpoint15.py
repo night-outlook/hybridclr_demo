@@ -1,4 +1,5 @@
 """Host projection using real package trees. Does not start or emulate an Editor."""
+import json
 import os
 from pathlib import Path
 import shutil
@@ -6,7 +7,7 @@ import tempfile
 import unittest
 
 from .captured import HERE, read
-from .import_checkpoint15 import checkpoint, identity, members, package_rows, raw_records, verify_proof, preserve
+from .import_checkpoint15 import checkpoint, identity, members, package_rows, raw_records, verify_proof, preserve, project_state
 from .install_phase15 import candidate, review_inputs
 from .preflight15 import UNITY, prepare, encode
 from .stage15 import digest, stage, write_tree
@@ -60,11 +61,15 @@ class ImportCheckpoint(unittest.TestCase):
             path.write_text(projected)
             nonce = 'ab'*16
             raw_records_initial = raw_records(project)
-            obj = dict(phase='import-only', nonce=nonce, project=str(project), pid=1234,
+            obj = dict(phase='import-only', nonce=nonce, project=str(project),
                        editor=str(UNITY/'MacOS/Unity'), version='2022.3.62f2',
-                       packages=package_rows(project, packages),
-                       **{k:digest(v) for k,v in raw_records_initial.items()})
-            session = dict(proof=encode(obj), nonce=nonce, pid=1234)
+                       **{k:digest(v) for k,v in raw_records_initial.items()},
+                       pid=1234, packages=package_rows(project, packages))
+            with self.assertRaisesRegex(ValueError, 'noncanonical'):
+                verify_proof(project, packages, raw_records_initial, encode(obj), nonce, 1234)
+            session = dict(proof=json.dumps(obj, separators=(',', ':')).encode(), nonce=nonce, pid=1234)
+            meta = project/'Assets/Editor.meta'
+            meta.write_bytes(b'original')
             for change in [dict(nonce='bb'*16), dict(pid=1235), dict(phase='other'),
                            dict(cache='0'*64), dict(packages=obj['packages'][:-1]),
                            dict(lockHash='0'*64), dict(pid=True), dict(version='stale')]:
@@ -122,7 +127,12 @@ class ImportCheckpoint(unittest.TestCase):
             native = project/NATIVE
             native.parent.mkdir(parents=True)
             write_tree(native, payload)
+            (project/'Assets/R03.unity').write_bytes(b'scene')
+            (project/'Assets/R03.unity.meta').write_bytes(b'scene meta')
+            current = project_state(project)
             capture = dict(pid=1234, nonce=nonce, arguments=ARGS, receiptHash=digest(receipt),
+                           assetsBefore=result['state']['Assets'], settingsBefore=result['state']['ProjectSettings'],
+                           assetsConfigured=current['Assets'], settingsConfigured=current['ProjectSettings'],
                            before=before, after=inventory())
             def settle(value):
                 return readback(capsule, snapshot, binding, result, session['proof'], encode(value))
@@ -133,6 +143,16 @@ class ImportCheckpoint(unittest.TestCase):
                      capture=encode(capture), settlement=settled)
             with self.assertRaisesRegex(ValueError, 'capture fields'):
                 settle(dict(capture, pid=1235))
+            for target in (extra, meta, project/'ProjectSettings/unrelated.asset'):
+                target.write_bytes(b'changed')
+                altered = project_state(project)
+                with self.assertRaisesRegex(ValueError, 'transition'):
+                    settle(dict(capture, assetsConfigured=altered['Assets'],
+                                settingsConfigured=altered['ProjectSettings']))
+                if target == meta:
+                    meta.write_bytes(b'original')
+                else:
+                    target.unlink()
             (native/probe).write_bytes(b'changed')
             with self.assertRaisesRegex(ValueError, 'native readback'):
                 settle(capture)

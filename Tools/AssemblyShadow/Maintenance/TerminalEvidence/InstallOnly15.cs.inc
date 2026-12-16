@@ -1,6 +1,6 @@
         [Serializable] internal sealed class Capture
         {
-            public FileHash[] before, after;
+            public FileHash[] before, after, assetsBefore, assetsConfigured, settingsBefore, settingsConfigured;
             public string receiptHash, arguments, nonce;
             public int pid;
         }
@@ -77,7 +77,23 @@
             CheckImport(nonce, reviewedJson);
             var config = new BuildConfig { schemaVersion = 1, featureEnabled = true,
                 diagnosticsLevel = 2, cppConfiguration = "Release" };
+            var initialAssets = Inventory(Path.Combine(project, "Assets"));
+            var initialSettings = Inventory(Path.Combine(project, "ProjectSettings"));
             Configure(config);
+            var configuredAssets = Inventory(Path.Combine(project, "Assets"));
+            var configuredSettings = Inventory(Path.Combine(project, "ProjectSettings"));
+            var added = new[] { "R03.unity", "R03.unity.meta" };
+            if (initialAssets.Any(f => added.Contains(f.path)) ||
+                !added.All(name => configuredAssets.Any(f => f.path == name && f.size > 0)) ||
+                !initialAssets.Select(f => f.path + ":" + f.sha256).SequenceEqual(
+                    configuredAssets.Where(f => !added.Contains(f.path)).Select(f => f.path + ":" + f.sha256)))
+                throw new BuildFailedException("Unexpected asset change.");
+            var allowed = new[] { "ProjectSettings.asset", "EditorBuildSettings.asset", "HybridCLRSettings.asset" };
+            if (!initialSettings.All(f => configuredSettings.Any(g => g.path == f.path)) ||
+                !initialSettings.Where(f => !allowed.Contains(f.path)).Select(f => f.path + ":" + f.sha256)
+                    .SequenceEqual(configuredSettings.Where(f => !allowed.Contains(f.path))
+                        .Select(f => f.path + ":" + f.sha256)))
+                throw new BuildFailedException("Unexpected project setting change.");
             CheckInputs(project);
             CheckImport(nonce, reviewedJson);
             PinnedSourceInstaller.Install();
@@ -106,6 +122,8 @@
             CheckInputs(project);
             CheckImport(nonce, reviewedJson);
             return new Capture { nonce = nonce, pid = System.Diagnostics.Process.GetCurrentProcess().Id,
+                assetsBefore = initialAssets, assetsConfigured = configuredAssets,
+                settingsBefore = initialSettings, settingsConfigured = configuredSettings,
                 before = before, after = after, receiptHash = installed,
                 arguments = PlayerSettings.GetAdditionalIl2CppArgs() };
         }
