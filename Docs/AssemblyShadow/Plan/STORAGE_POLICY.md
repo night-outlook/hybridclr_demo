@@ -1,3 +1,44 @@
+# Storage Policy V2 · 2026-12-16
+
+Owner decision supersedes historical storage gates for new work. Keep the
+old runners and plans unchanged for historical interpretation. Never
+rerun spent releases. The history below is not current admission policy.
+
+Use Tools/AssemblyShadow/Maintenance/storage_guard.py status or prepare
+--peak-gib N. Estimate additional concurrent use conservatively. One
+heavy job under the workspace lock. Require max(30, N+20) GiB free.
+Below 50 GiB collect registered disposable scratch first. Below 30 GiB
+defer heavy jobs. Below 20 GiB stop heavy work in an orderly fashion.
+Use supervise() for ordinary commands or an equivalent monitor at most
+15 seconds apart. No whole-pool census, allocation equality, historical
+16 GiB cap, dedicated image, IPC tracing or per-job storage exception
+for routine capacity control. No routine IR storage approval. Report one
+line except on error. Keep staged Git size checks.
+
+PI maintains policy. LV owns its scratch. IR reviews correctness and
+evidence. Keep commits, source changes, irreplaceable fixtures, precise
+recipes and tool versions, concise results, unresolved failures, and
+required baselines. Roll one successful Player per active profile, one
+unresolved example per issue, three recent logs and one active cache.
+Never infer reproducibility from age. Verify a representative rebuild
+or exact source match before retiring each class. Retain the retirement
+record. Reproducing behavior does not recover original bytes or provenance.
+
+For automatic cleanup create only disposable scratch in POOL/<uuid>/scratch-v2.
+After settlement the owner writes retire-v2.json beside it with task,
+identity [device,inode], recipe, revisions, settled=true and
+reproductionVerified=true. Keep evidence outside scratch. Use finish
+--task UUID or cleanup under the lock. Historical retirements are separately
+enumerated once. Preserve private inputs and never alter old receipts.
+
+Separate functional checks still apply to the isolated installation,
+source identity, process and package evidence and human gates. No blanket
+acceptance follows from free disk space.
+
+---
+
+## Historical policy and spent campaigns
+
 # Assembly Shadow local storage policy · 2026-12-12
 
 PI owns capacity and the shared workspace lock. LV owns removal of scratch created by its task. IR reads pinned commits and streams large evidence where possible. A build needs separate execution authority. This policy grants none.
