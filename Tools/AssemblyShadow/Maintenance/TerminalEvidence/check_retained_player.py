@@ -46,7 +46,7 @@ def checks():
                           reviewedRunnerSHA256=r.filehash(r.__file__))
             path = put('RESULTS/'+role+'.json', result)
             refs[role] = dict(id=role, sha=r.filehash(path))
-        state = dict(activeTasks={}, developmentEnabled=True, H2Passed=False, R03Accepted=False,
+        state = dict(stage='M07R/R03', controlledExecution='SCOPED_OWNER_AUTHORIZED_DIAGNOSTICS',activeTasks={}, developmentEnabled=True, H2Passed=False, R03Accepted=False,
                      ReadyForHumanReviewGate=False, processedTasks=list(refs))
         put('STATE.json', state)
         permit = dict(scope=r.SCOPE, task=r.TASK, workspace=workspace, operator=r.PI,
@@ -81,6 +81,35 @@ def checks():
             deny(lambda:r.journal('overflow',body='x'*(2*r.MIB)))
             with patch.object(r.sp,'run',return_value=type('Busy',(),dict(returncode=0))):
                 deny(r.quiet)
+            with patch.object(r.os, 'fsync', side_effect=OSError('disk full')):
+                deny(lambda:r.terminal(dict(status='COMPLETE')))
+            if (root/'terminal.json').exists() or r.record(root/'reserve.json')['status'] != 'UNRESOLVED':
+                raise RuntimeError('corrupt settlement')
+            (root/'pending.json').unlink()
+            def wait_sample(*args):
+                r.time.sleep(.4)
+            capture = {}
+            with patch.object(r.player,'witness',side_effect=wait_sample), patch.object(
+                    r,'live_check',side_effect=ValueError('withdrawn')):
+                start = r.time.monotonic()
+                deny(lambda:r.checked_witness(None,{},capture))
+                if capture.get('mappingFinished') or r.time.monotonic()-start > .3:
+                    raise RuntimeError('mapping cancellation')
+            item = dict(pid=123, mode=r.MODES[0], cleanupErrors=[], mappingFinished=True,
+                        primary='witness failure')
+            outcome = dict(pid=123, exitCode=0, remainingGroup=False, startNs=1, waitedNs=2)
+            with patch.object(r.player,'settle_player'), patch.object(
+                    r.player,'save',side_effect=OSError('no exit record')):
+                r.close_process(None,item,outcome,root)
+            if item['primary'] != 'witness failure' or not item['cleanupErrors']:
+                raise RuntimeError('lost primary')
+            deny(lambda:r.process_settled(item))
+            item['cleanupErrors'].clear()
+            with patch.object(r,'record',return_value=outcome), patch.object(
+                    r.player,'group_exists',return_value=True):
+                deny(lambda:r.process_settled(item))
+            outcome['remainingGroup'] = True
+            deny(lambda:r.process_settled(item))
             r.terminal(dict(status='HELD', firstFailure='pressure', errors=['busy']))
             if r.record(root/'terminal.json')['firstFailure'] != 'pressure':
                 raise RuntimeError('settlement')

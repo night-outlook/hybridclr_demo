@@ -36,7 +36,7 @@ PROFILE = ('(version 1)(allow default)(deny process-fork)(deny network*)'
            '(deny file-read* (subpath (param "WORK")))(allow file-read* (subpath (param "APP"))'
            '(subpath (param "CASE")))(deny file-write*)'
            '(allow file-write-data (literal "/dev/null"))(allow file-write-create file-write-data')
-SCOPE = 'LV06B-fixed-output-v2'
+SCOPE = 'LV06B-fixed-output-v3'
 BUDGET = [38912, 8192, 128, 2]
 HELPERS = 'dd0202b901ed6501d752848131e8fdd930064dc9'
 TOOLS = {
@@ -168,7 +168,7 @@ def journal(event, **detail):
 
 
 def wrapper(folder, mode, app=APP):
-    allowed = ['Player.log', 'raw.json', replay.B1, 'stdout.log', 'stderr.log']
+    allowed = ['Player.log', 'raw.json', replay.B1]
     if mode != player.GENERIC:
         allowed += [replay.TRACE, replay.RECOVERY]
     prefix = ['/usr/bin/sandbox-exec', '-D', 'WORK='+str(WORK.parent),
@@ -178,6 +178,54 @@ def wrapper(folder, mode, app=APP):
         prefix += ['-D', f'OUT{i}={folder/name}']
         rule += f'(literal (param "OUT{i}"))'
     return prefix + ['-p', rule+')']
+
+
+PROCESSES = []
+
+
+def checked_witness(proc, images, item):
+    """Wait in short slices so a blocked lsof never postpones owner shutdown."""
+    outcome = []
+    def sample():
+        try:
+            outcome.append(player.witness(proc, images, time.monotonic()+10))
+        except BaseException as exc:
+            outcome.append(exc)
+    thread = threading.Thread(target=sample, daemon=True)
+    item['mappingFinished'] = False
+    thread.start()
+    try:
+        while thread.is_alive():
+            live_check()
+            thread.join(.05)
+        live_check()
+        if isinstance(outcome[0], BaseException):
+            raise outcome[0]
+        return outcome[0]
+    finally:
+        item['mappingFinished'] = not thread.is_alive()
+
+
+def process_settled(item):
+    result = item.get('exit', {})
+    path = RUN/item['mode']/'exit.json'
+    need(item.get('mappingFinished') is True and not item.get('cleanupErrors')
+         and type(result.get('exitCode')) is int and result.get('remainingGroup') is False
+         and result.get('pid') == item['pid'] and not result.get('cleanupTimedOut')
+         and result.get('waitedNs', 0) > result['startNs'] and record(path) == result
+         and not player.group_exists(item['pid']), 'unresolved child or inconsistent exit')
+
+
+def close_process(proc, item, result, folder):
+    try:
+        player.settle_player(proc, result)
+    except BaseException as exc:
+        item['cleanupErrors'].append(['settle', repr(exc)[:512]])
+    item['exit'] = result
+    try:
+        player.save(folder/'exit.json', result)
+    except BaseException as exc:
+        item['cleanupErrors'].append(['exit record', repr(exc)[:512]])
 
 
 def launch(folder, command, images):
@@ -192,22 +240,27 @@ def launch(folder, command, images):
     player.save(folder/'launch.json', result)
     with (folder/'stdout.log').open('xb') as out, (folder/'stderr.log').open('xb') as err:
         live_check()
+        item = dict(mode=folder.name, cleanupErrors=[], pid=None)
+        PROCESSES.append(item)
         proc = sp.Popen(prefix+command, cwd=folder, env=env, start_new_session=True,
                         stdin=sp.DEVNULL, stdout=out, stderr=err, close_fds=True)
-        result['pid'] = proc.pid
         try:
+            item['pid'] = result['pid'] = proc.pid
             journal('started', pid=proc.pid, mode=folder.name)
-            result['observation'] = player.witness(proc, images, time.monotonic()+10)
+            result['observation'] = checked_witness(proc, images, item)
             while proc.poll() is None:
                 live_check()
                 need(time.monotonic_ns() < result['deadlineNs'], 'timeout')
                 try:
-                    proc.wait(timeout=.25)
+                    proc.wait(timeout=.1)
                 except sp.TimeoutExpired:
                     pass
+        except BaseException as exc:
+            item['primary'] = repr(exc)[:1024]
+            raise
         finally:
-            player.settle_player(proc, result)
-            player.save(folder/'exit.json', result)
+            close_process(proc, item, result, folder)
+    process_settled(item)
     need('groupSignalAttempt' not in result, 'forced shutdown')
     player.check_exit(result['exitCode'], result['expired'], result['remainingGroup'], result.get('observation'))
     live_check()
@@ -295,7 +348,8 @@ def authority():
          and reg['status'] == 'READY', 'locked PI')
     state = record(COORD/'STATE.json')
     need(not state['activeTasks'] and state['developmentEnabled'] and not state['H2Passed']
-         and not state['R03Accepted'] and not state['ReadyForHumanReviewGate'], 'state')
+         and not state['R03Accepted'] and not state['ReadyForHumanReviewGate']
+         and state['controlledExecution']=='SCOPED_OWNER_AUTHORIZED_DIAGNOSTICS' and state['stage']=='M07R/R03', 'state')
     release = record(APPROVAL)
     workspace = record(COORD/'WORKSPACE.json')
     need(release['scope'] == SCOPE and release['task'] == TASK and release['workspace'] == workspace
@@ -315,14 +369,32 @@ def authority():
     return release
 
 
-def initial():
-    global RELEASE
-    RELEASE = authority()
-    birthday = sp.check_output(['/bin/ps','-p',str(os.getppid()),'-o','lstart='], timeout=5).decode().strip()
-    need(birthday and birthday == RELEASE['parentBirth'], 'PI parent changed')
-    for repo, spec in RELEASE['workspace']['repositories'].items():
+def operator():
+    owner = record(OWNER)
+    reg = record(COORD/'SESSION/PRIMARY_IMPLEMENTATION.json')
+    state = record(COORD/'STATE.json')
+    ws = record(COORD/'WORKSPACE.json')
+    need(set(ws['repositories']) == {'hybridclr','hybridclr_unity','il2cpp_plus','hybridclr_demo'}
+         and ws['workspaceRoot'] == reg['workspaceRoot'] == str(WORK) and
+         state['controlledExecution'] == 'SCOPED_OWNER_AUTHORIZED_DIAGNOSTICS'
+         and state['stage'] == 'M07R/R03' and not state['activeTasks'] and state['developmentEnabled']
+         and not any(state[k] for k in ('H2Passed','R03Accepted','ReadyForHumanReviewGate')), 'state/pins')
+    need(owner['pid'] == os.getppid() and owner['role'] == reg['role'] == 'PRIMARY_IMPLEMENTATION'
+         and owner['sessionIdentifier'] == reg['sessionIdentifier'] == PI == os.environ.get('CODEX_THREAD_ID')
+         and not os.environ.get('PI_SESSION_ID') and reg['status']=='READY', 'Codex PI required')
+    birth = sp.check_output(['/bin/ps','-p',str(os.getppid()),'-o','lstart='],timeout=5).decode().strip()
+    need(birth and owner['birth'] == birth, 'PI parent birth')
+    for repo, spec in ws['repositories'].items():
         need(WORK/repo == Path(spec['path']) and
              git('rev-parse','HEAD',cwd=WORK/repo).decode().strip() == spec['sha'], 'source pin')
+    return dict(owner=owner, birth=birth, registration=reg, workspace=ws, toolPins=TOOLS)
+
+
+def initial():
+    global RELEASE
+    live = operator()
+    RELEASE = authority()
+    need(RELEASE['parentBirth'] == live['birth'] and live['owner']==RELEASE['owner'], 'owner change')
 
 
 def directory(path):
@@ -344,7 +416,7 @@ def live_check():
             paths = list(item.iterdir())
             need(all(p.name in allowed for p in paths), 'unlisted case file')
         else:
-            need(item.name in ('events.jsonl', 'terminal.json'), 'unlisted output')
+            need(item.name in ('events.jsonl','reserve.json','first.json','pending.json','terminal.json'), 'unlisted output')
             paths = [item]
         for p in paths:
             t = p.lstat()
@@ -387,23 +459,34 @@ def joined(folder, mode, end):
          'wrapper or PID join')
 
 
-def reserve():
-    with (RUN/'terminal.json').open('xb') as stream:
-        stream.write(b'{"status":"UNRESOLVED"}'.ljust(SLOT))
+def durable(path, data):
+    with path.open('xb') as stream:
+        need(stream.write(data) == len(data), 'short write')
         stream.flush()
         os.fsync(stream.fileno())
-    player.sync(RUN)
+    player.sync(path.parent)
+
+
+def reserve():
+    durable(RUN/'reserve.json', b'{"status":"UNRESOLVED"}'.ljust(SLOT))
     player.sync(POOL)
 
 
 def terminal(result):
     data = json.dumps(result, sort_keys=True).encode()
     need(len(data) <= SLOT, 'terminal reserve')
-    with (RUN/'terminal.json').open('r+b') as stream:
-        need(stream.write(data.ljust(SLOT)) == SLOT, 'terminal short write')
-        stream.flush()
-        os.fsync(stream.fileno())
+    pending = RUN/'pending.json'
+    durable(pending, data)
+    need(record(pending) == result and not os.path.lexists(RUN/'terminal.json'), 'terminal conflict')
+    pending.rename(RUN/'terminal.json')
+    player.sync(RUN)
     need(record(RUN/'terminal.json') == result, 'settlement readback')
+
+
+def resolve_processes():
+    for item in PROCESSES:
+        process_settled(item)
+    return len(PROCESSES)
 
 
 def execute():
@@ -415,11 +498,11 @@ def execute():
         player.target(mode)
     first = space(True)
     RUN.mkdir(mode=0o700)
-    reserve()
     disposition = dict(task=TASK, status='HELD', runtimeAcceptance=False, buildAccepted=False,
                        currentSourceAcceptance=False, errors=[], observations=[])
     worker = threading.Thread(target=monitor, daemon=True)
     try:
+        reserve()
         ROOTS = {p:directory(p) for p in POOL.iterdir()}
         journal('spent', release=RELEASE, capacity=first, signed=signed, previousDevice=OLD,
                 priorIndexIdentityMatched=False, buildAccepted=False, runtimeAcceptance=False)
@@ -447,11 +530,16 @@ def execute():
         barrier()
     except BaseException as exc:
         disposition['firstFailure'] = repr(exc)[:2048]
+        try:
+            durable(RUN/'first.json', json.dumps(dict(first=disposition['firstFailure'],
+                    processes=PROCESSES, latched=ERRORS)).encode())
+        except BaseException as secondary:
+            disposition['errors'].append(['first record', repr(secondary)[:512]])
     finally:
         STOP.set()
         if worker.ident is not None:
             worker.join(10)
-        for label, action in [('quiet',quiet), ('space',lambda:space(False)), ('authority',live_check),
+        for label, action in [('processes',resolve_processes), ('quiet',quiet), ('space',lambda:space(False)), ('authority',live_check),
                               ('journal',lambda:filehash(RUN/'events.jsonl'))]:
             try:
                 disposition[label] = action()
@@ -460,6 +548,7 @@ def execute():
         if not worker.is_alive() and not disposition['errors'] and not ERRORS:
             disposition['status'] = 'FAILED_SETTLED' if 'firstFailure' in disposition else 'COMPLETE'
         disposition['latched'] = ERRORS
+        disposition['launches'] = PROCESSES
         terminal(disposition)
     need(disposition['status']=='COMPLETE', 'stopped, inspect terminal record')
 
@@ -472,10 +561,12 @@ signal.signal(signal.SIGXFSZ, signal.SIG_IGN)
 assert resource.getrlimit(resource.RLIMIT_FSIZE) == (2097152, 2097152)
 for name in sys.argv[1:]:
  with open(name,'xb') as out:out.write(b'data')
-try:
- open('other','xb')
-except PermissionError:pass
-else:raise RuntimeError('extra output')
+for dest in ['other','stdout.log','stderr.log']:
+ try:
+  open(dest,'ab')
+ except PermissionError:pass
+ else:raise RuntimeError('extra output')
+os.write(2,b'error capture')
 try:
  with open('raw.json','ab',buffering=0) as f:
   f.write(b'x'*2097152)
@@ -494,9 +585,12 @@ print('ok')
             folder = Path(tmp).resolve()
             args = wrapper(folder, mode)
             names = [Path(s.split('=', 1)[1]).name for s in args if s.startswith('OUT')]
-            result = sp.run([*args, sys.executable, '-I','-S','-B','-c',code,*names],
-                            cwd=folder, timeout=20, stdout=sp.PIPE, check=True)
-            need(result.stdout == b'ok\n' and {p.name for p in folder.iterdir()} == set(names)
+            with (folder/'stdout.log').open('xb') as out, (folder/'stderr.log').open('xb') as err:
+                sp.run([*args, sys.executable, '-I','-S','-B','-c',code,*names], cwd=folder,
+                       timeout=20, stdout=out, stderr=err, check=True)
+            need((folder/'stdout.log').read_bytes()==b'ok\n' and
+                 (folder/'stderr.log').read_bytes()==b'error capture' and
+                 {p.name for p in folder.iterdir()} == set(names) | {'stdout.log','stderr.log'}
                  and (folder/'raw.json').stat().st_size == 2*MIB, 'sandbox constraints')
             print(mode, names, 'bounded')
 
@@ -507,6 +601,8 @@ if __name__ == '__main__':
         initial()
         load()
         execute()
+    elif sys.argv[1:] == ['operator']:
+        print(json.dumps(operator(),sort_keys=True))
     elif sys.argv[1:] == ['inspect']:
         load()
         print(space(True), package()[1])

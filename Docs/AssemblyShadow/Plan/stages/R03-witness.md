@@ -264,3 +264,32 @@ and tools, operator registration and parent start, workspace, exact
 reviews and approval must match. A separate locked PI release is required.
 Reviewers evaluate the new bounded observation only. No install or build
 authority, no continuity claim and no current-source credit.
+
+### Fixed output v3 settlement
+
+The v2 source was not released. LV-C928-V2 and IR-C928-V2 requested
+a real operator probe, cancellable mapping and stronger closure.
+The new proposal retains c92877ab, the same numerical scope and all
+prior failures. Review fields are reviewedProposalTaskId (full UUID),
+reviewedScope LV06B-fixed-output-v3, reviewedBudgetMiB [38912,8192,128,2]
+and reviewedRunnerSHA256. The registered operator is Codex PI, with
+inherited CODEX_THREAD_ID. The two pi CLI sessions are reviewers only.
+No PI_SESSION_ID is fabricated. The operator command under the real
+lock checks the registration, actual immediate parent and start, approved
+state, tools and four repository paths and heads without running a Player.
+
+V3 removes console path grants. Test the inherited descriptors and
+refusal of separate pathname writes. Mapping runs on an observer thread
+so owner cancellation remains active. Incomplete sampling or uncertain
+reaping holds the task. Check each launch's exit file, leader and original
+group as well as the global census. Preserve the triggering exception
+separately from cleanup errors. Charge three more fixed slots for reserve,
+first failure and pending/final publication. Worst regular payload is
+under 96 MiB. Synchronize an independent pending record before rename.
+No physical reservation credit is claimed for APFS writes.
+
+The parent must retain ownership for missing, malformed, partial, ambiguous,
+unexpected or HELD disposition after task creation. Only release the lock
+after checking the task, complete terminal evidence, matching process count,
+zero cleanup errors, and the expected status and exit. Any discrepancy
+requires PI investigation. This scope excludes editor installation.
