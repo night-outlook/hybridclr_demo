@@ -149,7 +149,7 @@ def run(task):
     if ordinary:
         role = 'candidate-release'
     cases = [c for c in json.loads(read(HERE.parents[1]/'R03/player-cases.json'))['cases'] if c['role']==role]
-    require(len(cases)=={'candidate-off':1,'candidate-release':10,'candidate-debug':3}[role],'count')
+    require(len(cases)=={'candidate-off':1,'candidate-release':10,'candidate-debug':3,'reference-release':5}[role],'count')
     if role=='candidate-release':
         names = ['C03-moved-slot','C04-old-AOT-guard','C05-direction-reversal','C07-private-primitive-append']
         cases += [dict(c,id='PC-'+c['id'],producerControl=True) for c in cases if c['id'] in names]

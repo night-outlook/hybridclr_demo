@@ -30,7 +30,10 @@ def control(project, capsule, role):
     ordinary = role == 'ordinary-release'
     if ordinary:
         args = args.replace('PROBE=1','PROBE=0')
-    if on:
+    if role == 'reference-release':
+        from .reference15 import stage_reference
+        probe = stage_reference(project,project/NATIVE)
+    elif on:
         sys.path.insert(0,str(BASE.parents[1]/'R03IR'))
         from focused_tail import ARM, REJECT, GUARD
         p = assets/'R03Player.cs'
@@ -59,7 +62,7 @@ def control(project, capsule, role):
 
 
 def build(task, seal, role='diagnostic'):
-    require(role in ('diagnostic','candidate-off','candidate-release','candidate-debug','ordinary-release','paired'), 'role')
+    require(role in ('diagnostic','candidate-off','candidate-release','candidate-debug','ordinary-release','paired','reference-release'), 'role')
     require(str(UUID(task)) == task and json.loads(read(LOCK))['pid'] == os.getppid(), 'ownership')
     src = POOL/task
     original = src/'install15.project'
