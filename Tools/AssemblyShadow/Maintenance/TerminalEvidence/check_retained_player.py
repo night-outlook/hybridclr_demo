@@ -79,7 +79,7 @@ def checks():
             r.journal('spent')
             deny(lambda:r.journal('spent'))
             deny(lambda:r.journal('overflow',body='x'*(2*r.MIB)))
-            with patch.object(r.sp,'run',return_value=type('Busy',(),dict(returncode=0))):
+            with patch.object(r.sp,'run',return_value=type('Busy',(),dict(returncode=0,stderr=b'',stdout=b'open'))):
                 deny(r.quiet)
             with patch.object(r.os, 'fsync', side_effect=OSError('disk full')):
                 deny(lambda:r.terminal(dict(status='COMPLETE')))
@@ -172,7 +172,7 @@ def failed_execution(mapping_error):
                     r.close_process(None,item,output,folder)
         with patch.multiple(r, POOL=pool, RUN=run, CURRENT=pool.stat().st_dev, PROCESSES=[],
                             STOP=r.threading.Event(), ERRORS=[], package=lambda:({},{}),
-                            space=lambda entry:{}, quiet=lambda:None, live_check=lambda:None,
+                            space=lambda entry:{}, quiet=lambda held=None:None, live_check=lambda:None,
                             observe=synthetic), patch.object(r.player,'target'), patch.object(
                                 r.player,'group_exists',return_value=False):
             deny(r.execute)
