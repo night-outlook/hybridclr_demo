@@ -94,7 +94,7 @@ def control(project, capsule, role):
 
 
 def build(task, seal, role='diagnostic'):
-    require(role in ('diagnostic','candidate-off','candidate-release','candidate-debug','ordinary-release','paired','reference-release','off-load','terminal-debug'), 'role')
+    require(role in ('diagnostic','candidate-off','candidate-release','candidate-debug','ordinary-release','paired','reference-release','off-load','terminal-debug','captured-base'), 'role')
     require(str(UUID(task)) == task and json.loads(read(LOCK))['pid'] == os.getppid(), 'ownership')
     src = POOL/task
     original = src/'install15.project'
@@ -122,11 +122,14 @@ def build(task, seal, role='diagnostic'):
     native = project/NATIVE
     vm = native/'vm/AssemblyShadow.cpp'
     require(read(vm) == read(capsule/'reference/vm/AssemblyShadow.cpp'), 'VM origin')
-    if role not in ('diagnostic','paired'):
+    if role not in ('diagnostic','paired','captured-base'):
         derived = control(project, capsule, role)
     else:
         derived = read(capsule/'diagnostic/vm/AssemblyShadow.cpp')
-        vm.write_bytes(derived)
+        if role=='captured-base':
+            derived=read(vm)
+        else:
+            vm.write_bytes(derived)
         require(read(original/NATIVE/'vm/AssemblyShadow.cpp') == read(capsule/'reference/vm/AssemblyShadow.cpp'),
                 'original changed')
         source = read(capsule/'Assets/Editor/R03Build.cs').decode()
@@ -148,6 +151,8 @@ def build(task, seal, role='diagnostic'):
             require(match is not None, 'Methods MVID')
             for key,value in [('Path',str(path)),('Sha256',digest(read(path))),('Mvid',match[1].lower())]:
                 config['initializerBridge'+kind+key] = value
+        if role == 'captured-base':
+            config.update(role=role)
         if role == 'paired':
             from .paired15 import paired
             paired(project,native)
