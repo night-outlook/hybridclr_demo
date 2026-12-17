@@ -44,6 +44,10 @@ def verify(request,data,sha,pid):
             require(info['produced']==1 and info['caught']==0 and info['allocations']==6 and
                     info['failure'] is None and final['stateCode']==6,'active allocation')
         else:
+            if 4<=mode<=6:
+                before=info['before']['r02']['admissionCacheHits']
+                warmed=info['prepared']['r02']['admissionCacheHits']
+                require(warmed>=before+2 and info['after']['r02']['admissionCacheHits']==warmed,'cache proof')
             first=info['failure']
             require(info['caught']==1 and info['produced']==0 and final['stateCode']==9 and
                     first['code']==(13 if mode==7 else 15) and

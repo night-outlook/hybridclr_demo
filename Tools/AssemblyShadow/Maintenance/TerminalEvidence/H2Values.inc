@@ -40,6 +40,13 @@ static std::string Measure()
     auto* nullable = mode==2 || mode==5 ? Closed(il2cpp_defaults.generic_nullable_class,value) : nullptr;
     auto* number = mode==3 || mode==6 ? Closed(generic,il2cpp_defaults.int32_class) : nullptr;
     Check(value && generic && (mode!=2 && mode!=5 || nullable) && (mode!=3 && mode!=6 || number), 144);
+    if (mode==5 || mode==6)
+    {
+        AssemblyShadowTypeMetadataScope scope;
+        auto* source=mode==5 ? nullable : number;
+        Class::SetupFields(source);
+        Check(source->size_inited && !source->initialized && !source->cctor_started,156);
+    }
     auto status = AssemblyShadow::CommitTransaction();
     if (status != AssemblyShadowError::Success)
     {
@@ -57,6 +64,16 @@ static std::string Measure()
     int allocations = 0;
     if (mode >= 4 && mode <= 6)
     {
+        if (mode==5 || mode==6)
+        {
+            auto* activeValue=AssemblyShadow::ResolveClassDefinition(value);
+            auto* activeGeneric=AssemblyShadow::ResolveClassDefinition(generic);
+            auto* activeInput=mode==5 ? Closed(il2cpp_defaults.generic_nullable_class,activeValue) :
+                Closed(activeGeneric,il2cpp_defaults.int32_class);
+            AssemblyShadowTypeMetadataScope scope;
+            Class::SetupFields(activeInput);
+            Check(activeInput!=input && activeInput->size_inited,157);
+        }
         auto* mapped = AssemblyShadow::ResolveAllocationClass(input,"H2.warm");
         Check(mapped && mapped != input,146);
         Class::Init(mapped);
