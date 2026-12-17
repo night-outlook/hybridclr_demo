@@ -19,7 +19,8 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def audit(job, revision, runtime):
+def audit(job, revision, runtime, player='player3'):
+    require(player in ('player3','player4'),'suite')
     app = job/'Probe.app'
     subprocess.run(['codesign','--verify','--deep','--strict',app],check=True)
     exe, = (app/'Contents/MacOS').iterdir()
@@ -52,7 +53,7 @@ def audit(job, revision, runtime):
             inputs[dest] = digest(data)
     results = {}
     paired = []
-    for kind in ['mono3','player3']:
+    for kind in ['mono3',player]:
         root = job/kind
         rows = [json.loads(x) for x in (root/'results.jsonl').read_bytes().splitlines()]
         procs = [json.loads(x) for x in (root/'processes.jsonl').read_bytes().splitlines()]
@@ -63,7 +64,7 @@ def audit(job, revision, runtime):
             args = p['argv']
             require(args[-3] == str(root/case) and Path(args[-2]).name == r['source']
                     and args[-1] == r['fault'] and p['code'] == r['exit'],i)
-            if kind == 'player3':
+            if kind == player:
                 require(args[0] == str(exe) and (root/f'{i}.unity.log').stat().st_size > 0,i)
             if r['exit'] == -9:
                 point = r['fault'][5:]
@@ -78,7 +79,7 @@ def audit(job, revision, runtime):
                              processes=digest((root/'processes.jsonl').read_bytes()))
         # Distinct targets have distinct signed header digests. Verify the
         # observed corrupt-slot identity independently before comparing effects.
-        old = (job/('vectors' if kind == 'player3' else 'mono-vectors')/'old').read_bytes()
+        old = (job/('vectors' if kind == player else 'mono-vectors')/'old').read_bytes()
         actual = digest(old[4:4+struct.unpack('<I',old[:4])[0]])
         require(rows[-1]['case'] == 'corrupt' and
                 rows[-1]['trace'].count('Corrupt '+actual+'\n') == 1,kind)

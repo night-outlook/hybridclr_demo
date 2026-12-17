@@ -43,3 +43,17 @@ python3 -B Tools/AssemblyShadow/run-r01-recovery-native-tests.py --il2cpp-root .
 ```
 
 Use the matched prior baseline and tool revisions together on rollback. Retain all failed samples. The historical materializer checks the five pinned untrusted development inputs offline only. No command here activates them.
+
+## Opt-in fixed scene
+
+The default demo stays unchanged. An isolated ON build must include the FixedEntry and Startup assemblies and only an empty startup scene, with all other hooks and early candidate touches excluded. Generate EmbeddedPolicy.cs into the FixedEntry assembly from a separately reviewed immutable profile using emit_policy.py PROFILE EXPECTED_SHA256 OUTPUT. Check the supplied pin independently of the input file. Compile with ASSEMBLY_SHADOW_M09_FIXED_PLAYER. Never enable this define with a compile-only profile. The emitter has no release approval function. A production admission must be available before embedding it. Where final build receipts would introduce a self-reference, keep them outside the compiled policy and obtain an independently authenticated post-build admission before deployment. No such release path is authorized here.
+
+The AfterAssembliesLoaded callback is for an isolated host whose reviewed startup constraints exclude other earlier callbacks. It opens the offline inbox AS09.download under persistentDataPath and reads embedded baseline resources from StreamingAssets/AS09/baseline. The transport owns timeout, download and atomic handoff. No networking runs inside the coordinator. A generated policy is intentionally absent from the checkout. The non-runnable compile test supplies synthetic zero pins. Keep H3 packages offline.
+
+Additional commands for a completed fixture job follow. The fourth retained job uses player4 as the last argument of verify.py to match its campaign output directory. The verification script checks the 103-run suite.
+
+```sh
+python3 -B Tools/AssemblyShadow/M09/check_policy.py "$JOB" "$UNITY" "$JOB/policy1"
+python3 -B Tools/AssemblyShadow/M09/storage_cases.py "$JOB" "$UNITY" "$JOB/storage"
+python3 -B Tools/AssemblyShadow/M09/offline_sets.py "$H3_PROJECT" "$UNITY" "$JOB/offline"
+```
