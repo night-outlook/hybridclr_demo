@@ -24,3 +24,15 @@ Reproduce the new development admission run from its recorded revisions under th
     python3 -B Tools/AssemblyShadow/M08/m07_admission.py <uuid> <Unity> setup P01 P02 P03 P04 P05
 
 Each phase uses a separate Editor process. P05 stages the original structural define before compilation and restores it in a fresh domain. A process interruption during that interval requires inspection of the job-local backup and recorded state before recovery. Never copy a ready marker out of an interrupted job.
+
+## H3 review input
+
+See [the bounded handoff](H3.md) and [five current readbacks](m07-final.json). The final run used the original demo fixture from 088eadd5d with package 04cb75c. Run setup P05 P01 P02 P03 P04 in that order. The isolated project exports tracked inputs and the fixed historical M00 image. Keep the first failure and restore settings before continuing if a run is interrupted.
+
+After generation use the offline scripts from 4bc7c4f5b on the retained directory. The first prints the common index. The second checks the P05 selection, linked resource receipt, hashes, assets, dependencies and nine mutations on copies. The committed record also includes the Editor XML result, signature failure, restore digests, analysis seals and storage pause.
+
+    python3 -B Tools/AssemblyShadow/M08/evidence.py <job-directory>
+    python3 -B Tools/AssemblyShadow/M08/check_catalog.py <job-directory>
+    PYTHONPATH=Tools/AssemblyShadow/M08 python3 -B -c 'from m07_admission import *; import sys; [verify(Path(sys.argv[1]), p) for p in ORDER]' <job-directory>
+
+For the exact Editor arguments inspect each job's phase.args against its recorded SHA-256. Preserve the recorded source revisions when comparing runs. The checks above do not authorize activation or signing.

@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**2026-12-16 · M08B 开发中**。[M08A 工作流](../History/M08A/README.md)已完成两次补丁分析及[兼容性、失败恢复和普通热更检查](../History/M08A/harbor-validation.json)。IR 在包 89618f1 确认 LINK-08 和 BASELINE-09 的源码修正。迁移回放、当前版本的交付验证与独立审查仍待完成。H3 未裁决，M09 和 X02 保持关闭。
+**2026-12-16 · [H3 待 Owner 人工裁决](../History/M08B/H3.md)**。PI 已完成 [M08A 工作流](../History/M08A/README.md)与 M08B 限定开发验证。[P01–P05](../History/M08B/m07-final.json) 均经独立 Editor 重开，780 项测试通过。原始 ON 应用严格签名失败，未激活补丁。沿用 H2 R1–R3。H3 未通过，M09、X02 和发行关闭。
 
 
 **[H2 round 2 · PassedWithExplicitDeferredRisk](../History/M07R/H2/2026-12-16-round-2/README.md)** · 2026-12-16. The owner accepted bounded R03, closed H2-01–04 and accepted R1–R3. X02 remains closed.
