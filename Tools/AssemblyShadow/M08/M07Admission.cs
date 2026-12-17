@@ -9,6 +9,32 @@ namespace AssemblyShadowDemo.Editor
     // Copy beside M07Build in an isolated export. Keep the original cumulative defines.
     public static class M07Admission
     {
+        public static void CheckPlanMutation()
+        {
+            string root = Path.GetFullPath("Library/M08PlanProbe");
+            var target = EditorUserBuildSettings.activeBuildTarget;
+            var arch = AssemblyShadowSettings.Instance.architecture;
+            var plan = ShadowGenerationPlan.ReadAndVerify(root, target, arch);
+            string unexpected = Path.Combine(root, "Snapshot", ShadowLinkedPlayerEvidence.DirectoryName);
+            if (Directory.Exists(unexpected)) throw new InvalidOperationException(unexpected);
+            Directory.CreateDirectory(unexpected);
+            try
+            {
+                ExpectUnexpected(plan.VerifyUnchanged);
+                ExpectUnexpected(() => ShadowGenerationPlan.ReadAndVerify(root, target, arch));
+            }
+            finally { Directory.Delete(unexpected); }
+            plan.VerifyUnchanged();
+            Debug.Log("Plan mutation rejected by instance and independent open");
+        }
+
+        static void ExpectUnexpected(Action verify)
+        {
+            try { verify(); }
+            catch (ShadowBuildException e) when (e.Code == "UnexpectedLinkedEvidence") { return; }
+            throw new InvalidOperationException("Accepted forbidden linked directory");
+        }
+
         public static void Analyze()
         {
             string patch = AssemblyShadowBuildCommands.Argument("-shadowPatchId", "");

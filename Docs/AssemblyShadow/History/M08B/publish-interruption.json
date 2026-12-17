@@ -1,0 +1,85 @@
+{
+  "job": "0465beaa-0df1-43fd-9dab-83b3468bbbc5",
+  "scope": "macOS arm64 unsigned development only",
+  "versions": {
+    "schemaVersion": 1,
+    "unityVersion": "2022.3.62f2",
+    "target": "StandaloneOSX",
+    "architecture": "arm64",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclrUnity": "d676fdbbe285d0172168605d6422ce1e195d3da6",
+    "il2cppPlus": "c029e431527cc4da89c6bb373397d465f9da738b",
+    "demo": "3f2bc3c950d5a3be7171a3733ffa4d3dd9c9d14b"
+  },
+  "logs": {
+    "P01-Analyze.log": {
+      "sha256": "c5d4559612648c074fe948c068e4f1f4b7bab4b64617119d4595e1ff5ac11948",
+      "editorSuccess": true,
+      "argsSha256": "67b0d7f4e417146d20e2f468ce9e584b5c044491040c88a7ba3060c7c0ff8387"
+    },
+    "P01-Prepare.log": {
+      "sha256": "abab53be8f589f37d791ff86c1c9c82eb050d72bf5b52cd2e2f0536507594ab3",
+      "editorSuccess": true,
+      "argsSha256": "4cf6527eb6ed6859351e83422a412dac63987d4ae820f75b08a7cf2f1abb8036"
+    },
+    "P01-Reopen.log": {
+      "sha256": "ed74edb56adbd4a6afc3fb2b7ec9c1687ee0fdbe51e3d803043ca12457d69da9",
+      "editorSuccess": false,
+      "argsSha256": "273a44e7eb28636f3d6828c2e3e390460cd2560a0b591d98def66b83e926ed44"
+    },
+    "install.log": {
+      "sha256": "0ed69c5dfd2426c980bebc89869767f43e5d489edf34ec60bcfd2d7b7383649d",
+      "editorSuccess": true,
+      "argsSha256": "6162cd22935245e91ece8f54cefe7c075f8248d64e16427911505a81b5a05514"
+    },
+    "on.log": {
+      "sha256": "18e88086c484700549ced4e3e3756dd455824b631dae7ddf6397cf41154ea34f",
+      "editorSuccess": true,
+      "argsSha256": "40eba070a6ba3e36d33304c7aa93b96b575b5bec9f4be941b734d8a1dc27ba1a"
+    },
+    "resources.log": {
+      "sha256": "8afbde012752ed68ddeb6d5aac86e68122328d78d8dccbcfd790101f8ea6b465",
+      "editorSuccess": true,
+      "argsSha256": "34d545d7b801c668527c0a0a55eb6bf08257bc50f088607b5dbc939e7618de22"
+    },
+    "restart.log": {
+      "sha256": "4a6844d2dce117134d8b06da9aa730abf043095ebc9abb1aef667f036d1210f2",
+      "editorSuccess": true
+    },
+    "setup.log": {
+      "sha256": "5e76b402edeb90cb67ec9d59775e41943aea17e6ad1c62c62f43d71617f8e727",
+      "editorSuccess": true,
+      "argsSha256": "c073706f8f002b03711e76c32c0206fc724ceac88991b341a9899ff993c356d4"
+    }
+  },
+  "baselines": {
+    "Baselines/StandaloneOSX/M07-Baseline-Admission/baseline-manifest.json": "fcc70a11b69279aff18cda8f6acfe42b02171d3965e0198abbcefe52b79556d3",
+    "Baselines/StandaloneOSX/M07-Baseline-Admission/policy.json": "b978ca53097ce6a1aca8fdc7c9112e74dc59750f042bedb15351e1344217f3cb",
+    "Baselines/StandaloneOSX/M07-Baseline-Admission/resource-abi.json": "fdea3c94871ab4e72b3e8e078f20522c2185b9f07540c60860628d03fe3daa67",
+    "Baselines/StandaloneOSX/M07-Baseline-Admission/resource-script-index.json": "d8f76d7b1ef308c2a1b3c5f3beec3f80b68cd9efff007722daae439c810bbc03",
+    "Baselines/StandaloneOSX/M07-Baseline-Admission/source-pins.json": "e349e2ba8077da774d3dbece0f24a6fafc7182611076433d23d4326dc71cad5e",
+    "Baselines/StandaloneOSX/M07-Baseline-Admission/workflow-facade.json": "785b6ec611e8da92829b4a3266e09e0ea1ef6d80ff3ab52e1e0ce57f57118131",
+    "Baselines/StandaloneOSX/M07-Baseline-Admission/workflow-identity.json": "000b77fdb17d077f5329a65e008f5d1b5c9b18549b87718de31179a069961bab"
+  },
+  "delivery": {},
+  "control": {
+    "job": "0465beaa-0df1-43fd-9dab-83b3468bbbc5",
+    "phase": "P01-Reopen",
+    "pid": 36790,
+    "precedingCandidate": "2ef105250edf04661e0f7dd5654aacc15a541f4c78934d8fbb62fe39515d69bd",
+    "argsSha256": "273a44e7eb28636f3d6828c2e3e390460cd2560a0b591d98def66b83e926ed44",
+    "signal": "SIGTERM",
+    "settled": true,
+    "ready": false,
+    "manifest": "921e9e5a5e77b8ad6770d9d06c56cb76ce387fc8d78bd46ed221cb2948292133",
+    "afterCandidate": "2ef105250edf04661e0f7dd5654aacc15a541f4c78934d8fbb62fe39515d69bd",
+    "afterRestart": "Contents match candidate and no ready marker exists. No in-place retry.",
+    "content": {
+      "deployment.json": "921e9e5a5e77b8ad6770d9d06c56cb76ce387fc8d78bd46ed221cb2948292133",
+      "DLLs/AssemblyA.Implementation.Internal.dll": "1210631f74c7f4d1c3a3402dca3cecb292610836f9bcc32f5c23607792095973",
+      "Metadata/UnityEngine.CoreModule.dll.bytes": "de9a6463ee50b68d5b796556b32fe8df9426802d21371003c4187893ec7b601b",
+      "Metadata/mscorlib.dll.bytes": "92494d056fcff671db7ded39ed9a0be1b2922cdf2ca6d7b237964b9613b0022a",
+      "Metadata/System.Core.dll.bytes": "f21bb3c4fed630a2d3cd73597ea9665a8055b7c582dbb3b1d03c55b5f2f319ef"
+    }
+  }
+}

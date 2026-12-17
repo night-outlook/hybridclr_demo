@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import hashlib
+import shutil
 import subprocess
 from uuid import UUID, uuid4
 
@@ -77,6 +78,12 @@ def verify(job, patch):
     require(doc['supplementalBytes'] == sum((payload/'Metadata'/(name+'.bytes')).stat().st_size
                                             for name in metadata), 'supplemental bytes')
     baseline = root.parents[1]/'Baselines/StandaloneOSX'/doc['baselineBuildId']
+    recorded = json.loads((baseline/'baseline-manifest.json').read_bytes())
+    reserved = sum(e['dllSize'] for e in recorded['metadataCapacityReport2']['inputs'])
+    closure = sum(e['size'] for e in doc['files'] if e['path'].startswith('DLLs/'))
+    require(doc['ordinaryBytes'] == reserved and doc['closureBytes'] == closure and
+            reserved + closure + doc['supplementalBytes'] == doc['combinedBytes'] <= doc['combinedLimit'] == 536870912,
+            'combined envelope')
     for name in metadata:
         source = baseline/'PlayerInputs/LinkedPlayer/Assemblies'/name.lower()
         require(sha(source) == sha(payload/'Metadata'/(name+'.bytes')), 'linked metadata')
@@ -114,6 +121,11 @@ def execute(job, unity, patch, *extra):
     for phase in ('Prepare', 'Reopen'):
         run(job, unity, patch+'-'+phase, COMMAND+'ShadowDelivery.'+phase, *args)
     verify(job, patch)
+    if patch == 'P01':
+        project = job/'project'
+        source = project/'HybridCLRData/AssemblyShadow/Patches/StandaloneOSX/P01/Demand/Plan'
+        shutil.copytree(source, project/'Library/M08PlanProbe', symlinks=True)
+        run(job, unity, 'plan-mutation', EDITOR+'M07Admission.CheckPlanMutation')
 
 
 def structural(job, unity):
