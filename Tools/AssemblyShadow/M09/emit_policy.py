@@ -39,7 +39,12 @@ def generate(profile,expected,destination):
     raw = profile.read_bytes()
     require(hashlib.sha256(raw).hexdigest() == expected)
     d = json.loads(raw)
-    require(set(d) == set('build engine contract candidates stable ordinary metadata resources floor keyId modulus admissions baseline'.split()))
+    require(set(d) == set('purpose build engine contract candidates stable ordinary metadata resources floor keyId modulus admissions baseline'.split()))
+    require(d['purpose'] in ('CompileOnly','IsolatedDevelopment'))
+    fixture = d['purpose'] == 'CompileOnly'
+    if not fixture:
+        require(d['build'] != 'CompileOnly' and d['keyId'] != 'compile')
+        require('0'*64 not in [d['contract'],*d['baseline'].values(),*d['admissions'].values()])
     require(len(d['ordinary']) == 1 and not set(d['stable']).intersection(d['candidates']))
     require(len(d['baseline']) == 8 and 'catalog' in d['baseline'] and 'versioned-prefab.bundle' in d['baseline'])
     require(set(d['resources']) == set(d['baseline']) | {'deployment'})
@@ -48,6 +53,8 @@ def generate(profile,expected,destination):
     require(len(public) == 256 and public[0] >= 128 and public[-1] % 2 == 1)
     fields = [k.capitalize()+' = '+array(d[k]) for k in ('candidates','stable','ordinary','metadata','resources')]
     with destination.open('x') as f:
+        if fixture:
+            f.write('#if UNITY_5_3_OR_NEWER\n#error AS09 compile-only policy is forbidden in Unity\n#endif\n')
         f.write('''using System;
 using System.Collections.Generic;
 using AssemblyShadow.Startup;
@@ -55,6 +62,7 @@ namespace AssemblyShadowDemo.FixedEntry
 {
     internal static class EmbeddedPolicy
     {
+        internal static bool IsDevelopment => '''+str(not fixture).lower()+''';
         internal const string Engine = '''+name(d['engine'])+''';
         internal static Dictionary<string,string> Bundles() => '''+table(d['baseline'])+''';
         internal static Anchor Create() => new Anchor {

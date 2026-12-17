@@ -1,0 +1,95 @@
+{
+  "taskId": "761bdcdb-7dcb-465c-a5b0-c9d1339d881b",
+  "role": "INDEPENDENT_REVIEW",
+  "status": "COMPLETED",
+  "sessionIdentifier": "6f6bce74-0029-419f-ae32-25f8be5b27ea",
+  "completedAt": "2026-12-17T14:19:52.842496+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "cec5ec9e78f5c1d6d304ce2bb8db52ea40957f21",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "storageV2Acknowledged": true,
+  "priorReceipt": "RESULTS/8158c13c-244e-4132-9edf-16848693a28e.json",
+  "verdict": "Changes requested in the synthetic coordinator. Keep H4 held and Native entry disabled for actual activation pending a trusted baseline/closure contract and authorized evidence.",
+  "passed": [
+    "Verifier bounds header/rows/payload, authenticates exact header bytes, checks each payload hash and EOF before use. Repository rereads signed slots and uses fsync/rename ordering. Coordinator requires strict native facts on the nominal publication path, does not abort after a Consistent registration attempt, and marks healthy only after readiness. These are source observations, not measured behavior or guarantees."
+  ],
+  "findings": [
+    {
+      "id": "IR-M09-IMPL-01",
+      "severity": "High",
+      "scope": "Native integration blocker",
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Delivery.cs:11\u201317,69\u2013117",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Native.cs:9\u201324,36\u201352",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadow.cpp:1083\u20131115"
+      ],
+      "assessment": "AS09.1 signs target label, patch, sequence, expiry and role rows, but not baseline build/native/runtime/capability identity or independent admitted closure/order. The signed DLL list may be any nonempty candidate subset/order by this verifier, not a join to M08 admission. Native diagnostics compares the build ID just supplied to Configure, which the VM stores from its argument; it verifies consistency, not the identity of the running Player. A mutable public Anchor and host callbacks are not an immutable trust boundary.",
+      "action": "Gate real Native use on an immutable fixed-AOT anchor and a versioned signed release descriptor bound to independently read Player and verified joint admission identities, complete closure/order and actual selected byte identities. Separate engineering test keys and never promote a Development receipt into authorization."
+    },
+    {
+      "id": "IR-M09-IMPL-02",
+      "severity": "High",
+      "scope": "Concrete recovery defect in the synthetic slice",
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Repository.cs:37\u201350,148\u2013166",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Startup.cs:125\u2013139,152\u2013163",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/campaign.py:74,101\u2013109"
+      ],
+      "assessment": "Start(null) persists attempt=baseline. Failed leaves that token unchanged, and the next constructor explicitly rejects it. Any crash after Starting on an empty/revoked baseline path, or ordinary baseline health/entry failure, therefore makes the store permanently refuse startup even if the next host is healthy; the crash loop only covers attempts with a patch selected.",
+      "action": "Model interrupted/failed embedded-baseline attempts explicitly. Define a bounded recovery or durable operator-required stop policy that can be diagnosed rather than treating a state emitted by the writer as malformed; test baseline crash and failed baseline startup on restart."
+    },
+    {
+      "id": "IR-M09-IMPL-03",
+      "severity": "High",
+      "scope": "Native recovery policy blocker",
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Startup.cs:80\u2013108,130\u2013145,157\u2013165",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadow.cpp:1182\u20131210,1633\u20131668",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadowRecovery.h:190\u2013219"
+      ],
+      "assessment": "The no-metadata path allows a successful native reservation and one or more Stages, then falls back to baseline in the same process after a narrow Abort check. Aborted retains private metadata and requires startup validation; Check(7) is only a state/disposition check and no independent no-effect/startup validation follows. Callback stop is best-effort and Run returns an ignorable bool. Probe has no real effects or native metadata.",
+      "action": "For this first native profile use restart after any transaction side effects or failure; record the recovery facts and never enter baseline on that process. Require a fixed-host terminal contract and only permit an in-process abort fallback in a separately measured proof covering retained ownership/effects; do not infer it from Aborted."
+    },
+    {
+      "id": "IR-M09-IMPL-04",
+      "severity": "Medium",
+      "scope": "Incomplete native load and budget binding",
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Delivery.cs:87\u2013107",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Startup.cs:30\u201337,96\u2013112,142\u2013150",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Native.cs:24\u201331",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/Probe.cs:71\u201379"
+      ],
+      "assessment": "Ordinary and catalog roles currently enforce names and signed bytes, not the H3 fixed ordinary identity or a verified catalog/read contract. The coordinator does not account for or load fixed ordinary bytes in the native sequence. Consistent metadata can be passed to the separate runtime loader under a per-row 64 MiB parser cap; the native closure reservation covers DLLs only and is not proof of ordinary/supplemental limits. Probe checks ASCII payload labels, not actual loader inputs.",
+      "action": "Define the fixed load/registration phase with exact verified ordinary and linked Consistent identities and per-role/combined admission, fail closed on mismatched or duplicate actual load, and keep tests explicit that real native loads are deferred."
+    },
+    {
+      "id": "IR-M09-IMPL-05",
+      "severity": "Medium",
+      "scope": "Local journal trust limitation",
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Repository.cs:31\u201355,61\u201382,108\u2013135",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/campaign.py:101\u2013105"
+      ],
+      "assessment": "State checksum and serial in the same caller-supplied directory provide consistency and sequence checking only under a private trusted root, not authenticity or anti-rollback across restored/lost local state. The code normalizes path text but does not establish the private non-linked root; open/flock and subsequent path-based operations are separate. Post-operation checkpoints and SIGKILL do not test power-loss durability or the window between rename and directory fsync.",
+      "action": "Freeze and verify the private root/file custody for this scope, and explicitly deny a tamper-resistant revocation claim absent a protected epoch/floor. Add malformed/missing state and commit-boundary cases; keep process-interruption and power-loss evidence separate."
+    }
+  ],
+  "evidenceBoundary": {
+    "sources": [
+      "hybridclr_demo:Tools/AssemblyShadow/M09/player.py:17\u201344",
+      "hybridclr_demo:Tools/AssemblyShadow/M09/BuildProbe.cs:10\u201319",
+      "hybridclr_demo:Tools/AssemblyShadow/M09/Probe.cs:9\u201349,85\u2013109",
+      "hybridclr_demo:Tools/AssemblyShadow/M09/campaign.py:21\u201364,74\u2013109"
+    ],
+    "assessment": "The harness builds stock IL2CPP with an empty scene and injected Probe implementing ITransaction; only Probe instantiates coordinator in the fixture. This exercises platform cryptography/storage and synthetic logic if run, not the Native adapter, HybridCLR activation, actual final-signing repair, or measured H4 evidence. No tools executed. Preserve the H3 original strict signature failure."
+  },
+  "notRun": [
+    "No builds, Unity, signatures, tests, process launch, pool access, source edits, delegation, cleanup or push."
+  ],
+  "executionAuthorized": false,
+  "gateCredit": false
+}

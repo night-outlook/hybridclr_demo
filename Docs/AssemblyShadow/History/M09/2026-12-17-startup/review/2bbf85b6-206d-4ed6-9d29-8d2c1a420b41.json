@@ -1,0 +1,43 @@
+{
+  "taskId": "2bbf85b6-206d-4ed6-9d29-8d2c1a420b41",
+  "role": "LOCAL_VALIDATION",
+  "sessionIdentifier": "d4efdc2f-8dd4-4b66-bb4b-41fd3f46758e",
+  "status": "COMPLETED",
+  "completedAt": "2026-12-17T14:21:04.646956+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "cec5ec9e78f5c1d6d304ce2bb8db52ea40957f21",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "storageV2Acknowledged": true,
+  "disposition": "Mono stub campaign reconciled; original stock IL2CPP stub campaign failed on row 69. Supervisor fix source-reviewed only, and real M09 integration remains unproven. Keep H4 held.",
+  "job": "1ad92c0c-b881-460b-bf19-8a48172fe642",
+  "retainedAttribution": {
+    "probeSourceEquivalent": "436a146e2ba82839f3a7b6b99636576c8a7943ad",
+    "reviewHead": "cec5ec9e78f5c1d6d304ce2bb8db52ea40957f21",
+    "limit": "Staged source byte match, not a complete build input pin or linked HybridCLR native build; Mono compiler command/binary not retained."
+  },
+  "digests": {
+    "mono1/results.jsonl": "4a7d960ff5284b55956d225b2d6c98425f3e3a835d0d03c3f859782e7ab3c777",
+    "player1/results.jsonl": "36c7ef9f2752391284cba7084fcc9eb5b8ece309ad2a43b1cbb54795f883f3b3",
+    "player1/69.unity.log": "fdbba47c66c4abcf74c7c4ee9a7fefe0e288b2910f24e05274db8c22868e5cfa",
+    "build.log": "00522a3db7358b732c4fc49aea071f5f961c6251860e96153c1d45dfc091d792",
+    "command.json": "b804fc490cd82189ed0220acb097b20333ca0f39bddf7e4496b138118c974f5c",
+    "strict.log": "b42a23b1a55d296613077435a886be7fb7e039ff7c6e2ef51b9cc6b53f8e4d09",
+    "Probe.app/Contents/MacOS/project": "394e2e82066a9d47c542c2772d802a80531915ee523bc4e9fc9db7810a9a8315",
+    "Probe.app/Contents/Frameworks/GameAssembly.dylib": "1f5565bbbb85e5886f1449b45c30c5d60f7c0d6a5d76e9c80d73b178c1d6a365"
+  },
+  "findings": [
+    "Mono1 93 rows across 40 case roots (73 exit 0, 12 expected STOP/3, eight -9); joined append-only trace slices to each case log and checked eight kill/restart selections (new only after Ready/Healthy, old at other checkpoints), corrupt slot to baseline, pre-Begin refusals and paired abort/STOP recovery. This is host-stub and process-stop evidence, not power loss. Numeric outcomes come from JSONL; no independent Mono PIDs/launcher argv/compiled byte seal retained.",
+    "Player1 69 rows across 32 case roots, 69 distinct Unity telemetry PIDs (57420 first, 57524 row 69). First 68 rows match Mono exactly (56 OK, 12 expected STOP). Row 69 kill-Verified logs Verified, RestartRequired NotSupportedException and STOP/3 rather than -9; retained incoming exactly equals new vector, no successor row/log 70. Predecessor Probe.cs:51–55 called Process.GetCurrentProcess().Kill(); evidence is consistent with unsupported old IL2CPP self-kill, not an observed crash or a proven exception stack. The verified marker happened before promotion of new incoming. No IL2CPP recovery for that row, no later crash matrix or corruption row. Do not splice the Mono tail into Player results.",
+    "Build attribution: staged Startup core, Probe.cs, BuildProbe and test key match original source/vector; Probe matches 436a146e, not cec5ec9e. BuildProbe.cs:10–19 and build.log:1,38457–38503,38708 support clean stock arm64 Debug IL2CPP Development empty-scene test app; retained strict.log reports valid on disk for that app only, no independent signature rerun or M07 signing fix. player.py:17–44 copies live Runtime/Startup and fixture bytes without archive/pin or full build input seal. Probe.cs:10–49,64–109 implements both ITransaction and IFixedHost and accepts -as09 only in the isolated probe. Its native state, staged DLL and business effects are simulated; fixtures.py:19–29 supplies ASCII placeholders, not real linked Shadow images, ordinary load or bundles. FixedStartup.Create/Native.cs:9–52 has no exercised production caller at this pin.",
+    "cec5ec9e source-only fix: Probe.cs:51–59 writes checkpoint and pauses; campaign.py:21–59 requires fresh marker, bounded observation, kills and waits its owned Popen child and requires -9 on the expected branch. No execution credit for revised supervisor. It does not assert group/descendant settlement or persist per-launch child PID/argv/timestamps/nonce in results; timeout/no checkpoint raises before the usual row. For follow-up preserve exact staged source/build/app/vector hashes, exact argv+PID+run ID and marker/hash/time, raw signal/wait and pre/post slot rosters, retain failed launch even if no checkpoint, and prove successor is a new process. Rebuild the probe variant; never run new supervisor against the old self-kill app as equivalent.",
+    "Concrete untested recovery hole: Repository.cs:45–49 rejects interrupted attempt=baseline; :148–159 persists baseline on Start and does not clear it in Failed. A baseline crash or host failure after Starting can therefore leave a state that refuses every subsequent startup. Existing abrupt stops run old then new patch, not the baseline branch. Add baseline Starting/BusinessStarted/health-write restart cases and supply an explicit handling policy; also test loss/corruption of state and fallback failure paths. Current checkpoint evidence is after observable trace events, not inside rename/fsync or physical power interruption.",
+    "Real integration gaps: Delivery.cs:12–17,79–107,116–129 uses a signed target token and member names but no separate verified exact build/runtime/capability/fixed ordinary identity or linked admitted closure/order contract; Startup.cs:96–112 reserves ordered closure sizes (native API correctly expects closure only) but no actual ordinary-image load/binding before that reservation is implemented in a fixed host. Native.cs checks selected recovery/diagnostic identities, but calls and phase outcomes remain unmeasured. Demonstrate signed M08B-to-M09 mapping, immutable embedded trust, fixed-image ordinary binding and real Consistent registration, exact metadata page fit, native return/state/recovery, one earliest startup trace before all business/SDK/engine touches, actual bundle/entry/health witness and fresh-process full LKG. Test real post-commit poison and caller termination; blocked + host.Stop is not proof all threads are stopped (Startup.cs:141–165). Keep H3 R1–R6 and H4 requirements (HUMAN_REVIEW_GATES.md:120–138) unchanged."
+  ],
+  "notRun": [
+    "No builds/tests/Unity/Mono/Player, signing, replay, cleanup, source edits, activation, live newer job reads or gate decision."
+  ],
+  "gateCredit": false
+}

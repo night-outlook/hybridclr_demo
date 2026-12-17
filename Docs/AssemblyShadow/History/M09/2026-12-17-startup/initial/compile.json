@@ -1,0 +1,93 @@
+[
+  {
+    "args": [
+      "/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/MonoBleedingEdge/bin/mcs",
+      "-target:library",
+      "-unsafe",
+      "-define:UNITY_STANDALONE_OSX,ENABLE_IL2CPP,UNITY_2022_3_OR_NEWER",
+      "-r:/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/MonoBleedingEdge/lib/mono/4.5/Facades/netstandard.dll",
+      "-r:/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.CoreModule.dll",
+      "-r:/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.AssetBundleModule.dll",
+      "-r:/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.JSONSerializeModule.dll",
+      "-out:/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/c75911df-642f-4e97-9c88-f11cf7c1d4aa/compile1/HybridCLR.Runtime.dll",
+      "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Runtime/AssemblyShadow/AssemblyShadowCapabilityReader.cs",
+      "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Runtime/AssemblyShadow/AssemblyShadowDiagnostics.cs",
+      "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Runtime/AssemblyShadow/AssemblyShadowErrorCode.cs",
+      "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Runtime/AssemblyShadow/AssemblyShadowException.cs",
+      "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Runtime/AssemblyShadow/AssemblyShadowExecutionDiagnostics.cs",
+      "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Runtime/AssemblyShadow/AssemblyShadowMetadataCapacity.cs",
+      "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Runtime/AssemblyShadow/AssemblyShadowRecoveryInfo.cs",
+      "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Runtime/AssemblyShadow/AssemblyShadowRuntime.cs",
+      "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Runtime/AssemblyShadow/AssemblyShadowState.cs",
+      "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Runtime/AssemblyShadow/AssemblyShadowTypeResolutionInfo.cs",
+      "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Runtime/HomologousImageMode.cs",
+      "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Runtime/LoadImageErrorCode.cs",
+      "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Runtime/ReversePInvokeWrapperGenerationAttribute.cs",
+      "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Runtime/RuntimeApi.cs",
+      "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity/Runtime/RuntimeOptionId.cs"
+    ],
+    "sha256": "00cf03378c706851ba6439155d00c13f0dc57b6ebba010b5c68b449b1fd8b1e9",
+    "sources": {
+      "AssemblyShadow/AssemblyShadowCapabilityReader.cs": "e1898cdbe2423972779f32a9cfa1eb21e7946658c2f999d2473dd896cbc26cea",
+      "AssemblyShadow/AssemblyShadowDiagnostics.cs": "cc37f2f4fa5b48137141725cfbadd3fe800aaf4489de14705b30f09e8678393f",
+      "AssemblyShadow/AssemblyShadowErrorCode.cs": "8b82b1467f61e0933cb25dd4ad3ae995d9553ee9f1c66bdb49dfc45579b310ac",
+      "AssemblyShadow/AssemblyShadowException.cs": "00af34991c6f072a14e17de31bbd204c2e36b7f29eb72306cf8f6e557ef1f530",
+      "AssemblyShadow/AssemblyShadowExecutionDiagnostics.cs": "dea6e1cd3886ee89cb30c1d30ed08b5eacbcb3a4caa18fcc14fd9a24315888a2",
+      "AssemblyShadow/AssemblyShadowMetadataCapacity.cs": "a167f761b94dfc2a08b80246cdda87190bbd045e375fb88f76c18f1092dee3b3",
+      "AssemblyShadow/AssemblyShadowRecoveryInfo.cs": "2f265d447fde9e65d5e2896fc4ab6f1a5b2231c8c6940dc4567fac33ba91d132",
+      "AssemblyShadow/AssemblyShadowRuntime.cs": "b4346e73636bdb7b8b054d5168579c08891109f76f9e0221d7f3dd61e55b284d",
+      "AssemblyShadow/AssemblyShadowState.cs": "1880789f70eab10636a96fb6389a6086f8b409e6d421ae92b40ad69235694c08",
+      "AssemblyShadow/AssemblyShadowTypeResolutionInfo.cs": "5a68b5a4e70991901f5836128d5899d6e9502e138b993907bfea9bf138217f78",
+      "HomologousImageMode.cs": "e5d509fd65e9060a0b3d9c7a79e658e9edbd43fa69cf151cc3eeb900f1712f4f",
+      "LoadImageErrorCode.cs": "271ce9e6f1d529739f15cfa6d3884a02cedec71f1dfeaf1f78a2e04e22c7b1dd",
+      "ReversePInvokeWrapperGenerationAttribute.cs": "7add859f1dae092bb5948514e7802de32b0653eb846a6a527c6c7e07e6d7154e",
+      "RuntimeApi.cs": "71dba96eae32651c2f72fa20736d5cee228bd19c686a75dc5ec4559eac239cc9",
+      "RuntimeOptionId.cs": "55b75f2d4e7058d5f78e7479c02fe2ac085432842fe3393c5e2bc3df6a0046f6"
+    }
+  },
+  {
+    "args": [
+      "/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/MonoBleedingEdge/bin/mcs",
+      "-target:library",
+      "-unsafe",
+      "-define:UNITY_STANDALONE_OSX,ENABLE_IL2CPP,UNITY_2022_3_OR_NEWER",
+      "-r:/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/MonoBleedingEdge/lib/mono/4.5/Facades/netstandard.dll",
+      "-r:/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.CoreModule.dll",
+      "-r:/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.AssetBundleModule.dll",
+      "-r:/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.JSONSerializeModule.dll",
+      "-r:/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/c75911df-642f-4e97-9c88-f11cf7c1d4aa/compile1/HybridCLR.Runtime.dll",
+      "-out:/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/c75911df-642f-4e97-9c88-f11cf7c1d4aa/compile1/AssemblyShadowDemo.Startup.dll",
+      "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo/Assets/AssemblyShadowDemo/Startup/Delivery.cs",
+      "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo/Assets/AssemblyShadowDemo/Startup/Native.cs",
+      "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo/Assets/AssemblyShadowDemo/Startup/Repository.cs",
+      "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo/Assets/AssemblyShadowDemo/Startup/Startup.cs"
+    ],
+    "sha256": "754b4d48d9d9f5acdfb379922bbd1c9d9671a6b9deade07e9d6b928ea81196ee",
+    "sources": {
+      "Delivery.cs": "c3d7800b7eb1d74049486a86e42b5620a9f902b9f2c04a8c037e65f5cb27c89d",
+      "Native.cs": "edc9f697a51fb979b268a53b564999c28453aa47a35dc762c5d71b933b2fa9c5",
+      "Repository.cs": "bda52cf9c2a2d0ec827e7a18f081d11b9c1cf373ecdb3eaf34b4d1287d6ec4bf",
+      "Startup.cs": "fe7597d0665d32419927f0b4e3f2dbbdeba3a70ed0f47cae3ecdb6d1bcc63551"
+    }
+  },
+  {
+    "args": [
+      "/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/MonoBleedingEdge/bin/mcs",
+      "-target:library",
+      "-unsafe",
+      "-define:UNITY_STANDALONE_OSX,ENABLE_IL2CPP,UNITY_2022_3_OR_NEWER",
+      "-r:/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/MonoBleedingEdge/lib/mono/4.5/Facades/netstandard.dll",
+      "-r:/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.CoreModule.dll",
+      "-r:/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.AssetBundleModule.dll",
+      "-r:/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/Managed/UnityEngine/UnityEngine.JSONSerializeModule.dll",
+      "-r:/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/c75911df-642f-4e97-9c88-f11cf7c1d4aa/compile1/HybridCLR.Runtime.dll",
+      "-r:/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/c75911df-642f-4e97-9c88-f11cf7c1d4aa/compile1/AssemblyShadowDemo.Startup.dll",
+      "-out:/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/c75911df-642f-4e97-9c88-f11cf7c1d4aa/compile1/AssemblyShadowDemo.FixedEntry.dll",
+      "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo/Assets/AssemblyShadowDemo/FixedEntry/DemoEntry.cs"
+    ],
+    "sha256": "1ce2c8670794947e4b282121d5c8e2f828eeaa2f573ea841771a41c2a33ad50a",
+    "sources": {
+      "DemoEntry.cs": "ad97d78db4aca1cf82009b3fa94589ae891481e6669e3a35a2294be15f1c30ec"
+    }
+  }
+]

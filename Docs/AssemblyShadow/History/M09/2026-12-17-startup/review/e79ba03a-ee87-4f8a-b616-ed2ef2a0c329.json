@@ -1,0 +1,41 @@
+{
+  "taskId": "e79ba03a-ee87-4f8a-b616-ed2ef2a0c329",
+  "role": "LOCAL_VALIDATION",
+  "sessionIdentifier": "d4efdc2f-8dd4-4b66-bb4b-41fd3f46758e",
+  "status": "COMPLETED",
+  "completedAt": "2026-12-17T14:36:30.942280+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "51bc2fbce4f65a57f1a603ee81b1f20f3cb3983f",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "observedInputSHA": {
+    "hybridclr_demo": "de89387dc04aa3e5ee85d80cf73d3f6bdafeafa5",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d"
+  },
+  "storageV2Acknowledged": true,
+  "disposition": "Final stock fixture delta, offline and storage records reconciled. No actual activation, native inference or H4 credit.",
+  "job": "da31e126-1abc-4b7a-8e0b-f3b418915719",
+  "digests": {
+    "check.json": "5adb8bb8f4fca57b5174c0a29dacfa5d6a4a14c9f12475fddaf149b46bd58202",
+    "player4/results.jsonl": "67d1b4670947a4baaa6ec150ab304ce6bc733fd40f22f5d811cedc3fb458935d",
+    "player4/processes.jsonl": "129ff8551863a4af713c6324c26ce9de7c2a9d05cfb2e7350863bb27408f5dd9",
+    "mono3/results.jsonl": "b6160f25a21163930834b8c4cf1487ecaa830473f519f956317f7dbb85cf419a",
+    "mono3/processes.jsonl": "95720ae19a74bc915bd87fc07dd15198352f1081022acab2293d56e11ad70050",
+    "strict.log": "abc0096e7f12cd3cbd5d62e5638352e60a71ca894d0a6022f44a0e816dd00543",
+    "offline/roundtrip.json": "aa46bf430d6a730851d12551b0014bc4e5c55e5e82f3c658f317382640150ff5",
+    "storage/audit.jsonl": "010e5e3d3564e537121b1fa3dcd4d07a15ceb8f732c6503d708d947b7c939e6d"
+  },
+  "findings": [
+    "Each paired suite has 103 distinct owned-process ledger PIDs, 46 roots, 76 exit 0, 18 STOP/3, nine -9. All argv/result and per-case concatenated traces joined, 103 nonempty Unity logs, 94 with matching processId telemetry (nine killed rows bound by process ledger and exact markers). All nine kills have distinct-PID successor with matching case and successful designated boot. Player baseline health failure PID 62649→62650 and baseline Starting kill 62651→62659 are separate controls. Player reorder/mixed PIDs 62149/62150 reject twice before Begin/Abort/Complete and choose baseline, so exit 0 is expected fallback. Corresponding Mono/Player traces exactly equal after normalizing only the one Corrupt digest independently derived from each old signed header (campaign.py:21–74 and verify.py:53–87).",
+    "Rehashed check.json four app files and all 24 staged files; staged executable source bytes equal de89387d/5ee5c3b, and the demo sources used by this stock job are unchanged at review 51bc2fbc. The signed fixture target 84350d4d… recomputes from exact on-disk GameAssembly/global-metadata plus fixed test identity. Retained strict.log:5–6 reports valid app seal for Probe.app; no signature rerun or assertion of loaded native code identity. Review HEAD adds opt-in FixedScene and offline/tooling; these are not built into this Probe.app. Probe.cs:10–49,87–111 uses ITransaction/IFixedHost stubs, not FixedStartup.Run.",
+    "Offline P01–P05: retained 14/16/18/14/14 image-map hashes, ordering, admitted row digests, manifest digests and 2,513,408/2,564,608/2,613,760/2,513,408/2,513,408 DLL-side totals all recalculate against complete-inputs.json. Each retained tamper stderr is Invalid AS09 envelope and receipt reports exit 1 for same-length additive-scene corruption. offline_sets.py:31–67 uses ephemeral signing and offline-only target; OfflineSet.cs:8–27 only verifies and hashes, no load. Temp signed blobs and raw refusal commands are not retained for independent replay; did not rehash upstream H3 payloads. policy1 retained compiler errors name missing EmbeddedPolicy and generated policy/dll are compile-only, not signed production input or a launched fixed scene (check_policy.py:19–38).",
+    "Storage fixture: 17 distinct PID rows across seven roots, 13 OK and four expected STOP; log joins confirm busy-lock refusal/release recovery, symlink-root refusal, truncated journal STOP, missing selected slot→baseline, ignored orphan incoming, rename failure→old on next boot, and four stale/invalid sources preserving new after two refusals. Checked retained empty symlink destination and absent orphan incoming; did not recreate historical contention or infer physical power-loss/filesystem-generic durability (storage_cases.py:20–77).",
+    "Final delta is stock IL2CPP/Mono fixture-only. No observed actual native registration, reserve/stage/commit, business/resource activation, fixed embedding startup, or full native recovery. No gate action; original H3 seal failure remains separate."
+  ],
+  "notRun": [
+    "No tools launching Unity, Mono, signatures or tests; no execution, cleanup, checkout edits, activation or gate decision."
+  ],
+  "gateCredit": false
+}

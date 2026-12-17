@@ -1,0 +1,68 @@
+{
+  "taskId": "8158c13c-244e-4132-9edf-16848693a28e",
+  "role": "INDEPENDENT_REVIEW",
+  "status": "COMPLETED",
+  "sessionIdentifier": "6f6bce74-0029-419f-ae32-25f8be5b27ea",
+  "completedAt": "2026-12-17T14:13:38.048677+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "721f2da52ae5f1b6f7672215f8062749750fdb68",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "storageV2Acknowledged": true,
+  "verdict": "Recommend a fixed AOT, local signed-input coordinator and conservative restart policy as the first M09 design. Do not consume existing unsigned ready receipts at runtime or rely on the original ON app. Design review only; hold execution until separately authorized.",
+  "findings": [
+    {
+      "id": "IR-M09-TRUST",
+      "sources": [
+        "hybridclr_unity:Editor/AssemblyShadow/Build/ShadowDelivery.cs:29\u201349,103\u2013143,248\u2013281,310\u2013329",
+        "hybridclr_demo:Docs/AssemblyShadow/Plan/stages/M09-bootstrap-and-recovery.md:16\u201326",
+        "hybridclr_demo:Docs/AssemblyShadow/History/M08B/H3/2026-12-17-round-2/H3-Decision.json:11,71\u201384"
+      ],
+      "recommendation": "Treat M08 Development readiness as a packaging precondition only. Define a versioned, purpose-separated signed envelope over an unambiguous bounded encoding: baseline/build/runtime/inventory and permitted tool/profile identities, cumulative exact closure/order, fixed ordinary identity, Consistent providers, full effective resource/catalog mapping and every chosen payload length/hash. Pin verifier key/trust policy in fixed AOT; test keys separate from deployment and no private key in Player. Reverify the installed Player anchor and actual loaded/copy bytes, without embedding a self-hash in its own digest domain. Deny legacy, analysis-only, unsigned or mismatched inputs. Limit first slice to local read-only verification/selection and injected adapters, one matching platform/Verified Replace cohort; no HTTP, arbitrary profile expansion or activation. Before any deferred runtime execution, require a fresh authorized executable and separately authorized launch."
+    },
+    {
+      "id": "IR-M09-TRANSACTION",
+      "sources": [
+        "hybridclr_unity:Runtime/AssemblyShadow/AssemblyShadowRuntime.cs:11\u201374,172\u2013200",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadow.cpp:1143\u20131178,1182\u20131211,1484\u20131513,1561\u20131628",
+        "hybridclr:hybridclr/metadata/Assembly.cpp:241\u2013282"
+      ],
+      "recommendation": "One fixed AOT startup owner, no user scenes, DI/SDK startup, business reflection or resource registration before the decision. Capability check and full immutable selection precede mutation; Configure candidates before candidate touches. For authorized future tests, explicitly account for the fixed ordinary load and exact Consistent registration as separate process effects before staging (success checked, duplicate not blindly accepted), then Begin, reserve exact ordered closure lengths, Stage owned buffers with no PDB for this profile, Validate, one Commit. Do not treat editor budget as final native fit. Publication precedes module initializers; only after Commit Success plus strict published ActiveShadow can the coordinator proceed with the matching resource/catalog, optional explicitly supported warmup, entry and bounded health check. No handover to non-coordinator callers or second transaction."
+    },
+    {
+      "id": "IR-M09-RECOVERY",
+      "sources": [
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadowRecovery.h:158\u2013219",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadow.cpp:1312\u20131354,1633\u20131668",
+        "hybridclr_unity:Runtime/AssemblyShadow/AssemblyShadowRecoveryInfo.cs:81\u2013139",
+        "hybridclr_demo:Docs/AssemblyShadow/Plan/stages/M09-bootstrap-and-recovery.md:28\u201346"
+      ],
+      "recommendation": "Track native result, strict recovery schema, publication and coordinator effects separately. For a pure verification/selection failure before any mutation, no Abort; independently verify the complete baseline/LKG and freeze selection in the sole coordinator. No native FrozenBaseline exists at this pin; do not equate Disabled or CandidatesRegistered with a native lockout. Only an explicit prepublication abortable disposition permits an Abort attempt; same-process baseline additionally needs Abort Success, a fresh unpublished Aborted/BaselineEligibleAfterAbort report and proven clean startup/effects. Recommend no same-process fallback in the initial profile once any ordinary/supplemental load or transaction side effect occurred; quarantine attempt and restart. Unknown/malformed/contradictory status, failed Abort, Committing, Failed, FailedAfterCommit, or postcommit resource/entry/health failures are terminal for coordinator business startup even if native still reports Committed. Close application entry/future resource scheduling first; do not claim general thread cessation, native poison for managed-only failures or unload/rollback."
+    },
+    {
+      "id": "IR-M09-JOURNAL",
+      "sources": [
+        "hybridclr_demo:Docs/AssemblyShadow/Plan/DESIGN.md:164\u2013185",
+        "hybridclr_demo:Docs/AssemblyShadow/Plan/stages/M09-bootstrap-and-recovery.md:36\u201346",
+        "hybridclr_demo:Docs/AssemblyShadow/Plan/HUMAN_REVIEW_GATES.md:120\u2013146"
+      ],
+      "recommendation": "Use immutable complete content generations (delta may materialize only into a fully verified slot); a pending attempt journal is separate from healthy LKG, and persists before first process mutation. Record the verified generation identity and unique attempt; publish complete markers only after data verification, and update the healthy pointer only after bounded business readiness, not Commit. Startup reopens and revalidates pointers/slots, ignores torn/incomplete ones, selects an eligible complete LKG/baseline or stops. No mixing retained baseline resources with a different code generation. Require a bounded replay/revocation policy before accepting old signed slots (a revoked generation cannot regain authority as LKG). Test process-kill separately from fsync/power-loss claims."
+    },
+    {
+      "id": "IR-M09-SIGNING-ORDER",
+      "sources": [
+        "hybridclr_unity:Editor/BuildProcessors/PatchScriptingAssemblyList.cs:36\u201337,63\u201370,104\u2013126",
+        "hybridclr_demo:Docs/AssemblyShadow/History/M08B/H3/2026-12-17-round-2/H3-Decision.json:74\u201376"
+      ],
+      "recommendation": "The Mac postprocess changes ScriptingAssemblies.json after the recorded seal; callbackOrder alone is not evidence of relative order to Unity signing. Preserve original failed app. On a fresh separately authorized build, put all resource/registry mutations before the final platform signature, or make final signing a controlled last phase after all verified mutations. Retain before/after file and output identities, join the final signed app to its linked native/managed baseline and run strict verification after all writers settle; no resource mutation thereafter. This OS signature is separate from patch-envelope authentication. No signing command or signing repair authorized here."
+    }
+  ],
+  "validationNeeded": "Before H4, use source-paired evidence and actual expected failure classifications: trust/path/snapshot/rollback refusals before effects, duplicate or partial Consistent failure, each Stage/Validate/native budget and early/late Commit or initializer failure, resource/entry/health failures, abort success and abort failure, and process restarts at journal/pointer boundaries. Attest clean fallback only when its preconditions are demonstrated; retain original signature failure and match final strict signature evidence to the executable actually used.",
+  "notRun": [
+    "No builds, Unity, launches, tests, signing, pool access, activation, source edits, cleanup, push or delegation."
+  ],
+  "executionAuthorized": false,
+  "gateCredit": false
+}

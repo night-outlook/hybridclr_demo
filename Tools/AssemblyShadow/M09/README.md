@@ -57,3 +57,5 @@ python3 -B Tools/AssemblyShadow/M09/check_policy.py "$JOB" "$UNITY" "$JOB/policy
 python3 -B Tools/AssemblyShadow/M09/storage_cases.py "$JOB" "$UNITY" "$JOB/storage"
 python3 -B Tools/AssemblyShadow/M09/offline_sets.py "$H3_PROJECT" "$UNITY" "$JOB/offline"
 ```
+
+The policy source explicitly selects CompileOnly or IsolatedDevelopment. CompileOnly emits a compiler error under Unity and is also refused by the callback. IsolatedDevelopment rejects the reserved test identifiers and all-zero hashes. The callback additionally requires a development build. A profile label is never proof of approval. Review the trusted profile externally and verify the complete build and earliest entry constraints before relying on it.

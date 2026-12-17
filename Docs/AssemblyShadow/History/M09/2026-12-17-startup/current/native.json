@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "kind": "R01AssemblyShadowRecoveryNative",
+  "success": true,
+  "result": "Passed",
+  "startedUtc": "2026-12-17T14:29:30.526631+00:00",
+  "commands": [
+    {
+      "phase": "compile",
+      "argv": [
+        "/usr/bin/clang++",
+        "-std=c++11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-fsanitize=address",
+        "-fno-omit-frame-pointer",
+        "-I",
+        "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus/libil2cpp/vm",
+        "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo/Tools/AssemblyShadow/native-tests/R01RecoveryTests.cpp",
+        "-o",
+        "/var/folders/8w/lgmfhbk15gddrdq0stxvy_pm0000gn/T/assembly-shadow-r01-recovery-3iitw_fx/r01-recovery-tests"
+      ],
+      "cwd": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus",
+      "exitCode": 0,
+      "durationSeconds": 0.126,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "phase": "tests",
+      "argv": [
+        "/var/folders/8w/lgmfhbk15gddrdq0stxvy_pm0000gn/T/assembly-shadow-r01-recovery-3iitw_fx/r01-recovery-tests"
+      ],
+      "cwd": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus",
+      "exitCode": 0,
+      "durationSeconds": 0.527,
+      "stdout": "r01_recovery_checks=498 PASS\n",
+      "stderr": ""
+    }
+  ],
+  "demoRoot": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo",
+  "il2cppRoot": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus",
+  "sourceHash": {
+    "testSource": "dd22f60a1c893480c867828bc66b3c7ad5fde08a8d2e6f5ef7be918ccb5d6f9d",
+    "recoveryHeader": "02165a37ec40d2503f92087e86b0da0ec749ae47efbab18ca0c6c38b072473c6",
+    "runner": "bf89f2b4d73ff47fddf2cf997900830d751b5c47ca9f77efc29005842d79698c"
+  },
+  "compiler": {
+    "path": "/usr/bin/clang++"
+  },
+  "boundary": "C++11 native executable includes the production recovery header directly; no IL2CPP runtime, Unity, or Python model is used.",
+  "checkCount": 498,
+  "executableSha256": "9a012b90580bff192e79e55eb55bf5850103fa05fab81bffd74990ee3efaf188",
+  "inputsUnchanged": true,
+  "finishedUtc": "2026-12-17T14:29:31.184441+00:00"
+}

@@ -1,0 +1,113 @@
+{
+  "taskId": "314611fd-1056-424d-8fea-0d25787bf668",
+  "role": "INDEPENDENT_REVIEW",
+  "status": "COMPLETED",
+  "sessionIdentifier": "6f6bce74-0029-419f-ae32-25f8be5b27ea",
+  "completedAt": "2026-12-17T14:28:09.430775+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "25e13d7b67511c36b5cfce748937bd4f27d56256",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "storageV2Acknowledged": true,
+  "priorReceipt": "RESULTS/761bdcdb-7dcb-465c-a5b0-c9d1339d881b.json",
+  "verdict": "Source-only partial remediation. Two coordinator defects corrected at source scope; keep real Native integration blocked. The Native budget path cannot accept a successful Profile 2 report at these pins.",
+  "findings": [
+    {
+      "id": "IR-M09-IMPL-01",
+      "disposition": "Improved for sealed synthetic fixture; open for Native trust and activation",
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Delivery.cs:15\u201361,123\u2013151,152\u2013176",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Native.cs:9\u201334,64\u201378",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/fixtures.py:19\u201367",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/materialize.py:27\u201378",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/Probe.cs:87\u2013111"
+      ],
+      "assessment": "A snapshot copies policy data and enforces an exact per-patch ordered row digest after signature and target checks, with payload verification following. The macOS fixture derives the signed target from build/contract text and hashes of the two named on-disk binaries; this is stronger than the label. It does not establish that files found recursively are the actual loaded images, attest the full signed Player, or independently read its baseline/capability identities. Native still takes public caller-provided keys, admission digests, build and host; its digest check is syntactic. The only committed call to construct Native is inside the wrapper, and no production caller of the wrapper was found. The historical materializer is a separate offline hash/selection tool; no digest export to a fixed AOT policy or release authorization is wired.",
+      "action": "Keep Native off for actual activation. Bind exact sealed Player paths and independently established build/runtime/inventory and complete M08 admission to a fixed AOT owner; review trust/key roles and controlled startup entry separately.",
+      "severity": "High"
+    },
+    {
+      "id": "IR-M09-IMPL-02",
+      "disposition": "Corrected at source scope; not executed",
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Repository.cs:41\u201354,152\u2013170",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/campaign.py:117\u2013120"
+      ],
+      "assessment": "An interrupted baseline token is now accepted and cleared durably; a normal failed baseline attempt also clears it. No patch is marked healthy by that reset. Campaign declares ordinary baseline health failure and Starting interruption followed by baseline restart; this is not measured recovery or a guarantee that a persistently broken baseline will become healthy."
+    },
+    {
+      "id": "IR-M09-IMPL-03",
+      "disposition": "Same-process fallback corrected at coordinator source scope; fixed-host termination not proven",
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Startup.cs:81\u2013117,127\u2013165",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Native.cs:9\u201323",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/campaign.py:94\u2013111"
+      ],
+      "assessment": "Even after a successful narrow Abort the coordinator throws into the stop path, never continuing into baseline on that attempt. After a Consistent registration attempt Stage/Validate no longer offer Abort. Native wrapper requests Quit and throws on a false return, but no actual fixed owner wires or enforces the terminal startup contract. Quit request and best-effort Stop are not proof that business cannot proceed elsewhere. The synthetic tests declare STOP with no business effects and next-launch recovery; no native recovery was observed."
+    },
+    {
+      "id": "IR-M09-IMPL-04",
+      "disposition": "Partially implemented; open for Native load and capacity",
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Startup.cs:99\u2013117,135\u2013150",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Native.cs:38\u201357",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/materialize.py:32\u201367",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadow.cpp:1576\u20131590"
+      ],
+      "assessment": "Fixed ordinary size is included in a proposed closure-plus-ordinary preliminary check (see the separate blocking parser finding); exact closure alone is reserved. The offline historical resolver pins ordinary bytes and the development manifest, but the Native wrapper does not consume that resolver. Native attempts ordinary Assembly.Load after Commit has already invoked staged initializers; intended initializer dependencies/order are unproved. The load checks simple name, not MVID or pre-existing/duplicate load. Consistent still uses direct registration without a wired linked-provider and combined byte-policy join; synthetic Probe effects do not establish real loader or resource graph behavior.",
+      "action": "Wire and validate independent fixed-byte and provider identities and combined limits. Define ordinary/initializer dependencies, load ownership and terminal handling; prove them with separately authorized native evidence.",
+      "severity": "High"
+    },
+    {
+      "id": "IR-M09-IMPL-05",
+      "disposition": "Path checks improved; open outside a private trusted root",
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Repository.cs:28\u201354,65\u201386,112\u2013125",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/campaign.py:112\u2013124"
+      ],
+      "assessment": "Final root nofollow, immediate reparse checks and removal of abandoned incoming strengthen local recovery. Subsequent files remain path-based, with no pinned ancestor/ownership verification or protected replay epoch. Removing/restoring state is outside the journal checksum/sequence guarantees. Named post-save process interruption is not a power-loss test or proof of rename-to-directory-fsync behavior.",
+      "action": "Document and enforce custody assumptions and treat replay after local storage rollback as unproved; keep process restart tests separate from power-loss claims.",
+      "severity": "Medium"
+    },
+    {
+      "id": "IR-M09-IMPL-06",
+      "disposition": "New deterministic Native-path blocker",
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Native.cs:38\u201346",
+        "hybridclr_unity:Runtime/AssemblyShadow/AssemblyShadowRuntime.cs:145\u2013165",
+        "hybridclr_unity:Runtime/AssemblyShadow/AssemblyShadowMetadataCapacity.cs:93\u2013109,238\u2013267,332\u2013350",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadow.cpp:1246\u20131269",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/Probe.cs:15\u201323"
+      ],
+      "assessment": "GetMetadataCapacityJson returns schema/profile 2 with fitsPreliminary. Native.Reserve passes it to the schema-1 AssemblyShadowMetadataCapacity.Parse, whose accepted enabled profile is 1 and whose shape differs. A successful real capacity response therefore cannot pass parsing and cannot reach ReserveMetadataBudget on the patch path. Probe substitutes its own Reserve and cannot detect this. This is a source deduction, not a runtime observation.",
+      "action": "Use the exact Profile 2 parser and fitsPreliminary with exact counts; keep preliminary query distinct from reservation and final allocation. Add a source-paired Native adapter contract check with the real report schema before any authorized activation.",
+      "severity": "High"
+    },
+    {
+      "id": "IR-M09-IMPL-07",
+      "disposition": "Fixture negative does not isolate the admitted-row check",
+      "sources": [
+        "hybridclr_demo:Tools/AssemblyShadow/M09/fixtures.py:20\u201345,59\u201367",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/campaign.py:85\u201388",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Delivery.cs:149\u2013175"
+      ],
+      "assessment": "The subset vector uses patch id subset, absent from the embedded map, and retains bytes for the omitted row. Rejected can therefore be satisfied by an unknown admission or extra payload; it does not specifically prove enforcement of the existing patch admission row digest. Build/sign source also does not supply cross-Player or canonical-path readback evidence.",
+      "action": "Add an otherwise valid, correctly re-signed, exact-length variant of an admitted patch with one row removed or reordered; assert the admission-specific rejection. Keep test keys distinct from release keys.",
+      "severity": "Medium"
+    }
+  ],
+  "passed": [
+    "Baseline interrupted/failed token correction and no post-Abort same-process fallback at fixed source scope only."
+  ],
+  "blocked": [
+    "Native real patch path blocked by Profile 2 parser mismatch and absent trusted fixed AOT admission and startup ownership. H4 held; preserve the original ON signature failure and H3 R1\u2013R6."
+  ],
+  "notRun": [
+    "No Unity, Player or native run, build, test, materializer invocation, signing, activation, pool access, checkout edit, cleanup, delegation, push or gate action."
+  ],
+  "evidenceBoundary": "The stock IL2CPP empty-scene build recipe and injected ITransaction Probe are source only. Strict codesign verification in the recipe is not an observed result or authorization. Sealed fixture bytes, native startup, signing remediation, recovery durability and distribution remain unverified. No evidence wait or polling.",
+  "executionAuthorized": false,
+  "gateCredit": false
+}

@@ -1,0 +1,38 @@
+{
+  "taskId": "1eb117fb-3111-4f2a-bedf-f8bf6ab4afce",
+  "role": "LOCAL_VALIDATION",
+  "sessionIdentifier": "d4efdc2f-8dd4-4b66-bb4b-41fd3f46758e",
+  "status": "COMPLETED",
+  "completedAt": "2026-12-17T14:26:23.140359+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "25e13d7b67511c36b5cfce748937bd4f27d56256",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "storageV2Acknowledged": true,
+  "disposition": "Stock predecessor supervisor recovery and current Mono baseline retry reconciled. Player3 excluded; real native M09 integration not established; H4 remains held.",
+  "jobs": {
+    "stock": "7b02ce6f-5150-4f05-9ea7-73790ec9c1f5",
+    "currentScoped": "c75911df-642f-4e97-9c88-f11cf7c1d4aa"
+  },
+  "digests": {
+    "mono2+player2/results.jsonl": "4a7d960ff5284b55956d225b2d6c98425f3e3a835d0d03c3f859782e7ab3c777",
+    "mono3/results.jsonl": "4f168e02dda753a925dd1607e7fee092bae41e7cacd83acf506e8e651e7c5e95",
+    "mono3/processes.jsonl": "d6c58c0fe0c5ecbdfdcc382b4f1ae288560e4779b7aef10a114c163f578fdde0",
+    "complete-inputs.json": "8b139d3efea52b268c3600985515d708a2af388b5051596613ae016696c46c06",
+    "stock/native.json": "7f8512a27afa932f21315cfbf485f6753d49cef6eea49556908476935ebc4ec5",
+    "current/native.json": "f82adf33cf51cd86fd79cd15b8673cc8df9e312337a401b05777442182925b20"
+  },
+  "findings": [
+    "7b02ce6f: mono2 and stock IL2CPP player2 have byte-identical 93 result rows across 40 case roots (73 exit 0, 12 expected STOP/3, eight -9), joined to per-case traces and all checkpoint markers; 93 Player logs, 85 distinct telemetry PIDs from normal/STOP exits, no independent kill-child PID ledger for this predecessor. Row 69 now ends Verified/-9 and row 70 has healthy old selection; all eight checkpoints have next-boot controls (new only after Ready or Healthy). This supports cec5ec9e supervised child termination, not physical crash durability or group settlement. Staged Probe and startup files match cec5ec9e, not review pin 25e13d7. Original player1 row 69 failure stays failed. Stock app strict.log reports valid on disk for this test app, not the failed H3 original or a release signature.",
+    "c75911df mono3: 101 rows/44 case roots (74 exit 0, 18 expected STOP/3, nine -9). All 101 distinct PIDs join exact process argv/wait codes. Rows 96–99: health failure 59499/3 then baseline healthy 59505/0; kill-Starting 59506/-9 then PID 59507 `Interrupted Starting`, `Failed`, baseline healthy. This matches Repository.cs:37–54,152–170 allowing interrupted baseline and clearing attempt. Stage0/Stage1/budget/Validate now log successful Abort to state 7 then STOP without business or Commit, not same-process fallback (Startup.cs:80–117; campaign.py:94–120). Eight patch checkpoint/restart pairs retained. These are fault-stub traces; the Mono launch ledger is not a compiler/binary provenance archive.",
+    "Both native.json receipts independently join the three input hashes to committed R01 test source, runner and c029e431 AssemblyShadowRecovery.h; compile/test exit zero and 498 ASan C++11 checks each, distinct executable digests. Runner lines 68–119 uses a host executable with the recovery header only. Not actual icall, native metadata/Stage/Abort/Commit, VM, Unity or H4 runtime evidence.",
+    "Complete-input roster exactly matches predecessor inputs4 and committed H3 readback/controls for ordered closure, exact fixed ordinary, provider and resource/member hashes, sizes where those records carry them, 14/16/18/14/14 members. P01–P04 use baseline catalogue d18fffde…, P05 replacement d385187e…; totals 2,553,157/2,605,834/2,656,447/2,553,158/2,554,953 include resources/deployment. These are historical H3 generation pins 4c6a00cd/5ee5c3b plus unchanged native, not 25e13d7 production execution pins. materialize.py:27–68 is offline resolution of UnsignedDevelopmentOnly, not a signed admission or runtime load. Upstream payload pool not reread. Earlier empty inputs.json/inputs2.json/inputs3.json are not evidence.",
+    "Source-only current changes: Delivery.cs:22–60 snapshots anchor, derives macOS target from on-disk GameAssembly/global-metadata and validates signed admitted member rows at :149–175. Native.cs:12–24,30–57 has fixed-platform host, closure-plus-ordinary preflight followed by closure-only native Reserve and post-Commit ordinary load; Startup.cs:99–117 registers Consistent and stops on partial/terminal failure. Probe.cs:10–49,87–111 is still ITransaction/IFixedHost stub, and no included observed run validates real loaded-image and exact trusted-anchor binding, native registration/page fit, early ordering, actual bundle/entry health or terminal recovery. Separate child SIGKILL from app stop and from power loss; process trace and file hash do not prove actual loaded image. Hold further disposition to separately dispatched Player3 and real pinned integration; preserve H3 R1–R6."
+  ],
+  "notRun": [
+    "No Player3 reads, runs, Unity/Mono/native tests, signing, replay, cleanup, checkout edits, activation or gate changes."
+  ],
+  "gateCredit": false
+}

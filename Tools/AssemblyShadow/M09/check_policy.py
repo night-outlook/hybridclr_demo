@@ -11,7 +11,7 @@ job,unity,out = map(Path,sys.argv[1:])
 out.mkdir()
 key, = re.findall('Modulus = "([^"]+)"',(job/'vectors/TestKey.cs').read_text())
 bundles = ['catalog','versioned-prefab.bundle']+['fixture'+str(i)+'.bundle' for i in range(6)]
-profile = dict(build='CompileOnly',engine='2022.3.62f2',contract='0'*64,candidates=['A','B'],
+profile = dict(purpose='CompileOnly',build='CompileOnly',engine='2022.3.62f2',contract='0'*64,candidates=['A','B'],
                stable=['Stable'],ordinary=['Hot'],metadata=['Core'],resources=bundles+['deployment'],
                floor=1,keyId='compile',modulus=key,admissions={'Unused':'0'*64},baseline={b:'0'*64 for b in bundles})
 source = out/'compile-only.json'
@@ -36,4 +36,18 @@ if without.returncode == 0 or b'EmbeddedPolicy' not in without.stderr:
 args.append(str(destination))
 subprocess.run(args,check=True)
 (out/'command.json').write_text(json.dumps(args,indent=2))
+blocked = subprocess.run(args+['-define:UNITY_5_3_OR_NEWER'],capture_output=True)
+if blocked.returncode == 0 or b'AS09 compile-only policy is forbidden' not in blocked.stderr:
+    raise ValueError('CompileOnly accepted in Unity')
+(out/'unity-refusal.txt').write_bytes(blocked.stderr)
+profile['purpose'] = 'IsolatedDevelopment'
+source = out/'invalid-development.json'
+source.write_text(json.dumps(profile))
+try:
+    generate(source,hashlib.sha256(source.read_bytes()).hexdigest(),out/'bad.cs')
+except ValueError:
+    pass
+else:
+    raise ValueError('Relabelled test policy accepted')
+print('Compile-only Unity and relabelled development policy refused')
 print('Wrong pin rejected, missing policy rejected, generated fixture compiled')

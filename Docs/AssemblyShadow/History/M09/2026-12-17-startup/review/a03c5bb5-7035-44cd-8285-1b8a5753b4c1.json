@@ -1,0 +1,65 @@
+{
+  "taskId": "a03c5bb5-7035-44cd-8285-1b8a5753b4c1",
+  "role": "INDEPENDENT_REVIEW",
+  "status": "COMPLETED",
+  "sessionIdentifier": "6f6bce74-0029-419f-ae32-25f8be5b27ea",
+  "completedAt": "2026-12-17T14:34:43.382518+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "51bc2fbce4f65a57f1a603ee81b1f20f3cb3983f",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "storageV2Acknowledged": true,
+  "priorReceipt": "RESULTS/cf55225f-fbce-4833-bfc0-a849a538f4e2.json",
+  "verdict": "Opt-in FixedScene source wiring and compile-only policy handoff confirmed within scope. This changes the previous absence of a source call site, not activation authority or H4 readiness.",
+  "passed": [
+    {
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/FixedEntry/FixedScene.cs:1\u201339",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/README.md:47\u201351",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Native.cs:9\u201324"
+      ],
+      "assessment": "The opt-in define includes an AfterAssembliesLoaded callback that checks macOS Player and exact Unity version, obtains the build-generated policy, supplies baseline bytes from StreamingAssets and optionally reads a local inbox before calling FixedStartup.Run. No EmbeddedPolicy is committed and no enablement was found in the committed default project settings. Missing policy is a compile error when opted in, not a fallback key."
+    },
+    {
+      "sources": [
+        "hybridclr_demo:Tools/AssemblyShadow/M09/emit_policy.py:15\u201367",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/check_policy.py:10\u201339"
+      ],
+      "assessment": "Emitter compares the SHA-256 of the exact input bytes to the supplied pin, checks the bounded shape/names/digests/public modulus, and renders a new C# file. Exact generated fixture bytes matched an independent reconstruction from the retained profile and committed template. This is data binding to a supplied hash, not approval or an independent origin check."
+    }
+  ],
+  "retainedReadback": {
+    "path": ".assembly-shadow-outputs/da31e126-1abc-4b7a-8e0b-f3b418915719/policy1",
+    "observations": "Read only the five files in policy1. The command records mcs with opt-in plus macOS/IL2CPP defines and the two demo sources plus generated source. The retained managed DLL, command and three CS0103 missing-policy diagnostics match the intended fixture shape. The actual profile hash differs from the all-zero expected pin and the committed check compares before writing; no separate retained wrong-pin trace or rebuild was used. Profile has CompileOnly build, test public modulus and all-zero contract, admission and baseline digests. The command is not a source-hash ledger for that invocation; referenced compile1 artifacts were not reopened in this dispatch.",
+    "sha256": {
+      "EmbeddedPolicy.cs": "e0f6b81c30a3fe13553447b15d5059419e4a972f13b1aabe70fbbd57bd74dabb",
+      "FixedEntry.dll": "01761cf9f28c85793bee376f30f3ffa42ce9e80543f8c7047d0affa091ad46af",
+      "command.json": "8336fca761e6cbfbc725e65da82008e4cb542da00ab9f0a09358415cb5184f9c",
+      "compile-only.json": "bfa1747819888f5d8624c81029a70cbd5bc9e6d28cb88caf5d9c0b75467e7667",
+      "missing.txt": "ba8aaa3735132bda50e98a77359ac4b96ec51daf22f87c69e072af69f09ca667"
+    }
+  },
+  "findings": [
+    {
+      "id": "IR-M09-FIXED-SCOPE-01",
+      "severity": "High (Native activation only)",
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/FixedEntry/FixedScene.cs:13\u201334",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/emit_policy.py:22\u201324,39\u201364",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/README.md:49\u201351",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Startup.cs:125\u2013145"
+      ],
+      "assessment": "The callback does not itself prove exclusive startup ownership, that an empty scene and earlier-hook exclusions were enforced, or that failure prevents another hook from starting business. Quit is requested on failure. CompileOnly exclusion is documented rather than enforced by these sources: the generator deliberately accepts its synthetic pins and the callback has no pre-effect profile-class or release-authorization check. Do not ship or launch the compile fixture. Production needs independently authenticated policy/admission tied to the actual loaded Player and an enforced fixed AOT entry contract before any effects; do not infer either from the matching hash or a compiled DLL."
+    }
+  ],
+  "blocked": [
+    "No approved fresh sealed Player, loaded-image attestation, authenticated post-build/M08 admission or real fixed-startup/ordinary/Consistent/transaction/resource-health/restart evidence in this delta. Preserve original ON strict-signature failure and H3 R1\u2013R6. Actual activation, X02, distribution and H4 remain unchanged."
+  ],
+  "notRun": [
+    "No generator rerun, compiler, Unity, Player, Mono execution, signing, campaign, offline or storage cases, retry, pool inspection beyond policy1, checkout/Git mutation, cleanup, delegation or gate action."
+  ],
+  "executionAuthorized": false,
+  "gateCredit": false
+}

@@ -15,7 +15,8 @@ namespace AssemblyShadowDemo.FixedEntry
         {
             try
             {
-                if (Application.platform != RuntimePlatform.OSXPlayer ||
+                if (!EmbeddedPolicy.IsDevelopment || !Debug.isDebugBuild ||
+                    Application.platform != RuntimePlatform.OSXPlayer ||
                     Application.unityVersion != EmbeddedPolicy.Engine)
                     throw new PlatformNotSupportedException();
                 string assets = Path.Combine(Application.streamingAssetsPath, "AS09", "baseline");

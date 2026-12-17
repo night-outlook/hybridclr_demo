@@ -1,0 +1,51 @@
+{
+  "taskId": "c13b02f1-a74e-488c-a41b-102f3caf6b0a",
+  "role": "LOCAL_VALIDATION",
+  "sessionIdentifier": "d4efdc2f-8dd4-4b66-bb4b-41fd3f46758e",
+  "status": "COMPLETED",
+  "completedAt": "2026-12-17T14:32:07.494647+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "de89387dc04aa3e5ee85d80cf73d3f6bdafeafa5",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "storageV2Acknowledged": true,
+  "disposition": "Completed predecessor stock Player/Mono pair, current Mono extension and managed budget evidence reconciled; no native activation or H4 credit.",
+  "observedInputSHA": {
+    "paired101": {
+      "hybridclr_demo": "25e13d7b67511c36b5cfce748937bd4f27d56256",
+      "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+      "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+      "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+    },
+    "compile1": {
+      "hybridclr_demo": "de89387dc04aa3e5ee85d80cf73d3f6bdafeafa5",
+      "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d"
+    }
+  },
+  "jobs": {
+    "paired101": "c75911df-642f-4e97-9c88-f11cf7c1d4aa",
+    "currentScoped": "da31e126-1abc-4b7a-8e0b-f3b418915719"
+  },
+  "digests": {
+    "check.json": "114b4c430e0fbbff6c5cf121685b0a864a653b3d08a5dd713770cb535108c100",
+    "player3-101/results.jsonl": "c528b60cd4c78dd6786418c3d07a0030d9a15dc90e9afdd95629d27b4c8febed",
+    "mono3-101/results.jsonl": "4f168e02dda753a925dd1607e7fee092bae41e7cacd83acf506e8e651e7c5e95",
+    "mono3-103/results.jsonl": "b6160f25a21163930834b8c4cf1487ecaa830473f519f956317f7dbb85cf419a",
+    "mono3-103/processes.jsonl": "95720ae19a74bc915bd87fc07dd15198352f1081022acab2293d56e11ad70050",
+    "compile1/compile.json": "3fc4eca1637dd3561531ff76bbcae11a077bc83b854bd45c9fce927fcc95a543",
+    "compile1/budget-result.txt": "38c1852cca010e60ae4e815fc337249288151f39499f9f389526086787d5c5e8"
+  },
+  "findings": [
+    "c75911df: each completed suite has 101 unique PIDs, 44 roots, 74 exit 0, 18 expected STOP/3 and nine -9. Joined result/argv/PID/wait, per-case trace concatenations, all checkpoint markers and each next boot; Player also has 101 nonempty Unity logs, with telemetry PIDs matching when present. Traces compare exactly after replacing only the independently recomputed signed old-header Corrupt digest for each target. This gives stock IL2CPP fixture parity for baseline retry, pre-Begin refusal, simulated abort/stop and process-kill recovery, not side-by-side physical crash durability. Prior self-kill failure is not overwritten.",
+    "check.json independently rehashed for all four app files, 24 staged inputs, log/results bindings and recomputed target b40dc6ab… from actual GameAssembly + global-metadata joined to the retained signed new vector header. Staged sources match demo 25e13d7/Unity package 5ee5c3b, not current de89387d. No signature rerun or claim a signed header proves the mapped native implementation; this is an empty-scene stock IL2CPP fixture invoking Probe ITransaction/IFixedHost, not FixedStartup.Run or real native calls (Probe.cs:10–49,87–111).",
+    "da31e126 Mono3 expanded: 103 joined unique processes, 46 roots, 76 exit 0, 18 expected STOP/3, nine -9. Shared case/source/fault/exit roster unchanged; reorder and mixed each show input rejection before Begin/Abort/Complete and healthy baseline, with expected fallback exit 0. fixtures.py:19–52 and campaign.py:85–88 target tampered admitted-set composition under a known patch identity; generic InvalidDataException is the retained diagnostic, not uniquely instrumented proof of a specific predicate or actual bundle mixing. Current compile artifact attribution below is separate from the Mono fixture executable.",
+    "compile1: three mcs output hashes and 15 Runtime + 4 Startup + 1 FixedEntry source hashes match retained outputs and fixed Git blobs; defines UNITY_STANDALONE_OSX, ENABLE_IL2CPP, UNITY_2022_3_OR_NEWER are compile switches, not a linked IL2CPP execution. BudgetTest.cs:7–25 report-driven reflective Fits produced Y/E/E/N/N/N/N on the seven retained schema/profile, sum, count, failing-size and preliminary-fit cases. Native.cs:37–52 now uses AssemblyShadowMetadataCapacityProfile2.Parse, queries ordered closure plus ordinary preflight and calls native closure-only reserve on acceptance (il2cpp_plus AssemblyShadow.cpp:1182–1205,1214–1258). Test did not call either native method, exercise live counters/reservation or establish ordinary post-Commit slot/page fit.",
+    "DemoEntry.cs:29–53,65–109 now compiles an IFixedHost adapter for marker, verified bytes, catalog membership, active prefab/lifecycle/dispatch checks, not a wired earliest production caller: no call site for FixedStartup.Run or new DemoEntry in pinned assets. No actual signed H3 activation, real provider registration, ordinary load, Stage/Validate/Commit, P05 resource 705 witness, terminal poison or full native LKG restoration observed. verify.py:22–35 performs live tools and :55–88 assumes 103 rows; this task did not run it or force that cardinality onto predecessor check.json."
+  ],
+  "notRun": [
+    "No ongoing da31e126 Player reads, executions, Unity/Mono/tests/builds, signing, cleanup, checkout edits or gate action. H4 remains held."
+  ],
+  "gateCredit": false
+}

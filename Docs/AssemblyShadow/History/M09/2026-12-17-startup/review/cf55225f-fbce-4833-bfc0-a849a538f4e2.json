@@ -1,0 +1,83 @@
+{
+  "taskId": "cf55225f-fbce-4833-bfc0-a849a538f4e2",
+  "role": "INDEPENDENT_REVIEW",
+  "status": "COMPLETED",
+  "sessionIdentifier": "6f6bce74-0029-419f-ae32-25f8be5b27ea",
+  "completedAt": "2026-12-17T14:31:32.120334+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "de89387dc04aa3e5ee85d80cf73d3f6bdafeafa5",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "storageV2Acknowledged": true,
+  "priorReceipt": "RESULTS/314611fd-1056-424d-8fea-0d25787bf668.json",
+  "verdict": "IR-M09-IMPL-06 corrected at source and retained managed predicate scope; IR-M09-IMPL-07 corrected in fixture source. FixedEntry is a bounded, unconnected demo adapter. No Native activation or H4 credit.",
+  "dispositions": [
+    {
+      "id": "IR-M09-IMPL-06",
+      "status": "Corrected: source plus retained managed checks only",
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Native.cs:38\u201352",
+        "hybridclr_unity:Runtime/AssemblyShadow/AssemblyShadowRuntime.cs:145\u2013183",
+        "hybridclr_unity:Runtime/AssemblyShadow/AssemblyShadowMetadataCapacity.cs:273\u2013316,332\u2013356",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadow.cpp:1246\u20131269",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/check_entry.py:14\u201351",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/BudgetTest.cs:8\u201326"
+      ],
+      "assessment": "The adapter now parses the native schema/profile 2 shape and checks preliminary acceptance, exact count, zero failing size, aggregate and per-image size. It queries closure plus ordinary and reserves only the exact ordered closure using profile 2. The seven retained outcomes match the declared inputs: valid Y; wrong schema and profile E/E; wrong total, wrong counts, nonzero successful failing size, preliminary refusal N/N/N/N. This invokes the managed predicate with generated reports, not Native.Reserve, an internal call, final allocation, Supplemental admission or an actual Player."
+    },
+    {
+      "id": "IR-M09-IMPL-07",
+      "status": "Corrected: fixture source only",
+      "sources": [
+        "hybridclr_demo:Tools/AssemblyShadow/M09/fixtures.py:19\u201359,60\u201376",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/campaign.py:85\u201388",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Delivery.cs:123\u2013176"
+      ],
+      "assessment": "The subset retains admitted patch ID new and valid sequence and target, removes B from both header and body, and signs the new header with the test key. Reorder serializes the body in the new order and mixed hashes the alternate resource bytes into the signed header. None replaces the embedded new admission. The expected distinguishing failure is the exact member-row digest, not an absent ID or trailing bytes. Campaign checks Rejected, baseline effects and no Begin/Abort/Complete; it does not independently log a specific reject reason. No campaign outputs or generated vectors were reviewed in this dispatch."
+    },
+    {
+      "id": "FixedEntry",
+      "status": "Managed compilation and source only; no integrated host",
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/FixedEntry/AssemblyShadowDemo.FixedEntry.asmdef:1\u20135",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/FixedEntry/DemoEntry.cs:29\u201333,41\u201362,65\u2013115",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Native.cs:9\u201324"
+      ],
+      "assessment": "Warmup checks the expected marker on the named component; Resources opens the selected catalog and exactly seven recognized bundles, then selects an active prefab; Enter instantiates it; Ready checks the live component, Awake/OnEnable counter progress and versioned dispatch text. For baseline the byte reader and hashes are supplied by the caller; for selected patch it uses VersionSet bytes. Catalog membership does not by itself verify dependency edges, asset mapping or all P05 changes, and the counters are static, not independently attributable to an instance in a non-isolated scene. This is synchronous demo readiness, not later-scene, first-frame or service health. Stop only latches the adapter. No committed construction or call site for DemoEntry or FixedStartup.Run found in the reviewed Assets. Managed compile with macOS/IL2CPP defines is not a Unity import, stripping, build, link or execution result."
+    }
+  ],
+  "retainedReadback": {
+    "path": ".assembly-shadow-outputs/da31e126-1abc-4b7a-8e0b-f3b418915719/compile1",
+    "scope": "Read-only; no binary loaded. Rehashed all three compiled DLLs against compile.json, and all 20 listed/C# roster inputs (15 package, four Startup, one FixedEntry) against the two fixed Git commits. Checked command source paths and defines. Matched budget.txt to the seven declared inputs and the result lines. BudgetTest.exe hashed but was not rebuilt, run or independently tied to a compiler invocation by the ledger.",
+    "sha256": {
+      "compile.json": "3fc4eca1637dd3561531ff76bbcae11a077bc83b854bd45c9fce927fcc95a543",
+      "budget.txt": "335d6be47522a752d2542e2afeb6304be02729206aa42069c5f2c51a343c891a",
+      "budget-result.txt": "38c1852cca010e60ae4e815fc337249288151f39499f9f389526086787d5c5e8",
+      "BudgetTest.exe": "29253b0eac25398f1ee529eab637c0f2536b069a0fd76b14e18dd6ad916c1a17",
+      "HybridCLR.Runtime.dll": "00cf03378c706851ba6439155d00c13f0dc57b6ebba010b5c68b449b1fd8b1e9",
+      "AssemblyShadowDemo.Startup.dll": "4f1cab189f1bb6e3512902db49d6cddbe951f86f7092c58914d05d2a0f3b2107",
+      "AssemblyShadowDemo.FixedEntry.dll": "1ce2c8670794947e4b282121d5c8e2f828eeaa2f573ea841771a41c2a33ad50a"
+    }
+  },
+  "blocked": [
+    {
+      "id": "IR-M09-IMPL-01",
+      "assessment": "No fixed-AOT scene/entry or process-wide ownership before business effects, nor approved immutable key/admission policy joined to actual loaded Player, runtime/inventory and complete M08 admission. The public wrapper accepts caller policy and DemoEntry accepts caller baseline bytes/hashes. Retain strict separation between envelope authentication and OS signing. Require a fresh authorized Player with final resource/registry bytes before signing and strict readback; original ON strict failure remains."
+    },
+    {
+      "id": "IR-M09-IMPL-04",
+      "assessment": "Require real exact fixed ordinary load (identity, prior-load handling and order relative to Commit initializers), linked Consistent provider registration/combined limits, actual reserve/stage/validate/commit/final capacity, matching resource graph and bounded health. Managed predicate and diagnostic checks do not prove those effects."
+    },
+    {
+      "id": "IR-M09-IMPL-02/03/05",
+      "assessment": "Carry forward source corrections for baseline attempt recovery and mandatory restart after Abort. Prove terminal fixed-host behavior with no business continuation, malformed/partial input and state refusals, pre/postpublication failures, partial registration, real restart with coherent LKG and private durable journal boundaries. No tamper-resistant replay/revocation under local rollback without protected floor, no power-loss evidence. H3 R1\u2013R6 retained."
+    }
+  ],
+  "notRun": [
+    "No builds, Player/Mono/Unity launches, tests, signing, activation, broader pool reads, checkout edits, delegation, cleanup, push or gate changes."
+  ],
+  "executionAuthorized": false,
+  "gateCredit": false
+}
