@@ -1,5 +1,6 @@
 """Independent Harbor development readback. No deployment or runtime admission."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -50,11 +51,26 @@ def verify(job):
     require(facade['sha256'] == sha(baseline / 'workflow-facade.bytes') and
             facade['snapshotHash'] == on['snapshotHash'] and facade['nativeSha256'] == b['nativeLibrarySha256'],
             'facade mismatch')
+    identity = read(baseline, 'workflow-identity.json')
+    inventory = baseline / 'Inventory'
+    bridge = read(inventory, 'MethodBridge.cpp.generation.json')
+    require(bridge['outputSha256'] == sha(inventory / 'MethodBridge.cpp') and
+            bridge['stage'] == 'MethodBridge' and bridge['development'] and bridge['architecture'] == 'arm64',
+            'bridge mismatch')
+    binding = hashlib.sha256((facade['profile'] + '|' + facade['sha256']).encode()).hexdigest()
+    marker = ':'.join(['AssemblyShadow.MethodBridge.1', bridge['outputHash'], bridge['outputSha256'], binding])
+    library = root / 'Players/ON/Harbor-01/Harbor-01.app/Contents/Frameworks/GameAssembly.dylib'
+    require(library.read_bytes().count(marker.encode()) == 1, 'missing or duplicate inventory marker')
     results = {}
     for version in ('1', '2'):
         label = 'Harbor-v' + version
         directory = root / 'Patches/StandaloneOSX' / label
         summary = verify_manifest(directory, 'analysis.json')
+        ids = read(directory, 'workflow-identity.json')
+        require(ids['schemaVersion'] == identity['schemaVersion'] == 1 and
+                all(ids[key] == identity[key] for key in
+                    ['runtimeContractId', 'nativeCapabilityInventoryId', 'toolchainProvenanceId']) and
+                ids['buildEvidenceId'] != identity['buildEvidenceId'], 'identity mismatch')
         report = directory / 'Analysis'
         wrapper = verify_manifest(report, 'patch-analysis.json')
         require(summary['disposition'] == wrapper['disposition'] == 'NotDeployable'
@@ -83,10 +99,11 @@ def verify(job):
                     sha(report / 'DLLs' / dll) == entry['sha256'], dll)
         require(patch['metadataCapacityReport2']['admissionAccepted'] and patch['dllOnly']
                 and not patch['resourceBundlesRequired'], 'preliminary capacity or resource delta')
-        results[label] = dict(snapshot=capture['snapshotHash'], order=order, report=summary['patchSha256'])
+        results[label] = dict(buildEvidence=ids['buildEvidenceId'], snapshot=capture['snapshotHash'], order=order, report=summary['patchSha256'])
     off = verify_player(root, 'OFF')
     require(off['nativeLibrarySha256'] != on['nativeLibrarySha256'], 'same control binary')
-    return dict(baseline=sha(baseline / 'baseline-manifest.json'), on=on['nativeLibrarySha256'],
+    require(results['Harbor-v1']['buildEvidence'] != results['Harbor-v2']['buildEvidence'], 'same evidence')
+    return dict(identity=identity, baseline=sha(baseline / 'baseline-manifest.json'), on=on['nativeLibrarySha256'],
                 off=off['nativeLibrarySha256'], analyses=results, disposition='NotDeployable')
 
 

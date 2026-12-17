@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**2026-12-16 · [M08A 已启动](stages/M08A-workflow-and-version-contracts.md)**。PI 负责从 M07 提取通用编排，先固定单次编译快照和四类身份契约。IR 独立审查旧 schema 与兼容边界，LV 盘点干净工程、双补丁、失败恢复和 OFF 对照。首轮仅做设计与验证规划，构建和 Player 均为 NotRun。沿用 H2 的 R1–R3 和存储 V2，发布准入留在 M08B。
+**2026-12-16 · M08A 实施中**。[Harbor 首轮](../History/M08A/README.md)与[桥接清单实测](../History/M08A/harbor-inventory.json)完成。macOS arm64 开发版 ON/OFF 均观察到启动标记，v1/v2 共用基线，各自从一次编译产生不可部署的分析结果。PI 继续验证工具兼容、失败恢复与可迁移性，IR 复核变更，LV 复核实测。H2 R1–R3 和存储 V2 继续有效。M08B、H3、X02 及发布未放行。
 
 
 **[H2 round 2 · PassedWithExplicitDeferredRisk](../History/M07R/H2/2026-12-16-round-2/README.md)** · 2026-12-16. The owner accepted bounded R03, closed H2-01–04 and accepted R1–R3. X02 remains closed.

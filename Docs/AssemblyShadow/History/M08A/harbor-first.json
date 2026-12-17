@@ -1,0 +1,77 @@
+{
+  "baseline": "678e319f0bd2cfbf4434fca07596fdfd82d9fefdddc4aa09aa01a2051ce55b38",
+  "on": "1b38c99fbe4bffbda0f65f5f4a7710c4f535bc02d4c263c2f3b789feaeb062dd",
+  "off": "4b5ce647fd9259226893346b491fd4c5489102a67bca1743f81821cf22cc3158",
+  "analyses": {
+    "Harbor-v1": {
+      "snapshot": "e5c6f22b227e7aeabbec15119cb7fecf8bd291e482dcf38fa2ab1ec2396b9ffb",
+      "order": [
+        "Harbor.Consumer"
+      ],
+      "report": "19b15f16cee35db8f77f7f92e23745346f0fff55f379c65a2d0bc5fe4096a908"
+    },
+    "Harbor-v2": {
+      "snapshot": "753180e0e32f2c2a28fa404ead16b7f1b343778c1dc24fc6bbf8771b02003647",
+      "order": [
+        "Harbor.Provider",
+        "Harbor.Consumer"
+      ],
+      "report": "b0d01b943e4d600d114365aa28d56cd89d49056af3da4172fa5e2e0abcb3d3ca"
+    }
+  },
+  "disposition": "NotDeployable",
+  "job": "41c7d4e9-325a-4670-a4d7-ec49234dab43",
+  "pins": {
+    "schemaVersion": 1,
+    "unityVersion": "2022.3.62f2",
+    "target": "StandaloneOSX",
+    "architecture": "arm64",
+    "hybridclr": {
+      "url": "https://github.com/night-outlook/hybridclr",
+      "revision": "722a7736edf39094d76759aab1b0c1c6039c3870"
+    },
+    "hybridclrUnity": {
+      "url": "https://github.com/night-outlook/hybridclr_unity",
+      "revision": "e881f2f62d26a06dd2ccea5659480063f698b3b1"
+    },
+    "il2cppPlus": {
+      "url": "https://github.com/night-outlook/il2cpp_plus",
+      "revision": "c029e431527cc4da89c6bb373397d465f9da738b"
+    },
+    "demo": {
+      "url": "https://github.com/night-outlook/hybridclr_demo",
+      "revision": "620ea00830b31a34f32f43770188366635507a97"
+    }
+  },
+  "files": {
+    "OFF.player.log": "c6558d010c424e2d98d86f56ad11cd1be25706337ccdf25629f2d5cbbce30107",
+    "OFF.stdout": "03482877899e6b332daf1aa4b26ecf336e83afad64eafbd464f070458b8cdf80",
+    "ON.player.log": "e035916efe08572efd76d3245443690f9ab29c40172815e5679ca50b2d668a67",
+    "ON.stdout": "063d69b1b8d4647b9cc0df7e996f3f02aeb81ca2a4195bf419040ad959efc3f7",
+    "install.args": "62c6044619e2e84d3a6bdd4e8226640e99a4d0e4ba72c49e9d1faf5f19fbffa5",
+    "install.log": "5f2687f0df787486f886678191edbb5910f4a8ed4ae3bbf9b93e492b04c6838d",
+    "off.args": "5333cdb66bc602e601082f26e11ada113a09df1f22a8ea296ab22703ffda3005",
+    "off.log": "8b8df222798a86ca3f79bbc669cf486b88ff1060b29f8c6eb95b7fda3f722e7d",
+    "on.args": "f52cd2b4aa57c43471f99337dddf99bffd8aa54264894b89162c7febfeb4c142",
+    "on.log": "2ddf5481215c7acbc9355e83ff109954e0f1b7231ed19e6bf39e62fdcd8e69ec",
+    "platform.args": "ced060b767714a4789adb0a08db052b478f5d98357eac40bd0a1b5b3fca11a42",
+    "platform.log": "c937e05493cad5a4d2555b256655201c8484bf7784e2470de672496b243925a5",
+    "readback.json": "91b84e182775bc56d512671b8ed312745382cc2a38de10750dfeffd4487eaab4",
+    "resources.args": "4ca0d4d6fe675718bd932fe4614fbed9bc8738341d1624d170d13e63d31d475a",
+    "resources.log": "db7d50e2f9c602fb1f0a79aa64c2796685f4cddbbca969a37a21e5d0a94ac145",
+    "setup.args": "e23b9ab09656f4d1893dd446cdbe14128e1d0587f51ba47006c8504b1cce22b1",
+    "setup.log": "4b66c328773c9398a3f60527ca0b9eec65b6ab232132de5a2578eece4bab8480",
+    "v1.args": "8a0d6fac7cbc17e7bb4441b54c686550ef9789a406a96e5bcacd45f8dad405ee",
+    "v1.log": "5ae4c410ae44a0277075213f18cb1fc6127d046e13b3d586fb28b282a5de94b9",
+    "v2.args": "ef06cd12e9adbb9e118147cb332407b6a3c739c56f70a7500589d54559ff4122",
+    "v2.log": "3c62b3bde251cd62d7d437e80dd23461fb59a2afa071715ef3cc8af3f28d5c18"
+  },
+  "priorJob": "70b59722-9072-46e1-9da7-e12d73371a54",
+  "firstFailures": {
+    "resourceTrial.log": "a5f8049f2e58ece6b04ea4ee54d5ef0725dad3b1956a70afa5ef93a37714d913",
+    "resources2.log": "5c54e2a16ee2c18097e4d8bfa2d0358ef9d2e85a161dac4bd9afdb5dbc6e0f7b",
+    "resources3.log": "4466a215ea4d3b491ae0ef9953a790432ee2069069034ceb8608fa0ce39e7fcf",
+    "v1.log": "0bff8d96a0fd201275a097279143d9eba910e1c905bb79ed3d308315a7703861"
+  },
+  "limits": "Bootstrap marker then controlled termination. No activation, ordinary hot-update execution, deployment, restart, SLA or platform extension."
+}

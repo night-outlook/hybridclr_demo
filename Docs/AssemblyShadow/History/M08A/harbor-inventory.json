@@ -1,0 +1,67 @@
+{
+  "identity": {
+    "schemaVersion": 1,
+    "runtimeContractId": "c34fbee94a751c410352b78e57622dd572b6500261ad23b661bd141d1f008a7f",
+    "nativeCapabilityInventoryId": "5c515a1c641f89ebb7b95877095ef26b9ce76c0815592a17797118a6ff9ddfaa",
+    "toolchainProvenanceId": "b52ae6766a7dae7e07e993944366a91300929f4a47170eb4073c0364dcb5a071",
+    "buildEvidenceId": "df392a5275b83729c64a6c58f5645ba00b0bc2710489b6faa68e7cb2a27e4fcb"
+  },
+  "baseline": "3552e0bab19bd729b9ed86072754e8064f0afbb474ee9e1f93fe9e9f90b552af",
+  "on": "37b13b4db8cbbe21318f90d8caef25fc3110db42f981a6d400953b656b13b612",
+  "off": "6e44011d0abfdd4bb6b90fda51dfaa119777cdf3320b48dffb8072ed03a5b379",
+  "analyses": {
+    "Harbor-v1": {
+      "buildEvidence": "2cf48be32cb33a0e0660950e8924c90c59249a1038259ac7b834ae599ed1ef3e",
+      "snapshot": "fb9ab89af5eccbc61358424f3a43c0cf942fe9631a17bf08c9f0396e5f32be9d",
+      "order": [
+        "Harbor.Consumer"
+      ],
+      "report": "f5e5f9e78abfe40db1b71d136c829a762f293840aa230ab69dd531470a017282"
+    },
+    "Harbor-v2": {
+      "buildEvidence": "51365479fa17ccfd1da1ee63ae7cfb4201fc42f46a74760ac89bed63a99b242e",
+      "snapshot": "6411c240375de7d289776fbd71601909d98e3203598af105895461902f6022ef",
+      "order": [
+        "Harbor.Provider",
+        "Harbor.Consumer"
+      ],
+      "report": "2f4509431e9e3b416c705d65b677da54b86966ece8aab049725c1e26071af878"
+    }
+  },
+  "disposition": "NotDeployable",
+  "job": "c7e7ea40-b2e2-4164-a8b9-72b8e7aba842",
+  "source": {
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclrUnity": "e3383c858bd67113ec17009c701ad3e62b4108d6",
+    "il2cppPlus": "c029e431527cc4da89c6bb373397d465f9da738b",
+    "demo": "8735822757c803fca247823d689f69dcbe053516"
+  },
+  "files": {
+    "OFF.player.log": "ce80970f6fa186de061877af05aa19dd7dd52e132270a8852e4a9fde13910afe",
+    "OFF.stdout": "0dab381f23c1188c205e6f8554a36db3052f89d9617138eccaa73c9bf91518e6",
+    "ON.player.log": "e18cf8779693c56f80cac5e31942bd9aab90d9ef3f59560b0efdd1babbd6db46",
+    "ON.stdout": "0dab381f23c1188c205e6f8554a36db3052f89d9617138eccaa73c9bf91518e6",
+    "install.args": "9c46dc345ef035fbf5054fd91497a76ce3b9d3b7209e3f1cd82b5e7289faddbb",
+    "install.log": "de8086d9351a21a0d25d6a4b186d8e12b71bf0ef0bf3ad4e4461a9eaee980638",
+    "off.args": "885a562d40872fe853664b040241b4f17141ad1080f03e30a3ffb5ef47ad641f",
+    "off.log": "b1c4fd59ac71a3c5ea5eb0be09e6c122afd905cdd2bd2010b8da544a4334992b",
+    "on.args": "5d21060271a5f91a26ff089cdab217ed1fa273dc47057ab06ab599566f3844ef",
+    "on.log": "dc349c3bf165139f67c291da839580898c4f5f0560eb08c9bc57d9801a6608dc",
+    "platform.args": "9dad71e6800dceefb6b18ec5b9f4fa5b839c911365d24542ec5fcccfc72fc432",
+    "platform.log": "0f8dd7d84623b0ea9f7b117deb46ecb33de804cd1ab7107feb02b1ebbb27787e",
+    "readback.json": "542faf3f54a603930abd6954f05876701e197d259a328b9f1477fb1d5c1bfb8b",
+    "resources.args": "745f74aa1a7b74b7b56e6cc2f9f3f02b3b1201354f239d84280ca6fd30c3f0c7",
+    "resources.log": "472d76a3f8b0b00265bab914ed278e5828d429edadfac2482849f039b7582dbd",
+    "setup.args": "d0734d133e660491ca6e81b20d1d71b04dfb585828978c8e6170f20348c87c83",
+    "setup.log": "048877083848e10ee40a47fd63f44a478a724f3702797fc07dac5c68b137637e",
+    "v1.args": "828358f3cb0f689596b81ef1fa58e73a084b31f9c6a9aa2c3d385e47dffddf20",
+    "v1.log": "d5f0db039f7e327ddcf2109be8b24a8d4041f739ba76016b6bfa52ef68085978",
+    "v2.args": "141cc9b55311b2b027385d4ab32a6fb759c0024c2c8142867179d7e9c878c2d8",
+    "v2.log": "22919168fb990858bbde1289427be36f9a534e87348e3c5456695f17aa8230bb"
+  },
+  "pids": {
+    "ON": 85794,
+    "OFF": 85797
+  },
+  "scope": "Signed development application bootstrap marker then controlled termination. No activation, deployment or release."
+}
