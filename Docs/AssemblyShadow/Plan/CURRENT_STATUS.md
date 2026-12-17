@@ -1,6 +1,9 @@
-# M07R / R03 · H2 decision · 2026-12-16
+# M08A · 标准工作流与版本契约
 
-**[H2 round 2 · PassedWithExplicitDeferredRisk](../History/M07R/H2/2026-12-16-round-2/README.md)** · 2026-12-16. The owner accepted bounded R03, closed H2-01–04 and accepted R1–R3. M08A is eligible and has not started. X02 remains closed.
+**2026-12-16 · [M08A 已启动](stages/M08A-workflow-and-version-contracts.md)**。PI 负责从 M07 提取通用编排，先固定单次编译快照和四类身份契约。IR 独立审查旧 schema 与兼容边界，LV 盘点干净工程、双补丁、失败恢复和 OFF 对照。首轮仅做设计与验证规划，构建和 Player 均为 NotRun。沿用 H2 的 R1–R3 和存储 V2，发布准入留在 M08B。
+
+
+**[H2 round 2 · PassedWithExplicitDeferredRisk](../History/M07R/H2/2026-12-16-round-2/README.md)** · 2026-12-16. The owner accepted bounded R03, closed H2-01–04 and accepted R1–R3. X02 remains closed.
 
 ## Prior checkpoints
 
