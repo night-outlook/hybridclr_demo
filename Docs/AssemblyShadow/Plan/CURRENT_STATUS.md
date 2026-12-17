@@ -1,6 +1,6 @@
-# M07R / R03 · H2 remediation · 2026-12-16
+# M07R / R03 · H2 decision · 2026-12-16
 
-**[Current R03 disposition](stages/R03-exit-matrix.md)** · H2 round 1 Failed · 2026-12-16. [H2-01–04 fixes and independent receipts](stages/H2-remediation.md) are ready for owner-initiated re-review of H2. R03 and H2 remain unapproved. M08A and X02 stay closed.
+**[H2 round 2 · PassedWithExplicitDeferredRisk](../History/M07R/H2/2026-12-16-round-2/README.md)** · 2026-12-16. The owner accepted bounded R03, closed H2-01–04 and accepted R1–R3. M08A is eligible and has not started. X02 remains closed.
 
 ## Prior checkpoints
 

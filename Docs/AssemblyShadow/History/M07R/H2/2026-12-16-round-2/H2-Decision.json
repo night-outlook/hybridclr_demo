@@ -1,0 +1,61 @@
+{
+  "gate": "H2",
+  "reviewRound": 2,
+  "verdict": "PassedWithExplicitDeferredRisk",
+  "decisionAuthority": "Project owner",
+  "ownerStatement": "A",
+  "recordedAt": "2026-12-16T18:42:29.496126-08:00",
+  "reviewerThread": "01a27f0d-99b2-7972-9254-b28aaa8b9e99",
+  "reviewedHeads": {
+    "hybridclr_demo": "49bc07aecef3f8bcf80cbb4701150c727672be78",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "ca86e737fa1d95b141b3e148d09bf5405c5d7308",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "candidate": {
+    "hybridclr_demo": "f703f269c2392ad465079b0e72105dcd0d725732",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "ca86e737fa1d95b141b3e148d09bf5405c5d7308",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "priorVerdict": "Failed",
+  "priorDecisionSHA256": "11028b6df9a92e015e963984e9c31ec0b548bb4e26193ca0f4f30242dce62681",
+  "report": "H2-ReReview.md",
+  "reportSHA256": "d226a2e2b4d260cb0a92262f7eb24f7e0b30f57e3c825c613f7bb1d3b0cbbc88",
+  "evidenceIndexSHA256": "d5975650d94c2ab14ae31c37d080437410a409c522357e0890a635f3ace309eb",
+  "receipts": {
+    "dce46625-71c4-4031-a610-00edc8b7fe37.json": "afc8c3911587c784502ce2e33c63190eefd600d088f9b89e4183981934d10982",
+    "18d1fd0f-f20b-4a7f-ba19-6b78b0d45d9d.json": "8d849ebbfde419c382321f059566c3901c4ed3fe40351d4055e7c933f63a4851",
+    "e8af97d4-7904-4ae2-83f2-77611df75ca4.json": "ff069752ddb812b3a5a941f572c19b733b93321c1c26bce18d1f9c0aa66f8931",
+    "f5ca38da-25b0-4d6e-aff7-9e8668989dbe.json": "d52359387c0f16a792d1bd9063408e8a971b5cccbc787c19c53c11b2db8d6d4c"
+  },
+  "findings": {
+    "H2-01": {
+      "status": "Closed",
+      "scope": "FIXED_FOR_VERIFIED_REPLACE_INPUTS"
+    },
+    "H2-02": {
+      "status": "Closed",
+      "scope": "FIXED_AT_ORIGINAL_PHYSICAL_BOX_ENTRY"
+    },
+    "H2-03": {
+      "status": "Closed",
+      "scope": "FIXED_CONSERVATIVE_V1"
+    },
+    "H2-04": {
+      "status": "Closed",
+      "scope": "FIXED_BY_CURRENT_J00_J05_WITNESSES"
+    }
+  },
+  "acceptedDeferredRisks": {
+    "R1": "Verified Replace inputs and conservative NativeLayoutAdmissionV1 only. Preserve original physical boxing identity. No raw Stage, arbitrary handles or explicit nonzero paired open generic size support.",
+    "R2": "Selected macOS arm64 development coverage. Revalidate affected delivery, resource, terminal, concurrency, restart and platform claims before relying on them. Keep all historical exclusions.",
+    "R3": "Carry H1 RSS and R02 CPU residuals, failed warm certificates and unmeasured boxing cost to target-device performance and memory review. No production SLA."
+  },
+  "R03Accepted": true,
+  "H2Passed": true,
+  "mayEnterM08A": true,
+  "M08AStarted": false,
+  "X02Authorized": false,
+  "releaseApproved": false
+}

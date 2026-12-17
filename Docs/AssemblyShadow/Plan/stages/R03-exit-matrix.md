@@ -1,6 +1,6 @@
 # R03 supported claims and evidence delta · 2026-12-16
 
-H2 round 1 Failed · 2026-12-16. [H2-01–04 fixes and independent receipts](H2-remediation.md) are ready for owner-initiated re-review of H2. R03 and H2 remain unapproved. M08A and X02 stay closed.
+**[H2 round 2 · PassedWithExplicitDeferredRisk](../../History/M07R/H2/2026-12-16-round-2/README.md)** · 2026-12-16. The owner accepted bounded R03, closed H2-01–04 and accepted R1–R3. M08A is eligible and has not started. X02 remains closed.
 
 ## Historical H2 submission before round 1
 

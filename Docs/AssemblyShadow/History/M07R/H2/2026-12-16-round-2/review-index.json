@@ -1,0 +1,1014 @@
+{
+  "gate": "H2",
+  "round": 2,
+  "reviewer": "GateReviewer",
+  "ownerDecision": "Pending",
+  "priorVerdict": "Failed",
+  "recommendation": "PassedWithExplicitDeferredRisk",
+  "H2Passed": false,
+  "R03Accepted": false,
+  "reviewedAt": "2026-12-17T02:37:29.051185+00:00",
+  "reviewHeads": {
+    "hybridclr_demo": "49bc07aecef3f8bcf80cbb4701150c727672be78",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "ca86e737fa1d95b141b3e148d09bf5405c5d7308",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "candidate": {
+    "hybridclr_demo": "f703f269c2392ad465079b0e72105dcd0d725732",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "ca86e737fa1d95b141b3e148d09bf5405c5d7308",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "prior": {
+    "hybridclr_demo": "ce406821dacbe26bc6ed48675141fd88f1fe0402",
+    "hybridclr": "44dac41db5a110623f9cac7754eb2d3969628023",
+    "hybridclr_unity": "948c0e3b4f8891481301770115e8ba4945eea6de",
+    "il2cpp_plus": "ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe"
+  },
+  "handoff": "a28d9da0904108875403bc3a5e892a753c720e88437bfec37abeda98ab2fcc1f",
+  "receipts": {
+    "dce46625-71c4-4031-a610-00edc8b7fe37.json": "afc8c3911587c784502ce2e33c63190eefd600d088f9b89e4183981934d10982",
+    "18d1fd0f-f20b-4a7f-ba19-6b78b0d45d9d.json": "8d849ebbfde419c382321f059566c3901c4ed3fe40351d4055e7c933f63a4851",
+    "e8af97d4-7904-4ae2-83f2-77611df75ca4.json": "ff069752ddb812b3a5a941f572c19b733b93321c1c26bce18d1f9c0aa66f8931",
+    "f5ca38da-25b0-4d6e-aff7-9e8668989dbe.json": "d52359387c0f16a792d1bd9063408e8a971b5cccbc787c19c53c11b2db8d6d4c"
+  },
+  "cohorts": [
+    {
+      "path": "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public",
+      "sha256": "f678325d99bba9d98c066be9a928d4e9d0e3c76abad7cada85fb882da8a1daa6",
+      "zip": "bdcfe13eb0cfdf9243f3a071413362d8ed00bff3b1d82540daada5e2109a5d19",
+      "runs": [
+        {
+          "role": "release",
+          "run": "a820572a-8d3f-4f63-997d-64143564c756",
+          "case": "C01-baseline",
+          "pid": 31826,
+          "observation": "4f17999a9c38742954b332aa9ba105c28503b114e3bc85bfa593d519bcf7a470",
+          "raw": "76aba873ee18873aaf78ecb85be0d725d9a7ae6825ecbce61e7b05f796323ee4"
+        },
+        {
+          "role": "release",
+          "run": "a820572a-8d3f-4f63-997d-64143564c756",
+          "case": "C05-direction-reversal",
+          "pid": 31845,
+          "observation": "a9f463995c9f57e8bd6a24dba8e6090fbd87e89a24fea748ac784fcf1780532f",
+          "raw": "5563efce890632adcfe9fc89c88268aa632fb097a1b16583f211037e3cf4c920"
+        },
+        {
+          "role": "release",
+          "run": "a820572a-8d3f-4f63-997d-64143564c756",
+          "case": "PC-C03-moved-slot",
+          "pid": 31887,
+          "observation": "4c196ef17e13ec4300beebbc5654c01f8e2ce8f1f6d4c3c84b48e8857ceea520",
+          "raw": "1ba3c2f6fdd212187dcd994e6a6d1180a657f06bcf424a42270489eb35c0bbc6"
+        },
+        {
+          "role": "release",
+          "run": "a820572a-8d3f-4f63-997d-64143564c756",
+          "case": "C03-moved-slot",
+          "pid": 31830,
+          "observation": "14e87c0578230172496182c157d56ae682cdc6d8ae6f9161d084d5b90b1f255b",
+          "raw": "4ce34f4a15ccf24c08f53d1013e948d3613237208fd98d2960a850c9a9fa8205"
+        },
+        {
+          "role": "release",
+          "run": "a820572a-8d3f-4f63-997d-64143564c756",
+          "case": "PC-C05-direction-reversal",
+          "pid": 31892,
+          "observation": "8f1372d4a0aab177ee748ed8262347abaf6aebe095679a10d1ae79f0879fd7a2",
+          "raw": "3809c1ede8270074720dcbb6f006006407b10a6396009aee288774ff0080cf93"
+        },
+        {
+          "role": "release",
+          "run": "a820572a-8d3f-4f63-997d-64143564c756",
+          "case": "C10-field-removal",
+          "pid": 31885,
+          "observation": "3c058f9df5571e040aeb46598f299e257346e566c3258bf98c9c28d6727b47d3",
+          "raw": "b01cdf92e5fd4d4e8a237283d9ced1384bf37c4c2dd4fdc55250a1fffa1d5929"
+        },
+        {
+          "role": "release",
+          "run": "a820572a-8d3f-4f63-997d-64143564c756",
+          "case": "C08-interface-change",
+          "pid": 31881,
+          "observation": "fb2ca2185979b8511067953ea910d0c74af891e041c67983f8e423790f664243",
+          "raw": "f776a62a4fc33c0ba9e253699039dfb2209c2df46bae38f83df8ba130231831d"
+        },
+        {
+          "role": "release",
+          "run": "a820572a-8d3f-4f63-997d-64143564c756",
+          "case": "C02-private-reference",
+          "pid": 31828,
+          "observation": "1a6718f2f47eac4d9fa35de8587036ce2082416b402c3cdb5dc1745c6a2811ee",
+          "raw": "f273d7213047542f67bfb6958880d2d0661efb0325f6d2c3b5a842d287041775"
+        },
+        {
+          "role": "release",
+          "run": "a820572a-8d3f-4f63-997d-64143564c756",
+          "case": "C06-actual-target-cycle",
+          "pid": 31848,
+          "observation": "4d97edd821cb32c755a232674818a490789dc8735f2bb70cfe45958d5af6bb01",
+          "raw": "d9a47afa03ee2639efffcc6b2405c73a7660612d48e5f12c5f61e48d9a4edcf6"
+        },
+        {
+          "role": "release",
+          "run": "a820572a-8d3f-4f63-997d-64143564c756",
+          "case": "PC-C04-old-AOT-guard",
+          "pid": 31889,
+          "observation": "a2a0c021046a99731e10a27a69f2c1ea63b34681b624bc7b939c0546f1b71fc3",
+          "raw": "254dcc9f619532f7d9b2c487fc38dd380707a1686f294c805513de5fd7d9a795"
+        },
+        {
+          "role": "release",
+          "run": "a820572a-8d3f-4f63-997d-64143564c756",
+          "case": "PC-C07-private-primitive-append",
+          "pid": 31894,
+          "observation": "9c09b3734c981f973f790804e040b6e8f5933788870e83f409cd8c7cb20c811b",
+          "raw": "ac55650820406608c8160d6cd0595383e68d049105d71a4b1984ae6e7d32f97a"
+        },
+        {
+          "role": "release",
+          "run": "a820572a-8d3f-4f63-997d-64143564c756",
+          "case": "C07-private-primitive-append",
+          "pid": 31857,
+          "observation": "e1c7e19da4dc3bc6d8b93a3b233d3c71e2dd5eef5031c7746feda38a222c1cdd",
+          "raw": "a66c95c3480adf15ed7e455151b50cc28142243cb59e65517ead4e3733bfeec7"
+        },
+        {
+          "role": "release",
+          "run": "a820572a-8d3f-4f63-997d-64143564c756",
+          "case": "C04-old-AOT-guard",
+          "pid": 31832,
+          "observation": "75f0117ea2ba3d1af2b585bd3634e30a69fe3d39d177797cee335c8aaf7236db",
+          "raw": "04920c1512a405d9027fd3f4042520fa2260df95d06bf183bb607d41e71db4e3"
+        },
+        {
+          "role": "release",
+          "run": "a820572a-8d3f-4f63-997d-64143564c756",
+          "case": "C09-reference-to-value-kind",
+          "pid": 31883,
+          "observation": "6964d16cda63aac7c1bcdead53b11e3f7cad103b49106ff0303770c947ea6dcd",
+          "raw": "fe0cba29b97905284607886fcbf2eed20a47943c0193e5d26fddf4f5e13c054d"
+        },
+        {
+          "role": "debug",
+          "run": "ce9be018-aba7-4ad5-8485-7f4d14386544",
+          "case": "D01-private-reference",
+          "pid": 33248,
+          "observation": "9060a87de55ac65c655ced9723e85f1b6921736704705f6aea8d5dd01c045153",
+          "raw": "14cd4034080d1df4555eb206a9a5efd61dcdf15c1c5d83e20519cc60b109de2b"
+        },
+        {
+          "role": "debug",
+          "run": "ce9be018-aba7-4ad5-8485-7f4d14386544",
+          "case": "D02-moved-slot",
+          "pid": 33260,
+          "observation": "680f9584918d2e4b58f7f45c2fa2613d4cfd20c90117b0d5fcf508d9e10b3e15",
+          "raw": "2beb4faf17159c30d15ce08d8c3f84ad2953560f90fd8ad3e31c3f22aa249e6b"
+        },
+        {
+          "role": "debug",
+          "run": "ce9be018-aba7-4ad5-8485-7f4d14386544",
+          "case": "D03-old-AOT-guard",
+          "pid": 33262,
+          "observation": "63fd57eaa1899b120945ef82189d93151b70b0424a98c845bf75775e8dcf0806",
+          "raw": "977fc33c4d58c5897c75407d9922429f114f006abd73465a4131173ad82198d8"
+        },
+        {
+          "role": "off",
+          "run": "0eac555f-aed9-4904-ae9f-b7d14e171d9d",
+          "case": "M07-ordinary-target",
+          "pid": 34731,
+          "observation": "cd0990cea5e9c44507227871be452003fc5e3b7cef31ae27ee73028f25252c0a",
+          "raw": "d24f4f6f5ad3b7ab33a8f53c01cd353e0f977131dbfd84374f686bae82ebc8c3"
+        },
+        {
+          "role": "off",
+          "run": "0eac555f-aed9-4904-ae9f-b7d14e171d9d",
+          "case": "O01-feature-OFF-baseline",
+          "pid": 34723,
+          "observation": "4df29fec3477a0ae532a3ace1162ae8acaf32dc7fe0036da62272766ba8ee2c4",
+          "raw": "4971938fdc651c9a4f4e76eb598e1b25087facc58fbc5cfb62e2f3e1af2478e8"
+        },
+        {
+          "role": "off",
+          "run": "0eac555f-aed9-4904-ae9f-b7d14e171d9d",
+          "case": "M07-ordinary-baseline",
+          "pid": 34727,
+          "observation": "8392e58212cedd41efad95f90adbcddba72541e4698c8681926a0d1cda9f28e3",
+          "raw": "b6a3fe1c12393ed6fc4b0db8a709d0b69b8797e4f96dddaaa8643b2f980d5a58"
+        },
+        {
+          "role": "ordinary",
+          "run": "f86a9e12-2fbc-40d7-af6b-423df788497b",
+          "case": "C01-baseline",
+          "pid": 36206,
+          "observation": "3ca7a7337f59ac7d5f769113128e69bb7487290365cf50b4ed3bc8e2686dad7b",
+          "raw": "a56e9defd671abc7fe502b2ab5388bc20ea40243d47517e74802b3a6acb7ef12"
+        },
+        {
+          "role": "ordinary",
+          "run": "f86a9e12-2fbc-40d7-af6b-423df788497b",
+          "case": "C05-direction-reversal",
+          "pid": 36225,
+          "observation": "d0192ffcb0efad65574b17825d880c7d8769386b8390269ca9ef15bebd5daf3c",
+          "raw": "125b65f9fc57a7597dddee1b09880e3f34cf2d785abf40cf191e128b435bd9e1"
+        },
+        {
+          "role": "ordinary",
+          "run": "f86a9e12-2fbc-40d7-af6b-423df788497b",
+          "case": "PC-C03-moved-slot",
+          "pid": 36238,
+          "observation": "507febb208cb416c6430d3d73c850d1a94fad80880dc7c5ad376e66ca2f5ec43",
+          "raw": "5447b82d51a28ebca106d245ee394f02792488de3f51145578a97500050e746a"
+        },
+        {
+          "role": "ordinary",
+          "run": "f86a9e12-2fbc-40d7-af6b-423df788497b",
+          "case": "C03-moved-slot",
+          "pid": 36210,
+          "observation": "67742e8a103f450b8b8d9e7605ad9bed305c0048feecea8930d2a0a4038e7779",
+          "raw": "0ad60b79480a3f9489be183e08aa833ce17ed2cbac28b5c4123fcf3ba5c0d9e3"
+        },
+        {
+          "role": "ordinary",
+          "run": "f86a9e12-2fbc-40d7-af6b-423df788497b",
+          "case": "PC-C05-direction-reversal",
+          "pid": 36243,
+          "observation": "2914d8e12c85e302eac93f73868af649d57b4406d541821087f12d97b1b94f4f",
+          "raw": "77db675f6bdd05ce8c6fd924daa5c4898725cf8d52a5a8c5bf693e34ae119fe5"
+        },
+        {
+          "role": "ordinary",
+          "run": "f86a9e12-2fbc-40d7-af6b-423df788497b",
+          "case": "C10-field-removal",
+          "pid": 36236,
+          "observation": "d78132b0b454fc8d5cf52cc086a20aab3f57d192df4b010ecdb46c0c5b9abed6",
+          "raw": "ff59046cacea87b1ecaade77d9d5ea7f492418e5ba14e142e4831c5dd2f4c7c4"
+        },
+        {
+          "role": "ordinary",
+          "run": "f86a9e12-2fbc-40d7-af6b-423df788497b",
+          "case": "C08-interface-change",
+          "pid": 36232,
+          "observation": "f35f0878cd2fd2b48b50925632e0a16d96bb2ad401160dd996d49580c97d74aa",
+          "raw": "0d93c816b2587df1af3b53e8633d6a443f2142dd022d399aed0a142e3f96f682"
+        },
+        {
+          "role": "ordinary",
+          "run": "f86a9e12-2fbc-40d7-af6b-423df788497b",
+          "case": "C02-private-reference",
+          "pid": 36208,
+          "observation": "e24c57d61ef8a7117c3a13dc37c297379fdb1a8784a1effaec2e3c4cfed0977f",
+          "raw": "fb7c24529034a7a1db0c7ef16a28cf09bd25206950352af77402c7ca6f336dfe"
+        },
+        {
+          "role": "ordinary",
+          "run": "f86a9e12-2fbc-40d7-af6b-423df788497b",
+          "case": "C06-actual-target-cycle",
+          "pid": 36228,
+          "observation": "8965f03621a9de4b7f4658d2f6f490dbde22026803158eb1b36bcf33957f0f88",
+          "raw": "e37668c6177976f14aeca9f69ed00994468d6a1f1b1c9175b2ffbbed8a4a5790"
+        },
+        {
+          "role": "ordinary",
+          "run": "f86a9e12-2fbc-40d7-af6b-423df788497b",
+          "case": "PC-C04-old-AOT-guard",
+          "pid": 36240,
+          "observation": "bb1e094cb5a2fc69049727ca64045306dff8dd490901ef746317a036649f3324",
+          "raw": "673904e422b1ca693d1dfd7d7793c94f785f704c1a6d278f0bf550da40ed34ab"
+        },
+        {
+          "role": "ordinary",
+          "run": "f86a9e12-2fbc-40d7-af6b-423df788497b",
+          "case": "PC-C07-private-primitive-append",
+          "pid": 36245,
+          "observation": "07f1684afceab677251ed7d37921dfb2e5020a20c818f55d59d9d0f376a450a5",
+          "raw": "d19b1bc3527187cbc48f5082691ba18d3025949b8bfcd56bf65d48aca587bb16"
+        },
+        {
+          "role": "ordinary",
+          "run": "f86a9e12-2fbc-40d7-af6b-423df788497b",
+          "case": "C07-private-primitive-append",
+          "pid": 36230,
+          "observation": "7b7c657c2ab251f566793335bf13ef7d07865f5f3b5a0e05f6cbe654e77c1fc6",
+          "raw": "b8c5034d9acd5cf3a74ce5aad38931c75c83f0bae5acea4bfda44c8c069e95e0"
+        },
+        {
+          "role": "ordinary",
+          "run": "f86a9e12-2fbc-40d7-af6b-423df788497b",
+          "case": "C04-old-AOT-guard",
+          "pid": 36212,
+          "observation": "017a5e1aa20804118c7cfacd4a6fbe3dafd8a7c163d965c6b2edbd43a339bbac",
+          "raw": "8433c572cca8dffda27d27da5774e9a59542f0a5d93edf7e51a96a13b92f2c70"
+        },
+        {
+          "role": "ordinary",
+          "run": "f86a9e12-2fbc-40d7-af6b-423df788497b",
+          "case": "C09-reference-to-value-kind",
+          "pid": 36234,
+          "observation": "6bb307371a28728bd91766006ce978f61a108925d7248bdb3170ba01ce334e6c",
+          "raw": "315356ae6f497e40a2e7639740fba6f605ea7eb22bb87ae7ce346e22be691dd1"
+        },
+        {
+          "role": "dispatch",
+          "run": "1679385e-e31e-423d-80fd-3e7c30eb9b38",
+          "case": "J02-delegate",
+          "pid": 30303,
+          "observation": "dee9098383c00d5f492ad950b6dce7c7354c37018cd2323f92b9e58399e8eda3",
+          "raw": "f6fd8bdd83d8641daf3bd63eef85ebce8b58416bc962ec9922ca8749fac2033e"
+        },
+        {
+          "role": "dispatch",
+          "run": "1679385e-e31e-423d-80fd-3e7c30eb9b38",
+          "case": "J01-generic-method",
+          "pid": 30302,
+          "observation": "3fc11b3a2eac1bf942c63951d807dcf7ce4f963be01a38d05cc11a14b7afc49a",
+          "raw": "382b718816cc89f41d277363070af04a2b0bc60130adb5643e1894824fc043d1"
+        },
+        {
+          "role": "dispatch",
+          "run": "1679385e-e31e-423d-80fd-3e7c30eb9b38",
+          "case": "J05-held-baseline",
+          "pid": 30306,
+          "observation": "8404a404c35076d56931c15328a757a904c1f1476253c75ec3a9af38f0a8c0df",
+          "raw": "6a0ff8d1157d96379c2ac090b4989df303b4aa28ac90b2788766ee32c03de5ad"
+        },
+        {
+          "role": "dispatch",
+          "run": "1679385e-e31e-423d-80fd-3e7c30eb9b38",
+          "case": "J03-active-stack",
+          "pid": 30304,
+          "observation": "b07c1943540b8228dc9d29ed461879bea3528fa5cf5eccea91577d351efc4b7d",
+          "raw": "b1f9bebf7e2fa3a82c4256380dac013a17df06a1c0621dce5c0460989eb55b8b"
+        },
+        {
+          "role": "dispatch",
+          "run": "1679385e-e31e-423d-80fd-3e7c30eb9b38",
+          "case": "J04-remapped-stack",
+          "pid": 30305,
+          "observation": "788b7267c7f69d5dda5868e0f066c3fb4cf073d8f75573871c34c4143109f1a5",
+          "raw": "af66b142ad3a5fef0d35f5ed9cd4d3b755a4e39fd093e192197a6a0938e5c6cf"
+        },
+        {
+          "role": "dispatch",
+          "run": "1679385e-e31e-423d-80fd-3e7c30eb9b38",
+          "case": "J00-list-interface",
+          "pid": 30300,
+          "observation": "a0a2ca4ff45ace470cf6e8bf9ffd24113a0334769abd9a0190441707e9256458",
+          "raw": "333774ce126a0be97eee30f0326813293a2fd655b25f6292e1dda8ae885139df"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "M08-target",
+          "pid": 42916,
+          "observation": "d308b31d7d6be3e11729969a25e239a0151900f1d18e6135e1e94225b44e0bd3",
+          "raw": "4a0265f4b0911ef3400ca2b65d224cf0bc7fe5f92f2e90b6a91590abfd82f51b"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "M01-map",
+          "pid": 42824,
+          "observation": "915508600cf97690ba9b07cb2fc2cdf6e2499104639bfdb82a0b4d659df9dbbc",
+          "raw": "a49901ac9dc53f5e0d881720c97c756dade34967e53cd51fa58ad15ae3f28763"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "M15-map",
+          "pid": 42840,
+          "observation": "7976397d018bc129e06a61ae6f312fcdb760ab6abaa9da957730e1d533ad6413",
+          "raw": "3a1e6f0f0516ae8368cd993dbe3ae0ee41f0c31634ea355f033c0e0622dab8c7"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "N306-signed-req-keep",
+          "pid": 42999,
+          "observation": "ec82000d9391b3c2d2358ab8c85295c74c04e84ed81dc206c900d880ab2a317f",
+          "raw": "4cdbb7f8bc0ceced4611b459cda3ce64638ab1a9d58e2898c9224992d7caf5da"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "M02-map",
+          "pid": 42832,
+          "observation": "a6bc463df88c135676f409c47cb454aa4287486411890387b25008144baeb936",
+          "raw": "e7ae2035fb35b14266b722c8a0d6b28f9d1e9cae686c304fe06801ec74d2d82f"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "N304-size-opt-keep",
+          "pid": 42997,
+          "observation": "674e23d55d7c984befd5bd8c1382c2cbb8d51aa925801baf927abb68cde3728c",
+          "raw": "c77ffef183038aa74ef5d3751b7fadcd52d36eb4faca945cdd790aa416294dd5"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "M03-map",
+          "pid": 42848,
+          "observation": "93e75b47f605bf4e27fca76744cc814ece0b492739dec609cda833bfdb657a3d",
+          "raw": "ed886d142f5436be0a7a7587c5722623a37f1257062a94bd9b0e528d85429e50"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "M13-map",
+          "pid": 42880,
+          "observation": "eecc1f1b04ec13db99435f899e9ef6195bd8a2dbb001642e35738f9df6f6e20c",
+          "raw": "994eb7ec83259d20c710be3b23ed48875c2ce1c91bcd948289e2f84197e69964"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "N320-equal-opt-keep",
+          "pid": 43023,
+          "observation": "b660fc4f1ff723cbbccc4857faa5eb5c4c4baa4c84435f8631d498176c343626",
+          "raw": "2266438d0c88b1cba6e1326a529dba8ab38a969be9be2173d8cc55b7d1a5f8c8"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "M12-map",
+          "pid": 42872,
+          "observation": "3d17ead88826f1c36a6270ed6f264675a743ed0ed61ed20804ae6df450c68a41",
+          "raw": "883bb336a76b38e58b8b3972d2855ba1cc3545ea679611760ca231ce5ca81bdc"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "M04-map",
+          "pid": 42856,
+          "observation": "6b332b2d0bc6ccd4a8e51128eb018e8cb9def3417fee1e107df5928196124380",
+          "raw": "86a9341a51060782d898329137ed1cbd270f62d30188a41a3b0f8cccc4b6bb47"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "M06-target",
+          "pid": 42903,
+          "observation": "72a2084b300f491cf967bec94f9100ac60cdc8c9599c759ce41c6a3c9c185d51",
+          "raw": "3faa40b071068ba4319f1f674b4bf580930e6048f4ea03f5fd6b7ca4a59b6fad"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "N317-equal-req-seed",
+          "pid": 43020,
+          "observation": "c151e6ca79e80b9ffc682ae6bdf58b702708226b0cf6f11123d62ad486ca6581",
+          "raw": "66646527564ba400f0df47a2807eef63448c1a42cac063182f310ef9d0132981"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "N318-equal-req-keep",
+          "pid": 43021,
+          "observation": "9d3992014dbd77f562e685160fb2d8a928c927c0cdde4285a642f449c2dd1382",
+          "raw": "d7a0d635edc3126e10bd257d3db5c78c985ba2ce863b35161018b121a133a973"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "N303-size-opt-seed",
+          "pid": 42996,
+          "observation": "a6f76050d2906c767185e6981ad066c116334ee92d43fae05bf5d71fa04b8bdc",
+          "raw": "c4014bf9f827d5a5274e809a258d41b7cade36c910c4872161212cdadf432ddd"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "M05-map",
+          "pid": 42864,
+          "observation": "f9f48ed5fc08aa323b4b2507758cdba795535af68f8e8d385d048dc62cc70bf6",
+          "raw": "7646f0222e672faf82fe288800f59466a09f764ae35aee000a837e7f79e09013"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "N315-present-opt-seed",
+          "pid": 43018,
+          "observation": "21f0992f1a672916474f3292739337632ed2251ff29c4e70012cc0f552b780f9",
+          "raw": "bb49822f4c436f8fe38b16fe29253ba672cd32971225db3ed62da121d979c45a"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "N313-present-req-seed",
+          "pid": 43016,
+          "observation": "5c4c95e6cf042a0dfba69af5bdf90cb329a3383d3716bfe6e3c60362c3f6acef",
+          "raw": "1bbf97e4bf0e2245332454b4a5744ea675aa87140ac1b757a2f118871b24a8cd"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "M10-target",
+          "pid": 42964,
+          "observation": "89ddb9f2c4672304d5a32b65bb2de6af3db8814f4fe9c65266af33789deae492",
+          "raw": "8ccd1fa132d1b7c1cb15600c9716a8c8a0bdf7d8dbe316f5cbd70a1acb277582"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "M08-baseline",
+          "pid": 42908,
+          "observation": "71dbae0a0e1c6b4cf7f39c7fdb0b395c14f272d370df55e571a3fd95deac7305",
+          "raw": "6eef1527d7b64c209b47ad51bd7cc512d7798a15b46bb924cf83de28a3779f9d"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "M09-baseline",
+          "pid": 42921,
+          "observation": "baccb626d5a676e2fb914661394c68d7058c3acd8c4caa4abd3547b59c402377",
+          "raw": "d49df79f28d1d4894a5663107dc3092acd7c1d55b75bb43eab1c35556b2f27e9"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "N301-size-req-seed",
+          "pid": 42994,
+          "observation": "509495e267858ce85342a5d549d9217a73d39d3f015b4af234456c9400ef3b13",
+          "raw": "b6fb452c2c4f3dc039e55e6db34d2fb70bad24342f6d6bb535664af8f9d5b2fc"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "N311-absent-opt-seed",
+          "pid": 43014,
+          "observation": "5fd651ada534dee00104d275f891a8e95b4d8c46aafc28dd3ab59b9870015272",
+          "raw": "9f4b3e9dda4b653fb6cdc1744ed5ff46c41d2978142f65acfd7d871c3bacbdbe"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "N302-size-req-keep",
+          "pid": 42995,
+          "observation": "f7ef2bf856bed603e3da4c7ac7402331128cbfba860e60a0c80660f7a2c5df95",
+          "raw": "f0e88d5b50504d5f097d2fe623a0e4cb043aded1eafc15687eb32cbb051c4bfb"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "N316-present-opt-keep",
+          "pid": 43019,
+          "observation": "c10ba32ddeafa4514de7e80c931bb1870a7b211473e5804dbb572b6d4c47b0c1",
+          "raw": "dbfb21cd61c518f9737a25cb62167b7d3f4505bf6b312fa71184cf00594dfd1f"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "M06-baseline",
+          "pid": 42895,
+          "observation": "b7ca9e837e70553943d57c2f03b4a45e1fac30912b5ed4a0df7b92a62805c0cd",
+          "raw": "1bddb650c4be3bf186af8abfc43956a4a2c70e4a1d6fd552f4d1fe7b2a252e7a"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "M07-baseline",
+          "pid": 42982,
+          "observation": "3c5aa6e2169c7182224dc7dc6c60b1496f99a1918180f41f1a2463e1860248c5",
+          "raw": "e41ed05469b7fa67eab347ef70c7c79142651349f881d6ce4ab66d6503e3d8ec"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "M09-target",
+          "pid": 42951,
+          "observation": "e7e8d3b6572e73bafd5682ced8dbb15b3fa8d48125b2204d0e7f989390fc49e6",
+          "raw": "c7b9a7c2f1d96889fb92844b963cb36b1736eb48f69ec6725fd31684d5177e46"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "N309-absent-req-seed",
+          "pid": 43012,
+          "observation": "4b66724243a751d344ada19d53df03a701c1a91cc4980f632aca882e07bef4a5",
+          "raw": "817b8c07f892409f1ea0872b435aaa089d672347d0d8c729e3faa984958e0e89"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "N314-present-req-keep",
+          "pid": 43017,
+          "observation": "d6ad7911bdcb776090512804c09a63d5ba75eb0407d64c78b09967d97308764d",
+          "raw": "eef2a11f7cdc6b37a1dd4ad7037a025e5d6cbdfa2aaf46e0ea0ef8285f6e9d51"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "M07-target",
+          "pid": 42990,
+          "observation": "ba5bbec9107818ea73addaad7ca147c218b3b21a5b51cb50abc7781b83ec32e7",
+          "raw": "bc6aa70854ec72dc24fcd2af86ccaa1827c177145cc5141d09f71a42c223c59b"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "N319-equal-opt-seed",
+          "pid": 43022,
+          "observation": "1ebed353bb4a401f2ad850d35979dd75b00a80a216ad1a6946f1462527b8d9cc",
+          "raw": "b61ca1b432f309971f43f6c8adfe5edcc806a4044413053162e597400c4e8670"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "N305-signed-req-seed",
+          "pid": 42998,
+          "observation": "62b0c95aabb79c3910aadbf0a215192ec9d2ca023d6dc8ecd1caf0f148516151",
+          "raw": "a37e80902c47c02018cb258dd57ed6faf34ada8a44361b81ae2d098f4cecd586"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "N310-absent-req-keep",
+          "pid": 43013,
+          "observation": "9d7208c793ce086da94717eb7b59809bca30748b4ec0e5fcedcbedb2f967beaf",
+          "raw": "d365be729b765b7d49b6931cdf9f40a134bb125a9a453f3afa3204db92496a74"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "M11-baseline",
+          "pid": 42969,
+          "observation": "20a11ed708d64a0e5683daab52b25cd2c3486c4a7c3164b729d15451f11a8f48",
+          "raw": "950d52ed978d2440f8a2fe48c5b3a6dfd9a9e151590e73a2be56db89453dc319"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "M10-baseline",
+          "pid": 42956,
+          "observation": "c314d2f46fb9dc8ffd66914f6b81ab737c3c456a8323a4b5c78509687d9a8884",
+          "raw": "51ae5ef6710ede10a8f5f0d6bb6851091902cc5f1d6e5ce9c1bfb7fb660cc1b5"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "M11-target",
+          "pid": 42977,
+          "observation": "076144104b9549e1e168b7a7e36d7442b38bfc6d509ed2b8888e4198824ce72e",
+          "raw": "da1276017af2e7ae0c425837b1f3d9eda40d561f3bb1a876d207a5ae8a95cf12"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "N307-signed-opt-seed",
+          "pid": 43000,
+          "observation": "aa8eb8e7d3ef38b176d464b6dbb3d741e3329826219b7df45b6853f6b14c0a57",
+          "raw": "2587caab7a5cf3b6d88e4855580d63f22e7b6505b4272317d9d7ae221ba34767"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "N312-absent-opt-keep",
+          "pid": 43015,
+          "observation": "b36e0d9c7a3bf0d54159fe447fa109377458856d9db7569daa0532ac6ac2e73f",
+          "raw": "bc6967b7b89c2924ef386b8b43e8c636b73066c58c01ec204d9c0cb8c4e0ec18"
+        },
+        {
+          "role": "methods",
+          "run": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+          "case": "N308-signed-opt-keep",
+          "pid": 43001,
+          "observation": "a7cbb4c7db6fe5581e74a734d8b47a298bf291a255967dca083f57dc300d195f",
+          "raw": "64d855ec73b2e96b4909d83cc07e71ea47267e2a72e24961c10698b7aaecfda1"
+        },
+        {
+          "role": "values",
+          "run": "aa8b6134-25b2-4b8d-ae0f-7f0d45984416",
+          "case": "H2-active",
+          "pid": 44574,
+          "observation": "7f635dbe3ec14f154a2404bc6d56b79c55238a563fd16d9e6b24905833a2ea4e",
+          "raw": "820d5f58bd6d2b9a3284ebce3ba144bba70790c72fcf349880a6379941caa7d7"
+        },
+        {
+          "role": "values",
+          "run": "aa8b6134-25b2-4b8d-ae0f-7f0d45984416",
+          "case": "H2-value",
+          "pid": 44575,
+          "observation": "8edd7fb71b77b93de7be9d87f47fc959aa5a4a7f5f2a918ae4243d6d26a96c7d",
+          "raw": "9dd1b67bd979a7cffdf0403764876457b71b44a371fb0ec8a7f3667a2ea86b8c"
+        },
+        {
+          "role": "values",
+          "run": "aa8b6134-25b2-4b8d-ae0f-7f0d45984416",
+          "case": "H2-warm-closed",
+          "pid": 44591,
+          "observation": "86621722435d2229abd58ee4118b81243e2bab3b96b0880d0bfefb62fb8a6cec",
+          "raw": "1d68ec07d41e5cc79dfbb491e853bab430e0e6fb321e267e0a736dab2ad95162"
+        },
+        {
+          "role": "values",
+          "run": "aa8b6134-25b2-4b8d-ae0f-7f0d45984416",
+          "case": "H2-vararg",
+          "pid": 44592,
+          "observation": "863e48ec37a94c5570f5cdc2c209d04ac675016a2d41ccb0cf72d3f091bb4040",
+          "raw": "28f464227fd391b441f28fc2e02b06a5ddd065ca8fb2816d7e178a9e81ccf8d0"
+        },
+        {
+          "role": "values",
+          "run": "aa8b6134-25b2-4b8d-ae0f-7f0d45984416",
+          "case": "H2-nullable",
+          "pid": 44576,
+          "observation": "52e6a0e5aa301a06ece2a0d99eac6a21e85bbc814d3bb573dd50b1eca99bd4ff",
+          "raw": "5d23149d90897224d7d00985f8d1ce98c6f6c51f2082eab9ecacb7e97db82318"
+        },
+        {
+          "role": "values",
+          "run": "aa8b6134-25b2-4b8d-ae0f-7f0d45984416",
+          "case": "H2-closed",
+          "pid": 44578,
+          "observation": "b4501c417f2b0205f7eea882dec169e4f282f30df2cf1373075cd92696d3a647",
+          "raw": "ae82c41db9c7bc23afe8fe42fd2c8e39affea285e2afe32a8e745ff37ec39655"
+        },
+        {
+          "role": "values",
+          "run": "aa8b6134-25b2-4b8d-ae0f-7f0d45984416",
+          "case": "H2-warm-nullable",
+          "pid": 44580,
+          "observation": "7e0f5b7835faa774ab897b800eed588c7589240c73cfa515fe516b62703657aa",
+          "raw": "a70352dc3b9846793b56615258aef24d0581d1de6636a34dd6dd90d0855bf398"
+        },
+        {
+          "role": "values",
+          "run": "aa8b6134-25b2-4b8d-ae0f-7f0d45984416",
+          "case": "H2-warm-value",
+          "pid": 44579,
+          "observation": "2c880a1ce7a14027f2a67a48e632f0c62e4ba0e564e5ab7a10d6cbc192c187c9",
+          "raw": "199fb10159b6eea71a533740e5a3f75aeff3aaeca8bb032e8ed3074d07ffac2e"
+        },
+        {
+          "role": "values",
+          "run": "aa8b6134-25b2-4b8d-ae0f-7f0d45984416",
+          "case": "H2-size",
+          "pid": 44593,
+          "observation": "2809b6bd6dde850fe9a392ddab41d05bd15cff9e3ea4a75e08ee484f0cb72783",
+          "raw": "6019979eb0b8ff2336e900f5e056636d6837ceb3f707fdac9d9613dc58f187df"
+        }
+      ]
+    },
+    {
+      "path": "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/maintenance/pi-59-4251a959-3387-4015-9905-26649f33466e/public",
+      "sha256": "c14c26290c6b430b14ec5dfbd6fcebc43d23f8f4cd9203a746afe48567f2f62a",
+      "zip": "9e1c1ebc3379735b7bb0945eb702c5bf8eaec618e052507bc1a84d13880c16e5",
+      "runs": [
+        {
+          "role": "offBox",
+          "run": "150c3b9a-7c1c-4eaa-a6f3-54a37f782a94",
+          "case": "M07-ordinary-target",
+          "pid": 51815,
+          "observation": "24e161418ca4ce01bf6fb8fa833ccb55b4f685a8e18acf049aaa300c718bd6c8",
+          "raw": "9869edec9f4e5ebaedf34be22d5f8c63bbb088a9754abc447598db72f95cd1d0"
+        },
+        {
+          "role": "offBox",
+          "run": "150c3b9a-7c1c-4eaa-a6f3-54a37f782a94",
+          "case": "O01-feature-OFF-baseline",
+          "pid": 51785,
+          "observation": "10caa47a46a58de69ffb8670773ab98b036b9e7ea574a5f11395a13d759be987",
+          "raw": "763f0a14bb0ad4255478237ecd9d0c5f3aa6cb83d0ad01638775c2166b19eb84"
+        },
+        {
+          "role": "offBox",
+          "run": "150c3b9a-7c1c-4eaa-a6f3-54a37f782a94",
+          "case": "M07-ordinary-baseline",
+          "pid": 51789,
+          "observation": "5a60bf72848e2be29be804e1283973b879c99230e59a32fe32fa5cd464d405cf",
+          "raw": "f900fb161dbb2edcd2a644e35d3549f6fd39a8e53f9ad3c90c1b921f314e8ce9"
+        }
+      ]
+    }
+  ],
+  "packages": {
+    "release": {
+      "build": "b7c4481a-de0b-4bf1-bb32-9e9ca22ff510",
+      "observations": "a820572a-8d3f-4f63-997d-64143564c756",
+      "source": "cdab2397-0314-4929-b55a-e509d3117caa",
+      "seal": "5b90e8d09d64c9d68bfc19d4f78916411ca61aa8d0ad55fedfc4984d45b54560",
+      "native": "1863969bbcbf85b3a353475dd9ad49de1ee8ecb2e34aea2d0a90f27816402d96",
+      "actions": 285,
+      "graph": "f031f00821f079d51be90b305302470b077f79f2e1eb1cc7230120ad28e3d24d",
+      "inputs": {
+        "vm/Object.cpp": "ce50cc0937d1e1830f3bdd13220e958aeeb6874f64f450c3e4b30801f662744a",
+        "vm/AssemblyShadowTypeResolver.cpp": "ce86a7b9c4be9261284f685f18ba756a7f5dced119e98fac2952e4cc98bfae71",
+        "hybridclr/metadata/BlobReader.h": "a17d3c49f24bb8cad00f9e045a5fde9e22ccab51eb9ab7c711ee9ac323b960ca",
+        "hybridclr/metadata/InterpreterImage.cpp": "a34d0378f41c44fbc0d1fb8f74a37f17f2c53659b3bde4a2338984ae56089b6c",
+        "hybridclr/generated/AssemblyManifest.cpp": "3e672fe1f11263f9c3af3bf291d31b8ae257599f77652086eb17c2779e050af9",
+        "hybridclr/generated/MethodBridge.cpp": "65f2d1993808492e31396c554c7e3301bc338d13a7be4680b55e1745e165c47c",
+        "hybridclr/generated/UnityVersion.h": "99832a07b756d2d73c89868d9b040dde7397b6ba1b5b189c744db440ccd0a2ff"
+      }
+    },
+    "debug": {
+      "build": "57ae4833-8cdb-4597-8e00-b252a194177e",
+      "observations": "ce9be018-aba7-4ad5-8485-7f4d14386544",
+      "source": "e08a1990-6b28-43e3-a83e-749d3a4f394a",
+      "seal": "d6c544efdd55f0cf0261fde8baab3910a60c36e3273346641a7fb5f78260057e",
+      "native": "8bdb1d20bb9ee7d582e581c3c0f99f812642da56c0e8d6942eb95b0229f7a465",
+      "actions": 285,
+      "graph": "142787992b369a2f0872a8ff0cb9627bd49538f5162f82e7ebded923c2d8b26a",
+      "inputs": {
+        "vm/Object.cpp": "ce50cc0937d1e1830f3bdd13220e958aeeb6874f64f450c3e4b30801f662744a",
+        "vm/AssemblyShadowTypeResolver.cpp": "ce86a7b9c4be9261284f685f18ba756a7f5dced119e98fac2952e4cc98bfae71",
+        "hybridclr/metadata/BlobReader.h": "a17d3c49f24bb8cad00f9e045a5fde9e22ccab51eb9ab7c711ee9ac323b960ca",
+        "hybridclr/metadata/InterpreterImage.cpp": "a34d0378f41c44fbc0d1fb8f74a37f17f2c53659b3bde4a2338984ae56089b6c",
+        "hybridclr/generated/AssemblyManifest.cpp": "3e672fe1f11263f9c3af3bf291d31b8ae257599f77652086eb17c2779e050af9",
+        "hybridclr/generated/MethodBridge.cpp": "65f2d1993808492e31396c554c7e3301bc338d13a7be4680b55e1745e165c47c",
+        "hybridclr/generated/UnityVersion.h": "99832a07b756d2d73c89868d9b040dde7397b6ba1b5b189c744db440ccd0a2ff"
+      }
+    },
+    "off": {
+      "build": "2edaffda-488f-421a-aa60-804a27cd6a3a",
+      "observations": "0eac555f-aed9-4904-ae9f-b7d14e171d9d",
+      "source": "2dc5c071-3a3f-481d-9725-edfd0741a444",
+      "seal": "0e533d013d36c9b2201278554715ca00d9cf7cb0f721e5e1c7a29dd051a16711",
+      "native": "c740d7c802adc3dd688ad0a7d5d7e6af55b0751c0aa5a0e180a5993fbe57f534",
+      "actions": 285,
+      "graph": "be04c9dfb55756fa7fab88ec33b613c5ceeebfe41251303fc9cb84ec3ecc06e7",
+      "inputs": {
+        "vm/Object.cpp": "ce50cc0937d1e1830f3bdd13220e958aeeb6874f64f450c3e4b30801f662744a",
+        "vm/AssemblyShadowTypeResolver.cpp": "ce86a7b9c4be9261284f685f18ba756a7f5dced119e98fac2952e4cc98bfae71",
+        "hybridclr/metadata/BlobReader.h": "a17d3c49f24bb8cad00f9e045a5fde9e22ccab51eb9ab7c711ee9ac323b960ca",
+        "hybridclr/metadata/InterpreterImage.cpp": "a34d0378f41c44fbc0d1fb8f74a37f17f2c53659b3bde4a2338984ae56089b6c",
+        "hybridclr/generated/AssemblyManifest.cpp": "3e672fe1f11263f9c3af3bf291d31b8ae257599f77652086eb17c2779e050af9",
+        "hybridclr/generated/MethodBridge.cpp": "65f2d1993808492e31396c554c7e3301bc338d13a7be4680b55e1745e165c47c",
+        "hybridclr/generated/UnityVersion.h": "99832a07b756d2d73c89868d9b040dde7397b6ba1b5b189c744db440ccd0a2ff"
+      }
+    },
+    "ordinary": {
+      "build": "27810932-e37b-48b4-a845-9bec8b3b3ed0",
+      "observations": "f86a9e12-2fbc-40d7-af6b-423df788497b",
+      "source": "c8a72984-731f-4fde-95ac-86f517c9d118",
+      "seal": "07d35ecfed159c3bbf3f87b195789133d5ddcf43e43e5a4e21d9081fcf4d1f78",
+      "native": "8184fc3172af48ceeca294d3993567e1db57ba213dc2f713fbca9c6cb97e6684",
+      "actions": 285,
+      "graph": "f20bb66279fd47662c694f368b0936107adbc85dda8b39c354e8e748ac334217",
+      "inputs": {
+        "vm/Object.cpp": "ce50cc0937d1e1830f3bdd13220e958aeeb6874f64f450c3e4b30801f662744a",
+        "vm/AssemblyShadowTypeResolver.cpp": "ce86a7b9c4be9261284f685f18ba756a7f5dced119e98fac2952e4cc98bfae71",
+        "hybridclr/metadata/BlobReader.h": "a17d3c49f24bb8cad00f9e045a5fde9e22ccab51eb9ab7c711ee9ac323b960ca",
+        "hybridclr/metadata/InterpreterImage.cpp": "a34d0378f41c44fbc0d1fb8f74a37f17f2c53659b3bde4a2338984ae56089b6c",
+        "hybridclr/generated/AssemblyManifest.cpp": "3e672fe1f11263f9c3af3bf291d31b8ae257599f77652086eb17c2779e050af9",
+        "hybridclr/generated/MethodBridge.cpp": "65f2d1993808492e31396c554c7e3301bc338d13a7be4680b55e1745e165c47c",
+        "hybridclr/generated/UnityVersion.h": "99832a07b756d2d73c89868d9b040dde7397b6ba1b5b189c744db440ccd0a2ff"
+      }
+    },
+    "dispatch": {
+      "build": "34c9c851-7313-4a2e-a5a2-dcd1636b99be",
+      "observations": "1679385e-e31e-423d-80fd-3e7c30eb9b38",
+      "source": "89d9fe0f-17b4-4014-9280-c496473d6dfd",
+      "seal": "fc1c889ec1e61359e10531d64575eb0dc97acc9b52f03d6053bc67789fa7abe5",
+      "native": "21ca2d55cc88c6be2a4859a66eae9a4a7e3003067aa9be259bc999997614c300",
+      "actions": 285,
+      "graph": "f49bfa7a56773bef87cd5156a6be582c8362c0b8df3740749a81933e79de8bf8",
+      "inputs": {
+        "vm/Object.cpp": "ce50cc0937d1e1830f3bdd13220e958aeeb6874f64f450c3e4b30801f662744a",
+        "vm/AssemblyShadowTypeResolver.cpp": "ce86a7b9c4be9261284f685f18ba756a7f5dced119e98fac2952e4cc98bfae71",
+        "hybridclr/metadata/BlobReader.h": "a17d3c49f24bb8cad00f9e045a5fde9e22ccab51eb9ab7c711ee9ac323b960ca",
+        "hybridclr/metadata/InterpreterImage.cpp": "a34d0378f41c44fbc0d1fb8f74a37f17f2c53659b3bde4a2338984ae56089b6c",
+        "hybridclr/generated/AssemblyManifest.cpp": "3e672fe1f11263f9c3af3bf291d31b8ae257599f77652086eb17c2779e050af9",
+        "hybridclr/generated/MethodBridge.cpp": "65f2d1993808492e31396c554c7e3301bc338d13a7be4680b55e1745e165c47c",
+        "hybridclr/generated/UnityVersion.h": "99832a07b756d2d73c89868d9b040dde7397b6ba1b5b189c744db440ccd0a2ff"
+      }
+    },
+    "methods": {
+      "build": "79e2adc2-c9bd-40e4-a9c7-41ef8addcd9e",
+      "observations": "d9433f82-1fb7-4881-b6a4-78a7b6558f11",
+      "source": "0cc0ca6b-660e-4215-be1b-95a9ef2603d0",
+      "seal": "287b55ebb9ee20ff608717fd909474729bf1385c74068718be5907a218bc2c93",
+      "native": "1489cd8ead228a93182154db5f50e633a2099eedc3ca194412001f1be9ef2ed2",
+      "actions": 285,
+      "graph": "e7efcce5cb707ee3230fac91164d3cbc9530e32a7d38755b74bfdc5d550e3e35",
+      "inputs": {
+        "vm/Object.cpp": "ce50cc0937d1e1830f3bdd13220e958aeeb6874f64f450c3e4b30801f662744a",
+        "vm/AssemblyShadowTypeResolver.cpp": "ce86a7b9c4be9261284f685f18ba756a7f5dced119e98fac2952e4cc98bfae71",
+        "hybridclr/metadata/BlobReader.h": "a17d3c49f24bb8cad00f9e045a5fde9e22ccab51eb9ab7c711ee9ac323b960ca",
+        "hybridclr/metadata/InterpreterImage.cpp": "a34d0378f41c44fbc0d1fb8f74a37f17f2c53659b3bde4a2338984ae56089b6c",
+        "hybridclr/generated/AssemblyManifest.cpp": "3e672fe1f11263f9c3af3bf291d31b8ae257599f77652086eb17c2779e050af9",
+        "hybridclr/generated/MethodBridge.cpp": "65f2d1993808492e31396c554c7e3301bc338d13a7be4680b55e1745e165c47c",
+        "hybridclr/generated/UnityVersion.h": "99832a07b756d2d73c89868d9b040dde7397b6ba1b5b189c744db440ccd0a2ff"
+      }
+    },
+    "values": {
+      "build": "45597fb4-ce8d-4380-83f0-dd5d4e0b7654",
+      "observations": "aa8b6134-25b2-4b8d-ae0f-7f0d45984416",
+      "source": "f7d1be7e-09f3-4c4c-97de-31fef6c9f25e",
+      "seal": "289399c1438ce4c83beab6509b4e92b9aea10c26c669f8bf6b356690c3a158b3",
+      "native": "bf9a50ed6963b639cdddd2ca35bf0c796456c9f9774e7f32975e8b5349bd7487",
+      "actions": 285,
+      "graph": "5e0c1b67b52a49140751878905f2bb8857ec24b268420785d2f447423005fd45",
+      "inputs": {
+        "vm/Object.cpp": "ce50cc0937d1e1830f3bdd13220e958aeeb6874f64f450c3e4b30801f662744a",
+        "vm/AssemblyShadowTypeResolver.cpp": "ce86a7b9c4be9261284f685f18ba756a7f5dced119e98fac2952e4cc98bfae71",
+        "hybridclr/metadata/BlobReader.h": "a17d3c49f24bb8cad00f9e045a5fde9e22ccab51eb9ab7c711ee9ac323b960ca",
+        "hybridclr/metadata/InterpreterImage.cpp": "a34d0378f41c44fbc0d1fb8f74a37f17f2c53659b3bde4a2338984ae56089b6c",
+        "hybridclr/generated/AssemblyManifest.cpp": "3e672fe1f11263f9c3af3bf291d31b8ae257599f77652086eb17c2779e050af9",
+        "hybridclr/generated/MethodBridge.cpp": "65f2d1993808492e31396c554c7e3301bc338d13a7be4680b55e1745e165c47c",
+        "hybridclr/generated/UnityVersion.h": "99832a07b756d2d73c89868d9b040dde7397b6ba1b5b189c744db440ccd0a2ff"
+      }
+    },
+    "offBox": {
+      "build": "515c2101-2646-4167-a0d6-2ba3b8824cc5",
+      "observations": "150c3b9a-7c1c-4eaa-a6f3-54a37f782a94",
+      "source": "146c6172-8f99-454f-9285-3cf707e03a58",
+      "seal": "43c7911c7bf7d45715d425e83e62c9ef523aeae7fe540e37b383d7fa34413b1b",
+      "native": "cea3eb8fe01b13cecb8ee7065936a0adafcaa16761aceb414b7d705a261c72ed",
+      "actions": 285,
+      "graph": "0497ee2c0e41a93744bf24da29cf73300565fa278dbc7aa33137ca337c82f369",
+      "inputs": {
+        "vm/Object.cpp": "ce50cc0937d1e1830f3bdd13220e958aeeb6874f64f450c3e4b30801f662744a",
+        "vm/AssemblyShadowTypeResolver.cpp": "ce86a7b9c4be9261284f685f18ba756a7f5dced119e98fac2952e4cc98bfae71",
+        "hybridclr/metadata/BlobReader.h": "a17d3c49f24bb8cad00f9e045a5fde9e22ccab51eb9ab7c711ee9ac323b960ca",
+        "hybridclr/metadata/InterpreterImage.cpp": "a34d0378f41c44fbc0d1fb8f74a37f17f2c53659b3bde4a2338984ae56089b6c",
+        "hybridclr/generated/AssemblyManifest.cpp": "3e672fe1f11263f9c3af3bf291d31b8ae257599f77652086eb17c2779e050af9",
+        "hybridclr/generated/MethodBridge.cpp": "1f8bcc5de4972e198c9c0f6855285ee656a3c55fbc1989465600fee20070892c",
+        "hybridclr/generated/UnityVersion.h": "99832a07b756d2d73c89868d9b040dde7397b6ba1b5b189c744db440ccd0a2ff"
+      }
+    }
+  },
+  "records": {
+    "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo/Docs/AssemblyShadow/History/M07R/H2/2026-12-16-round-1/H2-GateReview.md": "bea531a276e559add92a38d189ed2d663aca41390d59f3978f2f054530a0c3c7",
+    "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo/Docs/AssemblyShadow/History/M07R/H2/2026-12-16-round-1/H2-Decision.json": "11028b6df9a92e015e963984e9c31ec0b548bb4e26193ca0f4f30242dce62681",
+    "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/excluded.json": "377b330205b7ad74165e8fdb2ce599e8f8df9faae8653b91b065dc257e9b18d1",
+    "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/run.log": "30228357030b8be216426fd60b0cb1e8aa44b4801d0e3564fcc0662a502b2ffb",
+    "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/reg0.log": "0eef6c535918896c2e180079d15cd5c95c577bd62462e3cdb9a11f2032068ee3",
+    "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/reg1.log": "4104c1253b5d0c6c5d46dccbacb0825aa919488067bd8745319d5cf257d50d7a",
+    "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/maintenance/pi-59-4251a959-3387-4015-9905-26649f33466e/public/generated.zip": "56cf8cc890720f2aa4769be702f11ac1a96a6313c5bf1c5fa643ba3d661c2262",
+    "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/maintenance/pi-59-4251a959-3387-4015-9905-26649f33466e/public/binding.json": "a9e928ea8e881d573895e934bd4ba0b605710ee604cd7a6c23f5998ca4643d41",
+    "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/maintenance/pi-59-4251a959-3387-4015-9905-26649f33466e/public/bridge.json": "d05de4078d0c58d56cea896bfaec913c7dd94ba6f34da925e9065a639241d6a2",
+    "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/maintenance/pi-59-32e3e4fe-4667-40e2-8cd2-d8078b17a37c/public/shared-source-inputs.json": "e36bec0dbc2189b81a566ee44ff14f5d70364549f4dc21df9e0c9a8d8f7d72d7"
+  },
+  "resourceDelta": [
+    [
+      "P01-patch",
+      "AssemblyA.Implementation.Internal",
+      "11bd580a64de1dc9d8393401d89ecb80e017240b9f2b02e6db2c649d348070aa",
+      "1a3e033a38077740028f5ffec36302b9acc535569fac20189322e4cc7f38ec79"
+    ],
+    [
+      "P02-patch",
+      "AssemblyA.Implementation.Extensibility",
+      "4e10677369389b7136f9d350a72bd8cc3bdefcbdc1a548bcad96c6bbbb03b191",
+      "820eb64688b807489ad0b00ff12c696e434a8546268648cc2519d61030d7f20d"
+    ],
+    [
+      "P02-patch",
+      "AssemblyA.Implementation.Internal",
+      "11bd580a64de1dc9d8393401d89ecb80e017240b9f2b02e6db2c649d348070aa",
+      "600698e458c03d8f03dee843b6ed0b3aea6c44dc319ef9fc5581ad55344433c0"
+    ],
+    [
+      "P02-patch",
+      "AssemblyShadowDemo.ExtensibilityConsumer",
+      "f6ed9c2805c6c0e51bd014994d6a64c4e2cdef53382f0f6bdd3a36e223ec780c",
+      "be81a4103046937834b547d1cf0aca77cf4d7ccb6dcc20ff9bbc9dd47933b0ee"
+    ],
+    [
+      "P03-patch",
+      "AssemblyA.Contracts",
+      "02acd4c46cb8f91cb432b4be494e3879e0381cf24d4d18326c7bc3395ab67c5c",
+      "8378682c8e35618162dee050e6b916ce680d0ddcb6ba7dd63fd2c132a0557950"
+    ],
+    [
+      "P03-patch",
+      "AssemblyA.Implementation.Extensibility",
+      "4e10677369389b7136f9d350a72bd8cc3bdefcbdc1a548bcad96c6bbbb03b191",
+      "1440bac4c6d7b436cf001ffbe704422cae54e1283e428740d8804ae3542b5f6f"
+    ],
+    [
+      "P03-patch",
+      "AssemblyA.Implementation.Internal",
+      "11bd580a64de1dc9d8393401d89ecb80e017240b9f2b02e6db2c649d348070aa",
+      "770adf4253aa357ff3e6d7b40b67cdeb8626509e0c29ad214c13c7b5d7b6feb6"
+    ],
+    [
+      "P03-patch",
+      "AssemblyShadowDemo.ContractsConsumer",
+      "f5af4aaa7ddbd1f830e5d8e56a200256427e490e7566be0c2e1ae22819be7741",
+      "9db4d0969c90964f4acce008348634468e9b0e781a7044ac7c3d4f2d423ac392"
+    ],
+    [
+      "P03-patch",
+      "AssemblyShadowDemo.ExtensibilityConsumer",
+      "f6ed9c2805c6c0e51bd014994d6a64c4e2cdef53382f0f6bdd3a36e223ec780c",
+      "cc3ab3caccae477e3c87ab2a7b07fc51e7af27015425ef1465428330f25450fd"
+    ],
+    [
+      "P04-patch",
+      "AssemblyA.Implementation.Internal",
+      "11bd580a64de1dc9d8393401d89ecb80e017240b9f2b02e6db2c649d348070aa",
+      "ee6d137eacb75ba8333c93323a2db796373fbe9b4b2ea910e7143e1e5d8ed555"
+    ],
+    [
+      "P05-patch",
+      "AssemblyA.Implementation.Internal",
+      "11bd580a64de1dc9d8393401d89ecb80e017240b9f2b02e6db2c649d348070aa",
+      "6bbd459c16f7cf6f6b3a8ae09691c5e7dc3a9e0ce448cb71332337b57ca19f8d"
+    ]
+  ]
+}

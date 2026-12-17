@@ -1,5 +1,9 @@
 # H2 round 1 follow-up · 2026-12-16
 
+**[H2 round 2 · PassedWithExplicitDeferredRisk](../../History/M07R/H2/2026-12-16-round-2/README.md)** · 2026-12-16. The owner accepted bounded R03, closed H2-01–04 and accepted R1–R3. M08A is eligible and has not started. X02 remains closed.
+
+## Historical submission for round 2
+
 [Owner decision](../../History/M07R/H2/2026-12-16-round-1/H2-Decision.json) and [four findings](../../History/M07R/H2/2026-12-16-round-1/H2-GateReview.md). Failed remains authoritative until same-gate review. No M08A, X02, deployment or production timing credit.
 
 ## Independent review and OFF supplement
