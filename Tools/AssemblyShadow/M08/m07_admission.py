@@ -72,6 +72,14 @@ def verify(job, patch):
     require(doc['scope'] == 'UnsignedDevelopmentOnly' and doc['patchId'] == patch and
             doc['loadOrder'] == ORDER[patch] and len(doc['catalog']) == 7, patch)
     expected = {'DLLs/'+name+'.dll' for name in ORDER[patch]}
+    metadata = doc['consistentAotMetadata']
+    expected.update('Metadata/'+name+'.bytes' for name in metadata)
+    require(doc['supplementalBytes'] == sum((payload/'Metadata'/(name+'.bytes')).stat().st_size
+                                            for name in metadata), 'supplemental bytes')
+    baseline = root.parents[1]/'Baselines/StandaloneOSX'/doc['baselineBuildId']
+    for name in metadata:
+        source = baseline/'PlayerInputs/LinkedPlayer/Assemblies'/name.lower()
+        require(sha(source) == sha(payload/'Metadata'/(name+'.bytes')), 'linked metadata')
     affected = set(doc['affectedBundles'])
     require(bool(affected) == (patch == 'P05') and affected == {x['name'] for x in doc['catalog'] if x['replaced']}, patch)
     expected.update('Bundles/'+name for name in affected)
