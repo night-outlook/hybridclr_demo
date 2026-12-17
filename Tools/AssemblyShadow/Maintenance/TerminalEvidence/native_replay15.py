@@ -98,15 +98,21 @@ def run(task, graph_name, expected, flavor):
     prepare(10)
     src=POOL/task
     resource=flavor in ('resource-on','resource-off')
+    origin=src
+    if flavor=='h2':
+        evidence=json.loads(read(src/'origin.json'))
+        origin=POOL/evidence['generation']
+        require(str(UUID(origin.name))==origin.name and origin.parent==POOL and
+                evidence['derivedGraph']==expected,'H2 source')
     project=src/('projects/resource-complete' if resource else 'diagnostic.project')
-    require((resource or read(src/'result.txt').startswith(b'Succeeded 0 ')) and
-            graph_name==Path(graph_name).name and (resource or flavor in ('ordinary','captured','boundary')),'source')
+    require((resource or read(origin/'result.txt').startswith(b'Succeeded 0 ')) and
+            graph_name==Path(graph_name).name and (resource or flavor in ('ordinary','captured','boundary','h2')),'source')
     graph=project/'Library/Bee'/graph_name
     cmds,link,install,objects=actions(graph,expected)
     if resource:
         app,config=resource_inputs(src,project,graph,cmds,link,flavor)
     else:
-        app=src/'Diagnostic.app'
+        app=origin/'Diagnostic.app'
     root=POOL/str(uuid4())
     root.mkdir(mode=0o700)
     print(root,flush=True)
@@ -267,7 +273,7 @@ def run(task, graph_name, expected, flavor):
         result.check_returncode()
     compare(before,inventory(dest),{NATIVE,SEAL,str(main.relative_to(dest))})
     require(inventory(app)==before,'original drift')
-    publish(root/'build.json',encode(config) if resource else read(src/'build.json'))
+    publish(root/'build.json',encode(config) if resource else read(origin/'build.json'))
     if flavor=='captured':
         (root/'diagnostic.project').mkdir()
         shutil.copytree(project/'stimuli',root/'diagnostic.project/stimuli')

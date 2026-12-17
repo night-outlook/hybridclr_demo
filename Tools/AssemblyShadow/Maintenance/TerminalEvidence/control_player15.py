@@ -70,6 +70,12 @@ def observe(job, app, case, rows, ordinary):
         path.chmod(0o400)
         require(digest(read(path))==row['sha256'], 'fixture')
         dlls.append(dict(name=row['assembly'],path=str(path),sha256=row['sha256']))
+    if case.get('h2'):
+        from .h2_values import fixture
+        dlls=[fixture(case['h2'],mode)]
+    if case.get('dispatch'):
+        import dispatch_matrix
+        dlls=[dispatch_matrix.target(job,mode)]
     if case.get('ordinary'):
         import modifier_ordinary as m
         dlls = [m.target(job/'fixtures',mode,create=True)]
@@ -84,7 +90,7 @@ def observe(job, app, case, rows, ordinary):
     main, = (app/'Contents/MacOS').iterdir()
     args = [str(main),'-batchmode','-nographics','-r03Request',str(path),'-r03Output',
             str(output),'-r03RunId',nonce,'-logFile',str(folder/'Player.log')]
-    tail = 'reject' if case.get('boundary') or case['outcome']=='admission-reject' else 'guard' if case.get('oldExecutionGuard') else None
+    tail = 'reject' if case.get('h2') or case.get('dispatch') or case.get('boundary') or case['outcome']=='admission-reject' else 'guard' if case.get('oldExecutionGuard') else None
     if tail:
         args.extend(['-r03NativeTail',tail])
     env = dict(HOME=str(folder),TMPDIR=str(folder),CFFIXED_USER_HOME=str(folder),
@@ -129,6 +135,15 @@ def observe(job, app, case, rows, ordinary):
     for item in dlls:
         require(digest(read(Path(item['path'])))==item['sha256'], 'fixture drift')
     data = loads(read(output))
+    if case.get('h2'):
+        from .h2_values import verify
+        result=verify(request,data,digest(read(path)),proc.pid)
+        publish(folder/'observed.json',encode(dict(case=mode,pid=proc.pid,result=result,acceptance=False)))
+        return
+    if case.get('dispatch'):
+        result=dispatch_matrix.verify(request,data,digest(read(path)),proc.pid,read(folder/'Player.log'),job)
+        publish(folder/'observed.json',encode(dict(case=mode,pid=proc.pid,result=result,acceptance=False)))
+        return
     if case.get('boundary'):
         import publication_boundary as boundary
         boundary.check_denial(mode,read(folder/'Player.log'))
@@ -171,6 +186,15 @@ def run(task):
     require(digest(inventory_bytes)=='bcb4fba174fdcf1368a66357d1220b83e8bcc7ba0825431be704bafd4b57071b','inventory')
     rows = {e['path']:e for e in json.loads(inventory_bytes)['files']}
     role = json.loads(read(job/'build.json'))['role']
+    if role=='h2-values':
+        from .h2_values import CASES
+        require((job/'measured.json').is_file(),'measured values')
+        origin=POOL/json.loads(read(job/'job.json'))['source']
+        base,=[c for c in json.loads(read(HERE.parents[1]/'R03/player-cases.json'))['cases'] if c['id']=='C03-moved-slot']
+        for case_id in CASES:
+            observe(run_root,app,dict(base,id=case_id,h2=origin,dlls=[]),rows,False)
+            require(members(app)==inventory,'values package drift')
+        return
     if role=='boundary-base':
         require((job/'measured.json').is_file() and json.loads(read(job/'job.json'))['flavor']=='boundary',
                 'boundary overlay required')
@@ -189,6 +213,21 @@ def run(task):
         require(len(cases)==14,'producer controls')
     if off_load:
         cases += [dict(cases[0],id='M07-ordinary-'+s,ordinary=True) for s in ('baseline','target')]
+    if (job/'measured.json').is_file():
+        recipe=json.loads(read(job/'job.json'))
+        if recipe['flavor']=='h2':
+            origin=json.loads(read(POOL/recipe['source']/'origin.json'))
+            if origin['role']=='dispatch':
+                import sys
+                sys.path[:0]=[str(HERE.parents[1]/'R03'),str(HERE.parents[1]/'R03IR')]
+                import dispatch_matrix, dispatch_stack
+                require(role=='candidate-release' and 'probe' in origin['changes'],'dispatch package')
+                dispatch_stack.target(run_root,create=True)
+                base,=[v for v in cases if v['id']=='C03-moved-slot']
+                for case_id in dispatch_matrix.CASES:
+                    observe(run_root,app,dict(base,id=case_id,dispatch=True,dlls=[]),rows,False)
+                    require(members(app)==inventory,'dispatch package drift')
+                return
     if (job/'measured.json').exists() and json.loads(read(job/'job.json'))['flavor']=='boundary':
         base,=[v for v in cases if v['id']=='C03-moved-slot']
         attempts=[]
