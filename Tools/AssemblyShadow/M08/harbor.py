@@ -72,6 +72,7 @@ def run(job, unity, phase, method, *arguments):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('task', type=UUID)
+    parser.add_argument('--delivery', action='store_true')
     parser.add_argument('--unity', type=Path, default=Path(
         '/Applications/Unity/Hub/Editor/2022.3.62f2/Unity.app/Contents/MacOS/Unity'))
     args = parser.parse_args()
@@ -95,6 +96,12 @@ def main():
         run(job, args.unity, 'v' + version, COMMAND + 'AssemblyShadowBuildCommands.CompileAndAnalyze',
             '-shadowPatchId', 'Harbor-v' + version, '-shadowDefine', 'HARBOR_PATCH_V' + version,
             '-shadowDevelopment', 'true')
+    if args.delivery:
+        from delivery import check
+        for patch in ('Harbor-v1', 'Harbor-v2'):
+            for phase in ('Prepare', 'Reopen'):
+                run(job, args.unity, patch + '-' + phase, COMMAND + 'ShadowDelivery.' + phase, '-shadowPatchId', patch)
+            check(project/'HybridCLRData/AssemblyShadow/Patches/StandaloneOSX', patch)
     run(job, args.unity, 'off', COMMAND + 'ShadowPlayerWorkflow.BuildOffControl')
 
 

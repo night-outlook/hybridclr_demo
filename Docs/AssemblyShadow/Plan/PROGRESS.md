@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**2026-12-16 · M08A 实施中**。[Harbor 首轮](../History/M08A/README.md)与[桥接清单实测](../History/M08A/harbor-inventory.json)完成。macOS arm64 开发版 ON/OFF 均观察到启动标记，v1/v2 共用基线，各自从一次编译产生不可部署的分析结果。PI 继续验证工具兼容、失败恢复与可迁移性，IR 复核变更，LV 复核实测。H2 R1–R3 和存储 V2 继续有效。M08B、H3、X02 及发布未放行。
+**2026-12-16 · M08B 开发中**。[M08A 工作流](../History/M08A/README.md)已完成两次补丁分析及[兼容性、失败恢复和普通热更检查](../History/M08A/harbor-validation.json)。IR 在包 89618f1 确认 LINK-08 和 BASELINE-09 的源码修正。迁移回放、当前版本的交付验证与独立审查仍待完成。H3 未裁决，M09 和 X02 保持关闭。
 
 
 **[H2 round 2 · PassedWithExplicitDeferredRisk](../History/M07R/H2/2026-12-16-round-2/README.md)** · 2026-12-16. The owner accepted bounded R03, closed H2-01–04 and accepted R1–R3. X02 remains closed.
