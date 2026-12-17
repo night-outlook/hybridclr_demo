@@ -54,16 +54,17 @@ def initialize(project):
         dict(dependencies=dependencies, testables=[PACKAGE]), indent=2))
 
 
-def run(job, unity, phase, method, *arguments):
+def run(job, unity, phase, method, *arguments, peak=16):
     project = job / 'project'
     log = job / (phase + '.log')
     if log.exists() or (project / 'Temp/UnityLockfile').exists():
         raise RuntimeError('Phase already used or Editor active')
     command = [str(unity), '-batchmode', '-nographics', '-quit', '-projectPath', str(project),
                '-buildTarget', 'StandaloneOSX', '-logFile', str(log), '-executeMethod', method, *arguments]
+    guard.prepare(peak)
     with (job / (phase + '.args')).open('x') as stream:
         json.dump(command, stream)
-    code = guard.supervise(command, 16, cwd=project)
+    code = guard.supervise(command, peak, cwd=project)
     print(phase, code, sha(log), flush=True)
     if code or 'Exiting batchmode successfully' not in log.read_text(errors='replace'):
         raise RuntimeError(str(log))

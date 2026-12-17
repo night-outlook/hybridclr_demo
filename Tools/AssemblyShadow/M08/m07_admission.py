@@ -3,11 +3,11 @@ import argparse
 import json
 import os
 from pathlib import Path
-import shutil
+import hashlib
 import subprocess
 from uuid import UUID, uuid4
 
-from harbor import DEMO, HERE, PACKAGE, COMMAND, guard, pins, run, sha
+from harbor import DEMO, HERE, PACKAGE, COMMAND, guard, pins, run as unity_run, sha
 from negative import require
 
 EDITOR = 'AssemblyShadowDemo.Editor.'
@@ -19,17 +19,36 @@ ORDER = {'P01': [INTERNAL], 'P02': [EXTERNAL, INTERNAL, EXT_USER],
          'P04': [INTERNAL], 'P05': [INTERNAL]}
 
 
+def run(job, unity, phase, method, *args):
+    # Additional phase estimate after import, not cumulative retained project size.
+    unity_run(job, unity, phase, method, *args, peak=10 if phase in ('on', 'install') else 6)
+
+
+def fixed_image(project):
+    source = DEMO/'Docs/AssemblyShadow/History/M07R/R03/local-validation-20261003-batch-k-return-required/preflight/ignored-historical-input/AssemblyShadowBaseline.HotUpdate.dll.bytes'
+    target = project/'Assets/StreamingAssets/AssemblyShadow/M00'/source.name
+    require(sha(source) == '9108a2396fd1a292a1446a96b6e61ac19108fd930d8d2b70edb4c3af72780e27', 'fixed image')
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open('xb') as file:
+        file.write(source.read_bytes())
+    require(sha(target) == sha(source), 'image copy')
+
+
 def setup(job, unity):
     job.mkdir()
     project = job/'project'
     project.mkdir()
     # Export only tracked inputs. No Library, user work or prior artifacts.
+    revisions = pins(project)
+    revision = revisions['demo']['revision']
     bundle = job/'inputs.tar'
-    subprocess.run(['git', '-C', DEMO, 'archive', '--format=tar', '-o', bundle, 'HEAD',
+    subprocess.run(['git', '-C', DEMO, 'archive', '--format=tar', '-o', bundle, revision,
                     'Assets', 'ProjectSettings', 'Packages'], check=True)
     subprocess.run(['tar', '-xf', bundle, '-C', project], check=True)
-    shutil.copyfile(HERE/'M07Admission.cs', project/'Assets/AssemblyShadowDemo/Editor/M07Admission.cs')
-    (project/'ProjectSettings/AssemblyShadowSourcePins.json').write_text(json.dumps(pins(project), indent=2))
+    fixed_image(project)
+    adapter = subprocess.check_output(['git', '-C', DEMO, 'show', revision+':Tools/AssemblyShadow/M08/M07Admission.cs'])
+    (project/'Assets/AssemblyShadowDemo/Editor/M07Admission.cs').write_bytes(adapter)
+    (project/'ProjectSettings/AssemblyShadowSourcePins.json').write_text(json.dumps(revisions, indent=2))
     manifest = project/'Packages/manifest.json'
     data = json.loads(manifest.read_bytes())
     data['dependencies'][PACKAGE] = 'file:' + str(DEMO.parent/'hybridclr_unity')
@@ -57,8 +76,27 @@ def verify(job, patch):
     require(bool(affected) == (patch == 'P05') and affected == {x['name'] for x in doc['catalog'] if x['replaced']}, patch)
     expected.update('Bundles/'+name for name in affected)
     require(expected == {x['path'] for x in doc['files']}, patch)
-    for item in doc['files']:
-        require(sha(payload/item['path']) == item['sha256'] == sha(pending/'Content'/item['path']), item['path'])
+    captured = json.loads((root/patch/'analysis.json').read_bytes())
+    require(doc['snapshotHash'] == captured['snapshotHash'] and
+            doc['baselineSha256'] == captured['baselineSha256'], 'analysis identity')
+    for base in (payload, pending/'Content'):
+        paths = list(base.rglob('*'))
+        require(not any(f.is_symlink() for f in paths), 'unexpected link')
+        files = {f.relative_to(base).as_posix(): f for f in paths if f.is_file()}
+        require(set(files) == expected | {'deployment.json'}, 'unexpected payload')
+        rows = sorted(sha(f) + ' ' + name for name, f in files.items())
+        require(hashlib.sha256(('\n'.join(rows)).encode()).hexdigest() == record['contentSha256'], 'content')
+        for item in doc['files']:
+            f = files[item['path']]
+            require(sha(f) == item['sha256'] and f.stat().st_size == item['size'], item['path'])
+    names = {entry['name'] for entry in doc['catalog']}
+    require(len(names) == 7, 'duplicate bundle')
+    for entry in doc['catalog']:
+        require(entry['assets'] and set(entry['dependencies']) <= names - {entry['name']}, 'bundle catalog')
+        if entry['replaced']:
+            require(sha(payload/'Bundles'/entry['name']) == entry['sha256'], 'bundle hash')
+        else:
+            require(entry['baselineSha256'] == entry['sha256'], 'unaffected bundle')
     print(patch, record['manifestSha256'], flush=True)
 
 
@@ -99,7 +137,7 @@ if __name__ == '__main__':
     parser.add_argument('phases', nargs='+', choices=['setup', *ORDER])
     args = parser.parse_args()
     require(json.loads(guard.LOCK.read_bytes())['pid'] in (os.getpid(), os.getppid()), 'lock owner')
-    guard.prepare(16)
+    guard.prepare(10)
     job = guard.POOL/str(args.job)
     for phase in args.phases:
         if phase == 'setup':
