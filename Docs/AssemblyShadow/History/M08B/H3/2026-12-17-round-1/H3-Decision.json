@@ -1,0 +1,85 @@
+{
+  "gate": "H3",
+  "reviewRound": 1,
+  "verdict": "Failed",
+  "decisionAuthority": "Project owner",
+  "decisionDate": "2026-12-17 America/Los_Angeles",
+  "recordedAt": "2026-12-17T02:56:58.874476-08:00",
+  "ownerStatement": "同意你的审查结论，H3 正式裁决为 Failed。请记录裁决并将完整审查报告、四项 findings 和 R1–R6 剩余风险交接给 PI，待修复、验证和独立复核完成后再进行 H3 复审。",
+  "reviewerThread": "01a27f0d-99b2-7972-9254-b28aaa8b9e99",
+  "recipient": "01a27ca1-c076-7701-8f18-1b1f64c324f1",
+  "reviewedHeads": {
+    "hybridclr_demo": "9689c4d20bccee100a3c8e0a839724b4e1c66ed2",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "04cb75c1aafbb42990ef54e94c38177b24c5fd58",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "generation": {
+    "schemaVersion": 1,
+    "unityVersion": "2022.3.62f2",
+    "target": "StandaloneOSX",
+    "architecture": "arm64",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclrUnity": "04cb75c1aafbb42990ef54e94c38177b24c5fd58",
+    "il2cppPlus": "c029e431527cc4da89c6bb373397d465f9da738b",
+    "demo": "088eadd5df81a4e95d1a51a81b1ad7dc60fb72c3"
+  },
+  "originalHandoff": {
+    "status": "PendingOwnerDecision",
+    "handoff": "9689c4d20bccee100a3c8e0a839724b4e1c66ed2",
+    "files": {
+      "Docs/AssemblyShadow/History/M08B/H3.md": "7bd4b667065404538e2bc9a0b2e0b2785efe1f3a87dffb2fb91d21d093550ddb",
+      "Docs/AssemblyShadow/History/M08B/m07-final.json": "83c790d371280263cd4e1511bb4a581a87161658c2457f7c04fd8619e45df4d1",
+      "Docs/AssemblyShadow/History/M08B/review-index.json": "f1c7870f5dd521779fb7f59baf35696c27831acd376e7040d4dea8e1bbca2aa8"
+    }
+  },
+  "H3Passed": false,
+  "ReadyForHumanReviewGate": false,
+  "mayEnterM09": false,
+  "mayEnterX02": false,
+  "releaseAuthorized": false,
+  "report": "H3-GateReview.md",
+  "reportSHA256": "ef4ab4a622ef7e732db42c17fa5fcc67e8197382b7cc105237f3ae8b9a4a698b",
+  "evidenceIndexSHA256": "f18a0791f0594171f3d472e7821d2477edcab14341fc2998ceca06d5884c34dd",
+  "reviewChecksumsSHA256": "3289755e8183b66ca9fcc1a1bbfd011bdef587450013341a473da0ba0f13bc87",
+  "findings": [
+    {
+      "id": "H3-01",
+      "severity": "High",
+      "status": "Open",
+      "title": "关键拒绝路径缺少可归属的发布前验证，阻塞",
+      "closureCriteria": "逐项对照 M08B 回归清单。对受改动影响的拒绝路径，通过正式入口分别验证缺包或混包、错误 native 库存、缺失泛型提供者、容量超限等情况。保存触发原因、未产生有效 ready 的目录证据和正常对照。未改变的既有用例可按 E5 提交可复用依据。这里发现的是证据缺口，没有观察到错误包已经获准。"
+    },
+    {
+      "id": "H3-02",
+      "severity": "Medium",
+      "status": "Open",
+      "title": "780 项测试缺少与最终源码的精确绑定，阻塞其作为最终版本回归证据",
+      "closureCriteria": "补交运行时采集的输入树与最终提交对应证明，或在固定源码、测试工程和配置下重跑受影响的 EditMode 套件。保存实际加载包的版本、工作区差异、过滤器、命令、原始日志及 XML 摘要。不得以修改历史 pin 代替验证。"
+    },
+    {
+      "id": "H3-03",
+      "severity": "Medium",
+      "status": "Open",
+      "title": "普通热更新的需求与预算使用不同输入，通用准入范围未封闭",
+      "closureCriteria": "若只支持固定普通集合，明确绑定实际装载镜像及其预算，并拒绝不受支持的变化。若支持更新，按实际目标集合统一计算需求、单项和总量，提供消费者可核对的身份。至少加入普通 DLL 增大、等长替换、固定镜像正常对照，证明选择和预算一致。不要强迫语义等价的编译副本与历史固定镜像具有相同 MVID。"
+    },
+    {
+      "id": "H3-04",
+      "severity": "Low",
+      "status": "Open",
+      "title": "Development 补丁的 PDB 选项未兑现",
+      "closureCriteria": "将启用的符号纳入清单和双进程复核，或明确将选项限于分析输出并告知使用者。验证开关两种取值及缺失符号的约定行为。"
+    }
+  ],
+  "residualRisks": {
+    "R1": "H2 scope continues. Verified Replace and conservative NativeLayoutAdmissionV1 only. Preserve original physical boxing identity. Exclude raw Stage, arbitrary retained handles and paired open generics with explicit nonzero size.",
+    "R2": "H2 coverage limits continue. Revalidate delivery, mismatched resources, termination, concurrency, restart and platform claims on the applicable builds. Preserve all prior exclusions.",
+    "R3": "H2 performance limits continue. H1 RSS increase about 18–19 MiB, R02 first allocation about 24% slower, four failed warm certificates and unmeasured boxing checks. No production SLA.",
+    "R4": "Original macOS ON app failed strict signature verification after ScriptingAssemblies.json changed. Preserve the failure. Correct the build and signing order and reverify the final original before relying on its runnable or distribution status.",
+    "R5": "Consistent provider registration, final page fit, native layout revalidation, transaction and activation remain unverified. Empty reverse and calli tables provide no nonempty coverage. Preserve platform, relocation, concurrency, recovery and possible ordering over-rejection limits.",
+    "R6": "Unsigned development receipts do not authenticate publishers. Preserve M09 trust and recovery obligations. Roll back with matching earlier baseline and tools in isolation, retaining original failures and all evidence."
+  },
+  "riskDisposition": "Carry forward H2 R1–R3 under the prior decision. Track R4–R6 without inferring additional risk acceptance or clearance.",
+  "next": "PI to coordinate H3 remediation, affected validation and independent review. Return a per-finding evidence matrix, pinned revisions, raw results, independent dispositions and updated R1–R6. Keep H3 failed until a new explicit owner decision. No automatic re-review or promotion. This record supersedes pending wording in the preserved report."
+}

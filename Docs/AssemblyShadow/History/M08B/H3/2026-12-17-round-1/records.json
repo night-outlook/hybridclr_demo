@@ -1,0 +1,308 @@
+{
+  "files": {
+    "Docs/AssemblyShadow/History/M07R/H2/2026-12-16-round-2/H2-Decision.json": "49d3f6a5cc3be1fe9063ac36d937a423bc6dc0dc0b4ad0be838f6ff5889c1034",
+    "Docs/AssemblyShadow/History/M08A/README.md": "9407834c33bca7d9e4e24e73314b275d4cb7fae810b528f71ce51aa1343ccce8",
+    "Docs/AssemblyShadow/History/M08A/harbor-first.json": "0781225cf1e879d15d273b5724addad37d52ffd8fcbc3b3d1c0a2c1d2ebcadce",
+    "Docs/AssemblyShadow/History/M08A/harbor-inventory.json": "ad3f7708d81589b10438dbb9c62b4e6693bb6bbb123554a9f346a5b63b5b26f4",
+    "Docs/AssemblyShadow/History/M08A/harbor-validation.json": "a8802bd04b051abf50b65f241523da4c1ec8471f7c4779c4e0b74c44dc73748f",
+    "Docs/AssemblyShadow/History/M08B/H3.md": "7bd4b667065404538e2bc9a0b2e0b2785efe1f3a87dffb2fb91d21d093550ddb",
+    "Docs/AssemblyShadow/History/M08B/README.md": "1eebee8e19331cec9a39427d106001fcbfebfb90e44f05bbe4208b98bba68f4a",
+    "Docs/AssemblyShadow/History/M08B/initial.json": "c9e84d641f8db808bd21cb08638a6dfb096b01f26c99c734f3e8d1edbe5624bb",
+    "Docs/AssemblyShadow/History/M08B/m07-delta.json": "2f60a8adea0533e723d560e12956ba6f2a479c287e8f0e60965acb7777e7a548",
+    "Docs/AssemblyShadow/History/M08B/m07-final.json": "83c790d371280263cd4e1511bb4a581a87161658c2457f7c04fd8619e45df4d1",
+    "Docs/AssemblyShadow/History/M08B/m07-interruption.json": "f65526e187fd8d09361ab1db4f5dfaff905726d44f343abf1ecfd50a7be1ca6a",
+    "Docs/AssemblyShadow/History/M08B/publish-interruption.json": "c94d8951476e4f98a28900287ff8fb87a598e3b89c6d76da2a2d979f63621ebd",
+    "Docs/AssemblyShadow/History/M08B/review-index.json": "f1c7870f5dd521779fb7f59baf35696c27831acd376e7040d4dea8e1bbca2aa8",
+    "Docs/AssemblyShadow/Plan/CURRENT_STATUS.md": "3e051d7e83af2b460a6ccb12800c3147a6f0ba111720b878ab364e25b022ce0a",
+    "Docs/AssemblyShadow/Plan/DESIGN.md": "5722e20f76692267f1c123c5ac7c638e595546f13902a4803d9b056b42a1629c",
+    "Docs/AssemblyShadow/Plan/EVIDENCE_CONTRACT.md": "c378c1f612ead43d90c4d31b9db123501762160943d12141a0c4d344744cc86e",
+    "Docs/AssemblyShadow/Plan/HUMAN_REVIEW_GATES.md": "3be86244cfa373fc7073d36fce95aa890053ed6c822cdae00a79501dfc7f0424",
+    "Docs/AssemblyShadow/Plan/PROGRESS.md": "3c8fe55a8abf88977fc9383d1428d23e04c31086751a5fc8f8fc00339126cab5",
+    "Docs/AssemblyShadow/Plan/VALIDATION_MATRIX.md": "1c0c95e528b08a25792fd2ac0e3e795611ff63602a4ec677dc89ca23efa59a65",
+    "Docs/AssemblyShadow/Plan/stages/M08A-workflow-and-version-contracts.md": "8ace81e614ab1d74bf3e8c5519d0ed50b1399c49b4de7b88f8e0e6bc93c0c958",
+    "Docs/AssemblyShadow/Plan/stages/M08B-deployment-admission.md": "fed4f33f0ccf15332054a3375a56cff905b5fb6880e6e68a5458ecfbb94eb467",
+    "Docs/AssemblyShadow/Plan/stages/M09-bootstrap-and-recovery.md": "f23c286642576f0fcb6265eb482d60ad7fd1c489eff35460de756551959265c6"
+  },
+  "checks": {
+    "harbor-first.json-main": {
+      "job": "41c7d4e9-325a-4670-a4d7-ec49234dab43",
+      "verified": [
+        "OFF.player.log",
+        "OFF.stdout",
+        "ON.player.log",
+        "ON.stdout",
+        "install.args",
+        "install.log",
+        "off.args",
+        "off.log",
+        "on.args",
+        "on.log",
+        "platform.args",
+        "platform.log",
+        "readback.json",
+        "resources.args",
+        "resources.log",
+        "setup.args",
+        "setup.log",
+        "v1.args",
+        "v1.log",
+        "v2.args",
+        "v2.log"
+      ],
+      "unavailableAtJobRoot": []
+    },
+    "harbor-inventory.json-main": {
+      "job": "c7e7ea40-b2e2-4164-a8b9-72b8e7aba842",
+      "verified": [
+        "OFF.player.log",
+        "OFF.stdout",
+        "ON.player.log",
+        "ON.stdout",
+        "install.args",
+        "install.log",
+        "off.args",
+        "off.log",
+        "on.args",
+        "on.log",
+        "platform.args",
+        "platform.log",
+        "readback.json",
+        "resources.args",
+        "resources.log",
+        "setup.args",
+        "setup.log",
+        "v1.args",
+        "v1.log",
+        "v2.args",
+        "v2.log"
+      ],
+      "unavailableAtJobRoot": []
+    },
+    "harbor-validation.json-compatibility": {
+      "job": "508c3d4e-e702-47ab-ae4a-7875516d836b",
+      "verified": [
+        "OFF.player.log",
+        "OFF.stdout",
+        "ON.player.log",
+        "ON.stdout",
+        "install.args",
+        "install.log",
+        "negative-compiler.log",
+        "negative-duplicate.log",
+        "negative-flag.log",
+        "negative-interrupt.log",
+        "negative-path.log",
+        "negative-repeat.log",
+        "off.args",
+        "off.log",
+        "on.args",
+        "on.log",
+        "platform.args",
+        "platform.log",
+        "pre-upgrade-pins.json",
+        "readback.json",
+        "recover.args",
+        "recover.log",
+        "release.args",
+        "release.log",
+        "resources.args",
+        "resources.log",
+        "restart.log",
+        "setup.args",
+        "setup.log",
+        "upgrade-compile.args",
+        "upgrade-compile.log",
+        "upgrade-install.args",
+        "upgrade-install.log",
+        "v1.args",
+        "v1.log",
+        "v2.args",
+        "v2.log"
+      ],
+      "unavailableAtJobRoot": []
+    },
+    "harbor-validation.json-ordinary": {
+      "job": "1cbd323a-e222-4c2e-a369-a1f1196c5c61",
+      "verified": [
+        "install.args",
+        "install.log",
+        "ordinary-player.log",
+        "ordinary.args",
+        "ordinary.log",
+        "original-signature.txt",
+        "platform.args",
+        "platform.log",
+        "player.stdout",
+        "setup.args",
+        "setup.log"
+      ],
+      "unavailableAtJobRoot": []
+    },
+    "initial.json-main": {
+      "job": "6156062a-8544-478f-8bca-80dec115ccd7",
+      "verified": [
+        "Harbor-v1-Prepare.log",
+        "Harbor-v1-Reopen.log",
+        "Harbor-v2-Prepare.log",
+        "Harbor-v2-Reopen.log",
+        "OFF.player.log",
+        "ON.player.log",
+        "install.log",
+        "off.log",
+        "on.log",
+        "platform.log",
+        "relocated.log",
+        "resources.log",
+        "setup.log",
+        "v1.log",
+        "v2.log"
+      ],
+      "unavailableAtJobRoot": []
+    },
+    "m07-delta.json-main": {
+      "job": "35b24c8d-44ed-4ca0-967e-00d9a72bc96a",
+      "verified": [
+        "P01-Analyze.log",
+        "P01-Prepare.log",
+        "P01-Reopen.log",
+        "P02-Analyze.log",
+        "P02-Prepare.log",
+        "P02-Reopen.log",
+        "P03-Analyze.log",
+        "P03-Prepare.log",
+        "P03-Reopen.log",
+        "P04-Analyze.log",
+        "P04-Prepare.log",
+        "P04-Reopen.log",
+        "P05-Analyze.log",
+        "P05-Prepare.log",
+        "install.log",
+        "on.log",
+        "plan-mutation.log",
+        "recovery.log",
+        "resources.log",
+        "setup.log",
+        "stage.log"
+      ],
+      "unavailableAtJobRoot": []
+    },
+    "m07-final.json-main": {
+      "job": "2c13c05d-e533-4199-a28f-0fdddd0022bb",
+      "verified": [
+        "P01-Analyze.log",
+        "P01-Prepare.log",
+        "P01-Reopen.log",
+        "P02-Analyze.log",
+        "P02-Prepare.log",
+        "P02-Reopen.log",
+        "P03-Analyze.log",
+        "P03-Prepare.log",
+        "P03-Reopen.log",
+        "P04-Analyze.log",
+        "P04-Prepare.log",
+        "P04-Reopen.log",
+        "P05-Analyze.log",
+        "P05-Prepare.log",
+        "P05-Reopen.log",
+        "install.log",
+        "on.log",
+        "plan-mutation.log",
+        "resources.log",
+        "restore.log",
+        "setup.log",
+        "stage.log"
+      ],
+      "unavailableAtJobRoot": []
+    },
+    "m07-interruption.json-main": {
+      "job": "35be17aa-2af5-4631-9cbe-9c176a7d2f99",
+      "verified": [
+        "P01-Analyze.log",
+        "P01-Prepare.log",
+        "install.log",
+        "on.log",
+        "resources.log",
+        "restart.log",
+        "setup.log"
+      ],
+      "unavailableAtJobRoot": []
+    },
+    "publish-interruption.json-main": {
+      "job": "0465beaa-0df1-43fd-9dab-83b3468bbbc5",
+      "verified": [
+        "P01-Analyze.log",
+        "P01-Prepare.log",
+        "P01-Reopen.log",
+        "install.log",
+        "on.log",
+        "resources.log",
+        "restart.log",
+        "setup.log"
+      ],
+      "unavailableAtJobRoot": []
+    }
+  },
+  "finalSessions": {
+    "INDEPENDENT_REVIEW": "6f6bce74-0029-419f-ae32-25f8be5b27ea",
+    "LOCAL_VALIDATION": "d4efdc2f-8dd4-4b66-bb4b-41fd3f46758e"
+  },
+  "adapter": "d178890b00bd4d4f6eb3abe655d2a3793aa1d82908e13c5f129979bd2f8c9877",
+  "pins": {
+    "schemaVersion": 1,
+    "unityVersion": "2022.3.62f2",
+    "target": "StandaloneOSX",
+    "architecture": "arm64",
+    "hybridclr": {
+      "url": "https://github.com/night-outlook/hybridclr",
+      "revision": "722a7736edf39094d76759aab1b0c1c6039c3870",
+      "localPath": "../../../assembly_shadow_h1r/hybridclr"
+    },
+    "hybridclrUnity": {
+      "url": "https://github.com/night-outlook/hybridclr_unity",
+      "revision": "04cb75c1aafbb42990ef54e94c38177b24c5fd58",
+      "localPath": "../../../assembly_shadow_h1r/hybridclr_unity"
+    },
+    "il2cppPlus": {
+      "url": "https://github.com/night-outlook/il2cpp_plus",
+      "revision": "c029e431527cc4da89c6bb373397d465f9da738b",
+      "localPath": "../../../assembly_shadow_h1r/il2cpp_plus"
+    },
+    "demo": {
+      "url": "https://github.com/night-outlook/hybridclr_demo",
+      "revision": "088eadd5df81a4e95d1a51a81b1ad7dc60fb72c3",
+      "localPath": "../../../assembly_shadow_h1r/hybridclr_demo"
+    }
+  },
+  "originalAppSignature": {
+    "exit": 1,
+    "log": "d4b5c8cfb29e5805832d3009d93a838d1aedcb40782b62d6c9f36f97b5ce33ff",
+    "modified": "Contents/Resources/Data/ScriptingAssemblies.json",
+    "sha256": "783ea7bed1da5dea2f0121735e6fc46a12953a0e0347f5b3b8d43b054f98b9cf"
+  },
+  "testEvidence": {
+    "job": "70b59722-9072-46e1-9da7-e12d73371a54",
+    "xml": "a5f58a5539f2f4fca8527850d6fa7deb321b987e62ebf042a4cc1792b6e74cb7",
+    "log": "c806b9313c3bd7cd88dbc83de06a1b215cdd7bd27b26ecd75c850a9fbc39b19d",
+    "result": {
+      "id": "2",
+      "testcasecount": "780",
+      "result": "Passed",
+      "total": "780",
+      "passed": "780",
+      "failed": "0",
+      "inconclusive": "0",
+      "skipped": "0",
+      "asserts": "0",
+      "engine-version": "3.5.0.0",
+      "clr-version": "4.0.30319.42000",
+      "start-time": "2026-12-17 06:18:17Z",
+      "end-time": "2026-12-17 06:18:57Z",
+      "duration": "40.4551637"
+    }
+  },
+  "testProjectPinFileAtReview": "aef9ccc39dd50d2291573d2538f74d2a4214856741097da7ea786f26902c3121",
+  "commitTimesUTC": {
+    "demo": "1797488388",
+    "hybridclrUnity": "1797488383"
+  }
+}

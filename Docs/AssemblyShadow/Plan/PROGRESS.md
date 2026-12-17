@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**2026-12-16 · [H3 待 Owner 人工裁决](../History/M08B/H3.md)**。PI 已完成 [M08A 工作流](../History/M08A/README.md)与 M08B 限定开发验证。[P01–P05](../History/M08B/m07-final.json) 均经独立 Editor 重开，780 项测试通过。原始 ON 应用严格签名失败，未激活补丁。沿用 H2 R1–R3。H3 未通过，M09、X02 和发行关闭。
+**2026-12-17 · [H3 第一轮 Failed](../History/M08B/H3/2026-12-17-round-1/H3-Decision.json)**。Owner 已裁决。[完整审查报告](../History/M08B/H3/2026-12-17-round-1/H3-GateReview.md)保留 P01–P05 正例。历史 780 项通过，最终源码归属未证实。PI 负责[四项修复与复验](../History/M08B/H3/remediation.md)，LV 验证，IR 独立复核。保留 R1–R6 与原始应用签名失败。当前未就绪，禁止自动复审、M09、X02、激活与发行。
 
 
 **[H2 round 2 · PassedWithExplicitDeferredRisk](../History/M07R/H2/2026-12-16-round-2/README.md)** · 2026-12-16. The owner accepted bounded R03, closed H2-01–04 and accepted R1–R3. X02 remains closed.

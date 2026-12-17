@@ -1,0 +1,82 @@
+{
+  "marker": "AssemblyShadow.MethodBridge.2:a202006973a1d7b00e7048b3fe3abf97ccbb12d4aed6409f1b003dba95b651ba:243a469aa338dc1cc55b38554d099a50382f2f709af1464d34a38dd2071fdcdd:da1cd3793738cbfbe8c8123bd5e0d4d06a521f4afe1dd968299656402c458cb7",
+  "native": "c2fc29346c7c5d0b897cb194021e3c3a3032a0491702218478c1ba13ce6c1bff",
+  "tables": {
+    "managedToNative": 4295,
+    "nativeToManaged": 2042,
+    "adjustThunks": 837,
+    "structMappings": 1332,
+    "reversePInvoke": 0,
+    "calli": 0
+  },
+  "symbolsByPatch": {
+    "P01": {
+      "analysis": {
+        "DLLs/AssemblyA.Implementation.Internal.pdb": "22e52da47bceeb7080833f9cf27dee8d9b69332e2a2ecce2bf4ce19e1a5a06be"
+      },
+      "candidate": [],
+      "ready": []
+    },
+    "P02": {
+      "analysis": {
+        "DLLs/AssemblyA.Implementation.Extensibility.pdb": "85c0bc2ac497cc4f5e630d7dcb52f882e7f713f4842c964a2b1aba3fc799ae5f",
+        "DLLs/AssemblyA.Implementation.Internal.pdb": "d501a5ae9581c788c1eea17d8540eefffb05fb279dee8643b9ddd50ae266ef38",
+        "DLLs/AssemblyShadowDemo.ExtensibilityConsumer.pdb": "60ea657082834224c4501d047b38827398059725d499df7b8d3a6bbf95459171"
+      },
+      "candidate": [],
+      "ready": []
+    },
+    "P03": {
+      "analysis": {
+        "DLLs/AssemblyA.Contracts.pdb": "dcdc5c7d5f6fe808002516dc9714c487aa16fbe0b553508cdbb65ace2328eaca",
+        "DLLs/AssemblyA.Implementation.Extensibility.pdb": "63f808d79b63aff0978925bbc1f61cf3bdab43203101edc6e4e1168c27067851",
+        "DLLs/AssemblyA.Implementation.Internal.pdb": "b4e19ae78a01533d9d9170f23167d38fb3df1fa7d1fe8c94721ef04531d22482",
+        "DLLs/AssemblyShadowDemo.ContractsConsumer.pdb": "b12456b73dfa63724104de5c67c1636608e2ab7bad9188729e29cc2ad1aa3346",
+        "DLLs/AssemblyShadowDemo.ExtensibilityConsumer.pdb": "b582f8e6b3409e15d8428913456eed6b5d1b6407a9ad32f0aad4996c5f507878"
+      },
+      "candidate": [],
+      "ready": []
+    },
+    "P04": {
+      "analysis": {
+        "DLLs/AssemblyA.Implementation.Internal.pdb": "875c3ac58da6f8b8c0e543704b16f0723589aad3dc7dfd5e5582cfde070ff010"
+      },
+      "candidate": [],
+      "ready": []
+    },
+    "P05": {
+      "analysis": {
+        "DLLs/AssemblyA.Implementation.Internal.pdb": "50d5e4d12f51c0ba783e9a32372e7cc8c53fd7ee645a6ca25faa254d1a532478"
+      },
+      "candidate": [],
+      "ready": []
+    }
+  },
+  "editorProjectPinsAtReview": {
+    "schemaVersion": 1,
+    "unityVersion": "2022.3.62f2",
+    "target": "StandaloneOSX",
+    "architecture": "arm64",
+    "hybridclr": {
+      "url": "https://github.com/night-outlook/hybridclr",
+      "revision": "722a7736edf39094d76759aab1b0c1c6039c3870",
+      "localPath": "../../../assembly_shadow_h1r/hybridclr"
+    },
+    "hybridclrUnity": {
+      "url": "https://github.com/night-outlook/hybridclr_unity",
+      "revision": "822792d86e855c051a7631bbb83fdb647616b9e8",
+      "localPath": "../../../assembly_shadow_h1r/hybridclr_unity"
+    },
+    "il2cppPlus": {
+      "url": "https://github.com/night-outlook/il2cpp_plus",
+      "revision": "c029e431527cc4da89c6bb373397d465f9da738b",
+      "localPath": "../../../assembly_shadow_h1r/il2cpp_plus"
+    },
+    "demo": {
+      "url": "https://github.com/night-outlook/hybridclr_demo",
+      "revision": "fe181e93c51d3b04fde18ff8326f779c45101acd",
+      "localPath": "../../../assembly_shadow_h1r/hybridclr_demo"
+    }
+  },
+  "editorFilter": "HybridCLR.Editor.AssemblyShadow.Tests"
+}
