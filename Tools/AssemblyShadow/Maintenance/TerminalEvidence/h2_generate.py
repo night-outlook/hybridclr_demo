@@ -74,7 +74,14 @@ def generate(off=False):
         code=supervise(args,20,cwd=project,env=env,stdin=sp.DEVNULL,stdout=output,stderr=sp.STDOUT)
     publish(root/'exit.json',encode(dict(code=code)))
     require(code==0 and (root/'result.txt').read_text().startswith('Succeeded 0 '),'Unity result')
-    require(members(native)==public['native'],'native drift')
+    expected=dict(public['native'])
+    if off:
+        # GenerateAll emits two new physical type entries for the OFF control.
+        key='hybridclr/generated/MethodBridge.cpp'
+        require(expected[key]=='65f2d1993808492e31396c554c7e3301bc338d13a7be4680b55e1745e165c47c','input bridge')
+        expected[key]='1f8bcc5de4972e198c9c0f6855285ee656a3c55fbc1989465600fee20070892c'
+        publish(root/'bridge.json',encode(dict(file=key,before=public['native'][key],after=expected[key])))
+    require(members(native)==expected,'native drift')
 
 
 if __name__=='__main__':
