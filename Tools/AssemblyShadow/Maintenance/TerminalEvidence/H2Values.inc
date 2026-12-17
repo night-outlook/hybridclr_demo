@@ -19,6 +19,7 @@ static Il2CppClass* Physical(const char* name)
 
 static Il2CppClass* Closed(Il2CppClass* definition, Il2CppClass* argument)
 {
+    AssemblyShadowTypeMetadataScope scope;
     const Il2CppType* arg = &argument->byval_arg;
     return Class::GetInflatedGenericInstanceClass(definition, &arg, 1);
 }
@@ -36,11 +37,17 @@ static std::string Measure()
     auto* old = Retain();
     auto* value = Physical("Payload");
     auto* generic = Physical("Cell`1");
-    auto* nullable = Closed(il2cpp_defaults.generic_nullable_class,value);
-    auto* number = Closed(generic,il2cpp_defaults.int32_class);
-    auto* wide = Closed(generic,il2cpp_defaults.int64_class);
-    Check(value && nullable && number && wide && number != wide, 144);
-    Check(AssemblyShadow::CommitTransaction() == AssemblyShadowError::Success,145);
+    auto* nullable = mode==2 || mode==5 ? Closed(il2cpp_defaults.generic_nullable_class,value) : nullptr;
+    auto* number = mode==3 || mode==6 ? Closed(generic,il2cpp_defaults.int32_class) : nullptr;
+    Check(value && generic && (mode!=2 && mode!=5 || nullable) && (mode!=3 && mode!=6 || number), 144);
+    auto status = AssemblyShadow::CommitTransaction();
+    if (status != AssemblyShadowError::Success)
+    {
+        std::string recovery;
+        AssemblyShadow::GetRecoveryInfoJson(recovery);
+        std::fprintf(stderr,"H2 commit %d %s\n",int(status),recovery.c_str());
+        Check(false,145);
+    }
     State(AssemblyShadowState::Committed,1);
     auto* input = mode == 2 || mode == 5 ? nullable : mode == 3 || mode == 6 ? number : value;
     alignas(16) int32_t data[16] = { 1, 42 };
@@ -72,7 +79,7 @@ static std::string Measure()
             Check(target && target != generic,151);
             auto* a = Closed(target,il2cpp_defaults.int32_class);
             auto* b = Closed(target,il2cpp_defaults.int64_class);
-            Check(a && b && a!=b && a!=number && b!=wide,152);
+            Check(a && b && a!=b && a->image==target->image && b->image==target->image,152);
             for (auto* klass : {a,b})
             {
                 for (int i=0;i<3;++i)

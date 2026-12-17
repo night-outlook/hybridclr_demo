@@ -70,6 +70,9 @@ def observe(job, app, case, rows, ordinary):
         path.chmod(0o400)
         require(digest(read(path))==row['sha256'], 'fixture')
         dlls.append(dict(name=row['assembly'],path=str(path),sha256=row['sha256']))
+    if case.get('methods'):
+        import generic_methods
+        dlls=[generic_methods.target(job/'fixtures',mode,create=True)]
     if case.get('h2'):
         from .h2_values import fixture
         dlls=[fixture(case['h2'],mode)]
@@ -90,7 +93,7 @@ def observe(job, app, case, rows, ordinary):
     main, = (app/'Contents/MacOS').iterdir()
     args = [str(main),'-batchmode','-nographics','-r03Request',str(path),'-r03Output',
             str(output),'-r03RunId',nonce,'-logFile',str(folder/'Player.log')]
-    tail = 'reject' if case.get('h2') or case.get('dispatch') or case.get('boundary') or case['outcome']=='admission-reject' else 'guard' if case.get('oldExecutionGuard') else None
+    tail = 'reject' if case.get('methods') or case.get('h2') or case.get('dispatch') or case.get('boundary') or case['outcome']=='admission-reject' else 'guard' if case.get('oldExecutionGuard') else None
     if tail:
         args.extend(['-r03NativeTail',tail])
     env = dict(HOME=str(folder),TMPDIR=str(folder),CFFIXED_USER_HOME=str(folder),
@@ -135,6 +138,13 @@ def observe(job, app, case, rows, ordinary):
     for item in dlls:
         require(digest(read(Path(item['path'])))==item['sha256'], 'fixture drift')
     data = loads(read(output))
+    if case.get('methods'):
+        import method_contracts, generic_fixtures
+        result=method_contracts.observe(request,data,digest(read(path)),proc.pid,read(folder/'Player.log'),
+                                        nested=mode in generic_fixtures.CASES)
+        require(result.get('finding') is None,'method finding')
+        publish(folder/'observed.json',encode(dict(case=mode,pid=proc.pid,result=result,acceptance=False)))
+        return
     if case.get('h2'):
         from .h2_values import verify
         result=verify(request,data,digest(read(path)),proc.pid)
@@ -217,6 +227,21 @@ def run(task):
         recipe=json.loads(read(job/'job.json'))
         if recipe['flavor']=='h2':
             origin=json.loads(read(POOL/recipe['source']/'origin.json'))
+            if origin['role']=='methods':
+                import sys
+                sys.path[:0]=[str(HERE.parents[1]/'R03'),str(HERE.parents[1]/'R03IR')]
+                import generic_methods
+                require(role=='candidate-release' and 'probe' in origin['changes'],'methods package')
+                series=[]
+                for case_id in generic_methods.CASES:
+                    observe(run_root,app,dict(id=case_id,methods=True,dlls=[],role=role,invoke='R03Contract',
+                                              outcome='method'),rows,False)
+                    require(members(app)==inventory,'methods package drift')
+                    result=json.loads(read(run_root/case_id/'observed.json'))
+                    series.append(dict(case=case_id,semantic=result['result']))
+                verdict=generic_methods.compare(series)
+                publish(run_root/'methods.json',encode(dict(series=series,verdict=verdict)))
+                return
             if origin['role']=='dispatch':
                 import sys
                 sys.path[:0]=[str(HERE.parents[1]/'R03'),str(HERE.parents[1]/'R03IR')]
