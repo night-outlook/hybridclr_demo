@@ -60,6 +60,51 @@ def setup(job, unity):
     run(job, unity, 'on', COMMAND+'ShadowPlayerWorkflow.BuildBaseline')
 
 
+P05_REQUIRED = sorted(name+'.bundle' for name in (
+    'additive-scene', 'business-scene', 'mixed-assets', 'nested-prefab', 'versioned-prefab'))
+P05_ALL = sorted(P05_REQUIRED + ['scriptable-object.bundle', 'serialize-reference.bundle'])
+
+
+def verify_selection(folder, patch, doc, captured):
+    analysis = folder/'Analysis/patch-analysis.json'
+    require(sha(analysis) == captured['patchSha256'], 'analysis seal')
+    minimum = json.loads(analysis.read_bytes())['analysis']['resourceBundlesRequired']
+    full = patch == 'P05'
+    require(doc['replaceAllBundles'] is full and captured['replaceAllBundles'] is full and
+            doc['requiredBundles'] == minimum == (P05_REQUIRED if full else []) and
+            doc['affectedBundles'] == (P05_ALL if full else []), 'exact resource selection')
+    if not full:
+        return
+    target = folder/'ResourceTarget'
+    receipt = target/'resource-build-receipt.json'
+    require(sha(receipt) == (target/'manifest.sha256').read_text().strip() == doc['resourceReceiptSha256'],
+            'resource target seal')
+    source = json.loads(receipt.read_bytes())
+    bundles = target/'Bundles'
+    require(source['compilerSnapshotHash'] == doc['snapshotHash'] and
+            source['resourceAbiHash'] == doc['resourceAbiHash'] and
+            source['resourceIndexHash'] == doc['resourceIndexHash'] and
+            source['unityCatalogSha256'] == doc['catalogSha256'] == sha(bundles/'Bundles'),
+            'target catalog identity')
+    # Cross-check this fixture against Unity's text sibling of the binary
+    # AssetBundleManifest read by the two Editor processes.
+    edges = {}
+    for line in (bundles/'Bundles.manifest').read_text().splitlines():
+        if line.startswith('      Name: '):
+            name = line.split(': ', 1)[1]
+            require(name not in edges, 'duplicate Unity bundle')
+            edges[name] = []
+        elif line.startswith('        Dependency_'):
+            edges[name].append(line.split(': ', 1)[1])
+    require(sorted(edges) == sorted(x['name'] for x in source['bundles']) ==
+            [x['name'] for x in doc['catalog']] == P05_ALL, 'target bundle names')
+    for item in doc['catalog']:
+        name = item['name']
+        row = next(x for x in source['bundles'] if x['name'] == name)
+        require(row['sha256'] == item['sha256'] == sha(bundles/name) and row['assets'] == item['assets']
+                and sorted(edges[name]) == item['dependencies'], 'target catalog mismatch '+name)
+
+
 def verify(job, patch):
     root = job/'project/HybridCLRData/AssemblyShadow/Patches/StandaloneOSX'
     pending = root/'Candidates'/patch
@@ -106,8 +151,7 @@ def verify(job, patch):
             require(sha(f) == item['sha256'] and f.stat().st_size == item['size'], item['path'])
     names = {entry['name'] for entry in doc['catalog']}
     require(len(names) == 7, 'duplicate bundle')
-    require(doc['replaceAllBundles'] == (patch == 'P05') and set(doc['requiredBundles']) <= affected,
-            'resource mode or minimum coverage')
+    verify_selection(root/patch, patch, doc, captured)
     if patch == 'P05':
         require(affected == names and all('/P05/' in a for x in doc['catalog'] for a in x['assets']),
                 'P05 requires complete replacement')

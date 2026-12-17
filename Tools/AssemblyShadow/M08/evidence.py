@@ -36,6 +36,12 @@ def collect(job):
             identity=doc['identity'], baseline=doc['baselineSha256'], native=doc['nativeSha256'],
             snapshot=doc['snapshotHash'], changedRoots=doc['changedRoots'], order=doc['loadOrder'],
             affected=doc['affectedBundles'], files=doc['files'], catalog=doc.get('catalog'))
+        for key in ('requiredBundles', 'replaceAllBundles', 'catalogSha256', 'resourceReceiptSha256',
+                    'resourceAbiHash', 'resourceIndexHash', 'runtimeFinalizationRequired', 'coverage',
+                    'ordinaryBytes', 'closureBytes', 'supplementalBytes', 'combinedBytes', 'combinedLimit',
+                    'capacitySha256', 'layoutSha256', 'demandHash', 'genericHash', 'consistentAotMetadata'):
+            if key in doc:
+                result['delivery'][doc['patchId']][key] = doc[key]
     return result
 
 
