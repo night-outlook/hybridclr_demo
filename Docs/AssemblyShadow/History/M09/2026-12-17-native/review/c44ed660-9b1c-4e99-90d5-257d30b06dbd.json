@@ -1,0 +1,116 @@
+{
+  "taskId": "c44ed660-9b1c-4e99-90d5-257d30b06dbd",
+  "role": "INDEPENDENT_REVIEW",
+  "status": "COMPLETED",
+  "sessionIdentifier": "6f6bce74-0029-419f-ae32-25f8be5b27ea",
+  "completedAt": "2026-12-17T16:51:10.604389+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "9ca634ae7229a524dff13f1c1a6cdd497c267ad6",
+    "hybridclr": "8e701f6fd4595b27950ec59426766a8706b9dfff",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "priorReceipt": "RESULTS/f04ef8cd-1115-4463-ba3b-48f7d79fac19.json",
+  "storageV2Acknowledged": true,
+  "verdict": "Most bounded-isolated ON startup, fail-closed and restart evidence is supportable at historical native 722a7736. H4 not ready now. A bounded human review is supportable only after the separate terminal/capacity evidence is reconciled at its own pins and the mixed-suite/archive caveats are carried forward; this is not gate acceptance or an execution release.",
+  "evidence": {
+    "rawReadback": {
+      "suites": {
+        "mixed": 66,
+        "recheck": 19,
+        "resource-proof": 9,
+        "initializer": 3
+      },
+      "distinctProcesses": 97,
+      "pairedNativeSnapshots": 1307,
+      "rehashedProcessFiles": 591,
+      "assessment": "Matched archived per-attempt file hashes, raw PID and argv, trace, exit, terminal state/disposition, journal checksum and kill marker. For successful patch rows joined Stage/registered hashes to archived ordered inventory and publication. Index/archived ledger total 113 rows/1448 pairs (77/10/9/17 exits 0/-9/3/1); remaining 16 not freshly raw-reviewed here, 12 previously independently read, four negative campaign rows are archive only for this dispatch. Primary draft read as named mutable evidence, not a committed Git object."
+    },
+    "primarySHA256": {
+      "index.json": "f72a8f526ca39c3cb91d56908215479196d9528f4b77e1d0d2547545273175a0",
+      "processes.json": "db67f4ffd4e8e0f640e8bbda65689152eba9f60ebf6f52818783a086c8b8528b",
+      "deliveries.json": "e25a2cb11aeba55bf866163232981433257ae6e91a1921923f7b713cdf2e92b4"
+    },
+    "runnerSnapshot": {
+      "files": 20,
+      "sortedDigestListSHA256": "dc4ea1e1bcfb2708dffbed9de2ab1f82b40214a1d7265b10fccdcf92bd2edc26",
+      "note": "SHA256 of concatenated sorted lines <sha256><two spaces><basename><LF>. Of six scripts shared with scripts-initial.sha256, five match; launch.py is the later log-or-stdio revision. This is readback, not compiler provenance."
+    }
+  },
+  "dispositions": [
+    {
+      "id": "IR-M09-GATEWAY-01 / IR-M09-IMPL-01",
+      "status": "Bounded private prelaunch controls corroborated; general trust remains deferred",
+      "sources": [
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/refusals3/result.json",
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/runner-before-cleanup/refusals.py:7\u201348",
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/runner-before-cleanup/launch.py:8\u201325",
+        "hybridclr_demo:Docs/AssemblyShadow/History/M09/2026-12-17-native/run/primary/deliveries.json"
+      ],
+      "assessment": "Eight recorded host-side refusals, zero launch credit: six substituted admission members, rewritten inventory signature refusal, and strict refusal of pre-final app on ScriptingAssemblies.json. These support runner-side private custody and separate prelaunch seal, not in-process mapped-image attestation, release trust, or atomic verify-to-exec against outside writers. Carry forward the earlier independent seal/policy binding and preserve strict failures."
+    },
+    {
+      "id": "IR-M09-GATEWAY-02 / IR-M09-IMPL-02/03/05",
+      "status": "Measured bounded handoff and restart improvement; no in-process rollback proof",
+      "sources": [
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/mixed/handoff/runs.jsonl",
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/mixed/health-write/runs.jsonl",
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/mixed/crash-Ready/runs.jsonl",
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/mixed/crash-Healthy/runs.jsonl",
+        "hybridclr_demo:Docs/AssemblyShadow/History/M09/2026-12-17-native/run/primary/processes.json"
+      ],
+      "assessment": "Injected handoff fails after Frozen, with no warmup/entry, actual exit 3 and distinct healthy P01 successor. Warmup/resources/entry/health/health-write controls stop with active native state 6/generation 1, not poison; recover to P01. Eight mixed kill boundaries after a P01 healthy predecessor: Ready and Healthy successors select P03, the other six select P01. Ready is selectable but not proven healthy at kill; Healthy is the promoted slot. Private journal and process interruption only; no TPM-backed floor, power-loss, or unrelated-writer proof. Retain explicit restart after effects. Handoff injection is not an actual foreign Player identity execution."
+    },
+    {
+      "id": "IR-M09-GATEWAY-03/04 / IR-M09-IMPL-04/06",
+      "status": "Positive and named negative native effects corroborated at historical native pin",
+      "sources": [
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/mixed/control/runs.jsonl",
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/recheck/",
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/resource-proof/runs.jsonl",
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/runner-before-cleanup/resource.py:6\u201323",
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/runner-before-cleanup/resume_checks.py:9\u201329",
+        "hybridclr_demo:Docs/AssemblyShadow/History/M09/2026-12-17-native/run/primary/deliveries.json"
+      ],
+      "assessment": "Real P01 and five-member P03 commit and reopen; duplicate attempt after first registered provider stops before Stage (raw record does not preserve exact Consistent error enum). Empty Stage 0\u20134 produce InvalidArgument at state 2/unpublished, incomplete Validate returns ClosureMemberMissing/11, and controlled precommit stops at Validated without publication. These are not real post-reservation Abort results, arbitrary provider mismatch, or an internal VM Commit refusal. Actual administered post-registration failures intentionally do not try Abort. P05 whole-set proof joins a different DLL, catalog, seven bundles and deployment manifest to positive P05/healthy reopen and P01 recovery after kill at Committed or injected resources refusal. Readiness is the demo catalog/prefab/lifecycle test, not individual scene/dependency execution. Fixed ordinary and three Consistent successes support the named positive profile, not every provider or final allocator-bound behavior."
+    },
+    {
+      "id": "IR-M09-ARCHIVE-01",
+      "severity": "Medium",
+      "status": "Raw outcomes verified; draft reproduction lineage discrepancy",
+      "sources": [
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/runner-before-cleanup/archive.py:43\u201364",
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/runner-before-cleanup/launch.py:17\u201320,63\u201375",
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/mixed/summary.json",
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/recheck/summary.json",
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/initializer/summary.json",
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/initializer/initializer/2.trace"
+      ],
+      "assessment": "Mixed retains eight original harness failures caused by looking for the native exit marker in the wrong stream; follow-up raw logs contain both native refusal and termination, eight successor receipts match distinct subsequent processes, and recheck passes independently. Do not rewrite mixed as an all-pass run. The archived archive.py requires STOP for every exit 1, but the admitted draft processes.json includes initializer/initializer/2 whose trace ends at CommitStarted. This archive snapshot cannot by itself regenerate that draft unchanged. Retain exact generating script/version or explicitly validate the exceptional evidence path; preserve the original failed initializer expectation."
+    },
+    {
+      "id": "IR-M09-TERMINAL-01",
+      "severity": "High",
+      "status": "Historical InitFail terminal observation partial; new-native readback pending",
+      "sources": [
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/initializer/initializer/2.trace",
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/initializer/initializer/2.log:5\u201312",
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/initializer/initializer/3.trace",
+        "hybridclr:hybridclr/AssemblyShadowRuntimeApi.cpp:216\u2013237",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadow.cpp:1578\u20131598",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadow.cpp:1671\u20131674",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadow.cpp:2289\u20132292"
+      ],
+      "assessment": "Historical PID 91344 selected InitFail, reserved/registered and staged both members, last managed snapshot Validated/state 4/gen 0, then CommitStarted, terminal rejection records and external exit 1 before business. PID 91374 saw Interrupted CommitStarted and restored P01 with native 6/gen 1 and Healthy. The last managed facts preceded commit; they cannot upgrade the old sample to observed result 19/state 9/gen 1. 8e701f6 changes only the API return wrapper relative to 722a7736: on a returned non-success it separately samples read-only native state and ActiveGeneration, emits a numeric stderr line before returning the unchanged error. It does not change classification, catch path handling, capacity, or publish rules and is not a coherent atomic snapshot; pre-return termination or thrown paths may not produce that line. No new-pin executable or result is credited."
+    }
+  ],
+  "conditionalH4": [
+    "Require sealed fresh exact 8e701f6 Player and exact associated admission/closure, PID/argv/log/source joins, native pre-return result=19 observed=0 state=9 generation=1 in the separate terminal run, external required exit with no business/Healthy, and a distinct complete LKG recovery with matching code/resources. Do not relabel the historical InitFail or infer terminal status from exit alone.",
+    "Require separate same-profile capacity results that identify exact operands, preliminary vs reservation vs final allocation, counts/pages and refusal boundary; do not substitute package byte accounting or a synthetic report. Reconcile the final draft and actual generating scripts, list residual Abort/capacity/Consistent and custody limitations for owner acceptance. Preserve H3 R1\u2013R6, original strict failures and late P01 BaselineAlreadyUsed. Scope the human packet to isolated macOS arm64 Development only, no release, M10 or X02."
+  ],
+  "notRun": [
+    "No keys read, no pending new diagnostic or unrelated pool access, no builds, launches, signing, activation, retry, cleanup, delegation, source edits, push or gate change."
+  ],
+  "executionAuthorized": false,
+  "gateCredit": false
+}

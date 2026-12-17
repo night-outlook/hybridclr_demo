@@ -1,0 +1,48 @@
+{
+  "taskId": "bcf1b13c-3fa6-4b9e-b5b0-f5364dd7d05f",
+  "role": "LOCAL_VALIDATION",
+  "sessionIdentifier": "d4efdc2f-8dd4-4b66-bb4b-41fd3f46758e",
+  "status": "COMPLETED",
+  "completedAt": "2026-12-17T16:18:32.679602+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "9ca634ae7229a524dff13f1c1a6cdd497c267ad6",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "storageV2Acknowledged": true,
+  "gateCredit": false,
+  "job": "1f24c144-c161-41b3-9694-5feab9e46d9b",
+  "observedInputNotes": "Export delta 9ca634ae7 startup source hashes plus retained overlay and generated public key; not an untouched checkout or a fresh LV build. Public pair binds exact development app; no source attribution outside assigned files.",
+  "disposition": "Confirmed real isolated macOS arm64 IL2CPP ON P01 publication, measured prefab readiness and cached-set replay. Confirmed bounded rejection, disable/replay and fresh baseline recovery; no terminal native poison, patched-LKG rollback matrix or H4 credit.",
+  "buildGuid": "2151bca4ca18418ebcee285faa2704ba",
+  "target": "d1516eb78b6aaa85172027b80a3448ff7e1747abb3ca4e5169532d65904adf8c",
+  "digests": {
+    "delta.json": "602244b53ff9b431375c3eec836b0bc23644232f1e2c2f295b413dadc5c6d3a7",
+    "overlay.json": "10b441f05ddc0cdb2ec93a278f41f2dc73596adc2085b21a2d1051f3d751906a",
+    "final-seal.json": "dd3c5bb91e6c9e9f75d9d14a4a2b89a8341dc4882e88bccb23cf85454416c659",
+    "single/admission.json": "aadca47440c9b42ab10fecce5d246f1bc96c17fdd51a1388d8610085159376bc",
+    "single/strict.txt": "b639f12d64b4a05fbd0416799daedf17934cc9f6cd70e5aa41489cfd12e1b11e",
+    "single/P01": "600c11c829acfd418c6cd364c80d40df0be5e9dd50326bf25a2d6f9fa4d18734",
+    "control/runs.jsonl": "08a183722e5ff2fca7fbecef248a6e330e169337f001c6ff9d1fe548efac37b4",
+    "single-proof/runs.jsonl": "fd1f09bf54092748b7e49dd895b3ce6135d3c2bfed33ec0addd43f00d17bac3a",
+    "negative/summary.json": "51c1611fbf51bd9430d195ab82f19f636abaddf58a10d31824ac8ab3a8372cb0",
+    "negative/bad-damage/runs.jsonl": "9d63bf78a84b994df3d446e5e7b734865a2161bd71a6036215121f127a5c1882",
+    "negative/bad-missing/runs.jsonl": "b6b02513e5c04292fe5d8968e09af7966edb11ad98f50160e9465df98f65cc04",
+    "negative/bad-signature/runs.jsonl": "3450e53e65a1829c36f8ab4adb968d3738296a0698c018214779b1daff2a1a31",
+    "negative/bad-wrong/runs.jsonl": "e58bc623e00ecfb7f6f51e919a28e8b497139f8826116b340d6b7a9eead272ec",
+    "recovery/runs.jsonl": "e18889ab8d810e03a746fe5d3a60052412b276bdaad09cb1219b211e1eb867b1"
+  },
+  "findings": [
+    "Source/pair: all four delta source/meta files equal committed 9ca634ae7; eight Startup overlay source entries hash-match the project, with OnProbe/DemoEntry matched to their committed original paths and OnKey generated. Rehashed public admission subjects, paired executable, GameAssembly.dylib, global-metadata.dat, ScriptingAssemblies.json and callback inventory against final-seal.json; recomputed AS09 target. single/strict.txt:7–8,15–16 reports the retained exact app valid; no codesign rerun. Public-only PKCS#1 v1.5/SHA256 arithmetic checked signed admission, control and P01 policy, P01 header and signed disable, using the public PEM modulus joined to OnKey. Rehashed all 14 P01 member bodies/ordered admission, joined embedded deployment and eight baseline resources. This is one isolated dev signer, not release identity or independent signing authority.",
+    "Process join: 16 distinct PIDs, 13 exit 0, two expected exit 3, one -9; all argv/executable/source/attempt paths, run-log SHA, Gateway PID, trace, checksummed per-attempt journals and 141 trace/recovery/diagnostics rows joined. Unity terminal telemetry joined 13 natural-exit PIDs; the three abrupt exits (87567,87643,87683) rely on exact attempt/PID trace plus supervisor ledger. Retained argv and diagnostics show an attempt-bound wrapper; committed ON/launch.py:17–65 still expects old Gateway/no attempt suffix, so do not attribute the observed supervisor to that file or claim the committed matrix ran.",
+    "Control PID 86630 reached healthy embedded baseline, state 1/gen 0, no Begin. PIDs 87231 (P01 install) and 87248 (no download, same intact .complete file and journal good digest b6a0ae5c…) each Configure/Begin/Reserve, three Consistent OK, Stage/Validate, single Commit state 6/gen 1, ordinary load, Frozen/Handoff then prefab resources, entry, readiness and Healthy. Native events record skeleton, metadata-ready, validation, publication and initializer-processing; P01 inspected IL has no initializer, so not evidence of executing a custom initializer. No baseline uses at Configure; no Internal baseline use in any P01 snapshot. Nonclosure Contracts and Extensibility are recorded by Validate; the two consumer reflection observations first appear by Ordinary, so not five-candidate-wide business-free evidence or a P03 result. Readiness implies DemoEntry.cs:41–53,82–109 observed M07-P01, seven catalog entries, prefab Awake/OnEnable progress and BASELINE-EXT|PATCH-P01-INTERNAL|1234; not all scene effects. No exact callback origin inference from first-use detail alone.",
+    "Parsed actual signed member PE CLI Module MVIDs and joined images.tsv: Internal 9dda41bd-8c25-455f-92e2-facf5e4c861f (also native published row), ordinary e7f5b1ac-eca4-4034-8da4-69e25ca9fe3b; System.Core 82288c88-f4c2-4a66-ba13-853556eb0927, CoreModule 719b7cbc-8875-4207-a9eb-636006a958aa, mscorlib 52c8a62c-e971-495e-9a31-f18ce458bcdc, totaling 2,673,152 provider bytes. All Stage/provider/ordinary input hashes match. Native.cs:74–83 requires provider OK and ordinary name; native diagnostics add ordinary isInterpreter=true after Commit. Ordinary/provider MVIDs are member-side, not live MVID readbacks; no ordinary invocation witness. Native retained 42,496 closure bytes and budget-reserved event, not retained quantitative live capacity/page allocation proof (Native.cs:55–71).",
+    "Before Begin, missing/signature/wrong-target/damage (87272/87273/87275/87398) and first-byte DLL corruption (87532) each reject twice, no Complete or publication, then explicitly healthy baseline. Checked absent source, one flipped signature byte, independently valid signature on zero-target header, final deployment-member byte corruption, and first DLL-body byte corruption with unchanged signed header. This last case is envelope integrity, not Stage BadImage. PID 87567 -9 at Ready showed checksum-valid ready P01 (no Starting or Begin), then PID 87589 accepted target-bound empty disable serial 10, cleared selection and booted baseline; replay 87610 (P01 serial 1) and empty restart 87630 stayed baseline with serial 10. This is signed selection disable, not a Native-OFF app or evidence for Ready auto-selection, or physical power-loss durability.",
+    "Entry and health faults 87643/87683 are postcommit (gen 1 remained Committed, published true, disposition 4), then Failed/STOP and exit 3, no same-process fallback or Healthy. Entry marker precedes injected exception and demo.Enter (OnProbe.cs:163–171); health case already reached Entry Success and BusinessStarted before readiness refusal. Fresh 87656/87718 boot healthy embedded baseline; neither case had a retained previously healthy patched LKG. These are application-side stops, not native FailedAfterCommit/terminal poison or rollback of registrations.",
+    "Residuals: OnProbe.cs:64–121 verifies policy and file target early but checks actual platform/debug/build GUID/Unity only at Finish after irreversible publication; this revision fails closed at handoff (Startup.cs:157–190), not preactivation proof. Other Unity callbacks remain in signed list; no whole-process ordering claim. Native.cs:90–113 validates parsed state/generation/closure but retained snapshots and validated snapshots are successive calls (OnProbe.cs:154–161). No P03/P05 (705), failed initializer/terminal poison or full native patched-LKG campaign covered here. No inference about physical power loss, mapped-code attestation, page-fit margin, X02 or release."
+  ],
+  "notRun": [
+    "No Player/Unity/Mono, compiled helpers/scripts, builds, or app signature commands executed; no private key access. Public bytes inspected offline only. No cleanup, activation or gate decision."
+  ]
+}

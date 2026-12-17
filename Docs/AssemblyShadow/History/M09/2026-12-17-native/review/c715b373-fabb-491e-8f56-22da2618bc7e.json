@@ -1,0 +1,83 @@
+{
+  "taskId": "c715b373-fabb-491e-8f56-22da2618bc7e",
+  "role": "INDEPENDENT_REVIEW",
+  "status": "COMPLETED",
+  "sessionIdentifier": "6f6bce74-0029-419f-ae32-25f8be5b27ea",
+  "completedAt": "2026-12-17T15:31:40.037311+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "2a891ce3e4dc0438002b29caafaed8bdf781932c",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "storageV2Acknowledged": true,
+  "priorReceipt": "RESULTS/cd4cf025-1888-416e-a012-05037b66918b.json",
+  "verdict": "Initial ON workflow rejected at baseline policy validation after Unity produced a Player; initial strict seal also failed. Applied guard and declarations are narrow source/config remediation, not measured guarded build, activation, or H4 credit.",
+  "findings": [
+    {
+      "id": "IR-M09-ONJOB-01",
+      "severity": "High",
+      "sources": [
+        ".assembly-shadow-outputs/76a580e2-77ec-41d3-9233-38b030696721/on.log:70283,70304\u201370326",
+        ".assembly-shadow-outputs/76a580e2-77ec-41d3-9233-38b030696721/strict-initial.log:7\u20138",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Native.cs:61\u201365"
+      ],
+      "assessment": "Unity reported its build stage successful, but the outer workflow refused Native.Ordinary Assembly.Load(byte[]) at operation 2, original method SHA a7732d1ff6d348fd944a18b531e6dccdb8fb9ba836d6c742552b98823be3f389, and reported two undeclared Internal reflection dependencies. This is neither a native/runtime activation failure nor a successful baseline admission. Separate strict-initial.log identifies the modified ScriptingAssemblies.json seal failure. Preserve both; no launch or repair credit from these artifacts."
+    },
+    {
+      "id": "IR-M09-ONJOB-02",
+      "severity": "High until linked evidence",
+      "sources": [
+        ".assembly-shadow-outputs/76a580e2-77ec-41d3-9233-38b030696721/project/ProjectSettings/AssemblyShadowReflectionBindings.json:196\u2013225",
+        ".assembly-shadow-outputs/76a580e2-77ec-41d3-9233-38b030696721/project/ProjectSettings/AssemblyShadowDependencies.json:776\u2013790",
+        "hybridclr_unity:Editor/AssemblyShadow.CodeGen/ReflectionBindingsILPostProcessor.cs:48\u201369",
+        "hybridclr_unity:Editor/AssemblyShadow.CodeGen/ReflectionAcquisitionGuards.cs:127\u2013150",
+        "hybridclr_unity:Editor/AssemblyShadow/Validation/ShadowAssemblyPolicyValidator.cs:310\u2013342",
+        ".assembly-shadow-outputs/76a580e2-77ec-41d3-9233-38b030696721/on-bound.log:36043"
+      ],
+      "assessment": "m09-exact-ordinary exactly names the rejected method/operation and adds a second method fingerprint at operation 1; independently matched the fixed M00 file to the configured H3 hash. It pins ordinary provider full identity and two compiler semantic variants. The two dependency rows are a literal Warmup component and an exact ordinary digest; they do not authorize arbitrary acquisition. The committed ILPP requires exact raw config and image evidence; its fixed-image guard clones, SHA-256 checks and loads that same copy. The guard is a content gate, not a Commit-state, duplicate-load, initializer, release-policy or physical execution check. The second method variant, generated guard and its admission were not independently tied to a final linked Player. on-bound was still growing during review; a Unity build-stage success line does not settle the outer workflow or strict seal. No polling.",
+      "action": "For later authorized readback require both exact pre/post-ILPP fingerprints as applicable, consumer/provider identity and semantic evidence in the actual compile domain, linked guarded callsite and post-registry strict seal. Confirm admitted fixed-image load and refusal before loader effects in measured isolated controls; do not substitute a broad method-level exception."
+    },
+    {
+      "id": "IR-M09-ONJOB-03",
+      "severity": "High for interpreting future runs",
+      "sources": [
+        ".assembly-shadow-outputs/76a580e2-77ec-41d3-9233-38b030696721/project/Assets/AssemblyShadowDemo/Startup/OnProbe.cs:41\u201396,99\u2013134,136\u2013144",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Native.cs:30\u201337,55\u201387",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Startup.cs:125\u2013151"
+      ],
+      "assessment": "OnProbe checks a test-key signed external policy, buildGUID, engine and recomputed file binding, then really calls Native.Configure during AfterAssembliesLoaded; the coordinator later receives the cached result, not a second native Configure. Thus a failure after Early is not necessarily before native effects. The harness is not FixedScene/FixedStartup.Run; it does not prove exclusive callbacks or mapped-image identity. It adds a duplicate ordinary precheck and input digest log; the latter precedes load. Registered is logged after the first success but before the duplicate injection. StageInput can name the admitted bytes even when the harness actually sends an empty array or calls Validate early. ValidateIncomplete records a result then stops unconditionally, not an assertion of the specific native refusal. Before/after host logs and Quit requests are not proof of readiness or exit.",
+      "action": "Require concrete API return/disposition and verified final identity, separate evidence for the injection versus actual input, actual selected resource/lifecycle and terminal PID/exit. Join early Configure to empty-scene startup and all callback ordering before advertising coordinator-equivalent recovery."
+    },
+    {
+      "id": "IR-M09-ONJOB-04",
+      "severity": "Medium",
+      "sources": [
+        ".assembly-shadow-outputs/76a580e2-77ec-41d3-9233-38b030696721/project/Assets/AssemblyShadowDemo/Startup/OnProbe.cs:26\u201339,78\u201380,128\u2013134",
+        ".assembly-shadow-outputs/76a580e2-77ec-41d3-9233-38b030696721/project/Assets/AssemblyShadowDemo/Startup/Startup.cs:157\u2013164",
+        ".assembly-shadow-outputs/76a580e2-77ec-41d3-9233-38b030696721/overlay.json"
+      ],
+      "assessment": "Per-step recovery capture and overwritten .last are separate reads from Native.Observe and can disagree or lose the first failure. File I/O and fault injection can themselves interrupt the path. The overlay logs raw exceptions; retain as test-only and keep external release/public telemetry sanitized. This freeze is not four Git HEADs alone: overlay Startup adds Debug.LogException, DemoEntry is moved into the Startup assembly, and OnProbe is uncommitted. The inspected Native and DemoEntry source bodies match the fixed Git blobs, and those four inspected overlay sources match overlay.json; this does not identify what was linked. No native Player traces were reviewed."
+    }
+  ],
+  "evidence": {
+    "root": ".assembly-shadow-outputs/76a580e2-77ec-41d3-9233-38b030696721/",
+    "sha256": {
+      "on.log": "d8c6803dbac53497ab9537214615d90138b20ac9dc8f6b2fa2a6fc7a2bb10cc9",
+      "strict-initial.log": "dc5e7c2d421daaba3765bb598eb7b3045cd7f55242b88c05bee3307e77a2c068",
+      "overlay.json": "c14e3930234c99f0d9e4f35be4b4cb74b0184aec0f0a1d633cc3fe7848a53f6f",
+      "project/ProjectSettings/AssemblyShadowReflectionBindings.json": "b6b7bc0fd9e4bfe35ded47da627ec4cec8ff835edcb65f265a648d9c1aed1602",
+      "project/ProjectSettings/AssemblyShadowDependencies.json": "39258f82ef814d121f2df0423d062bc92eb9d0ca5e6b600af829e0838d1c204b",
+      "project/Assets/AssemblyShadowDemo/Startup/OnProbe.cs": "f823194c20018712e90b3bc25239dda0e33f43ca5899f785a533d5e47461c363",
+      "fixedM00": "9108a2396fd1a292a1446a96b6e61ac19108fd930d8d2b70edb4c3af72780e27"
+    }
+  },
+  "blocked": [
+    "Retain initial build admission and signing failures. Bound build final admission, final seal, real runtime observations, and H4 not established. H3 R1\u2013R6 retained."
+  ],
+  "notRun": [
+    "No private inputs, broader pool access, builds, launches, signing, activation, reruns, artifact executions, checkout edits, delegation, cleanup, push or gate changes."
+  ],
+  "executionAuthorized": false,
+  "gateCredit": false
+}

@@ -1,0 +1,124 @@
+{
+  "taskId": "f04ef8cd-1115-4463-ba3b-48f7d79fac19",
+  "role": "INDEPENDENT_REVIEW",
+  "status": "COMPLETED",
+  "sessionIdentifier": "6f6bce74-0029-419f-ae32-25f8be5b27ea",
+  "completedAt": "2026-12-17T16:15:59.521561+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "9ca634ae7229a524dff13f1c1a6cdd497c267ad6",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "storageV2Acknowledged": true,
+  "priorReceipt": "RESULTS/dbd81834-1b9d-4900-b4a8-6993a7fc5f83.json",
+  "verdict": "Independent readback supports real isolated early-native P01, healthy LKG reopen, and the named recovery subset on this one sealed Player. The four findings improve within this private slice; no H4 recommendation yet.",
+  "dispositions": [
+    {
+      "id": "IR-M09-GATEWAY-01",
+      "status": "Substantially improved for the named private runner; open beyond its custody",
+      "sources": [
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/OnProbe.cs:65\u2013113",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Delivery.cs:41\u201364",
+        "hashed PI admission.py:11\u201332,34\u201369",
+        "hashed PI preflight.py:7\u201350",
+        "hashed PI launch.py:8\u201320,29\u201335"
+      ],
+      "assessment": "Mandatory runner verification now ties the signed admission and policy to pair, seal, overlay and preflight inventories; preflight checks exact retained executable, build GUID, engine, development, architecture, bootstrap tuple, linked and supplied bytes. Positive records join this signed test envelope to exact retained app files. This is one local test key and mutable-before-verification custody model, not independent release authority or a fully atomic verify-to-exec/read boundary. The early in-process check is still signed claims and on-disk target; actual Unity GUID/engine/debug status is checked at Finish, after native effects, and no mapped-image attestation was obtained. Keep the runner mandatory and paths sealed/private, and prove signed policy/app mismatch rejection before Begin separately."
+    },
+    {
+      "id": "IR-M09-GATEWAY-02",
+      "status": "Source repaired for invoked handoff; observed terminal entry and health failures",
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Startup.cs:155\u2013190",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/OnProbe.cs:20\u201322,96\u2013114,160\u2013171",
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/recovery/runs.jsonl:6\u20139"
+      ],
+      "assessment": "Finish(false) now enters the stop path, clears the failed attempt when possible, and never marks it healthy. The callback uses _exit(3) in finally for any unsuccessful handoff, replacing the mere Quit request; success still uses normal Quit. Entry and health stops on this Player exit 3 and new processes return to baseline. Direct late identity/handoff negative, missing-callback supervision and previous-healthy-patch fallback after a different failed install are not observed in these records."
+    },
+    {
+      "id": "IR-M09-GATEWAY-03",
+      "status": "Core diagnostic contract repaired; remaining observations not atomic",
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/StartupDiagnostics.cs:29\u201357,65\u2013125",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Native.cs:91\u2013114",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/OnProbe.cs:153\u2013162",
+        "hashed PI evidence.py:9\u201364"
+      ],
+      "assessment": "Engine-independent bounded typed parsing replaces substring inference. The actual generation, state, candidates, stable names, selected patch/closure and committed order now participate. Managed checks still do not bind every staged MVID/initializer and independent diagnostics/recovery reads are not one snapshot; retained positive rows are joined offline by MVID and publication. Keep malformed/contradictory report coverage, full native failure facts and exact resource/entry/readiness checks separate from state 6 alone."
+    },
+    {
+      "id": "IR-M09-GATEWAY-04",
+      "status": "Improved and corroborated for 12 retained processes; future matrix not reviewed",
+      "sources": [
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/OnProbe.cs:28\u201340,65\u201373,130\u2013162",
+        "hashed PI launch.py:17\u201370",
+        "hashed PI evidence.py:9\u201371",
+        "hashed PI recovery.py:6\u201332"
+      ],
+      "assessment": "Per-attempt paths, PID Gate line, no preexisting attempt artifacts, paired native streams, PID-supervised Ready kill and side-effect/MVID reconciliation materially improve the prior stale per-root evidence. A StageInput can still precede ValidateIncomplete without calling that final Stage; use result and state rather than input marker. Reviewed six current runner scripts only after matching the named SHA manifest; this proves the inspected bytes, not independent historical execution hashing of every script/dependency."
+    }
+  ],
+  "evidence": {
+    "root": ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/",
+    "runnerManifestSHA256": "d73fb4311f767309e5383e8f79ee389686b3eb37e241f0e186c5322706a8e8c3",
+    "runnerFilesMatched": 6,
+    "overlaySourceBlobsMatched": 7,
+    "seal": {
+      "files": 27,
+      "ledgerSHA256": "dd3c5bb91e6c9e9f75d9d14a4a2b89a8341dc4882e88bccb23cf85454416c659",
+      "nativeSHA256": "dfd86d2708f9495a1e0863e31f792c8fe3e38f352f55c9cdef678c7c6a10f301",
+      "buildGUID": "2151bca4ca18418ebcee285faa2704ba",
+      "initialStrictFailurePreserved": true,
+      "note": "Retained strict log records initial seal failure and later verified ad-hoc development seal. Rehashed seal tree; did not invoke codesign or sign. Verified baseline and single admission and policy signatures, P01 header and signed Disable with public moduli only; rehashed all 14 and 15 admission records respectively."
+    },
+    "P01": {
+      "packageSHA256": "600c11c829acfd418c6cd364c80d40df0be5e9dd50326bf25a2d6f9fa4d18734",
+      "manifestSHA256": "b3c860ce1d1c1b8e5c55c05ea6773d082e25b466751df220ddc8bc1832445651",
+      "members": 14,
+      "stagedAssembly": "AssemblyA.Implementation.Internal",
+      "stagedMVID": "9dda41bd-8c25-455f-92e2-facf5e4c861f",
+      "byteOperands": {
+        "ordinary": 4608,
+        "closure": 42496,
+        "supplemental": 2673152,
+        "combined": 2720256
+      },
+      "providers": [
+        "System.Core.dll",
+        "UnityEngine.CoreModule.dll",
+        "mscorlib.dll"
+      ],
+      "note": "Rehashed all envelope members and joined those three Consistent bytes and MVIDs to linked physical copies. Fixed ordinary digest matches H3 and recorded guard/Ordinary success. No final native page-occupancy measurement."
+    },
+    "processes": {
+      "count": 12,
+      "pairedNativeSnapshots": 113,
+      "baselinePID": 86630,
+      "P01InstallAndReopenPIDs": [
+        87231,
+        87248
+      ],
+      "recoveryPIDs": [
+        87532,
+        87567,
+        87589,
+        87610,
+        87630,
+        87643,
+        87656,
+        87683,
+        87718
+      ],
+      "note": "Verified trace/PID/argv and retained Player log digests where present, journal checksums and the final P01 complete LKG slot bytes. Baseline 0/state 1/gen 0 with no transaction; P01 install and no-inbox reopen both 0/state 6/gen 1, exact closure/commit order and demo readiness. Recovery: two refusals of the signed-package first-DLL corruption before Begin; Ready kill -9 at state 1 before Begin; signed Disable serial 10 with baseline success, old seq 1 replay and no-inbox baseline still serial 10; injected entry and health stops exit 3 with native still 6/gen 1 (not native poison), no Healthy, and subsequent distinct baseline restarts. Entry fault marker precedes actual DemoEntry.Enter and denotes an injected stop, not failure inside prefab instantiation. Ready kill has no Player log; uses PID/trace/checkpoint/state evidence."
+    }
+  },
+  "blocked": [
+    "Before bounded H4, independently reconcile exact admitted broader real matrix or explicitly agreed reduced scope: candidate/app/policy refusal before effects; real budget and Consistent refusal/partial registration, Stage/Validate and safe Abort/terminal handling, pre-publish and initializer/poison failure; late handoff/resource/health-write and healthy-to-healthy or prior-LKG restoration after failure, with serial/PID-bound restart checkpoints. No credit for P03, InitFail, P05, negative or future matrix from this dispatch. Keep H3 R1\u2013R6, prior late BaselineAlreadyUsed and original seal failures; no same-process rollback, protected disk rollback, physical power-loss durability or production/distribution claims."
+  ],
+  "notRun": [
+    "No private-key or private directory read, no runner execution, build, launch, signing, activation, retry, cleanup, delegation, source edits, push or gate change."
+  ],
+  "executionAuthorized": false,
+  "gateCredit": false
+}

@@ -1,5 +1,7 @@
 # Assembly Shadow progress
 
+**2026-12-17 · 已就绪，待 H4 人工审查。** [M09 原生启动与恢复](../History/M09/2026-12-17-native/README.md)覆盖 macOS arm64 隔离 Development ON。IR 和 LV 均建议按限定范围提交。主试验 113 个进程对应 722a7736，诊断复验 15 个进程对应 8e701f6，后者两次确认原生返回 19、状态 9、代次 1，后继进程分别恢复 P01 和基线。保留 R1–R6、首次失败和 NotRun。未裁决 H4，未进入 M10、X02 或发行。下文为历史记录。
+
 **2026-12-17 · [M09 实施与实测记录](../History/M09/2026-12-17-startup/README.md)**。H4 尚未就绪。Mono 和 macOS arm64 IL2CPP 分别完成 103 次进程启动，每组含 9 次强制终止与后继恢复。事务和业务接口由测试夹具注入。P01–P05 完成 76 个实际成员的离线核对，未激活。固定 AOT 入口仅完成编译检查。保留 [H3 第二轮裁决](../History/M08B/H3/2026-12-17-round-2/H3-Decision.json) 的 R1–R6 和原始签名失败。待隔离 ON 激活授权、真实事务、资源健康与终止恢复验证和独立复核。M10、X02、发布保持关闭。
 
 **2026-12-17 · [M09 正式启动](stages/M09-bootstrap-and-recovery.md)**。PI 先明确固定 AOT 启动流程、验签与完整版本选择，IR 独立审查信任边界和失败状态，LV 规划故障注入与跨进程恢复验证。随后实现启动事务和健康确认，汇总证据提交 [H4 人工审查](HUMAN_REVIEW_GATES.md#7-h4m09-后bootstraptransaction-与-recovery)。沿用 [H3 第二轮裁决](../History/M08B/H3/2026-12-17-round-2/H3-Decision.json)的限定范围及 R1–R6，保留原件签名和跨目录严格比较失败。未授权实际激活、X02 或发行。

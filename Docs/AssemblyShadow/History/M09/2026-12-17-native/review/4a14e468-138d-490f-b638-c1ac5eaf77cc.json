@@ -1,0 +1,84 @@
+{
+  "taskId": "4a14e468-138d-490f-b638-c1ac5eaf77cc",
+  "role": "INDEPENDENT_REVIEW",
+  "status": "COMPLETED",
+  "sessionIdentifier": "6f6bce74-0029-419f-ae32-25f8be5b27ea",
+  "completedAt": "2026-12-17T17:16:54.824294+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "5d10d4aa0cc30ddd2bd33e4546f539aed85c39bd",
+    "hybridclr": "8e701f6fd4595b27950ec59426766a8706b9dfff",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "priorReceipt": "RESULTS/c44ed660-9b1c-4e99-90d5-257d30b06dbd.json",
+  "storageV2Acknowledged": true,
+  "verdict": "Recommend submitting the measured private macOS arm64 Development ON profile to the owner for bounded human H4 review. The two outstanding diagnostic conditions are met at their own pins; no remaining High or Medium blocker to submission within that scope. This is not gate acceptance or authorization to execute, release or enter M10/X02.",
+  "evidenceLineage": {
+    "archiveRunnerDemoHEAD": "5d10d4aa0cc30ddd2bd33e4546f539aed85c39bd",
+    "measuredDemoExport": "9ca634ae7229a524dff13f1c1a6cdd497c267ad6 plus per-build overlays; diagnostic OnProbe delta matches the runner HEAD source bytes, not the unmodified export. Six other Startup/DemoEntry source bodies match the export; nine non-key overlay files rehashed. No reproduction credit for the merged runner.",
+    "historicalPrimaryNative": "722a7736edf39094d76759aab1b0c1c6039c3870; 113 archived children/1448 pairs, with 97 raw crosswalked in the prior receipt and 12 in the earlier receipt. Keep failures, successor-only resumes and rechecks separate.",
+    "diagnosticNative": "8e701f6fd4595b27950ec59426766a8706b9dfff",
+    "diagnosticBuildGUID": "bcaecc7e180844ffa1d0531736961556",
+    "diagnosticGameAssemblySHA256": "be75bdd23d7c4211687c812448c130ab95f3978ab9094cb1d5518503a238baa1",
+    "independentReadback": "15 distinct PID/argv/exit/log/trace/journal joins, 135 paired managed-path native snapshots, 90 attempt artifacts, 49 named report hashes, both admission inventories and exact 27-file final seal. Rehashed signed-container bytes, signatures as opaque files, header/member identity and admission joins without accessing any key or rerunning verification tools. Rely on recorded signature/strict-seal results, not a new independent cryptographic verification. Rejoined physical provider SHA/MVID, manifest, surviving LKG slots and raw terminal telemetry.",
+    "archiveSHA256": {
+      "diagnostic/index.json": "c3427e3124c008648f7fcbb6ee17a404bb3a46568133c208dc2c7f43b29e01bd",
+      "diagnostic/processes.json": "a0b8e1c4773cfde75f4a1df012e71303f6a00bdf32a11e63a0596f3569d5d56b",
+      "diagnostic/deliveries.json": "a1c8834fdc5f0390c88c69283c6b2979db564b343a501b9e9941f8257a962793"
+    }
+  },
+  "dispositions": [
+    {
+      "id": "IR-M09-TERMINAL-01",
+      "status": "Closed for measured initializer path",
+      "sources": [
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/diagnostic/proof/6.log:5,13",
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/diagnostic/proof/empty/1.log:5,13",
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/diagnostic/proof/runs.jsonl:5\u20137",
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/diagnostic/proof/empty/runs.jsonl:1\u20132",
+        "hybridclr:hybridclr/AssemblyShadowRuntimeApi.cpp:216\u2013237",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadow.cpp:1578\u20131597"
+      ],
+      "assessment": "PIDs 99317 and 99327 reported native result=19, state query result=0, state=9, generation=1 and both exited 1 before host continuation. Their final managed snapshot is still 4/0, pre-commit; no Ordinary, warmup, entry, Abort or Healthy occurred. Pending journal joins to exact InitFail digest and CommitStarted. Successors 99322 and 99333 identify the interruption and respectively restore full P01 LKG or complete baseline. Separate samples are not a coherent terminal JSON snapshot, and the wrapper records returned failures only. Do not backfill historical PID 91344 with this new result."
+    },
+    {
+      "id": "IR-M09-IMPL-04/06 and IR-M09-ON-02/03",
+      "status": "Measured positive reservation, oversized-declaration refusal and narrow Abort/registration boundary",
+      "sources": [
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/OnProbe.cs:123\u2013145",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadow.cpp:1182\u20131211",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadow.cpp:1633\u20131668",
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/diagnostic/proof/1.trace",
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/diagnostic/proof/3.trace",
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/diagnostic/reserve-proof/1.trace",
+        ".assembly-shadow-outputs/1f24c144-c161-41b3-9694-5feab9e46d9b/diagnostic/reserve-proof/3.trace"
+      ],
+      "assessment": "99290 and 98725 send one long.MaxValue declaration through real Profile 2 ReserveMetadataBudget, bypassing the managed preliminary check for this negative; native returns 23 in state 2/generation 0. Actual Abort succeeds in state 7/generation 0 with no register/Stage/publication/business, then native exit 1 and healthy baseline successors. This Abort follows a refused reservation, not disposal of allocated private metadata. 99301 and 98754 successfully reserve and Consistent-register one provider, then the same provider retry returns exact code 5; no Stage, Abort, publication or business and fresh baseline successors. Positive P01 also actually reserves, registers all three, stages, commits, loads fixed 4,608-byte ordinary, reaches Healthy and reopens LKG. Exact P01 ordinary/closure/supplemental operands 4,608/42,496/2,673,152 (2,720,256 combined); InitFail 4,608/67,072/2,673,152 (2,744,832 combined). No oversized array allocation, real exhaustion, final-page boundary or general Abort rollback claim."
+    },
+    {
+      "id": "IR-M09-GATEWAY-01..04 and IR-M09-IMPL-01..03/05/07",
+      "status": "Sufficient bounded private fixture evidence; containment limitations retained",
+      "sources": [
+        "hybridclr_demo:Docs/AssemblyShadow/History/M09/2026-12-17-native/README.md:19\u201338,40\u201359",
+        "hybridclr_demo:Docs/AssemblyShadow/Plan/HUMAN_REVIEW_GATES.md:120\u2013146",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/archive.py:43\u201356",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/diagnostic_index.py:33\u201365"
+      ],
+      "assessment": "The private signed inventory/strict seal, typed/native joins and PID-bound terminal/restart evidence support the named profile, together with historical verified download/target/signature and staged refusal, no same-process fallback after effects, late handoff, health, P05 full-world recovery and crash controls. New archive source handles historical InitFail ending at CommitStarted without STOP and does not call that a captured state 9. Preserve the original eight runner assertion failures and earlier late-init BaselineAlreadyUsed. No claim of general loaded-image attestation, full-app availability, power-loss durability, outside-writer protection or protected monotonic replay floor."
+    }
+  ],
+  "scopeForHumanReview": {
+    "acceptanceOwnerOnly": true,
+    "boundedScope": "Unity 2022.3.62f2 macOS arm64 isolated Development ON with one fixed AOT owner, private test-key custody and matched baseline/resources, P01/P03/P05 and the named injected failure controls, paired historical and diagnostic executables at their own exact sources.",
+    "residualRisks": [
+      "Retain H3 R1\u2013R6 and pre-final ScriptingAssemblies.json strict failures. An ad-hoc verified development copy is not release signing.",
+      "No whole current-native matrix re-run, historical source reclassification, capacity exhaustion or final-page bounds, arbitrary providers, nonempty reverse-slot/calli, portability, performance/SLA or physical power-loss proof.",
+      "Mapped-image provenance and external replay floor remain deferred; no same-process rollback after effects. No distribution, M10 or X02 permission from this receipt."
+    ]
+  },
+  "notRun": [
+    "No private or public key file access, executable validation/signing commands, builds, Unity, launches, activation, retries, pool access outside named evidence, checkout edits, cleanup, delegation, push or gate change."
+  ],
+  "executionAuthorized": false,
+  "gateCredit": false
+}

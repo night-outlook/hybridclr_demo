@@ -1,0 +1,86 @@
+{
+  "taskId": "dbd81834-1b9d-4900-b4a8-6993a7fc5f83",
+  "role": "INDEPENDENT_REVIEW",
+  "status": "COMPLETED",
+  "sessionIdentifier": "6f6bce74-0029-419f-ae32-25f8be5b27ea",
+  "completedAt": "2026-12-17T15:52:06.681150+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "bf94f61990b4ed7af4f3266e46a9b221240ce074",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "storageV2Acknowledged": true,
+  "priorReceipt": "RESULTS/c715b373-fabb-491e-8f56-22da2618bc7e.json",
+  "verdict": "Source confirms a materially earlier isolated ON gateway and single-instance handoff, but not a fix observed for late P01 BaselineAlreadyUsed. Harden early identity, handoff failure and measurement before relying on this as a fail-closed startup profile; H4 held.",
+  "passed": [
+    {
+      "sources": [
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/bind.py:29\u201339",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/OnProbe.cs:42\u201359,93\u2013109",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Startup.cs:128\u2013175",
+        "il2cpp_plus:libil2cpp/il2cpp-api.cpp:103",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadowStartup.cpp:71\u201392,95\u2013132,138\u2013165",
+        "il2cpp_plus:libil2cpp/vm/Runtime.cpp:397\u2013427"
+      ],
+      "assessment": "The configured private export points to the pinned native gateway, which resolves one exact physical noncandidate AOT static Int32 callback on the attached main thread. Early nonzero or unexpected exception yields native _Exit(1), before Unity host continuation. Activate does verified selection, records pending and handles the actual native transaction in the gateway; it does not call business warmup/resources/entry. It retains the same selected set and repository lock for one Finish at BeforeSceneLoad, rechecks native facts and promotes only after readiness. This is after core initialization, including eager cctors and AOT module initializers, not earliest possible managed/native use. The queue-reported late P01 Validate BaselineAlreadyUsed remains a prior failure; only new source-paired first-use/runtime evidence can show the earlier placement addressed it."
+    }
+  ],
+  "findings": [
+    {
+      "id": "IR-M09-GATEWAY-01",
+      "severity": "High",
+      "sources": [
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/OnProbe.cs:62\u2013109",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Delivery.cs:41\u201369",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/seal.py:19\u201348,55\u201379,99\u2013106",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/launch.py:8\u201315,17\u201333",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/preflight.py:7\u201348"
+      ],
+      "assessment": "Signed external policy and the recomputed target are checked before Configure, but actual Unity buildGUID, exact engine, platform and Development status are only compared after Early may already have registered providers, published and loaded ordinary code. Executable-relative recursive hashes establish named on-disk bytes, not canonical loaded image identity; a valid signature on policy text only authenticates its claims. Launcher verifies a local seal ledger but does not join policy hash/inventory to pair.json or enforce preflight results. The sealer reopens job-local M08 records and derives pins there; this is not an independent authorization root. Require exact earlier identity or a mandatory prelaunch independently authenticated app/policy/payload and physical provider join for the private test profile, and keep late Unity facts as confirmation only."
+    },
+    {
+      "id": "IR-M09-GATEWAY-02",
+      "severity": "High",
+      "sources": [
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/OnProbe.cs:93\u2013102",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Startup.cs:139\u2013186",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadowStartup.cpp:71\u201392,158\u2013165"
+      ],
+      "assessment": "If late identity fails, short-circuit skips Finish and its Fail path: no explicit Stop/Failed, and the lock and pending attempt persist until exit. The journal remains conservative on a real restart, but the host only requests Quit after writing STOP, with no catch around late logging or the callback. Missing callback, write failure, or ignored/deferred Quit is not covered by native _Exit because Early already returned zero. Treat handoff refusal as terminal, preserve pending without marking healthy, ensure no competing scene/entry can proceed, and record actual process termination; do not infer hard stop from the log."
+    },
+    {
+      "id": "IR-M09-GATEWAY-03",
+      "severity": "Medium",
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Native.cs:85\u2013106",
+        "hybridclr_unity:Runtime/AssemblyShadow/AssemblyShadowRuntime.cs:194\u2013208",
+        "hybridclr_unity:Runtime/AssemblyShadow/AssemblyShadowDiagnostics.cs:90\u2013117",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadowDiagnostics.cpp:72\u2013106",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadow.cpp:1970\u20131998"
+      ],
+      "assessment": "The claim that capability negotiation validates the full diagnostics document is incorrect for the pinned live runtime: the normal path reads one runtime option, not the separate diagnostics document. Canonical prefix and substring checks match the known serializer shape in a narrow fixture, but use exact candidate order and infer generation from published, rather than parsing its actual value. They do not join the selected patch, closure, stable providers, staged MVIDs or initializer results. Use an engine-independent strict typed parser or pinned bounded native fact contract, and separately join actual diagnostics/recovery and loaded identity at quiescent checkpoints. Keep mismatch fail-closed."
+    },
+    {
+      "id": "IR-M09-GATEWAY-04",
+      "severity": "Medium",
+      "sources": [
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/preflight.py:7\u201348",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/Inspect.cs:9\u201316",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/launch.py:17\u201365",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/matrix.py:9\u201346",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/OnProbe.cs:113\u2013146",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Startup.cs:101\u2013117"
+      ],
+      "assessment": "Physical file/MVID and ordinary reference/init checks are useful static preflight only. launch does not require their output, and normal run assertions allow input-only Stage/Ordinary markers, weak ValidateIncomplete matching and a per-case .last snapshot that can belong to a previous launch if the new process never observes. The kill acknowledgment is a reusable case marker, not bound to this PID/attempt. Require immutable mandatory preflight readback, fresh attempt-bound checkpoint and diagnostics capture, actual provider/code and ordered file/MVID joins, and explicit validated expected native results (including abort eligibility and initializer failure). Do not equate log ordering with effects or assume preflight alone rules out pre-gateway touches."
+    }
+  ],
+  "blocked": [
+    "No current-pin activation or H4 credit. Pending run not inspected. Preserve H3 R1\u2013R6, reported late P01 refusal and earlier strict-signature failures. No distribution, M10 or X02."
+  ],
+  "notRun": [
+    "No pool/private input read, pending run observation, compilation, Unity, launch, signing, activation, retry, source edit, cleanup, delegation, push or gate change."
+  ],
+  "executionAuthorized": false,
+  "gateCredit": false
+}

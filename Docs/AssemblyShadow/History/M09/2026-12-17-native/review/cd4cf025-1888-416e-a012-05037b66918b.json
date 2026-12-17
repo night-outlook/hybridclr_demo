@@ -1,0 +1,92 @@
+{
+  "taskId": "cd4cf025-1888-416e-a012-05037b66918b",
+  "role": "INDEPENDENT_REVIEW",
+  "status": "COMPLETED",
+  "sessionIdentifier": "6f6bce74-0029-419f-ae32-25f8be5b27ea",
+  "completedAt": "2026-12-17T15:20:50.627710+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "2a891ce3e4dc0438002b29caafaed8bdf781932c",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "storageV2Acknowledged": true,
+  "priorReceipt": "RESULTS/a03c5bb5-7035-44cd-8285-1b8a5753b4c1.json",
+  "verdict": "Recommend a conditional, smallest isolated ON sequence after exact-player preflight. Native adapter reviewed at source; no activation or gate result. Queue reports owner-enabled isolated ON testing; this IR assignment remains read-only and does not itself release an execution.",
+  "passed": [
+    {
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Native.cs:30\u201352,66\u201369",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Startup.cs:57\u2013117",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadow.cpp:1026\u20131123,1126\u20131211",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadowRecovery.h:162\u2013226"
+      ],
+      "assessment": "Compatible as a source sequence: same owner performs Configure with exact embedded candidates/physical stable AOT, Begin ABI 2, preliminary Profile 2 query for closure plus ordinary, one exact closure-only reservation before Stage, exact authorized Stage order without PDB, Validate, one Commit. Runtime Stage looks up its slot by physical assembly name and checks the corresponding reserved size; exact signed order and identity still depend on the coordinator/admission. Recovery requires published state 6/ActiveShadow/generation 1 for this one-activation profile, baseline registered state 1/generation 0 for coordinator-only baseline freeze. Clean Abort still stops the process; abort only in expressly supported unpublished states, not after a Consistent attempt."
+    },
+    {
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/FixedEntry/FixedScene.cs:13\u201334",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/emit_policy.py:38\u201370"
+      ],
+      "assessment": "Latest delta adds a Unity compile-time refusal for generated CompileOnly policy and an IsDevelopment/debug-build/platform/engine check before startup. These are useful containment checks, not a release identity or proof of exclusive callback ownership."
+    }
+  ],
+  "findings": [
+    {
+      "id": "IR-M09-ON-01",
+      "severity": "High",
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Delivery.cs:22\u201360,149\u2013175",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Native.cs:30\u201337,71\u201387",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadow.cpp:1026\u20131105,1974\u20132008"
+      ],
+      "assessment": "Native Configure checks candidate registry and physical stable names but stores the supplied build ID. Comparing it later cannot attest the Player. A digest of recursively located on-disk files is not a loaded-image or full app seal check. Fixed startup does not prove that earlier hooks have not touched candidates. Require one exclusive fixed AOT owner and independent fresh-Player baseline/runtime/inventory/M08 join before any use, not old H3 envelopes or stock-probe success."
+    },
+    {
+      "id": "IR-M09-ON-02",
+      "severity": "High",
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Native.cs:55\u201359",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Startup.cs:103\u2013112,157\u2013163",
+        "hybridclr:hybridclr/metadata/Assembly.cpp:241\u2013282",
+        "hybridclr:hybridclr/metadata/ConsistentAOTHomologousImage.cpp:16\u201360,65\u2013117",
+        "hybridclr_unity:Editor/AssemblyShadow/Build/ShadowDelivery.cs:305\u2013316,357\u2013395"
+      ],
+      "assessment": "Register passes bytes directly to Consistent. The loader reads the assembly name, resolves the loaded target, refuses missing/interpreter/already registered targets and initializes token-indexed runtime metadata before installing its mapping; it does not verify admission SHA/MVID or an expected physical owner from the coordinator. Consistent matching can raise and contains invariant assertions, so unsuitable inputs are not guaranteed to fail via an enum. There is no transaction rollback for successful prior providers. The returned provider error becomes an exception before Step records it, and the terminal trace keeps only the exception type. Require exact trusted linked physical noncandidate AOT providers, verified stripped bytes/MVID/hash and one-attempt ownership; add sanitized provider/ordinal and structured return-or-exception evidence. Do not accept duplicate as idempotent, substitute SuperSet, or use deliberately mismatched provider bytes as a normal live admission test."
+    },
+    {
+      "id": "IR-M09-ON-03",
+      "severity": "High",
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Native.cs:38\u201364",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Startup.cs:99\u2013117,135\u2013151",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadow.cpp:1550\u20131626",
+        "hybridclr:hybridclr/metadata/Assembly.cpp:147\u2013179,193\u2013205",
+        "hybridclr_unity:Editor/AssemblyShadow/Build/ShadowDelivery.cs:305\u2013316,357\u2013395"
+      ],
+      "assessment": "Capacity is preliminary; the native reserve excludes ordinary and Consistent. Enforce admitted per-role and combined source budget separately and capture actual native allocation. Shadow initializers run after publication inside Commit before ordinary load. The ordinary native load itself allocates and can run its module initializer before the adapter checks name. Preverify exact ordinary bytes, identity/MVID, absence of prior loaders and the dependency/order contract; the first patch must not require ordinary or resources in its Shadow initializers. Baseline branch does not load ordinary via Native; do not claim baseline ordinary parity unless separately wired and observed."
+    },
+    {
+      "id": "IR-M09-ON-04",
+      "severity": "Medium",
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Native.cs:71\u201387",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Startup.cs:57\u201396,141\u2013165",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadow.cpp:1317\u20131327,1677\u20131686,1974\u20132057"
+      ],
+      "assessment": "Three reads cross-check state, but are not one atomic snapshot. Current observations do not match patch ID, stable names, ordered closure, staged MVIDs, commitOrder, initializer flags or member execution mode to the selected set. Execution mode alone can reflect a published snapshot without healthy completion. For evidence capture raw safe diagnostics/recovery at quiescent checkpoints plus capacity/real runtime identity, then join them to payload and readiness; contradiction, unknown or missing facts stop, never imply healthy publication. Capture terminal exit externally; Quit and a stop log do not establish quiescence."
+    }
+  ],
+  "minimumPlan": [
+    "Preflight only until operator authority and an exact execution ledger exist: one fresh isolated macOS arm64 Development ON Player, no earlier callbacks or competing loaders, exact pinned install and native startup registry, canonical loaded-library and metadata identity, independently approved local purpose-specific policy and one complete newly admitted DLL-only patch (prefer a P01-shaped single-member fixture regenerated for this Player). No P05, production keys, historical executable reuse, X02 or distribution. Prove provider eligibility and ordinary/initializer order before release. Finish registry/resource changes before final signing, verify strict signature on these same bytes and leave the original failure untouched.",
+    "First independent baseline control with no inbox: check clean Configure, no Begin or patch-side load, generation 0, complete baseline catalog and expected lifecycle/dispatch. Add a sealed mismatched-policy/target pre-admission refusal control with no Begin/provider/Stage effects. If preflight, baseline startup or signature fails, stop the slice.",
+    "One fresh positive process: verify signed full slot and durable pending record before patch effects. Capture owner and native before/after facts at Configure, Begin, closure reservation, each admitted Consistent registration, each Stage, Validate and Commit; require ordered publication and matching staged identities, then one exact ordinary load, catalog/entry and readiness before Healthy. Reopen in a fresh process against the same complete slot to distinguish LKG selection from process state. No automatic retry or same-process rollback after effects.",
+    "Keep the first positive separate from reliability and H4. Before expanding, obtain separate source-paired controlled refusal/terminal cases for provider handling, budget/Stage/Validate, before-publication and initializer failures, Abort, postcommit resource/entry/health and interruption across durable pointer boundaries. Assert no further business effects, record process exit and verify fresh coherent LKG/baseline. Do not infer power-loss or protected rollback guarantees."
+  ],
+  "evidenceBoundary": "Committed M09 history characterizes prior stock IL2CPP/Mono campaigns as injected transactions, historical H3 delivery as offline, and FixedScene as compile-only evidence (History/M09/2026-12-17-startup/README.md:3\u201327,33\u201349). No pool, no new execution or signing, no independent execution acceptance. Preserve R1\u2013R6; H4, M10, X02 and distribution remain held.",
+  "notRun": [
+    "No builds, Unity, Player/Mono launches, native calls, tests, signing, pool access, checkout edits, cleanup, delegation, push or gate changes."
+  ],
+  "executionAuthorized": false,
+  "gateCredit": false
+}

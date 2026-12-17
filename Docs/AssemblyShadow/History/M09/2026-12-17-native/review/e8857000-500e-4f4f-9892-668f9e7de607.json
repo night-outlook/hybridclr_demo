@@ -1,0 +1,136 @@
+{
+  "taskId": "e8857000-500e-4f4f-9892-668f9e7de607",
+  "role": "LOCAL_VALIDATION",
+  "sessionIdentifier": "d4efdc2f-8dd4-4b66-bb4b-41fd3f46758e",
+  "status": "COMPLETED",
+  "completedAt": "2026-12-17T15:24:12.291082+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "2a891ce3e4dc0438002b29caafaed8bdf781932c",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "observedInputSHA": {
+    "hybridclr_demo": "4c6a00cd9b0d124d7c4e49e7e0347be59c813eba",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "storageV2Acknowledged": true,
+  "gateCredit": false,
+  "job": "07699da3-c76b-4757-a833-e7d3b2d3a40c",
+  "disposition": "Read-only route and input inventory complete. Historic H3 inputs are offline evidence, not runnable M09 admissions. No gate action.",
+  "historicalBaseline": {
+    "build": "M07-Baseline-Admission",
+    "unity": "2022.3.62f2",
+    "target": "StandaloneOSX/arm64 IL2CPP Development ON",
+    "guid": "062677bfc6f544179bfeef63542a5039",
+    "manifestSha256": "1970c79e8872874c6aba355c61b13a42574fee3425a7b4648bd3249ec3f368c6",
+    "gameAssemblySha256": "d01b3de2ad91886f7b10eab7e185385e3f802b6b073f26f237f4438d3711502b",
+    "linkedReceiptHash": "ba0ddf3b27fe1dd4a2fff272d27e8807667d209dbcd42dcc544b032a4bf6376d",
+    "runtimeContractId": "117b2055f94d141cc5e991a65c5ee31bff7f855297713246bd58737c8e7513ad",
+    "candidates": [
+      "AssemblyA.Contracts",
+      "AssemblyA.Implementation.Extensibility",
+      "AssemblyA.Implementation.Internal",
+      "AssemblyShadowDemo.ContractsConsumer",
+      "AssemblyShadowDemo.ExtensibilityConsumer"
+    ],
+    "stableAotNames": [
+      "assemblyshadowdemo.bootstrap",
+      "mscorlib",
+      "system",
+      "system.core",
+      "system.xml",
+      "unityengine",
+      "unityengine.aimodule",
+      "unityengine.androidjnimodule",
+      "unityengine.animationmodule",
+      "unityengine.assetbundlemodule",
+      "unityengine.audiomodule",
+      "unityengine.coremodule",
+      "unityengine.directormodule",
+      "unityengine.gamecentermodule",
+      "unityengine.gridmodule",
+      "unityengine.imguimodule",
+      "unityengine.inputlegacymodule",
+      "unityengine.inputmodule",
+      "unityengine.jsonserializemodule",
+      "unityengine.particlesystemmodule",
+      "unityengine.physics2dmodule",
+      "unityengine.physicsmodule",
+      "unityengine.propertiesmodule",
+      "unityengine.sharedinternalsmodule",
+      "unityengine.spritemaskmodule",
+      "unityengine.spriteshapemodule",
+      "unityengine.subsystemsmodule",
+      "unityengine.terrainmodule",
+      "unityengine.textcorefontenginemodule",
+      "unityengine.textcoretextenginemodule",
+      "unityengine.textrenderingmodule",
+      "unityengine.tilemapmodule",
+      "unityengine.uielementsmodule",
+      "unityengine.uimodule",
+      "unityengine.unityanalyticsmodule",
+      "unityengine.unitywebrequestmodule",
+      "unityengine.vfxmodule",
+      "unityengine.videomodule",
+      "unityengine.vrmodule",
+      "unityengine.xrmodule"
+    ]
+  },
+  "patches": {
+    "P01": {
+      "loadOrder": [
+        "AssemblyA.Implementation.Internal"
+      ],
+      "closureBytes": 42496,
+      "manifestSha256": "b1e9c26b0c370a370efbf9ab0a86090e6039490663241b914bd5f27d8a4972e0",
+      "preparePid": 48684,
+      "reopenPid": 48764
+    },
+    "P03": {
+      "loadOrder": [
+        "AssemblyA.Contracts",
+        "AssemblyA.Implementation.Extensibility",
+        "AssemblyA.Implementation.Internal",
+        "AssemblyShadowDemo.ContractsConsumer",
+        "AssemblyShadowDemo.ExtensibilityConsumer"
+      ],
+      "closureBytes": 142848,
+      "manifestSha256": "b63f8fb7e7770ffef13657945ab941eede4b25cfdae33c6661e25358de261644",
+      "preparePid": 50044,
+      "reopenPid": 50137
+    }
+  },
+  "both": {
+    "metadata": [
+      "System.Core.dll",
+      "UnityEngine.CoreModule.dll",
+      "mscorlib.dll"
+    ],
+    "metadataBytes": 2466304,
+    "ordinary": "AssemblyShadowBaseline.HotUpdate",
+    "ordinaryBytes": 4608,
+    "ordinarySha256": "9108a2396fd1a292a1446a96b6e61ac19108fd930d8d2b70edb4c3af72780e27",
+    "resources": [
+      "catalog",
+      "additive-scene.bundle",
+      "business-scene.bundle",
+      "mixed-assets.bundle",
+      "nested-prefab.bundle",
+      "scriptable-object.bundle",
+      "serialize-reference.bundle",
+      "versioned-prefab.bundle",
+      "deployment"
+    ]
+  },
+  "findings": [
+    "Job project/HybridCLRData/AssemblyShadow/Baselines/StandaloneOSX/M07-Baseline-Admission/PlayerInputs: joined build GUID and native digest across baseline/snapshot/linked receipts; rehashed GameAssembly and all 60 linked DLLs. Stable list reconstructed from verified installed-Editor reference bytes intersected with linked physical names, plus the one policy Bootstrap, excluding candidates. The result equals all eight committed historical m07-fixtures.json lists (including H1 V04 normal-m07); H3 did not retain an emitted stable-provenance list or live compiler reference query. M07Build.cs:258–267 → M05Build.cs:185–187 → ShadowFixtureProof.cs:14–54 uses verified framework/compiler providers, not every linked DLL or a name prefix. Exclude linked-only Mono.Security/System.Configuration, candidate names, non-provider game/package DLLs, and ordinary hot update. Re-derive on the fresh fixed build; only fixed Bootstrap roles proven by that Player may be added, never just because an assembly is linked. FixedEntry/Startup did not participate in this H3 receipt.",
+    "P01/P03 Development Content and ready manifests join to baseline, native and distinct Prepare/Reopen PIDs. Rehashed every delivered file, the M00 ordinary and the inherited binary catalog/seven bundles. Both are DLL-only deltas (no changed/required bundles), not incomplete sets: retain unchanged catalog+seven and deployment.json when assembling AS09. materialize.py:27–68 is the historical map, not a runtime loader. Metadata names include .dll; ordinary name does not. H3 strict-signature.txt:8 identifies modified ScriptingAssemblies.json after on.log:66352 signing / :66395 rewrite; preserve failure, no reuse as signed M09 app.",
+    "Minimum native integration under PI: new isolated project from exact source, PinnedSourceInstaller then M07 Configure/resource baseline and native-ON generation/capture shape (m07_admission.py:38–60, M07Build.cs:114–137,298–343; H3 on.args actually used ShadowPlayerWorkflow.BuildBaseline). Do not reuse M07 Configure’s runner scene as entry: it creates M07BootstrapRunner, whose Start can launch a second transaction. Explicitly retain/include FixedEntry and Startup (autoReferenced:false), build only an empty scene with ASSEMBLY_SHADOW_M09_FIXED_PLAYER and audit all earlier/competing hooks and business touches. FixedScene.cs:9–35 uses AfterAssembliesLoaded, IsDevelopment, Debug.isDebugBuild, OSXPlayer, exact Unity, StreamingAssets/AS09/baseline and private atomically completed AS09.download. FixedStartup requires OSX IL2CPP Player (Native.cs:9–24).",
+    "Before embedding, independently review and hash-pin an IsolatedDevelopment profile: exact build/contract/engine, candidate/stable/ordinary/provider/resource names, catalog+seven baseline digests, serial floor, development public modulus only, and patch admissions (emit_policy.py:38–73; Delivery.cs:22–60,160–176). Admissions are hashes of ordered member rows, including deployment bytes. Avoid build self-reference: exact deployment.json can bind the final Player/native/build evidence while the policy itself changes those bytes. No demonstrated matching final-profile path at this HEAD; do not fill from historical H3, use placeholder/CompileOnly, weaken a digest, or copy a signature. Establish a non-circular independent admission boundary before claiming this path ready (M09 README:47–51). Revalidate inputs against the exact new Player, sign only after all app writers (including hotfix list) are done, verify strict seal, and separately bind/sign each complete AS09 set using the final GameAssembly/global-metadata target. Old fixture signatures and historical ready receipts do not qualify.",
+    "Small positive native matrix: fresh private root/PID for baseline, P01 (one staged member) and P03 (five provider-first). Use real FixedStartup/Native, not Probe or the legacy M07Probe transaction (M07Probe.cs:116–144 lacks AS09/Consistent/ordinary coverage). Capture hash/argv/PID/state/generation/disposition: Configure→verify/select→Begin→live preliminary closure+ordinary capacity (47,104/147,456 bytes respectively; not proof of page fit)→reserve closure-only profile 2→three Consistent OK→Stage exact order→Validate→one Commit→ordinary load→Warmup/resources/entry/readiness/Healthy. Require actual allocation/counter evidence and candidate execution modes/no precommit baseline use; name-only ordinary check merits a separate invocation witness if claiming dispatch. DemoEntry.cs:41–109 checks M07-P01/M07-P03, lifecycle and BASELINE-EXT|PATCH-P01-INTERNAL|1234; for P03 also witness the Contracts/consumer path, not just the shared text. Stop/retire process on irreversible or uncertain failure, no same-process fallback after Begin; baseline/P01/P03 positives are not terminal recovery or H4.",
+    "Storage V2 acknowledged: one separately authorized heavy job under workspace lock, conservative peak and monitored headroom. The queue conveys owner isolation scope, but authorizes LV review only. No app launch, build, signature rerun, fixture authoring, activation, cleanup or changes beyond LV coordination."
+  ]
+}

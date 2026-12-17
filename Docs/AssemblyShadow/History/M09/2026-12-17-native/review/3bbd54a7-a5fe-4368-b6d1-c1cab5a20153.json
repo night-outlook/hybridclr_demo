@@ -1,0 +1,77 @@
+{
+  "taskId": "3bbd54a7-a5fe-4368-b6d1-c1cab5a20153",
+  "role": "LOCAL_VALIDATION",
+  "sessionIdentifier": "d4efdc2f-8dd4-4b66-bb4b-41fd3f46758e",
+  "status": "COMPLETED",
+  "completedAt": "2026-12-17T17:18:08.195991+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "5d10d4aa0cc30ddd2bd33e4546f539aed85c39bd",
+    "hybridclr": "8e701f6fd4595b27950ec59426766a8706b9dfff",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "observedDiagnosticBaseSHA": {
+    "hybridclr_demo": "9ca634ae7229a524dff13f1c1a6cdd497c267ad6",
+    "hybridclr": "8e701f6fd4595b27950ec59426766a8706b9dfff",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "observedPrimarySHA": {
+    "hybridclr_demo": "9ca634ae7229a524dff13f1c1a6cdd497c267ad6",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "storageV2Acknowledged": true,
+  "gateCredit": false,
+  "job": "1f24c144-c161-41b3-9694-5feab9e46d9b",
+  "primaryReceipt": "RESULTS/d2095786-e4f4-4e79-8758-a17f8263120d.json",
+  "archiveDigests": {
+    "primary": {
+      "index.json": "f72a8f526ca39c3cb91d56908215479196d9528f4b77e1d0d2547545273175a0",
+      "processes.json": "db67f4ffd4e8e0f640e8bbda65689152eba9f60ebf6f52818783a086c8b8528b",
+      "deliveries.json": "e25a2cb11aeba55bf866163232981433257ae6e91a1921923f7b713cdf2e92b4"
+    },
+    "diagnostic": {
+      "index.json": "c3427e3124c008648f7fcbb6ee17a404bb3a46568133c208dc2c7f43b29e01bd",
+      "processes.json": "a0b8e1c4773cfde75f4a1df012e71303f6a00bdf32a11e63a0596f3569d5d56b",
+      "deliveries.json": "a1c8834fdc5f0390c88c69283c6b2979db564b343a501b9e9941f8257a962793"
+    }
+  },
+  "diagnosticDigests": {
+    "final-seal.json": "d2a66cd5280ec3eb7109f3f7d494e74d79182e26da0510e3155d7888ff38037e",
+    "overlay.json": "dc0dc21edd0ba6fe3f6b48fe83bcd672037a6a288b444dc133af0936ac009de1",
+    "proof/runs.jsonl": "c5a2abcca215b571d65f37db6100f788c06457d24baef6459fce30282fd9bb56",
+    "proof/empty/runs.jsonl": "8ae6857ff0540e90cb38a0543e7b84834c2cc852adb1739d8457f334835f61b3",
+    "reserve-proof/runs.jsonl": "99b10b4a3ce38b0546f028ccd922d8e7a5106a44056130e2119fde4709ce60a6",
+    "single/pair.json": "d8609e87988d29208cd62aac092cd5a200e2407731733aa236d40e424699cb7b",
+    "terminal/pair.json": "f79aa4d6c437acce9f5a42925be353fc00f2a57627d1340a072a41d658ffbf61"
+  },
+  "diagnosticPair": {
+    "buildGuid": "bcaecc7e180844ffa1d0531736961556",
+    "target": "d365b6b4f847f112fa96db8d91aac69e1dd2fb570262cc53d074345a336723b6",
+    "native": "be75bdd23d7c4211687c812448c130ab95f3978ab9094cb1d5518503a238baa1",
+    "baselineSha256": "14dabcd75a2a5d6914936ef797e5dc8e8407827640975374b265d6950d8ba11e"
+  },
+  "counts": {
+    "diagnosticProcesses": 15,
+    "healthyExit0": 9,
+    "nativeExit1": 6,
+    "snapshots": 135,
+    "reportFiles": 49,
+    "appFiles": 27
+  },
+  "disposition": "Ready to submit to the human H4 reviewer as two explicitly bounded, separately pinned evidence sets. This receipt grants no pass, activation, M10 or release credit.",
+  "findings": [
+    "Committed primary archive is byte-identical to the three draft records reconciled in the prior LV receipt. Primary remains 113 processes/1448 snapshots on native 722a7736, GUID 2151bca4\u2026; retain its eight runner-stream failures and recheck, handoff refusal, P03 crash and P05\u2192P01 rollback, and missing primary postcommit terminal observation. Diagnostic GUID bcaecc7e\u2026 is a different real Player using core 8e701f6, demo base 9ca634ae7 plus overlay. Diagnostic OnProbe equals committed 5d10d4aa tool source (not 9ca version); staged Startup/Native/Delivery/Diagnostics/Repository and sourced DemoEntry match base, generated public modulus kept separate. Review HEAD is not whole-build source of either app.",
+    "Diagnostic source/pair: 49 committed report digests, baseline/PlayerInputs/linked receipt all join pins and GameAssembly. All 27 sealed app-file digests and recomputed target match. Retained single strict log preserves initial sealed-resource failure and final strict success, terminal strict log matches paired app. Public-only RSA arithmetic verifies both admission records and policies and all three envelopes (single/terminal P01 and terminal InitFail); rehashed 14/14/15 ordered members, manifest, resources and physical provider copies. Stable allowlist has 41 linked names incl. Bootstrap and Startup. No claim of mapped-code attestation, external authority or release signer.",
+    "All 15 diagnostic PIDs are distinct and disjoint from primary. Joined actual argv/executable/attempt prefix, Gateway PID, log digest, trace, journal checksum, 135 diagnostic/recovery pairs and nine natural-exit Unity PID telemetry rows. Six native exits have attempt-bound logs and supervisor ledger rather than teardown telemetry. P01 PID 98865 install and 98875 offline replay, plus 99311 preloaded LKG and 99322 recovered P01, published state 6/gen 1 and became Healthy. Signed closure MVID 7067e596-b674-4d0c-85fb-bd5845da4acc agrees with native published rows; no selected Internal baseline use observed. Terminal and single P01 .complete slots match exact signed bytes/header digest 2aa46f37\u2026 . Provider and ordinary image identities are byte/inspection joins, not additional runtime invocation proof.",
+    "Terminal current-core witness: 99317 and 99327 first Validate 4/gen 0 with signed InitFail two-member input (Internal f80a036f\u2026 and ContractsConsumer f54ac3a1\u2026), then durable CommitStarted. Each native log records result=19 (ModuleInitializerFailed), observed=0 (GetState Success), state=9 (FailedAfterCommit), generation=1, then six reserved terminal rejection throws with constructorRun=false/stackPrepared=false, then gateway hard exit 1. Core AssemblyShadowRuntimeApi.cpp:218\u2013234, IL2CPP AssemblyShadowTerminalRejection.h:75\u201395 and AssemblyShadowStartup.cpp:71\u201392 join the witnesses. No ordinary load, Handoff, warmup, resources, entry or Healthy in those PIDs. No managed postterminal JSON/returned code or certification of all threads/entry classes. Fresh 99322 and 99333 observe Interrupted CommitStarted; 99322 verifies and republishes prior full P01, 99333 boots embedded baseline without any prior good slot. Neither is rollback within the poisoned process.",
+    "Capacity: normal profile 2 derives live-check input vector closure+ordinary: P01 [42496,4608] (47104), InitFail [42496,24576,4608] (71680), then native reserve closure-only [42496] / [42496,24576]; supplemental images total 2673152 separate bytes. Native.cs:57\u201371; diagnostic OnProbe.cs:124\u2013132 directly invokes ReserveMetadataBudget([long.MaxValue],2) for P01, bypassing preliminary fit and not allocating a large byte array. 98725/99290 get MetadataCapacityExceeded 23, Staging 2/gen 0, Abort Success \u2192 Aborted 7, exit 1 without registration, Stage, Commit or entry. 98734/99295 boot baseline. InterpreterImageAdmission.h:12\u201318,60\u201376 fixes 33554432 bytes per image with 8192 image count; codec :27\u201332 gives 4096 values/page, 524287 usable, 393215 charged max. Those latter capacities are source values, not measured saturation/boundary, page fit margin or production headroom.",
+    "Duplicate: 98754/99301 perform one real successful System.Core Consistent registration then repeat the same bytes and record 5 (HOMOLOGOUS_ASSEMBLY_HAS_LOADED, Runtime/LoadImageErrorCode.cs:4\u201312). End at Staging/gen 0, no Stage/Abort/Commit/business, exit 1; 98856/99306 boot baseline in new processes. Not an undo of the first registration. Current diagnostic scope covers these enumerated checks only; the failure and full rollback matrix remain pinned to the primary app.",
+    "Human submission scope: one Unity 2022.3.62f2 macOS arm64 isolated Development ON profile, P01/P03/P05 and named fault fixtures, H3 R1\u2013R6 retained. Human H4 should explicitly weigh identity checks still later than irreversible early activation, remaining callback/signer assumptions, no P05 705 readback, no physical power-loss or all-thread poison proof, no complete current-core rerun and no actual page-exhaustion/capacity margin witness. Prepared for bounded human adjudication per HUMAN_REVIEW_GATES.md:120\u2013146; not ready for unqualified acceptance or rollout."
+  ],
+  "notRun": [
+    "No Player/Unity/Mono, harness/helper execution, rebuild, app signature commands, private key access, activation or cleanup. Public signed data examined offline."
+  ]
+}

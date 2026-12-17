@@ -1,0 +1,64 @@
+{
+  "taskId": "6ad6272b-5032-4145-80a9-6ce43f736a7b",
+  "role": "LOCAL_VALIDATION",
+  "sessionIdentifier": "d4efdc2f-8dd4-4b66-bb4b-41fd3f46758e",
+  "status": "COMPLETED",
+  "completedAt": "2026-12-17T15:32:00.793622+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "2a891ce3e4dc0438002b29caafaed8bdf781932c",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "observedBaseSourceSHA": {
+    "hybridclr_demo": "2a891ce3e4dc0438002b29caafaed8bdf781932c",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "observedInputNotes": "SourcePins record the base revisions, not a clean checkout build. The separate isolated overlay supplied OnProbe; reviewed file matches overlay.json, not part of demo HEAD. No source attribution to an in-progress successor.",
+  "storageV2Acknowledged": true,
+  "gateCredit": false,
+  "job": "76a580e2-77ec-41d3-9233-38b030696721",
+  "disposition": "Hold launch of failed-build/ON: workflow policy rejected and original seal failed. OnProbe is a diagnostic-only host, not the fixed startup contract.",
+  "buildGuid": "ed9524e8e56d4078bebabab0e8b5c722",
+  "digests": {
+    "on.log": "d8c6803dbac53497ab9537214615d90138b20ac9dc8f6b2fa2a6fc7a2bb10cc9",
+    "strict-initial.log": "dc5e7c2d421daaba3765bb598eb7b3045cd7f55242b88c05bee3307e77a2c068",
+    "overlay.json": "c14e3930234c99f0d9e4f35be4b4cb74b0184aec0f0a1d633cc3fe7848a53f6f",
+    "project/Assets/AssemblyShadowDemo/Startup/OnProbe.cs": "f823194c20018712e90b3bc25239dda0e33f43ca5899f785a533d5e47461c363",
+    "failed-build/ON/M07-Baseline-M09.app/Contents/Frameworks/GameAssembly.dylib": "502ef7ec01e4d33748e68348d70578f41519c25fb62a38cf8c8b17549c10864d",
+    "failed-build/ON/M07-Baseline-M09.app/Contents/Resources/Data/RuntimeInitializeOnLoads.json": "ecb7250228db399b066387c4cb6fb824c3700c60be2c7c86c5f26c9b769a2be0",
+    "failed-build/ON/M07-Baseline-M09.app/Contents/Resources/Data/ScriptingAssemblies.json": "9caa559422e85b3b3155af419d936c5e06fe2be3da5ec027fff7268e9c08bdee",
+    "failed-build/ON/M07-Baseline-M09.app/Contents/Resources/Data/il2cpp_data/Metadata/global-metadata.dat": "db74de8faf2ae2b199387e0c94e06672ae308e73bda6060b5e1c0078c79c4641"
+  },
+  "findings": [
+    {
+      "severity": "Blocker",
+      "finding": "BuildPlayer succeeded at app/snapshot level only (PlayerInputs/assembly-snapshot.json); on.log:70313\u201370325 rejects baseline publication at ShadowBaselineManifestBuilder.BuildCore. AssemblyShadowDemo.Startup Native::Ordinary operation 2 [a7732d1\u2026] is unbounded Assembly.Load(byte[]); validator :618\u2013627 requires a verified operation contract. Existing h1-count-ordinary-witness-image binding is for H1CountEarlyStartup::LoadOrdinaryWitness op 25, not this site. A post-load name check and a signed payload do not establish the build policy contract. Require exact fixed ordinary image, call-site and compiler/linked proof under the normal validator, not a metadata-only/prose exemption."
+    },
+    {
+      "severity": "Blocker",
+      "finding": "on.log:67121 signs, :67164 changes ScriptingAssemblies.json; strict-initial.log:7\u20138 reports modified sealed resource. Retained GameAssembly and linked Startup/FixedEntry bytes join exact failed snapshot, but signing does not cure policy rejection. Any later app must earn both a successful workflow/receipt and final strict seal after all writers, plus its own authenticated policy and delivery. No permission to repair or launch this retained app."
+    },
+    {
+      "severity": "High",
+      "finding": "Actual RuntimeInitializeOnLoads.json lists 10 entries: OnProbe.Initialize AfterAssembliesLoaded and Run BeforeSceneLoad, but also three Burst initializers in the former phase, XR in an earlier phase, H1WitnessGuardRuntimeProbe.MaybeRun and R03CompletionExecution.Install in Run\u2019s phase, and a Visual Scripting callback. on.log:20606 shows M09Empty.unity, not proof of earliest or exclusive startup. H1WitnessGuardRuntimeProbe.cs:37\u201358 is argv-gated and can quit; R03CompletionExecution.cs:41\u201360 can install a quit callback with candidate reflection. Require a closed reviewed hook inventory and exclusive test argv; list entries alone prove neither interference nor ordering. ScriptingAssemblies.json lists normal HotUpdate registration; it does not prove ordinary already loaded. Require live evidence."
+    },
+    {
+      "severity": "High",
+      "finding": "OnProbe.cs:41\u201399 configures native before the repository lock, before DemoEntry construction validates hashes, then returns a cached code at Startup.Configure rather than running FixedStartup.Run. The app\u2019s callbacks do not include committed FixedScene.Start; do not attribute its compile-time/runtime guard, embedded policy, path or startup ordering to this host. :50\u201377 does check signed policy against GUID, Unity and GameAssembly/global-metadata binding using the same dev modulus for policy and envelopes, but does not attest the full app or independent admissions, validates no arg/token count/exact grammar, and reads the detached signature unbounded; root/input/fault/folder are supervisor-supplied. Require a private single-owner path/argv, exact read-only policy and resources, successful early native state evidence, and independent app/approval pairing. Do not log a cached Configure as a second icall or claim production startup."
+    },
+    {
+      "severity": "High",
+      "finding": "OnProbe.cs:27\u201338,92,99\u2013133: precommit throws after durable CommitStarted and before Commit; it is not native commit failure. validate withholds last Stage and calls Validate early; duplicate invokes the real register again; stageN passes empty bytes despite StageInput logging the original hash. Require actual input, native return/state/generation/disposition and process exit, not marker or generic STOP. health-write creates a directory at state.tmp; Repository.cs:27\u201354,70\u201386,158\u2013170 uses File.Delete/CreateNew there on both save and interrupted recovery, so the obstruction can persist across boots. Distinguish recovered-after-obstruction-removal from automatic LKG recovery. kill pauses then throws on timeout; verify supervisor SIGKILL and fresh matching PID, not a stale marker. Trace I/O can fail independently and OK logging is outside Startup.Run; isolate that from runtime and promotion outcome."
+    },
+    {
+      "severity": "Coverage",
+      "finding": "Native.cs:55\u201369 requires Consistent OK but ordinary only checks returned simple name; OnProbe prechecks loaded ordinary name but does not exercise its code or establish page fit. DemoEntry.cs:41\u201353,65\u2013109 checks marker, catalog, seven bundles, prefab Awake/OnEnable and text; P03 needs separate Contracts/consumer and candidate-mode evidence; P05 does not read the new serialized-field value 705 (VersionedPrefabComponent.cs:103\u2013109). Baseline verifies each resource immediately before loading, not a full resource preflight before the first AssetBundle call. Treat direct readiness as synchronous prefab-only, not later scenes, ordinary execution, full recovery or H4."
+    }
+  ],
+  "notRun": [
+    "No builds, Player/Unity/Mono runs, verification reruns, signature changes, checkout edits, cleanup or activation. No review of the live on-bound attempt."
+  ]
+}

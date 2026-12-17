@@ -1,0 +1,60 @@
+{
+  "taskId": "d2095786-e4f4-4e79-8758-a17f8263120d",
+  "role": "LOCAL_VALIDATION",
+  "sessionIdentifier": "d4efdc2f-8dd4-4b66-bb4b-41fd3f46758e",
+  "status": "COMPLETED",
+  "completedAt": "2026-12-17T16:51:46.541657+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "9ca634ae7229a524dff13f1c1a6cdd497c267ad6",
+    "hybridclr": "8e701f6fd4595b27950ec59426766a8706b9dfff",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "observedInputSHA": {
+    "hybridclr_demo": "9ca634ae7229a524dff13f1c1a6cdd497c267ad6",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "storageV2Acknowledged": true,
+  "gateCredit": false,
+  "job": "1f24c144-c161-41b3-9694-5feab9e46d9b",
+  "disposition": "Primary archive reconciled: real isolated P01/P03/P05 publication and bounded recovery on historical core 722a7736. InitFail proves process refusal and later P01 recovery, not an observed native terminal return/state. Review core 8e701f6 has no primary runtime credit.",
+  "archiveDigests": {
+    "index.json": "f72a8f526ca39c3cb91d56908215479196d9528f4b77e1d0d2547545273175a0",
+    "processes.json": "db67f4ffd4e8e0f640e8bbda65689152eba9f60ebf6f52818783a086c8b8528b",
+    "deliveries.json": "e25a2cb11aeba55bf866163232981433257ae6e91a1921923f7b713cdf2e92b4"
+  },
+  "counts": {
+    "processes": 113,
+    "exits": {
+      "0": 77,
+      "-9": 10,
+      "3": 9,
+      "1": 17
+    },
+    "nativeSnapshotPairs": 1448,
+    "terminalUnityPidJoins": 77,
+    "reportFiles": 82,
+    "priorCheckpointRowsPreserved": 82
+  },
+  "pair": {
+    "buildGuid": "2151bca4ca18418ebcee285faa2704ba",
+    "baselineSha256": "c8df9de46d114fd2e0e0ca46fd612fa06adf7495d04fbe4327838f52e443c36c",
+    "gameAssemblySha256": "dfd86d2708f9495a1e0863e31f792c8fe3e38f352f55c9cdef678c7c6a10f301",
+    "target": "d1516eb78b6aaa85172027b80a3448ff7e1747abb3ca4e5169532d65904adf8c",
+    "linkedReceiptHash": "9b8dc43a6baf8988e7eb7334e4a134a36d27640c3731c01181dc879df85d4bdb"
+  },
+  "findings": [
+    "Requested run/primary JSON records are not at the pinned demo commit; handled as draft evidence, hashed above, not source. Matched 82/82 report digests and 113 distinct PID rows against actual run ledgers, per-attempt argv/log SHA/trace/native/diagnostics/state/stdio and applicable pause files, 1,448 paired state/diagnostic observations and every journal checksum. 77 Unity teardown telemetry PID joins, with 36 abrupt exits bound by ledger and Gateway PID. All 82 checkpoint rows are exact subset (1,063 snapshots); final archive adds 31 rows, not an identical copy. No double-counting prior LV or checkpoint rows.",
+    "Identity: build GUID 2151bca4\u2026, exact baseline manifest, PlayerInputs snapshot a814a338\u2026, linked receipt, GameAssembly/global-metadata hashes and signed target agree across five public pair folders. All five public admissions/policies and eight envelopes verified via public-only arithmetic, member byte hashes and ordered admission maps (P01/P03/P05/InitFail 14/18/14/15 members); strict App seal verified only as retained logs. Baseline and PlayerInputs source pins record 722a7736 for produced native. Committed 8e701f6 adds native stderr Commit result/state/generation before returning (hybridclr/AssemblyShadowRuntimeApi.cpp diff near 218); it is review HEAD only, not in these Player observations. Keep prior pre-final ScriptingAssemblies.json failure and rewritten-inventory rejection separate (refusals3/result.json).",
+    "Eight first-runner failures preserved: stage0\u20134, validate, duplicate, precommit each actual exit 1; native refusal line is present in each Unity .log and absent from .stdio, where the initial runner looked. first-runner.json reports RuntimeError: native exit; no conversion to first-pass successes. All 8 independent rechecks passed with new PIDs, same bounded failure evidence, no Commit Success/business; five empty-input Stage calls InvalidArgument in Staging, incomplete Validate ClosureMemberMissing/11, duplicate second Consistent call stops before Stage (numeric provider error not emitted), precommit raises after durable CommitStarted in Validated before native Commit. Stage cases boot embedded baseline next; validate/duplicate/precommit regain prior P01. Original mixed successor records also join; distinguish no publish from positive Abort or undo of registrations.",
+    "P03 provider-first five-member publish and fresh reopen observed (88605\u219288780); committed P03 cases join exact five MVIDs against retained images.tsv and zero selected-closure first uses across captured observations, not universal no-early-effect proof. Crash checkpoints Verified/Complete/Starting/CommitStarted/Committed/BusinessStarted retain older healthy P01 for successor; Ready and Healthy successors choose P03. Journal/trace distinguish ready, attempted and promoted; process -9, not power loss. P03 managed handoff/warmup/resources/entry/health/health-write stops each recover healthy P01 in a fresh process. health-write requires supervisor removal of state.tmp (mixed/health-write/fault-cleared), not spontaneous I/O recovery.",
+    "Handoff: P03 PID 88843 publishes state 6/gen 1 then fails the deliberate handoff identity check, no Handoff Success/warmup/resources/entry/Healthy; Failed persisted and exit 3. PID 88871 boots intact prior P01. OnProbe.cs:96\u2013113 / Startup.cs:157\u2013188 gate Unity business and terminate failures, but actual Unity identity check occurs after native Activate/Commit/ordinary; no preactivation identity-refusal or native terminal-state credit. The other handoff-failure result is not an app mismatch test; it is fault injection.",
+    "P05: PIDs 90576/90585 install then reopen exact P05, MVID 868428ed-9e88-49c4-89e9-d94983ce64bd. Signed catalog plus seven replacement bundles and deployment join (five required vs full seven shipped). 90717 killed after Committed before handoff; 90738 records Interrupted Committed and restores P01. 90807 resource-phase injected stop happens before DemoEntry.Resources effect; 90834 restores P01. Both successors select original P01 header/content identity and reach prefab readiness. DemoEntry.cs:41\u201353,82\u2013109 checks marker/catalog/lifecycle/combined text, not the added serialized field 705 or all resource/scene calls.",
+    "InitFail: PID 91344 validates two signed staged members (Internal and ContractsConsumer). Last captured native/managed state is Validated 4/gen 0, terminalFailureCode 0, followed by durable CommitStarted. Unity log has six TerminalRejection throws (constructorRun=false/stackPrepared=false) and gateway hard exit 1; no Commit return, postcommit snapshot, observed state 9/generation 1 or result 20, and no [AssemblyShadowCommit] native witness on historical core. No handoff/business/Healthy. Keep initializer/summary.json expectation failure intact. Successor 91374 reads Interrupted CommitStarted and reaches complete healthy P01 on the prior signed slot. Strong refusal/restart evidence, not a certified terminal-state witness; 8e701f6 or separate diagnostic evidence cannot backfill the primary run."
+  ],
+  "notRun": [
+    "No application, build, scripts, compiled helpers, app signature commands, private-key access or diagnostic subtree review. No gate change."
+  ]
+}
