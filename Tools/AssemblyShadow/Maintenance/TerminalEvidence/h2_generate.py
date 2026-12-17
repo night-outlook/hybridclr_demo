@@ -11,12 +11,12 @@ from ..storage_guard import supervise
 from .import_checkpoint15 import members
 
 
-def generate():
+def generate(off=False):
     require(json.loads(LOCK.read_bytes())['pid']==os.getppid(),'owner')
     prepare(20)
     sys.path[:0]=[str(HERE.parents[1]/'R03'),str(HERE.parents[1]/'R03IR')]
     import retained_handles
-    src=POOL/'069052af-3fcd-49db-887c-dbfe14d6210a'
+    src=POOL/('7ff58152-a25f-4ac6-a769-695b6e3933aa' if off else '069052af-3fcd-49db-887c-dbfe14d6210a')
     original=src/'diagnostic.project'
     root=POOL/str(uuid4())
     root.mkdir(mode=0o700)
@@ -51,7 +51,16 @@ def generate():
     (project/'Assets/Fixtures/Methods.dll').write_bytes((root/'baseline/Methods.dll').read_bytes())
     from .h2_values import instrument
     probe=native/'vm/AssemblyShadowR03Probe.cpp'
-    probe.write_text(instrument(probe.read_text()))
+    if off:
+        player=project/'Assets/R03Player.cs'
+        body=player.read_text()
+        marker='        private static int canaryCount;'
+        call='                if (request.noPatch)'
+        require(body.count(marker)==body.count(call)==1,'OFF driver')
+        player.write_text(body.replace(marker,(HERE/'H2OffBox.cs.inc').read_text()+marker)
+                              .replace(call,'                CheckOffBoxing(request.runId);\n'+call))
+    else:
+        probe.write_text(instrument(probe.read_text()))
     driver=project/'Assets/Editor/DiagnosticBuild.cs'
     driver.write_text(driver.read_text().replace(str(original),str(project)).replace(
         digest(original/NATIVE_TREE/'vm/AssemblyShadowR03Probe.cpp'),digest(probe)))
@@ -60,7 +69,7 @@ def generate():
     require(args[0]==str(UNITY/'MacOS/Unity') and args[args.index('-projectPath')+1]==str(project),'unity project')
     public=dict(pins=pins,origin=src.name,inputs=members(project/'Assets'),native=members(native),args=args,env=env)
     publish(root/'plan.json',encode(public))
-    publish(root/'build.json',encode(dict(json.loads((src/'build.json').read_bytes()),role='h2-values',overlay=digest(probe))))
+    publish(root/'build.json',encode(dict(json.loads((src/'build.json').read_bytes()),role='off-load' if off else 'h2-values',overlay=digest(probe))))
     with (root/'console.log').open('xb') as output:
         code=supervise(args,20,cwd=project,env=env,stdin=sp.DEVNULL,stdout=output,stderr=sp.STDOUT)
     publish(root/'exit.json',encode(dict(code=code)))
@@ -69,4 +78,5 @@ def generate():
 
 
 if __name__=='__main__':
-    generate()
+    require(sys.argv[1:] in ([],['off']),'expected optional off')
+    generate(bool(sys.argv[1:]))
