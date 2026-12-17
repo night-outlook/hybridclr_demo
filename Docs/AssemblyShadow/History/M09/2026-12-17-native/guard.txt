@@ -1,0 +1,204 @@
+IL_0000: nop
+IL_0001: ldarg.2
+IL_0002: call System.Reflection.Assembly AssemblyShadow.Startup.Native::__AssemblyShadowReflectionBinding_b32eb5b94917b2e952e0b5ffff68126b2852da0dbc338ed04a81ed065185f824_ab2f98ba861031a2e289baf76fc58eeed52db4caa46c159b4a2c937a2fb7ec37(System.Byte[])
+IL_0007: stloc.0
+IL_0008: ldloc.0
+IL_0009: callvirt System.Reflection.AssemblyName System.Reflection.Assembly::GetName()
+IL_000e: callvirt System.String System.Reflection.AssemblyName::get_Name()
+IL_0013: ldarg.1
+IL_0014: call System.Boolean System.String::op_Equality(System.String,System.String)
+IL_0019: brtrue.s IL_001e
+IL_001b: ldc.i4.8
+IL_001c: br.s IL_001f
+IL_001e: ldc.i4.0
+IL_001f: stloc.1
+IL_0020: br.s IL_0022
+IL_0022: ldloc.1
+IL_0023: ret
+IL_0000: ldarg.0
+IL_0001: brfalse IL_0240
+IL_0006: ldarg.0
+IL_0007: callvirt System.Object System.Array::Clone()
+IL_000c: castclass System.Byte[]
+IL_0011: stloc V_0
+IL_0015: newobj System.Void System.Security.Cryptography.SHA256Managed::.ctor()
+IL_001a: stloc V_1
+IL_001e: ldloc V_1
+IL_0022: ldloc V_0
+IL_0026: callvirt System.Byte[] System.Security.Cryptography.HashAlgorithm::ComputeHash(System.Byte[])
+IL_002b: stloc V_2
+IL_002f: leave IL_003e
+IL_0034: ldloc V_1
+IL_0038: callvirt System.Void System.IDisposable::Dispose()
+IL_003d: endfinally
+IL_003e: ldloc V_2
+IL_0042: ldlen
+IL_0043: conv.i4
+IL_0044: ldc.i4.s 32
+IL_0046: bne.un IL_0240
+IL_004b: ldloc V_2
+IL_004f: ldc.i4.0
+IL_0050: ldelem.u1
+IL_0051: ldc.i4 145
+IL_0056: bne.un IL_0240
+IL_005b: ldloc V_2
+IL_005f: ldc.i4.1
+IL_0060: ldelem.u1
+IL_0061: ldc.i4.8
+IL_0062: bne.un IL_0240
+IL_0067: ldloc V_2
+IL_006b: ldc.i4.2
+IL_006c: ldelem.u1
+IL_006d: ldc.i4 162
+IL_0072: bne.un IL_0240
+IL_0077: ldloc V_2
+IL_007b: ldc.i4.3
+IL_007c: ldelem.u1
+IL_007d: ldc.i4.s 57
+IL_007f: bne.un IL_0240
+IL_0084: ldloc V_2
+IL_0088: ldc.i4.4
+IL_0089: ldelem.u1
+IL_008a: ldc.i4.s 111
+IL_008c: bne.un IL_0240
+IL_0091: ldloc V_2
+IL_0095: ldc.i4.5
+IL_0096: ldelem.u1
+IL_0097: ldc.i4 209
+IL_009c: bne.un IL_0240
+IL_00a1: ldloc V_2
+IL_00a5: ldc.i4.6
+IL_00a6: ldelem.u1
+IL_00a7: ldc.i4 162
+IL_00ac: bne.un IL_0240
+IL_00b1: ldloc V_2
+IL_00b5: ldc.i4.7
+IL_00b6: ldelem.u1
+IL_00b7: ldc.i4 146
+IL_00bc: bne.un IL_0240
+IL_00c1: ldloc V_2
+IL_00c5: ldc.i4.8
+IL_00c6: ldelem.u1
+IL_00c7: ldc.i4 161
+IL_00cc: bne.un IL_0240
+IL_00d1: ldloc V_2
+IL_00d5: ldc.i4.s 9
+IL_00d7: ldelem.u1
+IL_00d8: ldc.i4.s 68
+IL_00da: bne.un IL_0240
+IL_00df: ldloc V_2
+IL_00e3: ldc.i4.s 10
+IL_00e5: ldelem.u1
+IL_00e6: ldc.i4.s 106
+IL_00e8: bne.un IL_0240
+IL_00ed: ldloc V_2
+IL_00f1: ldc.i4.s 11
+IL_00f3: ldelem.u1
+IL_00f4: ldc.i4 150
+IL_00f9: bne.un IL_0240
+IL_00fe: ldloc V_2
+IL_0102: ldc.i4.s 12
+IL_0104: ldelem.u1
+IL_0105: ldc.i4 182
+IL_010a: bne.un IL_0240
+IL_010f: ldloc V_2
+IL_0113: ldc.i4.s 13
+IL_0115: ldelem.u1
+IL_0116: ldc.i4 230
+IL_011b: bne.un IL_0240
+IL_0120: ldloc V_2
+IL_0124: ldc.i4.s 14
+IL_0126: ldelem.u1
+IL_0127: ldc.i4.s 26
+IL_0129: bne.un IL_0240
+IL_012e: ldloc V_2
+IL_0132: ldc.i4.s 15
+IL_0134: ldelem.u1
+IL_0135: ldc.i4 193
+IL_013a: bne.un IL_0240
+IL_013f: ldloc V_2
+IL_0143: ldc.i4.s 16
+IL_0145: ldelem.u1
+IL_0146: ldc.i4 145
+IL_014b: bne.un IL_0240
+IL_0150: ldloc V_2
+IL_0154: ldc.i4.s 17
+IL_0156: ldelem.u1
+IL_0157: ldc.i4.8
+IL_0158: bne.un IL_0240
+IL_015d: ldloc V_2
+IL_0161: ldc.i4.s 18
+IL_0163: ldelem.u1
+IL_0164: ldc.i4 253
+IL_0169: bne.un IL_0240
+IL_016e: ldloc V_2
+IL_0172: ldc.i4.s 19
+IL_0174: ldelem.u1
+IL_0175: ldc.i4 147
+IL_017a: bne.un IL_0240
+IL_017f: ldloc V_2
+IL_0183: ldc.i4.s 20
+IL_0185: ldelem.u1
+IL_0186: ldc.i4.s 13
+IL_0188: bne.un IL_0240
+IL_018d: ldloc V_2
+IL_0191: ldc.i4.s 21
+IL_0193: ldelem.u1
+IL_0194: ldc.i4 141
+IL_0199: bne.un IL_0240
+IL_019e: ldloc V_2
+IL_01a2: ldc.i4.s 22
+IL_01a4: ldelem.u1
+IL_01a5: ldc.i4.s 43
+IL_01a7: bne.un IL_0240
+IL_01ac: ldloc V_2
+IL_01b0: ldc.i4.s 23
+IL_01b2: ldelem.u1
+IL_01b3: ldc.i4.s 112
+IL_01b5: bne.un IL_0240
+IL_01ba: ldloc V_2
+IL_01be: ldc.i4.s 24
+IL_01c0: ldelem.u1
+IL_01c1: ldc.i4 237
+IL_01c6: bne.un IL_0240
+IL_01cb: ldloc V_2
+IL_01cf: ldc.i4.s 25
+IL_01d1: ldelem.u1
+IL_01d2: ldc.i4 180
+IL_01d7: bne.un IL_0240
+IL_01dc: ldloc V_2
+IL_01e0: ldc.i4.s 26
+IL_01e2: ldelem.u1
+IL_01e3: ldc.i4 195
+IL_01e8: bne.un IL_0240
+IL_01ed: ldloc V_2
+IL_01f1: ldc.i4.s 27
+IL_01f3: ldelem.u1
+IL_01f4: ldc.i4 175
+IL_01f9: bne.un IL_0240
+IL_01fe: ldloc V_2
+IL_0202: ldc.i4.s 28
+IL_0204: ldelem.u1
+IL_0205: ldc.i4.s 114
+IL_0207: bne.un IL_0240
+IL_020c: ldloc V_2
+IL_0210: ldc.i4.s 29
+IL_0212: ldelem.u1
+IL_0213: ldc.i4.s 120
+IL_0215: bne.un IL_0240
+IL_021a: ldloc V_2
+IL_021e: ldc.i4.s 30
+IL_0220: ldelem.u1
+IL_0221: ldc.i4.s 14
+IL_0223: bne.un IL_0240
+IL_0228: ldloc V_2
+IL_022c: ldc.i4.s 31
+IL_022e: ldelem.u1
+IL_022f: ldc.i4.s 39
+IL_0231: bne.un IL_0240
+IL_0236: ldloc V_0
+IL_023a: call System.Reflection.Assembly System.Reflection.Assembly::Load(System.Byte[])
+IL_023f: ret
+IL_0240: ldstr "AssemblyShadow reflection denied; configuration=b32eb5b94917b2e952e0b5ffff68126b2852da0dbc338ed04a81ed065185f824; site=m09-exact-ordinary"
+IL_0245: newobj System.Void System.InvalidOperationException::.ctor(System.String)
+IL_024a: throw

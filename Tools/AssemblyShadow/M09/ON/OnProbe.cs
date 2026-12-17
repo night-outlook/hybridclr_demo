@@ -121,12 +121,27 @@ namespace AssemblyShadow.Startup
             return code;
         }
         public Code Begin(VersionSet s) { count=s.Order.Length; return native.Begin(s); }
-        public Code Reserve(long[] sizes,long ordinary) => native.Reserve(sizes,ordinary);
+        public Code Reserve(long[] sizes,long ordinary)
+        {
+            if (fault=="budget")
+            {
+                sizes[sizes.Length-1]=long.MaxValue;
+                Log("ReserveOversize " + sizes[sizes.Length-1]);
+                return Runtime.ReserveMetadataBudget(sizes,2);
+            }
+            return native.Reserve(sizes,ordinary);
+        }
         public Code Register(byte[] bytes)
         {
             Code code=native.Register(bytes);
             Log("Registered " + Delivery.Hash(bytes));
-            if (fault=="duplicate") return native.Register(bytes);
+            if (fault=="duplicate")
+            {
+                var result=RuntimeApi.LoadMetadataForAOTAssembly(bytes,HomologousImageMode.Consistent);
+                Log("DuplicateResult " + (int)result);
+                if (result==LoadImageErrorCode.OK) throw new InvalidDataException("Unexpected duplicate success");
+                throw new InvalidOperationException("Duplicate metadata");
+            }
             return code;
         }
         public Code Stage(byte[] bytes)

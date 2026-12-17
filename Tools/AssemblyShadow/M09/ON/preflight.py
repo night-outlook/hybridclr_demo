@@ -46,5 +46,7 @@ def inspect(folder,unity):
             require('AssemblyShadowBaseline.HotUpdate' not in refs.split(','),'early ordinary reference')
             if '/InitFail/' not in path:require(initializer=='none','unexpected initializer '+path)
     require(not files,'missing inspection')
+    from admission import admit
+    admit(folder,pair,base,linked)
     print(len(providers),len(stable),len(candidates),'physical, stable, candidate')
 if __name__=='__main__':inspect(*map(Path,sys.argv[1:]))

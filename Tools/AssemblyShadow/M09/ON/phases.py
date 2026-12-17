@@ -38,5 +38,5 @@ def complete(job,project,run):
     from bind import bind
     bind(project)
     run('on-bound',editor+'OnEditor.Build')
-    for patch in ['P01','P03','InitFail']:
+    for patch in ['P01','P03']:
         deliver(run,patch)

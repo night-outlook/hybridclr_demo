@@ -1,6 +1,6 @@
 # M09 macOS development startup
 
-The fixed host owns the first managed startup operation. Keep the initial scene free of business types, ordinary images, DI scans and user resource registrations. Only a reviewed fixed AOT integration may call FixedStartup.Run. The test probe is compiled into a separate empty project. It cannot authorize a native rollout.
+The fixed host owns the first managed startup operation. Keep the initial scene free of business types, ordinary images, DI scans and user resource registrations. Use FixedStartup.Activate from the native AfterRuntimeInit bootstrap. Return a nonzero code on failure and retain the returned coordinator only for one Finish call in the fixed scene. A failed handoff must stop the process. The synchronous Run API requires exclusive pre-use ordering and a host whose calls are already available. A Unity scene callback is too late for activation in the measured Player.
 
 ## Delivery
 
@@ -59,3 +59,22 @@ python3 -B Tools/AssemblyShadow/M09/offline_sets.py "$H3_PROJECT" "$UNITY" "$JOB
 ```
 
 The policy source explicitly selects CompileOnly or IsolatedDevelopment. CompileOnly emits a compiler error under Unity and is also refused by the callback. IsolatedDevelopment rejects the reserved test identifiers and all-zero hashes. The callback additionally requires a development build. A profile label is never proof of approval. Review the trusted profile externally and verify the complete build and earliest entry constraints before relying on it.
+
+## Real ON development campaign
+
+The empty scene uses a fixed, preserved int callback in the Startup assembly. The test wrapper delegates to the same coordinator and native operations, records observations and supports injected failures. The fixed scene has the only business entry. Use an isolated export and a private job directory. Stop on any failed prerequisite. Never reuse a signed packet on another build, including a rebuild from the same sources.
+
+The PI lock owner runs each command below via exec in its command subshell. Supply a new UUID in TASK and the pinned Unity 2022.3.62f2 Contents directory in UNITY. JOB is the shared output pool followed by TASK. These are fresh reproduction commands. The measured campaign used separate phase commands documented in the native archive.
+
+```sh
+exec python3 -B Tools/AssemblyShadow/M09/ON/build.py "$TASK" "$UNITY/MacOS/Unity"
+exec python3 -B Tools/AssemblyShadow/M09/ON/matrix.py "$JOB" "$UNITY"
+```
+
+Build from the measured demo revision for identical inputs with the archived runner revision outside Assets. The runner exports the demo, installs the pinned sources, prepares resources, generates a new local development key and declares the two fixed dependencies. The DLL guard binds an exact method body. Revalidate both editor and Player variants if they change. Structural compilation restores the original settings. The initializer fixture changes only conditional test sources inside the export and restores them in finally. Keep the job private and remove the job-specific signing key after the last signature.
+
+Verify the retained pre-final strict failure, final ad hoc seal, signed inventory, key binding, build identity, linked inputs and ordered payloads before launching. This runner assumes a trusted local operator and immutable paths between verification and execution. Its admission signature and payload signature share a development key. No remote service, key custody service or attestation of mapped pages is provided. Platform identity and the build GUID receive additional confirmation at handoff.
+
+For a fresh process use a unique numeric evidence prefix and a separate stable repository path. A successful commit does not mark a slot healthy. A pending attempt at restart loses eligibility. A healthy earlier version can be selected under the retained serial floor. Signed disable retires both pointers. An invalid delivery may leave the previous selection intact. Once providers have been registered the measured coordinator never enters a second world after a failure. Managed post-commit faults can leave native state Committed until exit. An initializer fault must show the native terminal disposition. Neither a zero harness exit nor a log line alone proves recovery.
+
+After a failing integration restore the prior fixed host, matching policy, native runtime, metadata and complete resource world together. Remove the test host from the active launch path. Keep the broken job isolated for diagnosis. A stale receipt requires the pinned installer again. Never edit its digest or relax a resource rule to accept a fixture.

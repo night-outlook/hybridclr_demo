@@ -14,24 +14,31 @@ def check(folder):
     require(actual==json.loads((folder.parent/'final-seal.json').read_bytes()),'seal')
     return pair
 
+def validate_exit(attempt):
+    raw=b'\n'.join(p.read_bytes() for p in [attempt.with_suffix('.log'),attempt.with_suffix('.stdio')] if p.exists())
+    require(b'[AssemblyShadowStartup] Failed: Bootstrap explicitly refused startup' in raw and
+            b'[AssemblyShadowStartup] Terminating process before host continuation (exit=1)' in raw,'native exit')
+
 def run(folder,out,case,source='-',fault='normal',expect=0,need=(),absent=()):
+    from admission import verify
+    verify(folder)
     pair=check(folder)
     out.mkdir(exist_ok=True)
     root=out/case
-    trace=out/(case+'.trace')
-    offset=trace.stat().st_size if trace.exists() else 0
     record=out/'runs.jsonl'
     number=1+len(record.read_text().splitlines()) if record.exists() else 1
     log=out/(str(number)+'.log')
-    require(not log.exists(),'attempt already exists')
+    attempt=out/str(number)
+    trace=attempt.with_suffix('.trace')
+    require(not list(out.glob(str(number)+'.*')),'attempt already exists')
     args=[pair['exe'],'-batchmode','-nographics','-logFile',str(log),'-as09',str(root),
-          str(folder/source) if source!='-' else '-',fault,str(folder)]
-    if expect==3 and (fault.startswith('stage') or fault in ('validate','duplicate','precommit') or source=='InitFail'):
+          str(folder/source) if source!='-' else '-',fault,str(folder),str(attempt)]
+    if expect==3 and (fault.startswith('stage') or fault in ('validate','duplicate','precommit','budget') or source=='InitFail'):
         expect=1
     start=time.monotonic()
     with (out/(str(number)+'.stdio')).open('xb') as handle:
         child=subprocess.Popen(args,stdout=handle,stderr=subprocess.STDOUT)
-        marker=out/(case+'.paused')
+        marker=attempt.with_suffix('.paused')
         try:
             if expect==-9:
                 while child.poll() is None and time.monotonic()-start<120:
@@ -44,25 +51,30 @@ def run(folder,out,case,source='-',fault='normal',expect=0,need=(),absent=()):
             if child.poll() is None:
                 child.kill()
                 child.wait()
-    text=trace.read_bytes()[offset:].decode() if trace.exists() else ''
-    native=out/(case+'.last')
-    facts=json.loads(native.read_bytes()) if native.is_file() else {}
+    text=trace.read_text() if trace.exists() else ''
+    native=attempt.with_suffix('.diagnostics')
+    snapshots=[json.loads(line) for line in native.read_text().splitlines()] if native.exists() else []
+    facts=snapshots[-1] if snapshots else {}
     with record.open('a') as f:
         f.write(json.dumps(dict(pid=child.pid,argv=args,case=case,source=source,fault=fault,code=child.returncode,
-                                trace=text,log=hashlib.sha256(log.read_bytes()).hexdigest(),
+                                trace=text,log=hashlib.sha256(log.read_bytes()).hexdigest() if log.exists() else None,
                                 state=facts.get('state'),generation=facts.get('generation'),expected=expect))+'\n')
-    require(text.startswith('Gateway\n'),'native gateway')
+    require(text.startswith('Gateway '+str(child.pid)+'\n'),'native gateway')
     if expect==1:
-        require('Terminating process before host continuation' in (out/(str(number)+'.stdio')).read_text(errors='replace'),'native exit')
-    if native.is_file():(out/(str(number)+'.json')).write_bytes(native.read_bytes())
+        validate_exit(attempt)
+    require(snapshots and snapshots[0]['stateCode']==1 and snapshots[0]['generation']==0,'first state')
     print(number,case,source,fault,child.returncode,facts.get('state'),flush=True)
     require(child.returncode==expect and all(s in text for s in need) and all(s not in text for s in absent),
             text[-800:])
     if expect==0:
         require(text.endswith('Healthy\nOK\n') and text.count('entry ')==1 and
                 text.count('Commit Success')<=1 and 'Early Success' in text,text[-800:])
-    if expect in (1,3):require(text.endswith('STOP\n') and 'Healthy' not in text,text)
+    if source=='InitFail':
+        require(expect==1 and text.endswith('CommitStarted\n') and 'entry ' not in text and 'warmup ' not in text,'terminal handoff')
+    elif expect in (1,3):require(text.endswith('STOP\n') and 'Healthy' not in text,text)
     if expect==-9:require(text.endswith(fault[5:]+'\n') and marker.is_file(),text)
+    from evidence import reconcile
+    reconcile(folder,attempt,root,text,fault,child.returncode)
     return text
 
 if __name__=='__main__':

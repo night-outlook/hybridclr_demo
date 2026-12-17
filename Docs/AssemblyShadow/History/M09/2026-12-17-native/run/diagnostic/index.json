@@ -1,0 +1,91 @@
+{
+  "pins": {
+    "schemaVersion": 1,
+    "unityVersion": "2022.3.62f2",
+    "target": "StandaloneOSX",
+    "architecture": "arm64",
+    "hybridclr": {
+      "url": "https://github.com/night-outlook/hybridclr",
+      "revision": "8e701f6fd4595b27950ec59426766a8706b9dfff",
+      "localPath": "../../../../assembly_shadow_h1r/hybridclr"
+    },
+    "hybridclrUnity": {
+      "url": "https://github.com/night-outlook/hybridclr_unity",
+      "revision": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+      "localPath": "../../../../assembly_shadow_h1r/hybridclr_unity"
+    },
+    "il2cppPlus": {
+      "url": "https://github.com/night-outlook/il2cpp_plus",
+      "revision": "c029e431527cc4da89c6bb373397d465f9da738b",
+      "localPath": "../../../../assembly_shadow_h1r/il2cpp_plus"
+    },
+    "demo": {
+      "url": "https://github.com/night-outlook/hybridclr_demo",
+      "revision": "9ca634ae7229a524dff13f1c1a6cdd497c267ad6",
+      "localPath": "../../../../assembly_shadow_h1r/hybridclr_demo"
+    }
+  },
+  "overlays": {
+    "Assets/AssemblyShadowDemo/Startup/StartupDiagnostics.cs": "453a4e2b38ba804a991e6a13f6e02282afed77bc9dfab3d218e880601cc39f26",
+    "Assets/AssemblyShadowDemo/Startup/Native.cs": "ff5c0f0bbf0c95183518fbdd3f044129aa42632080a23d2c2de033ac99e2eaf2",
+    "Assets/AssemblyShadowDemo/Startup/Delivery.cs": "71819c30619eb3a00bc5ef55ef9348af3e28f18e0b5bd22ecea5d22a7b3f2aca",
+    "Assets/AssemblyShadowDemo/Startup/Startup.cs": "4b19c38b5729b0a48a2d19c9a2eb29a19685d1c65b2401554d2f48b42bffa492",
+    "Assets/AssemblyShadowDemo/Startup/DemoEntry.cs": "ad97d78db4aca1cf82009b3fa94589ae891481e6669e3a35a2294be15f1c30ec",
+    "Assets/AssemblyShadowDemo/Startup/Repository.cs": "bda52cf9c2a2d0ec827e7a18f081d11b9c1cf373ecdb3eaf34b4d1287d6ec4bf",
+    "Assets/AssemblyShadowDemo/Startup/OnKey.cs": "910c819ab36345a1b4191c8592143b4a86b3d3bc9a42773c689f612efba5db4a",
+    "Assets/AssemblyShadowDemo/Startup/OnProbe.cs": "fd2913f16121841566f8613755375464c772f6c2953220a934034528f0c058b5",
+    "Assets/AssemblyShadowDemo/Editor/M07Admission.cs": "891ffd8641e7df0bea653de0339beb50e1d7606439ef3ea9f0010214698e80de",
+    "Assets/AssemblyShadowDemo/Editor/OnEditor.cs": "c2f5729b9d17360615b169989880436683c050f8a5a9fb2badbe51d744df372c"
+  },
+  "reports": {
+    "M03-original.cs": "aad74faa1a563afd1790f4b92421cb10a94c2102c6f978b8650f5538685cd2cd",
+    "P01-Analyze.args": "dee56328f4fe728e3eacf8559bb251f8575ab44c1f44fd7c4ab51d3147d30ac9",
+    "P01-Analyze.log": "95b149f1dbf2b465c0ce4f7c2b400bf8252c9956e719952d285a0e6059a465e8",
+    "P01-Analyze.upm.args": "ac5ae002288ac698df723eb75a59edc05b5f84aad14927ba2a90eb194359b133",
+    "P01-Analyze.upm.log": "1db7db2b9f2b719c0eb666c8989f2b21cdb2d931169807d5507f1d187d2de5fa",
+    "P01-Prepare.args": "859331b20220215f27f49952cc36c6c69c1b451e3d493e0616b6a13c64561208",
+    "P01-Prepare.log": "e512bd32b0a6627658682ace678e385d2ca8e373f9ac91141bb3c0f38c1c35da",
+    "P01-Prepare.upm.args": "bee306fd91173e83b188110727ed9dc9aa2eee53f5abecce8738adf4a903d249",
+    "P01-Prepare.upm.log": "c8eb518d532b439f1107eec9f66d2a35be7e6f4d4aa390852691a6dc2879e467",
+    "P01-Reopen.args": "1037901186d2597a2a89b962fe6218533191ba088fe35fb300b4a3c9b39d015e",
+    "P01-Reopen.log": "8c2243436ea20cb7cff494546397649838a16647445cc02d32d3db3e2015b590",
+    "P01-Reopen.upm.args": "1454031c112991c36ae6cd2ce365d51a22979b0fa8358682907fc91e57c42fc9",
+    "P01-Reopen.upm.log": "0bad45f6b4f7cfcd6bc79d2be4ecd9c54a967f7619b00b744b52e1dfb4b980f0",
+    "consumer-InitFail-Analyze.args": "39fbc84ce89af1f24c3c7495284e2761b56c5e7fc2559db84321b22a712c9f13",
+    "consumer-InitFail-Analyze.log": "b3cb54dc17c6d495399529bcd6cc5dbfe65b4670f12bbd44f9ff56ab9557ebad",
+    "consumer-InitFail-Analyze.upm.args": "f147d571aacebddac7df70b7fd2296e42a3d49b239a90175415845f6a0be9d33",
+    "consumer-InitFail-Analyze.upm.log": "68ab2ba39eca5daf54ca009252e5d7147e7bb39d4591206f4d22ebe023c4c99e",
+    "consumer-InitFail-Prepare.args": "f636b0e1244475d8a2648c2927d775912c34d80eb0c18c5ddac0acf8622c7be5",
+    "consumer-InitFail-Prepare.log": "f83d3c069b690df02b117c78af17eabe023158c8a1d9d1abcb3cb98c9c0e9ab5",
+    "consumer-InitFail-Prepare.upm.args": "0db1a1694636237d1850e190925be6284837147720f4c988a3912f9c8c3093d4",
+    "consumer-InitFail-Prepare.upm.log": "6979c50c2778c670bb701e62108a82345935c1af7d2bec5de9d596744cb13e4b",
+    "consumer-InitFail-Reopen.args": "611a92b9814361e54066c7c3b84bd7194b036bbd3358755a81f3737faf84d45d",
+    "consumer-InitFail-Reopen.log": "767a56f5ac733c7b248b20e3d35f0c0dddcfa8d5b0c73cb7cf04c6ca64c90451",
+    "consumer-InitFail-Reopen.upm.args": "963b7873fd0f4209bf2816b1100f45d2b9bb24c7cd714879349e765708d5d7c1",
+    "consumer-InitFail-Reopen.upm.log": "c9a24905543ad97c7454e323bb9ba3fe4784e475453e4a9e5f2983ec7752300f",
+    "consumer-original.cs": "db0beaab348f77fc60b1b9bffc17bf73bc6463988030df170c5d45fa5953d10e",
+    "consumer-throw.cs": "cf2f6212434bd1952686abb214f47155296fc5cb75246add23f9fd4cd710037a",
+    "final-seal.json": "d2a66cd5280ec3eb7109f3f7d494e74d79182e26da0510e3155d7888ff38037e",
+    "install-arm.args": "581b122b956e4fe3cef5e721a43f95874135382cf2799dd66a51b168692e90a1",
+    "install-arm.log": "a5727d7d99cc3447c6383e2198b370c361cb5d5f3e40fa84c497456ff907f91e",
+    "install-arm.upm.args": "4cfef8806085635ba96b10c4a5b4b56f27e6a63154cde4e9128f829ba7969413",
+    "install-arm.upm.log": "d7834f85b8e5bf451e4bbacecb29a927280018657054e829233347092791a603",
+    "install.args": "f0f1f3328ce272b797492ba2dcadacc69559d7b4415de6fd46590ff062eb2ebd",
+    "install.log": "ee1bd77361633813abfd523ebd68e12376e9006a59551d2d866c5e55abfe3158",
+    "internal-off.cs": "13ffb77f1a357b0358f5dd68d65ea44a964a30fb6e2df3f008776ca4ad5476a1",
+    "on-terminal.args": "0ba7ae04d1e7866afed5746e1bda356f70c7217f36d6b4df10ef6d7bba20c841",
+    "on-terminal.log": "9f5c370c3f085820a63232a12dd747de7a5c66e88cb4c8032058650004b37222",
+    "on-terminal.upm.args": "923323ff710fbcf1ba1bdb40a65e567a8a732a1b2b99fbed6eaf327f55aa0b66",
+    "on-terminal.upm.log": "d9e4ccabec32f3bf926f8ff1ef01f8c057463cf827cdf47c02c0f14d237e523d",
+    "overlay.json": "dc0dc21edd0ba6fe3f6b48fe83bcd672037a6a288b444dc133af0936ac009de1",
+    "resources.args": "0576273fef09a0adbfbd39042bd4b84dbc6816ffb557e7cca556c1b918be3c21",
+    "resources.log": "7e3c3d4c09b552d668a54aaa3ddada0f08067dce90e25d56c2f854ea4c6fcba0",
+    "resources.upm.args": "413b2dd39abacac2fb4fc5ce2d4004dd7932cb48850e76d3b2ff1f0ae10ede8d",
+    "resources.upm.log": "ff04605552ef16065a8c7fa0b298a2a364e32d76a1aa06531e367b717b774d44",
+    "setup.args": "b3c8d6eba49a1e612474f49bbdaeb07f2e6f9df1f737cec37f2df4c630a8c08f",
+    "setup.log": "7f76485890c98963b66955638a2a396a7da5ebbce37f2c34302edf11e6c6dc66",
+    "setup.upm.args": "0f63d82af260204e102791e3bb76fa2684c8a9d52e3cc53232b9319b819f5fb0",
+    "setup.upm.log": "306cf3395dad9ef783ee2c71063f2a3e4eefbd2e649f03a9d5e1cf63d34a92b6",
+    "stable.txt": "e2972e51671419156b57c36028abe9bb0c36bfcdde139bfcb4d5ce091e61e922"
+  }
+}

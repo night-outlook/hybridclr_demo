@@ -48,3 +48,6 @@ if __name__=='__main__':
     prepare()
     from phases import complete
     complete(job,project,run)
+    import structural,consumer
+    structural.run(sys.modules[__name__])
+    consumer.run(sys.modules[__name__])

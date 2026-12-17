@@ -1,0 +1,126 @@
+{
+  "terminal": {
+    "target": "d365b6b4f847f112fa96db8d91aac69e1dd2fb570262cc53d074345a336723b6",
+    "policy": "42ee0b4e25567d17f94bc9e52f8d6008e5108a211b970b8b998dd22a64c7fae6",
+    "pins": {
+      "baseline": "14dabcd75a2a5d6914936ef797e5dc8e8407827640975374b265d6950d8ba11e",
+      "native": "be75bdd23d7c4211687c812448c130ab95f3978ab9094cb1d5518503a238baa1",
+      "buildGuid": "bcaecc7e180844ffa1d0531736961556",
+      "rows": {
+        "P01": {
+          "order": [
+            "AssemblyA.Implementation.Internal"
+          ],
+          "manifest": "740095948206c64694c3f4ea2fe39a280d57c0f2ef134a805a8092393f8df437",
+          "ordinaryDemand": "9108a2396fd1a292a1446a96b6e61ac19108fd930d8d2b70edb4c3af72780e27"
+        },
+        "InitFail": {
+          "order": [
+            "AssemblyA.Implementation.Internal",
+            "AssemblyShadowDemo.ContractsConsumer"
+          ],
+          "manifest": "f7dddd3148854fc6b25aaea077b78dc3609911ce3de2a7c01c75085b8db0a468",
+          "ordinaryDemand": "9108a2396fd1a292a1446a96b6e61ac19108fd930d8d2b70edb4c3af72780e27"
+        }
+      },
+      "identities": {
+        "schemaVersion": 1,
+        "runtimeContractId": "06c9ef335fb624e4a94532956cf72b8644fe255570d0689a3fc9d34df8871caa",
+        "nativeCapabilityInventoryId": "fb7bc6af6a2cb5c347ddc3c72b78208ba1e9a2f5ef229c13e9ed2313c067db81",
+        "toolchainProvenanceId": "93a056bd8647cdf51b736b3311aa5814fddcf93c21bdc19a3afc145c35ddf5ff",
+        "buildEvidenceId": "0dd8f02ba5eb20f230a2d7d4d1ee55df354c38bd367b6a0cc10684b3606fdb2d"
+      }
+    },
+    "admission": "68e3859b5759dae449300a5b908c5b479565b892789c38be1d0f1f4ae8f5ac12",
+    "images": "c41c76dc6d24c06c684f08e03483c1ec798276e45f504ab3dc3f1449c2f7be2c",
+    "inventory": {
+      "P01": {
+        "package": "6d7089dcfd4ca03cab43a4a0b3c8c6e0c2e446e77b385a4ccbd3e9198613c8c9",
+        "members": [
+          "dll/AssemblyA.Implementation.Internal 42496 d21426300718f623cab13576aabdd6b5b38a45ac3448e03ed369732a9c5cfdf6",
+          "metadata/System.Core.dll 65024 eeb6267fe0675ca8ca27e78026b95e3c84e8c1be1851ed89a5634819817bbca3",
+          "metadata/UnityEngine.CoreModule.dll 567808 de9a6463ee50b68d5b796556b32fe8df9426802d21371003c4187893ec7b601b",
+          "metadata/mscorlib.dll 2040320 b9bed4d486ca78ed21ff413ddee731fdaad75d754d8853fee0af9f49fc55743f",
+          "ordinary/AssemblyShadowBaseline.HotUpdate 4608 9108a2396fd1a292a1446a96b6e61ac19108fd930d8d2b70edb4c3af72780e27",
+          "resource/catalog 1834 d18fffdec1f0412ee9ba1cf0650f87edced96b933e0066b5a287eedd1e9183ff",
+          "resource/additive-scene.bundle 6972 abeba74104bcabf01672e211ef20473ff5378179ffa21de1fcd9b3c0a79f1ab8",
+          "resource/business-scene.bundle 6973 8aa3d5c72601a15b85dec5487efe4bf1657e5f492f78bf4e99fa9f373dfdbbbd",
+          "resource/mixed-assets.bundle 3326 2b8a3c1bb7290fa1825283f132ccdd100d25e1064a7d1c0da5413a1d0fc22c78",
+          "resource/nested-prefab.bundle 3293 e202d1f001c0c370aa7176b8163e388681435346517804e5fc91df29262c1b23",
+          "resource/scriptable-object.bundle 2078 51ac5384a1abab7423c825ec76f72a7f4c45d02f85ea99ec8da1383a40932c55",
+          "resource/serialize-reference.bundle 2487 32f434b9ecdbda4f5d3e8a3138a2831a99df3407ab47166f0716f9b2f3a4f53d",
+          "resource/versioned-prefab.bundle 2966 a2dac55c30d6575a38fbfb404164b4b97c456053053c64207bc718273d7d905e",
+          "resource/deployment 9814 740095948206c64694c3f4ea2fe39a280d57c0f2ef134a805a8092393f8df437"
+        ]
+      },
+      "InitFail": {
+        "package": "bae3cabb6b11208b946f99be5ea8d371762dd5f8d98980af3e651e169c65612c",
+        "members": [
+          "dll/AssemblyA.Implementation.Internal 42496 1c8d96be84947f56d58e58aaafda4fee35df1706a3fa81a3d82a2c83a81a4d28",
+          "dll/AssemblyShadowDemo.ContractsConsumer 24576 4ab6b57a9b4a614277574818fe58478449210a694c3fbc5f8534e07dbdb688de",
+          "metadata/System.Core.dll 65024 eeb6267fe0675ca8ca27e78026b95e3c84e8c1be1851ed89a5634819817bbca3",
+          "metadata/UnityEngine.CoreModule.dll 567808 de9a6463ee50b68d5b796556b32fe8df9426802d21371003c4187893ec7b601b",
+          "metadata/mscorlib.dll 2040320 b9bed4d486ca78ed21ff413ddee731fdaad75d754d8853fee0af9f49fc55743f",
+          "ordinary/AssemblyShadowBaseline.HotUpdate 4608 9108a2396fd1a292a1446a96b6e61ac19108fd930d8d2b70edb4c3af72780e27",
+          "resource/catalog 1834 d18fffdec1f0412ee9ba1cf0650f87edced96b933e0066b5a287eedd1e9183ff",
+          "resource/additive-scene.bundle 6972 abeba74104bcabf01672e211ef20473ff5378179ffa21de1fcd9b3c0a79f1ab8",
+          "resource/business-scene.bundle 6973 8aa3d5c72601a15b85dec5487efe4bf1657e5f492f78bf4e99fa9f373dfdbbbd",
+          "resource/mixed-assets.bundle 3326 2b8a3c1bb7290fa1825283f132ccdd100d25e1064a7d1c0da5413a1d0fc22c78",
+          "resource/nested-prefab.bundle 3293 e202d1f001c0c370aa7176b8163e388681435346517804e5fc91df29262c1b23",
+          "resource/scriptable-object.bundle 2078 51ac5384a1abab7423c825ec76f72a7f4c45d02f85ea99ec8da1383a40932c55",
+          "resource/serialize-reference.bundle 2487 32f434b9ecdbda4f5d3e8a3138a2831a99df3407ab47166f0716f9b2f3a4f53d",
+          "resource/versioned-prefab.bundle 2966 a2dac55c30d6575a38fbfb404164b4b97c456053053c64207bc718273d7d905e",
+          "resource/deployment 10591 f7dddd3148854fc6b25aaea077b78dc3609911ce3de2a7c01c75085b8db0a468"
+        ]
+      }
+    }
+  },
+  "single": {
+    "target": "d365b6b4f847f112fa96db8d91aac69e1dd2fb570262cc53d074345a336723b6",
+    "policy": "7586ea538ea67d4f3ab223b78259db9836f82d2332abf6087e13edf6535fe17d",
+    "pins": {
+      "baseline": "14dabcd75a2a5d6914936ef797e5dc8e8407827640975374b265d6950d8ba11e",
+      "native": "be75bdd23d7c4211687c812448c130ab95f3978ab9094cb1d5518503a238baa1",
+      "buildGuid": "bcaecc7e180844ffa1d0531736961556",
+      "rows": {
+        "P01": {
+          "order": [
+            "AssemblyA.Implementation.Internal"
+          ],
+          "manifest": "740095948206c64694c3f4ea2fe39a280d57c0f2ef134a805a8092393f8df437",
+          "ordinaryDemand": "9108a2396fd1a292a1446a96b6e61ac19108fd930d8d2b70edb4c3af72780e27"
+        }
+      },
+      "identities": {
+        "schemaVersion": 1,
+        "runtimeContractId": "06c9ef335fb624e4a94532956cf72b8644fe255570d0689a3fc9d34df8871caa",
+        "nativeCapabilityInventoryId": "fb7bc6af6a2cb5c347ddc3c72b78208ba1e9a2f5ef229c13e9ed2313c067db81",
+        "toolchainProvenanceId": "93a056bd8647cdf51b736b3311aa5814fddcf93c21bdc19a3afc145c35ddf5ff",
+        "buildEvidenceId": "0dd8f02ba5eb20f230a2d7d4d1ee55df354c38bd367b6a0cc10684b3606fdb2d"
+      }
+    },
+    "admission": "695db72a1f1b3325958211fdb7948f29488a8b6f92bf7eb9a94d871dcec2c29d",
+    "images": "0626a7e4f99566c734079c62081725137bfb21295f4e0ce31cb1c872abc90bc1",
+    "inventory": {
+      "P01": {
+        "package": "6d7089dcfd4ca03cab43a4a0b3c8c6e0c2e446e77b385a4ccbd3e9198613c8c9",
+        "members": [
+          "dll/AssemblyA.Implementation.Internal 42496 d21426300718f623cab13576aabdd6b5b38a45ac3448e03ed369732a9c5cfdf6",
+          "metadata/System.Core.dll 65024 eeb6267fe0675ca8ca27e78026b95e3c84e8c1be1851ed89a5634819817bbca3",
+          "metadata/UnityEngine.CoreModule.dll 567808 de9a6463ee50b68d5b796556b32fe8df9426802d21371003c4187893ec7b601b",
+          "metadata/mscorlib.dll 2040320 b9bed4d486ca78ed21ff413ddee731fdaad75d754d8853fee0af9f49fc55743f",
+          "ordinary/AssemblyShadowBaseline.HotUpdate 4608 9108a2396fd1a292a1446a96b6e61ac19108fd930d8d2b70edb4c3af72780e27",
+          "resource/catalog 1834 d18fffdec1f0412ee9ba1cf0650f87edced96b933e0066b5a287eedd1e9183ff",
+          "resource/additive-scene.bundle 6972 abeba74104bcabf01672e211ef20473ff5378179ffa21de1fcd9b3c0a79f1ab8",
+          "resource/business-scene.bundle 6973 8aa3d5c72601a15b85dec5487efe4bf1657e5f492f78bf4e99fa9f373dfdbbbd",
+          "resource/mixed-assets.bundle 3326 2b8a3c1bb7290fa1825283f132ccdd100d25e1064a7d1c0da5413a1d0fc22c78",
+          "resource/nested-prefab.bundle 3293 e202d1f001c0c370aa7176b8163e388681435346517804e5fc91df29262c1b23",
+          "resource/scriptable-object.bundle 2078 51ac5384a1abab7423c825ec76f72a7f4c45d02f85ea99ec8da1383a40932c55",
+          "resource/serialize-reference.bundle 2487 32f434b9ecdbda4f5d3e8a3138a2831a99df3407ab47166f0716f9b2f3a4f53d",
+          "resource/versioned-prefab.bundle 2966 a2dac55c30d6575a38fbfb404164b4b97c456053053c64207bc718273d7d905e",
+          "resource/deployment 9814 740095948206c64694c3f4ea2fe39a280d57c0f2ef134a805a8092393f8df437"
+        ]
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
 import sys,json,hashlib,subprocess,struct
 from pathlib import Path
 from phases import build,here
-sys.path[:0]=[str(here.parent),str(here.parents[1]/'M08')]
+sys.path[1:1]=[str(here.parent),str(here.parents[1]/'M08')]
 from materialize import resolve,require
 import m07_admission as admission
 
@@ -51,7 +51,7 @@ def seal(job,out,patches):
     bundles=base/'ResourceInputs/Bundles'
     rows=[]
     inventory={}
-    admission.ORDER['InitFail']=admission.ORDER['P01']
+    admission.ORDER['InitFail']=[admission.INTERNAL,'AssemblyShadowDemo.ContractsConsumer']
     for patch in patches:
         admission.verify(job,patch)
         delivery=data/'Patches/StandaloneOSX/Development'/patch/'Content/deployment.json'
