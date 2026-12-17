@@ -40,11 +40,18 @@ namespace AssemblyShadow.Startup
             string json;
             var result = Runtime.GetMetadataCapacityJson(sizes.Concat(new[] { ordinary }).ToArray(), out json);
             if (result != Code.Success) return result;
-            var plan = AssemblyShadowMetadataCapacity.Parse(json);
-            if (!plan.enabled || plan.profileVersion != 2 || !plan.fits || plan.acceptedImages != sizes.Length + 1)
+            if (!Fits(json, sizes, ordinary))
                 return Code.MetadataCapacityExceeded;
             return Runtime.ReserveMetadataBudget(sizes, 2);
         }
+        internal static bool Fits(string json, long[] sizes, long ordinary)
+        {
+            var plan = AssemblyShadowMetadataCapacityProfile2.Parse(json);
+            return plan.fitsPreliminary && plan.acceptedImages == (ulong)sizes.Length + 1 &&
+                plan.firstFailingSize == 0 && plan.aggregateInputDllBytes == checked((ulong)(sizes.Sum() + ordinary)) &&
+                sizes.Concat(new[] { ordinary }).All(n => n > 0 && (ulong)n <= plan.maximumDllBytes);
+        }
+
         public Code Register(byte[] bytes)
         {
             var code = RuntimeApi.LoadMetadataForAOTAssembly(bytes, HomologousImageMode.Consistent);

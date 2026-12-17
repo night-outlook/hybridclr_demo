@@ -1,0 +1,45 @@
+# M09 macOS development startup
+
+The fixed host owns the first managed startup operation. Keep the initial scene free of business types, ordinary images, DI scans and user resource registrations. Only a reviewed fixed AOT integration may call FixedStartup.Run. The test probe is compiled into a separate empty project. It cannot authorize a native rollout.
+
+## Delivery
+
+The host owns a private local root, a fixed build ID, contract identity, candidate and stable lists, one ordinary name, supplemental providers, all effective resource names, a minimum serial, RSA public moduli and independent admission digests. Supply these from trusted build inputs. Never take the policy or key from a network response. The compiled fixture pins only its own test admissions. No distribution keys are configured. Rotate keys with a new trusted host policy, remove retired keys and advance the serial floor. Reject expired data at installation and reopen. The clock and private local state are trusted. Restoring a prior disk snapshot can restore a prior serial. An authoritative external floor is required to claim protection against that threat.
+
+AS09.1 has a four-byte unsigned little-endian header length capped at 65536, printable ASCII rows separated by LF without a final newline, an RSA-2048 PKCS#1 v1.5 SHA-256 signature on the exact header, and concatenated uncompressed bytes in row order. The first row has seven single-space-separated tokens.
+
+```
+AS09.1 key-id target patch-id serial expiry-unix-seconds install
+dll/name size sha256
+ordinary/name size sha256
+metadata/name size sha256
+resource/name size sha256
+```
+
+A signed disable command has no member rows, supersedes older serials and clears ready and healthy selections together. A newer signed installation can resume delivery. Key IDs select exponent 65537 public keys. An admission is SHA-256 of the member rows joined by LF. It binds exact closure order and all effective resources. A macOS target is SHA-256 of five LF-separated UTF-8 fields with no final LF. They are AS09-mac-arm64-abi2-budget2-recovery1, fixed build, fixed contract, GameAssembly.dylib digest and global-metadata.dat digest. Use lowercase hexadecimal. The fixture signs after final strict verification. The physical application seal and platform identity are separate prerequisites. The file digest alone cannot attest mapped code.
+
+Use a bounded stream with transport timeouts from the host. The coordinator retries a failed read once, limits each member to 64 MiB and total payload to 128 MiB, and stops promotion on write errors. No URL, private signing material or raw exception text belongs in telemetry. A caller must never mutate or share Stage byte arrays while the runtime consumes them. There is no PDB delivery. Keep the active host and its pinned policy together for rollback.
+
+## Recovery
+
+A single owner holds an advisory directory lock through health. Durable writes flush the private temporary file, rename within a single directory, then sync that directory. A complete file is selectable only through the journal. A crash before Ready leaves the previous selection. A crash after Ready but before Starting leaves a verified candidate. Starting persists before Begin. A pending attempt on reopen removes the interrupted selection. If baseline itself failed, the next manually started process can retry it. Never launch an automatic restart loop. Healthy alone promotes the candidate. Discard orphaned generations on a later locked open. A corrupted journal stops startup. Treat the host directory as trusted against concurrent external writers. These tests kill processes and do not certify physical power loss.
+
+Only failures before Begin can select another world in process. Verify every selected slot again and keep its actual bytes. An explicit correctable refusal can invoke Abort, followed by an observed Aborted state and mandatory restart. Partial Consistent registration, poison, publication, failed Abort, unknown state and business failures close the coordinator and require process termination. No thread cancellation or native freeze is implied. The fixed demo adapter checks catalog membership, prefab instantiation, Awake and OnEnable progress and versioned dispatch. It does not certify later scenes, first frame or service health.
+
+## Reproduction
+
+From the demo checkout use the shared PI lock for Unity jobs and a fresh UUID. UNITY points to Unity.app/Contents. JOB is the corresponding V2 output directory. HEAD and PACKAGE denote the tested demo and package commits.
+
+```sh
+python3 -B Tools/AssemblyShadow/M09/player.py "$UUID" "$UNITY/MacOS/Unity"
+python3 -B Tools/AssemblyShadow/M09/campaign.py "$JOB/vectors" "$JOB/player3" "$JOB/Probe.app/Contents/MacOS/project"
+python3 -B Tools/AssemblyShadow/M09/fixtures.py "$JOB/mono-vectors"
+"$UNITY/MonoBleedingEdge/bin/mcs" -out:"$JOB/Probe.exe" Assets/AssemblyShadowDemo/Startup/{Startup,Delivery,Repository}.cs ../hybridclr_unity/Runtime/AssemblyShadow/AssemblyShadowErrorCode.cs Tools/AssemblyShadow/M09/Probe.cs "$JOB/mono-vectors/TestKey.cs"
+python3 -B Tools/AssemblyShadow/M09/campaign.py "$JOB/mono-vectors" "$JOB/mono3" "$UNITY/MonoBleedingEdge/bin/mono" "$JOB/Probe.exe"
+python3 -B Tools/AssemblyShadow/M09/verify.py "$JOB" "$HEAD" "$PACKAGE"
+python3 -B Tools/AssemblyShadow/M09/check_entry.py "$UNITY" "$JOB/compile1"
+python3 -B Tools/AssemblyShadow/M09/materialize.py "$H3_PROJECT"
+python3 -B Tools/AssemblyShadow/run-r01-recovery-native-tests.py --il2cpp-root ../il2cpp_plus --output "$JOB/native.json"
+```
+
+Use the matched prior baseline and tool revisions together on rollback. Retain all failed samples. The historical materializer checks the five pinned untrusted development inputs offline only. No command here activates them.

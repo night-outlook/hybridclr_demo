@@ -84,7 +84,7 @@ def run(vectors, out, command):
 
     boot('empty','-',effects=all_steps('baseline'),absent=['Begin ','Abort '])
     for name in ['unavailable','signature','wrong','oversize','unknown','duplicate','traversal',
-                 'missing','subset','mismatch','expired','key','partial','trailing']:
+                 'missing','subset','reorder','mixed','mismatch','expired','key','partial','trailing']:
         boot(name,name,effects=all_steps('baseline'),witness=['Rejected '],absent=['Begin ','Abort ','Complete'])
     old('policy')
     boot('policy','new',effects=all_steps('new'))

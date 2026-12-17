@@ -21,8 +21,15 @@ def generate(root, build=None):
             roles = ['dll/A','dll/B','ordinary/Hot','resource/catalog','resource/scene']
             if providers:
                 roles.append('metadata/Core')
-            files = {r:(name+'/'+r).encode() for r in roles if not disable}
-            lines = [f'AS09.1 dev mac-arm64-test-v1 {name} {seq} 4102444800 '+('disable' if disable else 'install')]
+            identity = 'new' if name in ('subset','reorder','wrong','expired','mixed') else name
+            if name == 'subset':
+                roles.remove('dll/B')
+            if name == 'reorder':
+                roles[0], roles[1] = roles[1], roles[0]
+            files = {r:(identity+'/'+r).encode() for r in roles if not disable}
+            if name == 'mixed':
+                files['resource/scene'] = b'old/resource/scene'
+            lines = [f'AS09.1 dev mac-arm64-test-v1 {identity} {seq} 4102444800 '+('disable' if disable else 'install')]
             lines += [f'{r} {len(v)} {sha256(v).hexdigest()}' for r,v in files.items()]
             if name in ('old','new','providers'):
                 admissions[name] = sha256('\n'.join(lines[1:]).encode()).hexdigest()
@@ -42,7 +49,9 @@ def generate(root, build=None):
         package('key',4,lambda h:h.replace(' dev ',' bad '))
         package('duplicate',4,lambda h:h.replace('dll/B','dll/A'))
         package('missing',4,lambda h:h.rsplit('\n',1)[0])
-        package('subset',4,lambda h:'\n'.join(x for x in h.split('\n') if not x.startswith('dll/B ')))
+        package('subset',4)
+        package('reorder',4)
+        package('mixed',4)
         with (root/'TestKey.cs').open('a') as f:
             f.write("internal static class TestAdmission { internal static System.Collections.Generic.Dictionary<string,string> Rows() => new System.Collections.Generic.Dictionary<string,string> {")
             for name, digest in admissions.items():
