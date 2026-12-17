@@ -1,6 +1,6 @@
-# H3 第二轮通过 · M09 待启动
+# M09 · 启动、验签、健康确认与恢复
 
-**2026-12-17 · [H3 第二轮 PassedWithExplicitDeferredRisk](../History/M08B/H3/2026-12-17-round-2/H3-Decision.json)**。Owner 选择 A，仅准入 Unity 2022.3.62f2 macOS arm64 IL2CPP 的 P01–P05 未签名开发包，限同一 ON 基线和固定 M00 镜像。[完整复审报告](../History/M08B/H3/2026-12-17-round-2/H3-ReReview.md)中的待定措辞由正式裁决覆盖。H3-01 至 H3-04 在各自范围内关闭，R1–R6 获准延期并继续跟踪。[首轮 Failed](../History/M08B/H3/2026-12-17-round-1/H3-Decision.json) 保留为历史记录，原始应用签名失败、跨目录严格比较失败及 NotRun 项保持原分类。允许进入 M09 工程阶段，等待 Owner 启动。激活、X02 和发行仍关闭。
+**2026-12-17 · [M09 正式启动](stages/M09-bootstrap-and-recovery.md)**。PI 先明确固定 AOT 启动流程、验签与完整版本选择，IR 独立审查信任边界和失败状态，LV 规划故障注入与跨进程恢复验证。随后实现启动事务和健康确认，汇总证据提交 [H4 人工审查](HUMAN_REVIEW_GATES.md#7-h4m09-后bootstraptransaction-与-recovery)。沿用 [H3 第二轮裁决](../History/M08B/H3/2026-12-17-round-2/H3-Decision.json)的限定范围及 R1–R6，保留原件签名和跨目录严格比较失败。未授权实际激活、X02 或发行。
 
 
 **[H2 round 2 · PassedWithExplicitDeferredRisk](../History/M07R/H2/2026-12-16-round-2/README.md)** · 2026-12-16. The owner accepted bounded R03, closed H2-01–04 and accepted R1–R3. X02 remains closed.
