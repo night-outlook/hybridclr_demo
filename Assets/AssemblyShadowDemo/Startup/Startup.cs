@@ -152,11 +152,14 @@ namespace AssemblyShadow.Startup
             catch (Exception error) { return Fail(error); }
         }
 
-        public bool Finish()
+        public bool Finish() => Finish(true);
+
+        internal bool Finish(bool identityConfirmed)
         {
             if (Interlocked.CompareExchange(ref phase, 2, 1) != 1) return false;
             try
             {
+                Require(identityConfirmed);
                 Check(Observe("Handoff", Code.Success), expected);
                 host.Warmup(set);
                 Check(Observe("RuntimeReady", Code.Success), expected);

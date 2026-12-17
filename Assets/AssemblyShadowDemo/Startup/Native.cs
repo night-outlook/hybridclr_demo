@@ -41,6 +41,7 @@ namespace AssemblyShadow.Startup
     internal sealed class Native : ITransaction
     {
         Anchor trust;
+        VersionSet selection;
         public Code Configure(Anchor anchor)
         {
             anchor.RequireNativeContract();
@@ -48,7 +49,11 @@ namespace AssemblyShadow.Startup
             return Runtime.ConfigureCandidates(anchor.Build, anchor.Candidates, anchor.Stable);
         }
 
-        public Code Begin(VersionSet set) => Runtime.BeginTransaction(set.Patch, trust.Build, set.Order, 2);
+        public Code Begin(VersionSet set)
+        {
+            selection = set;
+            return Runtime.BeginTransaction(set.Patch, trust.Build, set.Order, 2);
+        }
         public Code Reserve(long[] sizes, long ordinary)
         {
             string json;
@@ -90,20 +95,22 @@ namespace AssemblyShadow.Startup
                 Runtime.GetDiagnosticsJson(out diagnostics) != Code.Success ||
                 Runtime.GetState(out state) != Code.Success) throw new InvalidOperationException("Native observation unavailable");
             var r = AssemblyShadowRecoveryInfo.Parse(info);
-            // Capability negotiation already validates the full JSON document.
-            // Check the pinned native serializer's canonical header without JsonUtility.
-            string prefix = "{\"schemaVersion\":1,\"enabled\":true,\"runtimeAbiVersion\":2," +
-                "\"metadataBudgetCapabilityVersion\":2,\"recoveryCapabilityVersion\":1," +
-                "\"startupCandidateSchemaVersion\":1,\"startupObservationMode\":\"EarlyTracking\"," +
-                "\"startupCandidateNames\":[\"" + string.Join("\",\"", trust.Candidates) +
-                "\"],\"state\":\"" + r.state + "\",\"stateCode\":" + r.stateCode + ",";
-            string generation = r.published ? "1" : "0";
-            if (!r.enabled || (int)state!=r.stateCode || !diagnostics.StartsWith(prefix,StringComparison.Ordinal) ||
-                !diagnostics.Contains(",\"baselineBuildId\":\"" + trust.Build + "\",") ||
-                !diagnostics.Contains(",\"generation\":" + generation + ",\"expected\":"))
+            StartupDiagnostics.Snapshot d;
+            var comparer = StringComparer.OrdinalIgnoreCase;
+            if (!StartupDiagnostics.TryRead(diagnostics, out d) ||
+                !r.enabled || (int)state != r.stateCode || d.stateCode != r.stateCode || d.state != r.state ||
+                d.schemaVersion != 1 || !d.enabled || d.runtimeAbiVersion != 2 ||
+                d.metadataBudgetCapabilityVersion != 2 || d.recoveryCapabilityVersion != 1 ||
+                d.startupObservationMode != "EarlyTracking" || d.startupCandidateSchemaVersion != 1 ||
+                !d.generation.HasValue || d.baselineBuildId != trust.Build ||
+                !d.startupCandidateNames.OrderBy(x=>x).SequenceEqual(trust.Candidates.OrderBy(x=>x)) ||
+                !d.stableAotNames.OrderBy(x=>x,comparer).SequenceEqual(trust.Stable.OrderBy(x=>x,comparer),comparer) ||
+                (r.stateCode >= 2 && r.stateCode <= 6 && (selection == null || d.patchId != selection.Patch ||
+                 !d.closureLoadOrder.SequenceEqual(selection.Order))) ||
+                (r.stateCode == 6 && !d.commitOrder.SequenceEqual(selection.Order)))
                 throw new InvalidDataException("Gateway identity");
             return new Facts { State=r.stateCode, Disposition=r.dispositionCode, Abort=r.abortAllowed,
-                Published=r.published, Generation=ulong.Parse(generation) };
+                Published=r.published, Generation=d.generation.Value };
         }
     }
 }

@@ -17,7 +17,9 @@ namespace AssemblyShadow.Startup
     {
         readonly Native native = new Native();
         DemoEntry demo;
-        string root, fault;
+        string root, fault, attempt;
+        [System.Runtime.InteropServices.DllImport("libc")] static extern int getpid();
+        [System.Runtime.InteropServices.DllImport("libc")] static extern void _exit(int code);
         int index, count;
         Startup boot;
         string guid, engine, expectedTarget;
@@ -27,10 +29,10 @@ namespace AssemblyShadow.Startup
 
         void Log(string line)
         {
-            File.AppendAllText(root + ".trace", line + "\n");
+            File.AppendAllText(attempt + ".trace", line + "\n");
             if (fault == "kill-" + line)
             {
-                File.WriteAllText(root + ".paused", line);
+                File.WriteAllText(attempt + ".paused", line);
                 System.Threading.Thread.Sleep(60000);
                 throw new TimeoutException();
             }
@@ -63,10 +65,11 @@ namespace AssemblyShadow.Startup
         {
             string[] args = Environment.GetCommandLineArgs();
             int i = Array.IndexOf(args,"-as09");
-            if (i < 0 || i+4 >= args.Length)
+            if (i < 0 || i+5 >= args.Length)
                 throw new InvalidOperationException();
             root = args[i+1]; input = args[i+2]; fault = args[i+3];
-            Log("Gateway");
+            attempt = args[i+5];
+            Log("Gateway " + getpid());
             string folder = args[i+4];
             string file = Path.Combine(folder,"policy");
             var key = Convert.FromBase64String(OnKey.Modulus);
@@ -93,12 +96,21 @@ namespace AssemblyShadow.Startup
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Run()
         {
-            if (current == null) { Application.Quit(4); return; }
-            var p = current;
-            bool ok = Debug.isDebugBuild && Application.platform == RuntimePlatform.OSXPlayer &&
-                p.guid == Application.buildGUID && p.engine == Application.unityVersion && p.boot.Finish();
-            p.Log(ok ? "OK" : "STOP");
-            Application.Quit(ok ? 0 : 3);
+            bool ok = false;
+            try
+            {
+                var p = current;
+                bool identity = Debug.isDebugBuild && Application.platform == RuntimePlatform.OSXPlayer &&
+                    p.guid == Application.buildGUID && p.engine == Application.unityVersion && p.fault != "handoff";
+                bool ready = p.boot.Finish(identity);
+                p.Log(ready ? "OK" : "STOP");
+                ok = ready;
+            }
+            finally
+            {
+                if (!ok) _exit(3);
+            }
+            Application.Quit(0);
         }
 
         public Code Configure(Anchor a)
@@ -120,13 +132,13 @@ namespace AssemblyShadow.Startup
         public Code Stage(byte[] bytes)
         {
             int i=index++;
+            if (fault=="stage"+i) bytes=Array.Empty<byte>();
             Log("StageInput " + i + " " + Delivery.Hash(bytes));
             if (fault=="validate" && index==count)
             {
                 Log("ValidateIncomplete " + native.Validate());
                 throw new InvalidOperationException();
             }
-            if (fault=="stage"+i) return native.Stage(Array.Empty<byte>());
             return native.Stage(bytes);
         }
         public Code Validate() => native.Validate();
@@ -142,8 +154,10 @@ namespace AssemblyShadow.Startup
         public Facts Observe()
         {
             string data;
-            if (Runtime.GetRecoveryInfoJson(out data)==Code.Success) File.AppendAllText(root+".native",data+"\n");
-            if (Runtime.GetDiagnosticsJson(out data)==Code.Success) File.WriteAllText(root+".last",data);
+            if (Runtime.GetRecoveryInfoJson(out data)!=Code.Success) throw new InvalidDataException();
+            File.AppendAllText(attempt+".native",data+"\n");
+            if (Runtime.GetDiagnosticsJson(out data)!=Code.Success) throw new InvalidDataException();
+            File.AppendAllText(attempt+".diagnostics",data+"\n");
             return native.Observe();
         }
         void Effect(string phase, VersionSet set)
