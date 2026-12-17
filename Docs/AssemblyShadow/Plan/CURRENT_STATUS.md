@@ -1,6 +1,6 @@
 # M07R / R03 · H2 remediation · 2026-12-16
 
-**H2 round 1 · Failed · 2026-12-16**. The [owner decision](../History/M07R/H2/2026-12-16-round-1/H2-Decision.json) supersedes the earlier readiness recommendation and the pending verdict in the [review report](../History/M07R/H2/2026-12-16-round-1/H2-GateReview.md). PI owns H2-01 calling convention, H2-02 boxing source, H2-03 generic ClassSize and H2-04 current dispatch evidence. Retest affected paths and obtain independent review before returning to H2. R03 is unaccepted. M08A and X02 stay closed.
+**[Current R03 disposition](stages/R03-exit-matrix.md)** · H2 round 1 Failed · 2026-12-16. PI submitted [H2-01–04 remediation](stages/H2-remediation.md) and 89 measured launches for independent review. R03 unaccepted. H2, M08A and X02 remain closed.
 
 ## Prior checkpoints
 

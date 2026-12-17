@@ -1,6 +1,6 @@
 # R03 supported claims and evidence delta · 2026-12-16
 
-**H2 round 1 · Failed · 2026-12-16**. The [owner decision](../../History/M07R/H2/2026-12-16-round-1/H2-Decision.json) supersedes the earlier readiness recommendation and the pending verdict in the [review report](../../History/M07R/H2/2026-12-16-round-1/H2-GateReview.md). PI owns H2-01 calling convention, H2-02 boxing source, H2-03 generic ClassSize and H2-04 current dispatch evidence. Retest affected paths and obtain independent review before returning to H2. R03 is unaccepted. M08A and X02 stay closed.
+H2 round 1 Failed · 2026-12-16. PI submitted [H2-01–04 remediation](H2-remediation.md) and 89 measured launches for independent review. R03 unaccepted. H2, M08A and X02 remain closed.
 
 ## Historical H2 submission before round 1
 ## H2 review handoff
