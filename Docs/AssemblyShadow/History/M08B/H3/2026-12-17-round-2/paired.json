@@ -1,0 +1,352 @@
+{
+  "reviews": {
+    "84f6f57d-3604-4511-9c88-47b5c325eef5": {
+      "role": "INDEPENDENT_REVIEW",
+      "summary": "Design review only. Recommend the fixed-only ordinary-image contract and analysis-only PDB policy below. H3-03 and H3-04 remain open pending implementation and exact-pin evidence. Owner H3 Failed is unchanged."
+    },
+    "800c7c84-37c4-496a-bfbf-f5c49012e538": {
+      "role": "LOCAL_VALIDATION",
+      "summary": "Planning only. H3 round 1 Failed remains in force; H3-01/02 open."
+    },
+    "0c9fbe63-bb56-42e9-a95b-bb9d76a480e0": {
+      "role": "INDEPENDENT_REVIEW",
+      "summary": "H3-03 partial: actual fixed bytes now drive the successful delivery path, but isolate the legacy semantic policy and close the sealed demand-plan join before sign-off. H3-04 delivery exclusion is implemented; clarify what disabling the PDB option actually removes. Source only; H3 remains Failed."
+    },
+    "17e4cbd5-bd4b-4321-8557-8debb6c4b6d1": {
+      "role": "INDEPENDENT_REVIEW",
+      "summary": "The requested H3-03/04 source corrections are present. No remaining concrete source blocker identified in this delta for the bounded profile; exact-pin validation and the owner decision remain outstanding."
+    },
+    "a41cb389-4660-45a2-8fdc-3305f09d6f5d": {
+      "role": "LOCAL_VALIDATION",
+      "summary": "Source review plus predecessor EditMode custody. Real H3 replay not observed; first pinned suite incomplete."
+    },
+    "5e1d640b-3d10-4c59-8839-bd5e10733516": {
+      "role": "LOCAL_VALIDATION",
+      "summary": "H3-02 pinned filtered EditMode rerun independently reconciled. H3-01 partial: selected public boundary negatives plus P05/P04/P01 positives only. No H3 gate decision."
+    },
+    "099a6127-20bd-4b32-a4c9-d08ed0065ba1": {
+      "role": "INDEPENDENT_REVIEW",
+      "summary": "Recommend owner-initiated same-gate human re-review for the exact bounded macOS arm64 unsigned Development five-patch cohort. No concrete blocker to submitting that bounded record; do not treat this as a pass, broad E5 reuse determination, or execution authority."
+    },
+    "26683403-8c8b-4552-9d81-666b58096e23": {
+      "role": "LOCAL_VALIDATION",
+      "summary": "Bounded remediation packet suitable for human and independent review with H3-01 coverage/disposition and evidence wording flagged. No unconditional closure or H3 gate credit."
+    }
+  },
+  "tests": {
+    "017777de-2a7f-43a7-b2af-31f30517e4ae": {
+      "results": {
+        "id": "2",
+        "testcasecount": "784",
+        "result": "Skipped:Ignored",
+        "total": "784",
+        "passed": "783",
+        "failed": "0",
+        "inconclusive": "0",
+        "skipped": "1",
+        "asserts": "0",
+        "engine-version": "3.5.0.0",
+        "clr-version": "4.0.30319.42000",
+        "start-time": "2026-12-17 11:13:20Z",
+        "end-time": "2026-12-17 11:14:01Z",
+        "duration": "40.9460481"
+      },
+      "passed": 783,
+      "exit": 0,
+      "archive": {
+        "package.tar": 590
+      }
+    },
+    "9ff30060-c714-4f6d-af56-082c26de9de9": {
+      "results": {
+        "id": "2",
+        "testcasecount": "784",
+        "result": "Passed",
+        "total": "784",
+        "passed": "784",
+        "failed": "0",
+        "inconclusive": "0",
+        "skipped": "0",
+        "asserts": "0",
+        "engine-version": "3.5.0.0",
+        "clr-version": "4.0.30319.42000",
+        "start-time": "2026-12-17 11:16:14Z",
+        "end-time": "2026-12-17 11:16:54Z",
+        "duration": "40.0582326"
+      },
+      "passed": 784,
+      "exit": 0,
+      "archive": {
+        "package.tar": 590,
+        "demo.tar": 118
+      }
+    }
+  },
+  "phases": {
+    "P01-Analyze": {
+      "pid": 48513,
+      "method": "AssemblyShadowDemo.Editor.M07Admission.Analyze",
+      "success": true
+    },
+    "P01-Prepare": {
+      "pid": 48684,
+      "method": "HybridCLR.Editor.AssemblyShadow.ShadowDelivery.Prepare",
+      "success": true
+    },
+    "P01-Reopen": {
+      "pid": 48764,
+      "method": "HybridCLR.Editor.AssemblyShadow.ShadowDelivery.Reopen",
+      "success": true
+    },
+    "P02-Analyze": {
+      "pid": 48844,
+      "method": "AssemblyShadowDemo.Editor.M07Admission.Analyze",
+      "success": true
+    },
+    "P02-Prepare": {
+      "pid": 49210,
+      "method": "HybridCLR.Editor.AssemblyShadow.ShadowDelivery.Prepare",
+      "success": true
+    },
+    "P02-Reopen": {
+      "pid": 49278,
+      "method": "HybridCLR.Editor.AssemblyShadow.ShadowDelivery.Reopen",
+      "success": true
+    },
+    "P03-Analyze": {
+      "pid": 49357,
+      "method": "AssemblyShadowDemo.Editor.M07Admission.Analyze",
+      "success": true
+    },
+    "P03-Prepare": {
+      "pid": 50044,
+      "method": "HybridCLR.Editor.AssemblyShadow.ShadowDelivery.Prepare",
+      "success": true
+    },
+    "P03-Reopen": {
+      "pid": 50137,
+      "method": "HybridCLR.Editor.AssemblyShadow.ShadowDelivery.Reopen",
+      "success": true
+    },
+    "P04-Analyze": {
+      "pid": 47980,
+      "method": "AssemblyShadowDemo.Editor.M07Admission.Analyze",
+      "success": true
+    },
+    "P04-Prepare": {
+      "pid": 48375,
+      "method": "AssemblyShadowDemo.Editor.M07Admission.PrepareWithoutSymbols",
+      "success": true
+    },
+    "P04-Reopen": {
+      "pid": 48434,
+      "method": "AssemblyShadowDemo.Editor.M07Admission.ReopenWithoutSymbols",
+      "success": true
+    },
+    "P05-Analyze": {
+      "pid": 46703,
+      "method": "AssemblyShadowDemo.Editor.M07Admission.Analyze",
+      "success": true
+    },
+    "P05-Prepare": {
+      "pid": 47261,
+      "method": "HybridCLR.Editor.AssemblyShadow.ShadowDelivery.Prepare",
+      "success": true
+    },
+    "P05-Reopen": {
+      "pid": 47448,
+      "method": "HybridCLR.Editor.AssemblyShadow.ShadowDelivery.Reopen",
+      "success": true
+    },
+    "install": {
+      "pid": 42674,
+      "method": "HybridCLR.Editor.Installer.PinnedSourceInstaller.Install",
+      "success": true
+    },
+    "negative-Prepare": {
+      "pid": 47589,
+      "method": "AssemblyShadowDemo.Editor.M07Admission.RejectPrepare",
+      "success": true
+    },
+    "negative-Reopen": {
+      "pid": 47762,
+      "method": "AssemblyShadowDemo.Editor.M07Admission.RejectReopen",
+      "success": true
+    },
+    "on": {
+      "pid": 43644,
+      "method": "HybridCLR.Editor.AssemblyShadow.ShadowPlayerWorkflow.BuildBaseline",
+      "success": true
+    },
+    "plan-mutation": {
+      "pid": 48822,
+      "method": "AssemblyShadowDemo.Editor.M07Admission.CheckPlanMutation",
+      "success": true
+    },
+    "resources": {
+      "pid": 43222,
+      "method": "HybridCLR.Editor.AssemblyShadow.AssemblyShadowBuildCommands.BuildBaselineResources",
+      "success": true
+    },
+    "restore": {
+      "pid": 47927,
+      "method": "AssemblyShadowDemo.Editor.M07StructuralResources.Restore",
+      "success": true
+    },
+    "setup": {
+      "pid": 43210,
+      "method": "AssemblyShadowDemo.Editor.M07Build.Configure",
+      "success": true
+    },
+    "stage": {
+      "pid": 46364,
+      "method": "AssemblyShadowDemo.Editor.M07StructuralResources.Prepare",
+      "success": true
+    },
+    "control-Prepare": {
+      "pid": 51113,
+      "method": "HybridCLR.Editor.AssemblyShadow.ShadowDelivery.Prepare",
+      "success": true
+    },
+    "control-Reopen": {
+      "pid": 51271,
+      "method": "HybridCLR.Editor.AssemblyShadow.ShadowDelivery.Reopen",
+      "success": true
+    },
+    "generic-Prepare": {
+      "pid": 51764,
+      "method": "HybridCLR.Editor.AssemblyShadow.ShadowDelivery.Prepare",
+      "success": false
+    },
+    "generic-Analyze": {
+      "pid": 51588,
+      "method": "HybridCLR.Editor.AssemblyShadow.AssemblyShadowBuildCommands.CompileAndAnalyze",
+      "success": true
+    },
+    "symbols-Reopen": {
+      "pid": 52360,
+      "method": "AssemblyShadowDemo.Editor.M07Admission.SymbolReopen",
+      "success": true
+    },
+    "symbols-Analyze": {
+      "pid": 51989,
+      "method": "AssemblyShadowDemo.Editor.M07Admission.Analyze",
+      "success": true
+    },
+    "symbols-Prepare": {
+      "pid": 52250,
+      "method": "AssemblyShadowDemo.Editor.M07Admission.SymbolPrepare",
+      "success": true
+    }
+  },
+  "negatives": {
+    "Prepare": {
+      "ordinary-larger": "DeliveryFixedOrdinary",
+      "ordinary-same-size": "DeliveryFixedOrdinary",
+      "ordinary-missing": "DeliveryOrdinaryMissing",
+      "capacity": "DeliveryOrdinaryCapacity",
+      "provider": "LinkedFileHashMismatch",
+      "inventory": "GenerationOutputMutation",
+      "native": "WorkflowBridgeLink",
+      "missing": "DeliveryResourceBinding",
+      "mixed": "DeliveryResourceBinding",
+      "same-size": "DeliveryResourceBinding"
+    },
+    "Reopen": {
+      "ordinary-larger": "DeliveryFixedOrdinary",
+      "ordinary-same-size": "DeliveryFixedOrdinary",
+      "ordinary-missing": "DeliveryOrdinaryMissing",
+      "capacity": "DeliveryOrdinaryCapacity",
+      "provider": "LinkedFileHashMismatch",
+      "inventory": "GenerationOutputMutation",
+      "native": "WorkflowBridgeLink",
+      "missing": "DeliveryResourceBinding",
+      "mixed": "DeliveryResourceBinding",
+      "same-size": "DeliveryResourceBinding",
+      "missing-metadata": "DeliveryCandidate",
+      "missing-closure": "DeliveryCandidate",
+      "candidate": "DeliveryCandidate"
+    }
+  },
+  "ordinary": {
+    "P01": "9108a2396fd1a292a1446a96b6e61ac19108fd930d8d2b70edb4c3af72780e27",
+    "P02": "9108a2396fd1a292a1446a96b6e61ac19108fd930d8d2b70edb4c3af72780e27",
+    "P03": "9108a2396fd1a292a1446a96b6e61ac19108fd930d8d2b70edb4c3af72780e27",
+    "P04": "9108a2396fd1a292a1446a96b6e61ac19108fd930d8d2b70edb4c3af72780e27",
+    "P05": "9108a2396fd1a292a1446a96b6e61ac19108fd930d8d2b70edb4c3af72780e27"
+  },
+  "generated": {
+    "hybridclr/generated/AssemblyManifest.cpp": "5412e86587584590bf08a7a182940d363b3776c1525ac2afca81bc9849cd5a7e",
+    "hybridclr/generated/MethodBridge.cpp": "914e7f5cd47f9b0cc99409e5e7d9d9dc0e58c8be30d7931b3888925a13ed0606",
+    "hybridclr/generated/UnityVersion.h": "99832a07b756d2d73c89868d9b040dde7397b6ba1b5b189c744db440ccd0a2ff"
+  },
+  "installed": {
+    "files": 1028,
+    "receipt": "73a5d87c3b803660ec4dae9dd80fb31c49b33036da7a4bc969e1a5540af789df",
+    "exclusions": [
+      "hybridclr/generated/AssemblyManifest.cpp",
+      "hybridclr/generated/MethodBridge.cpp",
+      "hybridclr/generated/UnityVersion.h",
+      "hybridclr/generated/libil2cpp-version.txt"
+    ]
+  },
+  "newCases": [
+    "HybridCLR.Editor.AssemblyShadow.Tests.ShadowWorkflowTests.OnlyAvailableAnalysisSymbolsAreOptional(True,\"A.pdb\",True)",
+    "HybridCLR.Editor.AssemblyShadow.Tests.ShadowWorkflowTests.OnlyAvailableAnalysisSymbolsAreOptional(False,\"A.pdb\",False)",
+    "HybridCLR.Editor.AssemblyShadow.Tests.ShadowWorkflowTests.OnlyAvailableAnalysisSymbolsAreOptional(True,null,False)",
+    "HybridCLR.Editor.AssemblyShadow.Tests.ShadowWorkflowTests.OnlyAvailableAnalysisSymbolsAreOptional(False,\"\",False)"
+  ],
+  "direct": [
+    "HybridCLR.Editor.AssemblyShadow.Tests.M06GeneratorTests.StructuralAbiCoverageIgnoresLocalIdsButRequiresCapacityAndLayout",
+    "HybridCLR.Editor.AssemblyShadow.Tests.PolicyTests.FrozenPlayerFilterPolicySeparatesAuxiliariesAndOrdinaryHotUpdates",
+    "HybridCLR.Editor.AssemblyShadow.Tests.R01Profile2PreliminaryTests.AlreadyReservedImageIdsRemainConsumedOnFailure",
+    "HybridCLR.Editor.AssemblyShadow.Tests.R01Profile2PreliminaryTests.ImageCountBoundariesAreAllOrNothingAndPreserveOrder",
+    "HybridCLR.Editor.AssemblyShadow.Tests.ShadowWorkflowTests.CoverageRequiresInstalledKeyAbiAndSlots(\"M2N\",\"alternate\",\"same\",1)",
+    "HybridCLR.Editor.AssemblyShadow.Tests.ShadowWorkflowTests.CoverageRequiresInstalledKeyAbiAndSlots(\"N2M\",\"installed\",\"changed\",1)",
+    "HybridCLR.Editor.AssemblyShadow.Tests.ShadowWorkflowTests.CoverageRequiresInstalledKeyAbiAndSlots(\"ReversePInvoke\",\"installed\",\"same\",3)",
+    "HybridCLR.Editor.AssemblyShadow.Tests.ShadowWorkflowTests.CoverageRequiresInstalledKeyAbiAndSlots(\"Struct\",\"alternate\",\"same\",1)",
+    "HybridCLR.Editor.AssemblyShadow.Tests.ShadowWorkflowTests.FullCatalogNeedsExplicitStructuralMode",
+    "HybridCLR.Editor.AssemblyShadow.Tests.ShadowWorkflowTests.SupplementalEnvelopeIncludesOrdinaryAndClosure"
+  ],
+  "genericDelta": {
+    "aotTypes": [
+      "11:GenericInst;47:System.Collections.Generic.List`1<System.Int32>;127:5:Class;33:System.Collections.Generic.List`1;78:netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51;;103:2:I4;12:System.Int32;78:netstandard, Version=2.1.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51;;"
+    ],
+    "aotMethods": [],
+    "emittedAssemblyNames": []
+  },
+  "pdb": {
+    "disabled": {
+      "semantic": "ff5d8d280c989eabf62a770483e0ec655db975d1094b8728e7a3c872f78167a0",
+      "sha256": "ecf139eb85fd289009dc8f4e3c467b9a6539c48316be274c3572e725e1892a76",
+      "mvid": "eeb2b5bd-44d4-41b2-98e3-b2454424c77e",
+      "captured": "10d55a689946ba9afa31ae3f594d079950b212573c58948221c56b5d77a4a1fe",
+      "copy": "",
+      "enabled": false,
+      "symbolsInDelivery": 0
+    },
+    "enabled": {
+      "semantic": "ff5d8d280c989eabf62a770483e0ec655db975d1094b8728e7a3c872f78167a0",
+      "sha256": "3b07f3dfd89e7983fb4a2e5d82a6e54671f73471c3a91520fdb9180158bae37b",
+      "mvid": "82be3449-bc18-4d5f-9798-d2c583b67b4c",
+      "captured": "c03f38f22e489f46f067336753c1b26fadd24a1e37a98e03222f68c1dd9a1487",
+      "copy": "c03f38f22e489f46f067336753c1b26fadd24a1e37a98e03222f68c1dd9a1487",
+      "enabled": true,
+      "symbolsInDelivery": 0
+    }
+  },
+  "mainArchiveFiles": 1324,
+  "fixtureFiles": 11,
+  "relocation": {
+    "strictEqual": false,
+    "onlyDifferentManifestField": "coverage.required",
+    "allFourDerivationHashesVerifiedPerProcess": true,
+    "sourceRootsReplaced": 2,
+    "otherContentEqual": true
+  },
+  "capacity": {
+    "perFileProbe": 33557504,
+    "maxProfileBytes": 301989888,
+    "maxImageCount": 6
+  }
+}

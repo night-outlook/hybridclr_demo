@@ -1,0 +1,85 @@
+{
+  "gate": "H3",
+  "reviewRound": 2,
+  "verdict": "PassedWithExplicitDeferredRisk",
+  "decisionAuthority": "Project owner",
+  "decisionOption": "A",
+  "ownerStatement": "A。请记录 H3 最终裁决，并将完整复审报告、四项 findings 的关闭结论和 R1–R6 剩余风险交接给 PI。",
+  "recordedAt": "2026-12-17T05:54:46.282633-08:00",
+  "reviewerThread": "01a27f0d-99b2-7972-9254-b28aaa8b9e99",
+  "recipient": "01a27ca1-c076-7701-8f18-1b1f64c324f1",
+  "scope": "Unity 2022.3.62f2 macOS arm64 IL2CPP UnsignedDevelopmentOnly, P01–P05, one ON baseline, one fixed M00 ordinary image. Joint admission for M09 engineering only.",
+  "reviewedHeads": {
+    "hybridclr_demo": "0839c2c2c50843a2327bad541ad0bb0cb2abc319",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "generation": {
+    "schemaVersion": 1,
+    "unityVersion": "2022.3.62f2",
+    "target": "StandaloneOSX",
+    "architecture": "arm64",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclrUnity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cppPlus": "c029e431527cc4da89c6bb373397d465f9da738b",
+    "demo": "4c6a00cd9b0d124d7c4e49e7e0347be59c813eba"
+  },
+  "buildGuid": "062677bfc6f544179bfeef63542a5039",
+  "baselineSHA256": "1970c79e8872874c6aba355c61b13a42574fee3425a7b4648bd3249ec3f368c6",
+  "nativeSHA256": "d01b3de2ad91886f7b10eab7e185385e3f802b6b073f26f237f4438d3711502b",
+  "priorVerdict": "Failed",
+  "priorDecisionSHA256": "e2f10363799c3a24026b960064a83dfb553cefaca41def8610aa7e09f6b7291e",
+  "priorDecision": "../2026-12-17-round-1/H3-Decision.json",
+  "remediationManifestSHA256": "112cf74b4bc940132f818dcb1ef566b4bc7ec70e58120ca32dcf6027b4b9f7a5",
+  "report": "H3-ReReview.md",
+  "reportSHA256": "e7085fc76adb9d31f8acafe2ab37c7d6dcc8b781970042771bedacd2762250de",
+  "evidenceIndexSHA256": "043df42d870f6177ef6ccccf00ca3ea8650c8ff53cba2806ecd75204b49bad17",
+  "pairedEvidenceSHA256": "2c9ea04f684533a2fdbdcaeba31d60b811783eb4d487ed58cb054d843cbde85c",
+  "reviewChecksumsSHA256": "035840d7a92d08f9148c382b933b01b19c15acb2721a7b871697c862bc7e1f8a",
+  "receipts": {
+    "099a6127-20bd-4b32-a4c9-d08ed0065ba1.json": "673b2cf138a853d9fca73c236bc29796cfdc160699e705bd63da2eeef8b9e50e",
+    "26683403-8c8b-4552-9d81-666b58096e23.json": "dc023ce148258e610683723b615c1e7bfabc287160e1391621b3d209331f90ef"
+  },
+  "findings": {
+    "H3-01": {
+      "status": "Closed",
+      "severity": "High",
+      "scope": "Bounded formal publication checks",
+      "disposition": "10 Prepare and 13 Reopen refusals plus a new generic demand rejected by Prepare. Owner accepts unrun cases as deferred under R2 and R5. No general M08B approval."
+    },
+    "H3-02": {
+      "status": "Closed",
+      "severity": "Medium",
+      "scope": "Pinned EditMode rerun",
+      "disposition": "784 unique passes and no skips with verified package and fixture inputs. Preserve the initial 783 plus one skip and the attribution limit on the historical 780."
+    },
+    "H3-03": {
+      "status": "Closed",
+      "severity": "Medium",
+      "scope": "Fixed ordinary image only",
+      "disposition": "Selection, generation demand, reservation and manifest agree on the 4,608-byte M00 image. No variable collection or runtime load approval."
+    },
+    "H3-04": {
+      "status": "Closed",
+      "severity": "Low",
+      "scope": "Analysis and legacy symbol copies",
+      "disposition": "Available PDBs follow the copy setting for analysis and legacy outputs. Both development candidate and ready contents exclude symbols. The never-captured case has direct tests only."
+    }
+  },
+  "acceptedDeferredRisks": {
+    "R1": "延续 H2 的 Verified Replace、保守 V1 和原始物理装箱身份限制。排除 raw Stage、任意保留句柄、显式非零大小的配对开放泛型。",
+    "R2": "仅覆盖本次平台、固定普通镜像和五份补丁。扩展前须补验对应的新签名、布局、过滤、累计闭包、严格增量、资源错配、终止、并发、重启和恢复场景。",
+    "R3": "H1 RSS 增加约 18–19 MiB，R02 首次分配慢约 24%，四次 warm 认证失败。装箱保护成本未定量，无生产 SLA。",
+    "R4": "本轮对新 ON 原件独立执行只读严格签名校验，退出 1。on.log 第 66352、66395 行显示签名后修改 ScriptingAssemblies.json。修正顺序并重新验证最终原件后才能依赖其可运行或发行状态。",
+    "R5": "Consistent 注册、页分配、原生布局复核、事务和激活未验证。保留空 reverse/calli、顺序误拒、跨目录凭证不等及真实容量边界未整链触发的限制。",
+    "R6": "未签名 ready 凭证无法认证发布者。M09 必须独立验证来源、实际装载字节、完整版本及恢复行为。回滚使用相匹配的旧工具和旧基线，保留全部失败原件。"
+  },
+  "disposition": "This owner decision supersedes pending wording in the unchanged review report and the prior Failed status. Preserve round 1 as historical. All six risks remain tracked. Failed and NotRun results retain their original classification.",
+  "H3Passed": true,
+  "mayEnterM09": true,
+  "M09Started": false,
+  "X02Authorized": false,
+  "activationAuthorized": false,
+  "releaseApproved": false
+}

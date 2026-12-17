@@ -1,6 +1,6 @@
-# H3 · 第一轮整改完成，等待 Owner 发起同门复审
+# H3 第二轮通过 · M09 待启动
 
-**2026-12-17 · [H3 限定范围已具备复审条件](../History/M08B/H3/2026-12-17-remediation/README.md)**。PI 完成四项整改实测，IR 和 LV 已[独立核对](../History/M08B/H3/2026-12-17-remediation/reviews.json)。固定版 EditMode 784 项通过，P01–P05 重开成功，23 个入口反例及新增泛型需求均被拒绝。[第一轮 Failed](../History/M08B/H3/2026-12-17-round-1/H3-Decision.json) 仍有效，保留 R1–R6、原件签名失败及未运行项。等待 Owner 发起同门复审，M09、X02、激活和发行关闭。
+**2026-12-17 · [H3 第二轮 PassedWithExplicitDeferredRisk](../History/M08B/H3/2026-12-17-round-2/H3-Decision.json)**。Owner 选择 A，仅准入 Unity 2022.3.62f2 macOS arm64 IL2CPP 的 P01–P05 未签名开发包，限同一 ON 基线和固定 M00 镜像。[完整复审报告](../History/M08B/H3/2026-12-17-round-2/H3-ReReview.md)中的待定措辞由正式裁决覆盖。H3-01 至 H3-04 在各自范围内关闭，R1–R6 获准延期并继续跟踪。[首轮 Failed](../History/M08B/H3/2026-12-17-round-1/H3-Decision.json) 保留为历史记录，原始应用签名失败、跨目录严格比较失败及 NotRun 项保持原分类。允许进入 M09 工程阶段，等待 Owner 启动。激活、X02 和发行仍关闭。
 
 
 **[H2 round 2 · PassedWithExplicitDeferredRisk](../History/M07R/H2/2026-12-16-round-2/README.md)** · 2026-12-16. The owner accepted bounded R03, closed H2-01–04 and accepted R1–R3. X02 remains closed.

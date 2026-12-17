@@ -1,0 +1,303 @@
+{
+  "gate": {
+    "status": "Failed",
+    "round": 1,
+    "openFindings": [
+      "H3-01",
+      "H3-02",
+      "H3-03",
+      "H3-04"
+    ],
+    "risks": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "archiveCommit": "1fa45be43a98a1e4485f2bd690aebfa025880a06",
+    "handoff": "0839c2c2c50843a2327bad541ad0bb0cb2abc319",
+    "remediation": "ReadyForOwnerInitiatedReReview",
+    "files": {
+      "Docs/AssemblyShadow/History/M08B/H3/2026-12-17-remediation/controls.json": "f1cb79e4c0181504367dcf22c3a3e6073358945b440b0678c3bfedc823d93f5c",
+      "Docs/AssemblyShadow/History/M08B/H3/2026-12-17-remediation/ordinary.json": "e24240d7fd2cf5dee1b77ec9ef3a617f11bb40a8f7274a121b7ebe8bc2e3843f",
+      "Docs/AssemblyShadow/History/M08B/H3/2026-12-17-remediation/reviews.json": "5cb5e97fb445e5d5fd1b1d977576aeca6056f2b24ceb185375f76b589a1a5b9c",
+      "Docs/AssemblyShadow/History/M08B/H3/2026-12-17-remediation/negative-Prepare.tsv": "aed4abba956c1c0f1a06859c3f0f34f441e2087b74a0936da41535724ce56284",
+      "Docs/AssemblyShadow/History/M08B/H3/2026-12-17-remediation/generic.json": "b78f0d5d6128c6299308189d660e1512bf8393d4d2ce023c3f1b27d9d4350e00",
+      "Docs/AssemblyShadow/History/M08B/H3/2026-12-17-remediation/README.md": "7990dcfc154bc86f64cfab18fb45e00a5a69aa576e2c6e9a8f324f7a058b3438",
+      "Docs/AssemblyShadow/History/M08B/H3/2026-12-17-remediation/editmode.json": "aa5a864357a0d45c77ab9e44f5ac43711700147e5c686426d6f8d67f0fef4416",
+      "Docs/AssemblyShadow/History/M08B/H3/2026-12-17-remediation/negative-Reopen.tsv": "79d7aaf1c19d9d4bf2834e7895c1956d1acf2e52ab2543aafee23d38292b1a5d",
+      "Docs/AssemblyShadow/History/M08B/H3/2026-12-17-remediation/relocation.json": "e5290ce802da5b02341e43e7b481d2a048a05eb153a9049f874aac8b87fee566",
+      "Docs/AssemblyShadow/History/M08B/H3/2026-12-17-remediation/SHA256SUMS": "112cf74b4bc940132f818dcb1ef566b4bc7ec70e58120ca32dcf6027b4b9f7a5",
+      "Docs/AssemblyShadow/History/M08B/H3/2026-12-17-remediation/symbols.json": "4498d59ba126dc85dcedfb405574346ce02457bcf31c0a9c407554bee330dea3"
+    },
+    "generatedAt": {
+      "schemaVersion": 1,
+      "unityVersion": "2022.3.62f2",
+      "target": "StandaloneOSX",
+      "architecture": "arm64",
+      "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+      "hybridclrUnity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+      "il2cppPlus": "c029e431527cc4da89c6bb373397d465f9da738b",
+      "demo": "4c6a00cd9b0d124d7c4e49e7e0347be59c813eba"
+    },
+    "evidenceScope": "macOS arm64 unsigned Development five-patch cohort only",
+    "independentReviews": [
+      "099a6127-20bd-4b32-a4c9-d08ed0065ba1",
+      "26683403-8c8b-4552-9d81-666b58096e23"
+    ],
+    "gateDecisionPending": true
+  },
+  "workspace": {
+    "hybridclr_demo": {
+      "path": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo",
+      "branch": "codex/assembly-shadow-mainline",
+      "sha": "0839c2c2c50843a2327bad541ad0bb0cb2abc319"
+    },
+    "hybridclr": {
+      "path": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr",
+      "branch": "codex/assembly-shadow-mainline",
+      "sha": "722a7736edf39094d76759aab1b0c1c6039c3870"
+    },
+    "hybridclr_unity": {
+      "path": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity",
+      "branch": "codex/assembly-shadow-mainline",
+      "sha": "5ee5c3b6b6819c0ce41ec07080b241489340315d"
+    },
+    "il2cpp_plus": {
+      "path": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus",
+      "branch": "codex/assembly-shadow-mainline",
+      "sha": "c029e431527cc4da89c6bb373397d465f9da738b"
+    }
+  },
+  "receipts": {
+    "84f6f57d-3604-4511-9c88-47b5c325eef5": {
+      "stage": "H3",
+      "status": "COMPLETED",
+      "sha256": "41645a2b0dca13c3704b488e2f7a4ef79aae54daa342c6a13ed64547d8d17e3d"
+    },
+    "800c7c84-37c4-496a-bfbf-f5c49012e538": {
+      "stage": "H3",
+      "status": "COMPLETED",
+      "sha256": "9fe88f901292b5a57523ccb9935b670ce6b58a646ccae071baea424204aaab9a"
+    },
+    "0c9fbe63-bb56-42e9-a95b-bb9d76a480e0": {
+      "stage": "H3",
+      "status": "COMPLETED",
+      "sha256": "8f6c443f6396c4b7baec4eac81e49d66a91e9328da250f56b03beb6c09d04622"
+    },
+    "17e4cbd5-bd4b-4321-8557-8debb6c4b6d1": {
+      "stage": "H3",
+      "status": "COMPLETED",
+      "sha256": "8d69ea35f69d43f33af1ad83116260d91912aeb0778791eb58cd5f3cdf12550c"
+    },
+    "a41cb389-4660-45a2-8fdc-3305f09d6f5d": {
+      "stage": "H3",
+      "status": "COMPLETED",
+      "sha256": "9c31853a1dfbdfdc189ac8f6a812a7308626280662a103873af72dbedc3096f4"
+    },
+    "5e1d640b-3d10-4c59-8839-bd5e10733516": {
+      "stage": "H3",
+      "status": "COMPLETED",
+      "sha256": "547433a3757b244639494f67fbb9689fe16a1da279c20e989987494cbb89251f"
+    },
+    "099a6127-20bd-4b32-a4c9-d08ed0065ba1": {
+      "stage": "H3",
+      "status": "COMPLETED",
+      "sha256": "673b2cf138a853d9fca73c236bc29796cfdc160699e705bd63da2eeef8b9e50e"
+    },
+    "26683403-8c8b-4552-9d81-666b58096e23": {
+      "stage": "H3",
+      "status": "COMPLETED",
+      "sha256": "dc023ce148258e610683723b615c1e7bfabc287160e1391621b3d209331f90ef"
+    }
+  },
+  "rows": {
+    "P01": {
+      "roots": [
+        "AssemblyA.Implementation.Internal"
+      ],
+      "order": [
+        "AssemblyA.Implementation.Internal"
+      ],
+      "tableCounts": {
+        "managedToNative": 4295,
+        "nativeToManaged": 2042,
+        "adjustThunks": 837,
+        "reversePInvoke": 0,
+        "structMappings": 1332,
+        "calli": 0
+      },
+      "ordinaryDemand": "9108a2396fd1a292a1446a96b6e61ac19108fd930d8d2b70edb4c3af72780e27",
+      "combined": 2513408,
+      "payload": 2508800,
+      "manifest": "b1e9c26b0c370a370efbf9ab0a86090e6039490663241b914bd5f27d8a4972e0",
+      "coverage": "e1d0ab5764651c874bf4c1f9abb8f01463f013182b1613c9e2833c979ca03151",
+      "analysisDemand": "4c80df92afb5a6003d57635cf7299323f97199d24929e5e77453247dfc6d844d",
+      "snapshot": "ec70899a42633988459bcc6c78e49216c926be7fa01b40d10141c9646aed0ac4",
+      "required": [],
+      "shipped": []
+    },
+    "P02": {
+      "roots": [
+        "AssemblyA.Implementation.Extensibility"
+      ],
+      "order": [
+        "AssemblyA.Implementation.Extensibility",
+        "AssemblyA.Implementation.Internal",
+        "AssemblyShadowDemo.ExtensibilityConsumer"
+      ],
+      "tableCounts": {
+        "managedToNative": 4295,
+        "nativeToManaged": 2042,
+        "adjustThunks": 837,
+        "reversePInvoke": 0,
+        "structMappings": 1332,
+        "calli": 0
+      },
+      "ordinaryDemand": "9108a2396fd1a292a1446a96b6e61ac19108fd930d8d2b70edb4c3af72780e27",
+      "combined": 2564608,
+      "payload": 2560000,
+      "manifest": "ccfcde0f731d15340a55d4e253eccf55d1d3020cfc18119a3fd6d7c5a8090689",
+      "coverage": "f41be964a137ac9456d264f16c67f694eed731077b9f975c9218de29f4fa7971",
+      "analysisDemand": "a93f7c36e895ea8da96784a43f1906a058033b191317eae8db5a0c950053ec81",
+      "snapshot": "9f1931b68bacf073b73d1b534316300b697dc2087790b106def563045162e64c",
+      "required": [],
+      "shipped": []
+    },
+    "P03": {
+      "roots": [
+        "AssemblyA.Contracts",
+        "AssemblyA.Implementation.Internal",
+        "AssemblyShadowDemo.ExtensibilityConsumer"
+      ],
+      "order": [
+        "AssemblyA.Contracts",
+        "AssemblyA.Implementation.Extensibility",
+        "AssemblyA.Implementation.Internal",
+        "AssemblyShadowDemo.ContractsConsumer",
+        "AssemblyShadowDemo.ExtensibilityConsumer"
+      ],
+      "tableCounts": {
+        "managedToNative": 4295,
+        "nativeToManaged": 2042,
+        "adjustThunks": 837,
+        "reversePInvoke": 0,
+        "structMappings": 1332,
+        "calli": 0
+      },
+      "ordinaryDemand": "9108a2396fd1a292a1446a96b6e61ac19108fd930d8d2b70edb4c3af72780e27",
+      "combined": 2613760,
+      "payload": 2609152,
+      "manifest": "b63f8fb7e7770ffef13657945ab941eede4b25cfdae33c6661e25358de261644",
+      "coverage": "dd9f134d3f9d6385aea785d58ab4cae0b496845a5e6d91dd0e720ada5825505a",
+      "analysisDemand": "80d698d9065b50802bcfd2ec0df83f6523c876c3eab8521fed85a74661bf2116",
+      "snapshot": "7156b212ba5df946bd01351c63e71745939eec450f683db34fff2d8bd10b08f8",
+      "required": [],
+      "shipped": []
+    },
+    "P04": {
+      "roots": [
+        "AssemblyA.Implementation.Internal"
+      ],
+      "order": [
+        "AssemblyA.Implementation.Internal"
+      ],
+      "tableCounts": {
+        "managedToNative": 4295,
+        "nativeToManaged": 2042,
+        "adjustThunks": 837,
+        "reversePInvoke": 0,
+        "structMappings": 1332,
+        "calli": 0
+      },
+      "ordinaryDemand": "9108a2396fd1a292a1446a96b6e61ac19108fd930d8d2b70edb4c3af72780e27",
+      "combined": 2513408,
+      "payload": 2508800,
+      "manifest": "79428a9ef19f96a7b813e53c1530fe48d9bb9106ba23198febba4a8ff704fd4f",
+      "coverage": "2c0bcc15cf8eadcfd682898f9bd174252447637c4dc071388f01f0a9c44c8d3d",
+      "analysisDemand": "ee428deb54f387208c139ad05535d033d7e76966424c2697a074423c6a3336b1",
+      "snapshot": "dff78f27bba22ec95ca8f5adf10fadc2462de26b989bd4e20554c51b9c9e250b",
+      "required": [],
+      "shipped": []
+    },
+    "P05": {
+      "roots": [
+        "AssemblyA.Implementation.Internal"
+      ],
+      "order": [
+        "AssemblyA.Implementation.Internal"
+      ],
+      "tableCounts": {
+        "managedToNative": 4295,
+        "nativeToManaged": 2042,
+        "adjustThunks": 837,
+        "reversePInvoke": 0,
+        "structMappings": 1332,
+        "calli": 0
+      },
+      "ordinaryDemand": "9108a2396fd1a292a1446a96b6e61ac19108fd930d8d2b70edb4c3af72780e27",
+      "combined": 2513408,
+      "payload": 2536999,
+      "manifest": "12fddf5636ad8c4b9b070aea30e1e439e46bc12c4e8197cebc29bbb63fd2f3bf",
+      "coverage": "6a0b5a3316a52ec1817a38ab11dc3518d5e0de5181d4fbed094612a8658cd2a1",
+      "analysisDemand": "5f39f9f0da4899fc3518cf22172aa7bb4aec1c7b2976df111e091e316311501a",
+      "snapshot": "f82c734a9a7e9ff147792370f8871e3ecf73a35da9dff0ea992e32b1e7c4c006",
+      "required": [
+        "additive-scene.bundle",
+        "business-scene.bundle",
+        "mixed-assets.bundle",
+        "nested-prefab.bundle",
+        "versioned-prefab.bundle"
+      ],
+      "shipped": [
+        "additive-scene.bundle",
+        "business-scene.bundle",
+        "mixed-assets.bundle",
+        "nested-prefab.bundle",
+        "scriptable-object.bundle",
+        "serialize-reference.bundle",
+        "versioned-prefab.bundle"
+      ]
+    }
+  },
+  "generation": {
+    "schemaVersion": 1,
+    "unityVersion": "2022.3.62f2",
+    "target": "StandaloneOSX",
+    "architecture": "arm64",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclrUnity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cppPlus": "c029e431527cc4da89c6bb373397d465f9da738b",
+    "demo": "4c6a00cd9b0d124d7c4e49e7e0347be59c813eba"
+  },
+  "editorCalls": 24,
+  "native": "d01b3de2ad91886f7b10eab7e185385e3f802b6b073f26f237f4438d3711502b",
+  "buildGuid": "062677bfc6f544179bfeef63542a5039",
+  "baseline": "1970c79e8872874c6aba355c61b13a42574fee3425a7b4648bd3249ec3f368c6",
+  "installed": "b9bf785f715b6004839d00331d880313294d12a269b53642392770ec5d8b56b5",
+  "identities": {
+    "schemaVersion": 1,
+    "runtimeContractId": "117b2055f94d141cc5e991a65c5ee31bff7f855297713246bd58737c8e7513ad",
+    "nativeCapabilityInventoryId": "d72df1332f410375528ab0b6222446eac5fccf0cae89a592062e60d4b2e0d8ea",
+    "toolchainProvenanceId": "0c0be2f723271c6602cba956336c61cf59af61fead1530860f80819b33a1e9f7",
+    "buildEvidenceId": "39dd0577414a18a0c1a43b904ad80693988bc3da56fbef08b8ab528c24f474e0"
+  },
+  "ordinary": {
+    "filtered": "9599845221f6ba1d4350e33945c1951a45dd840afebf0a5b2bc58047ca9234c1",
+    "fixed": "9108a2396fd1a292a1446a96b6e61ac19108fd930d8d2b70edb4c3af72780e27",
+    "size": 4608
+  },
+  "negatives": {
+    "mode": "exact resource selection",
+    "subset": "exact resource selection",
+    "duplicate": "exact resource selection",
+    "missing selection": "exact resource selection",
+    "dependencies": "target catalog mismatch additive-scene.bundle",
+    "assets": "target catalog mismatch additive-scene.bundle",
+    "same length": "target catalog mismatch additive-scene.bundle",
+    "mixed": "target catalog mismatch additive-scene.bundle",
+    "missing file": "additive-scene.bundle"
+  }
+}
