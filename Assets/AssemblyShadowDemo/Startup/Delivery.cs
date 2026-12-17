@@ -39,9 +39,18 @@ namespace AssemblyShadow.Startup
         }
 
 #if UNITY_STANDALONE_OSX && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("libSystem.B.dylib")]
+        static extern int _NSGetExecutablePath(byte[] buffer, ref uint size);
+
         static string PlayerTarget(string build, string contract)
         {
-            string root = UnityEngine.Application.dataPath;
+            // The native bootstrap runs before Application.dataPath is available.
+            uint size = 4096;
+            var path = new byte[size];
+            if (_NSGetExecutablePath(path, ref size) != 0) throw new IOException("Executable path");
+            string exe = new UTF8Encoding(false, true).GetString(path, 0, Array.IndexOf(path, (byte)0));
+            string root = Directory.GetParent(Path.GetFullPath(exe)).Parent.FullName;
+            if (Path.GetFileName(root) != "Contents") throw new IOException("Player layout");
             var binding = new StringBuilder("AS09-mac-arm64-abi2-budget2-recovery1");
             binding.Append('\n').Append(build).Append('\n').Append(contract);
             foreach (string name in new[] { "GameAssembly.dylib", "global-metadata.dat" })

@@ -117,28 +117,47 @@ namespace AssemblyShadow.Startup
                 Step("Ordinary-" + name, runtime.Ordinary(name, set.Read("ordinary/" + name)), 6);
         }
 
+        Repository repo;
+        VersionSet set;
+        bool pending;
+        int expected, phase;
+
         public bool Run(Anchor trust, string root, Func<Stream> download)
+            => Activate(trust, root, download) && Finish();
+
+        internal bool Activate(Anchor trust, string root, Func<Stream> download)
         {
             if (Interlocked.Exchange(ref claimed, 1) != 0) return false;
-            Repository repo = null;
-            bool pending = false;
+
             try
             {
                 trust = trust.Snapshot();
                 Step("Configure", runtime.Configure(trust), 1);
                 repo = new Repository(root, trust, trace);
                 repo.Install(download);
-                var set = repo.Select();
+                set = repo.Select();
                 trace("Selected " + (set?.Patch ?? "baseline"));
                 repo.Start(set);
                 pending = true;
-                int expected = 1;
+                expected = 1;
                 if (set != null)
                 {
                     Publish(set, repo, trust);
                     expected = 6;
                 }
                 Check(Observe("Frozen", Code.Success), expected);
+                Volatile.Write(ref phase, 1);
+                return true;
+            }
+            catch (Exception error) { return Fail(error); }
+        }
+
+        public bool Finish()
+        {
+            if (Interlocked.CompareExchange(ref phase, 2, 1) != 1) return false;
+            try
+            {
+                Check(Observe("Handoff", Code.Success), expected);
                 host.Warmup(set);
                 Check(Observe("RuntimeReady", Code.Success), expected);
                 host.Resources(set);
@@ -152,17 +171,20 @@ namespace AssemblyShadow.Startup
                 // If the write fails, leave the durable attempt for next boot.
                 pending = false;
                 repo.Healthy();
+                repo.Dispose();
                 return true;
             }
-            catch (Exception error)
-            {
-                blocked = true;
-                try { if (pending) repo.Failed(); } catch { /* durable attempt remains */ }
-                try { host.Stop(); } catch { /* caller must terminate */ }
-                try { trace("RestartRequired " + error.GetType().Name); Observe("Stop", Code.InternalError); } catch { }
-                return false;
-            }
-            finally { repo?.Dispose(); }
+            catch (Exception error) { return Fail(error); }
+        }
+
+        bool Fail(Exception error)
+        {
+            blocked = true;
+            try { if (pending) repo.Failed(); } catch { /* durable attempt remains */ }
+            try { host.Stop(); } catch { /* caller must terminate */ }
+            try { trace("RestartRequired " + error.GetType().Name); Observe("Stop", Code.InternalError); } catch { }
+            repo?.Dispose();
+            return false;
         }
     }
 }
