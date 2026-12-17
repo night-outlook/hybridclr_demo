@@ -60,6 +60,9 @@ namespace Harbor.Fixture.Editor
             settings.enableAssemblyShadow = true;
             settings.shadowAssemblyNames = new[] { "Harbor.Provider", "Harbor.Consumer" };
             settings.bootstrapAssemblyNames = new[] { "Harbor.Bootstrap" };
+            settings.precompiledAssemblyCapabilities = new[] {
+                new AssemblyCapability { name = "nunit.framework", isShadowCapable = false }
+            };
             settings.buildId = buildId;
             settings.architecture = "arm64";
             settings.sourcePinFile = PinsPath;
