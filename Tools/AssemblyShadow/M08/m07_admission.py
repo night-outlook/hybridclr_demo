@@ -118,12 +118,29 @@ def verify(job, patch):
     require(doc['scope'] == 'UnsignedDevelopmentOnly' and doc['patchId'] == patch and
             doc['loadOrder'] == ORDER[patch] and len(doc['catalog']) == 7, patch)
     expected = {'DLLs/'+name+'.dll' for name in ORDER[patch]}
+    require(doc['symbolPolicy'] == 'AvailableInAnalysisOnly' and doc['includeAnalysisPdb'] == (patch != 'P04'),
+            'symbol policy')
+    analysis = json.loads((root/patch/'Analysis/patch-analysis.json').read_bytes())['analysis']
+    for row in analysis['closure']:
+        require(bool(row.get('pdb')) == (patch != 'P04'), 'analysis symbols')
+        if row.get('pdb'):
+            require(sha(root/patch/'Analysis'/row['pdb']) == row['pdbSha256'], 'analysis pdb')
     metadata = doc['consistentAotMetadata']
     expected.update('Metadata/'+name+'.bytes' for name in metadata)
     require(doc['supplementalBytes'] == sum((payload/'Metadata'/(name+'.bytes')).stat().st_size
                                             for name in metadata), 'supplemental bytes')
     baseline = root.parents[1]/'Baselines/StandaloneOSX'/doc['baselineBuildId']
     recorded = json.loads((baseline/'baseline-manifest.json').read_bytes())
+    rows = doc['fixedOrdinaryImages']
+    require(rows == recorded['metadataCapacityReport2']['inputs'] and len(rows) == 1, 'ordinary selection')
+    fixed = rows[0]
+    require(fixed['sha256'] == '9108a2396fd1a292a1446a96b6e61ac19108fd930d8d2b70edb4c3af72780e27'
+            and fixed['dllSize'] == 4608, 'ordinary runtime bytes')
+    for plan in [baseline/'Inventory/Plan', root/patch/'Demand/Plan']:
+        images = json.loads((plan/'generation-plan.json').read_bytes())['images']
+        ordinary, = [x for x in images if x['role'] == 'Ordinary']
+        require(ordinary['name'] == fixed['name'] and sha(plan/ordinary['path']) == ordinary['sha256'] ==
+                fixed['sha256'] and (plan/ordinary['path']).stat().st_size == fixed['dllSize'], 'ordinary plan')
     reserved = sum(e['dllSize'] for e in recorded['metadataCapacityReport2']['inputs'])
     closure = sum(e['size'] for e in doc['files'] if e['path'].startswith('DLLs/'))
     require(doc['ordinaryBytes'] == reserved and doc['closureBytes'] == closure and
@@ -164,12 +181,56 @@ def verify(job, patch):
     print(patch, record['manifestSha256'], flush=True)
 
 
+def boundary(job, unity, args):
+    project = job/'project'
+    data = project/'HybridCLRData/AssemblyShadow'
+    base = data/'Baselines/StandaloneOSX/M07-Baseline-Admission'
+    patches = data/'Patches/StandaloneOSX'
+    probe = project/'Library/H3Probe'
+    probe.mkdir()
+    target = probe/'Patches/StandaloneOSX'
+    target.mkdir(parents=True)
+    def clone(src, dst):
+        require(not dst.exists() and not any(x.is_symlink() for x in src.rglob('*')), 'unsafe clone')
+        subprocess.run(['cp', '-cR', src, dst], check=True)
+    def digest(folder):
+        return {str(f.relative_to(folder)): sha(f) for f in folder.rglob('*') if f.is_file()}
+    clone(base, probe/'Baseline')
+    clone(patches/'P05', target/'P05')
+    # Compile a valid managed image with an inert embedded resource beyond 32 MiB.
+    (probe/'Oversize.cs').write_text('public sealed class CapacityInput {}')
+    with (probe/'resource.bin').open('xb') as f:
+        f.truncate(33554432)
+    compiler = unity.parents[1]/'MonoBleedingEdge/bin/mcs'
+    command = [str(compiler), '-target:library', '-resource:resource.bin',
+               '-out:AssemblyShadowBaseline.HotUpdate.dll', 'Oversize.cs']
+    (job/'capacity.args').write_text(json.dumps(command))
+    subprocess.run(command, cwd=probe, check=True)
+    for phase, count in [('Prepare', 10), ('Reopen', 13)]:
+        if phase == 'Reopen':
+            (target/'Candidates').mkdir()
+            clone(patches/'Candidates/P05', target/'Candidates/P05')
+        run(job, unity, 'negative-'+phase, EDITOR+'M07Admission.Reject'+phase, *args,
+            '-shadowBaselineManifest', str(probe/'Baseline/baseline-manifest.json'))
+        record = probe/(phase+'.tsv')
+        require(len(record.read_text().splitlines()) == count and not list(target.rglob('development-ready.json'))
+                and not (target/'Development/P05').exists(), 'publication after rejection')
+        require(digest(base) == digest(probe/'Baseline') and digest(patches/'P05') == digest(target/'P05'),
+                'probe restore')
+        if phase == 'Reopen':
+            require(digest(patches/'Candidates/P05') == digest(target/'Candidates/P05'), 'candidate restore')
+        shutil.copyfile(record, job/('negative-'+phase+'.tsv'))
+
+
 def execute(job, unity, patch, *extra):
     args = ['-shadowPatchId', patch, *extra]
     run(job, unity, patch+'-Analyze', EDITOR+'M07Admission.Analyze', *args)
     for phase in ('Prepare', 'Reopen'):
-        run(job, unity, patch+'-'+phase, COMMAND+'ShadowDelivery.'+phase, *args)
+        method = EDITOR+'M07Admission.'+phase+'WithoutSymbols' if patch == 'P04' else COMMAND+'ShadowDelivery.'+phase
+        run(job, unity, patch+'-'+phase, method, *args)
     verify(job, patch)
+    if patch == 'P05':
+        boundary(job, unity, args)
     if patch == 'P01':
         project = job/'project'
         source = project/'HybridCLRData/AssemblyShadow/Patches/StandaloneOSX/P01/Demand/Plan'

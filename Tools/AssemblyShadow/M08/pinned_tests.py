@@ -38,6 +38,13 @@ def run(job, unity):
     subprocess.run(['tar', '-xf', archive, '-C', package], check=True)
     project = job/'project'
     initialize(project)
+    # The AssetDatabase regression needs the real M01 scripts and GUIDs.
+    demo = job/'demo.tar'
+    paths = ['Assets/AssemblyShadowDemo/'+name for name in (
+        'AssemblyA', 'Consumers', 'ResourcesSource', 'Scenes/Business.unity', 'Scenes/Business.unity.meta',
+        'AssemblyA.meta', 'Consumers.meta', 'ResourcesSource.meta', 'Scenes.meta')]
+    git(DEMO, 'archive', '--format=tar', '-o', demo, git(DEMO, 'rev-parse', 'HEAD'), *paths)
+    subprocess.run(['tar', '-xf', demo, '-C', project], check=True)
     manifest = project/'Packages/manifest.json'
     value = json.loads(manifest.read_bytes())
     value['dependencies'][PACKAGE] = 'file:'+str(package)
@@ -54,7 +61,7 @@ def run(job, unity):
                             status=git(p, 'status', '--porcelain')) for p in (repo, DEMO)}
     start = state()
     require(not start[repo.name]['status'] and start[repo.name]['head'] == revision, 'dirty package')
-    write(job/'inputs.json', dict(args=args, source=start, archive=sha(archive), files=sha(job/'source.json'),
+    write(job/'inputs.json', dict(args=args, source=start, demoArchive=sha(demo), archive=sha(archive), files=sha(job/'source.json'),
                                   project=sha(job/'project.json')))
     code = guard.supervise(args, 6, cwd=project)
     after = state()
