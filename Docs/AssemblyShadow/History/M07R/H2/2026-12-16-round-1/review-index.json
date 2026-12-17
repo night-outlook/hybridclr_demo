@@ -1,0 +1,865 @@
+{
+  "role": "GateReviewer",
+  "ownerDecision": "Pending",
+  "base": {
+    "hybridclr_demo": "0388479f7073289e3505b992956a7cbe78c302ce",
+    "il2cpp_plus": "6be7f38bec2fa4677d24efc1a4a1294240789933",
+    "hybridclr": "1d2df7c36a3f9eb99ca8242f6c2bd4a5e054f0ad",
+    "hybridclr_unity": "0ea633a2c5b936b5af69d944593c55bd2783fca9"
+  },
+  "review": {
+    "hybridclr_demo": {
+      "path": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo",
+      "branch": "codex/assembly-shadow-mainline",
+      "sha": "ce406821dacbe26bc6ed48675141fd88f1fe0402"
+    },
+    "hybridclr": {
+      "path": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr",
+      "branch": "codex/assembly-shadow-mainline",
+      "sha": "44dac41db5a110623f9cac7754eb2d3969628023"
+    },
+    "hybridclr_unity": {
+      "path": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_unity",
+      "branch": "codex/assembly-shadow-mainline",
+      "sha": "948c0e3b4f8891481301770115e8ba4945eea6de"
+    },
+    "il2cpp_plus": {
+      "path": "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/il2cpp_plus",
+      "branch": "codex/assembly-shadow-mainline",
+      "sha": "ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe"
+    }
+  },
+  "irDemo": "39b2b15259e28e51c59d9f5984d89b1659113f44",
+  "installation": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/475ea1f5-bffc-4064-9130-7ae4ea5c64b2/install15.project/HybridCLRData/LocalIl2CppData-OSXEditor/il2cpp/libil2cpp",
+  "installPins": {
+    "hybridclr": {
+      "url": "https://github.com/night-outlook/hybridclr.git",
+      "revision": "44dac41db5a110623f9cac7754eb2d3969628023",
+      "localPath": "../../../assembly_shadow_h1r/hybridclr"
+    },
+    "hybridclrUnity": {
+      "url": "https://github.com/night-outlook/hybridclr_unity.git",
+      "revision": "948c0e3b4f8891481301770115e8ba4945eea6de",
+      "localPath": "../../../assembly_shadow_h1r/hybridclr_unity"
+    },
+    "il2cppPlus": {
+      "url": "https://github.com/night-outlook/il2cpp_plus.git",
+      "revision": "ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe",
+      "localPath": "../../../assembly_shadow_h1r/il2cpp_plus"
+    },
+    "demo": {
+      "url": "https://github.com/night-outlook/hybridclr_demo.git",
+      "revision": "19c4157fe3291697f2cce35829f525ad8a59c29c",
+      "localPath": "../../../assembly_shadow_h1r/hybridclr_demo"
+    }
+  },
+  "sourceFiles": 1028,
+  "additiveProbe": "402e820377c75af9056acc4141092d150f8a093d694a2ee06ba04812c1bd493d",
+  "evidence": {
+    "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/maintenance/pi-59-1d689c92-4f71-4b69-bb24-9a2fc4822a48/jobs.json": "98f6efa5d7ea263869d4816dcf014d7f458e4aa09a5dd9e4823a63544679f28c",
+    "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/maintenance/pi-59-1d689c92-4f71-4b69-bb24-9a2fc4822a48/runs.json": "aa8eba99f3a461fefc3e6517b4c35c5d4f98d9df7cbd0bb4e7c834aa41ef2122",
+    "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/maintenance/pi-59-1d689c92-4f71-4b69-bb24-9a2fc4822a48/packages.json": "1b4200821b85494539fe883be9a76c48fcf7ace61a5ca22365708d8b0dfab158",
+    "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/maintenance/pi-59-1d689c92-4f71-4b69-bb24-9a2fc4822a48/clock.json": "61ffc1f74bae267957bc049386caa985d89dc877e8f0637a84fac8f23afd5d60",
+    "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/maintenance/pi-59-1d689c92-4f71-4b69-bb24-9a2fc4822a48/records.zip": "86afb069b1ffdda754a1112ea29adeb6c9f4365bfae2b5a88c38331ffec5cc23",
+    "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/maintenance/pi-59-91ffee1b-a2be-4efd-9bcc-f2f7f86f980f/public/controls.zip": "d88aadc0b56e18ae4b2e3e115b45d9c36a70c48c9a2043d3a4a4ff45835744f4",
+    "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/maintenance/pi-59-a49f6f6b-1e77-44b0-acfc-f186e9db892b/install-records/settlement": "0a23eabafed57e65497233c722fb3970aba9257424e66bad616fee87ebe41072",
+    "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/maintenance/pi-59-a49f6f6b-1e77-44b0-acfc-f186e9db892b/install-records/receipt": "fee725900c1e0403a809a9d27643b867ae7146fd03803a5f4ee49e273901f75b",
+    "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/maintenance/pi-59-32e3e4fe-4667-40e2-8cd2-d8078b17a37c/public/results.xml": "68cde9994fae23d1f8fe16f88219fbe9c97061a07092d7f31475c79662c38ecf",
+    "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/maintenance/pi-59-dd0f7df4-ce05-436e-a778-a7f9fb1d499b/frozen.json": "a1b0d0cc7e3e5390f603b4c5a8a45578a1f5d7d60bda1c5dd2bd6981777922e8",
+    "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/maintenance/pi-59-dd0f7df4-ce05-436e-a778-a7f9fb1d499b/changes.json": "9c1bef504c84402437482b7eba353d86d960b06ae9222a33b94f0aa3d55e9b33",
+    "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/maintenance/pi-59-dd0f7df4-ce05-436e-a778-a7f9fb1d499b/editor.json": "acfc69d3569ae44d06d184212cabdba1b4b71844d3683566faad0ed63c74cc88",
+    "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/maintenance/pi-59-dd0f7df4-ce05-436e-a778-a7f9fb1d499b/tests.json": "7668ede2ace0bac9de2ddf9ae03283812b92a5181045f64f633c9a565463c9f0",
+    "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/RESULTS/2a350919-128d-4bc1-98ce-73cb7767f0a5.json": "6d74a20177c7bc8e01d1e8b3ab31383ac440d5bf732ee2078eda697687ada055",
+    "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/RESULTS/0eefe0da-c0be-47a9-9678-e6ceedf1a125.json": "e6c88af7386c2c815d14ff9a14ef03ad81d1ea350f66845f152acb6fc73d56cd",
+    "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/RESULTS/48d372bb-4aa4-4298-b5b7-4f8e11be7c7e.json": "79fbed078123961c74efec59c7ebb8b9304948608e5ad98ad3652f18d88def75",
+    "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/RESULTS/fcec4cdd-6c7f-4a32-aabd-3f9a0d9f8b6c.json": "e888fa8501fbf340feb5c31adc6b23ce3155616c57241ed9c1f2dc112b800da3",
+    "/Users/ah/GitHub/hybridclr/.assembly-shadow-coordination/RESULTS/d311ee31-cb72-4236-847c-98a0bcc4fffb.json": "99e81c72c17dd37238aa68ab31e00d1d6b338e3be7e11e360f835f83184901f0"
+  },
+  "focusedAndResourceJobs": {
+    "28a7d50b": {
+      "source": "28a7d50b-8723-412e-ac24-67de5fad1039",
+      "build": "2cf894aa-960e-441f-9ee9-43f82f1648e3",
+      "observations": "b9897f16-f4e0-41ec-a444-a91423526e7f"
+    },
+    "9f046c42": {
+      "source": "9f046c42-21b5-475d-899c-07cf96ed3627",
+      "build": "cf0c49c9-3158-4e3c-81b4-d3530c74eb66",
+      "observations": "df11fbda-0d77-41e1-8a71-26acb8bc2c26"
+    },
+    "7ff58152": {
+      "source": "7ff58152-a25f-4ac6-a769-695b6e3933aa",
+      "build": "e65c1f36-cdc6-4c7d-98a4-42b797fedc02",
+      "observations": "00e05501-31d7-44bf-91bb-01b61b811244"
+    },
+    "512d6c48": {
+      "source": "512d6c48-a757-4ba7-9c8b-dfface1ed6df",
+      "build": "ea51b1c9-8e0c-490b-94b4-7fd3544d77e4",
+      "observations": "df2b7100-3f6c-439f-9844-f7861c8734a3"
+    },
+    "86672e33": {
+      "source": "86672e33-ace2-4b61-a3d0-d9d05c0ae20c",
+      "build": "be1e8dba-948b-4b03-88ad-13439db8677e",
+      "observations": "4c40c4b0-9ae1-4a9c-a102-c87bb73437eb"
+    },
+    "069052af": {
+      "source": "069052af-3fcd-49db-887c-dbfe14d6210a",
+      "build": "04248b04-916b-455d-9ac3-12a2f99afaed",
+      "observations": "02569981-96fe-47c9-9d62-f3acd3861680"
+    },
+    "009ba342": {
+      "source": "009ba342-2e74-47ac-bcd3-d482a2c075e4",
+      "build": "10e2ffbd-35a6-4e32-9c42-a58af3740ebb",
+      "observations": "e7213db0-7923-47bb-b941-ad4c852858fb"
+    },
+    "06b2d3eb": {
+      "source": "06b2d3eb-5b2b-4848-b283-c2b4c0617682",
+      "build": "92a1886c-8f17-482c-b243-5ed110307dcf",
+      "observations": "01d7d496-5576-4b8b-a7fb-1d093ca0bb7e"
+    },
+    "diagnostic": {
+      "build": "bea7089b-e443-45d4-83c1-b7478e036d7c",
+      "source": "97a02c3e-4a43-42db-a175-c3e8a84ef08e",
+      "observations": "89eba11f-bf01-4e0e-bdc8-78fd16278572"
+    },
+    "terminal": {
+      "build": "bea7089b-e443-45d4-83c1-b7478e036d7c",
+      "source": "97a02c3e-4a43-42db-a175-c3e8a84ef08e",
+      "observations": "5fb6a7a8-f31c-4bd8-9105-aab774002f69"
+    },
+    "boundary": {
+      "build": "c445a29f-39fe-47f5-a99a-9bef3408b957",
+      "source": "036a2da0-760e-4a43-a1dd-3621bdfd56f3",
+      "observations": "f07e25a7-e800-4213-938f-dc69e77969f7"
+    },
+    "off": {
+      "build": "44b58770-60fd-451f-9a81-e49c2a84b25b"
+    },
+    "on": {
+      "build": "fe06a88c-4c56-405d-8a08-47be8b09028a"
+    }
+  },
+  "nativePackages": {
+    "2cf894aa-960e-441f-9ee9-43f82f1648e3": {
+      "objects": 283,
+      "actions": 285,
+      "archive": 288,
+      "seal": "5d9ac625b1e2c70fba543db13b4a36dcdbf381668e6f6b6f4110a530325473ed",
+      "native": "0b9e14a2f810adeae593eea85d104d7c21496f3c6142288db8811f4bd90b0758",
+      "linked": "0a681e94322b9a0f64a9c4147856bd9275ca3dadd155c8ea25f26b9066ce5fef"
+    },
+    "cf0c49c9-3158-4e3c-81b4-d3530c74eb66": {
+      "objects": 283,
+      "actions": 285,
+      "archive": 288,
+      "seal": "5e1e63e46172d8c49ff7610cafbcf17cc55565d093cdb43594b7ddc0cdfc17ab",
+      "native": "1df5088977d87b129555a22d888344aa8b5ab3bd353c932833d0ff631a154d82",
+      "linked": "b4faf9c143013fcaa7ea5dcbc960fcc1befa270233683c84a4a8c005dcdc612c"
+    },
+    "e65c1f36-cdc6-4c7d-98a4-42b797fedc02": {
+      "objects": 283,
+      "actions": 285,
+      "archive": 288,
+      "seal": "14332dc151c542f9ce1f44f70aaaba657d34a83cb20407c363cc9939e9e33959",
+      "native": "f408c2a288e9e72c79dca0e6afef4d28409f3a39897eb799d0575490496187f9",
+      "linked": "b098cf0f10af60f368d9394f5088b2fa15959fb309b21e4703e894bf4c91b16f"
+    },
+    "ea51b1c9-8e0c-490b-94b4-7fd3544d77e4": {
+      "objects": 283,
+      "actions": 285,
+      "archive": 288,
+      "seal": "a0ad3e0c725d11f9a73028ab0383195e0bdd25a075f63988f5aaaf1f91ab202d",
+      "native": "176afb17472d1c540f9536fd68285fe7187e00b20d6c86b1781a886eb3484b64",
+      "linked": "6a97ac42dca4c9471ae17d78861892bd12f74f3fdbe02e25ba1d294124f2fef8"
+    },
+    "be1e8dba-948b-4b03-88ad-13439db8677e": {
+      "objects": 283,
+      "actions": 285,
+      "archive": 288,
+      "seal": "296536bb6c7bc9f3f8bd33af85f96aa0a8aba503220335bc5c1c27af1d1fdbbc",
+      "native": "e518248ec197e56b2e1cf41c22c2c2e3d7cc75884fdc2b56ab2b97fc752b259e",
+      "linked": "57a1fef919beb19b145f5685d646395711e36350dee2ae7785f87b915c8d7302"
+    },
+    "04248b04-916b-455d-9ac3-12a2f99afaed": {
+      "objects": 283,
+      "actions": 285,
+      "archive": 288,
+      "seal": "984b0114b4b0241f7acdba5c5ffe444b2632ce3af1f5f10fcb668b108c5471de",
+      "native": "4b36e71d45c43e8fcd3df2752c91298758f36a63f4c34ff1331b9d41cb406e74",
+      "linked": "4585b866ca356f6e5a5b15fee874645d3e1eeba29d1783440c15b59d269b58b9"
+    },
+    "10e2ffbd-35a6-4e32-9c42-a58af3740ebb": {
+      "objects": 283,
+      "actions": 285,
+      "archive": 288,
+      "seal": "fed5315684abd6c0084828b20fc575aacfdc6eb6cb344bd2e4d1e6a65766031f",
+      "native": "87619a02c5d9299279e8b21f4191aa9105c5ac4b8a3ce2173414285d7370d56a",
+      "linked": "5097967f215577333ad0c7e216e08952cf7132254e6eb9020eded0c9398f1538"
+    },
+    "92a1886c-8f17-482c-b243-5ed110307dcf": {
+      "objects": 283,
+      "actions": 285,
+      "archive": 288,
+      "seal": "8b97575293569e1498c0581465176d33e63610ab81f51466df1caf2b1a829925",
+      "native": "6dc63155f3054834100c159f61868783dc098e5526c3d0ba79e4aff4468d17bd",
+      "linked": "4e5ac2b27cf3164acaf17003d5e8b276477e8d3ede12d7040cbdc78a2bba4552"
+    },
+    "bea7089b-e443-45d4-83c1-b7478e036d7c": {
+      "objects": 283,
+      "actions": 285,
+      "archive": 288,
+      "seal": "b1f06d9a78628088256ced42d66397a02d33b95445cb4cc3afaf2bf9e5ea90bd",
+      "native": "f977695a31cef87ab5b6b80b1721193babfb8c1da5e8acf6b9eafa38c3010432",
+      "linked": "93f09efd24b5b672bf1e0d466ece7be9406b97d13f803375c123c59144081875"
+    },
+    "c445a29f-39fe-47f5-a99a-9bef3408b957": {
+      "objects": 283,
+      "actions": 285,
+      "archive": 288,
+      "seal": "c346482d88cd360705062715a26ab8ef31091158ea5fb22ddba793b7f0ae9402",
+      "native": "80c9898038c544667e7b1c4b89915915ea97a4a0662d10ac9a3d99a5c981e0aa",
+      "linked": "a71fe32be9fb809d2d88c1e820e1e535b4c2969458aa96705c0244e7793130c6"
+    },
+    "44b58770-60fd-451f-9a81-e49c2a84b25b": {
+      "objects": 425,
+      "actions": 427,
+      "archive": 288,
+      "seal": "4efb109cb1d8522ec304e5a9c1fc5a35174d8a6561343b70b3e159780c505c07",
+      "native": "7129fb852d40070bef3fb35418d45d7913ed5b68f7ee7130ecd998d2ad36a1b1",
+      "linked": "33ba2419ef7dca30b63b49919f4e990998beb2310d07cb5018fa37a853bffc20"
+    },
+    "fe06a88c-4c56-405d-8a08-47be8b09028a": {
+      "objects": 425,
+      "actions": 427,
+      "archive": 288,
+      "seal": "6544c9c3a5428a11928eca083c92c872a8cf20f97f48b649ac4d0a84d8b1eac2",
+      "native": "9876629589cab7e3858d96914a9ed106105911deb3db6688a106ce685725f4b2",
+      "linked": "2e0c6f4d4bbe7f4a38d2dcfab002fa29327e993fe62203b3f48a9e054090f5c2"
+    }
+  },
+  "launchIndex": [
+    [
+      "28a7d50b",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/b9897f16-f4e0-41ec-a444-a91423526e7f/initializer-failure",
+      96463,
+      "f1c4c71b2644fcf171b39aab8c2111389f91d2712f153331b7b77ee236e64bec"
+    ],
+    [
+      "28a7d50b",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/b9897f16-f4e0-41ec-a444-a91423526e7f/initializer-control",
+      96460,
+      "3d7d1838c7087b0e134e02749c0838ce25e818483a2ed3fa4cc63276c37c35df"
+    ],
+    [
+      "9f046c42",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/df11fbda-0d77-41e1-8a71-26acb8bc2c26/baseline-owner",
+      97633,
+      "7b0aab4c1678eaefb604286941f699fbd6492dc1a5f9a62ba0bab107622695f8"
+    ],
+    [
+      "7ff58152",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/00e05501-31d7-44bf-91bb-01b61b811244/M07-ordinary-target",
+      98806,
+      "31971fe25dc3ee139283db86b9d4a99c3f4f14208f947065e47be3bfb3d99906"
+    ],
+    [
+      "7ff58152",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/00e05501-31d7-44bf-91bb-01b61b811244/O01-feature-OFF-baseline",
+      98797,
+      "4e875741688cebf7475c213d93d32ddfa35223e65fd017b8ccfcf4ee39ae7ce1"
+    ],
+    [
+      "7ff58152",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/00e05501-31d7-44bf-91bb-01b61b811244/M07-ordinary-baseline",
+      98801,
+      "c0bfb2f46926465026552657cca92216ab29bf697c31008c472657c71a126d6c"
+    ],
+    [
+      "512d6c48",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/df2b7100-3f6c-439f-9844-f7861c8734a3/R03-original-slot-lookup",
+      99964,
+      "190574faee0fb459cc6a264441932fe304f4cba9647dd1f2cea7166a5c925bab"
+    ],
+    [
+      "512d6c48",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/df2b7100-3f6c-439f-9844-f7861c8734a3/R02-original-late-layout",
+      99962,
+      "506fe0c80139addc8d2bd4286bec8b369c458e6983b47d953665ab934ce3e6b8"
+    ],
+    [
+      "512d6c48",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/df2b7100-3f6c-439f-9844-f7861c8734a3/R01-baseline",
+      99960,
+      "5a1e2555d232c7b96a64fef8e073b6d032fcd42df9563042059fec9093e0a12b"
+    ],
+    [
+      "512d6c48",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/df2b7100-3f6c-439f-9844-f7861c8734a3/R05-actual-target-cycle",
+      99970,
+      "18516265c3713dee0c0f647929c350eaa6aca2ab56a3dad03c023ad292e65f36"
+    ],
+    [
+      "512d6c48",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/df2b7100-3f6c-439f-9844-f7861c8734a3/R04-direction-reversal",
+      99967,
+      "5b113c2b5797ed67139a7a5ff8f2cb66206a1d98b91d009a748c32dc0d8b2ba1"
+    ],
+    [
+      "86672e33",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/4c40c4b0-9ae1-4a9c-a102-c87bb73437eb/D01-private-reference",
+      1594,
+      "7a10da865cf9be10004de8baa70d5e50d3f59538c7bd8f4a040eabe048945610"
+    ],
+    [
+      "86672e33",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/4c40c4b0-9ae1-4a9c-a102-c87bb73437eb/D02-moved-slot",
+      1596,
+      "338d5f6058eb395d90d6da7eb1b08d6bc1a99beee503bb7cf7e4d16d3bf604b6"
+    ],
+    [
+      "86672e33",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/4c40c4b0-9ae1-4a9c-a102-c87bb73437eb/D03-old-AOT-guard",
+      1598,
+      "cb741952c61950800313eb00dd3d47c1b392fd4bd3a3d72a5f79ae9ed674c44a"
+    ],
+    [
+      "069052af",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/02569981-96fe-47c9-9d62-f3acd3861680/C01-baseline",
+      2786,
+      "4816d6669e19cab63a9f83a9d3454ec91b38872c7c087b32c8050bc3c1b3dfa5"
+    ],
+    [
+      "069052af",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/02569981-96fe-47c9-9d62-f3acd3861680/C05-direction-reversal",
+      2795,
+      "5cc88593af6001ece715a13e0551e0bd47a8d1c64567ecc22ee0a557dc09cf76"
+    ],
+    [
+      "069052af",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/02569981-96fe-47c9-9d62-f3acd3861680/PC-C03-moved-slot",
+      2808,
+      "209c50c2de383a8de6144faa24dfbc71b7ddd3a6c2af759b202a9012ad197c05"
+    ],
+    [
+      "069052af",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/02569981-96fe-47c9-9d62-f3acd3861680/C03-moved-slot",
+      2790,
+      "565166813628bce02cc0d111bc337e5059462b19e306201310246804a087cca8"
+    ],
+    [
+      "069052af",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/02569981-96fe-47c9-9d62-f3acd3861680/PC-C05-direction-reversal",
+      2813,
+      "41f1ac4c74a41dc3b29478263b83fb2c49fd04cab16031f532aa095cc44d6e0b"
+    ],
+    [
+      "069052af",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/02569981-96fe-47c9-9d62-f3acd3861680/C10-field-removal",
+      2806,
+      "d36153d3d78b26b7d51e6f02f32ac1d116a1f21e49ad0683148f08adcb857ef7"
+    ],
+    [
+      "069052af",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/02569981-96fe-47c9-9d62-f3acd3861680/C08-interface-change",
+      2802,
+      "40bd48f36ca1f89b8d7f0ecea8348f3ddc5c4866004db6d470239d567d810731"
+    ],
+    [
+      "069052af",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/02569981-96fe-47c9-9d62-f3acd3861680/C02-private-reference",
+      2788,
+      "2f15b6364c0cb236f3b6188e7fd54a898ffdb06b520f7574858f4eed0a03145f"
+    ],
+    [
+      "069052af",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/02569981-96fe-47c9-9d62-f3acd3861680/C06-actual-target-cycle",
+      2798,
+      "087ef0b19fdc96187a719ed89cb9bea4cf0bf95435433a3bc9e617e8fb4c3d56"
+    ],
+    [
+      "069052af",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/02569981-96fe-47c9-9d62-f3acd3861680/PC-C04-old-AOT-guard",
+      2810,
+      "549121ccdc600c967121c9bae17a8da59955c669cdbdf650cce222436e268dbf"
+    ],
+    [
+      "069052af",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/02569981-96fe-47c9-9d62-f3acd3861680/PC-C07-private-primitive-append",
+      2815,
+      "e6d73363e37576c8390e8dd2d4ea4bceee981853e14ed91c3eba3f584abc4c91"
+    ],
+    [
+      "069052af",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/02569981-96fe-47c9-9d62-f3acd3861680/C07-private-primitive-append",
+      2800,
+      "4a5c83d36855c5c282998f9ba2242b04a2531a222167e50462328b5e5b45abfa"
+    ],
+    [
+      "069052af",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/02569981-96fe-47c9-9d62-f3acd3861680/C04-old-AOT-guard",
+      2792,
+      "da157f4ff932bde71183449e10915d819485f1e425c837ece95e444afbd7b813"
+    ],
+    [
+      "069052af",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/02569981-96fe-47c9-9d62-f3acd3861680/C09-reference-to-value-kind",
+      2804,
+      "fa04e80d7d9a02f809b9729d836738ce3f04d051c191bc5120f00c684013d3a5"
+    ],
+    [
+      "009ba342",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/e7213db0-7923-47bb-b941-ad4c852858fb/C01-baseline",
+      3970,
+      "6b00dcaaa8cf16f6fb24c6471e7b8ce8a6d7a20a521306aa8996ec95e2ba5a52"
+    ],
+    [
+      "009ba342",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/e7213db0-7923-47bb-b941-ad4c852858fb/C05-direction-reversal",
+      3979,
+      "f71cc40fc00e4bcf7d7272720d19aefd4be72085811988bf747529001afc3f73"
+    ],
+    [
+      "009ba342",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/e7213db0-7923-47bb-b941-ad4c852858fb/PC-C03-moved-slot",
+      3992,
+      "cb4a89a5f7f9c1d80228345fa8fd91452bb902f3f3b6930e434657d6eb7099b0"
+    ],
+    [
+      "009ba342",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/e7213db0-7923-47bb-b941-ad4c852858fb/C03-moved-slot",
+      3974,
+      "2071074c7df67d1ec618ed1828c357e0a09ba7b31a9cddf12c5642d209dfc325"
+    ],
+    [
+      "009ba342",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/e7213db0-7923-47bb-b941-ad4c852858fb/PC-C05-direction-reversal",
+      3997,
+      "5fafc9b6743279fbc14e50c0745f62d04a9f302efa52a3fe7bf1e8323d66ae07"
+    ],
+    [
+      "009ba342",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/e7213db0-7923-47bb-b941-ad4c852858fb/C10-field-removal",
+      3990,
+      "78f4e91a7a659a98a7e9c1adcdac11332d8a98429e1259c324b56e32962c8921"
+    ],
+    [
+      "009ba342",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/e7213db0-7923-47bb-b941-ad4c852858fb/C08-interface-change",
+      3986,
+      "7a6b8aec5a2a6457279533373e856797401aee066745de92d7fc26afc3511a5d"
+    ],
+    [
+      "009ba342",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/e7213db0-7923-47bb-b941-ad4c852858fb/C02-private-reference",
+      3972,
+      "409089f71d04fad072cf68e8d8bee631e77e9e11cb8957d0fcb5022e4fe6c75d"
+    ],
+    [
+      "009ba342",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/e7213db0-7923-47bb-b941-ad4c852858fb/C06-actual-target-cycle",
+      3982,
+      "5efcecdfbfe34bc2f804b2c61d3eab0725b56c5d09f1537661857b1fbe9018a8"
+    ],
+    [
+      "009ba342",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/e7213db0-7923-47bb-b941-ad4c852858fb/PC-C04-old-AOT-guard",
+      3994,
+      "022852a00bd77c16997be56078f734b8f075c0e1ec199e7b58bfb099abcbfd5d"
+    ],
+    [
+      "009ba342",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/e7213db0-7923-47bb-b941-ad4c852858fb/PC-C07-private-primitive-append",
+      3999,
+      "4c20f8688b48a728ef1f66a8dc81acc3942368065980ed60017ffa8569f8b379"
+    ],
+    [
+      "009ba342",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/e7213db0-7923-47bb-b941-ad4c852858fb/C07-private-primitive-append",
+      3984,
+      "1eb8fa780459fc7c6315673d16dfb88d09b2e3dd19e236080664b3da26667a77"
+    ],
+    [
+      "009ba342",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/e7213db0-7923-47bb-b941-ad4c852858fb/C04-old-AOT-guard",
+      3976,
+      "2228712ba1bc73ea8e91af8eee0e4e846c2d5f29799944a0d6fc1e087bb372ef"
+    ],
+    [
+      "009ba342",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/e7213db0-7923-47bb-b941-ad4c852858fb/C09-reference-to-value-kind",
+      3988,
+      "5a15d21c36ea4b3c834550c21e92da4e800c223eeb65272d6ebcd144468addc6"
+    ],
+    [
+      "06b2d3eb",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/01d7d496-5576-4b8b-a7fb-1d093ca0bb7e/O01-feature-OFF-baseline",
+      5160,
+      "3bacc8322161007a4ae304813374ede8651946b8d014c3a391c34420c65e67d8"
+    ],
+    [
+      "diagnostic",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/89eba11f-bf01-4e0e-bdc8-78fd16278572/captured-generic",
+      8817,
+      "51fb69faeb1a3912db9e8d19b9b100293cc1858bba84a9bcad4fc95923226253"
+    ],
+    [
+      "diagnostic",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/89eba11f-bf01-4e0e-bdc8-78fd16278572/initializer-failure",
+      8816,
+      "95702fd4d51df587df9b497d208b226195f826c6a0356f9139f5530cb237fe8c"
+    ],
+    [
+      "diagnostic",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/89eba11f-bf01-4e0e-bdc8-78fd16278572/initializer-control",
+      8815,
+      "14950a30353e060fdd66ceef65fd868c22fbf82a0656c624e4ef0c6a0afcef2e"
+    ],
+    [
+      "terminal",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/5fb6a7a8-f31c-4bd8-9105-aab774002f69/baseline-owner",
+      8820,
+      "dd8e845eab3008bc6a07fc838547f6ba4a08ddbd5daa835b36c53b8c90facbd2"
+    ],
+    [
+      "terminal",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/5fb6a7a8-f31c-4bd8-9105-aab774002f69/type-resolution",
+      8821,
+      "ba2d43580a2ed42887c2f09ce672fb43f6e2384ee4678f17430514160795ee3b"
+    ],
+    [
+      "terminal",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/5fb6a7a8-f31c-4bd8-9105-aab774002f69/engine-unhandled",
+      8822,
+      "bdf6f9718acde49723bbe721f8854598fc6d94c5fa670a0f8d764589ebded3ac"
+    ],
+    [
+      "boundary",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/f07e25a7-e800-4213-938f-dc69e77969f7/2/B00-positive",
+      8834,
+      "9198f9a1cc2c8c464ed2acf921878cb5d3575f503523f8f05bd20d8fb87b1b20"
+    ],
+    [
+      "boundary",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/f07e25a7-e800-4213-938f-dc69e77969f7/3/B05-interrupt",
+      8837,
+      "c1ee7f2dc8f5232dcd881bb58aaac165b4242cf2d6eb5e7b7a54a40e79797fd3"
+    ],
+    [
+      "boundary",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/f07e25a7-e800-4213-938f-dc69e77969f7/4/B00-positive",
+      8840,
+      "461bbc0c4e6cb88d15c7dca61b7435f8aca6906b8ce6a850e08bce51301112bf"
+    ],
+    [
+      "boundary",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/f07e25a7-e800-4213-938f-dc69e77969f7/1/B04-interrupt",
+      8831,
+      "c6891ad4240c57c6a1a0c47a5a2740fec87eb8ded87ab6e3e1a520fa056e8163"
+    ],
+    [
+      "boundary",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/f07e25a7-e800-4213-938f-dc69e77969f7/0/B00-positive",
+      8828,
+      "cb2ddc22b0fc17a3ee26e3285187480f9c01fd3be9a8ce77d84ef253172c9862"
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/measurements/R00-ON-NoPatch/0",
+      10063,
+      "f6b786b38d431dfe4278a707bf210d9e5d6118233043446bc0a438b2b40ba028",
+      0
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/measurements/R00-ON-NoPatch/1",
+      10066,
+      "0f1ee85584718e1e72a5c6358b33445255cd322ed6bba63e851fec891bee7319",
+      0
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/measurements/R00-ON-NoPatch/2",
+      10070,
+      "9bb2332b927566e5a8d78dc30c99a2d652913752dcb30bcec5c9a68d459d5882",
+      0
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/measurements/R00-ON-P03/0",
+      10091,
+      "937a7a1d63aee3700acd372478438f98e1406e4f2566c73a44b250300159ad12",
+      0
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/measurements/R00-ON-P03/1",
+      10095,
+      "d756e0d6290a220475faacaaa1c62d4e7c7c613f03e99854d1d202493626e852",
+      0
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/measurements/R00-ON-P03/2",
+      10098,
+      "d17ee7b3c52fbd997527247ba24f11c5eb7b6342784256e02b6213ee5c5665a3",
+      0
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/measurements/R00-ON-P01/0",
+      10074,
+      "1bf572674f8a9e53fc0b461f4f6ea64473e530ef5c1b2e6c54a82c089fdb577a",
+      0
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/measurements/R00-ON-P01/1",
+      10085,
+      "faebf981cec06111af130d45819a1e57eacab2627bc8b877eab09d709e7b6a22",
+      0
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/measurements/R00-ON-P01/2",
+      10088,
+      "d65fda1a032fd587857e666a572273d74b09b4208da976947f22f709d00e03d8",
+      0
+    ],
+    [
+      "off",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/measurements/R00-OFF-NoPatch/0",
+      10106,
+      "80dee4429b9e9d639a85e0118e55b189a0f7df1e586488480e895262028375db",
+      0
+    ],
+    [
+      "off",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/measurements/R00-OFF-NoPatch/1",
+      10109,
+      "c52044b81026ea2640d9e0c8d93168f82803a85b476998bc0586be86c0811788",
+      0
+    ],
+    [
+      "off",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/measurements/R00-OFF-NoPatch/2",
+      10112,
+      "b2259fa4e29ec510146288c193399ae5e0136c0f9ca3021cfdcfdc7c3957f14e",
+      0
+    ],
+    [
+      "off",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/resource-players/T07-14-FeatureOff",
+      9512,
+      "b4ab3b93b4ca4f513d4fd248f6d8826a2d8bcc9737d922c564e884cfab4ebde8",
+      0
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/resource-players/T07-12-P04-NonSerialized",
+      9439,
+      "213d491318388bfa8276384889da84d370889a418fcb7f2e011e5be60e372a03",
+      0
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/resource-players/T07-08-SerializeReference-P03",
+      9306,
+      "78f1f5bf5d19e9e70067317aa1fd603ffeb68c513c2934c09ebcfa329cfe1dd2",
+      0
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/resource-players/T07-11-DelayedCatalog-P03",
+      9406,
+      "85d84dd1b1a062dc2d2cf7fb50311b096e81cada66d17ecec609e080e15e45f3",
+      0
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/resource-players/T07-04-UnityApis-P01",
+      9169,
+      "b775399ff4f5ab9f161bd409ee4aeac6731f2c9961aeb82e2f85532bbf02c51f",
+      0
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/resource-players/T07-01-Prefab-P01",
+      9061,
+      "9b93ca5b8cea4fc6f0763e31c61a6f1f0c4ed95af559079938b49639b6ec535e",
+      0
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/resource-players/T07-03-FullClosure-P03",
+      9128,
+      "21252889cec61c5576f99c972d14e774d354eed840cb3d23b0fa5ef5e44f7de1",
+      0
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/resource-players/T07-06-SceneSingle-P01",
+      9238,
+      "90c6f32646b609b2506e2875f87e5b85dece9c2f7ba9fc7f570637121a3bd248",
+      0
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/resource-players/T07-02-Nested-P02",
+      9094,
+      "3db22c397276638f38661d6f4f2a5b893e722fb0b8de633303665c20e045a2e1",
+      0
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/resource-players/T07-10-Cache-P03",
+      9373,
+      "a79eadc681b28c7fefc78a682bbf84ada9b31727858d8d8b5bda5c0dcdd6b123",
+      0
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/resource-players/T07-13-P05-Rebuilt",
+      9473,
+      "bacdc13906ea6beef2dbdc3ec1e53136a18ab70af7adcc1871d2f2c6dba0a931",
+      0
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/resource-players/T07-07-SceneAdditive-P03",
+      9272,
+      "21d489018dee565e2ad3d7b1eb605181d8a51b7cdcece860e4fa24a8532d5699",
+      0
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/resource-players/T07-09-Messages-P01",
+      9339,
+      "b9bc9f00887a68355191d5fc377ced69bcdd5fa2ccea72ed25f70f61a133ea22",
+      0
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/resource-players/T07-05-Scriptable-P03",
+      9205,
+      "1fc07f0efb97a2e7c3231161c8d025e742a55e08d9d6c95249828d5cd6acb71d",
+      0
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/early/Control-P01",
+      9940,
+      "8ee78162e385716ad09f1207577e6ed805cf0a9bdbfed0ea36db0ce7d953d8ec",
+      0
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/early/OrdinaryAfterReserve",
+      10007,
+      "9b34ea4ffe624f8ecb0edac18c237ebf44048a96570efe94580304a776c807a9",
+      0
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/early/NativeScript",
+      10061,
+      "f706bd202ad4d9360ed39eab83ff9e3d67216b95fba9b431337089b5f1d3ce43",
+      1
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/early/Mismatch",
+      10053,
+      "e4279f64919a833f2b8e076a1f07bba3b362a88939ef6fe3c2624d3bc5876451",
+      1
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/early/Control-P03",
+      9907,
+      "8af3264af82df1c25cad7a69c5699addcbe3e30deeccc45099b1df89e1fc7ebd",
+      0
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/early/Type",
+      10055,
+      "f720c27ad9ff10fba14a7f99bcd46361ecabc1c97e4f72732e0c854ad54398a0",
+      1
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/early/OrdinaryFirst",
+      9974,
+      "16d16a7dbebade4e8ce9fa5cb95af939e1830eb65e32927f8476eef70979ec72",
+      0
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/early/Object",
+      10057,
+      "47ad5ecb710a4727b86a46eab57b0183321550b5ce1a04ec1dbb9636724dbacd",
+      1
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/early/Oversize",
+      10049,
+      "5fa2e7a6fbb3a649d6da353f1f2a48bb5d8e0f2d2cd232fafe757cd78990627f",
+      1
+    ],
+    [
+      "on",
+      "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/afdb72a4-939f-471a-abfb-fb202ab9cd63/suite-25ae7e6a-6e7a-4731-9a6f-a19796da548c/early/Cctor",
+      10059,
+      "989f39a59817486fd0eda8c7db70ca7428d665902321249c2ce789c72458be66",
+      1
+    ]
+  ],
+  "extraP05": [
+    [
+      "positive",
+      14977,
+      0,
+      ""
+    ],
+    [
+      "stale",
+      14982,
+      1,
+      "System.IO.InvalidDataException: Prerequisite length changed:"
+    ],
+    [
+      "mixed",
+      14986,
+      1,
+      "System.IO.InvalidDataException: Prerequisite length changed:"
+    ],
+    [
+      "missing",
+      14990,
+      1,
+      "System.IO.FileNotFoundException: Could not find file \"/Users"
+    ]
+  ],
+  "excludedRelocation": 14912,
+  "offlineTests": [
+    "test_admission_inventory",
+    "test_layout_controls",
+    "test_layout_player",
+    "test_method_contracts",
+    "test_cumulative_player",
+    "test_caller_return",
+    "test_generic_native_return",
+    "test_terminal_return",
+    "test_publication_boundary",
+    "test_reconcile_graph",
+    "test_dispatch_generic",
+    "test_role_replay"
+  ],
+  "clock": [
+    [
+      "44b58770-60fd-451f-9a81-e49c2a84b25b",
+      "424.intent",
+      -2049999000
+    ]
+  ]
+}

@@ -1,6 +1,6 @@
-# M07R / R03 · RC5 evidence review · 2026-12-16
+# M07R / R03 · H2 remediation · 2026-12-16
 
-**[Current R03 disposition](stages/R03-exit-matrix.md)** · Ready for Human Review Gate · 2026-12-16. PI recommends bounded R03 for human H2 review. IR 2a350919 passed the integrated scope. LV 0eefe0da reconciled the additional controls. Formal acceptance and H2 remain pending. M08A and X02 stay closed.
+**H2 round 1 · Failed · 2026-12-16**. The [owner decision](../History/M07R/H2/2026-12-16-round-1/H2-Decision.json) supersedes the earlier readiness recommendation and the pending verdict in the [review report](../History/M07R/H2/2026-12-16-round-1/H2-GateReview.md). PI owns H2-01 calling convention, H2-02 boxing source, H2-03 generic ClassSize and H2-04 current dispatch evidence. Retest affected paths and obtain independent review before returning to H2. R03 is unaccepted. M08A and X02 stay closed.
 
 ## Prior checkpoints
 

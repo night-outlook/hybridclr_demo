@@ -1,0 +1,50 @@
+{
+  "gate": "H2",
+  "reviewRound": 1,
+  "verdict": "Failed",
+  "decisionAuthority": "Project owner",
+  "decisionDate": "2026-12-16 America/Los_Angeles",
+  "recordedAt": "2026-12-17T01:47:19.059279+00:00",
+  "ownerStatement": "同意你的审查结论，H2 正式裁决为 Failed。请记录裁决并将完整审查报告和四项 findings 交接给 PI，待修复、验证和独立复核完成后再进行 H2 复审。",
+  "reviewerThread": "01a27f0d-99b2-7972-9254-b28aaa8b9e99",
+  "recipient": "01a27ca1-c076-7701-8f18-1b1f64c324f1",
+  "reviewedHeads": {
+    "hybridclr_demo": "ce406821dacbe26bc6ed48675141fd88f1fe0402",
+    "hybridclr": "44dac41db5a110623f9cac7754eb2d3969628023",
+    "hybridclr_unity": "948c0e3b4f8891481301770115e8ba4945eea6de",
+    "il2cpp_plus": "ba2dd0d2ed0e4ebb24a6f1935ca0ec14579c5fbe"
+  },
+  "H2Passed": false,
+  "R03Accepted": false,
+  "ReadyForHumanReviewGate": false,
+  "mayEnterM08A": false,
+  "report": "H2-GateReview.md",
+  "reportSHA256": "bea531a276e559add92a38d189ed2d663aca41390d59f3978f2f054530a0c3c7",
+  "findings": [
+    {
+      "id": "H2-01",
+      "severity": "High",
+      "status": "Open",
+      "title": "逻辑方法键丢失调用约定"
+    },
+    {
+      "id": "H2-02",
+      "severity": "High",
+      "status": "Open",
+      "title": "值类型装箱缺少原始物理来源检查"
+    },
+    {
+      "id": "H2-03",
+      "severity": "High",
+      "status": "Open",
+      "title": "开放泛型的 ClassSize 变化可能跳过发布前证明"
+    },
+    {
+      "id": "H2-04",
+      "severity": "Medium",
+      "status": "Open",
+      "title": "旧 J 组不能独立证明当前分派路径"
+    }
+  ],
+  "next": "PI remediation, affected validation and independent review before same-gate H2 re-review. No automatic promotion. The pending decision in the original report is superseded by this record."
+}

@@ -1,8 +1,8 @@
 # R03 supported claims and evidence delta · 2026-12-16
 
-Ready for Human Review Gate · 2026-12-16. PI recommends bounded R03 for human H2 review. IR 2a350919 passed the integrated scope. LV 0eefe0da reconciled the additional controls. Formal acceptance and H2 remain pending. M08A and X02 stay closed.
+**H2 round 1 · Failed · 2026-12-16**. The [owner decision](../../History/M07R/H2/2026-12-16-round-1/H2-Decision.json) supersedes the earlier readiness recommendation and the pending verdict in the [review report](../../History/M07R/H2/2026-12-16-round-1/H2-GateReview.md). PI owns H2-01 calling convention, H2-02 boxing source, H2-03 generic ClassSize and H2-04 current dispatch evidence. Retest affected paths and obtain independent review before returning to H2. R03 is unaccepted. M08A and X02 stay closed.
 
-
+## Historical H2 submission before round 1
 ## H2 review handoff
 
 The [human gate](../HUMAN_REVIEW_GATES.md) requires explicit initiation and a recorded decision by the owner. No H2 result, release approval or permission to begin M08A is implied. The PI readiness decision uses conservative V1 (D1=A) and observational performance (D2=A). Compared with H1, structural expansion moves to X02, logical method identity is separated from slots and tokens, and installation-relative closure is separated from target load order. No CPU or RSS risk acceptance follows.
