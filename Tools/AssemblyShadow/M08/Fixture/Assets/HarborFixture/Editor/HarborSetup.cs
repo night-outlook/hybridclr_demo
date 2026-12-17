@@ -14,7 +14,7 @@ namespace Harbor.Fixture.Editor
     {
         private const string Root = "Assets/HarborFixture";
         private const string Scene = Root + "/HarborStart.unity";
-        private const string Note = Root + "/BundleInputs/harbor-note.txt";
+        private const string Note = Root + "/BundleInputs/harbor-note.prefab";
         private const string MapPath = "ProjectSettings/HarborResources.json";
         private const string PinsPath = "ProjectSettings/AssemblyShadowSourcePins.json";
         private const string SettingsPath = "ProjectSettings/AssemblyShadowSettings.asset";
@@ -43,7 +43,10 @@ namespace Harbor.Fixture.Editor
                 (normal.hotUpdateAssemblyDefinitions?.Length ?? 0) == 0 &&
                 (normal.preserveHotUpdateAssemblies?.Length ?? 0) == 0,
                 "Use an isolated package configuration without an ordinary hot-update list.");
-            Require(AssetDatabase.LoadAssetAtPath<TextAsset>(Note) != null, "Fixture note has not imported as a TextAsset.");
+            Require(!Exists(Note) && !Exists(Note + ".meta"), "Resource prefab exists.");
+            var note = new GameObject("HarborNote");
+            try { Require(PrefabUtility.SaveAsPrefabAsset(note, Note) != null, "Could not create fixture prefab."); }
+            finally { UnityEngine.Object.DestroyImmediate(note); }
 
             var map = new ShadowResourceBuildMap {
                 bundleDirectory = "Bundles",
