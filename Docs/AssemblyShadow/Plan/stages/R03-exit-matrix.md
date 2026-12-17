@@ -1,9 +1,8 @@
 # R03 supported claims and evidence delta · 2026-12-16
 
-H2 round 1 Failed · 2026-12-16. PI submitted [H2-01–04 remediation](H2-remediation.md) and 89 measured launches for independent review. R03 unaccepted. H2, M08A and X02 remain closed.
+H2 round 1 Failed · 2026-12-16. [H2-01–04 fixes and independent receipts](H2-remediation.md) are ready for owner-initiated re-review of H2. R03 and H2 remain unapproved. M08A and X02 stay closed.
 
 ## Historical H2 submission before round 1
-## H2 review handoff
 
 The [human gate](../HUMAN_REVIEW_GATES.md) requires explicit initiation and a recorded decision by the owner. No H2 result, release approval or permission to begin M08A is implied. The PI readiness decision uses conservative V1 (D1=A) and observational performance (D2=A). Compared with H1, structural expansion moves to X02, logical method identity is separated from slots and tokens, and installation-relative closure is separated from target load order. No CPU or RSS risk acceptance follows.
 

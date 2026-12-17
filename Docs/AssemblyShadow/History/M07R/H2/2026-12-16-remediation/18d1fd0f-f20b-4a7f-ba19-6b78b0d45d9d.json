@@ -1,0 +1,58 @@
+{
+  "taskId": "18d1fd0f-f20b-4a7f-ba19-6b78b0d45d9d",
+  "role": "LOCAL_VALIDATION",
+  "sessionIdentifier": "d4efdc2f-8dd4-4b66-bb4b-41fd3f46758e",
+  "status": "COMPLETED",
+  "completedAt": "2026-12-17T02:17:57.151200+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "6fdd753b00819468882320fef21b5569a0403af4",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "ca86e737fa1d95b141b3e148d09bf5405c5d7308",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "storageV2Acknowledged": true,
+  "observationsReconciled": true,
+  "measuredLaunches": 89,
+  "packages": 7,
+  "compilePchRecords": 1995,
+  "excludedAttempts": 3,
+  "recordSHA256": {
+    "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/cases.zip": "bdcfe13eb0cfdf9243f3a071413362d8ed00bff3b1d82540daada5e2109a5d19",
+    "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/cohort.json": "f678325d99bba9d98c066be9a928d4e9d0e3c76abad7cada85fb882da8a1daa6",
+    "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/excluded.json": "377b330205b7ad74165e8fdb2ce599e8f8df9faae8653b91b065dc257e9b18d1",
+    "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/generation-plan.json": "dcd62bd37c2f37dced62ed47c3e92b2a874a10491d910c50364886526af756af",
+    "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/fixture-hashes.json": "47f953cd2765b6f761dd6dd8f3bda8c46aa4b3cdb5b50af9a927b00f379f2408",
+    "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/run.log": "30228357030b8be216426fd60b0cb1e8aa44b4801d0e3564fcc0662a502b2ffb",
+    "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/reg0.log": "0eef6c535918896c2e180079d15cd5c95c577bd62462e3cdb9a11f2032068ee3",
+    "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/reg1.log": "4104c1253b5d0c6c5d46dccbacb0825aa919488067bd8745319d5cf257d50d7a"
+  },
+  "H2Passed": false,
+  "R03Accepted": false,
+  "executionAuthorized": false,
+  "verdict": "The new cohort reconciles for the tested functional paths. Recommend independent remediation disposition before the same H2 gate is reconsidered. Round-1 Failed is unchanged.",
+  "findings": {
+    "H2-01": "Remediation supported for verified admission and the tested live direction. Admission examines both images independent of warmup; retained DLL host results reject both VARARG directions and static/HasThis mismatch. MethodDef classification precedes key return; old-handle PID 44592 produced no mapping, first 13 CallingConvention, state 9 RestartRequired. An AOT descriptor cannot recover original signature bytes; reverse direction remains admission-only. Do not admit unverified baselines.",
+    "H2-02": "Original-class guard is before remap, Nullable read, and copy. Six cold/warm Payload, Nullable and Cell rows throw first 15 at Object::Box.value, no box, state 9 RestartRequired. Warm hits 0/2/2, 0/3/3, 0/3/3 show prewarming, not successful boxing. PID 44574 confirms active and ordinary boxing plus legal new allocation. OFF verifies feature-disabled metadata and AOT canary, not a dedicated direct OFF physical-box case; the added guard is compiled out. No arbitrary untyped-byte ownership claim.",
+    "H2-03": "Conservative V1 refusal supported. Host default accepted, explicit growth/removal/unchanged-nonzero refused. PID 44593 Validate 16 OpenGenericExplicitSize, generation 0, state 8, unpublished, RestartRequired (not J05 AbortRequired). Unchanged Cell<Int32>/Cell<Int64> allocate first and repeated on PID 44574. Native test is the growth direction; explicit nonzero open generic size remains unsupported.",
+    "H2-04": "Current dispatch evidence replaces historical J for the six named paths. J00 resolves saved receiver and adds/gets slots 11/4 at 42; J01 repeats generic method and empty-array identities. J02 first 15 and recovery unchanged after denial, one active effect only. J03/J04 identify active DivideByZero frame 0 of 2 from direct/old pointer. J05 commit 15, no publication/generation, state 4 AbortRequired and zero baseline effects."
+  },
+  "checks": [
+    "Verified ZIP digest and unique names, then joined all 89 PID/group/nonce/request/raw/exit and three mapped paths to measured inventory. Rehashed every exit-listed member. The 34 Release/Debug/OFF/probe-off controls match earlier case outcomes and fixture digests; no probe-off certificate. Forty distinct method hash/MVID rows match retained expected results, including eight nested unsupported Keep definitions; active-definition rows are not invocations.",
+    "Joined seven graph, dependency/scan/PCH, product and ordered link ledgers, 288 recorded archive selections each, and linked-to-signing inventories. Rehashed four changed native Git blobs against action ledgers. Round-1 source diff: two loader files, two package admission files, two VM files; demo delta is tools/diagnostics/tests/docs. Values generation is separately pinned at 711fc603f with exit 0, one warning; other roles retain generation. No app/object/fixture-byte rehash or signature rerun.",
+    "Retained logs: 34 matching host test IDs per mode, 35 prior plus eight admission cases. Excluded log hashes match: PID 39137 exit 145 at commit checkpoint, PIDs 41197/41201 exit 87 in prewarm readiness before boxing; none counts among the 89. Excluded packet contains log/exit summaries only."
+  ],
+  "remaining": [
+    "No new contradictory result inside the tested scope. Keep verified admission mandatory for AOT convention provenance. If direct OFF physical boxing is required as a runtime acceptance row, it is not supplied by the OFF canary. Older Editor/resource and terminal/recovery cohorts keep their tested pins; RestartRequired is not a new completed restart. No full current Editor/legacy suite, deployment or gate credit."
+  ],
+  "sources": [
+    "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/{cohort.json,cases.zip,excluded.json,fixture-hashes.json,generation-plan.json,run.log,reg0.log,reg1.log}",
+    "Docs/AssemblyShadow/Plan/stages/H2-remediation.md:7\u201324",
+    "H2-GateReview.md:44\u201372 and H2-Decision.json",
+    "Tools/AssemblyShadow/Maintenance/TerminalEvidence/H2Values.inc:34\u2013123 and h2_values.py:28\u201355",
+    "Tools/AssemblyShadow/R03/AdmissionTests/H2Admission.cs:21\u201363",
+    "libil2cpp/vm/AssemblyShadowTypeResolver.cpp:31\u201352,632\u2013644,873\u2013916; Object.cpp:99\u2013116"
+  ],
+  "notRun": [
+    "No repro, project execution, pool access, extraction, signing check, cleanup or gate changes."
+  ]
+}

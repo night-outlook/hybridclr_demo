@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**[Current R03 disposition](stages/R03-exit-matrix.md)** · H2 round 1 Failed · 2026-12-16. PI submitted [H2-01–04 remediation](stages/H2-remediation.md) and 89 measured launches for independent review. R03 unaccepted. H2, M08A and X02 remain closed.
+**[Current R03 disposition](stages/R03-exit-matrix.md)** · H2 round 1 Failed · 2026-12-16. [H2-01–04 fixes and independent receipts](stages/H2-remediation.md) are ready for owner-initiated re-review of H2. R03 and H2 remain unapproved. M08A and X02 stay closed.
 
 ## Prior checkpoints
 

@@ -1,0 +1,44 @@
+{
+  "taskId": "f5ca38da-25b0-4d6e-aff7-9e8668989dbe",
+  "role": "LOCAL_VALIDATION",
+  "sessionIdentifier": "d4efdc2f-8dd4-4b66-bb4b-41fd3f46758e",
+  "status": "COMPLETED",
+  "completedAt": "2026-12-17T02:25:38.803433+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "f703f269c2392ad465079b0e72105dcd0d725732",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "ca86e737fa1d95b141b3e148d09bf5405c5d7308",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "storageV2Acknowledged": true,
+  "observationsReconciled": true,
+  "additionalOFFBoxingRuns": 3,
+  "reusedPriorLaunches": 89,
+  "recordSHA256": {
+    "maintenance/pi-59-4251a959-3387-4015-9905-26649f33466e/public/cases.zip": "9e1c1ebc3379735b7bb0945eb702c5bf8eaec618e052507bc1a84d13880c16e5",
+    "maintenance/pi-59-4251a959-3387-4015-9905-26649f33466e/public/generated.zip": "56cf8cc890720f2aa4769be702f11ac1a96a6313c5bf1c5fa643ba3d661c2262",
+    "maintenance/pi-59-4251a959-3387-4015-9905-26649f33466e/public/cohort.json": "c14c26290c6b430b14ec5dfbd6fcebc43d23f8f4cd9203a746afe48567f2f62a",
+    "maintenance/pi-59-4251a959-3387-4015-9905-26649f33466e/public/binding.json": "a9e928ea8e881d573895e934bd4ba0b605710ee604cd7a6c23f5998ca4643d41",
+    "maintenance/pi-59-4251a959-3387-4015-9905-26649f33466e/public/bridge.json": "d05de4078d0c58d56cea896bfaec913c7dd94ba6f34da925e9065a639241d6a2",
+    "maintenance/pi-59-4251a959-3387-4015-9905-26649f33466e/public/extra.json": "44eb9f2a2a4586b6515c235f9783cc599775e63a2cbc3e2abac80bceff73bf11",
+    "maintenance/pi-59-4251a959-3387-4015-9905-26649f33466e/public/generated-method.txt": "2c04f6bb252005bda1706bb22bb7498866dcda4c25f3470d9c2655db2ac36dd0"
+  },
+  "H2Passed": false,
+  "R03Accepted": false,
+  "executionAuthorized": false,
+  "verdict": "Closes the direct OFF boxing evidence gap in LV 18d1fd0f for the named physical types via generated codegen Box. Supports IR dce46625\u2019s bounded same-gate re-review recommendation; owner H2 round 1 remains Failed.",
+  "findings": [
+    "PIDs 51785/51789/51815: distinct nonce/process joins, exit 0, settled groups, rehashed exit files and three mapped image paths tied to 515c2101. Each nonce-bound log records Payload=41, populated Nullable=42, empty Nullable=null, Cell<int>=43 and Int32=44. Disabled state, unavailable probe, Layout reflection/delegate 41 and AOT canary 1\u21922 also reconcile.",
+    "Fresh generation 146c6172: four pins, OFF flags and exit 0 (one recorded warning). Rehashed R03Player.cs, the pinned injected check, generated method excerpt and full Assembly-CSharp.cpp; found five generated Box sites. Rehashed before/after MethodBridge.cpp and joined the new hash through compile 193; bound Assembly-CSharp.cpp through compile 313. Both products are selected in the 283-object link; two PCHs, dependency and signing records join. No signature rerun or absent binary-byte verification.",
+    "The three runs are additional, not a rerun of the 89. They show healthy OFF boxing for these types, not OFF execution of the six stale-address ON cases or arbitrary byte provenance. No new material blocker found in the assigned scope."
+  ],
+  "sources": [
+    "maintenance/pi-59-4251a959-3387-4015-9905-26649f33466e/public/{cases.zip,generated.zip,cohort.json,binding.json,bridge.json,extra.json}",
+    "Tools/AssemblyShadow/Maintenance/TerminalEvidence/H2OffBox.cs.inc:1\u201317",
+    "Tools/AssemblyShadow/Maintenance/TerminalEvidence/h2_generate.py:54\u201384",
+    "RESULTS/18d1fd0f* and dce46625*"
+  ],
+  "notRun": [
+    "No execution, extraction, pool access, signatures, approvals or gates."
+  ]
+}

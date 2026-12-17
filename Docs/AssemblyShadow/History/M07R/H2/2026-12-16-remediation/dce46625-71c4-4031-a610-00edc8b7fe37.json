@@ -1,0 +1,124 @@
+{
+  "taskId": "dce46625-71c4-4031-a610-00edc8b7fe37",
+  "role": "INDEPENDENT_REVIEW",
+  "status": "COMPLETED",
+  "sessionIdentifier": "6f6bce74-0029-419f-ae32-25f8be5b27ea",
+  "completedAt": "2026-12-17T02:17:22.153980+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "6fdd753b00819468882320fef21b5569a0403af4",
+    "hybridclr": "722a7736edf39094d76759aab1b0c1c6039c3870",
+    "hybridclr_unity": "ca86e737fa1d95b141b3e148d09bf5405c5d7308",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "observationsReconciled": true,
+  "storageV2Acknowledged": true,
+  "publicRecordsSHA256": {
+    "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/cohort.json": "f678325d99bba9d98c066be9a928d4e9d0e3c76abad7cada85fb882da8a1daa6",
+    "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/run.log": "30228357030b8be216426fd60b0cb1e8aa44b4801d0e3564fcc0662a502b2ffb",
+    "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/reg0.log": "0eef6c535918896c2e180079d15cd5c95c577bd62462e3cdb9a11f2032068ee3",
+    "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/reg1.log": "4104c1253b5d0c6c5d46dccbacb0825aa919488067bd8745319d5cf257d50d7a",
+    "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/excluded.json": "377b330205b7ad74165e8fdb2ce599e8f8df9faae8653b91b065dc257e9b18d1",
+    "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/fixture-hashes.json": "47f953cd2765b6f761dd6dd8f3bda8c46aa4b3cdb5b50af9a927b00f379f2408",
+    "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/generation-plan.json": "dcd62bd37c2f37dced62ed47c3e92b2a874a10491d910c50364886526af756af",
+    "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/cases.zip": "bdcfe13eb0cfdf9243f3a071413362d8ed00bff3b1d82540daada5e2109a5d19"
+  },
+  "reviewOrder": [
+    "design",
+    "plan",
+    "implementation",
+    "evidence"
+  ],
+  "verdict": "Recommend a human re-review of the same H2 gate for the bounded, verified-input candidate. The four submitted findings reconcile at the dispositions below. H2 round 1 Failed remains authoritative; this receipt does not approve H2, accept R03, or change any gate.",
+  "recommendReadyForSameGateReview": true,
+  "findings": [
+    {
+      "id": "H2-01",
+      "disposition": "FIXED_FOR_VERIFIED_REPLACE_INPUTS",
+      "assessment": "Production manifest build runs NativeLayoutAdmissionSnapshot over captured linked-baseline and target DLLs whether or not warmup is present; its Index rejects any MethodDef outside managed-default with consistent static/HasThis and generic declaration. Native decoding classifies the original interpreter header; FindMethodDefinition/LogicalMethodKey rejects UnsupportedConvention before caching a mapping or invoking any body. Recorded host rows cover default\u2194VARARG both directions and static/HasThis mismatch; Player 44592 reaches actual old-handle resolution and returns no mapping, freezes 13/CallingConvention and ends at 9. Plain positive, moved-slot Release/Debug, ordinary OFF and 40 distinct method fixtures reconcile. Of 20 nested rows, eight Keep shapes refuse, 12 retain their exact keys and all 20 decorated Seed shapes refuse. Reverse VARARG is an admission witness, not an AOT-side runtime inference. The AOT descriptor still loses its original header; do not claim equivalent protection for a raw Stage path that bypasses verified manifest admission.",
+      "sources": [
+        "hybridclr_unity:Editor/AssemblyShadow/Build/ShadowPatchManifestBuilder.cs:78\u201386",
+        "hybridclr_unity:Editor/AssemblyShadow/Build/NativeLayoutAdmissionSnapshot.cs:48\u201371,95\u2013109",
+        "hybridclr_unity:Editor/AssemblyShadow/Metadata/NativeLayoutAdmissionValidator.cs:96\u2013107",
+        "hybridclr_unity:Editor/AssemblyShadow/Metadata/LogicalMethodIdentity.cs:11\u201319",
+        "hybridclr:hybridclr/metadata/BlobReader.h:23\u201331",
+        "hybridclr:hybridclr/metadata/InterpreterImage.cpp:1812\u20131819",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadowTypeResolver.cpp:31\u201351,217\u2013240,861\u2013905",
+        "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/run.log",
+        "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/cases.zip!aa8b6134-25b2-4b8d-ae0f-7f0d45984416/H2-vararg/",
+        "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/cases.zip!d9433f82-1fb7-4881-b6a4-78a7b6558f11/"
+      ]
+    },
+    {
+      "id": "H2-02",
+      "disposition": "FIXED_AT_ORIGINAL_PHYSICAL_BOX_ENTRY",
+      "assessment": "il2cpp_value_box and codegen Box forward the supplied RuntimeClass to Object::Box. On the value path the original-class RequireActiveClass/RecordUse now runs before allocation remap, Nullable read, allocation and copy. The visitor checks the physical definition and recursively checks generic arguments; late baseline use freezes 15. All three cold and all three genuinely prewarmed Payload/Nullable/Cell cases report the Object::Box.value reason, state 9 and no returned object. Warm pre/prepared/after hit counts are 0/2/2, 0/3/3, 0/3/3. Active and ordinary boxes, new allocation and OFF ordinary behavior are positive controls. The probe passes the retained physical class; it cannot reconstruct provenance of untyped bytes or of a class already replaced by an upstream caller. OFF removes the changed code at compile time; there was no dedicated OFF replay of each synthetic boxing fixture.",
+      "sources": [
+        "il2cpp_plus:libil2cpp/il2cpp-api.cpp:1113\u20131115",
+        "il2cpp_plus:libil2cpp/codegen/il2cpp-codegen-il2cpp.cpp:270\u2013272",
+        "il2cpp_plus:libil2cpp/vm/Object.cpp:99\u2013154",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadow.cpp:2295\u20132338,2648\u20132656",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadowTypeResolver.cpp:357\u2013387,999\u20131003",
+        "Tools/AssemblyShadow/Maintenance/TerminalEvidence/H2Values.inc:34\u2013124",
+        "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/cases.zip!aa8b6134-25b2-4b8d-ae0f-7f0d45984416/"
+      ]
+    },
+    {
+      "id": "H2-03",
+      "disposition": "FIXED_CONSERVATIVE_V1",
+      "assessment": "Editor rejects an existing paired open generic with nonzero ClassSize on either side, not just growth. On actual private staging the open-generic branch checks the AOT default-size bit and actual interpreter ClassLayout before the early return; missing proof fails closed. The host records default acceptance plus growth/removal/equal-explicit refusals. The size-only Player target, PID 44593, returns Validate 16/OpenGenericExplicitSize with generation 0, state 8 and unpublished recovery. The unchanged generic commits; first and repeated Int32/Int64 Cell allocations succeed on distinct active physical classes (six observed). Explicit nonzero size for a paired open generic gets no V1 compatibility claim; no X02 credit.",
+      "sources": [
+        "hybridclr_unity:Editor/AssemblyShadow/Metadata/NativeLayoutAdmissionValidator.cs:124\u2013132",
+        "il2cpp_plus:libil2cpp/vm/AssemblyShadowTypeResolver.cpp:631\u2013648",
+        "il2cpp_plus:libil2cpp/vm/GlobalMetadata.cpp:908\u2013910",
+        "hybridclr:hybridclr/metadata/StagedAssembly.cpp:476\u2013504",
+        "Tools/AssemblyShadow/Maintenance/TerminalEvidence/H2Fixture.cs:14\u201330",
+        "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/run.log",
+        "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/cases.zip!aa8b6134-25b2-4b8d-ae0f-7f0d45984416/H2-size/"
+      ]
+    },
+    {
+      "id": "H2-04",
+      "disposition": "FIXED_BY_CURRENT_J00_J05_WITNESSES",
+      "assessment": "Reconciled the six raw J assertions on measured 34c9c851, distinct PID/birth and nonce-bound request per case. J00 saved List resolves to the fresh active construction and exact interface implementation owners/slots 11 and 4; J01 has repeated method and array identity with active element type. J02 active binding returns 42, then stale binding freezes 15; retry is denied with count still one and identical recovery. J03/J04 distinguish active and old inputs and identify the active first exception frame of two. J05 retained baseline owner keeps commit at 15, generation 0/unpublished, AbortRequired and count 0. Old J evidence stays at its original pins. No arbitrary persistent-handle support.",
+      "sources": [
+        "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/cases.zip!1679385e-e31e-423d-80fd-3e7c30eb9b38/",
+        "Tools/AssemblyShadow/R03IR/dispatch_matrix.py:73\u2013146",
+        "Tools/AssemblyShadow/R03IR/dispatch_delegate.py",
+        "Tools/AssemblyShadow/R03IR/dispatch_stack.py",
+        "Docs/AssemblyShadow/Plan/stages/H2-remediation.md:20"
+      ]
+    },
+    {
+      "id": "H2-REVIEW-SCOPE",
+      "disposition": "SAME_GATE_REVIEW_RECOMMENDED",
+      "assessment": "Design and plan checked against the owner decision before source and evidence. Rehashed the archived report and ZIP; reconciled seven graphs, 1,995 compile/PCH actions, changed native Git inputs, dependency/argv/product hashes, ordered link and archive-selection records, signing transitions and 89 launch/mapping/exit rows. No binaries independently rehashed or signatures executed. Three excluded attempts remain excluded. The recorded 35+8 host rows and 34 tests per mode are scoped. Earlier 755 Editor tests, P05 and other unaffected records remain at their old pins, not a new full regression. Maintain the previous bounded IR-R03 dispositions and preserve rollback by withholding mismatched outputs and using a fresh verified baseline. No additional material blocker found for the named findings on the verified Replace route.",
+      "sources": [
+        "Docs/AssemblyShadow/History/M07R/H2/2026-12-16-round-1/H2-Decision.json",
+        "Docs/AssemblyShadow/History/M07R/H2/2026-12-16-round-1/H2-GateReview.md:44\u201385",
+        "Docs/AssemblyShadow/Plan/stages/H2-remediation.md:5\u201324",
+        "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/cohort.json",
+        "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/excluded.json",
+        "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/reg0.log",
+        "maintenance/pi-59-49f6c258-c69b-4671-8ffc-29f33ddda38d/public/reg1.log"
+      ]
+    }
+  ],
+  "counts": {
+    "packages": 7,
+    "nativeCompileAndPchActions": 1995,
+    "processes": 89,
+    "dispatchProcesses": 6,
+    "methodProcesses": 40,
+    "valueAndAdmissionProcesses": 9
+  },
+  "blocked": [],
+  "nextStep": "Return the bounded remediation record for owner-initiated re-review of H2. Preserve the published Failed decision until a new human decision; no M08A or X02 entry.",
+  "notRun": [
+    "Offline only: no project runs or test reruns, ZIP extraction, pool access, builds, launches, signature execution, mounts, approvals, cleanup or gate changes."
+  ],
+  "executionAuthorized": false,
+  "R03Accepted": false,
+  "H2Passed": false,
+  "ReadyForHumanReviewGate": false,
+  "gateChanged": false
+}

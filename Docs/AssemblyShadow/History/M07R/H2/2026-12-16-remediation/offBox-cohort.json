@@ -1,0 +1,60 @@
+{
+  "jobs": {
+    "offBox": {
+      "build": "515c2101-2646-4167-a0d6-2ba3b8824cc5",
+      "observations": "150c3b9a-7c1c-4eaa-a6f3-54a37f782a94"
+    }
+  },
+  "packages": {
+    "offBox": {
+      "job": {
+        "acceptance": false,
+        "environment": {
+          "HOME": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/515c2101-2646-4167-a0d6-2ba3b8824cc5",
+          "LC_ALL": "C",
+          "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+          "TMPDIR": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/515c2101-2646-4167-a0d6-2ba3b8824cc5/tmp"
+        },
+        "flavor": "ordinary",
+        "graph": "Player4dedf72f.dag.json",
+        "graphHash": "0497ee2c0e41a93744bf24da29cf73300565fa278dbc7aa33137ca337c82f369",
+        "project": "/Users/ah/GitHub/hybridclr/.assembly-shadow-outputs/146c6172-8f99-454f-9285-3cf707e03a58/diagnostic.project",
+        "source": "146c6172-8f99-454f-9285-3cf707e03a58",
+        "tools": {
+          "/Library/Developer/CommandLineTools/usr/bin/clang++": "f30550eab15fdf5ab8c0dc54c52679711241e5d4b636b027e18c09fef531775d",
+          "/Library/Developer/CommandLineTools/usr/bin/ld": "28d85b9af18c923db12e0b4ce70b80ee217f2b7cade0e872baa9e8ddc396c08d"
+        }
+      },
+      "seal": "43c7911c7bf7d45715d425e83e62c9ef523aeae7fe540e37b383d7fa34413b1b",
+      "native": "cea3eb8fe01b13cecb8ee7065936a0adafcaa16761aceb414b7d705a261c72ed",
+      "actions": 285
+    }
+  },
+  "runs": [
+    {
+      "role": "offBox",
+      "run": "150c3b9a-7c1c-4eaa-a6f3-54a37f782a94",
+      "case": "M07-ordinary-target",
+      "pid": 51815,
+      "observation": "24e161418ca4ce01bf6fb8fa833ccb55b4f685a8e18acf049aaa300c718bd6c8",
+      "raw": "9869edec9f4e5ebaedf34be22d5f8c63bbb088a9754abc447598db72f95cd1d0"
+    },
+    {
+      "role": "offBox",
+      "run": "150c3b9a-7c1c-4eaa-a6f3-54a37f782a94",
+      "case": "O01-feature-OFF-baseline",
+      "pid": 51785,
+      "observation": "10caa47a46a58de69ffb8670773ab98b036b9e7ea574a5f11395a13d759be987",
+      "raw": "763f0a14bb0ad4255478237ecd9d0c5f3aa6cb83d0ad01638775c2166b19eb84"
+    },
+    {
+      "role": "offBox",
+      "run": "150c3b9a-7c1c-4eaa-a6f3-54a37f782a94",
+      "case": "M07-ordinary-baseline",
+      "pid": 51789,
+      "observation": "5a60bf72848e2be29be804e1283973b879c99230e59a32fe32fa5cd464d405cf",
+      "raw": "f900fb161dbb2edcd2a644e35d3549f6fd39a8e53f9ad3c90c1b921f314e8ce9"
+    }
+  ],
+  "sha": "9e1c1ebc3379735b7bb0945eb702c5bf8eaec618e052507bc1a84d13880c16e5"
+}
