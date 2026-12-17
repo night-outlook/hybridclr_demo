@@ -1,0 +1,202 @@
+{
+  "job": "3183e5ba-2dd9-4811-b2a2-6617567527ee",
+  "disabled": {
+    "semantic": "ff5d8d280c989eabf62a770483e0ec655db975d1094b8728e7a3c872f78167a0",
+    "sha256": "ecf139eb85fd289009dc8f4e3c467b9a6539c48316be274c3572e725e1892a76",
+    "mvid": "eeb2b5bd-44d4-41b2-98e3-b2454424c77e",
+    "captured": "10d55a689946ba9afa31ae3f594d079950b212573c58948221c56b5d77a4a1fe",
+    "copy": "",
+    "enabled": false,
+    "symbolsInDelivery": 0
+  },
+  "enabled": {
+    "semantic": "ff5d8d280c989eabf62a770483e0ec655db975d1094b8728e7a3c872f78167a0",
+    "sha256": "3b07f3dfd89e7983fb4a2e5d82a6e54671f73471c3a91520fdb9180158bae37b",
+    "mvid": "82be3449-bc18-4d5f-9798-d2c583b67b4c",
+    "captured": "c03f38f22e489f46f067336753c1b26fadd24a1e37a98e03222f68c1dd9a1487",
+    "copy": "c03f38f22e489f46f067336753c1b26fadd24a1e37a98e03222f68c1dd9a1487",
+    "enabled": true,
+    "symbolsInDelivery": 0
+  },
+  "adapter": "aaf35782940f8f17f12b16de62b97ddec4beb5c494b96c7bab82de796940e999",
+  "logs": {
+    "symbols-Reopen.log": "255fbe6804476548cf5737d5937e8a7244a53a14c671d1e9129e56955f540023",
+    "symbols-Analyze.args": "3bd9f8fe1b9e714eabcf9650e39523c0e0157479600e4d9bd486aa2ebd513657",
+    "symbols-Analyze.log": "660ae3c715218cbe2298ffeb859a5b2a6cff1ff9bb4d6baf4937be444a2cf1fe",
+    "symbols-Reopen.args": "a74b0409bbc98ff217662142523042a200ba1054b0392814abba31c22e4637d9",
+    "symbols-Prepare.args": "7ac950f97391ed257d66f236b2313a4d4f4be043f0a8b069c794e34f467067c2",
+    "symbols-Prepare.log": "093bbd8da8b24f74f994b671d92668d63c50b6cf60b59c95856f206e01cfd675"
+  },
+  "delivery": {
+    "receipt": {
+      "schemaVersion": 1,
+      "scope": "UnsignedDevelopmentOnly",
+      "manifestSha256": "24df5e227f5521001e7bb850ac037ae8266d13c0b18cc45da190960e1994ef2c",
+      "contentSha256": "10c8b4f637b5adfd4e33239d4abc1627492fd67d14c3808fe46974212fa33b95",
+      "preparedBy": 52250,
+      "verifiedBy": 52360
+    },
+    "receiptSha256": "8d4429cb398ecae7eada843518ad27b87b1fc013fefd4d27bf47ef2d4e985894",
+    "identity": {
+      "schemaVersion": 1,
+      "runtimeContractId": "117b2055f94d141cc5e991a65c5ee31bff7f855297713246bd58737c8e7513ad",
+      "nativeCapabilityInventoryId": "d72df1332f410375528ab0b6222446eac5fccf0cae89a592062e60d4b2e0d8ea",
+      "toolchainProvenanceId": "0c0be2f723271c6602cba956336c61cf59af61fead1530860f80819b33a1e9f7",
+      "buildEvidenceId": "51efb7c93469e32020640811ed8fcf65b8496bd087244ba54a9b450d8c1d18d7"
+    },
+    "baseline": "1970c79e8872874c6aba355c61b13a42574fee3425a7b4648bd3249ec3f368c6",
+    "native": "d01b3de2ad91886f7b10eab7e185385e3f802b6b073f26f237f4438d3711502b",
+    "snapshot": "6f1e2bb33cda2996796d84cdfd2096e30e59a952a154dcd1a4d31c391a98e74f",
+    "changedRoots": [
+      "AssemblyA.Implementation.Internal"
+    ],
+    "order": [
+      "AssemblyA.Implementation.Internal"
+    ],
+    "affected": [],
+    "files": [
+      {
+        "path": "DLLs/AssemblyA.Implementation.Internal.dll",
+        "sha256": "3b07f3dfd89e7983fb4a2e5d82a6e54671f73471c3a91520fdb9180158bae37b",
+        "size": 42496
+      },
+      {
+        "path": "Metadata/System.Core.dll.bytes",
+        "sha256": "f21bb3c4fed630a2d3cd73597ea9665a8055b7c582dbb3b1d03c55b5f2f319ef",
+        "size": 42496
+      },
+      {
+        "path": "Metadata/UnityEngine.CoreModule.dll.bytes",
+        "sha256": "de9a6463ee50b68d5b796556b32fe8df9426802d21371003c4187893ec7b601b",
+        "size": 567808
+      },
+      {
+        "path": "Metadata/mscorlib.dll.bytes",
+        "sha256": "92494d056fcff671db7ded39ed9a0be1b2922cdf2ca6d7b237964b9613b0022a",
+        "size": 1856000
+      }
+    ],
+    "catalog": [
+      {
+        "name": "additive-scene.bundle",
+        "baselineSha256": "abeba74104bcabf01672e211ef20473ff5378179ffa21de1fcd9b3c0a79f1ab8",
+        "sha256": "abeba74104bcabf01672e211ef20473ff5378179ffa21de1fcd9b3c0a79f1ab8",
+        "assets": [
+          "Assets/AssemblyShadowDemo/M07Resources/Baseline/AdditiveScene.unity"
+        ],
+        "dependencies": [
+          "scriptable-object.bundle",
+          "serialize-reference.bundle",
+          "versioned-prefab.bundle"
+        ],
+        "replaced": false
+      },
+      {
+        "name": "business-scene.bundle",
+        "baselineSha256": "8aa3d5c72601a15b85dec5487efe4bf1657e5f492f78bf4e99fa9f373dfdbbbd",
+        "sha256": "8aa3d5c72601a15b85dec5487efe4bf1657e5f492f78bf4e99fa9f373dfdbbbd",
+        "assets": [
+          "Assets/AssemblyShadowDemo/M07Resources/Baseline/BusinessScene.unity"
+        ],
+        "dependencies": [
+          "scriptable-object.bundle",
+          "serialize-reference.bundle",
+          "versioned-prefab.bundle"
+        ],
+        "replaced": false
+      },
+      {
+        "name": "mixed-assets.bundle",
+        "baselineSha256": "2b8a3c1bb7290fa1825283f132ccdd100d25e1064a7d1c0da5413a1d0fc22c78",
+        "sha256": "2b8a3c1bb7290fa1825283f132ccdd100d25e1064a7d1c0da5413a1d0fc22c78",
+        "assets": [
+          "Assets/AssemblyShadowDemo/M07Resources/Baseline/MixedAssets.prefab",
+          "Assets/AssemblyShadowDemo/M07Resources/Baseline/MonoScriptCarrier.asset"
+        ],
+        "dependencies": [
+          "scriptable-object.bundle"
+        ],
+        "replaced": false
+      },
+      {
+        "name": "nested-prefab.bundle",
+        "baselineSha256": "e202d1f001c0c370aa7176b8163e388681435346517804e5fc91df29262c1b23",
+        "sha256": "e202d1f001c0c370aa7176b8163e388681435346517804e5fc91df29262c1b23",
+        "assets": [
+          "Assets/AssemblyShadowDemo/M07Resources/Baseline/NestedPrefab.prefab"
+        ],
+        "dependencies": [
+          "scriptable-object.bundle"
+        ],
+        "replaced": false
+      },
+      {
+        "name": "scriptable-object.bundle",
+        "baselineSha256": "51ac5384a1abab7423c825ec76f72a7f4c45d02f85ea99ec8da1383a40932c55",
+        "sha256": "51ac5384a1abab7423c825ec76f72a7f4c45d02f85ea99ec8da1383a40932c55",
+        "assets": [
+          "Assets/AssemblyShadowDemo/M07Resources/Baseline/VersionedData.asset"
+        ],
+        "dependencies": [],
+        "replaced": false
+      },
+      {
+        "name": "serialize-reference.bundle",
+        "baselineSha256": "32f434b9ecdbda4f5d3e8a3138a2831a99df3407ab47166f0716f9b2f3a4f53d",
+        "sha256": "32f434b9ecdbda4f5d3e8a3138a2831a99df3407ab47166f0716f9b2f3a4f53d",
+        "assets": [
+          "Assets/AssemblyShadowDemo/M07Resources/Baseline/ManagedGraph.asset"
+        ],
+        "dependencies": [],
+        "replaced": false
+      },
+      {
+        "name": "versioned-prefab.bundle",
+        "baselineSha256": "a2dac55c30d6575a38fbfb404164b4b97c456053053c64207bc718273d7d905e",
+        "sha256": "a2dac55c30d6575a38fbfb404164b4b97c456053053c64207bc718273d7d905e",
+        "assets": [
+          "Assets/AssemblyShadowDemo/M07Resources/Baseline/VersionedPrefab.prefab"
+        ],
+        "dependencies": [
+          "scriptable-object.bundle"
+        ],
+        "replaced": false
+      }
+    ],
+    "requiredBundles": [],
+    "replaceAllBundles": false,
+    "catalogSha256": "d18fffdec1f0412ee9ba1cf0650f87edced96b933e0066b5a287eedd1e9183ff",
+    "resourceReceiptSha256": "fe1e572d2f1e34563eae19794eb92c2470f0263ebd8d21265fff89bec32c36d8",
+    "resourceAbiHash": "sha256:bd3ae1cc1adc603cd1553dc22f0d9b06fc4c8889b7f333d4234828ae04a33751",
+    "resourceIndexHash": "d8f76d7b1ef308c2a1b3c5f3beec3f80b68cd9efff007722daae439c810bbc03",
+    "runtimeFinalizationRequired": true,
+    "coverage": {
+      "installed": "b9bf785f715b6004839d00331d880313294d12a269b53642392770ec5d8b56b5",
+      "required": "fa84032b135a2ef54b06f1f16106891c0bf7ec1b67844cc0c5b5ce4adc1b85c1",
+      "layout": "c93a87a687a7dc50518589e007887fac07e7ea19a4c069f98fb87dc219feb0ed",
+      "structuralAbi": true,
+      "runtimeKeys": true,
+      "preliminaryBudget": true,
+      "catalogVerified": true,
+      "managedToNative": 4295,
+      "nativeToManaged": 2042,
+      "adjustThunks": 837,
+      "reverseSlots": 0,
+      "structs": 1332
+    },
+    "ordinaryBytes": 4608,
+    "closureBytes": 42496,
+    "supplementalBytes": 2466304,
+    "combinedBytes": 2513408,
+    "combinedLimit": 536870912,
+    "capacitySha256": "c17dc311645628145e19d92732f8b4f7effc9d466d75b18c6191240c1df423a9",
+    "layoutSha256": "c93a87a687a7dc50518589e007887fac07e7ea19a4c069f98fb87dc219feb0ed",
+    "demandHash": "122db04dadfdfa97bec04615c520b74ae24d69bd43ae2f8f87a7a7c3fd322c52",
+    "genericHash": "788915ccb99f2e1bc9ff78504fa67ae906530b4094170e696ff61c0cea69eaec",
+    "consistentAotMetadata": [
+      "System.Core.dll",
+      "UnityEngine.CoreModule.dll",
+      "mscorlib.dll"
+    ]
+  }
+}

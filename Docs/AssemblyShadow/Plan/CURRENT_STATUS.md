@@ -1,6 +1,6 @@
-# H3 首轮 Failed · 修复与复验待执行
+# H3 · 第一轮整改完成，等待 Owner 发起同门复审
 
-**2026-12-17 · [H3 第一轮 Failed](../History/M08B/H3/2026-12-17-round-1/H3-Decision.json)**。Owner 已裁决。[完整审查报告](../History/M08B/H3/2026-12-17-round-1/H3-GateReview.md)保留 P01–P05 正例。历史 780 项通过，最终源码归属未证实。PI 负责[四项修复与复验](../History/M08B/H3/remediation.md)，LV 验证，IR 独立复核。保留 R1–R6 与原始应用签名失败。当前未就绪，禁止自动复审、M09、X02、激活与发行。
+**2026-12-17 · [H3 限定范围已具备复审条件](../History/M08B/H3/2026-12-17-remediation/README.md)**。PI 完成四项整改实测，IR 和 LV 已[独立核对](../History/M08B/H3/2026-12-17-remediation/reviews.json)。固定版 EditMode 784 项通过，P01–P05 重开成功，23 个入口反例及新增泛型需求均被拒绝。[第一轮 Failed](../History/M08B/H3/2026-12-17-round-1/H3-Decision.json) 仍有效，保留 R1–R6、原件签名失败及未运行项。等待 Owner 发起同门复审，M09、X02、激活和发行关闭。
 
 
 **[H2 round 2 · PassedWithExplicitDeferredRisk](../History/M07R/H2/2026-12-16-round-2/README.md)** · 2026-12-16. The owner accepted bounded R03, closed H2-01–04 and accepted R1–R3. X02 remains closed.

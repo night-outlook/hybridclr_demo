@@ -1,6 +1,6 @@
 # H3 第一轮修复与复验清单
 
-[Owner 裁决](2026-12-17-round-1/H3-Decision.json)为 Failed，覆盖[原始报告](2026-12-17-round-1/H3-GateReview.md)中的待定措辞。[原交接](../H3.md)保留历史状态。四项均为 Open。以下是分工与验收条件，尚未执行。
+[Owner 裁决](2026-12-17-round-1/H3-Decision.json)为 Failed，覆盖[原始报告](2026-12-17-round-1/H3-GateReview.md)中的待定措辞。[原交接](../H3.md)保留历史状态。[整改实测及独立复核已提交](2026-12-17-remediation/README.md)，待 Owner 决定同门复审。以下保留首轮分工与验收条件。
 
 | 编号 | PI 修复与准备 | LV 实测与留存 | IR 独立复核 |
 |---|---|---|---|
