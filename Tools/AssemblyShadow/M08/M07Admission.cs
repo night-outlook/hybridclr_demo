@@ -60,7 +60,8 @@ namespace AssemblyShadowDemo.Editor
             var output = ShadowWorkflow.CompileAndAnalyze(Path.Combine(settings.patchOutputRoot, target.ToString()),
                 patch, ShadowBuildSession.Load().baselineManifestPath, settings.sourcePinFile, target, settings.architecture,
                 AssemblyShadowSettingsUtil.CreatePolicyConfiguration(target), defines, patch != "P05",
-                settings.includePdbInDevelopmentPatch, true, patch == "P05" ? M07SourceAssets.ValidateExisting(true) : null);
+                settings.includePdbInDevelopmentPatch, true, patch == "P05" ? M07SourceAssets.ValidateExisting(true) : null,
+                replaceAllBundles: patch == "P05");
             Debug.Log("M07 verified analysis " + output);
         }
     }

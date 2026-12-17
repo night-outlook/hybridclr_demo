@@ -57,7 +57,16 @@ def initialize(project):
 def run(job, unity, phase, method, *arguments, peak=16):
     project = job / 'project'
     log = job / (phase + '.log')
-    if log.exists() or (project / 'Temp/UnityLockfile').exists():
+    lock = project/'Temp/UnityLockfile'
+    if lock.exists() and method == 'AssemblyShadowDemo.Editor.M07StructuralResources.Restore':
+        # A failed batch run can leave a stale file. Unity handles it on restart.
+        processes = subprocess.check_output(['ps', '-axo', 'command='], text=True)
+        opened = subprocess.run(['lsof', str(lock)], capture_output=True)
+        if str(project) in processes or opened.returncode != 1 or opened.stdout or opened.stderr:
+            raise RuntimeError('Cannot establish project quiescence')
+    elif lock.exists():
+        raise RuntimeError('Editor lock present')
+    if log.exists():
         raise RuntimeError('Phase already used or Editor active')
     command = [str(unity), '-batchmode', '-nographics', '-quit', '-projectPath', str(project),
                '-buildTarget', 'StandaloneOSX', '-logFile', str(log), '-executeMethod', method, *arguments]

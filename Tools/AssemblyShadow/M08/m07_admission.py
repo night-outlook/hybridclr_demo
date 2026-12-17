@@ -106,6 +106,11 @@ def verify(job, patch):
             require(sha(f) == item['sha256'] and f.stat().st_size == item['size'], item['path'])
     names = {entry['name'] for entry in doc['catalog']}
     require(len(names) == 7, 'duplicate bundle')
+    require(doc['replaceAllBundles'] == (patch == 'P05') and set(doc['requiredBundles']) <= affected,
+            'resource mode or minimum coverage')
+    if patch == 'P05':
+        require(affected == names and all('/P05/' in a for x in doc['catalog'] for a in x['assets']),
+                'P05 requires complete replacement')
     for entry in doc['catalog']:
         require(entry['assets'] and set(entry['dependencies']) <= names - {entry['name']}, 'bundle catalog')
         if entry['replaced']:
