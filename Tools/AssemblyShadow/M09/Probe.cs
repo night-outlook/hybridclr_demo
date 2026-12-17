@@ -51,7 +51,12 @@ namespace AssemblyShadow.Startup
         void Log(string line)
         {
             File.AppendAllText(root + ".log", line + "\n");
-            if (fault == "kill-" + line) System.Diagnostics.Process.GetCurrentProcess().Kill();
+            if (fault == "kill-" + line)
+            {
+                File.WriteAllText(root + ".paused", line);
+                System.Threading.Thread.Sleep(60000);
+                throw new TimeoutException();
+            }
             if (line == "BusinessStarted" && fault == "health-write")
                 Directory.CreateDirectory(Path.Combine(root, "state.tmp"));
         }

@@ -4,6 +4,7 @@ import hashlib
 import json
 import subprocess
 import sys
+import time
 
 
 def check(condition, *args):
@@ -27,7 +28,26 @@ def run(vectors, out, command):
         if player:
             args += ['-batchmode','-nographics','-logFile',str(out/f'{index}.unity.log'),'-as09']
         args.extend([str(root),str(vectors/source) if source != '-' else '-',fault])
-        p = subprocess.run(args,timeout=90,capture_output=True)
+        if expected == 'kill':
+            marker = root.with_suffix('.paused')
+            check(not marker.exists(),marker)
+            with (out/f'{index}.stdio').open('xb') as log:
+                with subprocess.Popen(args,stdout=log,stderr=subprocess.STDOUT) as child:
+                    deadline = time.monotonic()+45
+                    try:
+                        while child.poll() is None and time.monotonic() < deadline:
+                            if marker.exists() and marker.read_text() == fault[5:]:
+                                break
+                            time.sleep(.02)
+                        else:
+                            raise RuntimeError(('no checkpoint',args))
+                    finally:
+                        if child.poll() is None:
+                            child.kill()
+                        child.wait(timeout=15)
+                    p = subprocess.CompletedProcess(args,child.returncode)
+        else:
+            p = subprocess.run(args,timeout=90,capture_output=True)
         if p.stderr or p.stdout:
             (out/f'{index}.stdio').write_bytes(p.stdout+p.stderr)
         text = trace.read_bytes()[offset:].decode() if trace.exists() else ''
