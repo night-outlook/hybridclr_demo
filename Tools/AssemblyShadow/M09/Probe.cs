@@ -15,8 +15,10 @@ namespace AssemblyShadow.Startup
         string version;
         public Code Configure(Anchor a) { state = 1; return Code.Success; }
         public Code Begin(VersionSet s) { state = 2; return Code.Success; }
-        public Code Reserve(long[] sizes) => fault == "budget" ? Code.MetadataCapacityExceeded : Code.Success;
+        public Code Reserve(long[] sizes, long ordinary) => fault == "budget" ? Code.MetadataCapacityExceeded : Code.Success;
         public Code Register(byte[] bytes) => fault == "metadata" ? Code.InternalError : Code.Success;
+        public Code Ordinary(string name, byte[] data) =>
+            fault == "ordinary" ? Code.BadImage : Code.Success;
         public Code Stage(byte[] data)
         {
             if (fault == "stage" + index || fault == "abort" || fault == "dirty") return Code.BadImage;
@@ -86,7 +88,7 @@ namespace AssemblyShadow.Startup
         {
             root = args[0];
             fault = args[2];
-            var anchor = new Anchor { Target = "mac-arm64-test-v1", Build = "fixture",
+            var anchor = new Anchor { Admissions = TestAdmission.Rows(), Target = "mac-arm64-test-v1", Build = "fixture",
                 Candidates = new[] { "A", "B" }, Stable = new string[0],
                 Metadata = fault == "dirty" || fault == "metadata" ? new[] { "Core" } : new string[0],
                 Ordinary = new[] { "Hot" }, Resources = new[] { "catalog", "scene" },

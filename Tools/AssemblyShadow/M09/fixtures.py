@@ -8,7 +8,7 @@ import sys
 import tempfile
 
 
-def generate(root):
+def generate(root, build=None):
     root.mkdir()
     with tempfile.TemporaryDirectory() as private:
         key = Path(private)/'test.pem'
@@ -16,6 +16,7 @@ def generate(root):
         modulus = subprocess.check_output(['openssl','rsa','-in',key,'-noout','-modulus'])
         public = base64.b64encode(bytes.fromhex(modulus.decode().split('=')[1])).decode()
         (root/'TestKey.cs').write_text('internal static class TestKey { public const string Modulus = "'+public+'"; }\n')
+        admissions = {}
         def package(name, seq, edit=lambda h:h, providers=False, disable=False):
             roles = ['dll/A','dll/B','ordinary/Hot','resource/catalog','resource/scene']
             if providers:
@@ -23,6 +24,8 @@ def generate(root):
             files = {r:(name+'/'+r).encode() for r in roles if not disable}
             lines = [f'AS09.1 dev mac-arm64-test-v1 {name} {seq} 4102444800 '+('disable' if disable else 'install')]
             lines += [f'{r} {len(v)} {sha256(v).hexdigest()}' for r,v in files.items()]
+            if name in ('old','new','providers'):
+                admissions[name] = sha256('\n'.join(lines[1:]).encode()).hexdigest()
             header = edit('\n'.join(lines)).encode()
             sig = subprocess.check_output(['openssl','dgst','-sha256','-sign',key],input=header)
             data = struct.pack('<I',len(header))+header+sig+b''.join(files.values())
@@ -39,6 +42,29 @@ def generate(root):
         package('key',4,lambda h:h.replace(' dev ',' bad '))
         package('duplicate',4,lambda h:h.replace('dll/B','dll/A'))
         package('missing',4,lambda h:h.rsplit('\n',1)[0])
+        package('subset',4,lambda h:'\n'.join(x for x in h.split('\n') if not x.startswith('dll/B ')))
+        with (root/'TestKey.cs').open('a') as f:
+            f.write("internal static class TestAdmission { internal static System.Collections.Generic.Dictionary<string,string> Rows() => new System.Collections.Generic.Dictionary<string,string> {")
+            for name, digest in admissions.items():
+                f.write('{"'+name+'","'+digest+'"},')
+            f.write('}; }\n')
+        if build:
+            app = build()
+            identity = ['AS09-mac-arm64-abi2-budget2-recovery1','fixture','mac-arm64-test-v1']
+            for leaf in ('GameAssembly.dylib','global-metadata.dat'):
+                file, = app.rglob(leaf)
+                identity.append(sha256(file.read_bytes()).hexdigest())
+            target = sha256('\n'.join(identity).encode()).hexdigest().encode()
+            # The Player contains only public anchors. Sign against the final sealed binaries.
+            for path in root.iterdir():
+                if path.suffix == '.cs':
+                    continue
+                raw = path.read_bytes()
+                end = 4 + struct.unpack('<I',raw[:4])[0]
+                header = raw[4:end].replace(b'mac-arm64-test-v1',target)
+                signature = subprocess.check_output(['openssl','dgst','-sha256','-sign',key],input=header)
+                path.write_bytes(struct.pack('<I',len(header))+header+signature+raw[end+256:])
+            data = (root/'new').read_bytes()
         at = 4 + struct.unpack('<I',data[:4])[0]
         (root/'signature').write_bytes(data[:at]+bytes([data[at]^1])+data[at+1:])
         (root/'oversize').write_bytes(b'\xff'*4)

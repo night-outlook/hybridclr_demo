@@ -20,7 +20,10 @@ def build(task, unity):
     guard.prepare(6)
     job = guard.POOL/str(UUID(task))
     job.mkdir()
-    generate(job/'vectors')
+    generate(job/'vectors', lambda: compile_player(job,unity))
+
+
+def compile_player(job,unity):
     project = job/'project'
     assets = project/'Assets'
     (assets/'Editor').mkdir(parents=True)
@@ -42,6 +45,7 @@ def build(task, unity):
     with (job/'strict.log').open('x') as log:
         subprocess.run(['codesign','--verify','--deep','--strict','--verbose=2',app],
                        check=True,stdout=log,stderr=subprocess.STDOUT)
+    return app
 
 
 if __name__ == '__main__':

@@ -18,8 +18,9 @@ namespace AssemblyShadow.Startup
     {
         Code Configure(Anchor anchor);
         Code Begin(VersionSet set);
-        Code Reserve(long[] sizes);
+        Code Reserve(long[] sizes, long ordinary);
         Code Register(byte[] bytes);
+        Code Ordinary(string name, byte[] bytes);
         Code Stage(byte[] bytes);
         Code Validate();
         Code Commit();
@@ -77,10 +78,10 @@ namespace AssemblyShadow.Startup
             else Require(f.Abort && f.Disposition == 1);
         }
 
-        bool Step(string name, Code code, int expected, bool recoverable = false)
+        void Step(string name, Code code, int expected, bool recoverable = false)
         {
             var facts = Observe(name, code);
-            if (code == Code.Success) { Check(facts, expected); return true; }
+            if (code == Code.Success) { Check(facts, expected); return; }
             Require(recoverable && !facts.Published && facts.State >= 2 && facts.State <= 4 &&
                 facts.Abort && facts.Disposition == 1 &&
                 (code == Code.BadImage || code == Code.UnexpectedClosureMember ||
@@ -90,26 +91,30 @@ namespace AssemblyShadow.Startup
             var after = Observe("Abort", abort);
             Require(abort == Code.Success);
             Check(after, 7);
-            return false;
+            // A clean Abort says nothing about retained private allocations.
+            // No same-process business fallback after attempting Begin.
+            throw new InvalidOperationException("Aborted");
         }
 
-        bool Publish(VersionSet set, Repository repo, Anchor trust)
+        void Publish(VersionSet set, Repository repo, Anchor trust)
         {
             Step("Begin", runtime.Begin(set), 2);
             var dlls = set.Order.Select(name => set.Images["dll/" + name]).ToArray();
-            if (!Step("Reserve", runtime.Reserve(dlls.Select(x => x.LongLength).ToArray()), 2, true)) return false;
+            Step("Reserve", runtime.Reserve(dlls.Select(x => x.LongLength).ToArray(),
+                set.Images["ordinary/" + trust.Ordinary.Single()].LongLength), 2, true);
             // Consistent registration has no inverse. After the first attempt,
             // even an otherwise correctable Stage refusal requires a restart.
             bool clean = trust.Metadata.Length == 0;
             foreach (string provider in trust.Metadata)
                 Step("Consistent-" + provider, runtime.Register(set.Images["metadata/" + provider]), 2);
             for (int i = 0; i < dlls.Length; ++i)
-                if (!Step("Stage" + i, runtime.Stage(dlls[i]), i == dlls.Length - 1 ? 3 : 2, clean)) return false;
-            if (!Step("Validate", runtime.Validate(), 4, clean)) return false;
+                Step("Stage" + i, runtime.Stage(dlls[i]), i == dlls.Length - 1 ? 3 : 2, clean);
+            Step("Validate", runtime.Validate(), 4, clean);
             repo.Save("CommitStarted");
             Step("Commit", runtime.Commit(), 6);
             repo.Save("Committed");
-            return true;
+            foreach (string name in trust.Ordinary)
+                Step("Ordinary-" + name, runtime.Ordinary(name, set.Read("ordinary/" + name)), 6);
         }
 
         public bool Run(Anchor trust, string root, Func<Stream> download)
@@ -119,6 +124,7 @@ namespace AssemblyShadow.Startup
             bool pending = false;
             try
             {
+                trust = trust.Snapshot();
                 Step("Configure", runtime.Configure(trust), 1);
                 repo = new Repository(root, trust, trace);
                 repo.Install(download);
@@ -129,14 +135,8 @@ namespace AssemblyShadow.Startup
                 int expected = 1;
                 if (set != null)
                 {
-                    if (Publish(set, repo, trust)) expected = 6;
-                    else
-                    {
-                        repo.Failed();
-                        set = null;
-                        repo.Start(null);
-                        expected = 7;
-                    }
+                    Publish(set, repo, trust);
+                    expected = 6;
                 }
                 Check(Observe("Frozen", Code.Success), expected);
                 host.Warmup(set);

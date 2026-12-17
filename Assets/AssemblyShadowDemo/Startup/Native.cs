@@ -8,7 +8,20 @@ namespace AssemblyShadow.Startup
 {
     public static class FixedStartup
     {
-        public static Startup Create(IFixedHost host, Action<string> log) => new Startup(new Native(), host, log);
+        // Sole host entry. A failed coordinator may never hand off to another scene.
+        public static void Run(Anchor anchor, IFixedHost host, Func<System.IO.Stream> fetch, Action<string> log)
+        {
+#if UNITY_STANDALONE_OSX && ENABLE_IL2CPP && !UNITY_EDITOR
+            string root = System.IO.Path.Combine(UnityEngine.Application.persistentDataPath, "AS09");
+            if (!new Startup(new Native(), host, log).Run(anchor, root, fetch))
+            {
+                UnityEngine.Application.Quit(3);
+                throw new InvalidOperationException("Startup terminated");
+            }
+#else
+            throw new PlatformNotSupportedException();
+#endif
+        }
     }
 
     internal sealed class Native : ITransaction
@@ -16,17 +29,32 @@ namespace AssemblyShadow.Startup
         Anchor trust;
         public Code Configure(Anchor anchor)
         {
+            anchor.RequireNativeContract();
             trust = anchor;
             return Runtime.ConfigureCandidates(anchor.Build, anchor.Candidates, anchor.Stable);
         }
 
         public Code Begin(VersionSet set) => Runtime.BeginTransaction(set.Patch, trust.Build, set.Order, 2);
-        public Code Reserve(long[] sizes) => Runtime.ReserveMetadataBudget(sizes, 2);
+        public Code Reserve(long[] sizes, long ordinary)
+        {
+            string json;
+            var result = Runtime.GetMetadataCapacityJson(sizes.Concat(new[] { ordinary }).ToArray(), out json);
+            if (result != Code.Success) return result;
+            var plan = AssemblyShadowMetadataCapacity.Parse(json);
+            if (!plan.enabled || plan.profileVersion != 2 || !plan.fits || plan.acceptedImages != sizes.Length + 1)
+                return Code.MetadataCapacityExceeded;
+            return Runtime.ReserveMetadataBudget(sizes, 2);
+        }
         public Code Register(byte[] bytes)
         {
             var code = RuntimeApi.LoadMetadataForAOTAssembly(bytes, HomologousImageMode.Consistent);
             if (code != LoadImageErrorCode.OK) throw new InvalidOperationException("Consistent " + code);
             return Code.Success;
+        }
+        public Code Ordinary(string name, byte[] bytes)
+        {
+            var image = System.Reflection.Assembly.Load(bytes);
+            return image.GetName().Name == name ? Code.Success : Code.AssemblyNameMismatch;
         }
         public Code Stage(byte[] bytes) => Runtime.StageAssembly(bytes, null);
         public Code Validate() => Runtime.ValidateTransaction();

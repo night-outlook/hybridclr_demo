@@ -30,10 +30,14 @@ namespace AssemblyShadow.Startup
             log = trace;
             root = Path.GetFullPath(path);
             Directory.CreateDirectory(root);
-            dir = open(root, 0);
+            Require((File.GetAttributes(root) & FileAttributes.ReparsePoint) == 0);
+            dir = open(root, 0x100); // Darwin O_NOFOLLOW
             try
             {
                 Require(dir >= 0 && flock(dir, 2 | 4) == 0);
+                foreach (string entry in Directory.GetFileSystemEntries(root))
+                    Require((File.GetAttributes(entry) & FileAttributes.ReparsePoint) == 0);
+                File.Delete(FileAt("incoming"));
                 if (Directory.GetFileSystemEntries(root, "state").Length != 0)
                 {
                     Require(new FileInfo(FileAt("state")).Length <= 512);
@@ -45,7 +49,7 @@ namespace AssemblyShadow.Startup
                     if (attempt != "-")
                     {
                         log("Interrupted " + f[4]);
-                        Require(attempt != "baseline" && (attempt == ready || attempt == good));
+                        Require(attempt == "baseline" || attempt == ready || attempt == good);
                         Failed();
                     }
                 }
@@ -155,7 +159,7 @@ namespace AssemblyShadow.Startup
         {
             if (attempt == ready) ready = "-";
             if (attempt == good) good = "-";
-            if (attempt != "baseline") attempt = "-";
+            attempt = "-";
             Save("Failed");
         }
 

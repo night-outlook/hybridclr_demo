@@ -33,6 +33,7 @@ def run(vectors, out, command):
             check(not marker.exists(),marker)
             with (out/f'{index}.stdio').open('xb') as log:
                 with subprocess.Popen(args,stdout=log,stderr=subprocess.STDOUT) as child:
+                    pid = child.pid
                     deadline = time.monotonic()+45
                     try:
                         while child.poll() is None and time.monotonic() < deadline:
@@ -47,7 +48,17 @@ def run(vectors, out, command):
                         child.wait(timeout=15)
                     p = subprocess.CompletedProcess(args,child.returncode)
         else:
-            p = subprocess.run(args,timeout=90,capture_output=True)
+            with subprocess.Popen(args,stdout=subprocess.PIPE,stderr=subprocess.PIPE) as child:
+                pid = child.pid
+                try:
+                    stdout,stderr = child.communicate(timeout=90)
+                except subprocess.TimeoutExpired:
+                    child.kill()
+                    child.wait()
+                    raise
+                p = subprocess.CompletedProcess(args,child.returncode,stdout,stderr)
+        with (out/'processes.jsonl').open('a') as audit:
+            audit.write(json.dumps(dict(pid=pid,argv=args,code=p.returncode))+'\n')
         if p.stderr or p.stdout:
             (out/f'{index}.stdio').write_bytes(p.stdout+p.stderr)
         text = trace.read_bytes()[offset:].decode() if trace.exists() else ''
@@ -73,7 +84,7 @@ def run(vectors, out, command):
 
     boot('empty','-',effects=all_steps('baseline'),absent=['Begin ','Abort '])
     for name in ['unavailable','signature','wrong','oversize','unknown','duplicate','traversal',
-                 'missing','mismatch','expired','key','partial','trailing']:
+                 'missing','subset','mismatch','expired','key','partial','trailing']:
         boot(name,name,effects=all_steps('baseline'),witness=['Rejected '],absent=['Begin ','Abort ','Complete'])
     old('policy')
     boot('policy','new',effects=all_steps('new'))
@@ -83,11 +94,11 @@ def run(vectors, out, command):
     for case,point in [('stage0','Stage0 BadImage'),('stage1','Stage1 BadImage'),
                        ('budget','Reserve MetadataCapacityExceeded'),('validate','Validate ClosureMemberMissing')]:
         old(case)
-        boot(case,'new',case,effects=all_steps('baseline'),witness=[point,'Abort Success state=7'],absent=['CommitStarted'])
+        boot(case,'new',case,'STOP',[],[point,'Abort Success state=7','RestartRequired'],['CommitStarted'])
         recovered(case)
     for case,point in [('abort','Abort InternalError'),('failed','Validate InternalError state=8'),
                        ('before','Commit InternalError state=8'),('initializer','Commit ModuleInitializerFailed state=9 generation=1'),
-                       ('metadata','Consistent-Core InternalError'),('dirty','Stage0 BadImage'),
+                       ('ordinary','Ordinary-Hot BadImage'),('metadata','Consistent-Core InternalError'),('dirty','Stage0 BadImage'),
                        ('warmup','warmup new'),('resources','resources new'),('entry','entry new'),
                        ('poison','Entry Success state=9'),('health','BusinessStarted'),
                        ('health-write','Readiness Success')]:
@@ -103,6 +114,10 @@ def run(vectors, out, command):
         old(case)
         boot(case,'new','kill-'+point,'kill',all_steps('new') if point in ('BusinessStarted','Healthy') else [],[point])
         recovered(case,'new' if point in ('Ready','Healthy') else 'old')
+    boot('baseline-failure','-','health','STOP',all_steps('baseline'),['stopped'])
+    recovered('baseline-failure','baseline')
+    boot('baseline-kill','-','kill-Starting','kill',[],['Starting'])
+    recovered('baseline-kill','baseline')
     old('corrupt')
     slot, = (out/'corrupt').glob('*.complete')
     slot.write_bytes(slot.read_bytes()[:-1]+b'x')

@@ -15,6 +15,50 @@ namespace AssemblyShadow.Startup
         public string[] Candidates, Stable, Ordinary, Resources, Metadata;
         public Dictionary<string, byte[]> PublicModuli;
         public long Floor;
+        // Fixed admission digests cover ordered closure, catalog, exact ordinary,
+        // metadata and every payload size and hash, independent of the signature.
+        public Dictionary<string, string> Admissions;
+
+        internal Anchor Snapshot()
+        {
+            var copy = new Anchor {
+                Target = Target, Build = Build, Candidates = Candidates.ToArray(), Stable = Stable.ToArray(),
+                Ordinary = Ordinary.ToArray(), Resources = Resources.ToArray(), Metadata = Metadata.ToArray(),
+                Floor = Floor, PublicModuli = PublicModuli.ToDictionary(x => x.Key, x => x.Value.ToArray()),
+                Admissions = Admissions.ToDictionary(x => x.Key, x => x.Value)
+            };
+            if (string.IsNullOrEmpty(Build) || string.IsNullOrEmpty(Target) || Floor < 1 ||
+                copy.Ordinary.Length != 1 || copy.Resources.Length == 0 ||
+                new[] { copy.Candidates, copy.Stable, copy.Ordinary, copy.Resources, copy.Metadata }
+                    .Any(a => a.Distinct(StringComparer.OrdinalIgnoreCase).Count() != a.Length))
+                throw new InvalidDataException("Fixed policy");
+#if UNITY_STANDALONE_OSX && !UNITY_EDITOR
+            copy.Target = PlayerTarget(copy.Build, copy.Target);
+#endif
+            return copy;
+        }
+
+#if UNITY_STANDALONE_OSX && !UNITY_EDITOR
+        static string PlayerTarget(string build, string contract)
+        {
+            string root = UnityEngine.Application.dataPath;
+            var binding = new StringBuilder("AS09-mac-arm64-abi2-budget2-recovery1");
+            binding.Append('\n').Append(build).Append('\n').Append(contract);
+            foreach (string name in new[] { "GameAssembly.dylib", "global-metadata.dat" })
+            {
+                var file = Directory.GetFiles(root, name, SearchOption.AllDirectories).Single();
+                using (var sha = SHA256.Create())
+                using (var input = File.OpenRead(file))
+                    binding.Append('\n').Append(BitConverter.ToString(sha.ComputeHash(input)).Replace("-", "").ToLowerInvariant());
+            }
+            return Delivery.Hash(Encoding.UTF8.GetBytes(binding.ToString()));
+        }
+#endif
+        internal void RequireNativeContract()
+        {
+            if (Target.Length != 64 || !Target.All(Uri.IsHexDigit))
+                throw new InvalidDataException("Native contract digest");
+        }
     }
 
     public sealed class VersionSet
@@ -115,6 +159,10 @@ namespace AssemblyShadow.Startup
             }
             Check(f[2] == anchor.Target && set.Sequence >= anchor.Floor &&
                   expiry > DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+            string admitted;
+            if (!disabled)
+                Check(anchor.Admissions.TryGetValue(set.Patch, out admitted) &&
+                    admitted == Hash(Encoding.ASCII.GetBytes(string.Join("\n", rows.Skip(1)))));
             foreach (var block in new[] { prefix, header, signature }) copy?.Write(block, 0, block.Length);
             for (int i = 1; i < rows.Length; ++i)
             {
