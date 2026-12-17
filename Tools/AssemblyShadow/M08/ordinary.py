@@ -8,7 +8,34 @@ import subprocess
 from uuid import UUID
 
 from harbor import HERE, FIXTURE, guard, initialize, run, sha
-from verify_harbor import require, verify_player
+from verify_harbor import require, read
+
+
+def development_copy(job, original):
+    verification = subprocess.run(['codesign', '--verify', '--deep', '--strict', '--verbose=2', original],
+                                  capture_output=True, text=True)
+    detail = verification.stderr + verification.stdout
+    (job / 'original-signature.txt').write_text(detail)
+    if verification.returncode == 0:
+        return original
+    # The ordinary HybridCLR postprocessor updates this specific catalog after Unity signs.
+    changes = [line for line in detail.splitlines() if line.startswith('file ')]
+    catalog = original / 'Contents/Resources/Data/ScriptingAssemblies.json'
+    require(changes == ['file modified: ' + str(catalog)] and
+            'Harbor.Ordinary.dll' in json.loads(catalog.read_bytes())['names'], 'unexpected signing failure')
+    target = job / 'Harbor-ordinary-development.app'
+    require(not target.exists(), 'copy already exists')
+    subprocess.run(['ditto', original, target], check=True)
+    subprocess.run(['codesign', '--force', '--sign', '-', '--timestamp=none', target], check=True)
+    subprocess.run(['codesign', '--verify', '--deep', '--strict', target], check=True)
+
+    def files(root):
+        return {str(p.relative_to(root)): sha(p) for p in root.rglob('*') if p.is_file()}
+
+    left, right = files(original), files(target)
+    changed = {p for p in set(left) | set(right) if left.get(p) != right.get(p)}
+    require(changed == {'Contents/MacOS/project', 'Contents/_CodeSignature/CodeResources'}, 'unexpected delta')
+    return target
 
 
 def main():
@@ -29,8 +56,14 @@ def main():
     run(job, args.unity, 'setup', FIXTURE + 'HarborSetup.Configure', *setup, '-harborBaselineId', 'Harbor-01')
     run(job, args.unity, 'ordinary', FIXTURE + 'OrdinarySetup.Build', *setup)
     root = project / 'HybridCLRData/AssemblyShadow'
-    snapshot = verify_player(root, 'OFF')
-    app = root / 'Players/OFF/Harbor-01/Harbor-01.app'
+    player = root / 'Players/OFF/Harbor-01'
+    snapshot = read(player / 'PlayerInputs', 'assembly-snapshot.json')
+    app = development_copy(job, player / 'Harbor-01.app')
+    native = app / 'Contents/Frameworks/GameAssembly.dylib'
+    subprocess.run(['lipo', native, '-verify_arch', 'arm64'], check=True)
+    require(snapshot['playerBuildSucceeded'] and snapshot['playerBuildFilterCaptured'] and
+            snapshot['nativeLibrarySha256'] == snapshot['linkedPlayerReceipt']['nativeLibrarySha256'] == sha(native),
+            'OFF native evidence')
     filtered = {a['name'].lower() for a in snapshot['filteredAssemblies']}
     linked = {a['name'].lower() for a in snapshot['linkedPlayerReceipt']['assemblies']}
     require('harbor.ordinary' in filtered and 'harbor.ordinary' not in linked and

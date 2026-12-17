@@ -57,8 +57,9 @@ def verify(job):
     require(bridge['outputSha256'] == sha(inventory / 'MethodBridge.cpp') and
             bridge['stage'] == 'MethodBridge' and bridge['development'] and bridge['architecture'] == 'arm64',
             'bridge mismatch')
-    binding = hashlib.sha256((facade['profile'] + '|' + facade['sha256']).encode()).hexdigest()
-    marker = ':'.join(['AssemblyShadow.MethodBridge.1', bridge['outputHash'], bridge['outputSha256'], binding])
+    binding = hashlib.sha256((facade['profile'] + '|' + facade['sha256'] + '|' +
+                              sha(inventory / 'GenericReferences.cs.generation.json')).encode()).hexdigest()
+    marker = ':'.join(['AssemblyShadow.MethodBridge.2', bridge['outputHash'], bridge['outputSha256'], binding])
     library = root / 'Players/ON/Harbor-01/Harbor-01.app/Contents/Frameworks/GameAssembly.dylib'
     require(library.read_bytes().count(marker.encode()) == 1, 'missing or duplicate inventory marker')
     results = {}
@@ -71,6 +72,11 @@ def verify(job):
                 all(ids[key] == identity[key] for key in
                     ['runtimeContractId', 'nativeCapabilityInventoryId', 'toolchainProvenanceId']) and
                 ids['buildEvidenceId'] != identity['buildEvidenceId'], 'identity mismatch')
+        require(summary['compilerModeSha256'] == sha(directory / 'Compile/Snapshot/compiler-mode.json') and
+                summary['workflowIdentitySha256'] == sha(directory / 'workflow-identity.json') and
+                summary['demandOutputHash'] == read(directory / 'Demand', 'MethodBridge.cpp.generation.json')['outputHash'] and
+                summary['genericDemandHash'] == read(directory / 'Demand', 'GenericReferences.cs.generation.json')['outputHash'],
+                'evidence seal')
         report = directory / 'Analysis'
         wrapper = verify_manifest(report, 'patch-analysis.json')
         require(summary['disposition'] == wrapper['disposition'] == 'NotDeployable'
