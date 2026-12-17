@@ -30,8 +30,8 @@ def extract(root, resolver=VM/'vm/AssemblyShadowTypeResolver.cpp'):
         'remap': (resolver, 'std::string MethodSignature(const MethodInfo* method)', '\nconst Il2CppGenericInst* ResolveMethodInstantiation('),
         'provider': (resolver, 'bool RequireRepresentableDefinition(', '\n}\n\nnamespace {'),
         'definition': ('InterpreterImage.h', '        BlobReader::SignatureKind GetDefinitionSignatureKind(', '\n#endif'),
-        'initialize': ('InterpreterImage.cpp', '_methodSignatures.assign(', '\n#endif'),
         'capture': ('InterpreterImage.cpp', '_methodSignatures[rawMethodStart + m] = ', '\n#endif'),
+        'initialize': ('InterpreterImage.cpp', '_methodSignatures.assign(', '\n#endif'),
     }
     for name, args in inputs.items():
         (root / (name + '.inc')).write_text(section(*args) + '\n')
@@ -52,6 +52,8 @@ def extract(root, resolver=VM/'vm/AssemblyShadowTypeResolver.cpp'):
     }
     void Capture(unsigned rawMethodStart, unsigned m, BlobReader& methodSigReader)
     {
+        // The host rows describe non-generic instance methods.
+        const bool instanceDefinition = true, genericDefinition = false;
         #include "capture.inc"
     }
 #endif

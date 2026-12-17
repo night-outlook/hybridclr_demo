@@ -228,6 +228,11 @@ static void Matrix(InterpreterImage& image, Il2CppClass& owner, const std::strin
 static void Boundaries(InterpreterImage& image, Il2CppClass& owner)
 {
     Row plain, direct, pinned, indirect;
+    for (uint8_t flags : {0x25, 0x00, 0x60})
+    {
+        plain.Read(image, owner, 0, {flags, 1, 8, 8});
+        Key(plain.method, "ShadowMethodSignatureUnsupported CallingConvention");
+    }
     plain.Read(image, owner, 0, {32, 1, 8, 8});
     direct.Read(image, owner, 1, {32, 1, 8, 31, 9, 8});
     pinned.Read(image, owner, 2, {32, 1, 8, 69, 8});
