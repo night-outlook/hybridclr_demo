@@ -1,6 +1,8 @@
-# M09 · 启动、验签、健康确认与恢复
+# M10 · 平台扩展与集成回归
 
-**2026-12-17 · H4 第二轮 PassedWithExplicitDeferredRisk。** [负责人最终裁决](../History/M09/H4/2026-12-17-round-2/H4-Decision.json)已生效，取代[首轮 Failed](../History/M09/H4/2026-12-17-round-1/H4-Decision.json)及[完整复审报告](../History/M09/H4/2026-12-17-round-2/H4-ReReview.md)中的待裁决措辞。[四项整改](../History/M09/H4/2026-12-17-remediation/README.md)在限定范围关闭，无新增阻断项。负责人接受 R1–R6 延期并继续跟踪，包括原件严格验签失败和分配器退出警告。M10 具备工程准入条件，尚未启动。X02、激活、发行和推送未授权。
+**2026-12-17 · [M10 正式启动](stages/M10-platform-and-integration.md)。** PI 负责平台矩阵和集成，IR 独立审查设计、实现与证据，LV 负责环境核对及实机验证。先确认 Windows x64 执行环境和 Android ARM64 工具链、真机，保留 macOS ARM64 对照。本机固定 Unity 当前仅安装 MacStandaloneSupport。各平台 ON/OFF 验证均为 NotRun。完成跨平台回归和真实业务样本验证后提交 [H5 人工审查](HUMAN_REVIEW_GATES.md)。
+
+**2026-12-17 · H4 第二轮 PassedWithExplicitDeferredRisk。** [负责人最终裁决](../History/M09/H4/2026-12-17-round-2/H4-Decision.json)已生效，取代[首轮 Failed](../History/M09/H4/2026-12-17-round-1/H4-Decision.json)及[完整复审报告](../History/M09/H4/2026-12-17-round-2/H4-ReReview.md)中的待裁决措辞。[四项整改](../History/M09/H4/2026-12-17-remediation/README.md)在限定范围关闭，无新增阻断项。负责人接受 R1–R6 延期并继续跟踪，包括原件严格验签失败和分配器退出警告。X02、激活、发行和推送未授权。
 
 仅限 Unity 2022.3.62f2、macOS 26.5.2 arm64 IL2CPP 隔离 Development ON、固定 M00、实测 P01/P03/P05 和指定故障。使用固定 AOT 入口、私有单写目录、同版本同策略读取器和可信时钟。禁用指令落盘前中断时，监督方须阻止离线启动并可靠重投。旧版读取器不得共用日志。回退须隔离并匹配宿主、运行时、策略、元数据、基线和资源。保留所有失败和未测项。
 

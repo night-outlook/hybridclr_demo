@@ -1,10 +1,10 @@
 # M10 · 平台扩展与受影响历史路径集成回归
 
-状态：待执行。本文不表示代码已修改或测试已通过。
+状态：2026-12-17 由负责人正式启动，当前为设计和平台准备阶段。继承 H4 限定范围及 R1–R6。阶段出口为 H5 人工审查。
 
 前置：M09；平台 runner 准备可在 M08 阶段并行。关联 findings：ASR-011, ASR-012。
 
-所有“新增”文件名是建议实现位置，不是对当前仓库存在性的声明。现有路径均以 `source-baseline.json` 及本地固定 checkout 核对。执行前读取主设计 `../design.revised.md` 与验证矩阵 `../validation-matrix.md`。
+所有“新增”文件名是建议实现位置，不是对当前仓库存在性的声明。现有路径均以 `source-baseline.json` 及本地固定 checkout 核对。执行前读取主设计 `../DESIGN.md` 与验证矩阵 `../VALIDATION_MATRIX.md`。
 
 
 ## 目标
