@@ -1,0 +1,127 @@
+{
+  "gate": "H4",
+  "reviewRound": 1,
+  "verdict": "Failed",
+  "decisionAuthority": "Project owner",
+  "decisionDate": "2026-12-17 America/Los_Angeles",
+  "recordedAt": "2026-12-17T17:40:21.529325-08:00",
+  "ownerStatement": "接受裁决建议",
+  "acceptedRecommendation": "H4 第一轮 Failed",
+  "reviewerThread": "01a27f0d-99b2-7972-9254-b28aaa8b9e99",
+  "reviewedHeads": {
+    "hybridclr_demo": "2e45138f5231a1065ed6b57562659bf86086b655",
+    "hybridclr": "8e701f6fd4595b27950ec59426766a8706b9dfff",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "scope": "Unity 2022.3.62f2, macOS arm64 IL2CPP isolated Development ON, fixed M00, P01/P03/P05 and named fault controls",
+  "executableInputs": {
+    "primary": {
+      "schemaVersion": 1,
+      "unityVersion": "2022.3.62f2",
+      "target": "StandaloneOSX",
+      "architecture": "arm64",
+      "hybridclr": {
+        "url": "https://github.com/night-outlook/hybridclr",
+        "revision": "722a7736edf39094d76759aab1b0c1c6039c3870",
+        "localPath": "../../../assembly_shadow_h1r/hybridclr"
+      },
+      "hybridclrUnity": {
+        "url": "https://github.com/night-outlook/hybridclr_unity",
+        "revision": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+        "localPath": "../../../assembly_shadow_h1r/hybridclr_unity"
+      },
+      "il2cppPlus": {
+        "url": "https://github.com/night-outlook/il2cpp_plus",
+        "revision": "c029e431527cc4da89c6bb373397d465f9da738b",
+        "localPath": "../../../assembly_shadow_h1r/il2cpp_plus"
+      },
+      "demo": {
+        "url": "https://github.com/night-outlook/hybridclr_demo",
+        "revision": "9ca634ae7229a524dff13f1c1a6cdd497c267ad6",
+        "localPath": "../../../assembly_shadow_h1r/hybridclr_demo"
+      }
+    },
+    "diagnostic": {
+      "schemaVersion": 1,
+      "unityVersion": "2022.3.62f2",
+      "target": "StandaloneOSX",
+      "architecture": "arm64",
+      "hybridclr": {
+        "url": "https://github.com/night-outlook/hybridclr",
+        "revision": "8e701f6fd4595b27950ec59426766a8706b9dfff",
+        "localPath": "../../../../assembly_shadow_h1r/hybridclr"
+      },
+      "hybridclrUnity": {
+        "url": "https://github.com/night-outlook/hybridclr_unity",
+        "revision": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+        "localPath": "../../../../assembly_shadow_h1r/hybridclr_unity"
+      },
+      "il2cppPlus": {
+        "url": "https://github.com/night-outlook/il2cpp_plus",
+        "revision": "c029e431527cc4da89c6bb373397d465f9da738b",
+        "localPath": "../../../../assembly_shadow_h1r/il2cpp_plus"
+      },
+      "demo": {
+        "url": "https://github.com/night-outlook/hybridclr_demo",
+        "revision": "9ca634ae7229a524dff13f1c1a6cdd497c267ad6",
+        "localPath": "../../../../assembly_shadow_h1r/hybridclr_demo"
+      }
+    }
+  },
+  "overlays": "Separate per-build overlays, see H4-GateReview.md and the two run indexes",
+  "report": "H4-GateReview.md",
+  "reportSHA256": "69af35e0d28937805e04e8aedacfb1329a375b57a25cf3ef84209dda48d96f90",
+  "reviewChecksumsSHA256": "b910266b66c5d6617dd89229017002f9b03ed3c6586739452fbf3a0b4176ffaf",
+  "evidenceIndexSHA256": "137211e4617101ddca6049865117845f1dc914ceac24fd1f6158efc1d477d8ba",
+  "findings": [
+    {
+      "id": "H4-01",
+      "severity": "High",
+      "title": "A verified disable can be lost on a temporary-file error",
+      "status": "Open",
+      "closureCriteria": "an authenticated, applicable higher disable cannot fall through to any old Ready or LKG after copy, flush, disposal or journal errors. Distinguish failed transport from a verified control. Persist the serial and cleared choices or stop before Begin and require reliable redelivery or reconciliation before resuming. Test Ready-only and LKG states, both retries, interrupted persistence, offline successor, old signed replay and a legitimate newer installation. Retain signed operands, phase, journal, exit, native state and proof of no disallowed business.",
+      "summaryZh": "较高序号的禁用指令已验真，随后临时文件刷新或关闭报错。重试也失败时，代码可能丢弃禁用结果并继续选择旧 Ready 或 LKG。需保证已验真的禁用优先，无法持久化时阻止旧补丁进入 Begin，补测重试、离线重启、旧包重放和更高序号合法恢复。"
+    },
+    {
+      "id": "H4-02",
+      "severity": "High",
+      "title": "Health publication and the reported startup outcome can disagree",
+      "status": "Open",
+      "closureCriteria": "a defined health commit point separates an uncommitted attempt, ambiguous persistence and committed health. Make post-commit telemetry unable to reverse the reported result. Resolve uncertain writes conservatively and preserve a recoverable prior selection. Inject before rename, after rename at directory sync, after successful sync at message emission and at the caller's final acknowledgement. Match exit, journal and fresh offline selection with and without an earlier good patch. Keep the successful Healthy kill as a positive control.",
+      "summaryZh": "健康记录替换成功后，目录同步或日志异常可让当前进程报告失败，后继进程仍按 Healthy 选中新补丁。需明确健康提交点、同步结果不确定时的处置和日志失败语义，覆盖替换前后、目录同步、日志及最终确认失败。"
+    },
+    {
+      "id": "H4-03",
+      "severity": "Medium",
+      "title": "The transaction fault probes stop short of two important return paths",
+      "status": "Open",
+      "closureCriteria": "a meaningful nonempty VM Stage refusal after prior successful members and a real failing Validate return through the coordinator are paired with state, disposition, retained effects, exit and fresh recovery. Preserve the five position controls. Show how a retained or Failed state is handled, separately identifying any fixture-only cases. No baseline fallback after irreversible registration. Do not weaken delivery verification to produce a negative.",
+      "summaryZh": "五个 Stage 位置都测到了空参数拒绝，未进入虚拟机的 DLL 处理。缺员 Validate 的确返回 11，但探针在 Stage 内调用后直接抛错。需补非空 DLL 在已有成员后失败，以及正式协调器收到 Validate 失败返回的路径，逐案核对状态、副作用和下一进程。"
+    },
+    {
+      "id": "H4-04",
+      "severity": "Medium",
+      "title": "The documented fresh run cannot finish its evidence index",
+      "status": "Open",
+      "closureCriteria": "a fresh direct export records its own provenance explicitly, historical replacement records remain mandatory where applicable, and the documented flow produces a complete verifiable index without borrowing an old delta. Test clean, real-delta, missing-required-delta and inconsistent-source cases. Demonstrate finalization from a fresh job or a faithful copied-input end-to-end archive test and preserve failures.",
+      "summaryZh": "文档中的全新作业流程归档时无条件读取历史换源文件 delta.json，新流程没有生成步骤。需区分直接导出与中途换源，验证全新作业完整归档，并拒绝必要凭证缺失或内容不一致。"
+    }
+  ],
+  "residualRisks": {
+    "R1": "仅限 Verified Replace、保守 V1 和原始物理装箱身份。排除 raw Stage、任意保留句柄和显式非零大小的配对开放泛型。",
+    "R2": "仅覆盖本机限定平台、固定镜像及 P01、P03、P05。真实网络、其他平台、并发、回调缺失、业务长期健康和 P05 新字段 705 待读回验证。",
+    "R3": "H1 RSS 增加约 18–19 MiB，R02 首次分配慢约 24%，四次 warm 认证失败。装箱成本与生产性能目标未验证。",
+    "R4": "两份重签前原件严格验签失败，临时重签副本通过。仍需修正签名顺序并重验最终原件。",
+    "R5": "已观察限定事务、Consistent 注册、普通镜像装载与初始化器终止。实际页耗尽、非空 reverse/calli、更多布局及迁移、全线程终止和新原生版本全矩阵仍未验证。",
+    "R6": "测试密钥、私有目录和本地时钟假设仍在。发行信任、实际映射身份、外部防回滚序号下限、磁盘快照回退保护和断电持久性未获证明。"
+  },
+  "riskDisposition": "R1–R6 remain open. No additional risk acceptance. Preserve H3 round 2.",
+  "H4Passed": false,
+  "ReadyForHumanReviewGate": false,
+  "mayEnterM10": false,
+  "M10Started": false,
+  "mayEnterX02": false,
+  "releaseAuthorized": false,
+  "next": "Complete remediation, affected validation, LV evidence verification and independent IR re-review before a new owner-initiated H4 review. No automatic promotion. This decision supersedes pending wording in the unchanged review documents."
+}

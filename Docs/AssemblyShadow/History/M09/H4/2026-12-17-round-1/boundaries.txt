@@ -1,0 +1,5 @@
+Verified four negative byte patterns and four raw two-rejection baseline traces.
+H4-01 source counterfactual only. If both post-Verify flushes throw IOException and later I/O works, the unchanged Ready pointer names signed P01 at sequence 1 despite verified disable 10.
+H4-02 source counterfactual only. A successful rename creates the exact recorded Healthy P03 journal. A sync error after rename or trace exception can still yield a failed return. PID 89700 selected P03 for that journal.
+H4-03 retained evidence. 10 empty-argument returns, native transaction lastError 0. Both incomplete Validate calls occur inside Stage and have lastError 11.
+H4-04 source check. The only delta.json literal in the ON runner is the unconditional archive read. It exists in primary and is absent in diagnostic.
