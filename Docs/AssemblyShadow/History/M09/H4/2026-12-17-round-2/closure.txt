@@ -1,0 +1,18 @@
+Control and health series 22 14 processes 145
+both [24208, 24215, 24223, 24238, 24243, 24251] P01 - - - baseline baseline
+capture [24179, 24186, 24193, 24201] P01 - baseline baseline
+expired [24301, 24309, 24319] P01 - baseline
+unreadable [24326, 24334, 24341, 24346] P01 - - baseline
+bad-signature [24259, 24276, 24293] P01 P01 P01
+restore [24378, 24385, 24393, 24406] P01 P03 - P01
+conflict [24417, 24426, 24436, 24441] P01 P03 - P01
+same [24450, 24458, 24465] P01 P01 baseline
+backup [24353, 24361, 24370] P01 P03 P01
+Additional restart series and core controls matched.
+direct 183b269d46d65f247089d4a55a5ff8651c842f0b 183b269d46d65f247089d4a55a5ff8651c842f0b 281 3281 184
+replacement bf94f61990b4ed7af4f3266e46a9b221240ce074 9ca634ae7229a524dff13f1c1a6cdd497c267ad6 113 1448 127
+Runner exit ledger Counter({'0': 194, '-9': 39, '1': 29, '3': 19})
+Mono Counter({0: 76, 3: 18, -9: 9})
+Prior ON warning counts per exit 0 primary Counter({14: 77})
+Prior ON warning counts per exit 0 diagnostic Counter({14: 9})
+Historical stock fixture log comparison only Counter({(13, True): 94, (0, False): 9})

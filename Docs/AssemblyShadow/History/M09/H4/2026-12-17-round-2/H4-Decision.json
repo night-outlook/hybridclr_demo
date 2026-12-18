@@ -1,0 +1,87 @@
+{
+  "gate": "H4",
+  "reviewRound": 2,
+  "verdict": "PassedWithExplicitDeferredRisk",
+  "decisionAuthority": "Project owner",
+  "decisionOption": "A",
+  "ownerStatement": "A。请记录 H4 最终裁决，并将完整复审报告、四项 findings 的关闭结论和 R1–R6 剩余风险交接给 PI。",
+  "recordedAt": "2026-12-17T19:26:11.841911-08:00",
+  "reviewerThread": "01a27f0d-99b2-7972-9254-b28aaa8b9e99",
+  "recipient": "01a27ca1-c076-7701-8f18-1b1f64c324f1",
+  "scope": "Unity 2022.3.62f2, macOS 26.5.2 arm64 IL2CPP isolated Development ON, fixed M00 and observed P01/P03/P05 combinations and named fault controls. M10 engineering eligibility only.",
+  "conditions": "私有单写根目录、同策略同版本读取、可信时钟、固定 AOT 入口。禁用指令持久化前中断时，监督方须阻止离线启动并可靠重投。不得让旧读取器共用新版日志。回退须隔离并匹配宿主、运行时、策略、元数据、基线与资源。",
+  "reviewedHeads": {
+    "hybridclr_demo": "91da0aac61ccd59f27ab7147a8aa341348ff1c27",
+    "hybridclr": "8e701f6fd4595b27950ec59426766a8706b9dfff",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "executableInputs": {
+    "demoExportBuild": "183b269d46d65f247089d4a55a5ff8651c842f0b",
+    "overlay": "As recorded in the reviewed job",
+    "matrix": "5521ff796103ca988976f8f8c917fcda1b49d221",
+    "independentReview": "205240784c8e68500b5941139b89ecf0fc84744f",
+    "buildGuid": "8f1eedd680474f469dd84ea5496929d1",
+    "gameAssemblySHA256": "3cb6b65b3e263c900e6625427efc816194e4ac4aa8052d0a8bc32aa1ba88631d"
+  },
+  "priorVerdict": "Failed",
+  "priorDecision": "Docs/AssemblyShadow/History/M09/H4/2026-12-17-round-1/H4-Decision.json",
+  "priorDecisionSHA256": "98fafe82c7b39bd397b725e52ef5a75cb49d34ffc6f288e1735cc5880ab2a5ce",
+  "remediationManifestSHA256": "49b2725dac5f1b2185578c978266d736beb58dae85866276c753c09cab1b4d9b",
+  "report": "H4-ReReview.md",
+  "reportSHA256": "ad680c9e6a0c286e479ac68da9098bdd90eaf7bf3e3d9867076363a8f521a08d",
+  "reviewChecksumsSHA256": "d7cf2d10be98c7e9543423dc72106c59073232085778db2695446d9d4a3f5ff8",
+  "evidenceIndexSHA256": "6cdac93a587b9feb3bb90627e7f71b6c40ebfd7873b5f4289512b67c917a9033",
+  "job": "a1c9c840-a797-468e-8b7f-bba95e4528ec",
+  "receipts": {
+    "1254c89b-1565-4fc9-af72-5fb90527b1f4.json": "df4af1ff68e43c67a2c1c2c53d2d4ab93af0a9e24b4e799ce95b202fb2cd3bb3",
+    "26778693-8b52-4441-a522-2c8a2ed59f73.json": "5f0d683ad704131eb1005b0128812615922399072aab0fcbb78d2f39f81364b8",
+    "313b7ebe-291b-4f12-a0f2-af675e1f0543.json": "33d2e059b34beac12c7a2ce0251de124affae4085aa2eddfaec95fa411bc0482",
+    "471a1803-4079-4024-953f-5e75f6ea9794.json": "2b9a880ceb91d76b81476564a28af5588577fd967428e38ca2d471ad9d22c421",
+    "b72f6a8c-9e30-4c9a-8d6a-47a8d6e5f133.json": "ede3036c0f73a9ed71f78ec1cfa8dee1cf1898cc555a315ab26b7466ee163942",
+    "dbf3f804-e75f-434e-af02-3298e8713309.json": "9af3dcb1e5e4f42f7d752246ae58771f5cae38ed47267bba4ab35e6ffc00f12d"
+  },
+  "findings": {
+    "H4-01": {
+      "severity": "High",
+      "status": "Closed",
+      "scope": "Supervised same-policy process recovery",
+      "disposition": "限定关闭。验签前保存待验原文，未决即停，重启复验后清除 Ready 和 LKG 并同步序号。22 组 110 次启动及双槽、重入、过期与损坏用例符合预期。捕获前中断由监督进程重投后才验证离线恢复。"
+    },
+    "H4-02": {
+      "severity": "High",
+      "status": "Closed",
+      "scope": "Process restart at the specified health commit point",
+      "disposition": "限定关闭。新健康记录同步并成功删除备份才算提交。14 组 35 次启动验证了提交前恢复 P01 或基线，提交后日志、确认异常及强杀保留 P03。未模拟真实内核故障或断电。"
+    },
+    "H4-03": {
+      "severity": "Medium",
+      "status": "Closed",
+      "scope": "Nonempty VM Stage refusal and actual coordinator Validate",
+      "disposition": "限定关闭。非空重复 Stage 返回 5，正式协调器收到 Validate 返回 11。均有保留副作用，代次为 0，未发布、未进业务，退出 1，后继均恢复 P01。保留五项空参数对照，Failed 状态注入仅在夹具中验证。"
+    },
+    "H4-04": {
+      "severity": "Medium",
+      "status": "Closed",
+      "scope": "Separate fresh matrix and historical replacement archive",
+      "disposition": "限定关闭。新作业 281 条和历史换源 113 条均完整归档，8 项来源异常遭拒。首次合并命令失败已保留，实际成功的是分步流程。修正后的单命令从零重跑和归档写入中断仍未测。"
+    }
+  },
+  "newBlockingFindings": 0,
+  "acceptedDeferredRisks": {
+    "R1": "仅 Verified Replace、保守 V1、原始物理装箱身份。排除 raw Stage、任意保留句柄及显式非零大小的配对开放泛型。",
+    "R2": "仅本机固定镜像与已测组合。真实网络、其他平台、并发、回调缺失、长期健康及 P05 字段值 705 读回未证。",
+    "R3": "H1 RSS 增加约 18–19 MiB，R02 首次分配慢约 24%，四次 warm 认证失败。装箱成本和生产 SLA 未证。",
+    "R4": "原始应用严格验签仍因 ScriptingAssemblies.json 失败。临时重签副本只用于开发，须调整签名顺序并重验最终原件。",
+    "R5": "新原生版本已运行本轮矩阵。真实页耗尽、非空 reverse/calli、更多布局迁移与全线程终止未证。194/194 正常退出日志各有 14 条 IL2CPP 分配器销毁后释放警告，含 73 次基线，首轮主矩阵 77/77 同样。不能断定泄漏或释放正确，建议同构 ON/OFF 与原版对照并追踪释放调用。",
+    "R6": "依赖测试密钥、私有单写、同策略、可信时钟和可靠重投。发行信任、实际映射身份、外部防回滚序号下限、磁盘快照回退防护与断电持久性未证。"
+  },
+  "disposition": "负责人已明确接受上述范围内的 R1–R6 延期风险，六项均继续跟踪。本裁决取代首轮 Failed 的当前效力及原复审报告和中文意见中的待裁决措辞。保留 H3、H4 首轮原件、全部失败与 NotRun。仅具备进入 M10 的工程条件，本次未授权启动或执行。",
+  "H4Passed": true,
+  "mayEnterM10": true,
+  "M10Started": false,
+  "X02Authorized": false,
+  "activationAuthorized": false,
+  "releaseApproved": false,
+  "pushAuthorized": false
+}
