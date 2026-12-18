@@ -1,0 +1,61 @@
+{
+  "taskId": "1254c89b-1565-4fc9-af72-5fb90527b1f4",
+  "role": "LOCAL_VALIDATION",
+  "sessionIdentifier": "d4efdc2f-8dd4-4b66-bb4b-41fd3f46758e",
+  "status": "COMPLETED",
+  "completedAt": "2026-12-18T03:05:43.508165+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "205240784c8e68500b5941139b89ecf0fc84744f",
+    "hybridclr": "8e701f6fd4595b27950ec59426766a8706b9dfff",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "observedInputSHA": {
+    "hybridclr_demo": "183b269d46d65f247089d4a55a5ff8651c842f0b",
+    "hybridclr": "8e701f6fd4595b27950ec59426766a8706b9dfff",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "observedMatrixRunner": "5521ff796103ca988976f8f8c917fcda1b49d221",
+  "storageV2Acknowledged": true,
+  "gateCredit": false,
+  "job": "a1c9c840-a797-468e-8b7f-bba95e4528ec",
+  "archiveDigests": {
+    "index.json": "6cdac93a587b9feb3bb90627e7f71b6c40ebfd7873b5f4289512b67c917a9033",
+    "processes.json": "56fc8b7f71c97e220c52824833fa3f7d8c5b2152f3ed4518456a78eb76dc8569",
+    "deliveries.json": "57ab1ab7fd8957d2ca73699b74b8b07c9e87923a9462a61a36377e6e4d16e48a"
+  },
+  "diagnosticCounts": {
+    "processes": 281,
+    "snapshots": 3281,
+    "exits": {
+      "0": 194,
+      "1": 29,
+      "3": 19,
+      "-9": 39
+    },
+    "reportFiles": 184,
+    "attemptFiles": 2050,
+    "remainingSlots": 62,
+    "prelaunchRefusals": 8
+  },
+  "pair": {
+    "buildGuid": "8f1eedd680474f469dd84ea5496929d1",
+    "target": "25105aedd8340b8307ce81cacd4749c18e21f8202a859e6bab9ee7f39e4ba62b",
+    "native": "3cb6b65b3e263c900e6625427efc816194e4ac4aa8052d0a8bc32aa1ba88631d",
+    "baseline": "a8e1e9a724ca37f77e95066df028449a1871ba525a451f1ba026357bd9b923a6"
+  },
+  "disposition": "Verified affected remediation observations; recommend a bounded round-two human H4 review after independent IR disposition. Round-one Failed remains effective; no pass, M10/X02 or release credit.",
+  "findings": [
+    "Committed remediation/run index, deliveries and processes match raw review files byte-for-byte. Independently joined 281 distinct Gateway PIDs, exact argv/executable/source/fault/attempt and log hashes, 2,050 indexed attempt files, all 3,281 diagnostic/recovery pairs with state/gen/disposition and journal hashes, 249 per-attempt slot entries and 62 surviving complete slot byte identities. Teardown telemetry joins 194 exit-0 PIDs; other exits rely on supervisor/attempt records. Counts by suite reproduce 145 boundaries + 34 restarts + 72 mixed + 30 others. Prelaunch eight refusals are separate no-launch records; Mono 103 is fixture-only and not part of 281.",
+    "Actual export/Player base 183b269d4 plus overlay, build runner same, successful separate matrix runner 5521ff796, archive/review HEAD 205240784. Matched direct export tree tar (1,344 files), ten overlay digests, pinned installed source receipts (98 core/930 IL2CPP entries with exactly three generated file exceptions), restored initializer/settings originals, 62 linked DLLs, all 27 sealed app files and recomputed target. GUID 8f1eedd6…, native 3cb6b65b… core 8e701f6; not either older app or review HEAD. Using public bytes only validated five policy/admission pairs, eight envelopes/121 member occurrences, provider and observed staged MVID joins, control signatures and slot identities. Original ScriptingAssemblies.json seal failure remains; final ad hoc strict success is a retained log observation, not re-sign or rerun, production authority or mapped-image attestation.",
+    "H4-01, bounded pass of affected observations: across 22 Ready/LKG case directories and 110 PIDs, each exact signed serial-2 pending control fenced copy/flush/disposal/rename/sync/clear/kill before selection, correct one vs two Fetch and zero vs one retry reject; next offline PID clears both choices, reaches baseline at serial 2, refuses old P01, then legitimately accepts P03 serial 3. Additional restart rows verify both pointers with higher serial 4 and second interruption, bad signature cleared and P01 preserved, intake-valid then expired pending consumed after downtime, malformed/unreadable pending stops pre-Begin until restored, and capture-before-persistence failure stops then succeeds after supervisor redelivery. Last case is explicitly not unattended offline recovery. Repository.cs:58–64,104–132,150–191. The retained Dispose-throw check is separate host evidence, not a Player kernel I/O fault.",
+    "H4-02, bounded pass of affected observations: 14 empty/prior-good groups (35 PIDs) separate BeforeRename, DirectorySync, HealthUnlink and successful post-commit Healthy/OK/Healthy-kill. Journal/health.pending and native states prove interrupted attempts revert to prior P01 or embedded baseline, while committed paths reopen P03. Supplemental backup creation obstruction, interrupted restore, conflicting backup refusal and same-LKG failed attempt restore/retire behavior match fresh PID outcomes. Repository.cs:77–89,134–147,240–249. Healthy and OK trace-sink exceptions are after append; complete missing line is only supplemental Mono, not independently a real Player control. No real directory-fsync error or power-loss claim; private same-policy single-writer directory and explicit reconciliation matter.",
+    "H4-03, real VM/coordinator closure at named scope: repeat PID 23671 Stage2 sends exact previously staged nonempty first-member bytes after two valid stages; DuplicateAssemblyName 5 and retains 50,688 bytes. Validate PID 23646 sends four of five members; normal Step sees ClosureMemberMissing 11 and retains 117,248 bytes. Both Staging/2, gen 0, disposition 1, exit 1, no Abort after Consistent, no publication, ordinary, business or same-process fallback; 23689 and 23663 reopen prior exact signed P01. Five empty icall refusals remain controls, not equivalent. Failed/8 synthetic injection is fixture-only. Terminal 24147/24163 separately show native result 19/query 0/state 9/gen 1, six rejection throws, hard exit and no handoff; 24156/24170 restore P01/baseline. P05 positive and fresh revert confirmed (24045→24052, 24067→24074 and 24097→24107); field 705 is NotRun.",
+    "H4-04, direct and historical archive paths evidenced: direct source receipt and signed Player complete review match committed and raw outputs; retained public re-read after private-key removal reports byte-identical three outputs. Historical replacement index yields 113 rows/1,448 snapshots and exact output hashes from independently reviewed old primary archive; mandatory four-file delta bf94f6199→9ca634ae7 and historical core 722a7736 preserved. checks/provenance-r2b.txt has two positives and eight scoped missing/source/archive/overlay refusals before publish. First combined command built but stopped at M08 evidence import before any Player spawn (checks/fresh.log); clean-interpreter fix build.py:77–79 is source-only for combined command. Successful separated real matrix and atomic archive did run. No fresh end-to-end one-command rerun or forced interrupted-finalizer proof; do not hide failure or substitute counts.",
+    "Residuals for human decision: keep H3 R1–R6 and all previous failures. 194/194 exit-0 logs have exactly 14 allocator-destroyed warnings after telemetry (no leak or clean teardown conclusion); original strict seal failures, actual network, foreign callbacks/concurrency, real page exhaustion, full process-wide poison and power-loss durability remain outside measured scope. Physical App/local test signer/pinned closed-world evidence only. Submit under narrow isolated development scope and explicit NotRun list; gate adjudication is owner-only."
+  ],
+  "notRun": [
+    "No Player, Unity, builds, helper scripts, archive or signature tools executed, no private-key or .private access, cleanup, activation or gate changes. Historical/public readback logs reconciled, not replayed."
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "taskId": "b72f6a8c-9e30-4c9a-8d6a-47a8d6e5f133",
+  "role": "INDEPENDENT_REVIEW",
+  "status": "COMPLETED",
+  "sessionIdentifier": "6f6bce74-0029-419f-ae32-25f8be5b27ea",
+  "completedAt": "2026-12-18T03:03:44.446657+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "205240784c8e68500b5941139b89ecf0fc84744f",
+    "hybridclr": "8e701f6fd4595b27950ec59426766a8706b9dfff",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "storageV2Acknowledged": true,
+  "priorReceipt": "RESULTS/26778693-8b52-4441-a522-2c8a2ed59f73.json",
+  "verdict": "Close H4-01 through H4-04 for the named isolated private single-writer same-policy macOS arm64 Development ON profile and recommend same-gate human re-review. No concrete blocker in this scope. The owner round-one Failed decision remains controlling until a new decision. No gate credit, M10, X02 or release authorization.",
+  "basis": [
+    "hybridclr_demo:Docs/AssemblyShadow/History/M09/H4/2026-12-17-round-1/H4-Decision.json:77\u2013126",
+    "hybridclr_demo:Docs/AssemblyShadow/History/M09/H4/2026-12-17-remediation/README.md:3\u201327",
+    "hybridclr_demo:Docs/AssemblyShadow/History/M09/H4/2026-12-17-remediation/pins.json:25\u201373"
+  ],
+  "evidence": {
+    "rawRoot": ".assembly-shadow-outputs/a1c9c840-a797-468e-8b7f-bba95e4528ec/",
+    "exportedDemo": "183b269d46d65f247089d4a55a5ff8651c842f0b plus measured overlay",
+    "buildRunner": "183b269d46d65f247089d4a55a5ff8651c842f0b",
+    "matrixRunner": "5521ff796103ca988976f8f8c917fcda1b49d221",
+    "installedNative": "8e701f6fd4595b27950ec59426766a8706b9dfff",
+    "unity": "2022.3.62f2 StandaloneOSX arm64",
+    "buildGUID": "8f1eedd680474f469dd84ea5496929d1",
+    "baselineSHA256": "a8e1e9a724ca37f77e95066df028449a1871ba525a451f1ba026357bd9b923a6",
+    "gameAssemblySHA256": "3cb6b65b3e263c900e6625427efc816194e4ac4aa8052d0a8bc32aa1ba88631d",
+    "reviewIndexSHA256": "6cdac93a587b9feb3bb90627e7f71b6c40ebfd7873b5f4289512b67c917a9033",
+    "validation": "Read back 281 distinct PID/argv/trace/exit records, 3281 matching native snapshot pairs and 2050 attempt artifact hashes; 194 normal, 29 native stops, 19 late stops, 39 SIGKILL. Joined 184 report hashes with the committed index, all three byte-identical raw and committed review records, 27 seal entries, direct tar reproduced from the fixed Git object and ten overlay hashes. Verified five admission and policy signature pairs, all listed package headers with public material, 121 manifested member occurrences, four signed disable operands and 62 surviving complete slots. Separate historical or supplemental records were not treated as fresh executable or rerun proof."
+  },
+  "findings": [
+    {
+      "id": "H4-01",
+      "status": "Closed in measured private same-policy process-restart scope",
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Delivery.cs:158\u2013184",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Repository.cs:43\u201369,104\u2013131,150\u2013199",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/restarts.py:25\u201370",
+        ".assembly-shadow-outputs/a1c9c840-a797-468e-8b7f-bba95e4528ec/boundaries/",
+        ".assembly-shadow-outputs/a1c9c840-a797-468e-8b7f-bba95e4528ec/restarts/",
+        "hybridclr_demo:Docs/AssemblyShadow/History/M09/H4/2026-12-17-remediation/checks/dispose2.log"
+      ],
+      "assessment": "110 attempts establish Ready-only and LKG-only capture, no old selection after capture despite copy/flush/dispose/log/journal boundary faults, offline reconciliation, both pointers cleared with serial 2, rejection of old P01 and installation of higher P03. Distinct Ready+LKG case includes another kill on reconciliation with serial 4, preserving the disable; authentic control captured before expiry is rechecked after expiry, invalid signature clears/retries, truncated pending blocks before Begin and resumes only upon restoration. Capture failure itself has no durable marker: 24186 stopped before Begin, the supervisor explicitly withheld offline boot, 24193 received fresh redelivery and only then 24201 reopened offline. This operational hold/redelivery condition is required, not a repository guarantee for arbitrary manual offline boot after an uncaptured control. Actual input Stream.Dispose failure is supplemental from the committed fixture; Unity trace seams are not kernel-error tests."
+    },
+    {
+      "id": "H4-02",
+      "status": "Closed for measured process commit and recovery boundaries",
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Repository.cs:77\u201394,134\u2013147,240\u2013249",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Startup.cs:172\u2013184",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/OnProbe.cs:105\u2013122",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/restarts.py:38\u201385",
+        ".assembly-shadow-outputs/a1c9c840-a797-468e-8b7f-bba95e4528ec/boundaries/",
+        "hybridclr_demo:Docs/AssemblyShadow/History/M09/H4/2026-12-17-remediation/checks/dispose2.log"
+      ],
+      "assessment": "35 boundary attempts with and without P01 show health.pending before the commit point, fallback to complete prior P01/baseline on pre-unlink failure even with visible Healthy, and P03 stability after unlink across telemetry/OK exceptions or Healthy kill. Separate backup obstruction, conflicting marker, kill during restore and interrupted same LKG prove conservative restart. Commit point is successful marker removal after sync of Healthy; no managed fallback or false healthy inferred from a line. Measured Player Healthy and OK seams throw after append; actually absent Healthy line is supplemental Mono only. No claim of lossless ACK or kernel/power-loss durability."
+    },
+    {
+      "id": "H4-03",
+      "status": "Closed for named native refusal and retained-effects cases",
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Startup.cs:81\u2013117",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/OnProbe.cs:147\u2013159",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/evidence.py:73\u201381",
+        ".assembly-shadow-outputs/a1c9c840-a797-468e-8b7f-bba95e4528ec/mixed/repeat/2.diagnostics",
+        ".assembly-shadow-outputs/a1c9c840-a797-468e-8b7f-bba95e4528ec/mixed/validate/2.diagnostics"
+      ],
+      "assessment": "Repeated authenticated nonempty member after two real Stage successes returns DuplicateAssemblyName 5, 50,688 retained bytes (PID 23671). Four successful members then the regular coordinator Validate call returns ClosureMemberMissing 11, 117,248 bytes (PID 23646). Both state 2/disposition 1/gen 0, unpublished; do not Abort after Consistent, no Commit/ordinary/business, external exit 1, distinct healthy P01 successors 23689/23663. This is real retained-state evidence, not a native Failed-state injection; synthetic Failed and all five empty Stage position controls remain distinct. Delivery verification was not disabled."
+    },
+    {
+      "id": "H4-04",
+      "status": "Closed for direct and historical replacement archive finalization",
+      "sources": [
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/provenance.py:14\u201348",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/archive.py:17\u201323,90\u2013122",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/build.py:67\u201379",
+        "hybridclr_demo:Docs/AssemblyShadow/History/M09/H4/2026-12-17-remediation/checks/fresh.log",
+        "hybridclr_demo:Docs/AssemblyShadow/History/M09/H4/2026-12-17-remediation/checks/provenance-r2b.txt",
+        "hybridclr_demo:Docs/AssemblyShadow/History/M09/H4/2026-12-17-remediation/checks/replacement-index.json"
+      ],
+      "assessment": "Direct export receipt, integer process coverage, verified overlay and atomic review-directory publication are joined to the current fresh artifact without a historical delta. Committed copied-input evidence records replacement-path archive of 113 historical attempts with the authentic delta and four negative controls each for direct/replacement; historical job not reopened under this scope. The first combined runner stopped at M08/M09 evidence import collision before any launch; fixed matrix ran separately in a clean interpreter against the same untouched build. Do not credit a successful build-to-matrix single-command replay."
+    }
+  ],
+  "residualRisks": {
+    "R1": "Verified Replace only, conservative V1 and physical boxing identity. No raw Stage authority, arbitrary retained handles or paired explicit nonzero open-generic ClassSize.",
+    "R2": "Only this isolated Mac arm64 Development profile, fixed M00, P01/P03/P05 and named fault controls. No actual production networking, other platforms, concurrent startup, missing callback containment, service health, or P05 field 705 readback.",
+    "R3": "Retain H1 18\u201319 MiB RSS, R02 ~24% first allocation increase, four warm failures and unquantified boxing cost. No production SLA.",
+    "R4": "The historical original signature failures and new pre-final ScriptingAssemblies.json strict refusal remain. Later strict success is for an ad hoc development seal only.",
+    "R5": "Specific native paths on 8e701f6, not allocator exhaustion, final page boundary, nonempty reverse/calli, wider migration/layout or all-thread shutdown. Independently counted exactly 14 IL2CPP Free after allocator was destroyed warnings in each of 194 normal exits after MemoryLeaks output. Prior reported 77/77 retained; neither clean shutdown nor a memory leak is proved.",
+    "R6": "Trusted private root, same policy, local trusted clock, local test authority and supervised redelivery before unpublished controls are reconciled. No external floor, continuous mapped-image attestation, malicious writer or snapshot protection, physical power loss, release custody or same-process rollback."
+  },
+  "notRun": [
+    "No private directory/key access, runner execution, build, Unity or Player launch, signing, activation, retries, cleanup, checkout edits, delegation, push or gate change."
+  ],
+  "executionAuthorized": false,
+  "gateCredit": false
+}

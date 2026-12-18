@@ -1,6 +1,6 @@
 # Assembly Shadow progress
 
-**2026-12-17 · H4 第一轮 Failed。** [负责人裁决](../History/M09/H4/2026-12-17-round-1/H4-Decision.json)和[完整报告](../History/M09/H4/2026-12-17-round-1/H4-GateReview.md)优先于旧就绪记录。禁用控制、健康提交、VM 负例及导出归档共四项待修复。保留 R1–R6。完成实测、LV 核证及 IR 独立关闭后自动回传原审查线程。未进入 M10、X02 或发行。
+**2026-12-17 · H4 第二轮待审。** [首轮 Failed 裁决](../History/M09/H4/2026-12-17-round-1/H4-Decision.json)仍有效。[整改与独立复核](../History/M09/H4/2026-12-17-remediation/README.md)已完成。281 个真实进程、3,281 对原生快照，LV 已核证，IR 确认四项在限定范围满足关闭条件。PI 按授权回传原 GateReviewer，等待负责人裁决。保留 R1–R6、签名失败、退出警告及未测项。未启动 M10、X02 或发行。
 
 **2026-12-17 · 已就绪，待 H4 人工审查。** [M09 原生启动与恢复](../History/M09/2026-12-17-native/README.md)覆盖 macOS arm64 隔离 Development ON。IR 和 LV 均建议按限定范围提交。主试验 113 个进程对应 722a7736，诊断复验 15 个进程对应 8e701f6，后者两次确认原生返回 19、状态 9、代次 1，后继进程分别恢复 P01 和基线。保留 R1–R6、首次失败和 NotRun。未裁决 H4，未进入 M10、X02 或发行。下文为历史记录。
 
