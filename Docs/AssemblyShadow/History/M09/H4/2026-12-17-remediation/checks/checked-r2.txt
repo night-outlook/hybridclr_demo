@@ -1,0 +1,9 @@
+mixed/repeat [23653, 23671, 23689] 5 2 50688
+mixed/validate [23628, 23646, 23663] 11 4 117248
+boundaries/disable AS09.1 dev 25105aedd8340b8307ce81cacd4749c18e21f8202a859e6bab9ee7f39e4ba62b Disable 2 4102444800 disable 6346df56e2c80339f898177e471a38e2fde68d19fb3cb219a97a554b997f821f
+restarts/higher AS09.1 dev 25105aedd8340b8307ce81cacd4749c18e21f8202a859e6bab9ee7f39e4ba62b Disable 4 4102444800 disable ef63fa6369b9b712449e495bb89d7a3866ed973450dc4886775443a016fcdc9f
+restarts/short AS09.1 dev 25105aedd8340b8307ce81cacd4749c18e21f8202a859e6bab9ee7f39e4ba62b Disable 2 1797561911 disable 13dfb8165cf7027ace9ec52128a92f1547523392329d352ca1f1026f6de3358c
+recovery/input/disable AS09.1 dev 25105aedd8340b8307ce81cacd4749c18e21f8202a859e6bab9ee7f39e4ba62b Disable 10 4102444800 disable afd9bf33d391d2e03b35f6fdff49f668b66d3860e129e66bd973578b16e291bb
+281 Counter({0: 194, -9: 39, 1: 29, 3: 19}) 3281
+Counter({'boundaries': 145, 'mixed': 72, 'restarts': 34, 'recovery': 9, 'resource-proof': 9, 'negative': 4, 'initializer': 3, 'single-proof': 2, 'initializer-baseline': 2, 'control': 1})
+Allocator shutdown warnings in logs 194

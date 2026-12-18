@@ -1,0 +1,52 @@
+{
+  "taskId": "313b7ebe-291b-4f12-a0f2-af675e1f0543",
+  "role": "LOCAL_VALIDATION",
+  "sessionIdentifier": "d4efdc2f-8dd4-4b66-bb4b-41fd3f46758e",
+  "status": "COMPLETED",
+  "completedAt": "2026-12-18T01:57:33.786870+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "3b734966f572a842e8058a99434dbabed8c04d87",
+    "hybridclr": "8e701f6fd4595b27950ec59426766a8706b9dfff",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "storageV2Acknowledged": true,
+  "gateCredit": false,
+  "disposition": "Source preflight: H4-03 probes and direct export wiring are present; execution and finalizer/readback completeness remain unproved. H4 round one Failed unchanged.",
+  "sourceDigests": {
+    "OnProbe.cs": "712b90511a6495a5749ad5a0682abe31c62717cfad44683fff2fa20ef216b37d",
+    "evidence.py": "01a8c3c7afe9cbdd8161d4c3d727ea061eba17479d9f26db2e937b3db3f31bb4",
+    "build.py": "782eafbd9a959a1aa5741e5e51c152bf81292a760ac971e3abfd2ee1178e08ab",
+    "archive.py": "fe9ad908d648020686054b7300351651da6b0de6f4a505fac69e6596c36f26f5",
+    "provenance.py": "1d51da541b8fc853166c0e9e91279896e0a333ca3867cc3405b997910cdd06c0",
+    "test_provenance.py": "eab4bcf02819192e3ae20bb7cc2c9a48f31035db45ff7ebfdc9493032e4e1ffa",
+    "matrix.py": "f9d7863e8fcc6a6d802313fa7704bcad1867feb8abe8e66a911febe61a4253d2",
+    "batch.py": "c322fef86c488371099a50737d27864c108033014368023dab73eb66a403de39",
+    "boundaries.py": "636eb6533110e6d260d41188bff0603c1cd879a35136389d7fcecd981255c4b7"
+  },
+  "expectedFresh": {
+    "processes": 247,
+    "exits": {
+      "0": 173,
+      "1": 26,
+      "3": 15,
+      "-9": 33
+    },
+    "mixed": 72,
+    "boundaries": 145,
+    "other": 30,
+    "prelaunchRefusals": 8,
+    "historicalReplacement": 113
+  },
+  "findings": [
+    "H4-03 source path is real and bounded. OnProbe.cs:156\u2013165 keeps a verified member, submits it unchanged at Stage2 after two successes, logs the actual substituted SHA. Pinned il2cpp_plus/vm/AssemblyShadow.cpp:1126\u20131153 identifies it and refuses DuplicateAssemblyName=5 before allocating another skeleton; unlike empty-argument controls it crosses the icall boundary. Startup.cs:99\u2013115 skips only the final test submission (full plan still verified/reserved, no synthetic Stage success), runs normal Validate icall and feeds ClosureMemberMissing=11 from VM CheckClosure into Step. OnProbe.cs:54\u201369 enables the internal flag only for named isolated fault. Because Consistent providers were already registered, Step does not Abort or hand off; fresh process must restore P01. Proof is retained Staging/2 disposition 1/gen 0 with nonzero retained bytes, not Failed/8, poison or proof of undo.",
+    "ON/evidence.py:45\u201381 connects actual SHA and ordered provider hashes; native staged MVIDs, stage count 2 vs 4, error 5 vs 11, retained bytes across diagnostics/recovery and no publication/Abort/effects; ON/batch.py:34\u201349 requires a healthy P01 first and after each of repeat/validate. Preserve five zero-byte Stage controls. Budget is separately oversize final P03 declaration with Abort/7, not the duplicate or retained path. For any future receipts verify actual raw attempts and P01 slot bytes/checksum, not PASS summary or expected exit alone; all current runs NotRun.",
+    "Counted source-only roster: mixed 25 groups /72 launches (control 5 + five Stage pairs 10 + eleven 3-row cases 33 + eight crash triples 24); boundaries 36 groups /145 (22 control\u00d75, seven empty\u00d72, seven prior\u00d73). Others 30 = control 1, single 2, negative 4, recovery 9, resources 9, initializer 3 and initializer-baseline 2. Total expected 247 distinct PIDs: 173/26/15/33 for 0/1/3/-9, plus eight prelaunch refusals, no PIDs. Historical replacement 113, no fresh-case credit. H4-01/02 boundary exceptions are trace-side before/after injections and SIGKILL, not real kernel storage failures or power loss.",
+    "H4-04 wiring: README:67\u201372,85 uses M09_RUN_MATRIX=1 with fresh UUID, Unity executable and PI workspace lock; build.py:43\u201379 emits export.json with archive hash, installs, overlays/binds, builds, delivers P01/P03/P05/InitFail, calls matrix then summarize. Matrix.py:17\u201337 creates the five admission roots, runs boundary series and finalizer. No unconditional historical delta read in direct mode. provenance.py:14\u201348 rehashes the Git tar, rejects mixed receipt modes and requires initial-pins and exact changed files in replacement mode. archive.py:15\u201321 checks provenance before building outputs in same-parent temp and rename; :87\u2013109 gates per-directory counts and indexes final output hashes. Keep resume/recheck as historical routes. README recheck-index command must run after the exec build returns, not as a subsequent line in its replaced shell. V2 supervise peak literal 10 GiB is not a measurement; owner should confirm conservative entire-command peak including matrix and a pinned arm64 Node/private PackageCache seed before any heavy authorization.",
+    "Remaining finalizer joins: archive.py:36\u201395 checks PID uniqueness, counts, basic trace/state, pair signatures and seals; it does not call launch-side evidence.reconcile or independently rejoin exact exe/source/fault/root/logfile argv, named attempt/successor matrix outcomes and per-state/slot/pending hash evidence. Per-success journal is optional there; refusal gate is only len==8. Do not reapply evidence.reconcile verbatim offline: it reads mutable shared case root and rewrites .state; use retained immutable per-attempt snapshots/slot receipts or manual independent readback. For acceptance require independently pinned exit distribution, case roster and signed inputs/effects, or an explicit LV raw cross-check. Positive test_provenance.py:8\u201312 verifies export modes only, not historical full archive; negative :13\u201340 checks missing/source/archive/overlay before publish but no output-write interruption or two end-to-end successful archives. A healthy direct run with final review plus readback and a read-only replacement-to-new-output replay are still needed.",
+    "Provenance limits: verify_export validates only listed overlays against disk and source for required startup files, not full extracted/compiled tree nor independent expected quartet from dispatch; harbor.py:30\u201338 derives workspace HEADs and seed settings from live checkout. build.py:52\u201362/outside overlays uses adapter copy, ProjectSettings and package rebinding/cache; bind and structural/consumer mutate controlled files. Keep external expected pins, runner/overlay revisions, installer/baseline receipts and restoration digests tied in archive readback. Reject missing required editor/bind evidence, undeclared drift and cross-pair inputs rather than inferring from export tar hash. No cross-credit to old Player or any fix closure based on this source review."
+  ],
+  "notRun": [
+    "No runner, probe, app, Unity, build, signature command, provenance harness, archive finalization, cleanup or checkout edits. Counts derived from committed source only."
+  ]
+}

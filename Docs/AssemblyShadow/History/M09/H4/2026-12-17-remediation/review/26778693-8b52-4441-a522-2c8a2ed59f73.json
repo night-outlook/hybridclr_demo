@@ -1,0 +1,65 @@
+{
+  "taskId": "26778693-8b52-4441-a522-2c8a2ed59f73",
+  "role": "INDEPENDENT_REVIEW",
+  "status": "COMPLETED",
+  "sessionIdentifier": "6f6bce74-0029-419f-ae32-25f8be5b27ea",
+  "completedAt": "2026-12-18T01:56:51.507027+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "3b734966f572a842e8058a99434dbabed8c04d87",
+    "hybridclr": "8e701f6fd4595b27950ec59426766a8706b9dfff",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "storageV2Acknowledged": true,
+  "priorReceipt": "RESULTS/dbf3f804-e75f-434e-af02-3298e8713309.json",
+  "verdict": "No remaining direct source counterexample to the two round-one defects under private single-writer same-policy process restart after successful capture. Ready for separately authorized validation with the closure gaps below; not ready for H4 closure. Owner round-one Failed stands.",
+  "findings": [
+    {
+      "id": "H4-01",
+      "status": "Original authenticated-disable loss counterexample addressed in source; open for measured closure",
+      "sources": [
+        "hybridclr_demo:Docs/AssemblyShadow/History/M09/H4/2026-12-17-round-1/H4-GateReview.md:24\u201330",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Delivery.cs:158\u2013184",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Repository.cs:43\u201369,104\u2013131,150\u2013199",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Startup.cs:134\u2013146",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/README.md:87"
+      ],
+      "assessment": "For the bounded exact zero-member frame, target/key/floor/expiry/framing checks precede durable control.pending and RSA follows it. The catch refuses to retry or select over a captured or uncertain control. A definitive bad signature during intake clears then permits retry; verification/runtime/I/O failure on reopening a published marker throws, never reaching Select. Disabled state and serial are synced before marker removal; if a Disabled rename was visible but not synced, next open re-verifies, syncs the state and clears the marker without reinstating Ready/LKG. Recheck with intake-time expiry is scoped to the same policy/trusted root. A capture failure before marker rename stops the current process before RSA, but a manual offline successor with no marker can still select old Ready/LKG: reliable redelivery or an external inhibit is an operational prerequisite, not enforced by this repository. Do not claim the pre-capture window recovered offline or allow the operator to resume offline before reconciliation."
+    },
+    {
+      "id": "H4-02",
+      "status": "Original health rename or telemetry contradiction addressed in source; open for measured closure",
+      "sources": [
+        "hybridclr_demo:Docs/AssemblyShadow/History/M09/H4/2026-12-17-round-1/H4-GateReview.md:32\u201340",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Repository.cs:41\u201355,77\u201394,134\u2013148,240\u2013255",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Startup.cs:168\u2013192",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/OnProbe.cs:105\u2013122"
+      ],
+      "assessment": "Healthy backs up the BusinessStarted record, syncs the new journal, then deletes health.pending as the process-restart commit. At reopen a matching backup beats a visible but not committed Healthy state; the atomic restore consumes the marker only by replacing it with the same intervening BusinessStarted journal, so interruption after that rename still has the pending attempt. Normal recovery drops the attempted slot, preserves a different prior LKG, and does not roll back the serial. Missing/corrupt/conflicting backup state stops selection when the marker is present. Post-commit Healthy log failure is swallowed, and the measured ON host latches ok before best-effort OK logging. No evidence of OS power-loss durability, unknown storage semantics, arbitrary host acknowledgement behavior or a supported legacy/mixed-version reader. Same-LKG interruption intentionally retires that digest; it is not recovery to itself."
+    },
+    {
+      "id": "IR-M09-H4-PREFLIGHT-01",
+      "severity": "Medium",
+      "status": "Evidence-plan gap, not a defect in the ordinary post-capture path",
+      "sources": [
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/boundaries.py:6\u201346",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/OnProbe.cs:23\u201345",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/evidence.py:21\u201339",
+        "hybridclr_demo:Docs/AssemblyShadow/History/M09/H4/2026-12-17-round-1/H4-GateReview.md:30,40"
+      ],
+      "assessment": "The declared 36 rows cover Ready-only and LKG-only controls, first-fetch retry, post-capture copy/flush/dispose, Disabled rename/sync/clear, health before/after rename, pre-unlink, and post-commit log/ACK with and without prior LKG. The I/O labels mostly throw in the trace sink before the next storage operation (and Healthy/OK throw after appending); these do not independently show a missing log/ACK or actual fsync/close/unlink failure. No fault point is provided in Backup or RestoreAttempt, no second failure during restart recovery, and no fresh-process matrix for unresolved/corrupt control, definitive invalid-signature clear/retry, delayed expiry, or simultaneous Ready+different LKG. Log absence must not be used as proof of Native refusal or health failure. Healthy exit alone does not independently prove which prior slot survived."
+    }
+  ],
+  "requiredValidation": [
+    "Keep the planned matrix and exact per-process marker/slot/exit/diagnostic joins, but add a capture-before-publish fault and explicit reliable redelivery or operator hold with no offline stale resumption. Include Ready+distinct LKG plus invalid-signature-clears, verifier/read uncertainty stops, expired-after-capture same-policy recovery, and a restart interrupted during Disabled persistence/marker cleanup. Assert both old pointers cleared and sequence raised before Begin, old replay stays baseline, valid newer install succeeds. Distinguish version-mixed or hostile-root behavior as out of scope.",
+    "Add a health backup creation failure and a restart interrupted while restoring the backup, and one post-commit telemetry/ACK fault that omits the line rather than appending it first. At each boundary check exact backup and visible journal, result/exit, unique fresh successor selection and whole code/resource identity. Include conflicting backup and interrupted current-LKG cases. For real syscall error claims use appropriately controlled operation-level seams or real fault evidence and label those separately from trace-based injection; no power-loss inference."
+  ],
+  "outOfScope": [
+    "H4-03/04 closure not reviewed in this H4-01/02 task. R1\u2013R6 and first-round failures retained. No H4 gate action, M10, X02 or release."
+  ],
+  "notRun": [
+    "No runtime, test, Unity, build, launch, signing, key/pool access, checkout mutation, cleanup, delegation or push."
+  ],
+  "executionAuthorized": false,
+  "gateCredit": false
+}

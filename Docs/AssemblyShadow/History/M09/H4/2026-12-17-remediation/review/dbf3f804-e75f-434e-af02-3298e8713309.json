@@ -1,0 +1,92 @@
+{
+  "taskId": "dbf3f804-e75f-434e-af02-3298e8713309",
+  "role": "INDEPENDENT_REVIEW",
+  "status": "COMPLETED",
+  "sessionIdentifier": "6f6bce74-0029-419f-ae32-25f8be5b27ea",
+  "completedAt": "2026-12-18T01:48:49.045969+00:00",
+  "actualSHA": {
+    "hybridclr_demo": "f937c8805a8dc794b722a52612ca301497c91de3",
+    "hybridclr": "8e701f6fd4595b27950ec59426766a8706b9dfff",
+    "hybridclr_unity": "5ee5c3b6b6819c0ce41ec07080b241489340315d",
+    "il2cpp_plus": "c029e431527cc4da89c6bb373397d465f9da738b"
+  },
+  "storageV2Acknowledged": true,
+  "verdict": "The proposed two-marker designs can address H4-01/02 for a private single-writer process-restart profile, subject to explicit ambiguity and commit-point semantics. Pinned source is not remediated. Owner H4 round-one Failed is controlling; no submission, gate or execution credit.",
+  "basis": [
+    "hybridclr_demo:Docs/AssemblyShadow/History/M09/H4/2026-12-17-round-1/H4-Decision.json:2\u20139,77\u2013126",
+    "hybridclr_demo:Docs/AssemblyShadow/History/M09/H4/2026-12-17-round-1/H4-GateReview.md:22\u201354,99\u2013110",
+    "hybridclr_demo:Docs/AssemblyShadow/Plan/CURRENT_STATUS.md:1\u20135"
+  ],
+  "findings": [
+    {
+      "id": "H4-01",
+      "severity": "High",
+      "status": "Open; design acceptable with required preconditions",
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Delivery.cs:122\u2013186",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Repository.cs:27\u201360,65\u2013125,128\u2013150",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Startup.cs:128\u2013146",
+        "hybridclr_demo:Docs/AssemblyShadow/History/M09/H4/2026-12-17-round-1/H4-GateReview.md:24\u201330"
+      ],
+      "assessment": "Current Verify can authenticate while generic install copy/flush/close is still fallible; the retry catch can discard the verified disable and return to old selection. Separate the no-member control path. Bounded framing including EOF and exact raw prefix/header/signature must precede publishing an explicitly untrusted pending-control record, with file flush, rename, directory sync under lock before RSA or applicability acceptance. Do not advance the serial or clear slots based on a hint, incomplete frame or pending filename. If durable capture fails, stop before Begin; without a durable marker an offline successor cannot infer what was seen, so require reliable redelivery or an independently durable inhibit before resuming stale choices. Do not claim every received byte survives failure. Read pending before orphan cleanup, network download and selection. Verify its exact signed bytes, mode, target, key and serial; do not treat transient I/O, verifier exceptions, disappeared or malformed previously-published records, or ambiguous expiry/policy change as definitive invalidity. Define explicitly how an offline pending record crossing expiry is handled: absent trustworthy proof it was never applicable, stop for reconciliation rather than revive an old patch. A definitively invalid/stale record may be cleared only once classification and cleanup are reliable. A valid higher disable durably writes the advanced floor and cleared Ready/LKG atomically before clearing the marker; repeat is idempotent when matching Disabled state already landed. Journal or marker-clear ambiguity blocks selection until recovered. Successful older replay stays rejected and a genuinely newer admitted installation can resume. Version/namespace the marker so legacy readers cannot silently ignore it."
+    },
+    {
+      "id": "H4-02",
+      "severity": "High",
+      "status": "Open; design acceptable for process interruption with explicit commit and acknowledgement",
+      "sources": [
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Repository.cs:65\u201387,152\u2013171",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Startup.cs:157\u2013190",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/OnProbe.cs:30\u201341,96\u2013113",
+        "hybridclr_demo:Docs/AssemblyShadow/History/M09/H4/2026-12-17-round-1/H4-GateReview.md:32\u201340"
+      ],
+      "assessment": "Before replacing state with Healthy, durably publish an exact validated BusinessStarted backup including the prior LKG pointer (or no prior patch), attempted identity, serial and checksums; bind the backup to this attempt and expected transition. Keep both slots live until reconciliation. Flush/sync Healthy file plus rename and directory, then treat successful unlink of the validated backup as the process-restart commit point; before unlink, the presence of a matching backup wins over a visible Healthy file, including if its rename succeeded but sync failed. Restore prior journal durably before removing backup or pruning slots and use normal interrupted-attempt handling, including baseline retry and the explicit interrupted-current-LKG policy. Recovery interrupted during restore must be idempotent. An invalid/unmatched backup or uncertain unlink result cannot default to Healthy or ordinary failure; resolve from durable evidence or stop for reconciliation. After successfully committed unlink, no telemetry, close or caller ACK failure may run Fail/Stop or report an ordinary rollback; latch result/ok before writing Healthy/OK observability, and report ACK loss separately from business readiness. A process killed after commit legitimately has no ACK while the patch remains healthy. Clarify that unlink visibility after the earlier fsync is a process-crash contract only; if adding a directory fsync after unlink, a post-unlink sync error is a separately classified durability ambiguity, not permission to report failure and leave Healthy selectable. No power-loss claim. Define the joint precedence of pending disable and health backup: unresolved control blocks selection, and stale backup restore must never resurrect below a committed disable floor or restore its cleared pointers."
+    },
+    {
+      "id": "H4-03",
+      "severity": "Medium",
+      "status": "Open; unaffected by journal design",
+      "sources": [
+        "hybridclr_demo:Docs/AssemblyShadow/History/M09/H4/2026-12-17-round-1/H4-GateReview.md:42\u201348",
+        "hybridclr_demo:Assets/AssemblyShadowDemo/Startup/Startup.cs:81\u2013117",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/OnProbe.cs:147\u2013161"
+      ],
+      "assessment": "Keep the five empty Stage controls, and add a nonempty rejection through actual VM Stage after prior successes plus a failing Validate result through the coordinator actual Validate step. Pair ordered reservation, dispositions/retained effects, STOP/no publication or business and distinct recovery PID. Do not weaken signed delivery or retry after Consistent. Label injected versus native return cases."
+    },
+    {
+      "id": "H4-04",
+      "severity": "Medium",
+      "status": "Open; unaffected by journal design",
+      "sources": [
+        "hybridclr_demo:Docs/AssemblyShadow/History/M09/H4/2026-12-17-round-1/H4-GateReview.md:50\u201354",
+        "hybridclr_demo:Tools/AssemblyShadow/M09/ON/archive.py:68\u201380"
+      ],
+      "assessment": "Direct fresh export vs historical delta require explicit provenance modes, validation before publication and an all-or-nothing archive index. Test direct, real delta, missing required delta and inconsistent inputs with fresh or faithful copied-input finalization."
+    }
+  ],
+  "essentialTests": [
+    {
+      "finding": "H4-01",
+      "cases": [
+        "Ready-only, LKG-only and Ready+different healthy LKG with authentic same-target higher Disable; compare to missing/short/bad signature/wrong target/stale/expired controls and ordinary successful install.",
+        "Place real I/O faults or labeled seams at staging write, flush, dispose, rename, directory sync, RSA-before/after and Disabled journal write/rename/sync plus marker removal. Verify the retry branch, including second read failing or returning other/older input. Once committed pending exists, fresh offline recovery must reverify/reconcile, never Begin an old patch; if the durable mark was never made, demonstrate documented fail-stop and redelivery/inhibit policy, not an invented offline guarantee.",
+        "Kill at pending temp, published and synced, auth-before-journal, Closed/Disabled journal visible/synced and marker-cleared; retain exact signed operands, floor, cleared pointers, non-action/runtime state, process exit, distinct successor and legitimate higher install following old replay refusal. Add delayed expiry, verifier-exception, malformed pending, and committed disable plus stale health backup cases."
+      ]
+    },
+    {
+      "finding": "H4-02",
+      "cases": [
+        "Prior healthy old patch and no prior patch; choose new candidate, record BusinessStarted and successful readiness. Inject backup staging/flush/rename/sync and Healthy before rename, after rename at directory fsync, after sync before backup unlink, backup unlink ambiguity, after commit at Healthy logging and caller final OK acknowledgement. Assert other telemetry or disposal errors cannot flip committed success.",
+        "Kill on both sides of unlink and during backup-based recovery itself; phase names must denote the actual fault site, not a logging proxy. Record BEFORE/AFTER file digests and expected commit status, pending/prior pointers, exit/ACK distinction, and exact fresh offline selected code/resources. Keep successful Healthy kill control. Test invalid/stale/missing backup states, repeat recovery, baseline attempt and reopening the same LKG, and ensure orphan pruning cannot delete protected slots."
+      ]
+    }
+  ],
+  "blocked": [
+    "H4-01..04 remain open at f937c880; preserve all prior observations and R1\u2013R6. Require same-profile source-paired validation, LV verification and independent IR closure before owner-initiated H4 re-review. No M10, X02, or release."
+  ],
+  "notRun": [
+    "No pool/key access, execution, build, Unity, signing, activation, tests, source changes, cleanup, delegation, push or gate change."
+  ],
+  "executionAuthorized": false,
+  "gateCredit": false
+}

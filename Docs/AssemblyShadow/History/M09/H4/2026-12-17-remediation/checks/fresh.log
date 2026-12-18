@@ -1,0 +1,30 @@
+completed install
+completed setup
+completed resources
+Generating RSA private key, 2048 bit long modulus
+........+++++
+..........+++++
+e is 65537 (0x10001)
+completed on-bound
+completed P01-Analyze
+completed P01-Prepare
+completed P01-Reopen
+completed P03-Analyze
+completed P03-Prepare
+completed P03-Reopen
+completed stage
+completed P05-Analyze
+completed P05-Prepare
+completed P05-Reopen
+completed restore
+completed consumer-InitFail-Analyze
+completed consumer-InitFail-Prepare
+completed consumer-InitFail-Reopen
+Traceback (most recent call last):
+  File "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo/Tools/AssemblyShadow/M09/ON/build.py", line 78, in <module>
+    from matrix import matrix
+  File "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo/Tools/AssemblyShadow/M09/ON/matrix.py", line 11, in <module>
+    from archive import summarize
+  File "/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo/Tools/AssemblyShadow/M09/ON/archive.py", line 10, in <module>
+    from evidence import reconcile
+ImportError: cannot import name 'reconcile' from 'evidence' (/Users/ah/GitHub/hybridclr/assembly_shadow_h1r/hybridclr_demo/Tools/AssemblyShadow/M08/evidence.py)
