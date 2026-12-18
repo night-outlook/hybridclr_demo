@@ -75,5 +75,5 @@ if __name__=='__main__':
     structural.run(sys.modules[__name__])
     consumer.run(sys.modules[__name__])
     if os.getenv('M09_RUN_MATRIX') == '1':
-        from matrix import matrix
-        matrix(job,Path(unity).parents[1])
+        # Separate interpreter keeps the M08 builder's imports out of M09 evidence.
+        subprocess.run([sys.executable,'-B',here/'matrix.py',job,Path(unity).parents[1],'worker'],check=True)
