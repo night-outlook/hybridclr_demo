@@ -36,7 +36,7 @@ def execute(source,out,case):
     else:
         good('P01')
         text=boot('P03',case,3,[POINTS[case],'RestartRequired','stopped'],['entry baseline','Healthy'])
-        if case in ['validate','duplicate','precommit']:
+        if case in ['validate','duplicate','precommit','repeat','budget']:
             require('Commit Success' not in text and 'entry ' not in text,case)
         else:require('Commit Success state=6 generation=1' in text,case)
         if case=='health-write':
@@ -44,7 +44,7 @@ def execute(source,out,case):
             (out/'fault-cleared').write_text('Removed injected state.tmp directory before restart.\n')
         good('P01',False)
 
-POINTS=dict(validate='ValidateIncomplete ClosureMemberMissing',duplicate='Registered ',precommit='CommitStarted',
+POINTS=dict(validate='Validate ClosureMemberMissing state=2',repeat='Stage2 DuplicateAssemblyName state=2',budget='Abort Success state=7',duplicate='Registered ',precommit='CommitStarted',
             handoff='Frozen Success state=6',warmup='warmup P03',resources='resources P03',entry='entry P03',
             health='BusinessStarted')
 POINTS['health-write']='Readiness Success'

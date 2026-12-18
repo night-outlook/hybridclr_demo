@@ -30,7 +30,13 @@ def reconcile(folder,attempt,root,text,fault,exitcode):
         for slot in fields[1:4]:
             if slot not in ('-','baseline'):
                 require(sha(root/(slot+'.complete'))==known[slot],'incomplete or mixed slot')
-    if exitcode==-9 and 'Selected ' not in text:return
+    for name in ['control.pending','health.pending','state.tmp']:
+        file=root/name
+        if file.is_file():attempt.with_suffix('.'+name).write_bytes(file.read_bytes())
+    if exitcode in (-9,1) and 'Selected ' not in text:
+        require(all(d['stateCode']==1 and not d['generation'] for d in diag) and
+                not any(t in text for t in ['Begin ','Registered ','StageInput','entry ','warmup ','resources ']),'early stop')
+        return
     patch,=re.findall(r'^Selected (\S+)$',text,re.M)
     if patch=='baseline':
         require(all(d['generation']==0 and d['stateCode']==1 for d in diag),'baseline transaction')
@@ -54,7 +60,7 @@ def reconcile(folder,attempt,root,text,fault,exitcode):
     last=diag[-1]
     stages=re.findall(r'^StageInput (\d+) (\w+)$',text,re.M)
     for i,(idx,digest) in enumerate(stages):
-        expected=hashlib.sha256(b'').hexdigest() if fault=='stage'+idx else hashes['dll/'+order[i]]
+        expected=hashlib.sha256(b'').hexdigest() if fault=='stage'+idx else hashes['dll/'+order[0 if fault=='repeat' and i==2 else i]]
         require(int(idx)==i and digest==expected,'stage input')
     if stages:
         require(re.findall(r'^Registered (\w+)$',text,re.M)==[hashes['metadata/'+n] for n in policy[7].split()],'providers')
@@ -64,8 +70,18 @@ def reconcile(folder,attempt,root,text,fault,exitcode):
                 and last['stateCode']==6 and 'Readiness Success state=6 generation=1' in text,'patch effects')
     if fault.startswith('stage'):
         require('Stage'+fault[5:]+' InvalidArgument state=2' in text and last['staged']==int(fault[5:]),'Stage refusal')
-    if fault=='validate':
-        require('ValidateIncomplete ClosureMemberMissing' in text and last['lastError']==11,'Validate refusal')
+    if fault in ('repeat','validate'):
+        count,error,step=(2,5,'Stage2 DuplicateAssemblyName') if fault=='repeat' else (4,11,'Validate ClosureMemberMissing')
+        require(len(stages)==count+int(fault=='repeat') and last['staged']==count and last['lastError']==error and
+                all('Stage%d Success state=2'%i in text for i in range(count)) and
+                step+' state=2 generation=0 disposition=1 published=False' in text and
+                last['stateCode']==2 and not last['generation'] and last['retainedBytes']>0 and
+                recover[-1]['retainedBytes']==last['retainedBytes'] and recover[-1]['abortAllowed'] and
+                all(t not in text for t in ('Abort ','CommitStarted','OrdinaryInput ','entry ','warmup ','resources ')) and
+                exitcode==1,'retained VM refusal')
+    if fault=='budget':
+        require(any(d['lastError']==23 for d in diag) and last['stateCode']==7 and
+                'Abort Success' in text and 'Registered ' not in text,'capacity refusal')
     if patch=='InitFail':
         raw=attempt.with_suffix('.log').read_text(errors='replace')
         markers=re.findall(r'^\[AssemblyShadowCommit\] result=(\d+) observed=(\d+) state=(\d+) generation=(\d+)$',raw,re.M)

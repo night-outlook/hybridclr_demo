@@ -5,17 +5,36 @@ from pathlib import Path
 from admission import require,sha,verify
 from launch import check,validate_exit
 from batch import MIX,NEG
+from boundaries import cases
+from provenance import verify_export
+from tempfile import TemporaryDirectory
 
 def load(path):
     return json.loads(path.read_bytes())
 
 def summarize(job,out):
+    receipt=verify_export(job)
+    require(not out.exists(),'archive exists')
+    with TemporaryDirectory(dir=out.parent) as scratch:
+        stage=Path(scratch)/'review'
+        collect(job,stage,receipt)
+        stage.rename(out)
+
+def collect(job,out,receipt):
+    direct=receipt['mode']=='direct'
     rows=[]
     seen=set()
     suites=['control','single-proof','negative','recovery','mixed','resource-proof','recheck','initializer','initializer-baseline']
+    if direct:
+        suites.remove('recheck')
+        suites.append('boundaries')
+        require(load(job/'boundaries/summary.json')==dict.fromkeys(cases(),'PASS'),'boundaries')
+        require(load(job/'mixed/summary.json')==dict.fromkeys(MIX,'PASS'),'mixed')
+        require(load(job/'initializer/summary.json')=={'initializer':'PASS'},'initializer')
+        require(len(load(job/'refusals3/result.json'))==8,'refusals')
     signatures={}
     for suite in suites:
-        if not (job/suite).exists():continue
+        if direct:require(any((job/suite).rglob('runs.jsonl')),suite)
         for file in sorted((job/suite).rglob('runs.jsonl')):
             run=file.parent
             if suite=='mixed':
@@ -51,7 +70,7 @@ def summarize(job,out):
                 if r['source']=='InitFail':
                     validate_exit(attempt)
                     require(trace.endswith('CommitStarted\n') and 'entry ' not in trace,'interrupted')
-                elif r['code'] in [1,3]:require('Healthy' not in trace and trace.endswith('STOP\n'),'terminal')
+                elif r['code'] in [1,3]:require('Healthy' not in trace.splitlines() and trace.endswith('STOP\n'),'terminal')
                 if r['code']==0:require(trace.endswith('Healthy\nOK\n') and trace.count('entry ')==1,'healthy')
                 if r['code']==-9:require(trace.endswith(r['fault'][5:]+'\n') and
                     attempt.with_suffix('.paused').read_text()==r['fault'][5:],'kill point')
@@ -62,22 +81,32 @@ def summarize(job,out):
                     require(hashlib.sha256(body.encode()).hexdigest()==digest,'state hash')
                 rows.append(dict(path=str(attempt.relative_to(job)),pid=pid,folder=folder.name,
                     case=r['case'],source=r['source'],fault=r['fault'],exit=r['code'],trace=trace.splitlines(),
-                    files={p.suffix[1:]:sha(p) for p in sorted(run.glob(str(number)+'.*')) if p.is_file()},
+                    files={p.name.split('.',1)[1]:sha(p) for p in sorted(run.glob(str(number)+'.*')) if p.is_file()},
                     journal=marker,snapshots=len(snapshots),state=state['stateCode'],generation=state['generation'],
                     error=state['lastError'],disposition=recovery[-1]['dispositionCode'],terminal=recovery[-1]['terminalFailureCode']))
-    require(set(load(job/'mixed/summary.json'))==set(MIX),'matrix')
+    required=set(MIX) if direct else set(MIX)-{'repeat','budget'}
+    require(set(load(job/'mixed/summary.json'))==required,'matrix')
+    if direct:
+        expected={'control':1,'single-proof':2,'recovery':9,'resource-proof':9,'initializer/initializer':3,'initializer-baseline':2}
+        expected.update({'negative/'+n:1 for n in NEG})
+        expected.update({'mixed/'+n:5 if n=='control' else 2 if n.startswith('stage') else 3 for n in MIX})
+        expected.update({'boundaries/'+n:5 if prior in ('ready','good') else 2 if prior=='empty' else 3
+                         for n,(prior,_) in cases().items()})
+        require(Counter(str(Path(r['path']).parent) for r in rows)==expected,'incomplete run counts')
+    else:require(len(rows)==113,'historical matrix')
     require(load(job/'negative/summary.json')==dict.fromkeys(NEG,'PASS'),'negative')
     out.mkdir()
     def save(name,data):
         (out/name).write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
     save('processes.json',rows)
     save('deliveries.json',signatures)
-    reports=['*.args','*.log','*.json','*.txt','*.sha256','*.cs','*/strict.txt','*/images.tsv',
+    reports=['boundaries/disable','recovery/input/*','*/**/runs.jsonl','*.args','*.log','*.json','*.txt','*.sha256','*.cs','*/strict.txt','*/images.tsv',
              '*/summary.json','mixed/*/successor.json','refusals3/result.json','mixed/health-write/fault-cleared']
     data={str(p.relative_to(job)):sha(p) for pattern in reports for p in sorted(job.glob(pattern)) if p.is_file()}
     save('index.json',dict(job=job.name,processes=len(rows),exits=Counter(r['exit'] for r in rows),
         snapshots=sum(r['snapshots'] for r in rows),sourcePins=load(job/'project/ProjectSettings/AssemblyShadowSourcePins.json'),
-        overlays=load(job/'overlay.json'),delta=load(job/'delta.json'),reports=data))
+        overlays=load(job/'overlay.json'),provenance=receipt,reports=data,
+        outputs={name:sha(out/name) for name in ['processes.json','deliveries.json']}))
     print(len(rows),Counter(r['exit'] for r in rows),sum(r['snapshots'] for r in rows))
 
 if __name__=='__main__':summarize(*map(Path,sys.argv[1:]))

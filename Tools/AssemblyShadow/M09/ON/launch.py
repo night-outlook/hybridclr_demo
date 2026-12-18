@@ -33,7 +33,7 @@ def run(folder,out,case,source='-',fault='normal',expect=0,need=(),absent=()):
     require(not list(out.glob(str(number)+'.*')),'attempt already exists')
     args=[pair['exe'],'-batchmode','-nographics','-logFile',str(log),'-as09',str(root),
           str(folder/source) if source!='-' else '-',fault,str(folder),str(attempt)]
-    if expect==3 and (fault.startswith('stage') or fault in ('validate','duplicate','precommit','budget') or source=='InitFail'):
+    if expect==3 and (fault.startswith('stage') or fault in ('repeat','validate','duplicate','precommit','budget') or source=='InitFail'):
         expect=1
     start=time.monotonic()
     with (out/(str(number)+'.stdio')).open('xb') as handle:
@@ -71,7 +71,7 @@ def run(folder,out,case,source='-',fault='normal',expect=0,need=(),absent=()):
                 text.count('Commit Success')<=1 and 'Early Success' in text,text[-800:])
     if source=='InitFail':
         require(expect==1 and text.endswith('CommitStarted\n') and 'entry ' not in text and 'warmup ' not in text,'terminal handoff')
-    elif expect in (1,3):require(text.endswith('STOP\n') and 'Healthy' not in text,text)
+    elif expect in (1,3):require(text.endswith('STOP\n') and 'Healthy' not in text.splitlines(),text)
     if expect==-9:require(text.endswith(fault[5:]+'\n') and marker.is_file(),text)
     from evidence import reconcile
     reconcile(folder,attempt,root,text,fault,child.returncode)
