@@ -2,7 +2,7 @@
 import hashlib,json,re,struct
 from admission import require,sha
 
-def reconcile(folder,attempt,root,text,fault,exitcode):
+def reconcile(folder,attempt,root,text,fault,exitcode,readback=False):
     def read(ext):
         return [json.loads(s) for s in attempt.with_suffix(ext).read_text().splitlines()]
     diag=read('.diagnostics')
@@ -18,21 +18,28 @@ def reconcile(folder,attempt,root,text,fault,exitcode):
         require(d['baselineBuildId']=='M07-Baseline-M09' and sorted(d['startupCandidateNames'])==sorted(names)
                 and sorted(x.lower() for x in d['stableAotNames'])==stable,'native identity')
     require(not diag[0]['baselineUses'] and not diag[0]['generation'],'late configure')
-    state=root/'state'
+    state=attempt.with_suffix('.state') if readback else root/'state'
+    slots=attempt.with_suffix('.slots')
+    if readback:
+        inventory=json.loads(slots.read_bytes())
+        require(state.exists() or (exitcode==-9 and 'Selected ' not in text),'missing state')
+    else:
+        inventory={p.stem:sha(p) for p in root.glob('*.complete')}
+        slots.write_text(json.dumps(inventory,sort_keys=True))
     if state.exists():
         fields=state.read_text().split(' ')
         require(len(fields)==6 and hashlib.sha256(' '.join(fields[:5]).encode()).hexdigest()==fields[5],'journal')
-        attempt.with_suffix('.state').write_bytes(state.read_bytes())
+        if not readback:attempt.with_suffix('.state').write_bytes(state.read_bytes())
         known={}
         for patch,item in pair['inventory'].items():
             data=(folder/patch).read_bytes()
             known[hashlib.sha256(data[4:4+struct.unpack('<I',data[:4])[0]]).hexdigest()]=item['package']
         for slot in fields[1:4]:
             if slot not in ('-','baseline'):
-                require(sha(root/(slot+'.complete'))==known[slot],'incomplete or mixed slot')
+                require(inventory[slot]==known[slot],'incomplete or mixed slot')
     for name in ['control.pending','health.pending','state.tmp']:
         file=root/name
-        if file.is_file():attempt.with_suffix('.'+name).write_bytes(file.read_bytes())
+        if not readback and file.is_file():attempt.with_suffix('.'+name).write_bytes(file.read_bytes())
     if exitcode in (-9,1) and 'Selected ' not in text:
         require(all(d['stateCode']==1 and not d['generation'] for d in diag) and
                 not any(t in text for t in ['Begin ','Registered ','StageInput','entry ','warmup ','resources ']),'early stop')
@@ -79,6 +86,9 @@ def reconcile(folder,attempt,root,text,fault,exitcode):
                 recover[-1]['retainedBytes']==last['retainedBytes'] and recover[-1]['abortAllowed'] and
                 all(t not in text for t in ('Abort ','CommitStarted','OrdinaryInput ','entry ','warmup ','resources ')) and
                 exitcode==1,'retained VM refusal')
+    if fault=='duplicate':
+        require('DuplicateResult 5' in text and last['staged']==0 and text.count('Registered ')==1 and
+                last['stateCode']==2,'duplicate')
     if fault=='budget':
         require(any(d['lastError']==23 for d in diag) and last['stateCode']==7 and
                 'Abort Success' in text and 'Registered ' not in text,'capacity refusal')

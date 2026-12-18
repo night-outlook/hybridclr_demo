@@ -6,6 +6,8 @@ from admission import require,sha,verify
 from launch import check,validate_exit
 from batch import MIX,NEG
 from boundaries import cases
+from restarts import COUNTS
+from evidence import reconcile
 from provenance import verify_export
 from tempfile import TemporaryDirectory
 
@@ -27,11 +29,13 @@ def collect(job,out,receipt):
     suites=['control','single-proof','negative','recovery','mixed','resource-proof','recheck','initializer','initializer-baseline']
     if direct:
         suites.remove('recheck')
-        suites.append('boundaries')
+        suites.extend(['boundaries','restarts'])
+        require(load(job/'restarts/summary.json')==dict.fromkeys(COUNTS,'PASS'),'restart series')
         require(load(job/'boundaries/summary.json')==dict.fromkeys(cases(),'PASS'),'boundaries')
         require(load(job/'mixed/summary.json')==dict.fromkeys(MIX,'PASS'),'mixed')
         require(load(job/'initializer/summary.json')=={'initializer':'PASS'},'initializer')
-        require(len(load(job/'refusals3/result.json'))==8,'refusals')
+        require(set(load(job/'refusals3/result.json'))=={'policy','policy.sig','P01','images.tsv','pair.json',
+                '../final-seal.json','rewritten-inventory','pre-final'},'refusals')
     signatures={}
     for suite in suites:
         if direct:require(any((job/suite).rglob('runs.jsonl')),suite)
@@ -57,6 +61,12 @@ def collect(job,out,receipt):
                         inventory=pair['inventory'],policy=pair['policy'],target=pair['target'],guid=pair['pins']['buildGuid'])
                 trace=attempt.with_suffix('.trace').read_text()
                 require(trace==r['trace'] and trace.startswith('Gateway '+str(pid)+'\n'),'process trace')
+                if direct:
+                    source=r['source']
+                    expected=[load(folder/'pair.json')['exe'],'-batchmode','-nographics','-logFile',str(attempt.with_suffix('.log')),
+                        '-as09',str(run/r['case']),str(folder/source) if source!='-' else '-',r['fault'],str(folder),str(attempt)]
+                    require(r['argv']==expected and (source=='-' or (folder/source).resolve().is_relative_to(job)),attempt)
+                    reconcile(folder,attempt,run/r['case'],trace,r['fault'],r['code'],True)
                 if r['log']:require(sha(attempt.with_suffix('.log'))==r['log'],'log')
                 raw=attempt.with_suffix('.diagnostics')
                 snapshots=list(map(json.loads,raw.read_text().splitlines()))
@@ -88,6 +98,7 @@ def collect(job,out,receipt):
     require(set(load(job/'mixed/summary.json'))==required,'matrix')
     if direct:
         expected={'control':1,'single-proof':2,'recovery':9,'resource-proof':9,'initializer/initializer':3,'initializer-baseline':2}
+        expected.update({'restarts/'+n:v for n,v in COUNTS.items()})
         expected.update({'negative/'+n:1 for n in NEG})
         expected.update({'mixed/'+n:5 if n=='control' else 2 if n.startswith('stage') else 3 for n in MIX})
         expected.update({'boundaries/'+n:5 if prior in ('ready','good') else 2 if prior=='empty' else 3
@@ -100,7 +111,7 @@ def collect(job,out,receipt):
         (out/name).write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
     save('processes.json',rows)
     save('deliveries.json',signatures)
-    reports=['boundaries/disable','recovery/input/*','*/**/runs.jsonl','*.args','*.log','*.json','*.txt','*.sha256','*.cs','*/strict.txt','*/images.tsv',
+    reports=['restarts/higher','restarts/short','restarts/bad','restarts/expired/times.json','boundaries/disable','recovery/input/*','*/**/runs.jsonl','*.args','*.log','*.json','*.txt','*.sha256','*.cs','*/strict.txt','*/images.tsv',
              '*/summary.json','mixed/*/successor.json','refusals3/result.json','mixed/health-write/fault-cleared']
     data={str(p.relative_to(job)):sha(p) for pattern in reports for p in sorted(job.glob(pattern)) if p.is_file()}
     save('index.json',dict(job=job.name,processes=len(rows),exits=Counter(r['exit'] for r in rows),

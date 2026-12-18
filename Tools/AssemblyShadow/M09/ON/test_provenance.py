@@ -5,7 +5,7 @@ import json,sys
 from archive import summarize
 from provenance import verify_export,load
 
-def test(direct,old):
+def verify_cases(direct,old):
     for job,mode in [(direct,'direct'),(old,'replacement')]:
         receipt=verify_export(job)
         if receipt['mode']!=mode:raise RuntimeError(mode)
@@ -39,4 +39,4 @@ def test(direct,old):
                     if (root/'review').exists():raise RuntimeError('partial archive')
                     print('PASS',mode,fault,'refused before publication')
                 else:raise RuntimeError('unexpected acceptance')
-if __name__=='__main__':test(*map(Path,sys.argv[1:]))
+if __name__=='__main__':verify_cases(*map(Path,sys.argv[1:]))

@@ -32,6 +32,8 @@ def matrix(job,unity):
     terminal=pair('terminal','P01','P03','InitFail')
     campaign(terminal,job/'initializer',['initializer'])
     initializer(terminal,job/'initializer-baseline')
+    import restarts
+    restarts.campaign(job/'multi',job/'restarts')
     import boundaries
     boundaries.campaign(job/'multi',job/'boundaries')
     summarize(job,job/'review')

@@ -38,7 +38,8 @@ def verify_export(job):
     overlays=load(job/'overlay.json')
     start='Assets/AssemblyShadowDemo/Startup/'
     required={start+name+'.cs' for name in ['Native','Startup','StartupDiagnostics','Delivery','Repository','DemoEntry','OnKey','OnProbe']}
-    require(required<=overlays.keys(),'missing overlay')
+    editor='Assets/AssemblyShadowDemo/Editor/'
+    require(required|{editor+'OnEditor.cs',editor+'M07Admission.cs'}==overlays.keys(),'unexpected overlay')
     for path,h in overlays.items():
         require((project/path).resolve().is_relative_to(project.resolve()) and sha(project/path)==h,path)
         if path not in required or path.endswith('/OnKey.cs'):continue
