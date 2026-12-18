@@ -119,7 +119,8 @@ namespace AssemblyShadow.Startup
             return bytes;
         }
 
-        internal static VersionSet Verify(Stream source, Anchor anchor, Stream copy = null)
+        internal static VersionSet Verify(Stream source, Anchor anchor, Stream copy = null,
+            Action<byte[]> fence = null, Action invalidSignature = null, bool recoverControl = false, Action beforeControlCopy = null)
         {
             byte[] prefix = Take(source, 4);
             int length = prefix[0] | prefix[1] << 8 | prefix[2] << 16 | prefix[3] << 24;
@@ -161,17 +162,28 @@ namespace AssemblyShadow.Startup
             byte[] signature = Take(source, 256);
             byte[] modulus;
             Check(anchor.PublicModuli.TryGetValue(f[1], out modulus) && modulus.Length == 256);
+            Check(f[2] == anchor.Target && set.Sequence >= anchor.Floor);
+            // Only a private, previously time-checked control can be replayed after expiry.
+            Check(recoverControl ? disabled : expiry > DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+            if (disabled)
+            {
+                Check(source.ReadByte() == -1);
+                fence?.Invoke(prefix.Concat(header).Concat(signature).ToArray());
+            }
             using (var rsa = RSA.Create())
             {
                 rsa.ImportParameters(new RSAParameters { Modulus = modulus, Exponent = new byte[] { 1, 0, 1 } });
-                Check(rsa.VerifyData(header, signature, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1));
+                if (!rsa.VerifyData(header, signature, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1))
+                {
+                    if (disabled) invalidSignature?.Invoke();
+                    throw new InvalidDataException("Signature");
+                }
             }
-            Check(f[2] == anchor.Target && set.Sequence >= anchor.Floor &&
-                  expiry > DateTimeOffset.UtcNow.ToUnixTimeSeconds());
             string admitted;
             if (!disabled)
                 Check(anchor.Admissions.TryGetValue(set.Patch, out admitted) &&
                     admitted == Hash(Encoding.ASCII.GetBytes(string.Join("\n", rows.Skip(1)))));
+            if (disabled) beforeControlCopy?.Invoke();
             foreach (var block in new[] { prefix, header, signature }) copy?.Write(block, 0, block.Length);
             for (int i = 1; i < rows.Length; ++i)
             {
@@ -181,7 +193,7 @@ namespace AssemblyShadow.Startup
                 set.Images.Add(fields[0], data);
                 copy?.Write(data, 0, data.Length);
             }
-            Check(source.ReadByte() == -1);
+            if (!disabled) Check(source.ReadByte() == -1);
             set.Order = order.ToArray();
             return set;
         }

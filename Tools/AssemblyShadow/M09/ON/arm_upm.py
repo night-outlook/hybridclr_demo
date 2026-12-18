@@ -26,7 +26,7 @@ def run(label,method,*args):
                 if upm.poll()!=None:raise RuntimeError('UPM failed')
                 time.sleep(.1)
             if not socket.exists():raise RuntimeError('UPM IPC')
-            b.run(label,method,*args,'-upmIpcPath',name)
+            b.invoke(label,method,*args,'-upmIpcPath',name)
         finally:
             if upm.poll() is None:upm.terminate()
             upm.wait(timeout=15)

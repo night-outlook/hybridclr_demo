@@ -20,7 +20,14 @@ namespace AssemblyShadow.Startup
         string root, fault, attempt;
         [System.Runtime.InteropServices.DllImport("libc")] static extern int getpid();
         [System.Runtime.InteropServices.DllImport("libc")] static extern void _exit(int code);
-        int index, count;
+        int index, fetches;
+        byte[] first;
+        Stream Fetch()
+        {
+            Log("Fetch " + ++fetches);
+            if (fault.StartsWith("retry-") && fetches == 1) throw new IOException();
+            return File.OpenRead(input);
+        }
         Startup boot;
         string guid, engine, expectedTarget;
         static OnProbe current;
@@ -30,6 +37,7 @@ namespace AssemblyShadow.Startup
         void Log(string line)
         {
             File.AppendAllText(attempt + ".trace", line + "\n");
+            if (fault == "io-" + line || fault == "retry-" + line) throw new IOException(line);
             if (fault == "kill-" + line)
             {
                 File.WriteAllText(attempt + ".paused", line);
@@ -49,8 +57,8 @@ namespace AssemblyShadow.Startup
             {
                 p.Prepare();
                 Func<Stream> fetch = null;
-                if (p.input != "-") fetch = () => File.OpenRead(p.input);
-                p.boot = new Startup(p,p,p.Log);
+                if (p.input != "-") fetch = p.Fetch;
+                p.boot = new Startup(p,p,p.Log) { OmitLastForValidationTest = p.fault == "validate" };
                 if (p.boot.Activate(p.anchor,p.root,fetch)) return 0;
                 p.Log("STOP");
             }
@@ -103,8 +111,9 @@ namespace AssemblyShadow.Startup
                 bool identity = Debug.isDebugBuild && Application.platform == RuntimePlatform.OSXPlayer &&
                     p.guid == Application.buildGUID && p.engine == Application.unityVersion && p.fault != "handoff";
                 bool ready = p.boot.Finish(identity);
-                p.Log(ready ? "OK" : "STOP");
                 ok = ready;
+                try { p.Log(ready ? "OK" : "STOP"); }
+                catch (Exception) when (ok) { /* acknowledgement lost after commit */ }
             }
             finally
             {
@@ -120,7 +129,7 @@ namespace AssemblyShadow.Startup
             Log("Early " + code + " " + guid + " " + a.Target);
             return code;
         }
-        public Code Begin(VersionSet s) { count=s.Order.Length; return native.Begin(s); }
+        public Code Begin(VersionSet s) { return native.Begin(s); }
         public Code Reserve(long[] sizes,long ordinary)
         {
             if (fault=="budget")
@@ -147,13 +156,10 @@ namespace AssemblyShadow.Startup
         public Code Stage(byte[] bytes)
         {
             int i=index++;
+            if (i==0) first=bytes;
+            if (fault=="repeat" && i==2) bytes=first;
             if (fault=="stage"+i) bytes=Array.Empty<byte>();
             Log("StageInput " + i + " " + Delivery.Hash(bytes));
-            if (fault=="validate" && index==count)
-            {
-                Log("ValidateIncomplete " + native.Validate());
-                throw new InvalidOperationException();
-            }
             return native.Stage(bytes);
         }
         public Code Validate() => native.Validate();

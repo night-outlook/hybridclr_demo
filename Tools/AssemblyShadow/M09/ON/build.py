@@ -1,5 +1,5 @@
 """One supervised isolated development job, fresh project, no shared Unity cache."""
-import json, os, subprocess,sys,time,shutil
+import uuid, hashlib, json, os, subprocess,sys,time,shutil
 from pathlib import Path
 from uuid import UUID
 here=Path(__file__).resolve().parent
@@ -10,7 +10,7 @@ job=guard.POOL/str(UUID(sys.argv[1]))
 unity=sys.argv[2]
 project=job/'project'
 
-def run(label,method,*args):
+def invoke(label,method,*args):
     cmd=[unity,'-batchmode','-quit','-nographics','-projectPath',str(project),'-buildTarget','StandaloneOSX',
          '-logFile',str(job/(label+'.log')),'-executeMethod',method,*args]
     with (job/(label+'.args')).open('x') as f:json.dump(cmd,f)
@@ -19,12 +19,35 @@ def run(label,method,*args):
         raise RuntimeError(label)
     print('completed',label,flush=True)
 
+
+def run(label,method,*args):
+    name='Upm-'+uuid.uuid4().hex[:12]
+    socket=Path('/tmp/Unity-'+name+'.sock')
+    if socket.exists():raise RuntimeError('socket')
+    root=Path(unity).parents[1]/'Resources/PackageManager/Server'
+    cmd=['node',str(root/'server/app.js'),'-s',str(os.getpid()),'-ipc','-ipc-path',str(socket),'-l','2']
+    (job/(label+'.upm.args')).write_text(json.dumps(cmd))
+    with (job/(label+'.upm.log')).open('xb') as f:
+        upm=subprocess.Popen(cmd,cwd=root,stdout=f,stderr=subprocess.STDOUT)
+        try:
+            for _ in range(100):
+                if socket.exists():break
+                if upm.poll()!=None:raise RuntimeError('UPM failed')
+                time.sleep(.1)
+            if not socket.exists():raise RuntimeError('UPM IPC')
+            invoke(label,method,*args,'-upmIpcPath',name)
+        finally:
+            if upm.poll() is None:upm.terminate()
+            upm.wait(timeout=15)
+
 def prepare():
     job.mkdir()
     project.mkdir()
     revisions=pins(project)
     with (job/'inputs.tar').open('xb') as f:
         subprocess.run(['git','archive',revisions['demo']['revision'],'Assets','ProjectSettings','Packages'],cwd=DEMO,stdout=f,check=True)
+    (job/'export.json').write_text(json.dumps(dict(mode='direct',pins=revisions,
+        archive=hashlib.sha256((job/'inputs.tar').read_bytes()).hexdigest()),indent=2))
     subprocess.run(['tar','-xf',job/'inputs.tar','-C',project],check=True)
     m.fixed_image(project)
     shutil.copy(here.parents[1]/'M08/M07Admission.cs',project/'Assets/AssemblyShadowDemo/Editor')
@@ -51,3 +74,6 @@ if __name__=='__main__':
     import structural,consumer
     structural.run(sys.modules[__name__])
     consumer.run(sys.modules[__name__])
+    if os.getenv('M09_RUN_MATRIX') == '1':
+        from matrix import matrix
+        matrix(job,Path(unity).parents[1])

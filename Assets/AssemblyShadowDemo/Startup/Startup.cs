@@ -96,6 +96,9 @@ namespace AssemblyShadow.Startup
             throw new InvalidOperationException("Aborted");
         }
 
+        // Internal isolated test host only. Never bypasses verification or VM Validate.
+        internal bool OmitLastForValidationTest;
+
         void Publish(VersionSet set, Repository repo, Anchor trust)
         {
             Step("Begin", runtime.Begin(set), 2);
@@ -107,7 +110,7 @@ namespace AssemblyShadow.Startup
             bool clean = trust.Metadata.Length == 0;
             foreach (string provider in trust.Metadata)
                 Step("Consistent-" + provider, runtime.Register(set.Images["metadata/" + provider]), 2);
-            for (int i = 0; i < dlls.Length; ++i)
+            for (int i = 0; i < dlls.Length - (OmitLastForValidationTest ? 1 : 0); ++i)
                 Step("Stage" + i, runtime.Stage(dlls[i]), i == dlls.Length - 1 ? 3 : 2, clean);
             Step("Validate", runtime.Validate(), 4, clean);
             repo.Save("CommitStarted");

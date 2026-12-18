@@ -38,6 +38,8 @@ namespace AssemblyShadow.Startup
                 foreach (string entry in Directory.GetFileSystemEntries(root))
                     Require((File.GetAttributes(entry) & FileAttributes.ReparsePoint) == 0);
                 File.Delete(FileAt("incoming"));
+                // Uncommitted health always recovers the prior BusinessStarted attempt.
+                if (Exists("health.pending")) RestoreAttempt();
                 if (Directory.GetFileSystemEntries(root, "state").Length != 0)
                 {
                     Require(new FileInfo(FileAt("state")).Length <= 512);
@@ -53,6 +55,13 @@ namespace AssemblyShadow.Startup
                         Failed();
                     }
                 }
+                if (Exists("control.pending"))
+                {
+                    VersionSet control;
+                    using (var input = File.OpenRead(FileAt("control.pending")))
+                        control = Delivery.Verify(input, anchor, recoverControl: true);
+                    Disable(control);
+                }
                 foreach (string slot in Directory.GetFiles(root, "*.complete"))
                 {
                     string id = Path.GetFileNameWithoutExtension(slot);
@@ -60,6 +69,23 @@ namespace AssemblyShadow.Startup
                 }
             }
             catch { Dispose(); throw; }
+        }
+
+        static string Journal(string payload)
+            => payload + " " + Delivery.Hash(Encoding.ASCII.GetBytes(payload));
+
+        void RestoreAttempt()
+        {
+            Require(new FileInfo(FileAt("health.pending")).Length <= 512 &&
+                    new FileInfo(FileAt("state")).Length <= 512);
+            string backup = File.ReadAllText(FileAt("health.pending"));
+            string visible = File.ReadAllText(FileAt("state"));
+            string[] f = backup.Split(' ');
+            Require(f.Length == 6 && f[4] == "BusinessStarted" && f[3] != "-" &&
+                    backup == Journal(string.Join(" ", f.Take(5))));
+            string selected = f[3] == "baseline" ? f[2] : f[3];
+            Require(visible == backup || visible == Journal(f[0] + " - " + selected + " - Healthy"));
+            Publish("health.pending", "state");
         }
 
         void Publish(string tmp, string dest)
@@ -73,17 +99,52 @@ namespace AssemblyShadow.Startup
             return new FileStream(FileAt(name), FileMode.CreateNew, FileAccess.Write, FileShare.None);
         }
 
+        bool Exists(string name) => Directory.GetFileSystemEntries(root, name).Length != 0;
+
+        void Backup(string name, byte[] bytes)
+        {
+            using (var file = New("pending.tmp"))
+            {
+                file.Write(bytes, 0, bytes.Length);
+                file.Flush(true);
+            }
+            Publish("pending.tmp", name);
+        }
+
+        void ClearControl()
+        {
+            File.Delete(FileAt("control.pending"));
+            Require(fsync(dir) == 0);
+        }
+
+        void Disable(VersionSet control)
+        {
+            if (control.Sequence > serial)
+            {
+                serial = control.Sequence;
+                ready = good = "-";
+                Save("Disabled");
+            }
+            // Also sync a rename left uncertain by the previous process.
+            Require(fsync(dir) == 0);
+            log("ControlClear");
+            ClearControl();
+        }
+
         public void Save(string phase)
         {
             string payload = string.Join(" ", serial.ToString(CultureInfo.InvariantCulture), ready, good, attempt, phase);
-            byte[] bytes = Encoding.ASCII.GetBytes(payload + " " + Delivery.Hash(Encoding.ASCII.GetBytes(payload)));
+            byte[] bytes = Encoding.ASCII.GetBytes(Journal(payload));
             using (var file = New("state.tmp"))
             {
                 file.Write(bytes, 0, bytes.Length);
                 file.Flush(true);
             }
-            Publish("state.tmp", "state");
-            log(phase);
+            if (phase == "Healthy" || phase == "Disabled") log(phase + "BeforeRename");
+            Require(rename(FileAt("state.tmp"), FileAt("state")) == 0);
+            if (phase == "Healthy" || phase == "Disabled") log(phase + "DirectorySync");
+            Require(fsync(dir) == 0);
+            if (phase != "Healthy") log(phase);
         }
 
         public void Install(Func<Stream> fetch)
@@ -92,33 +153,46 @@ namespace AssemblyShadow.Startup
             VersionSet set = null;
             for (int i = 0; i < 2; i++)
             {
+                bool fenced = false;
                 try
                 {
                     using (var output = New("incoming"))
                     using (var source = fetch())
                     {
-                        set = Delivery.Verify(source, anchor, output);
+                        set = Delivery.Verify(source, anchor, output, bytes =>
+                        {
+                            fenced = true;
+                            Backup("control.pending", bytes);
+                            log("ControlCaptured");
+                        }, () =>
+                        {
+                            ClearControl();
+                            fenced = false;
+                        }, beforeControlCopy: () => log("ControlCopy"));
+                        if (fenced) log("ControlFlush");
                         output.Flush(true);
+                        if (fenced) log("ControlDispose");
                     }
                     break;
                 }
                 catch (Exception e) when (e is IOException || e is InvalidDataException ||
                     e is System.Security.Cryptography.CryptographicException || e is System.Net.WebException)
                 {
+                    if (fenced) throw; // Never retry or select over an unresolved control.
                     set = null;
                     log("Rejected " + e.GetType().Name);
                 }
             }
-            if (set == null || set.Sequence <= serial) { File.Delete(FileAt("incoming")); return; }
-            log("Verified");
-            serial = set.Sequence;
-            if (set.Order.Length == 0)
+            if (set != null && set.Order.Length == 0)
             {
-                ready = good = "-";
-                Save("Disabled");
+                log("Verified");
+                Disable(set);
                 File.Delete(FileAt("incoming"));
                 return;
             }
+            if (set == null || set.Sequence <= serial) { File.Delete(FileAt("incoming")); return; }
+            log("Verified");
+            serial = set.Sequence;
             ready = set.Digest;
             Publish("incoming", ready + ".complete");
             log("Complete");
@@ -165,9 +239,14 @@ namespace AssemblyShadow.Startup
 
         public void Healthy()
         {
+            Backup("health.pending", File.ReadAllBytes(FileAt("state")));
             if (attempt != "baseline") good = attempt;
             ready = attempt = "-";
             Save("Healthy");
+            // Logical commit for process restart. No power-loss guarantee.
+            log("HealthUnlink");
+            File.Delete(FileAt("health.pending"));
+            try { log("Healthy"); } catch { /* committed */ }
         }
 
         public void Dispose()
